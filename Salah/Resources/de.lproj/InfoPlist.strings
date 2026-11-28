@@ -3,3 +3,4 @@
 "NSAlarmKitUsageDescription" = "Mit dem Weckerzugriff klingeln deine Gebets-, Tahadschud- und Sahur-Wecker auch im Lautlosmodus.";
 "NSCameraUsageDescription" = "Die Kamera wird verwendet, um die Qibla-Richtung im Kamerabild anzuzeigen.";
 "NSPhotoLibraryAddUsageDescription" = "Der Zugriff zum Hinzufügen zur Fotomediathek wird benötigt, um Hintergründe und Karten in Fotos zu sichern.";
+"NSMicrophoneUsageDescription" = "Das Mikrofon wird verwendet, damit du deine Rezitation aufnehmen und dich selbst anhören kannst. Die Aufnahme verlässt dein Gerät nie.";

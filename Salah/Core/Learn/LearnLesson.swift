@@ -1,0 +1,302 @@
+import AVFoundation
+import Foundation
+import Observation
+
+// MARK: - Ses
+
+/// Ders adımının sesi: uzak adres ya da pakete giren dosya (`elifba/l.be.m4a` gibi, klasörlü ya da düz).
+enum LearnAudio: Equatable, Sendable {
+  case remote(URL)
+  case local(String)
+
+  var localURL: URL? {
+    guard case .local(let path) = self else { return nil }
+    let name = (path as NSString).lastPathComponent
+    let base = (name as NSString).deletingPathExtension, ext = (name as NSString).pathExtension
+    let folder = (path as NSString).deletingLastPathComponent
+    if !folder.isEmpty, let url = Bundle.main.url(forResource: base, withExtension: ext, subdirectory: folder) { return url }
+    return Bundle.main.url(forResource: base, withExtension: ext)
+  }
+
+  var url: URL? {
+    switch self {
+    case .remote(let url): url
+    case .local: localURL
+    }
+  }
+}
+
+/// Dinle düğmeleri için tek çalıcı.
+@MainActor
+@Observable
+final class LearnAudioPlayer {
+  static let shared = LearnAudioPlayer()
+  private(set) var playing: LearnAudio?
+  private(set) var failed = false
+  @ObservationIgnored private var player: AVPlayer?
+  @ObservationIgnored private var endObserver: NSObjectProtocol?
+
+  func play(_ audio: LearnAudio) {
+    stop()
+    guard let url = audio.url else { failed = true; return }
+    failed = false
+    try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+    try? AVAudioSession.sharedInstance().setActive(true)
+    let item = AVPlayerItem(url: url)
+    player = AVPlayer(playerItem: item)
+    playing = audio
+    endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
+      MainActor.assumeIsolated { self?.playing = nil }
+    }
+    player?.play()
+  }
+
+  func stop() {
+    player?.pause()
+    player = nil
+    playing = nil
+    if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+    endObserver = nil
+  }
+}
+
+// MARK: - Adımlar
+
+/// Ayet içindeki bir kelime: tecvid sınıflı parçalar (sınıfsız ayette tek parça).
+struct LearnVerseWord: Equatable, Sendable {
+  var segments: [TajweedSegment]
+  var text: String { segments.map(\.text).joined() }
+  /// Kelimedeki tecvid sınıfları (quran.com sınıf adı).
+  var classes: Set<String> { Set(segments.compactMap { $0.rule == "end" ? nil : $0.rule }) }
+}
+
+/// Ders ve tekrar kartlarında gösterilen ayet: tecvid renkleri yalnız `highlight` sınıflarında görünür.
+struct LearnVerse: Equatable, Sendable {
+  var surah: Int
+  var ayah: Int
+  var words: [LearnVerseWord]
+  /// Renkli gösterilecek tecvid sınıfları (boşsa düz metin).
+  var highlight: Set<String> = []
+  /// Kelimeler ayrı kutular olarak (Kelimeler dersleri) ya da akan metin olarak (Tecvid).
+  var chips = false
+  /// Kutu kipinde bu dersin yeni kelimeleri (kelime sırası, 0'dan).
+  var marked: Set<Int> = []
+  var translation: String?
+  var showsAudio = true
+  var ref: TopicRef { TopicRef(s: surah, a: ayah) }
+}
+
+/// Bilgi adımı: başlık, metin, isteğe bağlı Arapça (Kur'an yazı tipi), ses ve ayet.
+struct LearnInfoStep: Equatable, Sendable {
+  var id: String
+  var title: String
+  var text: String
+  var arabic: String?
+  var audio: LearnAudio?
+  var verse: LearnVerse? = nil
+  /// Başlığın yanında küçük etiket (kelime meali İngilizce ise "EN").
+  var badge: String? = nil
+  /// Arapça yazı boyutu (kelime kartında büyük).
+  var arabicSize: Double = 30
+}
+
+struct LearnChoiceOption: Equatable, Sendable {
+  var text: String?
+  var arabic: String?
+}
+
+/// Seçenekli soru: 2 ile 4 seçenek, `correct` seçenek indeksi.
+struct LearnChoiceStep: Equatable, Sendable {
+  var id: String
+  var prompt: String
+  var arabic: String?
+  var audio: LearnAudio?
+  var options: [LearnChoiceOption]
+  var correct: Int
+  var verse: LearnVerse? = nil
+  /// Soru açılınca sesi kendiliğinden çal.
+  var autoplay = false
+
+  var isValid: Bool { (2...4).contains(options.count) && options.indices.contains(correct) }
+}
+
+/// Ayette kelimeye dokunma sorusu: `targets` doğru kelimelerin sırası (0'dan). Doğru olunca hedef sınıf renkli gösterilir.
+struct LearnTapInVerseStep: Equatable, Sendable {
+  var id: String
+  var prompt: String
+  var verse: LearnVerse
+  var targets: Set<Int>
+
+  var isValid: Bool { !targets.isEmpty && targets.allSatisfy { verse.words.indices.contains($0) } }
+}
+
+/// Kaydet ve karşılaştır: Arapça metin, kâri sesi, kullanıcının kısa kaydı. Değerlendirme yok, skora girmez.
+struct LearnListenRepeatStep: Equatable, Sendable {
+  var id: String
+  var prompt: String
+  var arabic: String
+  var audio: LearnAudio?
+  var verse: LearnVerse? = nil
+}
+
+/// Sonraki fazlar için ayrılmış adım türü (ekranı yok; motor bunu atlar).
+struct LearnReciteStep: Equatable, Sendable {
+  var id: String
+  var prompt: String
+  var surah: Int
+  var ayah: Int
+}
+
+enum LearnStep: Equatable, Identifiable, Sendable {
+  case info(LearnInfoStep)
+  case choice(LearnChoiceStep)
+  case tapInVerse(LearnTapInVerseStep)
+  case listenRepeat(LearnListenRepeatStep)
+  case recite(LearnReciteStep)
+
+  var id: String {
+    switch self {
+    case .info(let s): s.id
+    case .choice(let s): s.id
+    case .tapInVerse(let s): s.id
+    case .listenRepeat(let s): s.id
+    case .recite(let s): s.id
+    }
+  }
+
+  /// Bu fazda ekranı olan türler. Diğerleri oturumda atlanır.
+  var isPlayable: Bool {
+    switch self {
+    case .info, .listenRepeat: true
+    case .choice(let s): s.isValid
+    case .tapInVerse(let s): s.isValid
+    case .recite: false
+    }
+  }
+
+  /// Skora giren (ilk denemede doğru sayılan) adım.
+  var isScored: Bool {
+    switch self {
+    case .choice(let s): s.isValid
+    case .tapInVerse(let s): s.isValid
+    default: false
+    }
+  }
+
+  var isQuestion: Bool { isScored }
+}
+
+/// Bölüm sağlayıcısının ürettiği ders: sıralı adımlar.
+struct LearnLesson: Identifiable, Equatable, Sendable {
+  var id: String
+  var section: LearnSection
+  var title: String
+  var steps: [LearnStep]
+  /// Geçilince tekrar destesine eklenecek kart kimlikleri.
+  var reviewCardIDs: [String] = []
+  /// Yalnız debug örnek dersi ilerlemeye yazılmaz.
+  var recordsProgress = true
+}
+
+// MARK: - Ders kuralları
+
+enum LearnLessonRules {
+  /// Geçme ölçütü: ilk denemede doğru oranı.
+  static let passThreshold = 0.8
+
+  static func passed(correct: Int, total: Int) -> Bool {
+    total == 0 || Double(correct) / Double(total) >= passThreshold - 1e-9
+  }
+
+  /// Bölümde sıradaki ders ancak öncekinin geçilmesiyle açılır; ilk ders hep açık.
+  static func isUnlocked(_ lessonID: String, order: [String], status: (String) -> LearnLessonStatus) -> Bool {
+    guard let index = order.firstIndex(of: lessonID) else { return false }
+    return index == 0 || status(order[index - 1]) == .passed
+  }
+}
+
+struct LearnLessonResult: Equatable, Sendable {
+  var correct: Int
+  var total: Int
+  var duration: TimeInterval
+  var ratio: Double { total == 0 ? 1 : Double(correct) / Double(total) }
+  var passed: Bool { LearnLessonRules.passed(correct: correct, total: total) }
+}
+
+/// Dersin ilerleme durumu: yanlış yapılan soru dersin sonuna bir kez daha eklenir; ilk denemeden doğru sayılır.
+@MainActor
+@Observable
+final class LearnLessonSession {
+  let lesson: LearnLesson
+  private(set) var queue: [LearnStep]
+  private(set) var index = 0
+  /// Geçerli soruda seçilen seçenek (cevaplanana kadar nil).
+  private(set) var selected: Int?
+  private(set) var firstTry: [String: Bool] = [:]
+  @ObservationIgnored private var requeued = Set<String>()
+  @ObservationIgnored private let now: () -> Date
+  @ObservationIgnored private let startedAt: Date
+  private(set) var finishedAt: Date?
+
+  init(lesson: LearnLesson, now: @escaping () -> Date = Date.init) {
+    self.lesson = lesson
+    self.now = now
+    startedAt = now()
+    queue = lesson.steps.filter(\.isPlayable)
+  }
+
+  var current: LearnStep? { queue.indices.contains(index) ? queue[index] : nil }
+  var isFinished: Bool { index >= queue.count }
+  /// Özgün sorular (tekrar eklenenler sayılmaz).
+  var total: Int { lesson.steps.filter(\.isScored).count }
+  var correct: Int { firstTry.values.filter { $0 }.count }
+  /// 0...1, çubuk için. Sona eklenen tekrar soruları payda büyütür.
+  var progress: Double { queue.isEmpty ? 1 : min(1, Double(index) / Double(queue.count)) }
+
+  var canContinue: Bool {
+    guard let current else { return false }
+    if current.isScored { return selected != nil }
+    return true
+  }
+
+  /// Seçeneği (ya da dokunulan kelimenin sırasını) işaretler; doğruysa true. Cevaplanmış soruya tekrar cevap verilmez.
+  @discardableResult
+  func answer(_ option: Int) -> Bool {
+    guard selected == nil, let step = current else { return false }
+    let right: Bool
+    switch step {
+    case .choice(let choice):
+      guard choice.options.indices.contains(option) else { return false }
+      right = option == choice.correct
+    case .tapInVerse(let tap):
+      guard tap.verse.words.indices.contains(option) else { return false }
+      right = tap.targets.contains(option)
+    default: return false
+    }
+    selected = option
+    if firstTry[step.id] == nil { firstTry[step.id] = right }
+    if !right, requeued.insert(step.id).inserted { queue.append(step) }
+    return right
+  }
+
+  /// Geçerli sorunun doğru cevabı seçildi mi (alt çubuk iletisi için).
+  var answeredRight: Bool? {
+    guard let selected, let step = current else { return nil }
+    switch step {
+    case .choice(let choice): return selected == choice.correct
+    case .tapInVerse(let tap): return tap.targets.contains(selected)
+    default: return nil
+    }
+  }
+
+  func advance() {
+    guard canContinue else { return }
+    selected = nil
+    index += 1
+    if isFinished, finishedAt == nil { finishedAt = now() }
+  }
+
+  var result: LearnLessonResult {
+    LearnLessonResult(correct: correct, total: total, duration: (finishedAt ?? now()).timeIntervalSince(startedAt))
+  }
+}

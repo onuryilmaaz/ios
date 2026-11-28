@@ -3,7 +3,7 @@ import Foundation
 /// `salah://` derin bağlantıları (widget'lar ve bildirimler). RN: App.tsx `handleUrl`.
 ///   home | prayer → Ana sayfa, qibla, alarms, hutbe → ana sayfa yığını,
 ///   zikirler[/sabah|/aksam] → sabah ve akşam zikirleri, gunun-okumasi → Günün okuması,
-///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n> → Kur'an'da sure.
+///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n> → Kur'an'da sure, ogren[/<bölüm>] → Kur'an Öğren.
 ///   paywall: premium kapalıyken erişim zaten açık, yok sayılır.
 @Observable
 final class AppLinks {
@@ -23,6 +23,8 @@ final class AppLinks {
     case hifz
     /// Kur'an sekmesinde sure (`sure/18`).
     case surah(Int)
+    /// Kur'an sekmesinde Kur'an Öğren (`ogren`, `ogren/<elifba|tecvid|kelimeler|dinlet>`).
+    case learn(LearnSection?)
   }
 
   static func target(for url: URL) -> Target? {
@@ -44,6 +46,7 @@ final class AppLinks {
     case "defter": return .home(.duaJournal)
     case "yil": return .home(.yearSummary)
     case "ezber": return .hifz
+    case "ogren": return .learn(parts.dropFirst().first.flatMap { LearnSection(link: $0) })
     case "sure":
       guard let id = parts.dropFirst().first.flatMap(Int.init), (1...114).contains(id) else { return nil }
       return .surah(id)

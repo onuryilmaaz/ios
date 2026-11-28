@@ -12,6 +12,17 @@ enum QuranRoute: Hashable {
   case story(String)
   case dailyReading
   case ezkar
+  case learn
+  case learnSection(LearnSection)
+  case learnLesson(LearnSection, String)
+  case learnOnboarding
+  case learnReview
+  case learnCredits
+  case learnRecite(TopicRef)
+  #if DEBUG
+  case learnDemo
+  case learnReciteBench
+  #endif
 }
 @Observable
 final class QuranNavigation {
@@ -105,9 +116,20 @@ struct SurahBrowserView: View {
         case .story(let id): ModuleGated("stories") { StoryDetailView(storyID: id) }
         case .dailyReading: ModuleGated("daily_reading") { DailyReadingView() }
         case .ezkar: ModuleGated("ezkar") { EzkarView() }
+        case .learn: LearnGate { LearnHubView() }
+        case .learnSection(let section): LearnGate(section) { LearnSectionView(section: section) }
+        case .learnLesson(let section, let id): LearnGate(section) { LearnLessonLoaderView(section: section, lessonID: id) }
+        case .learnOnboarding: LearnGate { LearnOnboardingView() }
+        case .learnReview: LearnGate { LearnReviewSessionView() }
+        case .learnCredits: LearnGate { LearnCreditsView() }
+        case .learnRecite(let ref): LearnGate(.recite) { ReciteReadingView(target: ref) }
+        #if DEBUG
+        case .learnDemo: LearnGate { LearnDemoView() }
+        case .learnReciteBench: LearnGate(.recite) { LearnReciteBenchView() }
+        #endif
         }
       }
-      .task { await load(); openDebug(); openDebugTopics(); openDebugB(); openDebugC() }
+      .task { await load(); openDebug(); openDebugTopics(); openDebugB(); openDebugC(); openDebugLearn() }
       .sheet(isPresented: $downloadsOpen) {
         QuranDownloadsView().environment(\.tokens, tokens).presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
       }
@@ -142,6 +164,9 @@ struct SurahBrowserView: View {
       ] as [(String, QuranDiscoverRow.Item)]).filter { AppControlStore.shared.isOn($0.0) }.map(\.1)
       if !discover.isEmpty {
         QuranDiscoverRow(items: discover) { nav.path.append($0) }
+      }
+      if AppControlStore.shared.isOn("learn") {
+        LearnEntryCard { nav.path.append(.learn) }
       }
       Button {
         Haptics.impact(.light)
@@ -190,6 +215,31 @@ struct SurahBrowserView: View {
     if ["detail", "flow", "verse", "share"].contains(mode) { nav.path = [.surah(1, nil)] }
     if mode == "mushaf" || mode == "mushafLive" || mode == "fold" { nav.mushaf = .init(id: DebugLaunch.mushafPage ?? 1) }
     if mode == "hifz" { nav.path = [.hifz] }
+  }
+  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
+  private func openDebugLearn() {
+    guard !debugOpened, let mode = DebugLaunch.learn else { return }
+    debugOpened = true
+    switch mode {
+    case "learn-onboarding": nav.path = [.learn, .learnOnboarding]
+    #if DEBUG
+    case "learn-demo": nav.path = [.learn, .learnDemo]
+    #endif
+    case "learn-credits": nav.path = [.learn, .learnCredits]
+    case "learn-tajweed": nav.path = [.learn, .learnSection(.tajweed)]
+    case "learn-tajweed-lesson":
+      // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnTajweedProvider.sortedLessons.first?.id { nav.path = [.learn, .learnSection(.tajweed), .learnLesson(.tajweed, id)] }
+    case "learn-recite": nav.path = [.learn, .learnSection(.recite)]
+    case "learn-recite-verse": nav.path = [.learn, .learnSection(.recite), .learnRecite(TopicRef(s: 1, a: 1))]
+    #if DEBUG
+    case "learn-recite-bench": nav.path = [.learn, .learnSection(.recite), .learnReciteBench]
+    #endif
+    case "learn-words": nav.path = [.learn, .learnSection(.words)]
+    case "learn-words-lesson":
+      if let id = LearnWordsPlan.order.first { nav.path = [.learn, .learnSection(.words), .learnLesson(.words, id)] }
+    default: nav.path = [.learn]
+    }
   }
   /// -SalahDebugTopics grid|detail|saved (Debug): Konular ekranını doğrudan açar.
   private func openDebugTopics() {

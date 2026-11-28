@@ -105,6 +105,18 @@ extension SettingsView {
       }
       .id("ezkar")
     }
+    if AppControlStore.shared.isOn("learn") {
+      SectionLabel(t("learn.settingsSection")).padding(.leading, 10.5)
+      group {
+        row("bulb-outline", t("learn.settingsReminder"), sub: t("learn.settingsReminderSub"), last: !prefs.learn.enabled, toggle: reminderBinding(\.learn.enabled))
+        if prefs.learn.enabled {
+          LearnReminderTimeRow(time: Binding(get: { LearnReminderTime.date(NotificationStore.shared.preferences.learn) }, set: { time in
+            NotificationStore.shared.update { $0.learn = LearnReminderTime.reminder(enabled: $0.learn.enabled, time: time) }
+          }))
+        }
+      }
+      .id("learn")
+    }
     SectionLabel(t("nafile.title")).padding(.leading, 10.5)
     group {
       row("calendar-outline", t("nafile.reminder"), sub: t("nafile.reminderSub"), last: !prefs.fasting, toggle: reminderBinding(\.fasting))

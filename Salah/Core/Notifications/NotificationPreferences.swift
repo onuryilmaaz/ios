@@ -39,6 +39,8 @@ struct NotificationPreferences: Equatable, Sendable {
   var fasting = false
   var fastingGroups = Set(FastingGroup.allCases)
   var fastingSuhoor = false
+  /// Kur'an Öğren günlük hatırlatması (`@salah_learn_reminder_v1`).
+  var learn = LearnReminder()
   var muteUntil: Date?
 
   static func read(now: Date = Date(), get: (String) -> String? = { LocalStore.string($0) }) -> Self {
@@ -58,6 +60,7 @@ struct NotificationPreferences: Equatable, Sendable {
     value.fasting = get("NAFILE_FAST_REMINDER_ENABLED") == "true"
     if let groups = decode([String].self, get("NAFILE_FAST_GROUPS")) { value.fastingGroups = Set(groups.compactMap(FastingGroup.init(rawValue:))) }
     value.fastingSuhoor = get("NAFILE_FAST_SUHOOR_ENABLED") == "true"
+    if let reminder = decode(LearnReminder.self, get(LearnReminder.key)), (0...23).contains(reminder.hour), (0...59).contains(reminder.minute) { value.learn = reminder }
     if let raw = get("NOTIFICATION_MUTE_UNTIL"), let ms = Double(raw), ms.isFinite {
       let date = Date(timeIntervalSince1970: ms / 1000)
       if date > now { value.muteUntil = date }

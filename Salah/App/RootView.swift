@@ -163,6 +163,9 @@ struct RootView: View {
     case .surah(let id):
       if tab != .quran { select(.quran) }
       QuranNavigation.shared.path = [.surah(id, nil)]
+    case .learn(let section):
+      if tab != .quran { select(.quran) }
+      QuranNavigation.shared.path = [.learn] + (section.map { [QuranRoute.learnSection($0)] } ?? [])
     }
   }
 
@@ -293,7 +296,7 @@ enum DebugLaunch {
   }
   /// Ağsız izole oturumda ekran görüntüsü için açık quran.com yedeğinin kullanılacağı debug açılışları.
   static var openQuranFallback: Bool {
-    topics != nil || wallpaper != nil || stories != nil || daily || UserDefaults.standard.string(forKey: "SalahDebugRoute")?.hasPrefix("zikirler") == true
+    topics != nil || wallpaper != nil || stories != nil || daily || learn == "learn-demo" || learn?.hasPrefix("learn-tajweed") == true || learn?.hasPrefix("learn-words") == true || learn?.hasPrefix("learn-recite") == true || UserDefaults.standard.string(forKey: "SalahDebugRoute")?.hasPrefix("zikirler") == true
   }
   /// -SalahDebugStories list|detail [-SalahDebugStory yusuf] [-SalahDebugStorySection 2]: Kıssalar (Kur'an sekmesi).
   static var stories: String? {
@@ -409,8 +412,19 @@ enum DebugLaunch {
     #endif
   }
 
+  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits: Kur'an sekmesinde Kur'an Öğren ekranları.
+  static var learn: String? {
+    #if DEBUG
+      guard let value = UserDefaults.standard.string(forKey: "SalahDebugRoute"), value == "learn" || value.hasPrefix("learn-") else { return nil }
+      return value
+    #else
+      return nil
+    #endif
+  }
+
   static var tab: RootView.Tab? {
     #if DEBUG
+      if learn != nil { return .quran }
       switch UserDefaults.standard.string(forKey: "SalahDebugTab") {
       case "quran": return .quran
       case "tracker": return .tracker

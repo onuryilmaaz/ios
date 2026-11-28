@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Tanzil Quran Text",
+    "license": "CC BY 3.0",
+    "link": "https://tanzil.net",
+    "note": "Qur'an text (Uthmani) from Tanzil Project, https://tanzil.net. The text is used unmodified."
+  },
+  {
+    "name": "cpfair/quran-tajweed",
+    "license": "CC BY 4.0",
+    "link": "https://github.com/cpfair/quran-tajweed",
+    "note": "Tajweed annotations for the Qur'an (Hafs). Used to choose example verses for each rule; the rule explanations are our own."
+  },
+  {
+    "name": "CAMeL-Lab MAQAM Quranic Corpus",
+    "license": "CC BY 4.0 (data), MIT (code)",
+    "link": "https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus",
+    "note": "Changes made: selected fields (lemma, root, word position) and a word-frequency count were derived from the corpus."
+  },
+  {
+    "name": "Quran Foundation",
+    "license": "Quran.com API terms",
+    "link": "https://quran.com",
+    "note": "Quran data provided by Quran Foundation. Word-by-word meanings and tajweed color classes are read from the Quran.com API."
+  }
+]

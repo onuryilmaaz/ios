@@ -76,6 +76,8 @@
 	<string>Kıble yönünü kamera görüntüsü üzerinde gösterebilmek için kamera kullanılır.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Namaz vakitlerini ve kıble yönünü gösterebilmek için konumunuz kullanılır.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Okuyuşunu kaydedip kendin dinleyebilmen için mikrofon kullanılır. Kayıt cihazından çıkmaz.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Duvar kağıdı ve kartları fotoğraflarınıza kaydedebilmek için fotoğraf arşivine ekleme izni gerekir.</string>
 	<key>NSSupportsLiveActivities</key>

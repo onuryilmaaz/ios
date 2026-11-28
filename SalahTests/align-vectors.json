@@ -1,0 +1,471 @@
+{
+ "doc": "Girdi: expected/recognized ham metin, threshold_milli (250 = 0.25). Çıktı: expected_normalized, recognized_normalized, statuses (beklenen kelime sırasıyla correct|close|different|skipped), extras. Bkz. align.py başlığı: tamsayı aritmetiği, geri izleme önceliği ikame>silme>ekleme.",
+ "cases": [
+  {
+   "name": "tam_eslesme_harekeli_harekesiz",
+   "expected": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+   "recognized": "قل هو الله احد",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "قل",
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "recognized_normalized": [
+    "قل",
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "harekeli_tanima",
+   "expected": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+   "recognized": "الحَمدُ للهِ ربِّ العالمين",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "recognized_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "ortadan_atlanan",
+   "expected": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+   "recognized": "بسم الرحمن الرحيم",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "بسم",
+    "الله",
+    "الرحمن",
+    "الرحيم"
+   ],
+   "recognized_normalized": [
+    "بسم",
+    "الرحمن",
+    "الرحيم"
+   ],
+   "statuses": [
+    "correct",
+    "skipped",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "ilk_atlanan",
+   "expected": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+   "recognized": "هو الله احد",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "قل",
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "recognized_normalized": [
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "statuses": [
+    "skipped",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "son_atlanan",
+   "expected": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+   "recognized": "قل هو الله",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "قل",
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "recognized_normalized": [
+    "قل",
+    "هو",
+    "الله"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "skipped"
+   ],
+   "extras": []
+  },
+  {
+   "name": "sonda_fazla",
+   "expected": "اهدنا الصراط المستقيم",
+   "recognized": "اهدنا الصراط المستقيم امين",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "اهدنا",
+    "الصراط",
+    "المستقيم"
+   ],
+   "recognized_normalized": [
+    "اهدنا",
+    "الصراط",
+    "المستقيم",
+    "امين"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": [
+    "امين"
+   ]
+  },
+  {
+   "name": "basta_fazla",
+   "expected": "الحمد لله رب العالمين",
+   "recognized": "بسم الحمد لله رب العالمين",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "recognized_normalized": [
+    "بسم",
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": [
+    "بسم"
+   ]
+  },
+  {
+   "name": "yakin_kelime",
+   "expected": "الحمد لله رب العالمين",
+   "recognized": "الحمد لله رب العالمون",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "recognized_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمون"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "close"
+   ],
+   "extras": []
+  },
+  {
+   "name": "yakin_kelime_siki_esik",
+   "expected": "الحمد لله رب العالمين",
+   "recognized": "الحمد لله رب العالمون",
+   "threshold_milli": 100,
+   "expected_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "recognized_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمون"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "different"
+   ],
+   "extras": []
+  },
+  {
+   "name": "farkli_kelime",
+   "expected": "الحمد لله رب العالمين",
+   "recognized": "الحمد لله رب الناس",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "العالمين"
+   ],
+   "recognized_normalized": [
+    "الحمد",
+    "لله",
+    "رب",
+    "الناس"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct",
+    "different"
+   ],
+   "extras": []
+  },
+  {
+   "name": "hemze_cesitleri",
+   "expected": "أَعُوذُ إِيَّاكَ آمَنَ",
+   "recognized": "اعوذ اياك امن",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "اعوذ",
+    "اياك",
+    "امن"
+   ],
+   "recognized_normalized": [
+    "اعوذ",
+    "اياك",
+    "امن"
+   ],
+   "statuses": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "te_merbuta",
+   "expected": "الرَّحْمَةُ",
+   "recognized": "الرحمه",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الرحمه"
+   ],
+   "recognized_normalized": [
+    "الرحمه"
+   ],
+   "statuses": [
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "elif_maksura",
+   "expected": "هُدًى لِلْمُتَّقِينَ",
+   "recognized": "هدي للمتقين",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "هدي",
+    "للمتقين"
+   ],
+   "recognized_normalized": [
+    "هدي",
+    "للمتقين"
+   ],
+   "statuses": [
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "tatweel_ve_elif_vasla",
+   "expected": "ٱلْحَمْـدُ ٱللَّهِ",
+   "recognized": "الحمد الله",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الحمد",
+    "الله"
+   ],
+   "recognized_normalized": [
+    "الحمد",
+    "الله"
+   ],
+   "statuses": [
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "bos_tanima",
+   "expected": "قل هو الله احد",
+   "recognized": "",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "قل",
+    "هو",
+    "الله",
+    "احد"
+   ],
+   "recognized_normalized": [],
+   "statuses": [
+    "skipped",
+    "skipped",
+    "skipped",
+    "skipped"
+   ],
+   "extras": []
+  },
+  {
+   "name": "bos_beklenen",
+   "expected": "",
+   "recognized": "قل هو",
+   "threshold_milli": 250,
+   "expected_normalized": [],
+   "recognized_normalized": [
+    "قل",
+    "هو"
+   ],
+   "statuses": [],
+   "extras": [
+    "قل",
+    "هو"
+   ]
+  },
+  {
+   "name": "iki_ardisik_atlanan",
+   "expected": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ",
+   "recognized": "الله الا هو",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الله",
+    "لا",
+    "اله",
+    "الا",
+    "هو"
+   ],
+   "recognized_normalized": [
+    "الله",
+    "الا",
+    "هو"
+   ],
+   "statuses": [
+    "correct",
+    "skipped",
+    "skipped",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "kisa_kelime_esigi",
+   "expected": "مِنْ ذَا الَّذِي",
+   "recognized": "منه ذا الذي",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "من",
+    "ذا",
+    "الذي"
+   ],
+   "recognized_normalized": [
+    "منه",
+    "ذا",
+    "الذي"
+   ],
+   "statuses": [
+    "different",
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "hemze_ve_waw_ya_uzerinde",
+   "expected": "مُؤْمِنِينَ سُئِلَ",
+   "recognized": "مءمنين سءل",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "مءمنين",
+    "سءل"
+   ],
+   "recognized_normalized": [
+    "مءمنين",
+    "سءل"
+   ],
+   "statuses": [
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "uthmani_ozel_karakterler",
+   "expected": "ٱلرَّحْمَٰنِ لَهُۥ ۖ ۞ ١",
+   "recognized": "الرحمن له",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "الرحمن",
+    "له"
+   ],
+   "recognized_normalized": [
+    "الرحمن",
+    "له"
+   ],
+   "statuses": [
+    "correct",
+    "correct"
+   ],
+   "extras": []
+  },
+  {
+   "name": "bitisik_yazilan_kelimeler",
+   "expected": "يَا أَيُّهَا",
+   "recognized": "ياايها",
+   "threshold_milli": 250,
+   "expected_normalized": [
+    "يا",
+    "ايها"
+   ],
+   "recognized_normalized": [
+    "ياايها"
+   ],
+   "statuses": [
+    "skipped",
+    "different"
+   ],
+   "extras": []
+  }
+ ]
+}

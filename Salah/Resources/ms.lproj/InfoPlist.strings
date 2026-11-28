@@ -3,3 +3,4 @@
 "NSAlarmKitUsageDescription" = "Akses penggera membolehkan penggera solat, tahajud dan sahur berbunyi walaupun dalam mod senyap.";
 "NSCameraUsageDescription" = "Kamera digunakan untuk memaparkan arah kiblat pada paparan kamera.";
 "NSPhotoLibraryAddUsageDescription" = "Kebenaran menambah ke pustaka foto diperlukan untuk menyimpan kertas dinding dan kad ke Foto.";
+"NSMicrophoneUsageDescription" = "Mikrofon digunakan supaya anda boleh merakam bacaan anda dan mendengarnya. Rakaman tidak pernah keluar daripada peranti anda.";

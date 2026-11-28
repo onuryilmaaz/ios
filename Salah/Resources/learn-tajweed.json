@@ -1,0 +1,1733 @@
+{
+ "version": 1,
+ "languages": [
+  "tr",
+  "en",
+  "ar",
+  "de",
+  "fr",
+  "id",
+  "ur",
+  "ru",
+  "es",
+  "it",
+  "ms",
+  "bn",
+  "hi",
+  "th"
+ ],
+ "note": "Örnekler cpfair/quran-tajweed (CC BY 4.0) kural verisinden; izhar, lâm-ı kameriyye ve Lafzatullah kalın/ince örnekleri Tanzil harekeli metninden türetildi (cpfair/quran.com'da ayrı sınıf yok). Metinler hoca kontrolü bekler.",
+ "colorClassMap": {
+  "madd_2": "madda_normal",
+  "ghunnah": "ghunnah",
+  "idghaam_ghunnah": "idgham_ghunnah",
+  "idghaam_no_ghunnah": "idgham_wo_ghunnah",
+  "iqlab": "iqlab",
+  "ikhfa": "ikhafa",
+  "ikhfa_shafawi": "ikhafa_shafawi",
+  "idghaam_shafawi": "idgham_shafawi",
+  "qalqalah": "qalaqah",
+  "madd_muttasil": "madda_obligatory",
+  "madd_munfasil": "madda_obligatory",
+  "madd_6": "madda_necessary",
+  "madd_246": "madda_permissible",
+  "lam_shamsiyyah": "laam_shamsiyah",
+  "hamzat_wasl": "ham_wasl",
+  "silent": "slnt"
+ },
+ "rules": {
+  "tafkhim_letters": {
+   "termAr": "حروف الاستعلاء",
+   "source": "derived",
+   "cpfairRule": null,
+   "quranComClass": null,
+   "letters": "خ ص ض غ ط ق ظ",
+   "name": {
+    "tr": "Harflerin kalınlığı (tefhim)",
+    "en": "Heavy letters (tafkhim)",
+    "ar": "حروف الاستعلاء",
+    "de": "Schwere Buchstaben (Tafchim)",
+    "fr": "Lettres emphatiques (tafkhim)",
+    "id": "Huruf tafkhim",
+    "ur": "تفخیم والے حروف",
+    "ru": "Твёрдые буквы (тафхим)",
+    "es": "Letras enfáticas (tafjim)",
+    "it": "Lettere enfatiche (tafkhim)",
+    "ms": "Huruf tafkhim",
+    "bn": "মোটা হরফ (তাফখীম)",
+    "hi": "मोटे हुरूफ़ (तफ़ख़ीम)",
+    "th": "อักษรหนัก (ตัฟคีม)"
+   },
+   "text": {
+    "tr": "خ ص ض غ ط ق ظ harfleri (hurûf-ı müstaliye) kalın (tefhim) okunur; dilin arka kısmı yükselir. Diğer harfler çoğunlukla ince (tarkik) okunur.",
+    "en": "The letters خ ص ض غ ط ق ظ (isti'la) are read heavy (tafkhim), with the back of the tongue raised. Other letters are mostly read light (tarqiq).",
+    "ar": "حروف الاستعلاء (خ ص ض غ ط ق ظ) تُنطق مفخَّمة، ويرتفع مؤخر اللسان عند نطقها. وباقي الحروف مرققة في الغالب.",
+    "de": "Die Buchstaben خ ص ض غ ط ق ظ (isti'la) werden dunkel (tafkhim) gesprochen, der hintere Zungenteil hebt sich. Alle anderen Buchstaben werden meist hell (tarqiq) gesprochen.",
+    "fr": "Les lettres خ ص ض غ ط ق ظ (isti'la) se prononcent épaisses (tafkhim), l'arrière de la langue se soulève. Les autres lettres se prononcent le plus souvent minces (tarqiq).",
+    "id": "Huruf خ ص ض غ ط ق ظ (isti'la) dibaca tebal (tafkhim), pangkal lidah terangkat. Huruf lainnya umumnya dibaca tipis (tarqiq).",
+    "ur": "حروفِ استعلاء (خ ص ض غ ط ق ظ) پُر (تفخیم) پڑھے جاتے ہیں، زبان کا پچھلا حصہ اوپر اٹھتا ہے۔ باقی حروف عموماً باریک (ترقیق) پڑھے جاتے ہیں۔",
+    "ru": "Буквы خ ص ض غ ط ق ظ (истиля) читаются твёрдо (тафхим), задняя часть языка приподнимается. Остальные буквы обычно читаются мягко (таркик).",
+    "es": "Las letras خ ص ض غ ط ق ظ (isti'la) se pronuncian pesadas (tafkhim), con la parte trasera de la lengua elevada. Las demás letras suelen pronunciarse ligeras (tarqiq).",
+    "it": "Le lettere خ ص ض غ ط ق ظ (isti'la) si pronunciano piene (tafkhim), con la parte posteriore della lingua sollevata. Le altre lettere si pronunciano di solito leggere (tarqiq).",
+    "ms": "Huruf خ ص ض غ ط ق ظ (isti'la) dibaca tebal (tafkhim), pangkal lidah terangkat. Huruf lain biasanya dibaca nipis (tarqiq).",
+    "bn": "হুরুফে ইস্তিলা (خ ص ض غ ط ق ظ) মোটা (তাফখিম) করে পড়া হয়, জিহ্বার পেছনের অংশ ওপরে ওঠে। বাকি হরফ সাধারণত চিকন (তারকিক) করে পড়া হয়।",
+    "hi": "हुरूफ़े इस्तिला (خ ص ض غ ط ق ظ) मोटे (तफ़ख़ीम) पढ़े जाते हैं, जीभ का पिछला हिस्सा ऊपर उठता है। बाकी हरफ़ आम तौर पर पतले (तरक़ीक़) पढ़े जाते हैं।",
+    "th": "อักษร خ ص ض غ ط ق ظ (อิสติอ์ลาอ์) อ่านเสียงหนา (ตัฟคีม) โดยโคนลิ้นยกขึ้น ส่วนอักษรอื่นส่วนใหญ่อ่านเสียงบาง (ตัรกีก)"
+   }
+  },
+  "lafzatullah": {
+   "termAr": "لفظ الجلالة",
+   "source": "derived",
+   "cpfairRule": null,
+   "quranComClass": null,
+   "letters": null,
+   "name": {
+    "tr": "Lafzatullah",
+    "en": "Lafz al-Jalalah",
+    "ar": "لفظ الجلالة",
+    "de": "Lafz al-Dschalala",
+    "fr": "Lafz al-Jalala",
+    "id": "Lafzul Jalalah",
+    "ur": "لفظ الجلالہ",
+    "ru": "Лафз аль-Джаляля",
+    "es": "Lafz al-Yalala",
+    "it": "Lafz al-Jalala",
+    "ms": "Lafzul Jalalah",
+    "bn": "লফজুল জালালাহ",
+    "hi": "लफ़्ज़ुल जलाला",
+    "th": "ลัฟซุลญะลาละฮ์"
+   },
+   "text": {
+    "tr": "Lafzatullah'taki (ٱللَّه) lâm, kendinden önceki harf üstün ya da ötre ise kalın, esre ise ince okunur. Okumaya Allah lafzıyla başlanırsa kalın okunur.",
+    "en": "The lam in Allah (ٱللَّه) is read heavy after a fatha or damma and light after a kasra. At the start of a recitation it is read heavy.",
+    "ar": "تُفخَّم اللام في لفظ الجلالة (ٱللَّه) بعد الفتح أو الضم، وتُرقَّق بعد الكسر. وتُفخَّم عند الابتداء بها.",
+    "de": "Das Lam in Allah (ٱللَّه) wird nach Fatha oder Damma dunkel, nach Kasra hell gesprochen. Am Anfang einer Rezitation wird es dunkel gesprochen.",
+    "fr": "Le lam de Allah (ٱللَّه) se prononce épais après une fatha ou une damma, et mince après une kasra. Au début de la récitation, il est épais.",
+    "id": "Lam pada lafaz Allah (ٱللَّه) dibaca tebal setelah fathah atau dhammah, dan tipis setelah kasrah. Di awal bacaan dibaca tebal.",
+    "ur": "لفظِ اللہ (ٱللَّه) کا لام زبر یا پیش کے بعد پُر اور زیر کے بعد باریک پڑھا جاتا ہے۔ تلاوت کی ابتدا میں پُر پڑھا جاتا ہے۔",
+    "ru": "Лям в слове Аллах (ٱللَّه) читается твёрдо после фатхи или даммы и мягко после кясры. В начале чтения он твёрдый.",
+    "es": "La lam de Allah (ٱللَّه) se pronuncia pesada tras fatha o damma, y ligera tras kasra. Al comenzar la recitación es pesada.",
+    "it": "La lam di Allah (ٱللَّه) si pronuncia piena dopo fatha o damma e leggera dopo kasra. All'inizio della recitazione è piena.",
+    "ms": "Lam pada lafaz Allah (ٱللَّه) dibaca tebal selepas baris atas atau baris depan, dan nipis selepas baris bawah. Di awal bacaan dibaca tebal.",
+    "bn": "আল্লাহ (ٱللَّه) শব্দের লাম যবর বা পেশের পরে মোটা এবং যেরের পরে চিকন পড়া হয়। তিলাওয়াতের শুরুতে মোটা পড়া হয়।",
+    "hi": "अल्लाह (ٱللَّه) शब्द का लाम ज़बर या पेश के बाद मोटा और ज़ेर के बाद पतला पढ़ा जाता है। पढ़ना शुरू करते समय मोटा पढ़ा जाता है।",
+    "th": "ลามในคำว่าอัลลอฮ์ (ٱللَّه) อ่านหนาเมื่ออยู่หลังฟัตหะฮ์หรือเฎาะมมะฮ์ และอ่านบางเมื่ออยู่หลังกัสเราะฮ์ เมื่อเริ่มอ่านด้วยคำนี้ให้อ่านหนา"
+   }
+  },
+  "madd_tabii": {
+   "termAr": "المد الطبيعي",
+   "source": "cpfair",
+   "cpfairRule": "madd_2",
+   "quranComClass": "madda_normal",
+   "letters": null,
+   "name": {
+    "tr": "Med-i tabii",
+    "en": "Natural madd",
+    "ar": "المد الطبيعي",
+    "de": "Natürliches Madd",
+    "fr": "Madd naturel",
+    "id": "Mad thabi'i",
+    "ur": "مد طبعی",
+    "ru": "Естественный мадд",
+    "es": "Madd natural",
+    "it": "Madd naturale",
+    "ms": "Mad asli",
+    "bn": "মদ্দে তবয়ী",
+    "hi": "मद्द-ए-तबई",
+    "th": "มัดฏอบีอีย์"
+   },
+   "text": {
+    "tr": "Med harfi (üstünden sonra elif, ötreden sonra sâkin vâv, esreden sonra sâkin yâ) kendinden sonra hemze ya da sükûn gelmezse 2 hareke uzatılır. Buna med-i tabii denir.",
+    "en": "A madd letter (alif after fatha, sakin waw after damma, sakin ya after kasra) is held for 2 counts when no hamza or sukun follows it. This is the natural madd (madd tabi'i).",
+    "ar": "حرف المد (الألف بعد الفتحة، والواو الساكنة بعد الضمة، والياء الساكنة بعد الكسرة) يُمدّ حركتين إذا لم يأتِ بعده همز ولا سكون. وهذا هو المد الطبيعي.",
+    "de": "Ein Dehnungsbuchstabe (Alif nach Fatha, ruhendes Waw nach Damma, ruhendes Ya nach Kasra) wird 2 Zählzeiten gedehnt, wenn kein Hamza und kein Sukun folgt. Das ist die natürliche Dehnung (Madd tabi'i).",
+    "fr": "Une lettre de prolongation (alif après fatha, waw sukun après damma, ya sukun après kasra) se prolonge de 2 temps quand elle n'est suivie ni d'une hamza ni d'un soukoun. C'est la prolongation naturelle (madd tabi'i).",
+    "id": "Huruf mad (alif setelah fathah, wawu mati setelah dhammah, ya mati setelah kasrah) dipanjangkan 2 harakat bila tidak diikuti hamzah atau sukun. Inilah mad thabi'i.",
+    "ur": "حرفِ مد (زبر کے بعد الف، پیش کے بعد ساکن واو، زیر کے بعد ساکن یا) کے بعد ہمزہ یا سکون نہ ہو تو دو حرکت کھینچا جاتا ہے۔ اسے مدِ طبعی کہتے ہیں۔",
+    "ru": "Буква протяжения (алиф после фатхи, сукунный вав после даммы, сукунный йа после кясры) тянется 2 счёта, если за ней нет хамзы или сукуна. Это естественное протяжение (мадд табии).",
+    "es": "Una letra de prolongación (alif tras fatha, waw con sukun tras damma, ya con sukun tras kasra) se alarga 2 tiempos cuando no la sigue hamza ni sukun. Es el madd natural (madd tabi'i).",
+    "it": "Una lettera di allungamento (alif dopo fatha, waw con sukun dopo damma, ya con sukun dopo kasra) si allunga di 2 tempi se non è seguita da hamza o sukun. È il madd naturale (madd tabi'i).",
+    "ms": "Huruf mad (alif selepas baris atas, wau mati selepas baris depan, ya mati selepas baris bawah) dipanjangkan 2 harakat jika tidak diikuti hamzah atau sukun. Inilah mad asli (mad tabi'i).",
+    "bn": "মাদের হরফ (যবরের পরে আলিফ, পেশের পরে সাকিন ওয়াও, যেরের পরে সাকিন ইয়া) এর পরে হামযা বা সুকুন না এলে দুই হারাকাত টানা হয়। একে মাদ্দে তাবীয়ী বলে।",
+    "hi": "मद के हरफ़ (ज़बर के बाद अलिफ़, पेश के बाद साकिन वाव, ज़ेर के बाद साकिन या) के बाद हमज़ा या सुकून न हो तो दो हरकत खींचा जाता है। इसे मद्दे तबई कहते हैं।",
+    "th": "อักษรมัด (อะลิฟหลังฟัตหะฮ์ วาวสุกูนหลังเฎาะมมะฮ์ ยาอ์สุกูนหลังกัสเราะฮ์) ถ้าไม่มีฮัมซะฮ์หรือสุกูนตามหลัง ให้ยาว 2 ฮะเราะกะฮ์ เรียกว่ามัดเฏาะบีอี"
+   }
+  },
+  "ghunnah": {
+   "termAr": "الغنة",
+   "source": "cpfair",
+   "cpfairRule": "ghunnah",
+   "quranComClass": "ghunnah",
+   "letters": null,
+   "name": {
+    "tr": "Gunne",
+    "en": "Ghunnah",
+    "ar": "الغنة",
+    "de": "Ghunna",
+    "fr": "Ghunna",
+    "id": "Ghunnah",
+    "ur": "غنہ",
+    "ru": "Гунна",
+    "es": "Ghunna",
+    "it": "Ghunna",
+    "ms": "Ghunnah",
+    "bn": "গুন্নাহ",
+    "hi": "ग़ुन्ना",
+    "th": "ฆุนนะฮ์"
+   },
+   "text": {
+    "tr": "Şeddeli nûn ve mîm (نّ، مّ) gunneli okunur; ses genizden gelir ve yaklaşık 2 hareke tutulur. Buna gunne denir.",
+    "en": "A noon or meem with shadda (نّ، مّ) is pronounced with ghunnah, a nasal sound held for about 2 counts. This is called ghunnah.",
+    "ar": "النون والميم المشددتان (نّ، مّ) تُنطقان بغنة مقدارها حركتان. وتُسمّى الغنة.",
+    "de": "Nun oder Mim mit Shadda (نّ، مّ) werden mit Ghunna gesprochen, einem Nasenklang von etwa 2 Zählzeiten. Das nennt man Ghunna.",
+    "fr": "Un noun ou un mim avec chadda (نّ، مّ) se prononce avec ghunna, un son nasal tenu environ 2 temps. C'est la ghunna.",
+    "id": "Nun atau mim bertasydid (نّ، مّ) dibaca dengan ghunnah, dengung yang ditahan sekitar 2 harakat. Inilah ghunnah.",
+    "ur": "تشدید والے نون اور میم (نّ، مّ) غنہ کے ساتھ پڑھے جاتے ہیں، آواز ناک سے تقریباً دو حرکت رکتی ہے۔ اسے غنہ کہتے ہیں۔",
+    "ru": "Нун или мим с шаддой (نّ، مّ) произносятся с гунной, носовым звуком около 2 счётов. Это называется гунна.",
+    "es": "Un nun o mim con shadda (نّ، مّ) se pronuncia con ghunna, un sonido nasal sostenido unos 2 tiempos. Se llama ghunna.",
+    "it": "Una nun o una mim con shadda (نّ، مّ) si pronuncia con ghunna, un suono nasale tenuto per circa 2 tempi. Si chiama ghunna.",
+    "ms": "Nun atau mim bertasydid (نّ، مّ) dibaca dengan ghunnah, dengung yang ditahan kira-kira 2 harakat. Inilah ghunnah.",
+    "bn": "তাশদীদযুক্ত নুন ও মীম (نّ، مّ) গুন্নাহর সাথে পড়া হয়, নাকের আওয়াজ প্রায় দুই হারাকাত ধরে রাখা হয়। একে গুন্নাহ বলে।",
+    "hi": "तशदीद वाले नून और मीम (نّ، مّ) ग़ुन्ना के साथ पढ़े जाते हैं, नाक की आवाज़ लगभग दो हरकत रोकी जाती है। इसे ग़ुन्ना कहते हैं।",
+    "th": "นูนหรือมีมที่มีชัดดะฮ์ (نّ، مّ) อ่านออกเสียงขึ้นจมูก (ฆุนนะฮ์) ประมาณ 2 ฮะเราะกะฮ์ เรียกว่าฆุนนะฮ์"
+   }
+  },
+  "izhar": {
+   "termAr": "الإظهار الحلقي",
+   "source": "derived",
+   "cpfairRule": null,
+   "quranComClass": null,
+   "letters": "ء ه ع ح غ خ",
+   "name": {
+    "tr": "İzhar",
+    "en": "Izhar",
+    "ar": "الإظهار الحلقي",
+    "de": "Izhar",
+    "fr": "Izhar",
+    "id": "Izhar",
+    "ur": "اظہار",
+    "ru": "Изхар",
+    "es": "Izhar",
+    "it": "Izhar",
+    "ms": "Izhar",
+    "bn": "ইযহার",
+    "hi": "इज़हार",
+    "th": "อิซฮาร"
+   },
+   "text": {
+    "tr": "Sâkin nûn ya da tenvinden sonra boğaz harflerinden biri (ء ه ع ح غ خ) gelirse nûn açık okunur; gunne yapılmaz, idgam olmaz. Buna izhar (izhar-ı halkî) denir.",
+    "en": "When a sakin noon or tanween is followed by a throat letter (ء ه ع ح غ خ), the noon is pronounced clearly, with no ghunnah and no merging. This is called izhar (halqi).",
+    "ar": "إذا جاء بعد النون الساكنة أو التنوين حرف من حروف الحلق (ء ه ع ح غ خ) نُطقت النون واضحة بلا غنة ولا إدغام. ويُسمّى الإظهار الحلقي.",
+    "de": "Folgt auf ein ruhendes Nun oder Tanwin ein Kehllaut (ء ه ع ح غ خ), wird das Nun deutlich gesprochen, ohne Ghunna und ohne Verschmelzung. Das heißt Izhar (halqi).",
+    "fr": "Quand un noun sukun ou un tanwin est suivi d'une lettre gutturale (ء ه ع ح غ خ), le noun se prononce clairement, sans ghunna ni fusion. C'est l'izhar (halqi).",
+    "id": "Bila nun mati atau tanwin bertemu huruf halq (ء ه ع ح غ خ), nun dibaca jelas tanpa dengung dan tanpa melebur. Inilah izhar (halqi).",
+    "ur": "ساکن نون یا تنوین کے بعد حلق کا حرف (ء ه ع ح غ خ) آئے تو نون صاف پڑھا جاتا ہے، نہ غنہ ہوتا ہے نہ ادغام۔ اسے اظہار (حلقی) کہتے ہیں۔",
+    "ru": "Если после сукунного нуна или танвина идёт гортанная буква (ء ه ع ح غ خ), нун произносится чётко, без гунны и слияния. Это изхар (хальки).",
+    "es": "Cuando un nun con sukun o un tanwin va seguido de una letra gutural (ء ه ع ح غ خ), el nun se pronuncia claro, sin ghunna ni fusión. Se llama izhar (halqi).",
+    "it": "Quando una nun con sukun o un tanwin è seguito da una lettera gutturale (ء ه ع ح غ خ), la nun si pronuncia chiaramente, senza ghunna né fusione. Si chiama izhar (halqi).",
+    "ms": "Apabila nun mati atau tanwin bertemu huruf halq (ء ه ع ح غ خ), nun dibaca jelas tanpa dengung dan tanpa melebur. Inilah izhar (halqi).",
+    "bn": "সাকিন নুন বা তানউইনের পরে কণ্ঠের হরফ (ء ه ع ح غ خ) এলে নুন স্পষ্ট পড়া হয়, গুন্নাহ ও ইদগাম হয় না। একে ইযহার (হালকী) বলে।",
+    "hi": "साकिन नून या तनवीन के बाद गले का हरफ़ (ء ه ع ح غ خ) आए तो नून साफ़ पढ़ा जाता है, न ग़ुन्ना होता है न इदग़ाम। इसे इज़हार (हल्क़ी) कहते हैं।",
+    "th": "เมื่อนูนสุกูนหรือตันวีนตามด้วยอักษรลำคอ (ء ه ع ح غ خ) ให้อ่านนูนชัดเจน ไม่มีฆุนนะฮ์และไม่กลืนเสียง เรียกว่าอิซฮาร (ฮัลกีย์)"
+   }
+  },
+  "idgham_ghunnah": {
+   "termAr": "الإدغام بغنة",
+   "source": "cpfair",
+   "cpfairRule": "idghaam_ghunnah",
+   "quranComClass": "idgham_ghunnah",
+   "letters": "ي ن م و",
+   "name": {
+    "tr": "İdgam-ı meal gunne",
+    "en": "Idgham with ghunnah",
+    "ar": "الإدغام بغنة",
+    "de": "Idgham mit Ghunna",
+    "fr": "Idgham avec ghunna",
+    "id": "Idgham bighunnah",
+    "ur": "ادغام با غنہ",
+    "ru": "Идгам с гунной",
+    "es": "Idgam con ghunna",
+    "it": "Idgham con ghunna",
+    "ms": "Idgham maal ghunnah",
+    "bn": "ইদগামে বাগুন্নাহ",
+    "hi": "इदग़ाम बा-ग़ुन्ना",
+    "th": "อิดฆอมมีฆุนนะฮ์"
+   },
+   "text": {
+    "tr": "Sâkin nûn ya da tenvinden sonra ي ن م و harflerinden biri gelirse nûn, o harfle gunneli olarak kaynaştırılır. Buna idgam-ı meal gunne denir.",
+    "en": "When a sakin noon or tanween is followed by one of ي ن م و, the noon merges into that letter with ghunnah. This is idgham with ghunnah.",
+    "ar": "إذا جاء بعد النون الساكنة أو التنوين أحد حروف (ي ن م و) أُدغمت النون فيه بغنة. ويُسمّى الإدغام بغنة.",
+    "de": "Folgt auf ein ruhendes Nun oder Tanwin einer der Buchstaben ي ن م و, verschmilzt das Nun mit Ghunna mit diesem Buchstaben. Das heißt Idgham mit Ghunna.",
+    "fr": "Quand un noun sukun ou un tanwin est suivi de l'une des lettres ي ن م و, le noun fusionne avec cette lettre avec ghunna. C'est l'idgham avec ghunna.",
+    "id": "Bila nun mati atau tanwin bertemu salah satu huruf ي ن م و, nun melebur ke huruf itu dengan dengung. Inilah idgham bighunnah.",
+    "ur": "ساکن نون یا تنوین کے بعد ي ن م و میں سے کوئی حرف آئے تو نون اس میں غنہ کے ساتھ مل جاتا ہے۔ اسے ادغام بغنہ کہتے ہیں۔",
+    "ru": "Если после сукунного нуна или танвина идёт одна из букв ي ن م و, нун сливается с этой буквой с гунной. Это идгам с гунной.",
+    "es": "Cuando un nun con sukun o un tanwin va seguido de una de las letras ي ن م و, el nun se fusiona con esa letra con ghunna. Es el idgham con ghunna.",
+    "it": "Quando una nun con sukun o un tanwin è seguito da una delle lettere ي ن م و, la nun si fonde con quella lettera con ghunna. È l'idgham con ghunna.",
+    "ms": "Apabila nun mati atau tanwin bertemu salah satu huruf ي ن م و, nun melebur ke dalam huruf itu dengan dengung. Inilah idgham bighunnah.",
+    "bn": "সাকিন নুন বা তানউইনের পরে ي ن م و হরফগুলোর একটি এলে নুন ওই হরফে গুন্নাহসহ মিশে যায়। একে ইদগাম বিগুন্নাহ বলে।",
+    "hi": "साकिन नून या तनवीन के बाद ي ن م و में से कोई हरफ़ आए तो नून उस हरफ़ में ग़ुन्ना के साथ मिल जाता है। इसे इदग़ाम बि-ग़ुन्ना कहते हैं।",
+    "th": "เมื่อนูนสุกูนหรือตันวีนตามด้วยอักษรตัวใดตัวหนึ่งใน ي ن م و ให้กลืนเสียงนูนเข้ากับอักษรนั้นพร้อมฆุนนะฮ์ เรียกว่าอิดฆอมบิฆุนนะฮ์"
+   }
+  },
+  "idgham_bila_ghunnah": {
+   "termAr": "الإدغام بلا غنة",
+   "source": "cpfair",
+   "cpfairRule": "idghaam_no_ghunnah",
+   "quranComClass": "idgham_wo_ghunnah",
+   "letters": "ل ر",
+   "name": {
+    "tr": "İdgam-ı bila gunne",
+    "en": "Idgham without ghunnah",
+    "ar": "الإدغام بلا غنة",
+    "de": "Idgham ohne Ghunna",
+    "fr": "Idgham sans ghunna",
+    "id": "Idgham bilaghunnah",
+    "ur": "ادغام بلا غنہ",
+    "ru": "Идгам без гунны",
+    "es": "Idgam sin ghunna",
+    "it": "Idgham senza ghunna",
+    "ms": "Idgham bila ghunnah",
+    "bn": "ইদগামে বিলাগুন্নাহ",
+    "hi": "इदग़ाम बिला-ग़ुन्ना",
+    "th": "อิดฆอมไม่มีฆุนนะฮ์"
+   },
+   "text": {
+    "tr": "Sâkin nûn ya da tenvinden sonra ل ر harflerinden biri gelirse nûn, o harfle gunnesiz kaynaştırılır. Buna idgam-ı bila gunne denir.",
+    "en": "When a sakin noon or tanween is followed by one of ل ر, the noon merges into that letter without ghunnah. This is idgham without ghunnah.",
+    "ar": "إذا جاء بعد النون الساكنة أو التنوين أحد حرفي (ل ر) أُدغمت النون فيه بلا غنة. ويُسمّى الإدغام بلا غنة.",
+    "de": "Folgt auf ein ruhendes Nun oder Tanwin einer der Buchstaben ل ر, verschmilzt das Nun ohne Ghunna mit diesem Buchstaben. Das heißt Idgham ohne Ghunna.",
+    "fr": "Quand un noun sukun ou un tanwin est suivi de l'une des lettres ل ر, le noun fusionne avec cette lettre sans ghunna. C'est l'idgham sans ghunna.",
+    "id": "Bila nun mati atau tanwin bertemu salah satu huruf ل ر, nun melebur ke huruf itu tanpa dengung. Inilah idgham bilaghunnah.",
+    "ur": "ساکن نون یا تنوین کے بعد ل ر میں سے کوئی حرف آئے تو نون اس میں بغیر غنہ کے مل جاتا ہے۔ اسے ادغام بلا غنہ کہتے ہیں۔",
+    "ru": "Если после сукунного нуна или танвина идёт одна из букв ل ر, нун сливается с этой буквой без гунны. Это идгам без гунны.",
+    "es": "Cuando un nun con sukun o un tanwin va seguido de una de las letras ل ر, el nun se fusiona con esa letra sin ghunna. Es el idgham sin ghunna.",
+    "it": "Quando una nun con sukun o un tanwin è seguito da una delle lettere ل ر, la nun si fonde con quella lettera senza ghunna. È l'idgham senza ghunna.",
+    "ms": "Apabila nun mati atau tanwin bertemu salah satu huruf ل ر, nun melebur ke dalam huruf itu tanpa dengung. Inilah idgham bilaghunnah.",
+    "bn": "সাকিন নুন বা তানউইনের পরে ل ر হরফগুলোর একটি এলে নুন ওই হরফে গুন্নাহ ছাড়া মিশে যায়। একে ইদগাম বিলা গুন্নাহ বলে।",
+    "hi": "साकिन नून या तनवीन के बाद ل ر में से कोई हरफ़ आए तो नून उस हरफ़ में बिना ग़ुन्ना के मिल जाता है। इसे इदग़ाम बिला ग़ुन्ना कहते हैं।",
+    "th": "เมื่อนูนสุกูนหรือตันวีนตามด้วยอักษรตัวใดตัวหนึ่งใน ل ر ให้กลืนเสียงนูนเข้ากับอักษรนั้นโดยไม่มีฆุนนะฮ์ เรียกว่าอิดฆอมบิลาฆุนนะฮ์"
+   }
+  },
+  "iqlab": {
+   "termAr": "الإقلاب",
+   "source": "cpfair",
+   "cpfairRule": "iqlab",
+   "quranComClass": "iqlab",
+   "letters": null,
+   "name": {
+    "tr": "İklab",
+    "en": "Iqlab",
+    "ar": "الإقلاب",
+    "de": "Iqlab",
+    "fr": "Iqlab",
+    "id": "Iqlab",
+    "ur": "اقلاب",
+    "ru": "Икляб",
+    "es": "Iqlab",
+    "it": "Iqlab",
+    "ms": "Iqlab",
+    "bn": "ইকলাব",
+    "hi": "इक़लाब",
+    "th": "อิกลาบ"
+   },
+   "text": {
+    "tr": "Sâkin nûn ya da tenvinden sonra ب gelirse nûn mîme çevrilir; dudaklar hafifçe kapatılıp gunneli okunur. Buna iklab denir.",
+    "en": "When a sakin noon or tanween is followed by ب, the noon changes into a meem and is pronounced with ghunnah, with the lips lightly closed. This is called iqlab.",
+    "ar": "إذا جاء بعد النون الساكنة أو التنوين حرف الباء (ب) قُلبت النون ميمًا وأُخفيت بغنة مع إطباق الشفتين برفق. ويُسمّى الإقلاب.",
+    "de": "Folgt auf ein ruhendes Nun oder Tanwin ein ب, wird das Nun zu Mim und mit Ghunna bei leicht geschlossenen Lippen gesprochen. Das heißt Iqlab.",
+    "fr": "Quand un noun sukun ou un tanwin est suivi de ب, le noun devient un mim, prononcé avec ghunna, lèvres légèrement fermées. C'est l'iqlab.",
+    "id": "Bila nun mati atau tanwin bertemu ب, nun berubah menjadi mim dan dibaca dengan dengung, bibir dikatupkan ringan. Inilah iqlab.",
+    "ur": "ساکن نون یا تنوین کے بعد ب آئے تو نون میم میں بدل جاتا ہے اور ہونٹ ہلکے بند کر کے غنہ کے ساتھ پڑھا جاتا ہے۔ اسے اقلاب کہتے ہیں۔",
+    "ru": "Если после сукунного нуна или танвина идёт ب, нун превращается в мим и произносится с гунной при слегка сомкнутых губах. Это икляб.",
+    "es": "Cuando un nun con sukun o un tanwin va seguido de ب, el nun se convierte en mim y se pronuncia con ghunna, con los labios apenas cerrados. Se llama iqlab.",
+    "it": "Quando una nun con sukun o un tanwin è seguito da ب, la nun diventa mim e si pronuncia con ghunna, con le labbra leggermente chiuse. Si chiama iqlab.",
+    "ms": "Apabila nun mati atau tanwin bertemu ب, nun bertukar menjadi mim dan dibaca dengan dengung, bibir dikatup perlahan. Inilah iqlab.",
+    "bn": "সাকিন নুন বা তানউইনের পরে ب এলে নুন মীমে বদলে যায় এবং ঠোঁট হালকা বন্ধ করে গুন্নাহসহ পড়া হয়। একে ইকলাব বলে।",
+    "hi": "साकिन नून या तनवीन के बाद ب आए तो नून मीम में बदल जाता है और होंठ हल्के बंद करके ग़ुन्ना के साथ पढ़ा जाता है। इसे इक़लाब कहते हैं।",
+    "th": "เมื่อนูนสุกูนหรือตันวีนตามด้วย ب ให้เปลี่ยนนูนเป็นมีม ปิดริมฝีปากเบา ๆ และอ่านพร้อมฆุนนะฮ์ เรียกว่าอิกลาบ"
+   }
+  },
+  "ikhfa": {
+   "termAr": "الإخفاء",
+   "source": "cpfair",
+   "cpfairRule": "ikhfa",
+   "quranComClass": "ikhafa",
+   "letters": "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",
+   "name": {
+    "tr": "İhfa",
+    "en": "Ikhfa",
+    "ar": "الإخفاء",
+    "de": "Ichfa",
+    "fr": "Ikhfa",
+    "id": "Ikhfa",
+    "ur": "اخفاء",
+    "ru": "Ихфа",
+    "es": "Ijfa",
+    "it": "Ikhfa",
+    "ms": "Ikhfa'",
+    "bn": "ইখফা",
+    "hi": "इख़फ़ा",
+    "th": "อิคฟาอ์"
+   },
+   "text": {
+    "tr": "Sâkin nûn ya da tenvinden sonra ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك harflerinden biri gelirse nûn, izhar ile idgam arası gizlenerek gunneli okunur. Buna ihfa denir.",
+    "en": "When a sakin noon or tanween is followed by one of ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, the noon is hidden, between izhar and idgham, with ghunnah. This is called ikhfa.",
+    "ar": "إذا جاء بعد النون الساكنة أو التنوين أحد حروف (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك) نُطقت النون بين الإظهار والإدغام بغنة. ويُسمّى الإخفاء.",
+    "de": "Folgt auf ein ruhendes Nun oder Tanwin einer der Buchstaben ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, wird das Nun verborgen, zwischen Izhar und Idgham, mit Ghunna. Das heißt Ikhfa.",
+    "fr": "Quand un noun sukun ou un tanwin est suivi de l'une des lettres ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, le noun est dissimulé, entre izhar et idgham, avec ghunna. C'est l'ikhfa.",
+    "id": "Bila nun mati atau tanwin bertemu salah satu huruf ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, nun disamarkan, antara izhar dan idgham, dengan dengung. Inilah ikhfa.",
+    "ur": "ساکن نون یا تنوین کے بعد ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك میں سے کوئی حرف آئے تو نون اظہار اور ادغام کے بیچ غنہ کے ساتھ چھپا کر پڑھا جاتا ہے۔ اسے اخفاء کہتے ہیں۔",
+    "ru": "Если после сукунного нуна или танвина идёт одна из букв ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, нун скрывается, между изхаром и идгамом, с гунной. Это ихфа.",
+    "es": "Cuando un nun con sukun o un tanwin va seguido de una de las letras ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, el nun se oculta, entre izhar e idgham, con ghunna. Se llama ikhfa.",
+    "it": "Quando una nun con sukun o un tanwin è seguito da una delle lettere ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, la nun si nasconde, tra izhar e idgham, con ghunna. Si chiama ikhfa.",
+    "ms": "Apabila nun mati atau tanwin bertemu salah satu huruf ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك, nun disamarkan, antara izhar dan idgham, dengan dengung. Inilah ikhfa.",
+    "bn": "সাকিন নুন বা তানউইনের পরে ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك হরফগুলোর একটি এলে নুন ইযহার ও ইদগামের মাঝামাঝি গুন্নাহসহ গোপন করে পড়া হয়। একে ইখফা বলে।",
+    "hi": "साकिन नून या तनवीन के बाद ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك में से कोई हरफ़ आए तो नून इज़हार और इदग़ाम के बीच ग़ुन्ना के साथ छिपाकर पढ़ा जाता है। इसे इख़्फ़ा कहते हैं।",
+    "th": "เมื่อนูนสุกูนหรือตันวีนตามด้วยอักษรตัวใดตัวหนึ่งใน ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك ให้ซ่อนเสียงนูน อยู่ระหว่างอิซฮารกับอิดฆอม พร้อมฆุนนะฮ์ เรียกว่าอิคห์ฟาอ์"
+   }
+  },
+  "ikhfa_shafawi": {
+   "termAr": "الإخفاء الشفوي",
+   "source": "cpfair",
+   "cpfairRule": "ikhfa_shafawi",
+   "quranComClass": "ikhafa_shafawi",
+   "letters": null,
+   "name": {
+    "tr": "İhfa-i şefevi",
+    "en": "Ikhfa shafawi",
+    "ar": "الإخفاء الشفوي",
+    "de": "Ichfa schafawi",
+    "fr": "Ikhfa shafawi",
+    "id": "Ikhfa syafawi",
+    "ur": "اخفاء شفوی",
+    "ru": "Ихфа шафави",
+    "es": "Ijfa shafawi",
+    "it": "Ikhfa shafawi",
+    "ms": "Ikhfa' syafawi",
+    "bn": "ইখফায়ে শাফাভী",
+    "hi": "इख़फ़ा-ए-शफ़वी",
+    "th": "อิคฟาอ์ชะฟะวีย์"
+   },
+   "text": {
+    "tr": "Sâkin mîmden sonra ب gelirse mîm, dudaklar yumuşakça birleştirilerek gunneyle gizli okunur. Buna ihfa-i şefevi denir.",
+    "en": "When a sakin meem is followed by ب, the meem is hidden with ghunnah, with the lips gently touching. This is called ikhfa shafawi.",
+    "ar": "إذا جاء بعد الميم الساكنة حرف الباء (ب) أُخفيت الميم بغنة مع انطباق الشفتين برفق. ويُسمّى الإخفاء الشفوي.",
+    "de": "Folgt auf ein ruhendes Mim ein ب, wird das Mim mit Ghunna verborgen, die Lippen berühren sich sanft. Das heißt Ikhfa shafawi.",
+    "fr": "Quand un mim sukun est suivi de ب, le mim est dissimulé avec ghunna, les lèvres se touchant doucement. C'est l'ikhfa shafawi.",
+    "id": "Bila mim mati bertemu ب, mim disamarkan dengan dengung, bibir bersentuhan lembut. Inilah ikhfa syafawi.",
+    "ur": "ساکن میم کے بعد ب آئے تو میم غنہ کے ساتھ چھپا کر پڑھی جاتی ہے، ہونٹ نرمی سے ملتے ہیں۔ اسے اخفائے شفوی کہتے ہیں۔",
+    "ru": "Если после сукунного мима идёт ب, мим скрывается с гунной, губы мягко касаются. Это ихфа шафави.",
+    "es": "Cuando un mim con sukun va seguido de ب, el mim se oculta con ghunna, con los labios rozándose suavemente. Se llama ikhfa shafawi.",
+    "it": "Quando una mim con sukun è seguita da ب, la mim si nasconde con ghunna, con le labbra che si sfiorano. Si chiama ikhfa shafawi.",
+    "ms": "Apabila mim mati bertemu ب, mim disamarkan dengan dengung, bibir bersentuhan lembut. Inilah ikhfa syafawi.",
+    "bn": "সাকিন মীমের পরে ب এলে মীম গুন্নাহসহ গোপন করে পড়া হয়, ঠোঁট আলতো করে মেলে। একে ইখফায়ে শাফাবী বলে।",
+    "hi": "साकिन मीम के बाद ب आए तो मीम ग़ुन्ना के साथ छिपाकर पढ़ी जाती है, होंठ नरमी से मिलते हैं। इसे इख़्फ़ाए शफ़वी कहते हैं।",
+    "th": "เมื่อมีมสุกูนตามด้วย ب ให้ซ่อนเสียงมีมพร้อมฆุนนะฮ์ ริมฝีปากแตะกันเบา ๆ เรียกว่าอิคห์ฟาอ์ชะฟะวีย์"
+   }
+  },
+  "idgham_shafawi": {
+   "termAr": "الإدغام الشفوي",
+   "source": "cpfair",
+   "cpfairRule": "idghaam_shafawi",
+   "quranComClass": "idgham_shafawi",
+   "letters": null,
+   "name": {
+    "tr": "İdgam-ı şefevi",
+    "en": "Idgham shafawi",
+    "ar": "الإدغام الشفوي",
+    "de": "Idgham schafawi",
+    "fr": "Idgham shafawi",
+    "id": "Idgham mimi",
+    "ur": "ادغام شفوی",
+    "ru": "Идгам шафави",
+    "es": "Idgam shafawi",
+    "it": "Idgham shafawi",
+    "ms": "Idgham syafawi",
+    "bn": "ইদগামে শাফাভী",
+    "hi": "इदग़ाम-ए-शफ़वी",
+    "th": "อิดฆอมชะฟะวีย์"
+   },
+   "text": {
+    "tr": "Sâkin mîmden sonra م gelirse iki mîm gunneli olarak kaynaştırılır. Buna idgam-ı şefevi (idgam-ı misleyn-i sağir) denir.",
+    "en": "When a sakin meem is followed by م, the two meems merge into one with ghunnah. This is called idgham shafawi (idgham mithlayn saghir).",
+    "ar": "إذا جاء بعد الميم الساكنة ميم (م) أُدغمت الميمان معًا بغنة. ويُسمّى الإدغام الشفوي (إدغام مثلين صغير).",
+    "de": "Folgt auf ein ruhendes Mim ein م, verschmelzen beide Mim mit Ghunna zu einem. Das heißt Idgham shafawi (Idgham mithlayn saghir).",
+    "fr": "Quand un mim sukun est suivi de م, les deux mim fusionnent en un avec ghunna. C'est l'idgham shafawi (idgham mithlayn saghir).",
+    "id": "Bila mim mati bertemu م, kedua mim melebur menjadi satu dengan dengung. Inilah idgham syafawi (idgham mitslain shaghir).",
+    "ur": "ساکن میم کے بعد م آئے تو دونوں میم غنہ کے ساتھ مل کر ایک ہو جاتے ہیں۔ اسے ادغامِ شفوی (ادغامِ مثلینِ صغیر) کہتے ہیں۔",
+    "ru": "Если после сукунного мима идёт م, два мима сливаются в один с гунной. Это идгам шафави (идгам мислайн сагир).",
+    "es": "Cuando un mim con sukun va seguido de م, los dos mim se funden en uno con ghunna. Se llama idgham shafawi (idgham mithlayn saghir).",
+    "it": "Quando una mim con sukun è seguita da م, le due mim si fondono in una con ghunna. Si chiama idgham shafawi (idgham mithlayn saghir).",
+    "ms": "Apabila mim mati bertemu م, kedua-dua mim melebur menjadi satu dengan dengung. Inilah idgham syafawi (idgham mithlain saghir).",
+    "bn": "সাকিন মীমের পরে م এলে দুই মীম গুন্নাহসহ একত্রে মিশে যায়। একে ইদগামে শাফাবী (ইদগামে মিসলাইনে সগীর) বলে।",
+    "hi": "साकिन मीम के बाद م आए तो दोनों मीम ग़ुन्ना के साथ मिलकर एक हो जाते हैं। इसे इदग़ामे शफ़वी (इदग़ामे मिस्लैन सग़ीर) कहते हैं।",
+    "th": "เมื่อมีมสุกูนตามด้วย م ให้มีมสองตัวกลืนเป็นหนึ่งพร้อมฆุนนะฮ์ เรียกว่าอิดฆอมชะฟะวีย์ (อิดฆอมมิษลัยน์ ศ็อฆีร)"
+   }
+  },
+  "qalqalah": {
+   "termAr": "القلقلة",
+   "source": "cpfair",
+   "cpfairRule": "qalqalah",
+   "quranComClass": "qalaqah",
+   "letters": "ق ط ب ج د",
+   "name": {
+    "tr": "Kalkale",
+    "en": "Qalqalah",
+    "ar": "القلقلة",
+    "de": "Qalqala",
+    "fr": "Qalqala",
+    "id": "Qalqalah",
+    "ur": "قلقلہ",
+    "ru": "Калькаля",
+    "es": "Qalqala",
+    "it": "Qalqala",
+    "ms": "Qalqalah",
+    "bn": "কলকলা",
+    "hi": "क़लक़ला",
+    "th": "ก็อลก่อละฮ์"
+   },
+   "text": {
+    "tr": "Sâkin ق ط ب ج د harfleri sekerek, hafif bir yankıyla okunur. Buna kalkale denir; durakta daha belirgindir.",
+    "en": "A sakin letter among ق ط ب ج د is pronounced with a light bounce. This is called qalqalah, and it is clearer when stopping.",
+    "ar": "حروف (ق ط ب ج د) إذا سكنت اهتزّ الصوت عند النطق بها اهتزازًا خفيفًا. وتُسمّى القلقلة، وهي أظهر عند الوقف.",
+    "de": "Ein ruhender Buchstabe aus ق ط ب ج د wird mit einem leichten Nachhall gesprochen. Das heißt Qalqala und ist beim Anhalten deutlicher.",
+    "fr": "Une lettre sukun parmi ق ط ب ج د se prononce avec un léger rebond. C'est la qalqala, plus nette à l'arrêt.",
+    "id": "Salah satu huruf ق ط ب ج د yang mati dibaca dengan pantulan ringan. Inilah qalqalah, lebih jelas saat berhenti.",
+    "ur": "ق ط ب ج د میں سے کوئی حرف ساکن ہو تو اسے ہلکی سی گونج کے ساتھ پڑھا جاتا ہے۔ اسے قلقلہ کہتے ہیں، وقف پر زیادہ نمایاں ہوتا ہے۔",
+    "ru": "Сукунная буква из ق ط ب ج د произносится с лёгким отскоком звука. Это калькаля, она заметнее при остановке.",
+    "es": "Una letra con sukun de ق ط ب ج د se pronuncia con un ligero rebote. Se llama qalqala y es más clara al detenerse.",
+    "it": "Una lettera con sukun tra ق ط ب ج د si pronuncia con un leggero rimbalzo. Si chiama qalqala ed è più netta quando ci si ferma.",
+    "ms": "Salah satu huruf ق ط ب ج د yang mati dibaca dengan pantulan ringan. Inilah qalqalah, lebih jelas semasa berhenti.",
+    "bn": "ق ط ب ج د হরফগুলোর কোনোটি সাকিন হলে হালকা কম্পনসহ আওয়াজ ওঠে। একে কলকলা বলে, থামার সময় এটি বেশি স্পষ্ট হয়।",
+    "hi": "ق ط ب ج د में से कोई हरफ़ साकिन हो तो उसे हल्की गूँज के साथ पढ़ा जाता है। इसे क़लक़ला कहते हैं, रुकने पर यह ज़्यादा साफ़ होता है।",
+    "th": "อักษรตัวใดตัวหนึ่งใน ق ط ب ج د ที่เป็นสุกูนอ่านให้เสียงเด้งเบา ๆ เรียกว่ากอลกอละฮ์ และชัดขึ้นเมื่อหยุดอ่าน"
+   }
+  },
+  "madd_muttasil": {
+   "termAr": "المد المتصل",
+   "source": "cpfair",
+   "cpfairRule": "madd_muttasil",
+   "quranComClass": "madda_obligatory",
+   "letters": null,
+   "name": {
+    "tr": "Med-i muttasıl",
+    "en": "Madd muttasil",
+    "ar": "المد المتصل",
+    "de": "Madd muttasil",
+    "fr": "Madd muttasil",
+    "id": "Mad wajib muttasil",
+    "ur": "مد متصل",
+    "ru": "Мадд муттасыль",
+    "es": "Madd muttasil",
+    "it": "Madd muttasil",
+    "ms": "Mad wajib muttasil",
+    "bn": "মদ্দে মুত্তাসিল",
+    "hi": "मद्द-ए-मुत्तसिल",
+    "th": "มัดมุตตะศิล"
+   },
+   "text": {
+    "tr": "Med harfinden sonra aynı kelimede hemze gelirse med 4-5 hareke uzatılır. Buna med-i muttasıl (vacip) denir.",
+    "en": "When a madd letter is followed by a hamza in the same word, the madd is held for 4 to 5 counts. This is madd muttasil (obligatory).",
+    "ar": "إذا جاء بعد حرف المد همز في الكلمة نفسها مُدّ أربع أو خمس حركات. ويُسمّى المد المتصل (واجب).",
+    "de": "Folgt auf einen Dehnungsbuchstaben ein Hamza im selben Wort, wird 4 bis 5 Zählzeiten gedehnt. Das ist Madd muttasil (verpflichtend).",
+    "fr": "Quand une lettre de prolongation est suivie d'une hamza dans le même mot, on prolonge de 4 à 5 temps. C'est le madd muttasil (obligatoire).",
+    "id": "Bila huruf mad bertemu hamzah dalam satu kata, mad dipanjangkan 4 sampai 5 harakat. Inilah mad muttashil (wajib).",
+    "ur": "حرفِ مد کے بعد اسی کلمے میں ہمزہ آئے تو مد چار سے پانچ حرکت کھینچا جاتا ہے۔ اسے مدِ متصل (واجب) کہتے ہیں۔",
+    "ru": "Если за буквой протяжения в том же слове идёт хамза, протяжение длится 4-5 счётов. Это мадд муттасыль (обязательный).",
+    "es": "Cuando una letra de prolongación va seguida de hamza en la misma palabra, se alarga de 4 a 5 tiempos. Es el madd muttasil (obligatorio).",
+    "it": "Quando una lettera di allungamento è seguita da hamza nella stessa parola, si allunga di 4-5 tempi. È il madd muttasil (obbligatorio).",
+    "ms": "Apabila huruf mad bertemu hamzah dalam satu perkataan, mad dipanjangkan 4 hingga 5 harakat. Inilah mad muttasil (wajib).",
+    "bn": "মাদের হরফের পরে একই শব্দে হামযা এলে মাদ চার থেকে পাঁচ হারাকাত টানা হয়। একে মাদ্দে মুত্তাসিল (ওয়াজিব) বলে।",
+    "hi": "मद के हरफ़ के बाद उसी शब्द में हमज़ा आए तो मद चार से पाँच हरकत खींचा जाता है। इसे मद्दे मुत्तसिल (वाजिब) कहते हैं।",
+    "th": "เมื่ออักษรมัดตามด้วยฮัมซะฮ์ในคำเดียวกัน ให้ยาว 4 ถึง 5 ฮะเราะกะฮ์ เรียกว่ามัดมุตตะศิล (วาญิบ)"
+   }
+  },
+  "madd_munfasil": {
+   "termAr": "المد المنفصل",
+   "source": "cpfair",
+   "cpfairRule": "madd_munfasil",
+   "quranComClass": "madda_obligatory",
+   "letters": null,
+   "name": {
+    "tr": "Med-i munfasıl",
+    "en": "Madd munfasil",
+    "ar": "المد المنفصل",
+    "de": "Madd munfasil",
+    "fr": "Madd munfasil",
+    "id": "Mad jaiz munfasil",
+    "ur": "مد منفصل",
+    "ru": "Мадд мунфасыль",
+    "es": "Madd munfasil",
+    "it": "Madd munfasil",
+    "ms": "Mad jaiz munfasil",
+    "bn": "মদ্দে মুনফাসিল",
+    "hi": "मद्द-ए-मुनफ़सिल",
+    "th": "มัดมุนฟะศิล"
+   },
+   "text": {
+    "tr": "Med harfi kelimenin sonunda, hemze sonraki kelimenin başındaysa med 4-5 hareke uzatılır. Buna med-i munfasıl (caiz) denir.",
+    "en": "When a madd letter ends a word and the hamza begins the next word, the madd is held for 4 to 5 counts. This is madd munfasil (permissible).",
+    "ar": "إذا جاء حرف المد في آخر كلمة والهمز في أول الكلمة التالية مُدّ أربع أو خمس حركات. ويُسمّى المد المنفصل (جائز).",
+    "de": "Steht der Dehnungsbuchstabe am Wortende und das Hamza am Anfang des nächsten Wortes, wird 4 bis 5 Zählzeiten gedehnt. Das ist Madd munfasil (erlaubt).",
+    "fr": "Quand la lettre de prolongation termine un mot et que la hamza commence le mot suivant, on prolonge de 4 à 5 temps. C'est le madd munfasil (permis).",
+    "id": "Bila huruf mad berada di akhir kata dan hamzah di awal kata berikutnya, mad dipanjangkan 4 sampai 5 harakat. Inilah mad munfashil (boleh).",
+    "ur": "حرفِ مد کلمے کے آخر میں اور ہمزہ اگلے کلمے کے شروع میں ہو تو مد چار سے پانچ حرکت کھینچا جاتا ہے۔ اسے مدِ منفصل (جائز) کہتے ہیں۔",
+    "ru": "Если буква протяжения стоит в конце слова, а хамза в начале следующего, протяжение длится 4-5 счётов. Это мадд мунфасыль (допустимый).",
+    "es": "Cuando la letra de prolongación termina una palabra y la hamza empieza la siguiente, se alarga de 4 a 5 tiempos. Es el madd munfasil (permitido).",
+    "it": "Quando la lettera di allungamento termina una parola e la hamza inizia la successiva, si allunga di 4-5 tempi. È il madd munfasil (consentito).",
+    "ms": "Apabila huruf mad di hujung perkataan dan hamzah di awal perkataan berikutnya, mad dipanjangkan 4 hingga 5 harakat. Inilah mad munfasil (harus).",
+    "bn": "মাদের হরফ শব্দের শেষে এবং হামযা পরের শব্দের শুরুতে থাকলে মাদ চার থেকে পাঁচ হারাকাত টানা হয়। একে মাদ্দে মুনফাসিল (জায়েয) বলে।",
+    "hi": "मद का हरफ़ शब्द के अंत में और हमज़ा अगले शब्द की शुरुआत में हो तो मद चार से पाँच हरकत खींचा जाता है। इसे मद्दे मुनफ़सिल (जाइज़) कहते हैं।",
+    "th": "เมื่ออักษรมัดอยู่ท้ายคำและฮัมซะฮ์อยู่ต้นคำถัดไป ให้ยาว 4 ถึง 5 ฮะเราะกะฮ์ เรียกว่ามัดมุนฟะศิล (ญาอิซ)"
+   }
+  },
+  "madd_lazim": {
+   "termAr": "المد اللازم",
+   "source": "cpfair",
+   "cpfairRule": "madd_6",
+   "quranComClass": "madda_necessary",
+   "letters": null,
+   "name": {
+    "tr": "Med-i lazım",
+    "en": "Madd lazim",
+    "ar": "المد اللازم",
+    "de": "Madd lazim",
+    "fr": "Madd lazim",
+    "id": "Mad lazim",
+    "ur": "مد لازم",
+    "ru": "Мадд лязим",
+    "es": "Madd lazim",
+    "it": "Madd lazim",
+    "ms": "Mad lazim",
+    "bn": "মদ্দে লাযিম",
+    "hi": "मद्द-ए-लाज़िम",
+    "th": "มัดลาซิม"
+   },
+   "text": {
+    "tr": "Med harfinden sonra aynı kelimede aslî sükûn (çoğunlukla şedde) gelirse med 6 hareke uzatılır. Buna med-i lâzım denir.",
+    "en": "When a madd letter is followed by a permanent sukun in the same word (usually a shadda), the madd is held for 6 counts. This is madd lazim.",
+    "ar": "إذا جاء بعد حرف المد سكون أصلي في الكلمة نفسها (غالبًا شدّة) مُدّ ست حركات. ويُسمّى المد اللازم.",
+    "de": "Folgt auf einen Dehnungsbuchstaben im selben Wort ein ursprüngliches Sukun (meist eine Shadda), wird 6 Zählzeiten gedehnt. Das ist Madd lazim.",
+    "fr": "Quand une lettre de prolongation est suivie d'un soukoun originel dans le même mot (souvent une chadda), on prolonge de 6 temps. C'est le madd lazim.",
+    "id": "Bila huruf mad bertemu sukun asli dalam satu kata (biasanya tasydid), mad dipanjangkan 6 harakat. Inilah mad lazim.",
+    "ur": "حرفِ مد کے بعد اسی کلمے میں اصلی سکون (عموماً تشدید) آئے تو مد چھ حرکت کھینچا جاتا ہے۔ اسے مدِ لازم کہتے ہیں۔",
+    "ru": "Если за буквой протяжения в том же слове идёт коренной сукун (обычно шадда), протяжение длится 6 счётов. Это мадд лязим.",
+    "es": "Cuando una letra de prolongación va seguida de un sukun original en la misma palabra (casi siempre una shadda), se alarga 6 tiempos. Es el madd lazim.",
+    "it": "Quando una lettera di allungamento è seguita da un sukun originario nella stessa parola (di solito una shadda), si allunga di 6 tempi. È il madd lazim.",
+    "ms": "Apabila huruf mad bertemu sukun asal dalam satu perkataan (biasanya tasydid), mad dipanjangkan 6 harakat. Inilah mad lazim.",
+    "bn": "মাদের হরফের পরে একই শব্দে আসল সুকুন (সাধারণত তাশদীদ) এলে মাদ ছয় হারাকাত টানা হয়। একে মাদ্দে লাযিম বলে।",
+    "hi": "मद के हरफ़ के बाद उसी शब्द में असली सुकून (आम तौर पर तशदीद) आए तो मद छह हरकत खींचा जाता है। इसे मद्दे लाज़िम कहते हैं।",
+    "th": "เมื่ออักษรมัดตามด้วยสุกูนอัศลีย์ในคำเดียวกัน (ส่วนมากคือชัดดะฮ์) ให้ยาว 6 ฮะเราะกะฮ์ เรียกว่ามัดลาซิม"
+   }
+  },
+  "madd_arid": {
+   "termAr": "المد العارض للسكون",
+   "source": "cpfair",
+   "cpfairRule": "madd_246",
+   "quranComClass": "madda_permissible",
+   "letters": null,
+   "name": {
+    "tr": "Med-i arız",
+    "en": "Madd arid",
+    "ar": "المد العارض للسكون",
+    "de": "Madd arid",
+    "fr": "Madd arid",
+    "id": "Mad 'aridh lissukun",
+    "ur": "مد عارض",
+    "ru": "Мадд арид",
+    "es": "Madd arid",
+    "it": "Madd arid",
+    "ms": "Mad arid lissukun",
+    "bn": "মদ্দে আরিয",
+    "hi": "मद्द-ए-आरिज़",
+    "th": "มัดอาริฎ"
+   },
+   "text": {
+    "tr": "Durakta, kelime sonundaki geçici sükûndan önce gelen med harfi 2, 4 ya da 6 hareke uzatılır. Buna med-i arız (arız li's-sükûn) denir.",
+    "en": "When stopping, a madd letter before the temporary sukun at the end of a word is held for 2, 4 or 6 counts. This is madd arid lis-sukun.",
+    "ar": "عند الوقف يُمدّ حرف المد قبل السكون العارض في آخر الكلمة حركتين أو أربعًا أو ستًّا. ويُسمّى المد العارض للسكون.",
+    "de": "Beim Anhalten wird der Dehnungsbuchstabe vor dem vorübergehenden Sukun am Wortende 2, 4 oder 6 Zählzeiten gedehnt. Das ist Madd arid lis-sukun.",
+    "fr": "À l'arrêt, la lettre de prolongation placée avant le soukoun provisoire en fin de mot se prolonge de 2, 4 ou 6 temps. C'est le madd arid lis-soukoun.",
+    "id": "Saat berhenti, huruf mad sebelum sukun sementara di akhir kata dipanjangkan 2, 4, atau 6 harakat. Inilah mad 'aridh lis-sukun.",
+    "ur": "وقف کے وقت کلمے کے آخر میں عارضی سکون سے پہلے حرفِ مد دو، چار یا چھ حرکت کھینچا جاتا ہے۔ اسے مدِ عارض للسکون کہتے ہیں۔",
+    "ru": "При остановке буква протяжения перед временным сукуном в конце слова тянется 2, 4 или 6 счётов. Это мадд ариз лис-сукун.",
+    "es": "Al detenerse, la letra de prolongación antes del sukun temporal al final de la palabra se alarga 2, 4 o 6 tiempos. Es el madd arid lis-sukun.",
+    "it": "Quando ci si ferma, la lettera di allungamento prima del sukun temporaneo a fine parola si allunga di 2, 4 o 6 tempi. È il madd arid lis-sukun.",
+    "ms": "Semasa berhenti, huruf mad sebelum sukun sementara di hujung perkataan dipanjangkan 2, 4 atau 6 harakat. Inilah mad 'arid lis-sukun.",
+    "bn": "থামার সময় শব্দের শেষে সাময়িক সুকুনের আগের মাদের হরফ দুই, চার বা ছয় হারাকাত টানা হয়। একে মাদ্দে আরিয বলে।",
+    "hi": "रुकते समय शब्द के अंत में अस्थायी सुकून से पहले का मद का हरफ़ दो, चार या छह हरकत खींचा जाता है। इसे मद्दे आरिज़ कहते हैं।",
+    "th": "เมื่อหยุดอ่าน อักษรมัดที่อยู่ก่อนสุกูนชั่วคราวท้ายคำให้ยาว 2, 4 หรือ 6 ฮะเราะกะฮ์ เรียกว่ามัดอารีฎ ลิสสุกูน"
+   }
+  },
+  "lam_shamsiyyah": {
+   "termAr": "اللام الشمسية",
+   "source": "cpfair",
+   "cpfairRule": "lam_shamsiyyah",
+   "quranComClass": "laam_shamsiyah",
+   "letters": "ت ث د ذ ر ز س ش ص ض ط ظ ل ن",
+   "name": {
+    "tr": "Lâm-ı şemsiyye",
+    "en": "Sun letter lam",
+    "ar": "اللام الشمسية",
+    "de": "Sonnen-Lam",
+    "fr": "Lam solaire",
+    "id": "Alif lam syamsiyah",
+    "ur": "لام شمسی",
+    "ru": "Солнечный лям",
+    "es": "Lam solar",
+    "it": "Lam solare",
+    "ms": "Alif lam syamsiah",
+    "bn": "লাম শামসিয়া",
+    "hi": "लाम-ए-शम्सी",
+    "th": "ลามชัมซียะฮ์"
+   },
+   "text": {
+    "tr": "Elif-lâm'dan sonra ت ث د ذ ر ز س ش ص ض ط ظ ل ن harflerinden biri gelirse lâm okunmaz, sonraki harf şeddeli okunur. Buna lâm-ı şemsiyye denir.",
+    "en": "When ال is followed by one of ت ث د ذ ر ز س ش ص ض ط ظ ل ن, the lam is not pronounced and the next letter is doubled. This is lam shamsiyyah (sun letter).",
+    "ar": "إذا جاء بعد (ال) أحد حروف (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) لم تُنطق اللام وشُدّد الحرف بعدها. وتُسمّى اللام الشمسية.",
+    "de": "Folgt auf ال einer der Buchstaben ت ث د ذ ر ز س ش ص ض ط ظ ل ن, wird das Lam nicht gesprochen und der nächste Buchstabe verdoppelt. Das ist Lam schamsiyya (Sonnenbuchstabe).",
+    "fr": "Quand ال est suivi de l'une des lettres ت ث د ذ ر ز س ش ص ض ط ظ ل ن, le lam ne se prononce pas et la lettre suivante est doublée. C'est le lam chamsiyya (lettre solaire).",
+    "id": "Bila ال bertemu salah satu huruf ت ث د ذ ر ز س ش ص ض ط ظ ل ن, lam tidak dibaca dan huruf sesudahnya ditasydidkan. Inilah lam syamsiyah.",
+    "ur": "ال کے بعد ت ث د ذ ر ز س ش ص ض ط ظ ل ن میں سے کوئی حرف آئے تو لام نہیں پڑھا جاتا اور اگلا حرف مشدد پڑھا جاتا ہے۔ اسے لامِ شمسی کہتے ہیں۔",
+    "ru": "Если после ال идёт одна из букв ت ث د ذ ر ز س ش ص ض ط ظ ل ن, лям не читается, а следующая буква удваивается. Это лям шамсия (солнечная буква).",
+    "es": "Cuando ال va seguido de una de las letras ت ث د ذ ر ز س ش ص ض ط ظ ل ن, la lam no se pronuncia y la letra siguiente se duplica. Es la lam shamsiyya (letra solar).",
+    "it": "Quando ال è seguito da una delle lettere ت ث د ذ ر ز س ش ص ض ط ظ ل ن, la lam non si pronuncia e la lettera successiva si raddoppia. È la lam shamsiyya (lettera solare).",
+    "ms": "Apabila ال bertemu salah satu huruf ت ث د ذ ر ز س ش ص ض ط ظ ل ن, lam tidak dibaca dan huruf selepasnya ditasydidkan. Inilah lam syamsiyah.",
+    "bn": "ال এর পরে ت ث د ذ ر ز س ش ص ض ط ظ ل ن হরফগুলোর একটি এলে লাম পড়া হয় না এবং পরের হরফে তাশদীদ হয়। একে লামে শামসিয়্যাহ বলে।",
+    "hi": "ال के बाद ت ث د ذ ر ز س ش ص ض ط ظ ل ن में से कोई हरफ़ आए तो लाम नहीं पढ़ा जाता और अगले हरफ़ पर तशदीद होती है। इसे लामे शम्सिय्या कहते हैं।",
+    "th": "เมื่อ ال ตามด้วยอักษรตัวใดตัวหนึ่งใน ت ث د ذ ر ز س ش ص ض ط ظ ل ن ไม่ต้องอ่านลาม และอักษรถัดไปมีชัดดะฮ์ เรียกว่าลามชัมสียะฮ์"
+   }
+  },
+  "lam_qamariyyah": {
+   "termAr": "اللام القمرية",
+   "source": "derived",
+   "cpfairRule": null,
+   "quranComClass": null,
+   "letters": "أ ب ج ح خ ع غ ف ق ك م ه و ي",
+   "name": {
+    "tr": "Lâm-ı kameriyye",
+    "en": "Moon letter lam",
+    "ar": "اللام القمرية",
+    "de": "Mond-Lam",
+    "fr": "Lam lunaire",
+    "id": "Alif lam qamariyah",
+    "ur": "لام قمری",
+    "ru": "Лунный лям",
+    "es": "Lam lunar",
+    "it": "Lam lunare",
+    "ms": "Alif lam qamariah",
+    "bn": "লাম কামারিয়া",
+    "hi": "लाम-ए-क़मरी",
+    "th": "ลามเกาะมะรียะฮ์"
+   },
+   "text": {
+    "tr": "Elif-lâm'dan sonra أ ب ج ح خ ع غ ف ق ك م ه و ي harflerinden biri gelirse lâm açık okunur. Buna lâm-ı kameriyye denir.",
+    "en": "When ال is followed by one of أ ب ج ح خ ع غ ف ق ك م ه و ي, the lam is pronounced clearly. This is lam qamariyyah (moon letter).",
+    "ar": "إذا جاء بعد (ال) أحد حروف (أ ب ج ح خ ع غ ف ق ك م ه و ي) نُطقت اللام واضحة. وتُسمّى اللام القمرية.",
+    "de": "Folgt auf ال einer der Buchstaben أ ب ج ح خ ع غ ف ق ك م ه و ي, wird das Lam deutlich gesprochen. Das ist Lam qamariyya (Mondbuchstabe).",
+    "fr": "Quand ال est suivi de l'une des lettres أ ب ج ح خ ع غ ف ق ك م ه و ي, le lam se prononce clairement. C'est le lam qamariyya (lettre lunaire).",
+    "id": "Bila ال bertemu salah satu huruf أ ب ج ح خ ع غ ف ق ك م ه و ي, lam dibaca jelas. Inilah lam qamariyah.",
+    "ur": "ال کے بعد أ ب ج ح خ ع غ ف ق ك م ه و ي میں سے کوئی حرف آئے تو لام صاف پڑھا جاتا ہے۔ اسے لامِ قمری کہتے ہیں۔",
+    "ru": "Если после ال идёт одна из букв أ ب ج ح خ ع غ ف ق ك م ه و ي, лям читается чётко. Это лям камария (лунная буква).",
+    "es": "Cuando ال va seguido de una de las letras أ ب ج ح خ ع غ ف ق ك م ه و ي, la lam se pronuncia claramente. Es la lam qamariyya (letra lunar).",
+    "it": "Quando ال è seguito da una delle lettere أ ب ج ح خ ع غ ف ق ك م ه و ي, la lam si pronuncia chiaramente. È la lam qamariyya (lettera lunare).",
+    "ms": "Apabila ال bertemu salah satu huruf أ ب ج ح خ ع غ ف ق ك م ه و ي, lam dibaca jelas. Inilah lam qamariyah.",
+    "bn": "ال এর পরে أ ب ج ح خ ع غ ف ق ك م ه و ي হরফগুলোর একটি এলে লাম স্পষ্ট পড়া হয়। একে লামে কামারিয়্যাহ বলে।",
+    "hi": "ال के बाद أ ب ج ح خ ع غ ف ق ك م ه و ي में से कोई हरफ़ आए तो लाम साफ़ पढ़ा जाता है। इसे लामे क़मरिय्या कहते हैं।",
+    "th": "เมื่อ ال ตามด้วยอักษรตัวใดตัวหนึ่งใน أ ب ج ح خ ع غ ف ق ك م ه و ي ให้อ่านลามชัดเจน เรียกว่าลามเกาะมะริยะฮ์"
+   }
+  },
+  "hamzat_wasl": {
+   "termAr": "همزة الوصل",
+   "source": "cpfair",
+   "cpfairRule": "hamzat_wasl",
+   "quranComClass": "ham_wasl",
+   "letters": null,
+   "name": {
+    "tr": "Hemze-i vasl",
+    "en": "Hamzat al-wasl",
+    "ar": "همزة الوصل",
+    "de": "Hamzat al-Wasl",
+    "fr": "Hamzat al-wasl",
+    "id": "Hamzah washal",
+    "ur": "ہمزہ وصل",
+    "ru": "Хамзат аль-васль",
+    "es": "Hamzat al-wasl",
+    "it": "Hamzat al-wasl",
+    "ms": "Hamzah wasal",
+    "bn": "হামযাতুল ওয়াসল",
+    "hi": "हमज़ा-ए-वस्ल",
+    "th": "ฮัมซะตุลวัศล์"
+   },
+   "text": {
+    "tr": "Hemze-i vasl kelimenin başında yazılır; okumaya onunla başlanınca okunur, önceki kelimeye bağlanınca okunmaz.",
+    "en": "Hamzat al-wasl is written at the start of a word; it is pronounced when starting with it, and dropped when the word is joined to the previous one.",
+    "ar": "همزة الوصل تُكتب في أول الكلمة؛ تُنطق عند الابتداء بها وتسقط عند وصل الكلمة بما قبلها.",
+    "de": "Hamzat al-wasl steht am Wortanfang; sie wird gesprochen, wenn man mit ihr beginnt, und entfällt, wenn das Wort an das vorherige anschließt.",
+    "fr": "La hamzat al-wasl s'écrit au début d'un mot; elle se prononce quand on commence par elle et tombe quand le mot se lie au précédent.",
+    "id": "Hamzah washal ditulis di awal kata; dibaca saat memulai bacaan dengannya dan gugur saat disambung dengan kata sebelumnya.",
+    "ur": "ہمزۂ وصل کلمے کے شروع میں لکھا جاتا ہے؛ اس سے ابتدا کریں تو پڑھا جاتا ہے اور پچھلے کلمے سے ملانے پر گر جاتا ہے۔",
+    "ru": "Хамзат аль-васль пишется в начале слова; она читается, когда с неё начинают, и опускается при соединении с предыдущим словом.",
+    "es": "La hamzat al-wasl se escribe al inicio de una palabra; se pronuncia al empezar con ella y se omite al unirse con la palabra anterior.",
+    "it": "La hamzat al-wasl si scrive all'inizio di una parola; si pronuncia quando si inizia con essa e cade quando la parola si lega alla precedente.",
+    "ms": "Hamzah wasal ditulis di awal perkataan; dibaca ketika memulakan bacaan dengannya dan gugur apabila disambung dengan perkataan sebelumnya.",
+    "bn": "হামযাতুল ওয়াসল শব্দের শুরুতে লেখা হয়; তা দিয়ে শুরু করলে পড়া হয় এবং আগের শব্দের সাথে মিলালে পড়া হয় না।",
+    "hi": "हमज़तुल वस्ल शब्द की शुरुआत में लिखा जाता है; उससे शुरू करें तो पढ़ा जाता है और पिछले शब्द से मिलाने पर नहीं पढ़ा जाता।",
+    "th": "ฮัมซะตุลวัศล์เขียนไว้ต้นคำ อ่านเมื่อเริ่มต้นด้วยคำนั้น และไม่อ่านเมื่อเชื่อมกับคำก่อนหน้า"
+   }
+  },
+  "silent_letters": {
+   "termAr": "الحروف غير المنطوقة",
+   "source": "cpfair",
+   "cpfairRule": "silent",
+   "quranComClass": "slnt",
+   "letters": null,
+   "name": {
+    "tr": "Okunmayan harfler",
+    "en": "Silent letters",
+    "ar": "الحروف غير المنطوقة",
+    "de": "Stumme Buchstaben",
+    "fr": "Lettres muettes",
+    "id": "Huruf yang tidak dibaca",
+    "ur": "نہ پڑھے جانے والے حروف",
+    "ru": "Непроизносимые буквы",
+    "es": "Letras mudas",
+    "it": "Lettere mute",
+    "ms": "Huruf yang tidak dibaca",
+    "bn": "উচ্চারিত না হওয়া হরফ",
+    "hi": "न पढ़े जाने वाले हुरूफ़",
+    "th": "อักษรที่ไม่ออกเสียง"
+   },
+   "text": {
+    "tr": "Mushafta üzerinde küçük daire (۟) bulunan harfler yazılır ama okunmaz. Örneğin كَفَرُوا۟ kelimesinin sonundaki elif.",
+    "en": "Letters marked with a small circle (۟) in the mushaf are written but not pronounced. For example, the final alif of كَفَرُوا۟.",
+    "ar": "الحروف التي عليها دائرة صغيرة (۟) في المصحف تُكتب ولا تُنطق. مثل الألف الأخيرة في (كَفَرُوا۟).",
+    "de": "Buchstaben mit einem kleinen Kreis (۟) im Mushaf werden geschrieben, aber nicht gesprochen. Zum Beispiel das letzte Alif in كَفَرُوا۟.",
+    "fr": "Les lettres marquées d'un petit cercle (۟) dans le mushaf s'écrivent mais ne se prononcent pas. Par exemple, l'alif final de كَفَرُوا۟.",
+    "id": "Huruf yang diberi lingkaran kecil (۟) di mushaf ditulis tetapi tidak dibaca. Contohnya alif terakhir pada كَفَرُوا۟.",
+    "ur": "مصحف میں جن حروف پر چھوٹا دائرہ (۟) ہو وہ لکھے جاتے ہیں مگر پڑھے نہیں جاتے۔ مثلاً كَفَرُوا۟ کا آخری الف۔",
+    "ru": "Буквы с маленьким кружком (۟) в мусхафе пишутся, но не читаются. Например, последний алиф в كَفَرُوا۟.",
+    "es": "Las letras marcadas con un pequeño círculo (۟) en el mushaf se escriben pero no se pronuncian. Por ejemplo, el alif final de كَفَرُوا۟.",
+    "it": "Le lettere con un piccolo cerchio (۟) nel mushaf si scrivono ma non si pronunciano. Per esempio, l'alif finale di كَفَرُوا۟.",
+    "ms": "Huruf yang bertanda bulatan kecil (۟) dalam mushaf ditulis tetapi tidak dibaca. Contohnya alif terakhir pada كَفَرُوا۟.",
+    "bn": "মুসহাফে ছোট বৃত্ত (۟) দেওয়া হরফ লেখা হয় কিন্তু পড়া হয় না। যেমন كَفَرُوا۟ এর শেষ আলিফ।",
+    "hi": "मुसहफ़ में जिन हरफ़ों पर छोटा गोला (۟) हो, वे लिखे जाते हैं पर पढ़े नहीं जाते। जैसे كَفَرُوا۟ का आख़िरी अलिफ़।",
+    "th": "ตัวอักษรที่มีวงกลมเล็ก (۟) ในมุศหัฟเขียนไว้แต่ไม่อ่าน เช่นอะลิฟตัวสุดท้ายของ كَفَرُوا۟"
+   }
+  }
+ },
+ "lessons": [
+  {
+   "id": "tajweed_lafzatullah",
+   "level": 1,
+   "order": 1,
+   "rules": [
+    "tafkhim_letters",
+    "lafzatullah"
+   ],
+   "colorClasses": [],
+   "title": {
+    "tr": "Lafzatullah ve harflerin kalınlığı-inceliği",
+    "en": "Lafzatullah and heavy/light letters",
+    "ar": "لفظ الجلالة وتفخيم الحروف وترقيقها",
+    "de": "Lafzatullah und dunkle/helle Buchstaben",
+    "fr": "Lafzatullah et lettres épaisses/minces",
+    "id": "Lafaz Allah dan huruf tebal/tipis",
+    "ur": "لفظِ اللہ اور حروف کی موٹائی و باریکی",
+    "ru": "Лафзатуллах и твёрдые/мягкие буквы",
+    "es": "Lafzatullah y letras pesadas/ligeras",
+    "it": "Lafzatullah e lettere piene/leggere",
+    "ms": "Lafaz Allah dan huruf tebal/nipis",
+    "bn": "আল্লাহ শব্দ এবং মোটা-চিকন হরফ",
+    "hi": "अल्लाह शब्द और मोटे-पतले हरफ़",
+    "th": "คำว่าอัลลอฮ์และอักษรเสียงหนา-บาง"
+   },
+   "examples": [
+    {
+     "s": 112,
+     "a": 2,
+     "rule": "lafzatullah:tafkhim"
+    },
+    {
+     "s": 1,
+     "a": 1,
+     "rule": "lafzatullah:tarqiq"
+    },
+    {
+     "s": 104,
+     "a": 6,
+     "rule": "lafzatullah:tafkhim"
+    },
+    {
+     "s": 110,
+     "a": 2,
+     "rule": "lafzatullah:tarqiq"
+    },
+    {
+     "s": 84,
+     "a": 23,
+     "rule": "lafzatullah:tafkhim"
+    },
+    {
+     "s": 85,
+     "a": 8,
+     "rule": "lafzatullah:tarqiq"
+    }
+   ],
+   "tests": [
+    {
+     "s": 85,
+     "a": 20,
+     "rule": "lafzatullah:tafkhim"
+    },
+    {
+     "s": 3,
+     "a": 150,
+     "rule": "lafzatullah:tarqiq"
+    },
+    {
+     "s": 88,
+     "a": 24,
+     "rule": "lafzatullah:tafkhim"
+    },
+    {
+     "s": 39,
+     "a": 14,
+     "rule": "lafzatullah:tarqiq"
+    }
+   ]
+  },
+  {
+   "id": "tajweed_madd_tabii",
+   "level": 1,
+   "order": 2,
+   "rules": [
+    "madd_tabii"
+   ],
+   "colorClasses": [
+    "madda_normal"
+   ],
+   "title": {
+    "tr": "Med-i tabii",
+    "en": "Natural madd",
+    "ar": "المد الطبيعي",
+    "de": "Natürliche Dehnung (Madd tabi'i)",
+    "fr": "Prolongation naturelle (madd tabi'i)",
+    "id": "Mad thabi'i",
+    "ur": "مدِ طبعی",
+    "ru": "Естественное протяжение (мадд табии)",
+    "es": "Madd natural (madd tabi'i)",
+    "it": "Madd naturale (madd tabi'i)",
+    "ms": "Mad asli (tabi'i)",
+    "bn": "মাদ্দে তাবীয়ী",
+    "hi": "मद्दे तबई",
+    "th": "มัดเฏาะบีอี"
+   },
+   "examples": [
+    {
+     "s": 1,
+     "a": 3
+    },
+    {
+     "s": 78,
+     "a": 16
+    },
+    {
+     "s": 78,
+     "a": 22
+    },
+    {
+     "s": 79,
+     "a": 5
+    },
+    {
+     "s": 79,
+     "a": 32
+    },
+    {
+     "s": 80,
+     "a": 31
+    }
+   ],
+   "tests": [
+    {
+     "s": 80,
+     "a": 35
+    },
+    {
+     "s": 82,
+     "a": 11
+    },
+    {
+     "s": 83,
+     "a": 9
+    },
+    {
+     "s": 83,
+     "a": 20
+    }
+   ]
+  },
+  {
+   "id": "tajweed_ghunnah",
+   "level": 1,
+   "order": 3,
+   "rules": [
+    "ghunnah"
+   ],
+   "colorClasses": [
+    "ghunnah"
+   ],
+   "title": {
+    "tr": "Gunne",
+    "en": "Ghunnah",
+    "ar": "الغنة",
+    "de": "Ghunna",
+    "fr": "Ghunna",
+    "id": "Ghunnah",
+    "ur": "غنہ",
+    "ru": "Гунна",
+    "es": "Ghunna",
+    "it": "Ghunna",
+    "ms": "Ghunnah",
+    "bn": "গুন্নাহ",
+    "hi": "ग़ुन्ना",
+    "th": "ฆุนนะฮ์"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 1
+    },
+    {
+     "s": 78,
+     "a": 16
+    },
+    {
+     "s": 79,
+     "a": 1
+    },
+    {
+     "s": 79,
+     "a": 2
+    },
+    {
+     "s": 80,
+     "a": 35
+    },
+    {
+     "s": 81,
+     "a": 16
+    }
+   ],
+   "tests": [
+    {
+     "s": 86,
+     "a": 3
+    },
+    {
+     "s": 87,
+     "a": 11
+    },
+    {
+     "s": 89,
+     "a": 30
+    },
+    {
+     "s": 90,
+     "a": 10
+    }
+   ]
+  },
+  {
+   "id": "tajweed_izhar",
+   "level": 1,
+   "order": 4,
+   "rules": [
+    "izhar"
+   ],
+   "colorClasses": [],
+   "title": {
+    "tr": "İzhar",
+    "en": "Izhar",
+    "ar": "الإظهار",
+    "de": "Izhar",
+    "fr": "Izhar",
+    "id": "Izhar",
+    "ur": "اظہار",
+    "ru": "Изхар",
+    "es": "Izhar",
+    "it": "Izhar",
+    "ms": "Izhar",
+    "bn": "ইযহার",
+    "hi": "इज़हार",
+    "th": "อิซฮาร"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 16
+    },
+    {
+     "s": 83,
+     "a": 5
+    },
+    {
+     "s": 89,
+     "a": 2
+    },
+    {
+     "s": 101,
+     "a": 11
+    },
+    {
+     "s": 84,
+     "a": 24
+    },
+    {
+     "s": 87,
+     "a": 5
+    }
+   ],
+   "tests": [
+    {
+     "s": 88,
+     "a": 2
+    },
+    {
+     "s": 88,
+     "a": 4
+    },
+    {
+     "s": 96,
+     "a": 10
+    },
+    {
+     "s": 96,
+     "a": 16
+    }
+   ]
+  },
+  {
+   "id": "tajweed_idgham",
+   "level": 2,
+   "order": 5,
+   "rules": [
+    "idgham_ghunnah",
+    "idgham_bila_ghunnah"
+   ],
+   "colorClasses": [
+    "idgham_ghunnah",
+    "idgham_wo_ghunnah"
+   ],
+   "title": {
+    "tr": "İdgam: meal gunne / bila gunne",
+    "en": "Idgham: with / without ghunnah",
+    "ar": "الإدغام بغنة وبلا غنة",
+    "de": "Idgham: mit / ohne Ghunna",
+    "fr": "Idgham : avec / sans ghunna",
+    "id": "Idgham: bighunnah / bilaghunnah",
+    "ur": "ادغام: بغنہ / بلا غنہ",
+    "ru": "Идгам: с гунной / без гунны",
+    "es": "Idgham: con / sin ghunna",
+    "it": "Idgham: con / senza ghunna",
+    "ms": "Idgham: bighunnah / bilaghunnah",
+    "bn": "ইদগাম: গুন্নাহসহ / গুন্নাহ ছাড়া",
+    "hi": "इदग़ाम: ग़ुन्ना के साथ / बिना ग़ुन्ना",
+    "th": "อิดฆอม: มีฆุนนะฮ์ / ไม่มีฆุนนะฮ์"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 26,
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "s": 83,
+     "a": 1,
+     "rule": "idgham_bila_ghunnah"
+    },
+    {
+     "s": 80,
+     "a": 14,
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "s": 107,
+     "a": 4,
+     "rule": "idgham_bila_ghunnah"
+    },
+    {
+     "s": 80,
+     "a": 28,
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "s": 79,
+     "a": 33,
+     "rule": "idgham_bila_ghunnah"
+    }
+   ],
+   "tests": [
+    {
+     "s": 83,
+     "a": 9,
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "s": 85,
+     "a": 16,
+     "rule": "idgham_bila_ghunnah"
+    },
+    {
+     "s": 85,
+     "a": 3,
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "s": 96,
+     "a": 7,
+     "rule": "idgham_bila_ghunnah"
+    }
+   ]
+  },
+  {
+   "id": "tajweed_iqlab",
+   "level": 2,
+   "order": 6,
+   "rules": [
+    "iqlab"
+   ],
+   "colorClasses": [
+    "iqlab"
+   ],
+   "title": {
+    "tr": "İklab",
+    "en": "Iqlab",
+    "ar": "الإقلاب",
+    "de": "Iqlab",
+    "fr": "Iqlab",
+    "id": "Iqlab",
+    "ur": "اقلاب",
+    "ru": "Икляб",
+    "es": "Iqlab",
+    "it": "Iqlab",
+    "ms": "Iqlab",
+    "bn": "ইকলাব",
+    "hi": "इक़लाब",
+    "th": "อิกลาบ"
+   },
+   "examples": [
+    {
+     "s": 80,
+     "a": 16
+    },
+    {
+     "s": 80,
+     "a": 27
+    },
+    {
+     "s": 81,
+     "a": 9
+    },
+    {
+     "s": 91,
+     "a": 12
+    },
+    {
+     "s": 90,
+     "a": 2
+    },
+    {
+     "s": 92,
+     "a": 8
+    }
+   ],
+   "tests": [
+    {
+     "s": 104,
+     "a": 4
+    },
+    {
+     "s": 86,
+     "a": 7
+    },
+    {
+     "s": 96,
+     "a": 15
+    },
+    {
+     "s": 91,
+     "a": 14
+    }
+   ]
+  },
+  {
+   "id": "tajweed_ikhfa",
+   "level": 2,
+   "order": 7,
+   "rules": [
+    "ikhfa"
+   ],
+   "colorClasses": [
+    "ikhafa"
+   ],
+   "title": {
+    "tr": "İhfa",
+    "en": "Ikhfa",
+    "ar": "الإخفاء",
+    "de": "Ikhfa",
+    "fr": "Ikhfa",
+    "id": "Ikhfa",
+    "ur": "اخفاء",
+    "ru": "Ихфа",
+    "es": "Ikhfa",
+    "it": "Ikhfa",
+    "ms": "Ikhfa",
+    "bn": "ইখফা",
+    "hi": "इख़्फ़ा",
+    "th": "อิคห์ฟาอ์"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 34
+    },
+    {
+     "s": 82,
+     "a": 11
+    },
+    {
+     "s": 79,
+     "a": 37
+    },
+    {
+     "s": 79,
+     "a": 44
+    },
+    {
+     "s": 80,
+     "a": 2
+    },
+    {
+     "s": 80,
+     "a": 6
+    }
+   ],
+   "tests": [
+    {
+     "s": 81,
+     "a": 2
+    },
+    {
+     "s": 81,
+     "a": 9
+    },
+    {
+     "s": 82,
+     "a": 1
+    },
+    {
+     "s": 83,
+     "a": 23
+    }
+   ]
+  },
+  {
+   "id": "tajweed_mim_sakin",
+   "level": 2,
+   "order": 8,
+   "rules": [
+    "ikhfa_shafawi",
+    "idgham_shafawi"
+   ],
+   "colorClasses": [
+    "ikhafa_shafawi",
+    "idgham_shafawi"
+   ],
+   "title": {
+    "tr": "Sâkin mîm: ihfa-i şefevi ve idgam-ı şefevi",
+    "en": "Sakin meem: ikhfa and idgham shafawi",
+    "ar": "الميم الساكنة: الإخفاء والإدغام الشفويان",
+    "de": "Ruhendes Mim: Ikhfa und Idgham shafawi",
+    "fr": "Mim sukun : ikhfa et idgham shafawi",
+    "id": "Mim mati: ikhfa dan idgham syafawi",
+    "ur": "ساکن میم: اخفائے شفوی اور ادغامِ شفوی",
+    "ru": "Сукунный мим: ихфа и идгам шафави",
+    "es": "Mim con sukun: ikhfa e idgham shafawi",
+    "it": "Mim con sukun: ikhfa e idgham shafawi",
+    "ms": "Mim mati: ikhfa dan idgham syafawi",
+    "bn": "সাকিন মীম: ইখফায়ে ও ইদগামে শাফাবী",
+    "hi": "साकिन मीम: इख़्फ़ाए शफ़वी और इदग़ामे शफ़वी",
+    "th": "มีมสุกูน: อิคห์ฟาอ์และอิดฆอมชะฟะวีย์"
+   },
+   "examples": [
+    {
+     "s": 79,
+     "a": 14,
+     "rule": "ikhfa_shafawi"
+    },
+    {
+     "s": 104,
+     "a": 8,
+     "rule": "idgham_shafawi"
+    },
+    {
+     "s": 81,
+     "a": 22,
+     "rule": "ikhfa_shafawi"
+    },
+    {
+     "s": 85,
+     "a": 20,
+     "rule": "idgham_shafawi"
+    },
+    {
+     "s": 84,
+     "a": 24,
+     "rule": "ikhfa_shafawi"
+    },
+    {
+     "s": 83,
+     "a": 4,
+     "rule": "idgham_shafawi"
+    }
+   ],
+   "tests": [
+    {
+     "s": 88,
+     "a": 22,
+     "rule": "ikhfa_shafawi"
+    },
+    {
+     "s": 106,
+     "a": 4,
+     "rule": "idgham_shafawi"
+    },
+    {
+     "s": 105,
+     "a": 4,
+     "rule": "ikhfa_shafawi"
+    },
+    {
+     "s": 83,
+     "a": 14,
+     "rule": "idgham_shafawi"
+    }
+   ]
+  },
+  {
+   "id": "tajweed_qalqalah",
+   "level": 2,
+   "order": 9,
+   "rules": [
+    "qalqalah"
+   ],
+   "colorClasses": [
+    "qalaqah"
+   ],
+   "title": {
+    "tr": "Kalkale",
+    "en": "Qalqalah",
+    "ar": "القلقلة",
+    "de": "Qalqala",
+    "fr": "Qalqala",
+    "id": "Qalqalah",
+    "ur": "قلقلہ",
+    "ru": "Калькаля",
+    "es": "Qalqala",
+    "it": "Qalqala",
+    "ms": "Qalqalah",
+    "bn": "কলকলা",
+    "hi": "क़लक़ला",
+    "th": "กอลกอละฮ์"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 8
+    },
+    {
+     "s": 79,
+     "a": 3
+    },
+    {
+     "s": 79,
+     "a": 4
+    },
+    {
+     "s": 80,
+     "a": 39
+    },
+    {
+     "s": 85,
+     "a": 2
+    },
+    {
+     "s": 85,
+     "a": 3
+    }
+   ],
+   "tests": [
+    {
+     "s": 86,
+     "a": 1
+    },
+    {
+     "s": 88,
+     "a": 16
+    },
+    {
+     "s": 89,
+     "a": 30
+    },
+    {
+     "s": 90,
+     "a": 10
+    }
+   ]
+  },
+  {
+   "id": "tajweed_madd_types",
+   "level": 3,
+   "order": 10,
+   "rules": [
+    "madd_muttasil",
+    "madd_munfasil",
+    "madd_lazim",
+    "madd_arid"
+   ],
+   "colorClasses": [
+    "madda_obligatory",
+    "madda_necessary",
+    "madda_permissible"
+   ],
+   "title": {
+    "tr": "Med çeşitleri",
+    "en": "Types of madd",
+    "ar": "أنواع المد",
+    "de": "Arten der Dehnung (Madd)",
+    "fr": "Types de madd",
+    "id": "Jenis-jenis mad",
+    "ur": "مد کی اقسام",
+    "ru": "Виды мадда",
+    "es": "Tipos de madd",
+    "it": "Tipi di madd",
+    "ms": "Jenis-jenis mad",
+    "bn": "মাদের প্রকারভেদ",
+    "hi": "मद के प्रकार",
+    "th": "ประเภทของมัด"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 1,
+     "rule": "madd_muttasil"
+    },
+    {
+     "s": 78,
+     "a": 23,
+     "rule": "madd_munfasil"
+    },
+    {
+     "s": 80,
+     "a": 33,
+     "rule": "madd_lazim"
+    },
+    {
+     "s": 1,
+     "a": 3,
+     "rule": "madd_arid"
+    },
+    {
+     "s": 80,
+     "a": 30,
+     "rule": "madd_muttasil"
+    },
+    {
+     "s": 81,
+     "a": 15,
+     "rule": "madd_munfasil"
+    }
+   ],
+   "tests": [
+    {
+     "s": 79,
+     "a": 34,
+     "rule": "madd_lazim"
+    },
+    {
+     "s": 81,
+     "a": 26,
+     "rule": "madd_arid"
+    },
+    {
+     "s": 86,
+     "a": 1,
+     "rule": "madd_muttasil"
+    },
+    {
+     "s": 84,
+     "a": 16,
+     "rule": "madd_munfasil"
+    }
+   ]
+  },
+  {
+   "id": "tajweed_lam_wasl",
+   "level": 3,
+   "order": 11,
+   "rules": [
+    "lam_shamsiyyah",
+    "lam_qamariyyah",
+    "hamzat_wasl"
+   ],
+   "colorClasses": [
+    "laam_shamsiyah",
+    "ham_wasl"
+   ],
+   "title": {
+    "tr": "Elif-Lâm ve hemze-i vasl",
+    "en": "Al- (sun/moon letters) and hamzat al-wasl",
+    "ar": "اللام الشمسية والقمرية وهمزة الوصل",
+    "de": "Lam schamsiyya/qamariyya und Hamzat al-wasl",
+    "fr": "Lam solaire/lunaire et hamzat al-wasl",
+    "id": "Lam syamsiyah/qamariyah dan hamzah washal",
+    "ur": "لامِ شمسی و قمری اور ہمزۂ وصل",
+    "ru": "Лям шамсия/камария и хамзат аль-васль",
+    "es": "Lam solar/lunar y hamzat al-wasl",
+    "it": "Lam solare/lunare e hamzat al-wasl",
+    "ms": "Lam syamsiyah/qamariyah dan hamzah wasal",
+    "bn": "লামে শামসিয়্যাহ/কামারিয়্যাহ ও হামযাতুল ওয়াসল",
+    "hi": "लामे शम्सिय्या/क़मरिय्या और हमज़तुल वस्ल",
+    "th": "ลามชัมสียะฮ์/เกาะมะริยะฮ์และฮัมซะตุลวัศล์"
+   },
+   "examples": [
+    {
+     "s": 79,
+     "a": 1,
+     "rule": "lam_shamsiyyah"
+    },
+    {
+     "s": 78,
+     "a": 7,
+     "rule": "lam_qamariyyah"
+    },
+    {
+     "s": 1,
+     "a": 3,
+     "rule": "hamzat_wasl"
+    },
+    {
+     "s": 79,
+     "a": 2,
+     "rule": "lam_shamsiyyah"
+    },
+    {
+     "s": 83,
+     "a": 21,
+     "rule": "lam_qamariyyah"
+    },
+    {
+     "s": 81,
+     "a": 16,
+     "rule": "hamzat_wasl"
+    }
+   ],
+   "tests": [
+    {
+     "s": 89,
+     "a": 3,
+     "rule": "lam_shamsiyyah"
+    },
+    {
+     "s": 87,
+     "a": 11,
+     "rule": "lam_qamariyyah"
+    },
+    {
+     "s": 86,
+     "a": 3,
+     "rule": "hamzat_wasl"
+    },
+    {
+     "s": 90,
+     "a": 10,
+     "rule": "lam_shamsiyyah"
+    }
+   ]
+  },
+  {
+   "id": "tajweed_silent",
+   "level": 3,
+   "order": 12,
+   "rules": [
+    "silent_letters"
+   ],
+   "colorClasses": [
+    "slnt"
+   ],
+   "title": {
+    "tr": "Okunmayan harfler",
+    "en": "Silent letters",
+    "ar": "الحروف غير المنطوقة",
+    "de": "Nicht gesprochene Buchstaben",
+    "fr": "Lettres non prononcées",
+    "id": "Huruf yang tidak dibaca",
+    "ur": "نہ پڑھے جانے والے حروف",
+    "ru": "Непроизносимые буквы",
+    "es": "Letras que no se pronuncian",
+    "it": "Lettere non pronunciate",
+    "ms": "Huruf yang tidak dibaca",
+    "bn": "যে হরফ পড়া হয় না",
+    "hi": "जो हरफ़ नहीं पढ़े जाते",
+    "th": "อักษรที่ไม่อ่าน"
+   },
+   "examples": [
+    {
+     "s": 78,
+     "a": 28
+    },
+    {
+     "s": 79,
+     "a": 38
+    },
+    {
+     "s": 84,
+     "a": 11
+    },
+    {
+     "s": 89,
+     "a": 12
+    },
+    {
+     "s": 90,
+     "a": 18
+    },
+    {
+     "s": 80,
+     "a": 42
+    }
+   ],
+   "tests": [
+    {
+     "s": 83,
+     "a": 16
+    },
+    {
+     "s": 83,
+     "a": 30
+    },
+    {
+     "s": 84,
+     "a": 22
+    },
+    {
+     "s": 87,
+     "a": 16
+    }
+   ]
+  }
+ ]
+}

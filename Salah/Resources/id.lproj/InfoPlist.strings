@@ -3,3 +3,4 @@
 "NSAlarmKitUsageDescription" = "Akses alarm membuat alarm salat, tahajud, dan sahur Anda tetap berbunyi meski dalam mode senyap.";
 "NSCameraUsageDescription" = "Kamera digunakan untuk menampilkan arah kiblat di atas gambar kamera.";
 "NSPhotoLibraryAddUsageDescription" = "Izin menambahkan ke pustaka foto diperlukan untuk menyimpan wallpaper dan kartu ke Foto.";
+"NSMicrophoneUsageDescription" = "Mikrofon digunakan agar kamu bisa merekam bacaanmu dan mendengarkannya. Rekaman tidak pernah keluar dari perangkatmu.";

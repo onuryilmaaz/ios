@@ -19,3 +19,6 @@ DerivedData/
 *.pem
 *.key
 *.mobileprovision
+
+# whisper.cpp XCFramework (77 MB derleme çıktısı): depoya girmez, scripts/build-whisper.sh üretir.
+Vendor/whisper/whisper.xcframework/

@@ -123,6 +123,7 @@ private struct HifzReviewView: View {
   @State private var index = 0
   @State private var revealed = false
   @State private var verses: [Int: [Verse]] = [:]
+  @State private var reciting: HifzPlan.Card?
   @Bindable private var audio = QuranAudioPlayer.shared
 
   var body: some View {
@@ -211,6 +212,22 @@ private struct HifzReviewView: View {
           .buttonStyle(PressableStyle())
         }
 
+        if AppControlStore.shared.reciteOn {
+          Button {
+            Haptics.impact(.light)
+            reciting = card
+          } label: {
+            HStack(spacing: 7) {
+              Ionicon("mic-outline", size: 18, color: tokens.accent)
+              Text(t("learn.recite.memorize")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+            }
+            .frame(maxWidth: .infinity).padding(.vertical, 12)
+            .background(tokens.surface, in: .capsule)
+            .overlay(Capsule().stroke(tokens.line, lineWidth: 1))
+          }
+          .buttonStyle(PressableStyle())
+        }
+
         if revealed {
           HStack(spacing: 8) {
             rate(.forgot, "hifz.forgot", .outline, card)
@@ -222,6 +239,10 @@ private struct HifzReviewView: View {
       .padding(16).padding(.bottom, 84)
     }
     .scrollIndicators(.hidden)
+    .sheet(item: $reciting) { item in
+      ReciteReadingSheet(target: TopicRef(s: item.surah, a: item.verse)).environment(\.tokens, tokens)
+        .presentationDetents([.large]).presentationDragIndicator(.visible)
+    }
     .task(id: card.surah) {
       if verses[card.surah] == nil { verses[card.surah] = await QuranService.surah(card.surah) }
     }

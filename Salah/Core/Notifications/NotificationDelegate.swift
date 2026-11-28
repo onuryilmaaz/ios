@@ -125,6 +125,7 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
         if payload.type == "ezkar_reminder", let url = URL(string: "salah://zikirler/\(EzkarSession(rawValue: payload.when)?.linkName ?? "sabah")") {
           UIApplication.shared.open(url)
         }
+        if payload.type == "learn_reminder", let url = URL(string: "salah://ogren") { UIApplication.shared.open(url) }
         if payload.type == "ramadan_night", let url = URL(string: "salah://oruc") { UIApplication.shared.open(url) }
         if payload.type == "announcement" {
           PushStore.shared.recordOpen(payload.campaignId)

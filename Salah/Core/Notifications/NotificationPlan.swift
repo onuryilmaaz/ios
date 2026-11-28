@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 struct PlannedNotification: Equatable, Sendable {
-  enum Kind: String, Sendable { case prayerTime = "prayer_time", prayerReminder = "prayer_reminder", inspiration = "spiritual_reminder", religiousDay = "religious_day", friday = "cuma_reminder", comeback = "app_reminder", hatim = "hatim_reminder", ramadanNight = "ramadan_night", missed = "missed_prayer", journal = "dua_reminder", ezkar = "ezkar_reminder", fasting = "fasting_reminder" }
+  enum Kind: String, Sendable { case prayerTime = "prayer_time", prayerReminder = "prayer_reminder", inspiration = "spiritual_reminder", religiousDay = "religious_day", friday = "cuma_reminder", comeback = "app_reminder", hatim = "hatim_reminder", ramadanNight = "ramadan_night", missed = "missed_prayer", journal = "dua_reminder", ezkar = "ezkar_reminder", fasting = "fasting_reminder", learn = "learn_reminder" }
   var id: String
   var date: Date
   var kind: Kind
@@ -67,6 +67,8 @@ enum NotificationPlan {
   /// Plan bu sayıyı hiçbir ayar birleşiminde aşmaz (test ve sistem bildirimleri için pay kalır).
   static let maxPending = 60
   static let hatimDays = 3
+  /// Kur'an Öğren hatırlatması bu kadar gün ileriye kurulur (uygulama açılmasa da).
+  static let learnDays = 3
   static let prayerLimit = 44
   /// Uygulama açılmasa da bu kadar gün kurulur; prayerLimit (64 bekleyen bildirim sınırı) yakın günlerden başlayarak keser.
   static let daysAhead = 7
@@ -90,7 +92,7 @@ enum NotificationPlan {
     days: [PrayerDay], preferences p: NotificationPreferences, now: Date,
     calendar: Calendar = .current, verses: [NotificationInspiration] = [], hadiths: [NotificationInspiration] = [],
     religiousDays: [ReligiousDay] = [], alarmCovered: Set<String> = [], hatim: HatimReminder? = nil, nights: RamadanNightsReminder? = nil,
-    missed: MissedReminder? = nil, journal: [JournalReminder] = [], fasting: [FastingDay] = [], ezkarDone: Set<EzkarSession> = []
+    missed: MissedReminder? = nil, journal: [JournalReminder] = [], fasting: [FastingDay] = [], ezkarDone: Set<EzkarSession> = [], learnDoneToday: Bool? = nil
   ) -> [PlannedNotification] {
     guard p.enabled else { return [] }
     // Sessiz aralık sonrasını ŞİMDİ kur: uygulama kapalıyken de süre bitince
@@ -180,6 +182,19 @@ enum NotificationPlan {
           plan.append(.init(id: "ezkar.\(session.rawValue).\(Int(date.timeIntervalSince1970))", date: date, kind: .ezkar, when: session.rawValue,
                             title: t(prefix + "Title"), body: t(prefix + "Body")))
         }
+      }
+    }
+
+    // Kur'an Öğren: ayarlı saatte. `learnDoneToday == nil` modül kapalı demektir. Bugünkü hedef tamamlandıysa bugünün bildirimi kurulmaz.
+    if p.learn.enabled, let learnDoneToday {
+      let start = calendar.startOfDay(for: now)
+      for delta in 0..<learnDays where plan.count < budget - 4 {
+        if delta == 0, learnDoneToday { continue }
+        guard let day = calendar.date(byAdding: .day, value: delta, to: start),
+          let date = calendar.date(bySettingHour: p.learn.hour, minute: p.learn.minute, second: 0, of: day), date > cutoff
+        else { continue }
+        plan.append(.init(id: "learn.\(Int(date.timeIntervalSince1970))", date: date, kind: .learn,
+                          title: t("learn.notifTitle"), body: t("learn.notifBody")))
       }
     }
 

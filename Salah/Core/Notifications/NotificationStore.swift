@@ -153,13 +153,14 @@ final class NotificationStore {
       // Hicri gün, takvim ekranındakiyle aynı hesaptan (ReligiousCalendar.hijri).
       let fasting = snapshot.fasting ? FastingReminder.fastingDays(from: now(), days: NotificationPlan.daysAhead, hijri: { calendar.hijri($0) },
                                                                     enabled: snapshot.fastingGroups) : []
+      let learnDone: Bool? = persists && AppControlStore.shared.isOn("learn") ? LearnProgressStore.shared.completedToday : nil
       let ezkarDone = persists ? EzkarProgressStore.shared.completedSessions(date: localDateString(now())) : []
       let rest = NotificationPlan.build(days: days, preferences: snapshot, now: now(), verses: pools.verses,
                                         hadiths: pools.hadiths, religiousDays: calendar.religiousDays(now: now()),
                                         alarmCovered: alarmCovered, hatim: persists ? HatimPlanStore.shared.reminder(now: now()) : nil,
                                         nights: persists ? RamadanSchedule.nightsReminder(now: now()) : nil,
                                         // 1. aşamadakilerle birlikte hesaplansın: toplam üst sınırı (maxPending) aşmasın.
-                                        missed: missed, journal: persists ? DuaJournalStore.shared.reminders : [], fasting: fasting, ezkarDone: ezkarDone)
+                                        missed: missed, journal: persists ? DuaJournalStore.shared.reminders : [], fasting: fasting, ezkarDone: ezkarDone, learnDoneToday: learnDone)
         .filter { !$0.isPrayer && $0.kind != .missed }
       // Planda olmayan her şey (eski içerik bildirimleri, önceki sürümlerden kalanlar) silinir.
       let planned = prayerIDs.union(rest.map(delivery.identifier))
@@ -215,6 +216,8 @@ final class NotificationStore {
       localDateString(now()),
       persists ? DuaJournalStore.shared.signature : "",
       persists ? EzkarProgressStore.shared.signature : "",
+      persists ? LearnProgressStore.shared.signature : "",
+      persists ? String(AppControlStore.shared.isOn("learn")) : "",
     ].joined(separator: "|")
   }
 
@@ -262,6 +265,7 @@ final class NotificationStore {
     LocalStore.set(String(p.fasting), for: "NAFILE_FAST_REMINDER_ENABLED")
     LocalStore.encode(p.fastingGroups.map(\.rawValue).sorted(), for: "NAFILE_FAST_GROUPS")
     LocalStore.set(String(p.fastingSuhoor), for: "NAFILE_FAST_SUHOOR_ENABLED")
+    LocalStore.encode(p.learn, for: LearnReminder.key)
     LocalStore.set(p.muteUntil.map { String($0.timeIntervalSince1970 * 1000) }, for: "NOTIFICATION_MUTE_UNTIL")
   }
 
