@@ -1,42 +1,9 @@
 import SwiftUI
 
-/// Kur'an sekmesindeki giriş kartı: başlık, bugünkü hedef ilerlemesi (ilk kez tanıtım metni), seri varsa altın alev.
-struct LearnEntryCard: View {
-  @Environment(\.tokens) private var tokens
-  let onOpen: () -> Void
-
-  var body: some View {
-    let store = LearnProgressStore.shared
-    let streak = store.streak.count
-    Button { Haptics.impact(.light); onOpen() } label: {
-      HStack(spacing: 10.5) {
-        Ionicon("bulb-outline", size: 21, color: tokens.accent).frame(width: 42, height: 42).background(tokens.accentSoft, in: .circle)
-        VStack(alignment: .leading, spacing: 1.75) {
-          Text(t("learn.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-          Text(store.settings.onboarded ? t("learn.entryToday", ["done": store.todayMinutes, "goal": store.settings.goalMinutes]) : t("learn.entryNew"))
-            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        if streak > 0 {
-          HStack(spacing: 3.5) {
-            Ionicon("flame", size: 16, color: tokens.gold)
-            Text("\(streak)").font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.gold).tabularNumbers()
-          }.accessibilityElement(children: .ignore).accessibilityLabel(t("learn.streakDays", ["count": streak]))
-        }
-        Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
-      }
-      .padding(17.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-    }
-    .buttonStyle(PressableStyle())
-  }
-}
-
 /// Kur'an Öğren ana ekranı: hedef halkası ve seri, tekrar zamanı, dört bölüm, kaynaklar.
 struct LearnHubView: View {
   @Environment(\.tokens) private var tokens
-  @Bindable private var nav = QuranNavigation.shared
+  @Bindable private var nav = LearnNavigation.shared
   @State private var settingsOpen = false
   @State private var onboardingPushed = false
 
@@ -44,7 +11,7 @@ struct LearnHubView: View {
     let progress = LearnProgressStore.shared
     _ = LearnProviders.shared.revision
     return VStack(spacing: 0) {
-      StandardHeader(title: t("learn.title")) { menu }
+      StandardHeader(title: t("learn.title"), showBackButton: false) { menu }
       ScrollView {
         VStack(spacing: 14) {
           hero(progress)
@@ -53,7 +20,7 @@ struct LearnHubView: View {
           ForEach(LearnSection.allCases.filter { AppControlStore.shared.isOn($0.module) }) { section in
             sectionCard(section, progress)
           }
-          Button { Haptics.impact(.light); nav.path.append(.learnCredits) } label: {
+          Button { Haptics.impact(.light); nav.path.append(.credits) } label: {
             HStack(spacing: 7) {
               Text(t("learn.credits")).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.textSecondary)
               Ionicon(dirIcon("chevron-forward"), size: 14, color: tokens.inkSubtle)
@@ -71,7 +38,7 @@ struct LearnHubView: View {
       // İlk açılışta başlangıç sorusu bir kez (debug rotalarında kendiliğinden açılmaz).
       guard !onboardingPushed, !progress.settings.onboarded, DebugLaunch.learn == nil else { return }
       onboardingPushed = true
-      nav.path.append(.learnOnboarding)
+      nav.path.append(.onboarding)
     }
     .onAppear {
       if progress.justCompletedToday { Haptics.notify(.success); progress.acknowledgeCompletion() }
@@ -84,7 +51,7 @@ struct LearnHubView: View {
     Menu {
       Button { settingsOpen = true } label: { Label(t("learn.menuGoal"), systemImage: "target") }
       Button { settingsOpen = true } label: { Label(t("learn.menuReminder"), systemImage: "bell") }
-      Button { nav.path.append(.learnOnboarding) } label: { Label(t("learn.menuRedo"), systemImage: "arrow.counterclockwise") }
+      Button { nav.path.append(.onboarding) } label: { Label(t("learn.menuRedo"), systemImage: "arrow.counterclockwise") }
       if ReciteModelStore.shared.isReady, AppControlStore.shared.reciteOn {
         Button(role: .destructive) { confirmDeleteModel() } label: { Label(t("learn.recite.deleteModel"), systemImage: "xmark.bin") }
       }
@@ -167,7 +134,7 @@ struct LearnHubView: View {
   }
 
   private func reviewCard(_ due: Int) -> some View {
-    Button { Haptics.impact(.light); nav.path.append(.learnReview) } label: {
+    Button { Haptics.impact(.light); nav.path.append(.review) } label: {
       HStack(spacing: 10.5) {
         Ionicon("refresh-outline", size: 21, color: tokens.gold)
           .frame(width: 42, height: 42).background(tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50, in: .circle)
@@ -190,7 +157,7 @@ struct LearnHubView: View {
     let recommended = progress.recommendedSection == section
     return Button {
       Haptics.impact(.light)
-      if available { nav.path.append(.learnSection(section)) } else { Toast.info(t("learn.soonToast")) }
+      if available { nav.path.append(.section(section)) } else { Toast.info(t("learn.soonToast")) }
     } label: {
       HStack(alignment: .top, spacing: 10.5) {
         Ionicon(section.icon, size: 21, color: tokens.accent).frame(width: 42, height: 42).background(tokens.accentSoft, in: .circle)

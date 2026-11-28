@@ -6,7 +6,7 @@ struct RootView: View {
   @Environment(\.tokens) private var tokens
 
   enum Tab: Hashable {
-    case home, quran, tracker, assistant
+    case home, quran, learn, tracker, assistant
 
     var requiresAuthentication: Bool { self != .home }
   }
@@ -18,20 +18,7 @@ struct RootView: View {
   @State private var yearStory: Int?
 
   var body: some View {
-    TabView(selection: Binding(get: { tab }, set: { select($0) })) {
-      HomeView()
-        .tabItem { Label(t("tabs.home"), systemImage: "house.fill") }
-        .tag(Tab.home)
-      ModuleGated("quran") { SurahBrowserView() }.readableScreen()
-        .tabItem { Label(t("tabs.quran"), systemImage: "book.fill") }
-        .tag(Tab.quran)
-      ModuleGated("tracker") { TrackerView() }.readableScreen()
-        .tabItem { Label(t("tabs.tracker"), systemImage: "chart.bar.fill") }
-        .tag(Tab.tracker)
-      ModuleGated("assistant") { AssistantView() }.readableScreen()
-        .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
-        .tag(Tab.assistant)
-    }
+    tabs
     // RN: aktif #1f7356 / koyu #2e8a6a
     .tint(tokens.isDark ? Accent.s500 : Accent.s600)
     .overlay {
@@ -121,6 +108,10 @@ struct RootView: View {
     .onChange(of: tab) { _, next in
       if next == .home, HomeNavigation.shared.path.isEmpty { Task { await LocationWatch.check() } }
     }
+    // Sekme açıkken `learn` modülü kapanırsa Ana Sayfa'ya geçilir.
+    .onChange(of: AppControlStore.shared.isOn("learn")) { _, on in
+      if !on, tab == .learn { tab = .home }
+    }
     .onChange(of: NotificationNavigation.shared.homeRequest) {
       tab = .home
     }
@@ -130,6 +121,28 @@ struct RootView: View {
       if !authed, tab.requiresAuthentication { tab = .home }
       if !authed { QuranAudioPlayer.shared.stop() }
       if !authed { HomeNavigation.shared.path.removeAll() }
+    }
+  }
+
+  private var tabs: some View {
+    TabView(selection: Binding(get: { tab }, set: { select($0) })) {
+      HomeView()
+        .tabItem { Label(t("tabs.home"), systemImage: "house.fill") }
+        .tag(Tab.home)
+      ModuleGated("quran") { SurahBrowserView() }.readableScreen()
+        .tabItem { Label(t("tabs.quran"), systemImage: "book.fill") }
+        .tag(Tab.quran)
+      if AppControlStore.shared.isOn("learn") {
+        LearnTabView().readableScreen()
+          .tabItem { Label(t("tabs.learn"), systemImage: "graduationcap.fill") }
+          .tag(Tab.learn)
+      }
+      ModuleGated("tracker") { TrackerView() }.readableScreen()
+        .tabItem { Label(t("tabs.tracker"), systemImage: "chart.bar.fill") }
+        .tag(Tab.tracker)
+      ModuleGated("assistant") { AssistantView() }.readableScreen()
+        .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
+        .tag(Tab.assistant)
     }
   }
 
@@ -164,8 +177,9 @@ struct RootView: View {
       if tab != .quran { select(.quran) }
       QuranNavigation.shared.path = [.surah(id, nil)]
     case .learn(let section):
-      if tab != .quran { select(.quran) }
-      QuranNavigation.shared.path = [.learn] + (section.map { [QuranRoute.learnSection($0)] } ?? [])
+      guard AppControlStore.shared.isOn("learn") else { return }
+      if tab != .learn { select(.learn) }
+      if tab == .learn { LearnNavigation.shared.path = section.map { [LearnRoute.section($0)] } ?? [] }
     }
   }
 
@@ -412,7 +426,7 @@ enum DebugLaunch {
     #endif
   }
 
-  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits: Kur'an sekmesinde Kur'an Öğren ekranları.
+  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits: Öğren sekmesinde Kur'an Öğren ekranları.
   static var learn: String? {
     #if DEBUG
       guard let value = UserDefaults.standard.string(forKey: "SalahDebugRoute"), value == "learn" || value.hasPrefix("learn-") else { return nil }
@@ -424,9 +438,10 @@ enum DebugLaunch {
 
   static var tab: RootView.Tab? {
     #if DEBUG
-      if learn != nil { return .quran }
+      if learn != nil { return .learn }
       switch UserDefaults.standard.string(forKey: "SalahDebugTab") {
       case "quran": return .quran
+      case "learn": return .learn
       case "tracker": return .tracker
       case "assistant": return .assistant
       default: return nil

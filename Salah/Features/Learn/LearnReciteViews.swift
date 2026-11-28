@@ -73,7 +73,7 @@ struct ReciteModelCard: View {
 
 struct LearnReciteListView: View {
   @Environment(\.tokens) private var tokens
-  @Bindable private var nav = QuranNavigation.shared
+  @Bindable private var nav = LearnNavigation.shared
   @Bindable private var store = ReciteModelStore.shared
   @State private var surahs: [Surah] = []
   @State private var recent: [TopicRef] = []
@@ -116,7 +116,7 @@ struct LearnReciteListView: View {
     .sheet(isPresented: $pickerOpen) {
       ReciteVersePickerSheet(surahs: surahs) { ref in
         pickerOpen = false
-        nav.path.append(.learnRecite(ref))
+        nav.path.append(.recite(ref))
       }
       .environment(\.tokens, tokens).presentationDetents([.large]).presentationDragIndicator(.visible)
     }
@@ -127,7 +127,7 @@ struct LearnReciteListView: View {
   }
 
   private func row(_ ref: TopicRef) -> some View {
-    Button { Haptics.impact(.light); nav.path.append(.learnRecite(ref)) } label: {
+    Button { Haptics.impact(.light); nav.path.append(.recite(ref)) } label: {
       HStack(spacing: 10.5) {
         Text(ReciteLabel.text(ref, surahs: surahs)).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)
           .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)

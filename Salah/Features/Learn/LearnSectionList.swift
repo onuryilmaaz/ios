@@ -18,7 +18,7 @@ struct LearnListGroup: Identifiable, Equatable {
 /// Tecvid ve Kelimeler'in ortak ders listesi: sıralı kilit, durum, derse geçiş.
 struct LearnSectionListView: View {
   @Environment(\.tokens) private var tokens
-  @Bindable private var nav = QuranNavigation.shared
+  @Bindable private var nav = LearnNavigation.shared
   let section: LearnSection
   let order: [String]
   let groups: [LearnListGroup]
@@ -60,7 +60,7 @@ struct LearnSectionListView: View {
       : record.status == .inProgress ? t("learn.statusProgress") : ""
     return Button {
       Haptics.impact(.light)
-      if unlocked { nav.path.append(.learnLesson(section, row.id)) } else { Toast.info(t("learn.lockedToast")) }
+      if unlocked { nav.path.append(.lesson(section, row.id)) } else { Toast.info(t("learn.lockedToast")) }
     } label: {
       HStack(spacing: 10.5) {
         ZStack {

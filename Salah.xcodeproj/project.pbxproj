@@ -188,6 +188,7 @@
 		7F12502CAC2F3C0614A36D2A /* PrayerLockMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E349A9338C465189ADAF2735 /* PrayerLockMonitor.swift */; };
 		7F3A351131E9B6619FB6A61D /* LocationWatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74488A7CF7BBF4E5496A00E4 /* LocationWatchTests.swift */; };
 		7F5F0719C942EE27D482135E /* StorePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E10BC1F8302CD8A869F15D /* StorePreview.swift */; };
+		80397C0961595C23BC53E9CF /* LearnTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */; };
 		807A7776FD616AE0A5312FBA /* FastJournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29B6124081F8EF1BA996273 /* FastJournalView.swift */; };
 		81375BEB3A0CE331DE6EE4F1 /* LearnReciteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F188AFCED4006CD6C5C180FF /* LearnReciteTests.swift */; };
 		81A01981D85992D4D63D877F /* LearnLessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEA7607CB8C127DDB4E793C /* LearnLessonView.swift */; };
@@ -785,6 +786,7 @@
 		D88502AFE7A692141AF1321B /* HomeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTests.swift; sourceTree = "<group>"; };
 		D8D9070B005E2F5F1820A78D /* TourOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourOverlay.swift; sourceTree = "<group>"; };
 		D9F67CBE6ED7C4259A36CC70 /* PrayerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerWindow.swift; sourceTree = "<group>"; };
+		DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnTabView.swift; sourceTree = "<group>"; };
 		DB3A1E65580039825CA9BAAB /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		DBBC69C33AB789FC5E3CC9E9 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		DD3A747DCFF2C14F576F3706 /* learn-tajweed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-tajweed.json"; sourceTree = "<group>"; };
@@ -969,6 +971,7 @@
 				8ED95DCE598009177E6434FD /* LearnReviewSessionView.swift */,
 				098EC72FFC46FC147DCBC9AF /* LearnSectionList.swift */,
 				BC8ADCCF93319347FA6170B5 /* LearnStepViews.swift */,
+				DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */,
 				5E41EE46C447140ED613B1A2 /* LearnTajweedSection.swift */,
 				C91A089A896F1459B9186E1C /* LearnWordsSection.swift */,
 			);
@@ -2351,6 +2354,7 @@
 				EA145B9786AA568C64B85ACF /* LearnSectionList.swift in Sources */,
 				D40CD2F460A4DCB0713E5133 /* LearnSectionProvider.swift in Sources */,
 				AF0BFD8E6FA89AC6FDE90753 /* LearnStepViews.swift in Sources */,
+				80397C0961595C23BC53E9CF /* LearnTabView.swift in Sources */,
 				EE11E34EC9516F69506F94ED /* LearnTajweed.swift in Sources */,
 				892FE51B516F47E8AC0D1A87 /* LearnTajweedSection.swift in Sources */,
 				BC9CC46F4CE56401A1D79435 /* LearnWords.swift in Sources */,

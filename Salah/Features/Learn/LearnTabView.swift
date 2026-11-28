@@ -1,0 +1,73 @@
+import SwiftUI
+
+enum LearnRoute: Hashable {
+  case section(LearnSection)
+  case lesson(LearnSection, String)
+  case onboarding
+  case review
+  case credits
+  case recite(TopicRef)
+  #if DEBUG
+  case demo
+  case reciteBench
+  #endif
+}
+
+@Observable
+final class LearnNavigation {
+  static let shared = LearnNavigation()
+  var path: [LearnRoute] = []
+}
+
+/// Öğren sekmesi: kökte Kur'an Öğren ana ekranı, kendi gezinme yığını.
+struct LearnTabView: View {
+  @Bindable private var nav = LearnNavigation.shared
+  @State private var debugOpened = false
+
+  var body: some View {
+    NavigationStack(path: $nav.path) {
+      LearnHubView()
+        .navigationDestination(for: LearnRoute.self) { route in
+          switch route {
+          case .section(let section): LearnGate(section) { LearnSectionView(section: section) }
+          case .lesson(let section, let id): LearnGate(section) { LearnLessonLoaderView(section: section, lessonID: id) }
+          case .onboarding: LearnGate { LearnOnboardingView() }
+          case .review: LearnGate { LearnReviewSessionView() }
+          case .credits: LearnGate { LearnCreditsView() }
+          case .recite(let ref): LearnGate(.recite) { ReciteReadingView(target: ref) }
+          #if DEBUG
+          case .demo: LearnGate { LearnDemoView() }
+          case .reciteBench: LearnGate(.recite) { LearnReciteBenchView() }
+          #endif
+          }
+        }
+    }
+    .task { openDebug() }
+  }
+
+  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
+  private func openDebug() {
+    guard !debugOpened, let mode = DebugLaunch.learn else { return }
+    debugOpened = true
+    switch mode {
+    case "learn-onboarding": nav.path = [.onboarding]
+    #if DEBUG
+    case "learn-demo": nav.path = [.demo]
+    #endif
+    case "learn-credits": nav.path = [.credits]
+    case "learn-tajweed": nav.path = [.section(.tajweed)]
+    case "learn-tajweed-lesson":
+      // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnTajweedProvider.sortedLessons.first?.id { nav.path = [.section(.tajweed), .lesson(.tajweed, id)] }
+    case "learn-recite": nav.path = [.section(.recite)]
+    case "learn-recite-verse": nav.path = [.section(.recite), .recite(TopicRef(s: 1, a: 1))]
+    #if DEBUG
+    case "learn-recite-bench": nav.path = [.section(.recite), .reciteBench]
+    #endif
+    case "learn-words": nav.path = [.section(.words)]
+    case "learn-words-lesson":
+      if let id = LearnWordsPlan.order.first { nav.path = [.section(.words), .lesson(.words, id)] }
+    default: nav.path = []
+    }
+  }
+}
