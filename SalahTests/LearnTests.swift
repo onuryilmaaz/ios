@@ -190,7 +190,7 @@ struct LearnTests {
     #expect(LearnCatalog.elifba?.lessonCount == 29 && (LearnCatalog.elifba?.items.count ?? 0) > 100)
     #expect(LearnCatalog.tajweed?.lessons.count == 12 && LearnCatalog.tajweed?.rules.count == 20)
     #expect(LearnCatalog.words?.prayer.count == 13 && LearnCatalog.words?.frequent.count == 300)
-    #expect(LearnCatalog.attributions.count == 6 && LearnCatalog.attributions.allSatisfy { !$0.link.isEmpty })
+    #expect(LearnCatalog.attributions.count == 7 && LearnCatalog.attributions.allSatisfy { !$0.link.isEmpty })
     #expect(LearnCatalog.lessonCount(.words) == 50 && LearnCatalog.lessonCount(.recite) == 0)
   }
 

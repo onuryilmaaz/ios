@@ -211,11 +211,11 @@ struct LearnElifbaTests {
 
   // MARK: Hazır olma ve bağlantı
 
-  @Test func sectionIsSoonWithoutAudioFiles() {
-    // Test paketinde ses klasörü yok: bölüm kayıtlı ama "Yakında" (debug bayrağı kapalı).
+  @Test func sectionAvailabilityFollowsAudioFiles() {
+    // Bölüm, pakette `elifba/l.elif.m4a` varken açık, yokken "Yakında" (debug bayrağı kapalı).
     #expect(LearnProviders.shared.provider(for: .elifba) != nil)
-    #expect(!LearnCatalog.elifbaAudioAvailable)
-    #expect(!DebugLaunch.elifbaReady && !LearnProviders.shared.isAvailable(.elifba))
+    #expect(!DebugLaunch.elifbaReady)
+    #expect(LearnProviders.shared.isAvailable(.elifba) == LearnCatalog.elifbaAudioAvailable)
     #expect(LearnProviders.shared.provider(forCard: "eb:l.be")?.section == .elifba)
   }
 
