@@ -17,7 +17,7 @@ struct LearnReciteBenchView: View {
           .frame(maxWidth: .infinity, alignment: .leading).padding(16).textSelection(.enabled)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task { await run() }
   }

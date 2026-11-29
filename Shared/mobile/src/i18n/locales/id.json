@@ -2483,6 +2483,29 @@
     "stopAll": "Hentikan pemutaran"
   },
   "learn": {
+    "look": {
+      "title": "Tampilan",
+      "tezhip": "Iluminasi",
+      "cini": "Keramik"
+    },
+    "path": {
+      "start": "Mulai",
+      "retry": "Ulangi",
+      "locked": "Selesaikan dulu pelajaran sebelumnya",
+      "reviewNode": "Ulasan",
+      "reviewSub": "Ulasan unit",
+      "unitDone": "Unit selesai",
+      "reviewBadge": "Waktunya mengulang",
+      "todayDone": "Selesai hari ini",
+      "weekDone": "Minggu yang hebat! Target 7 hari tercapai",
+      "sounds": "Efek suara",
+      "pickVerse": "Pilih ayat lain",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "selesai",
+      "stateCurrent": "berikutnya",
+      "stateOpen": "terbuka",
+      "stateLocked": "terkunci"
+    },
     "level": "Tingkat {{level}}",
     "statusLocked": "Terkunci",
     "statusPassed": "Lulus, {{score}}%",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Pengingat",
     "menuRedo": "Ulangi pertanyaan awal",
     "menuReset": "Atur ulang kemajuan",
+    "syncLast": "Terakhir disinkronkan: {{time}}",
+    "syncNow": "baru saja",
+    "syncFailed": "Gagal menyinkronkan",
+    "resetFailed": "Kemajuan tidak dapat diatur ulang. Periksa koneksi dan coba lagi.",
     "resetTitle": "Atur ulang kemajuan?",
     "resetBody": "Pelajaran, kartu ulasan, rangkaian, dan pengaturan targetmu akan dihapus. Tindakan ini tidak dapat dibatalkan.",
     "resetConfirm": "Atur ulang",

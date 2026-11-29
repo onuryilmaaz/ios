@@ -2483,6 +2483,29 @@
     "stopAll": "Arrêter l'écoute"
   },
   "learn": {
+    "look": {
+      "title": "Apparence",
+      "tezhip": "Enluminure",
+      "cini": "Faïence"
+    },
+    "path": {
+      "start": "Commencer",
+      "retry": "Refaire",
+      "locked": "Termine d'abord la leçon précédente",
+      "reviewNode": "Révision",
+      "reviewSub": "Révision de l'unité",
+      "unitDone": "Unité terminée",
+      "reviewBadge": "C'est l'heure de réviser",
+      "todayDone": "Terminé pour aujourd'hui",
+      "weekDone": "Super semaine ! Objectif atteint les 7 jours",
+      "sounds": "Effets sonores",
+      "pickVerse": "Choisir un autre verset",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "terminée",
+      "stateCurrent": "suivante",
+      "stateOpen": "ouverte",
+      "stateLocked": "verrouillée"
+    },
     "level": "Niveau {{level}}",
     "statusLocked": "Verrouillée",
     "statusPassed": "Réussie, {{score}} %",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Rappel",
     "menuRedo": "Refaire la question de départ",
     "menuReset": "Réinitialiser la progression",
+    "syncLast": "Dernière synchronisation : {{time}}",
+    "syncNow": "à l'instant",
+    "syncFailed": "Synchronisation impossible",
+    "resetFailed": "La progression n'a pas pu être réinitialisée. Vérifie ta connexion et réessaie.",
     "resetTitle": "Réinitialiser la progression ?",
     "resetBody": "Tes leçons, cartes de révision, série et réglages d'objectif seront supprimés. Cette action est irréversible.",
     "resetConfirm": "Réinitialiser",

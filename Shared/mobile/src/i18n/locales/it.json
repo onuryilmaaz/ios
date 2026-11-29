@@ -2483,6 +2483,29 @@
     "stopAll": "Interrompi l'ascolto"
   },
   "learn": {
+    "look": {
+      "title": "Aspetto",
+      "tezhip": "Miniatura",
+      "cini": "Maiolica"
+    },
+    "path": {
+      "start": "Inizia",
+      "retry": "Ripeti",
+      "locked": "Completa prima la lezione precedente",
+      "reviewNode": "Ripasso",
+      "reviewSub": "Ripasso dell'unità",
+      "unitDone": "Unità completata",
+      "reviewBadge": "È ora di ripassare",
+      "todayDone": "Fatto per oggi",
+      "weekDone": "Settimana fantastica! Obiettivo raggiunto per 7 giorni",
+      "sounds": "Effetti sonori",
+      "pickVerse": "Scegli un altro versetto",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "completata",
+      "stateCurrent": "prossima",
+      "stateOpen": "aperta",
+      "stateLocked": "bloccata"
+    },
     "level": "Livello {{level}}",
     "statusLocked": "Bloccata",
     "statusPassed": "Superata, {{score}}%",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Promemoria",
     "menuRedo": "Rifai la domanda iniziale",
     "menuReset": "Azzera i progressi",
+    "syncLast": "Ultima sincronizzazione: {{time}}",
+    "syncNow": "adesso",
+    "syncFailed": "Sincronizzazione non riuscita",
+    "resetFailed": "Impossibile azzerare i progressi. Controlla la connessione e riprova.",
     "resetTitle": "Azzerare i progressi?",
     "resetBody": "Lezioni, carte di ripasso, serie e impostazioni dell'obiettivo verranno eliminate. L'azione non può essere annullata.",
     "resetConfirm": "Azzera",

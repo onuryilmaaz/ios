@@ -19,7 +19,7 @@ struct LearnVerseView: View {
 
   private var flowing: some View {
     QuranArabicText.styled(
-      text: "", segments: LearnVerseWords.joined(verse.words, keep: verse.highlight), color: tokens.textPrimary, accent: tokens.accent, size: size
+      text: "", segments: LearnVerseWords.joined(verse.words, keep: verse.highlight), color: tokens.textPrimary, accent: tokens.learn.accent, size: size
     )
     .lineSpacing(size * 0.7).multilineTextAlignment(.center).frame(maxWidth: .infinity, alignment: .center)
     .environment(\.layoutDirection, .rightToLeft)
@@ -29,9 +29,9 @@ struct LearnVerseView: View {
     FlowLayout(spacing: 7) {
       ForEach(Array(verse.words.enumerated()), id: \.offset) { i, word in
         let marked = verse.marked.contains(i)
-        Text(QuranFont.text(word.text)).font(.custom(QuranFont.name, size: 24)).foregroundStyle(marked ? tokens.accent : tokens.textPrimary)
+        Text(QuranFont.text(word.text)).font(.custom(QuranFont.name, size: 24)).foregroundStyle(marked ? tokens.learn.accent : tokens.textPrimary)
           .padding(.horizontal, 10.5).padding(.vertical, 7)
-          .background(marked ? tokens.accentSoft : tokens.fill, in: .rect(cornerRadius: 14))
+          .background(marked ? tokens.learn.accentSoft : tokens.learn.fill, in: .rect(cornerRadius: 14))
       }
     }
     .environment(\.layoutDirection, .rightToLeft).frame(maxWidth: .infinity, alignment: .trailing)
@@ -52,8 +52,8 @@ struct LearnTapInVerseCard: View {
         Text(t("learn.tj.tapHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 24))
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
       FlowLayout(spacing: 9) {
         ForEach(Array(step.verse.words.enumerated()), id: \.offset) { i, word in wordButton(i, word, picked: picked) }
       }
@@ -64,15 +64,15 @@ struct LearnTapInVerseCard: View {
   private func wordButton(_ i: Int, _ word: LearnVerseWord, picked: Int?) -> some View {
     let answered = picked != nil
     let isTarget = step.targets.contains(i), isPicked = picked == i
-    let border: Color = !answered ? tokens.line : isTarget ? tokens.accent : isPicked ? tokens.danger : tokens.line
+    let border: Color = !answered ? tokens.learn.line : isTarget ? tokens.learn.accent : isPicked ? tokens.danger : tokens.learn.line
     let segments = LearnVerseWords.segments(of: word, keep: answered && isTarget ? step.verse.highlight : [])
     return Button {
       guard !answered else { return }
       Haptics.notify(session.answer(i) ? .success : .error)
     } label: {
-      QuranArabicText.styled(text: "", segments: segments, color: tokens.textPrimary, accent: tokens.accent, size: 26)
+      QuranArabicText.styled(text: "", segments: segments, color: tokens.textPrimary, accent: tokens.learn.accent, size: 26)
         .padding(.horizontal, 12.25).padding(.vertical, 8.75).frame(minHeight: 44)
-        .background(answered && isTarget ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 17.5))
+        .background(answered && isTarget ? tokens.learn.accentSoft : tokens.learn.card, in: .rect(cornerRadius: 17.5))
         .overlay(RoundedRectangle(cornerRadius: 17.5).stroke(border, lineWidth: answered && (isTarget || isPicked) ? 1.5 : 1))
     }
     .buttonStyle(PressableStyle())
@@ -108,8 +108,8 @@ struct LearnListenRepeatCard: View {
         }
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 24))
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
       recordCard
     }
     .onAppear { recorder.refreshPermission() }
@@ -128,8 +128,8 @@ struct LearnListenRepeatCard: View {
           if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
         } label: {
           HStack(spacing: 7) {
-            Ionicon("mic-off-outline", size: 18, color: tokens.accent)
-            Text(t("learn.rec.denied")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).multilineTextAlignment(.leading)
+            Ionicon("mic-off-outline", size: 18, color: tokens.learn.accent)
+            Text(t("learn.rec.denied")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent).multilineTextAlignment(.leading)
           }.frame(maxWidth: .infinity, minHeight: 44)
         }.buttonStyle(PressableStyle())
       } else {
@@ -138,12 +138,12 @@ struct LearnListenRepeatCard: View {
           if recorder.phase == .recording { recorder.stopRecording() } else { Task { await recorder.start() } }
         } label: {
           HStack(spacing: 7) {
-            Ionicon(recorder.phase == .recording ? "stop-circle" : "mic", size: 20, color: recorder.phase == .recording ? tokens.onAccent : tokens.accent)
+            Ionicon(recorder.phase == .recording ? "stop-circle" : "mic", size: 20, color: recorder.phase == .recording ? tokens.learn.onAccent : tokens.learn.accent)
             Text(t(recorder.phase == .recording ? "learn.rec.stop" : recorder.phase == .idle ? "learn.rec.record" : "learn.rec.again"))
-              .font(.system(size: 15, weight: .semibold)).foregroundStyle(recorder.phase == .recording ? tokens.onAccent : tokens.accent)
+              .font(.system(size: 15, weight: .semibold)).foregroundStyle(recorder.phase == .recording ? tokens.learn.onAccent : tokens.learn.accent)
           }
           .frame(maxWidth: .infinity, minHeight: 46)
-          .background(recorder.phase == .recording ? tokens.accent : tokens.accentSoft, in: .capsule)
+          .background(recorder.phase == .recording ? tokens.learn.accent : tokens.learn.accentSoft, in: .capsule)
         }.buttonStyle(PressableStyle())
         if recorder.phase == .recorded || recorder.phase == .playing {
           Button {
@@ -151,11 +151,11 @@ struct LearnListenRepeatCard: View {
             if recorder.phase == .playing { recorder.stopPlayback() } else { recorder.play() }
           } label: {
             HStack(spacing: 7) {
-              Ionicon(recorder.phase == .playing ? "stop-circle-outline" : "play-circle-outline", size: 20, color: tokens.accent)
-              Text(t(recorder.phase == .playing ? "learn.rec.stop" : "learn.rec.playback")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+              Ionicon(recorder.phase == .playing ? "stop-circle-outline" : "play-circle-outline", size: 20, color: tokens.learn.accent)
+              Text(t(recorder.phase == .playing ? "learn.rec.stop" : "learn.rec.playback")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent)
             }
             .frame(maxWidth: .infinity, minHeight: 46)
-            .overlay(Capsule().stroke(tokens.accent, lineWidth: 1))
+            .overlay(Capsule().stroke(tokens.learn.accent, lineWidth: 1))
           }.buttonStyle(PressableStyle())
         }
         if recorder.phase == .recorded, let verse = step.verse, modelStore.isReady, AppControlStore.shared.reciteOn {
@@ -164,11 +164,11 @@ struct LearnListenRepeatCard: View {
             if let samples = recorder.recordedSamples(), !samples.isEmpty { check = ReciteCheck(target: verse.ref, samples: samples) } else { Toast.info(t("learn.recite.noSpeech")) }
           } label: {
             HStack(spacing: 7) {
-              Ionicon("checkmark-done-outline", size: 20, color: tokens.accent)
-              Text(t("learn.recite.check")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+              Ionicon("checkmark-done-outline", size: 20, color: tokens.learn.accent)
+              Text(t("learn.recite.check")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent)
             }
             .frame(maxWidth: .infinity, minHeight: 46)
-            .overlay(Capsule().stroke(tokens.accent, lineWidth: 1))
+            .overlay(Capsule().stroke(tokens.learn.accent, lineWidth: 1))
           }.buttonStyle(PressableStyle())
         }
         if recorder.failed { Text(t("learn.rec.failed")).font(.system(size: 13)).foregroundStyle(tokens.danger) }
@@ -176,7 +176,7 @@ struct LearnListenRepeatCard: View {
       Text(t("learn.rec.hint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
     }
     .padding(14).frame(maxWidth: .infinity)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
   }
 }

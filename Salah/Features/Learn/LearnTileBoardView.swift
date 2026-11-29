@@ -171,11 +171,11 @@ struct LearnTileBoardCard: View {
     let on = active == id
     return Button { play(audio, id: id) } label: {
       HStack(spacing: 7) {
-        Ionicon(on ? "stop-circle-outline" : icon, size: 18, color: tokens.accent)
-        Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+        Ionicon(on ? "stop-circle-outline" : icon, size: 18, color: tokens.learn.accent)
+        Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent)
       }
       .padding(.horizontal, 17.5).frame(height: 42)
-      .background(tokens.accentSoft, in: .capsule)
+      .background(tokens.learn.accentSoft, in: .capsule)
     }
     .buttonStyle(PressableStyle())
     .opacity(audio.needsPack ? 0.55 : 1)
@@ -184,8 +184,8 @@ struct LearnTileBoardCard: View {
   private func smallListen(_ audio: LearnAudio, id: String) -> some View {
     let on = active == id
     return Button { play(audio, id: id) } label: {
-      Ionicon(on ? "stop-circle-outline" : "volume-high-outline", size: 17, color: tokens.accent)
-        .frame(width: 36, height: 36).background(tokens.accentSoft, in: .circle)
+      Ionicon(on ? "stop-circle-outline" : "volume-high-outline", size: 17, color: tokens.learn.accent)
+        .frame(width: 36, height: 36).background(tokens.learn.accentSoft, in: .circle)
     }
     .buttonStyle(PressableStyle())
     .opacity(audio.needsPack ? 0.55 : 1)
@@ -200,18 +200,18 @@ struct LearnTileBoardCard: View {
         Text(learnDirectional(step.title)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           .frame(maxWidth: .infinity, alignment: .leading)
         if let titleImage = step.titleImage, DiyanetImage.url(titleImage) != nil {
-          DiyanetGraphic(rel: titleImage, ink: tokens.textPrimary, accent: tokens.gold)
+          DiyanetGraphic(rel: titleImage, ink: tokens.textPrimary, accent: tokens.learn.gold)
             .frame(maxWidth: 112, maxHeight: 44)
         }
       }
       if let description = step.description, !description.isEmpty {
-        learnRichText(description, accent: tokens.gold).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary)
+        learnRichText(description, accent: tokens.learn.gold).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary)
       }
       if let audio = step.descriptionAudio { pill(t("learn.diyanet.listenDescription"), audio: audio, id: "description") }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
   }
 
   // MARK: Grup
@@ -248,7 +248,7 @@ struct LearnTileBoardCard: View {
       VStack(alignment: .leading, spacing: 10) {
         ForEach(Array(paragraphs.enumerated()), id: \.offset) { _, paragraph in
           if LearnDiyanetBuilder.hasLatin(paragraph) {
-            learnRichText(paragraph, accent: tokens.gold).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary)
+            learnRichText(paragraph, accent: tokens.learn.gold).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary)
           } else {
             LearnArabic(text: paragraph, size: 26, color: tokens.textPrimary)
           }
@@ -257,7 +257,7 @@ struct LearnTileBoardCard: View {
       if let audio { smallListen(audio, id: id) }
     }
     .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.fill, in: .rect(cornerRadius: 21))
+    .background(tokens.learn.fill, in: .rect(cornerRadius: 21))
   }
 
   // MARK: Satır ve karo
@@ -267,8 +267,8 @@ struct LearnTileBoardCard: View {
     return HStack(spacing: 8) {
       if let ritmik = row.ritmik {
         Button { play(ritmik, id: row.id) } label: {
-          Ionicon(active == row.id ? "stop-circle-outline" : "musical-notes-outline", size: 17, color: tokens.accent)
-            .frame(width: 36, height: 36).background(tokens.accentSoft, in: .circle)
+          Ionicon(active == row.id ? "stop-circle-outline" : "musical-notes-outline", size: 17, color: tokens.learn.accent)
+            .frame(width: 36, height: 36).background(tokens.learn.accentSoft, in: .circle)
         }
         .buttonStyle(PressableStyle())
         .opacity(ritmik.needsPack ? 0.55 : 1)
@@ -282,19 +282,19 @@ struct LearnTileBoardCard: View {
       .environment(\.layoutDirection, .rightToLeft)
     }
     .padding(row.highlighted ? 6 : 0)
-    .background(row.highlighted ? tokens.fill : Color.clear, in: .rect(cornerRadius: 17.5))
+    .background(row.highlighted ? tokens.learn.fill : Color.clear, in: .rect(cornerRadius: 17.5))
   }
 
   private func tileView(_ tile: LearnTile, count: Int, rowActive: Bool, fill: Bool = true) -> some View {
     let lit = rowActive || active == tile.id
     let size: Double = [1: 34, 2: 30, 3: 28, 4: 26][count] ?? 23
-    let textColor: Color = lit ? tokens.onAccent : tile.header ? tokens.accent : tokens.textPrimary
+    let textColor: Color = lit ? tokens.learn.onAccent : tile.header ? tokens.learn.accent : tokens.textPrimary
     return Button { play(tile.audio, id: tile.id) } label: {
       Group {
         switch tile.content {
         case .arabic(let text, let marked):
           if let marked, marked.contains("{") {
-            Text(learnMarkedArabic(marked, size: size, color: textColor, accent: lit ? tokens.onAccent : tokens.gold))
+            Text(learnMarkedArabic(marked, size: size, color: textColor, accent: lit ? tokens.learn.onAccent : tokens.learn.gold))
           } else {
             Text(QuranFont.text(text)).font(.custom(QuranFont.name, size: size)).foregroundStyle(textColor)
           }
@@ -302,7 +302,7 @@ struct LearnTileBoardCard: View {
           Text(learnDirectional(text)).font(.system(size: count == 1 ? 15 : 13, weight: tile.header ? .semibold : .regular)).foregroundStyle(textColor)
             .multilineTextAlignment(.center)
         case .image(let rel, let label):
-          let highlight = lit ? tokens.onAccent : tokens.gold
+          let highlight = lit ? tokens.learn.onAccent : tokens.learn.gold
           if let label {
             HStack(alignment: .center, spacing: 10) {
               if DiyanetImage.url(rel) != nil {
@@ -330,8 +330,8 @@ struct LearnTileBoardCard: View {
       .lineLimit(count == 1 ? nil : 2).minimumScaleFactor(0.5)
       .padding(.horizontal, 6).padding(.vertical, 8)
       .frame(maxWidth: fill ? .infinity : nil, minHeight: 54)
-      .background(lit ? tokens.accent : tile.header ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 17.5))
-      .overlay(RoundedRectangle(cornerRadius: 17.5).stroke(lit ? Color.clear : tokens.line, lineWidth: 1))
+      .background(lit ? tokens.learn.accent : tile.header ? tokens.learn.accentSoft : tokens.learn.card, in: .rect(cornerRadius: 17.5))
+      .overlay(RoundedRectangle(cornerRadius: 17.5).stroke(lit ? Color.clear : tokens.learn.line, lineWidth: 1))
       .opacity(tile.audio?.needsPack == true ? 0.7 : 1)
     }
     .buttonStyle(PressableStyle())
@@ -345,10 +345,10 @@ struct LearnTileBoardCard: View {
     return VStack(alignment: .leading, spacing: 8) {
       if verse.words.isEmpty {
         Button { play(verse.audio, id: verse.id) } label: {
-          LearnArabic(text: verse.arabic, size: 26, color: lit ? tokens.onAccent : tokens.textPrimary)
+          LearnArabic(text: verse.arabic, size: 26, color: lit ? tokens.learn.onAccent : tokens.textPrimary)
             .padding(14).frame(maxWidth: .infinity)
-            .background(lit ? tokens.accent : tokens.surface, in: .rect(cornerRadius: 21))
-            .overlay(RoundedRectangle(cornerRadius: 21).stroke(lit ? Color.clear : tokens.line, lineWidth: 1))
+            .background(lit ? tokens.learn.accent : tokens.learn.card, in: .rect(cornerRadius: 21))
+            .overlay(RoundedRectangle(cornerRadius: 21).stroke(lit ? Color.clear : tokens.learn.line, lineWidth: 1))
         }
         .buttonStyle(PressableStyle())
         .disabled(verse.audio == nil)

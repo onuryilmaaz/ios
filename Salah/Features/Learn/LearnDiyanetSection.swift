@@ -52,7 +52,7 @@ struct DiyanetPackCard: View {
     if state != .ready {
       VStack(alignment: .leading, spacing: 12) {
         HStack(spacing: 10.5) {
-          Ionicon("cloud-download-outline", size: 21, color: tokens.accent).frame(width: 42, height: 42).background(tokens.accentSoft, in: .circle)
+          Ionicon("cloud-download-outline", size: 21, color: tokens.learn.accent).frame(width: 42, height: 42).background(tokens.learn.accentSoft, in: .circle)
           Text(t("learn.diyanet.packTitle", ["size": store.packs[pack]?.sizeLabel ?? ""])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -61,21 +61,21 @@ struct DiyanetPackCard: View {
         switch state {
         case .downloading(let value):
           progress(value, label: t("learn.recite.downloading", ["percent": Int((value * 100).rounded())]))
-          AppButton(title: t("learn.recite.cancel"), variant: .secondary) { Haptics.impact(.light); store.cancel(pack: pack) }
+          LearnButton(title: t("learn.recite.cancel"), variant: .secondary) { Haptics.impact(.light); store.cancel(pack: pack) }
         case .verifying:
           progress(1, label: t("learn.recite.verifying"))
         case .extracting:
           progress(1, label: t("learn.diyanet.packExtracting"))
         case .failed(let failure):
           Text(message(failure)).font(.system(size: 13)).foregroundStyle(tokens.danger)
-          AppButton(title: t("common.retry")) { Haptics.impact(.medium); store.download(pack: pack) }
+          LearnButton(title: t("common.retry")) { Haptics.impact(.medium); store.download(pack: pack) }
         default:
-          AppButton(title: t("learn.recite.download")) { Haptics.impact(.medium); store.download(pack: pack) }
+          LearnButton(title: t("learn.recite.download")) { Haptics.impact(.medium); store.download(pack: pack) }
         }
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 24))
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
       .padding(.bottom, 3.5)
     }
   }
@@ -91,7 +91,7 @@ struct DiyanetPackCard: View {
   private func progress(_ value: Double, label: String) -> some View {
     VStack(alignment: .leading, spacing: 6) {
       GeometryReader { geo in
-        Capsule().fill(tokens.fill).overlay(alignment: .leading) { Capsule().fill(tokens.accent).frame(width: geo.size.width * value) }
+        Capsule().fill(tokens.learn.fill).overlay(alignment: .leading) { Capsule().fill(tokens.learn.accent).frame(width: geo.size.width * value) }
       }.frame(height: 6).environment(\.layoutDirection, .leftToRight)
       Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
     }

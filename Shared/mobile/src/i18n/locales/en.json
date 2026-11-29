@@ -2319,6 +2319,29 @@
     "stopAll": "Stop listening"
   },
   "learn": {
+    "look": {
+      "title": "Appearance",
+      "tezhip": "Illumination",
+      "cini": "Tilework"
+    },
+    "path": {
+      "start": "Start",
+      "retry": "Redo",
+      "locked": "Finish the previous lesson first",
+      "reviewNode": "Review",
+      "reviewSub": "Unit review",
+      "unitDone": "Unit complete",
+      "reviewBadge": "Time to review",
+      "todayDone": "Done for today",
+      "weekDone": "Great week! All 7 days on goal",
+      "sounds": "Sound effects",
+      "pickVerse": "Pick another verse",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "completed",
+      "stateCurrent": "next",
+      "stateOpen": "open",
+      "stateLocked": "locked"
+    },
     "level": "Level {{level}}",
     "statusLocked": "Locked",
     "statusPassed": "Passed, {{score}}%",
@@ -2441,6 +2464,10 @@
     "menuReminder": "Reminder",
     "menuRedo": "Redo the starting question",
     "menuReset": "Reset progress",
+    "syncLast": "Last synced: {{time}}",
+    "syncNow": "just now",
+    "syncFailed": "Could not sync",
+    "resetFailed": "Progress could not be reset. Check your connection and try again.",
     "resetTitle": "Reset progress?",
     "resetBody": "Your lessons, review cards, streak and goal settings will be deleted. This cannot be undone.",
     "resetConfirm": "Reset",

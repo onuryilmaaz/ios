@@ -2319,6 +2319,29 @@
     "stopAll": "Dinlemeyi durdur"
   },
   "learn": {
+    "look": {
+      "title": "Görünüm",
+      "tezhip": "Tezhip",
+      "cini": "Çini"
+    },
+    "path": {
+      "start": "Başla",
+      "retry": "Tekrar et",
+      "locked": "Önce önceki dersi bitir",
+      "reviewNode": "Tekrar",
+      "reviewSub": "Ünite tekrarı",
+      "unitDone": "Ünite tamam",
+      "reviewBadge": "Tekrar zamanı",
+      "todayDone": "Bugün tamam",
+      "weekDone": "Harika hafta! 7 günün hedefi tamam",
+      "sounds": "Ses efektleri",
+      "pickVerse": "Başka ayet seç",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "tamamlandı",
+      "stateCurrent": "sıradaki",
+      "stateOpen": "açık",
+      "stateLocked": "kilitli"
+    },
     "level": "Seviye {{level}}",
     "statusLocked": "Kilitli",
     "statusPassed": "Geçildi, %{{score}}",
@@ -2441,6 +2464,10 @@
     "menuReminder": "Hatırlatma",
     "menuRedo": "Başlangıç sorusunu yeniden yap",
     "menuReset": "İlerlemeyi sıfırla",
+    "syncLast": "Son eşitleme: {{time}}",
+    "syncNow": "şimdi",
+    "syncFailed": "Eşitlenemedi",
+    "resetFailed": "İlerleme sıfırlanamadı. İnternet bağlantını kontrol edip tekrar dene.",
     "resetTitle": "İlerleme sıfırlansın mı?",
     "resetBody": "Dersler, tekrar kartları, seri ve hedef ayarların silinir. Bu işlem geri alınamaz.",
     "resetConfirm": "Sıfırla",

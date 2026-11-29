@@ -2319,6 +2319,29 @@
     "stopAll": "إيقاف الاستماع"
   },
   "learn": {
+    "look": {
+      "title": "المظهر",
+      "tezhip": "التذهيب",
+      "cini": "الخزف"
+    },
+    "path": {
+      "start": "ابدأ",
+      "retry": "أعد الدرس",
+      "locked": "أكمل الدرس السابق أولاً",
+      "reviewNode": "مراجعة",
+      "reviewSub": "مراجعة الوحدة",
+      "unitDone": "اكتملت الوحدة",
+      "reviewBadge": "وقت المراجعة",
+      "todayDone": "تم لهذا اليوم",
+      "weekDone": "أسبوع رائع! حققت هدف الأيام السبعة",
+      "sounds": "المؤثرات الصوتية",
+      "pickVerse": "اختر آية أخرى",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "مكتمل",
+      "stateCurrent": "التالي",
+      "stateOpen": "مفتوح",
+      "stateLocked": "مقفل"
+    },
     "level": "المستوى {{level}}",
     "statusLocked": "مقفل",
     "statusPassed": "تم الاجتياز، {{score}}٪",
@@ -2441,6 +2464,10 @@
     "menuReminder": "التذكير",
     "menuRedo": "إعادة سؤال البداية",
     "menuReset": "إعادة ضبط التقدم",
+    "syncLast": "آخر مزامنة: {{time}}",
+    "syncNow": "الآن",
+    "syncFailed": "تعذرت المزامنة",
+    "resetFailed": "تعذرت إعادة ضبط التقدم. تحقق من اتصالك وحاول مرة أخرى.",
     "resetTitle": "هل تريد إعادة ضبط التقدم؟",
     "resetBody": "سيتم حذف دروسك وبطاقات المراجعة والسلسلة وإعدادات الهدف. لا يمكن التراجع عن ذلك.",
     "resetConfirm": "إعادة ضبط",

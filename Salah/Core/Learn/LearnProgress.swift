@@ -27,6 +27,8 @@ struct LearnSettings: Codable, Equatable, Sendable {
   var level: LearnLevel?
   var goalMinutes = 10
   var newCardsPerDay = LearnReview.defaultNewPerDay
+  /// Ayarın son değiştiği an (ms, epoch); sunucu eşitlemesinde büyük olan kazanır.
+  var updatedAt: Int64 = 0
 
   init() {}
 
@@ -36,6 +38,7 @@ struct LearnSettings: Codable, Equatable, Sendable {
     level = try? c.decodeIfPresent(LearnLevel.self, forKey: .level)
     goalMinutes = (try? c.decodeIfPresent(Int.self, forKey: .goalMinutes)).flatMap { $0 > 0 ? $0 : nil } ?? 10
     newCardsPerDay = (try? c.decodeIfPresent(Int.self, forKey: .newCardsPerDay)).flatMap { $0 > 0 ? $0 : nil } ?? LearnReview.defaultNewPerDay
+    updatedAt = (try? c.decodeIfPresent(Int64.self, forKey: .updatedAt)).flatMap { $0 > 0 ? $0 : nil } ?? 0
   }
 }
 
@@ -206,6 +209,7 @@ final class LearnProgressStore {
     r.status = .inProgress
     r.lastDate = localDateString(now())
     saveLessons(Self.lessonKey(section, lessonID), r)
+    notifyChanged()
   }
 
   /// Ders bitince: oran >= %80 ise geçildi, değilse "tekrar et" (inProgress). Geçilen ders geri alınmaz.
@@ -215,6 +219,7 @@ final class LearnProgressStore {
     r.lastDate = localDateString(now())
     if result.passed { r.status = .passed } else if r.status != .passed { r.status = .inProgress }
     saveLessons(Self.lessonKey(section, lessonID), r)
+    notifyChanged()
   }
 
   // Ayarlar
@@ -223,8 +228,33 @@ final class LearnProgressStore {
 
   func updateSettings(_ change: (inout LearnSettings) -> Void) {
     change(&settings)
+    settings.updatedAt = nowMs()
     if persists { LocalStore.encode(settings, for: Self.settingsKey) }
     reevaluateToday()
+    notifyChanged()
+  }
+
+  /// Ayar zamanını günceller (hatırlatma gibi başka yerde tutulan ayar değişince).
+  func touchSettings() {
+    settings.updatedAt = nowMs()
+    if persists { LocalStore.encode(settings, for: Self.settingsKey) }
+  }
+
+  /// Sunucudan gelen birleşmiş durum yerelin yerine geçer (ayar nil ise yerel ayar kalır).
+  func replace(lessons: [String: LearnLessonRecord], settings newSettings: LearnSettings?, activity: LearnActivityLog) {
+    self.lessons = lessons
+    if let newSettings { settings = newSettings }
+    self.activity = activity
+    guard persists else { return }
+    LocalStore.encode(lessons, for: Self.lessonsKey)
+    if newSettings != nil { LocalStore.encode(settings, for: Self.settingsKey) }
+    saveActivity()
+  }
+
+  private func nowMs() -> Int64 { Int64((now().timeIntervalSince1970 * 1000).rounded()) }
+
+  private func notifyChanged() {
+    if persists { LearnSync.shared.changed() }
   }
 
   func finishOnboarding(level: LearnLevel, goalMinutes: Int) {
@@ -281,6 +311,9 @@ final class LearnProgressStore {
     guard persists else { return }
     LocalStore.remove(Self.lessonsKey, Self.settingsKey, Self.activityKey)
     LocalStore.remove(LearnReviewStore.key, LearnReminder.key)
+    // Yol kayıtları da sıfırlanır (Android LearnStore.resetAll ile aynı): Dinlet ilerlemesi ve kutlama işaretleri.
+    ReciteProgressStore.shared.reset()
+    LocalStore.remove(LearnWeekly.key, LearnUnitCelebration.key)
   }
 
   private func saveLessons(_ key: String, _ record: LearnLessonRecord) {

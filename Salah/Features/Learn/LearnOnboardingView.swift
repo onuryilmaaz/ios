@@ -23,10 +23,10 @@ struct LearnOnboardingView: View {
           }
         }.padding(16).padding(.top, 7)
       }.scrollIndicators(.hidden)
-      AppButton(title: t(step == steps - 1 ? "learn.onbFinish" : "learn.continue"), disabled: step == 0 && level == nil) { next() }
+      LearnButton(title: t(step == steps - 1 ? "learn.onbFinish" : "learn.continue"), disabled: step == 0 && level == nil) { next() }
         .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 7)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -37,11 +37,11 @@ struct LearnOnboardingView: View {
         if step > 0 { step -= 1 } else { dismiss() }
       } label: {
         Ionicon(dirIcon("chevron-back"), size: 20, color: tokens.ink).frame(width: 35, height: 35)
-          .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          .background(tokens.learn.card, in: .circle).overlay(Circle().stroke(tokens.learn.line, lineWidth: 1))
       }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.back"))
       HStack(spacing: 5.25) {
         ForEach(0..<steps, id: \.self) { i in
-          Capsule().fill(i <= step ? tokens.accent : tokens.fill).frame(height: 5)
+          Capsule().fill(i <= step ? tokens.learn.accent : tokens.learn.fill).frame(height: 5)
         }
       }
       .frame(maxWidth: .infinity).padding(.horizontal, 14)
@@ -62,11 +62,11 @@ struct LearnOnboardingView: View {
           HStack(spacing: 10.5) {
             Text(t("learn.onbLevel.\(option.rawValue)")).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)
               .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            Ionicon(selected ? "radio-button-on" : "radio-button-off", size: 22, color: selected ? tokens.accent : tokens.inkSubtle)
+            Ionicon(selected ? "radio-button-on" : "radio-button-off", size: 22, color: selected ? tokens.learn.accent : tokens.inkSubtle)
           }
           .padding(17.5)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? tokens.accent : tokens.line, lineWidth: selected ? 1.5 : 1))
+          .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? tokens.learn.accent : tokens.learn.line, lineWidth: selected ? 1.5 : 1))
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -90,12 +90,12 @@ struct LearnOnboardingView: View {
         HStack {
           Text(t("learn.reminderToggle")).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
           Spacer()
-          Toggle("", isOn: $reminderOn).labelsHidden().tint(tokens.accent)
+          Toggle("", isOn: $reminderOn).labelsHidden().tint(tokens.learn.accent)
         }.padding(.horizontal, 14).padding(.vertical, 10.5)
         if reminderOn { RowDivider(leading: 0); LearnReminderTimeRow(time: $time) }
       }
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
       .padding(.top, 7)
     }
   }
@@ -134,21 +134,21 @@ struct LearnCreditsView: View {
                     .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                   Ionicon("open-outline", size: 16, color: tokens.inkSubtle)
                 }
-                Text(t("learn.creditsLicense", ["license": item.license])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.accent)
+                Text(t("learn.creditsLicense", ["license": item.license])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.learn.accent)
                 if let note = item.note, !note.isEmpty {
                   Text(note).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.leading)
                 }
                 Text(item.link).font(.system(size: 12)).foregroundStyle(tokens.inkSubtle).lineLimit(1)
               }
               .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-              .background(tokens.surface, in: .rect(cornerRadius: 21))
-              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+              .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
             }.buttonStyle(PressableStyle())
           }
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 }

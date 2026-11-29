@@ -2483,6 +2483,29 @@
     "stopAll": "सुनना बंद करें"
   },
   "learn": {
+    "look": {
+      "title": "रूप",
+      "tezhip": "तज़हीब",
+      "cini": "चीनी टाइल"
+    },
+    "path": {
+      "start": "शुरू करें",
+      "retry": "दोहराएँ",
+      "locked": "पहले पिछला पाठ पूरा करें",
+      "reviewNode": "दोहराव",
+      "reviewSub": "इकाई दोहराव",
+      "unitDone": "इकाई पूरी हुई",
+      "reviewBadge": "दोहराने का समय",
+      "todayDone": "आज का लक्ष्य पूरा",
+      "weekDone": "शानदार सप्ताह! सातों दिन लक्ष्य पूरा",
+      "sounds": "ध्वनि प्रभाव",
+      "pickVerse": "दूसरी आयत चुनें",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "पूरा हुआ",
+      "stateCurrent": "अगला",
+      "stateOpen": "खुला",
+      "stateLocked": "बंद"
+    },
     "level": "स्तर {{level}}",
     "statusLocked": "बंद",
     "statusPassed": "उत्तीर्ण, {{score}}%",
@@ -2605,6 +2628,10 @@
     "menuReminder": "अनुस्मारक",
     "menuRedo": "शुरुआती सवाल फिर से करें",
     "menuReset": "प्रगति रीसेट करें",
+    "syncLast": "अंतिम सिंक: {{time}}",
+    "syncNow": "अभी",
+    "syncFailed": "सिंक नहीं हो सका",
+    "resetFailed": "प्रगति रीसेट नहीं हो सकी। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।",
     "resetTitle": "प्रगति रीसेट करें?",
     "resetBody": "आपके पाठ, दोहराने के कार्ड, कड़ी और लक्ष्य की सेटिंग मिट जाएँगी। इसे वापस नहीं किया जा सकता।",
     "resetConfirm": "रीसेट करें",

@@ -2483,6 +2483,29 @@
     "stopAll": "Hentikan pendengaran"
   },
   "learn": {
+    "look": {
+      "title": "Paparan",
+      "tezhip": "Iluminasi",
+      "cini": "Seramik"
+    },
+    "path": {
+      "start": "Mula",
+      "retry": "Ulang",
+      "locked": "Selesaikan pelajaran sebelumnya dahulu",
+      "reviewNode": "Ulang kaji",
+      "reviewSub": "Ulang kaji unit",
+      "unitDone": "Unit selesai",
+      "reviewBadge": "Masa mengulang kaji",
+      "todayDone": "Selesai untuk hari ini",
+      "weekDone": "Minggu yang hebat! Sasaran 7 hari tercapai",
+      "sounds": "Kesan bunyi",
+      "pickVerse": "Pilih ayat lain",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "selesai",
+      "stateCurrent": "seterusnya",
+      "stateOpen": "terbuka",
+      "stateLocked": "terkunci"
+    },
     "level": "Tahap {{level}}",
     "statusLocked": "Dikunci",
     "statusPassed": "Lulus, {{score}}%",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Peringatan",
     "menuRedo": "Ulang soalan permulaan",
     "menuReset": "Tetapkan semula kemajuan",
+    "syncLast": "Disegerakkan terakhir: {{time}}",
+    "syncNow": "sebentar tadi",
+    "syncFailed": "Gagal menyegerak",
+    "resetFailed": "Kemajuan tidak dapat ditetapkan semula. Semak sambungan anda dan cuba lagi.",
     "resetTitle": "Tetapkan semula kemajuan?",
     "resetBody": "Pelajaran, kad ulang kaji, rentetan dan tetapan sasaran anda akan dipadam. Tindakan ini tidak boleh dibatalkan.",
     "resetConfirm": "Tetapkan semula",

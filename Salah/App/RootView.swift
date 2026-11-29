@@ -107,6 +107,7 @@ struct RootView: View {
     }
     .onChange(of: tab) { _, next in
       if next == .home, HomeNavigation.shared.path.isEmpty { Task { await LocationWatch.check() } }
+      if next == .learn { Task { await LearnSync.shared.sync(.open) } }
     }
     // Sekme açıkken `learn` modülü kapanırsa Ana Sayfa'ya geçilir.
     .onChange(of: AppControlStore.shared.isOn("learn")) { _, on in

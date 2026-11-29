@@ -72,11 +72,11 @@ struct LearnListenButton: View {
       if player.failed { Toast.error(t("learn.audioFailed")) }
     } label: {
       HStack(spacing: 7) {
-        Ionicon(active ? "stop-circle-outline" : "volume-high-outline", size: 18, color: tokens.accent)
-        Text(needsPack ? t("learn.diyanet.needPack") : t("learn.listen")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+        Ionicon(active ? "stop-circle-outline" : "volume-high-outline", size: 18, color: tokens.learn.accent)
+        Text(needsPack ? t("learn.diyanet.needPack") : t("learn.listen")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent)
       }
       .padding(.horizontal, 17.5).frame(height: 42)
-      .background(tokens.accentSoft, in: .capsule)
+      .background(tokens.learn.accentSoft, in: .capsule)
       .opacity(needsPack ? 0.7 : 1)
     }
     .buttonStyle(PressableStyle())
@@ -101,10 +101,10 @@ struct LearnGoalPicker: View {
             Text("\(value)").font(.system(size: 28, weight: .bold)).tabularNumbers()
             Text(t("learn.minutesShort")).font(.system(size: 13))
           }
-          .foregroundStyle(selected ? tokens.onAccent : tokens.textPrimary)
+          .foregroundStyle(selected ? tokens.learn.onAccent : tokens.textPrimary)
           .frame(maxWidth: .infinity, minHeight: 84)
-          .background(selected ? tokens.accent : tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? Color.clear : tokens.line, lineWidth: 1))
+          .background(selected ? tokens.learn.accent : tokens.learn.card, in: .rect(cornerRadius: 21))
+          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? Color.clear : tokens.learn.line, lineWidth: 1))
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -123,7 +123,7 @@ struct LearnReminderTimeRow: View {
     HStack {
       Text(t("learn.reminderTime")).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
       Spacer()
-      DatePicker("", selection: $time, displayedComponents: .hourAndMinute).labelsHidden().tint(tokens.accent)
+      DatePicker("", selection: $time, displayedComponents: .hourAndMinute).labelsHidden().tint(tokens.learn.accent)
     }
     .padding(.horizontal, 14).padding(.vertical, 8.5)
   }
@@ -155,4 +155,36 @@ enum LearnReminderTime {
 /// Türkçe cümle sağdan sola dizilir. Başa görünmez yön işareti koyarak paragrafı arayüz dilinin yönüne sabitler.
 func learnDirectional(_ text: String) -> String {
   (Localizer.shared.language.isRTL ? "\u{200F}" : "\u{200E}") + text
+}
+
+/// Öğren ekranlarının düğmesi: Tezhip'te `AppButton`, Çini'de lacivert/turkuaz görünüm renkleriyle.
+struct LearnButton: View {
+  typealias Variant = AppButton.Variant
+  @Environment(\.tokens) private var tokens
+  let title: String
+  var variant: Variant = .primary
+  var loading = false
+  var disabled = false
+  var prominent = false
+  let action: () -> Void
+
+  var body: some View {
+    let look = tokens.learn
+    if look.style == .tezhip || (variant != .primary && variant != .secondary) {
+      AppButton(title: title, variant: variant, loading: loading, disabled: disabled, prominent: prominent, action: action)
+    } else {
+      let primary = variant == .primary
+      Button(action: action) {
+        Group {
+          if loading { ProgressView().tint(look.onAccent) } else {
+            Text(title).font(.system(size: prominent ? 17 : 15, weight: .semibold)).foregroundStyle(primary ? look.onAccent : look.ink).lineLimit(1)
+          }
+        }
+        .padding(.horizontal, 21).frame(maxWidth: .infinity, minHeight: prominent ? 52 : 42)
+        .background(primary ? look.done : look.fill, in: .capsule)
+        .opacity(loading || disabled ? 0.5 : 1)
+      }
+      .buttonStyle(PressableStyle(pressedOpacity: 0.8)).disabled(loading || disabled)
+    }
+  }
 }

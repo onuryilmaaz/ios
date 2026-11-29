@@ -2483,6 +2483,29 @@
     "stopAll": "سننا بند کریں"
   },
   "learn": {
+    "look": {
+      "title": "ظاہری شکل",
+      "tezhip": "تذہیب",
+      "cini": "چینی"
+    },
+    "path": {
+      "start": "شروع کریں",
+      "retry": "دہرائیں",
+      "locked": "پہلے پچھلا سبق مکمل کریں",
+      "reviewNode": "اعادہ",
+      "reviewSub": "اکائی کا اعادہ",
+      "unitDone": "اکائی مکمل",
+      "reviewBadge": "اعادے کا وقت",
+      "todayDone": "آج کا ہدف مکمل",
+      "weekDone": "شاندار ہفتہ! ساتوں دن ہدف پورا",
+      "sounds": "صوتی اثرات",
+      "pickVerse": "کوئی اور آیت چنیں",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "مکمل",
+      "stateCurrent": "اگلا",
+      "stateOpen": "کھلا",
+      "stateLocked": "مقفل"
+    },
     "level": "سطح {{level}}",
     "statusLocked": "مقفل",
     "statusPassed": "کامیاب، {{score}}٪",
@@ -2605,6 +2628,10 @@
     "menuReminder": "یاد دہانی",
     "menuRedo": "ابتدائی سوال دوبارہ حل کریں",
     "menuReset": "پیش رفت صفر کریں",
+    "syncLast": "آخری مطابقت: {{time}}",
+    "syncNow": "ابھی ابھی",
+    "syncFailed": "مطابقت نہیں ہو سکی",
+    "resetFailed": "پیش رفت صفر نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "resetTitle": "پیش رفت صفر کریں؟",
     "resetBody": "آپ کے اسباق، دہرائی کے کارڈ، سلسلہ اور ہدف کی ترتیبات حذف ہو جائیں گی۔ یہ عمل واپس نہیں ہو سکتا۔",
     "resetConfirm": "صفر کریں",

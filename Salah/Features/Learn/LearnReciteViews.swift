@@ -25,7 +25,7 @@ struct ReciteModelCard: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 10.5) {
-        Ionicon("cloud-download-outline", size: 21, color: tokens.accent).frame(width: 42, height: 42).background(tokens.accentSoft, in: .circle)
+        Ionicon("cloud-download-outline", size: 21, color: tokens.learn.accent).frame(width: 42, height: 42).background(tokens.learn.accentSoft, in: .circle)
         Text(t("learn.recite.modelTitle", ["size": ReciteModel.sizeLabel])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           .frame(maxWidth: .infinity, alignment: .leading)
       }
@@ -33,19 +33,19 @@ struct ReciteModelCard: View {
       switch store.state {
       case .downloading(let value):
         progress(value, label: t("learn.recite.downloading", ["percent": Int((value * 100).rounded())]))
-        AppButton(title: t("learn.recite.cancel"), variant: .secondary) { Haptics.impact(.light); store.cancel() }
+        LearnButton(title: t("learn.recite.cancel"), variant: .secondary) { Haptics.impact(.light); store.cancel() }
       case .verifying:
         progress(1, label: t("learn.recite.verifying"))
       case .failed(let failure):
         Text(message(failure)).font(.system(size: 13)).foregroundStyle(tokens.danger)
-        AppButton(title: t("common.retry")) { Haptics.impact(.medium); store.download() }
+        LearnButton(title: t("common.retry")) { Haptics.impact(.medium); store.download() }
       default:
-        AppButton(title: t("learn.recite.download")) { Haptics.impact(.medium); store.download() }
+        LearnButton(title: t("learn.recite.download")) { Haptics.impact(.medium); store.download() }
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
     .onChange(of: store.state) { _, state in
       if case .failed(let failure) = state { AppAlert.error(t("learn.recite.modelFailed"), message(failure)) }
     }
@@ -62,7 +62,7 @@ struct ReciteModelCard: View {
   private func progress(_ value: Double, label: String) -> some View {
     VStack(alignment: .leading, spacing: 6) {
       GeometryReader { geo in
-        Capsule().fill(tokens.fill).overlay(alignment: .leading) { Capsule().fill(tokens.accent).frame(width: geo.size.width * value) }
+        Capsule().fill(tokens.learn.fill).overlay(alignment: .leading) { Capsule().fill(tokens.learn.accent).frame(width: geo.size.width * value) }
       }.frame(height: 6).environment(\.layoutDirection, .leftToRight)
       Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
     }
@@ -94,19 +94,19 @@ struct LearnReciteListView: View {
           ForEach(ReciteTargets.presets, id: \.id) { row($0) }
           Button { Haptics.impact(.light); pickerOpen = true } label: {
             HStack(spacing: 10.5) {
-              Ionicon("add-circle-outline", size: 20, color: tokens.accent)
-              Text(t("learn.recite.other")).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.accent)
+              Ionicon("add-circle-outline", size: 20, color: tokens.learn.accent)
+              Text(t("learn.recite.other")).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.learn.accent)
               Spacer()
               Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
             }
             .padding(.horizontal, 17.5).frame(minHeight: 56)
-            .background(tokens.surface, in: .rect(cornerRadius: 21))
-            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+            .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
           }.buttonStyle(PressableStyle()).padding(.top, 7)
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task {
       surahs = await QuranService.surahs()
@@ -134,8 +134,8 @@ struct LearnReciteListView: View {
         Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
       }
       .padding(.horizontal, 17.5).frame(minHeight: 56)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
     }.buttonStyle(PressableStyle())
   }
 }
@@ -166,8 +166,8 @@ struct ReciteVersePickerSheet: View {
         Text(t("learn.recite.other")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
         Spacer()
         Button { Haptics.impact(.light); dismiss() } label: {
-          Ionicon("close", size: 18, color: tokens.ink).frame(width: 35, height: 35).background(tokens.surface, in: .circle)
-            .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          Ionicon("close", size: 18, color: tokens.ink).frame(width: 35, height: 35).background(tokens.learn.card, in: .circle)
+            .overlay(Circle().stroke(tokens.learn.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }.padding(16)
       if let surah {
@@ -176,11 +176,11 @@ struct ReciteVersePickerSheet: View {
             HStack(spacing: 7) {
               Text(surahName(surah)).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary)
               Spacer()
-              Text(t("hifz.change")).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.accent)
+              Text(t("hifz.change")).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.learn.accent)
             }
             .padding(.horizontal, 17.5).frame(minHeight: 52)
-            .background(tokens.surface, in: .rect(cornerRadius: 21))
-            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+            .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
           }.buttonStyle(PressableStyle())
           HStack(spacing: 14) {
             stepButton("remove", enabled: verse > 1) { verse -= 1 }
@@ -190,7 +190,7 @@ struct ReciteVersePickerSheet: View {
             }.frame(maxWidth: .infinity)
             stepButton("add", enabled: verse < surah.verse_count) { verse += 1 }
           }
-          AppButton(title: t("learn.recite.start")) { Haptics.impact(.medium); onPick(TopicRef(s: surah.id, a: verse)) }
+          LearnButton(title: t("learn.recite.start")) { Haptics.impact(.medium); onPick(TopicRef(s: surah.id, a: verse)) }
           Spacer()
         }.padding(.horizontal, 16)
       } else {
@@ -205,21 +205,21 @@ struct ReciteVersePickerSheet: View {
                   Text("\(item.verse_count)").font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
                 }
                 .padding(.horizontal, 17.5).frame(minHeight: 48)
-                .background(tokens.surface, in: .rect(cornerRadius: 17.5))
-                .overlay(RoundedRectangle(cornerRadius: 17.5).stroke(tokens.line, lineWidth: 1))
+                .background(tokens.learn.card, in: .rect(cornerRadius: 17.5))
+                .overlay(RoundedRectangle(cornerRadius: 17.5).stroke(tokens.learn.line, lineWidth: 1))
               }.buttonStyle(PressableStyle())
             }
           }.padding(.horizontal, 16).padding(.bottom, 24)
         }.scrollIndicators(.hidden)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 
   private func stepButton(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
     Button { Haptics.impact(.light); action() } label: {
-      Ionicon(icon, size: 22, color: enabled ? tokens.accent : tokens.inkSubtle).frame(width: 52, height: 52)
-        .background(tokens.accentSoft, in: .circle)
+      Ionicon(icon, size: 22, color: enabled ? tokens.learn.accent : tokens.inkSubtle).frame(width: 52, height: 52)
+        .background(tokens.learn.accentSoft, in: .circle)
     }.buttonStyle(PressableStyle()).disabled(!enabled)
   }
 }
@@ -241,8 +241,8 @@ struct ReciteResultWords: View {
   private func chip(_ word: ReciteResult.Word) -> some View {
     let skipped = word.status == .skipped
     let different = word.status == .different
-    let color: Color = different ? tokens.gold : skipped ? tokens.textSecondary.opacity(0.7) : tokens.accent
-    let background: Color = different ? (tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50) : skipped ? .clear : tokens.accentSoft
+    let color: Color = different ? tokens.learn.gold : skipped ? tokens.textSecondary.opacity(0.7) : tokens.learn.accent
+    let background: Color = different ? (tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50) : skipped ? .clear : tokens.learn.accentSoft
     return VStack(spacing: 3) {
       Text(QuranFont.text(word.source)).font(.custom(QuranFont.name, size: 26)).foregroundStyle(color)
       if let heard = word.heard, different {
@@ -281,8 +281,8 @@ struct ReciteResultSummary: View {
       Text(t("learn.recite.summary", ["matched": result.summary.matched, "total": result.summary.expectedCount]))
         .font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
       HStack(spacing: 14) {
-        legend(tokens.accent, t("learn.recite.matched"), dashed: false)
-        legend(tokens.gold, t("learn.recite.different"), dashed: false)
+        legend(tokens.learn.accent, t("learn.recite.matched"), dashed: false)
+        legend(tokens.learn.gold, t("learn.recite.different"), dashed: false)
         legend(tokens.textSecondary.opacity(0.7), t("learn.recite.skipped"), dashed: true)
       }
       if !result.extras.isEmpty {
@@ -295,8 +295,8 @@ struct ReciteResultSummary: View {
       Text(t("learn.recite.note")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.leading)
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
   }
 
   private func legend(_ color: Color, _ text: String, dashed: Bool) -> some View {
@@ -342,7 +342,7 @@ struct ReciteReadingView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: model.target) {
       await model.loadVerse()
@@ -352,6 +352,10 @@ struct ReciteReadingView: View {
     .onAppear { model.recorder.refreshPermission() }
     .onChange(of: scenePhase) { _, next in if next == .active { model.recorder.refreshPermission() } }
     .onDisappear { model.leave() }
+    // Yol düğümü: eşleşen kelime oranı >= %80 olan ayet biter (ezber tekrarındaki gizli okumalar sayılmaz).
+    .onChange(of: model.result) { _, result in
+      if let result, !hidden { ReciteProgressStore.shared.record(model.target, summary: result.summary) }
+    }
   }
 
   @ViewBuilder private var content: some View {
@@ -371,9 +375,9 @@ struct ReciteReadingView: View {
         ReciteResultWords(result: result)
       } else if model.problem == .verse {
         Text(t("hifz.loadFailed")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
-        AppButton(title: t("common.retry")) { Task { await model.loadVerse() } }.frame(width: 180)
+        LearnButton(title: t("common.retry")) { Task { await model.loadVerse() } }.frame(width: 180)
       } else if model.phase == .loading {
-        ProgressView().tint(tokens.accent)
+        ProgressView().tint(tokens.learn.accent)
       } else if hidden {
         Ionicon("eye-off-outline", size: 28, color: tokens.inkSubtle)
         Text(t("learn.recite.hiddenHint")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
@@ -383,8 +387,8 @@ struct ReciteReadingView: View {
     }
     .frame(maxWidth: .infinity, minHeight: 140)
     .padding(17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
   }
 
   private var recordControls: some View {
@@ -395,22 +399,22 @@ struct ReciteReadingView: View {
           if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
         } label: {
           HStack(spacing: 7) {
-            Ionicon("mic-off-outline", size: 18, color: tokens.accent)
-            Text(t("learn.rec.denied")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).multilineTextAlignment(.leading)
+            Ionicon("mic-off-outline", size: 18, color: tokens.learn.accent)
+            Text(t("learn.rec.denied")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent).multilineTextAlignment(.leading)
           }.frame(maxWidth: .infinity, minHeight: 44)
         }.buttonStyle(PressableStyle())
       } else if model.phase == .transcribing {
-        ProgressView().tint(tokens.accent).controlSize(.large).frame(width: 84, height: 84)
+        ProgressView().tint(tokens.learn.accent).controlSize(.large).frame(width: 84, height: 84)
         Text(t("learn.recite.listening")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textSecondary)
       } else {
         let recording = model.phase == .recording
         Button { Haptics.impact(.medium); model.toggle() } label: {
           ZStack {
-            Circle().fill(tokens.accent.opacity(0.18)).frame(width: 84, height: 84)
+            Circle().fill(tokens.learn.accent.opacity(0.18)).frame(width: 84, height: 84)
               .scaleEffect(recording ? 1 + model.recorder.level * 0.4 : 1)
               .animation(.easeOut(duration: 0.1), value: model.recorder.level)
-            Circle().fill(tokens.accent).frame(width: 84, height: 84)
-            Ionicon(recording ? "stop" : "mic", size: 32, color: tokens.onAccent)
+            Circle().fill(tokens.learn.accent).frame(width: 84, height: 84)
+            Ionicon(recording ? "stop" : "mic", size: 32, color: tokens.learn.onAccent)
           }.frame(width: 120, height: 120)
         }
         .buttonStyle(PressableStyle())
@@ -430,16 +434,16 @@ struct ReciteReadingView: View {
 
   private var actions: some View {
     VStack(spacing: 10.5) {
-      AppButton(title: t("learn.recite.again")) { Haptics.impact(.medium); model.toggle() }
+      LearnButton(title: t("learn.recite.again")) { Haptics.impact(.medium); model.toggle() }
       HStack(spacing: 10.5) {
         VerseListenButton(refs: [model.target], showsTitle: true, playKey: "learn.recite.qari")
         Spacer()
         if let next = nextTarget {
           Button { Haptics.impact(.light); model.setTarget(next) } label: {
             HStack(spacing: 5) {
-              Text(t("learn.recite.next")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.accent)
-              Ionicon(dirIcon("chevron-forward"), size: 14, color: tokens.accent)
-            }.padding(.horizontal, 14).frame(minHeight: 36).background(tokens.accentSoft, in: .capsule)
+              Text(t("learn.recite.next")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.learn.accent)
+              Ionicon(dirIcon("chevron-forward"), size: 14, color: tokens.learn.accent)
+            }.padding(.horizontal, 14).frame(minHeight: 36).background(tokens.learn.accentSoft, in: .capsule)
           }.buttonStyle(PressableStyle())
         }
       }
@@ -479,28 +483,28 @@ struct ReciteCheckSheet: View {
           Text(model.title).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           Spacer()
           Button { Haptics.impact(.light); dismiss() } label: {
-            Ionicon("close", size: 18, color: tokens.ink).frame(width: 35, height: 35).background(tokens.surface, in: .circle)
-              .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+            Ionicon("close", size: 18, color: tokens.ink).frame(width: 35, height: 35).background(tokens.learn.card, in: .circle)
+              .overlay(Circle().stroke(tokens.learn.line, lineWidth: 1))
           }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
         }
         if let result = model.result {
           VStack { ReciteResultWords(result: result) }
             .padding(17.5).frame(maxWidth: .infinity)
-            .background(tokens.surface, in: .rect(cornerRadius: 24))
-            .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+            .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+            .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
           ReciteResultSummary(result: result)
         } else if let problem = model.problem {
           Text(t(problem == .noSpeech ? "learn.recite.noSpeech" : problem == .verse ? "hifz.loadFailed" : "learn.recite.failed"))
             .font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center).padding(.top, 30)
         } else {
           VStack(spacing: 12) {
-            ProgressView().tint(tokens.accent).controlSize(.large)
+            ProgressView().tint(tokens.learn.accent).controlSize(.large)
             Text(t("learn.recite.listening")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textSecondary)
           }.padding(.top, 40)
         }
       }.padding(16)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .task {
       await model.loadVerse()
       if model.problem == nil { model.process(samples) }

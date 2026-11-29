@@ -49,7 +49,7 @@ struct LearnSectionListView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -66,13 +66,13 @@ struct LearnSectionListView: View {
     } label: {
       HStack(spacing: 10.5) {
         ZStack {
-          Circle().fill(passed ? tokens.accent : tokens.accentSoft)
+          Circle().fill(passed ? tokens.learn.accent : tokens.learn.accentSoft)
           if passed {
-            Ionicon("checkmark", size: 18, color: tokens.onAccent)
+            Ionicon("checkmark", size: 18, color: tokens.learn.onAccent)
           } else if !unlocked {
             Ionicon("lock-closed", size: 17, color: tokens.inkSubtle)
           } else {
-            Text("\(number)").font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).tabularNumbers()
+            Text("\(number)").font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent).tabularNumbers()
           }
         }.frame(width: 42, height: 42)
         VStack(alignment: .leading, spacing: 1.75) {
@@ -82,8 +82,8 @@ struct LearnSectionListView: View {
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
       }
       .padding(.horizontal, 17.5).padding(.vertical, 12.25)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
       .opacity(unlocked ? 1 : 0.6)
     }
     .buttonStyle(PressableStyle())
@@ -96,6 +96,8 @@ struct LearnLessonLoaderView: View {
   @Environment(\.tokens) private var tokens
   let section: LearnSection
   let lessonID: String
+  /// Alıştırma kipi (ünite tekrarı): ilerleme ve tekrar destesine yazılmaz.
+  var practice = false
   @State private var lesson: LearnLesson?
   @State private var failed = false
 
@@ -109,13 +111,13 @@ struct LearnLessonLoaderView: View {
           Spacer()
           if failed {
             EmptyState(icon: "cloud-offline-outline", title: t("learn.lessonLoadFailed"), message: t("learn.lessonLoadFailedSub")) {
-              AppButton(title: t("common.retry")) { Task { await load() } }.frame(maxWidth: 220)
+              LearnButton(title: t("common.retry")) { Task { await load() } }.frame(maxWidth: 220)
             }
           } else {
-            ProgressView().tint(tokens.accent)
+            ProgressView().tint(tokens.learn.accent)
           }
           Spacer()
-        }.frame(maxWidth: .infinity, maxHeight: .infinity).background(tokens.canvas)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).learnBackground()
       }
     }
     .toolbar(.hidden, for: .navigationBar)
@@ -129,6 +131,7 @@ struct LearnLessonLoaderView: View {
       failed = true
       return
     }
+    if practice { built.recordsProgress = false }
     #if DEBUG
     // Debug rotası (`learn-*-lesson`) örnek ilerlemeyi bozmaz.
     if DebugLaunch.learn?.hasSuffix("-lesson") == true { built.recordsProgress = false }

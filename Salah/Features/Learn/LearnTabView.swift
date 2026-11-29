@@ -7,9 +7,14 @@ enum LearnRoute: Hashable {
   case review
   case credits
   case recite(TopicRef)
+  /// Yol ekranındaki ünite tekrarı (bölüm, ünite kimliği).
+  case unitReview(LearnSection, String)
+  /// Tekrar kartı yokken ünitenin bir dersi, ilerleme kaydı olmadan (bölüm, ders kimliği).
+  case practice(LearnSection, String)
   #if DEBUG
   case demo
   case reciteBench
+  case debugResult
   #endif
 }
 
@@ -35,14 +40,29 @@ struct LearnTabView: View {
           case .review: LearnGate { LearnReviewSessionView() }
           case .credits: LearnGate { LearnCreditsView() }
           case .recite(let ref): LearnGate(.recite) { ReciteReadingView(target: ref) }
+          case .unitReview(let section, let id):
+            LearnGate(section) { LearnReviewSessionView(unit: LearnPath.units(section).first { $0.id == id }) }
+          case .practice(let section, let id): LearnGate(section) { LearnLessonLoaderView(section: section, lessonID: id, practice: true) }
           #if DEBUG
           case .demo: LearnGate { LearnDemoView() }
           case .reciteBench: LearnGate(.recite) { LearnReciteBenchView() }
+          case .debugResult: LearnGate { LearnDebugResultView() }
           #endif
           }
         }
     }
-    .task { openDebug() }
+    .task {
+      openDebug()
+      showSection()
+    }
+    .onChange(of: nav.path) { _, _ in showSection() }
+  }
+
+  /// `salah://ogren/<bölüm>` ve eski bölüm rotası: yolda o bölümün sekmesi açılır.
+  private func showSection() {
+    guard nav.path.count == 1, case .section(let section) = nav.path[0] else { return }
+    LearnPathPrefs.shared.section = section
+    nav.path = []
   }
 
   /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits|learn-elifba|learn-elifba-lesson|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).

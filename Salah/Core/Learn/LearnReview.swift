@@ -101,6 +101,12 @@ final class LearnReviewStore {
     save(cards.map { $0.id == id ? LearnReview.rate($0, rating, today: now()) : $0 })
   }
 
+  /// Sunucudan gelen birleşmiş deste yerelin yerine geçer.
+  func replace(_ list: [LearnReview.Card]) {
+    cards = list
+    if persists { LocalStore.encode(list, for: Self.key) }
+  }
+
   func reset() {
     cards = []
     if persists { LocalStore.remove(Self.key) }
@@ -108,7 +114,10 @@ final class LearnReviewStore {
 
   private func save(_ list: [LearnReview.Card]) {
     cards = list
-    if persists { LocalStore.encode(list, for: Self.key) }
+    if persists {
+      LocalStore.encode(list, for: Self.key)
+      LearnSync.shared.changed()
+    }
   }
 }
 

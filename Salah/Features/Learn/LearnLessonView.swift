@@ -31,7 +31,7 @@ struct LearnLessonView: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
     .learnActiveTime()
@@ -74,11 +74,11 @@ struct LearnLessonView: View {
         }
       } label: {
         Ionicon("close", size: 20, color: tokens.ink).frame(width: 35, height: 35)
-          .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          .background(tokens.learn.card, in: .circle).overlay(Circle().stroke(tokens.learn.line, lineWidth: 1))
       }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       GeometryReader { geo in
-        Capsule().fill(tokens.fill).overlay(alignment: .leading) {
-          Capsule().fill(tokens.accent).frame(width: max(8, geo.size.width * session.progress))
+        Capsule().fill(tokens.learn.fill).overlay(alignment: .leading) {
+          Capsule().fill(tokens.learn.accent).frame(width: max(8, geo.size.width * session.progress))
         }
       }.frame(height: 8).animation(.easeInOut(duration: 0.25), value: session.progress)
         .accessibilityElement(children: .ignore)
@@ -90,9 +90,9 @@ struct LearnLessonView: View {
     VStack(spacing: 7) {
       if let right = session.answeredRight {
         Text(t(right ? "learn.correct" : "learn.wrongShowRight"))
-          .font(.system(size: 15, weight: .semibold)).foregroundStyle(right ? tokens.accent : tokens.danger)
+          .font(.system(size: 15, weight: .semibold)).foregroundStyle(right ? tokens.learn.accent : tokens.danger)
       }
-      AppButton(title: t(readOnlyEnd ? "learn.diyanet.markRead" : "learn.continue"), disabled: !session.canContinue) {
+      LearnButton(title: t(readOnlyEnd ? "learn.diyanet.markRead" : "learn.continue"), disabled: !session.canContinue) {
         Haptics.impact(.medium)
         stopAudio()
         session.advance()
@@ -140,8 +140,8 @@ struct LearnLessonView: View {
       if let audio = info.audio { LearnListenButton(audio: audio).frame(maxWidth: .infinity, alignment: .center) }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+    .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
   }
 
   @ViewBuilder
@@ -151,7 +151,7 @@ struct LearnLessonView: View {
         Text(learnDirectional(info.title)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
         if let badge = info.badge {
           Text(badge).font(.system(size: 11, weight: .bold)).foregroundStyle(tokens.textSecondary)
-            .padding(.horizontal, 7).padding(.vertical, 2.5).background(tokens.fill, in: .capsule)
+            .padding(.horizontal, 7).padding(.vertical, 2.5).background(tokens.learn.fill, in: .capsule)
         }
       }
     }
@@ -172,8 +172,8 @@ struct LearnLessonView: View {
         }
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 24))
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.line, lineWidth: 1))
+      .background(tokens.learn.card, in: .rect(cornerRadius: 24))
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
       VStack(spacing: 10.5) {
         ForEach(Array(step.options.enumerated()), id: \.offset) { i, option in optionButton(step, i, option) }
       }
@@ -183,10 +183,12 @@ struct LearnLessonView: View {
   private func optionButton(_ step: LearnChoiceStep, _ i: Int, _ option: LearnChoiceOption) -> some View {
     let answered = session.selected != nil
     let isCorrect = i == step.correct, isPicked = session.selected == i
-    let border: Color = !answered ? tokens.line : isCorrect ? tokens.accent : isPicked ? tokens.danger : tokens.line
+    let border: Color = !answered ? tokens.learn.line : isCorrect ? tokens.learn.accent : isPicked ? tokens.danger : tokens.learn.line
     return Button {
       guard !answered else { return }
-      Haptics.notify(session.answer(i) ? .success : .error)
+      let right = session.answer(i)
+      Haptics.notify(right ? .success : .error)
+      if !right { LearnSounds.play(.error) }
     } label: {
       HStack(spacing: 10.5) {
         VStack(spacing: 3.5) {
@@ -197,11 +199,11 @@ struct LearnLessonView: View {
           }
         }.frame(maxWidth: .infinity)
         if answered, isCorrect || isPicked {
-          Ionicon(isCorrect ? "checkmark-circle" : "close-circle", size: 22, color: isCorrect ? tokens.accent : tokens.danger)
+          Ionicon(isCorrect ? "checkmark-circle" : "close-circle", size: 22, color: isCorrect ? tokens.learn.accent : tokens.danger)
         }
       }
       .padding(.horizontal, 17.5).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: 56)
-      .background(answered && isCorrect ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 21))
+      .background(answered && isCorrect ? tokens.learn.accentSoft : tokens.learn.card, in: .rect(cornerRadius: 21))
       .overlay(RoundedRectangle(cornerRadius: 21).stroke(border, lineWidth: answered && (isCorrect || isPicked) ? 1.5 : 1))
     }
     .buttonStyle(PressableStyle())
@@ -211,52 +213,16 @@ struct LearnLessonView: View {
   // MARK: - Sonuç
 
   private var resultView: some View {
-    let result = session.result
-    let seconds = Int(result.duration.rounded())
-    return VStack(spacing: 16) {
-      ScrollView {
-        VStack(spacing: 14) {
-          VStack(spacing: 10.5) {
-            Ionicon(result.passed ? "checkmark-circle" : "refresh-outline", size: 44, color: Gold.s300)
-            Text(t(result.passed ? "learn.resultPassed" : "learn.resultRetry")).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
-              .multilineTextAlignment(.center)
-            if !result.passed {
-              Text(t("learn.resultRetryBody")).font(.system(size: 14)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
-            }
-          }
-          .frame(maxWidth: .infinity).padding(24)
-          .background(tokens.isDark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 24))
-          HStack(spacing: 10.5) {
-            stat(t("learn.resultScore"), "\(Int((result.ratio * 100).rounded()))%")
-            stat(t("learn.resultTime"), t("learn.resultTimeValue", ["min": seconds / 60, "sec": seconds % 60]))
-          }
-        }.padding(16)
-      }.scrollIndicators(.hidden)
-      VStack(spacing: 7) {
-        if !result.passed {
-          AppButton(title: t("learn.tryAgain"), variant: .secondary) {
-            Haptics.impact(.medium)
-            recorded = false
-            session = LearnLessonSession(lesson: lesson)
-          }
-        }
-        AppButton(title: t("learn.continue")) {
-          Haptics.impact(.medium)
-          onContinue?(result)
-          dismiss()
-        }
-      }.padding(.horizontal, 16).padding(.bottom, 16)
-    }
-  }
-
-  private func stat(_ label: String, _ value: String) -> some View {
-    VStack(spacing: 3.5) {
-      Text(value).font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
-      Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
-    }
-    .frame(maxWidth: .infinity).padding(.vertical, 17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    LearnLessonResultView(
+      result: session.result,
+      onRetry: {
+        recorded = false
+        session = LearnLessonSession(lesson: lesson)
+      },
+      onContinue: {
+        onContinue?(session.result)
+        dismiss()
+      })
   }
 }
 
@@ -275,9 +241,9 @@ struct LearnDemoView: View {
         VStack(spacing: 0) {
           StandardHeader(title: t("learn.title"))
           Spacer()
-          if loaded { Text("learn-tajweed.json").font(.system(size: 13)).foregroundStyle(tokens.textSecondary) } else { ProgressView().tint(tokens.accent) }
+          if loaded { Text("learn-tajweed.json").font(.system(size: 13)).foregroundStyle(tokens.textSecondary) } else { ProgressView().tint(tokens.learn.accent) }
           Spacer()
-        }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+        }.learnBackground().toolbar(.hidden, for: .navigationBar)
       }
     }
     .task {

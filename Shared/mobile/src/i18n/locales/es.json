@@ -2483,6 +2483,29 @@
     "stopAll": "Detener la escucha"
   },
   "learn": {
+    "look": {
+      "title": "Apariencia",
+      "tezhip": "Iluminación",
+      "cini": "Azulejo"
+    },
+    "path": {
+      "start": "Empezar",
+      "retry": "Repetir",
+      "locked": "Termina primero la lección anterior",
+      "reviewNode": "Repaso",
+      "reviewSub": "Repaso de la unidad",
+      "unitDone": "Unidad completada",
+      "reviewBadge": "Hora de repasar",
+      "todayDone": "Hecho por hoy",
+      "weekDone": "¡Gran semana! Cumpliste la meta los 7 días",
+      "sounds": "Efectos de sonido",
+      "pickVerse": "Elegir otra aleya",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "completada",
+      "stateCurrent": "siguiente",
+      "stateOpen": "abierta",
+      "stateLocked": "bloqueada"
+    },
     "level": "Nivel {{level}}",
     "statusLocked": "Bloqueada",
     "statusPassed": "Superada, {{score}} %",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Recordatorio",
     "menuRedo": "Repetir la pregunta inicial",
     "menuReset": "Restablecer el progreso",
+    "syncLast": "Última sincronización: {{time}}",
+    "syncNow": "ahora mismo",
+    "syncFailed": "No se pudo sincronizar",
+    "resetFailed": "No se pudo restablecer el progreso. Comprueba tu conexión e inténtalo de nuevo.",
     "resetTitle": "¿Restablecer el progreso?",
     "resetBody": "Se borrarán tus lecciones, tarjetas de repaso, racha y ajustes de meta. No se puede deshacer.",
     "resetConfirm": "Restablecer",

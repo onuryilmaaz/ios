@@ -27,6 +27,7 @@ struct SalahApp: App {
           await DebugSession.run()
           Task { await WidgetSync.activate() }
           await OfflineQueue.shared.flush()
+          Task { await LearnSync.shared.sync(.foreground) }
           await AdhanPlayer.shared.activate()
           // Önce alarmlar: tam vaktinde alarm olan vakitte bildirim atlanır.
           await AlarmStore.shared.sync()
@@ -52,6 +53,7 @@ struct SalahApp: App {
             Task { await AdhanPlayer.shared.activate() }
             Task { await WidgetSync.activate() }
             Task { await LocationWatch.check() }
+            Task { await LearnSync.shared.sync(.foreground) }
             Task {
               await AlarmStore.shared.sync()
               await NotificationStore.shared.reschedule()
@@ -61,6 +63,7 @@ struct SalahApp: App {
             if phase == .background {
               BackgroundRefresh.schedule()
               DhikrStore.shared.syncWidget()
+              Task { await LearnSync.shared.flushForBackground() }
             }
           }
         }

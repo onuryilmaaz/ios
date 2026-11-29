@@ -2483,6 +2483,29 @@
     "stopAll": "Wiedergabe beenden"
   },
   "learn": {
+    "look": {
+      "title": "Darstellung",
+      "tezhip": "Buchmalerei",
+      "cini": "Fliesen"
+    },
+    "path": {
+      "start": "Starten",
+      "retry": "Wiederholen",
+      "locked": "Schließe zuerst die vorherige Lektion ab",
+      "reviewNode": "Wiederholung",
+      "reviewSub": "Einheit wiederholen",
+      "unitDone": "Einheit abgeschlossen",
+      "reviewBadge": "Zeit zu wiederholen",
+      "todayDone": "Heute geschafft",
+      "weekDone": "Tolle Woche! Alle 7 Tage das Ziel erreicht",
+      "sounds": "Soundeffekte",
+      "pickVerse": "Anderen Vers wählen",
+      "nodeA11y": "{{title}}, {{state}}",
+      "stateDone": "abgeschlossen",
+      "stateCurrent": "als Nächstes",
+      "stateOpen": "offen",
+      "stateLocked": "gesperrt"
+    },
     "level": "Stufe {{level}}",
     "statusLocked": "Gesperrt",
     "statusPassed": "Bestanden, {{score}} %",
@@ -2605,6 +2628,10 @@
     "menuReminder": "Erinnerung",
     "menuRedo": "Startfrage erneut beantworten",
     "menuReset": "Fortschritt zurücksetzen",
+    "syncLast": "Zuletzt synchronisiert: {{time}}",
+    "syncNow": "gerade eben",
+    "syncFailed": "Synchronisierung fehlgeschlagen",
+    "resetFailed": "Der Fortschritt konnte nicht zurückgesetzt werden. Prüfe deine Verbindung und versuche es erneut.",
     "resetTitle": "Fortschritt zurücksetzen?",
     "resetBody": "Deine Lektionen, Wiederholungskarten, Serie und Zieleinstellungen werden gelöscht. Das lässt sich nicht rückgängig machen.",
     "resetConfirm": "Zurücksetzen",
