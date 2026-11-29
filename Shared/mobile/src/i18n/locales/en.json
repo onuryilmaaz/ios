@@ -2524,7 +2524,6 @@
     "diyanet": {
       "packTitle": "Download sounds ({{size}})",
       "packBody": "The lesson sounds are downloaded to your device. Wi-Fi is recommended. You can read the lessons without sound too.",
-      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
       "packExtracting": "Opening files",
       "packStorage": "The sounds could not be saved. Make sure your device has free space.",
       "needPack": "Download the sound pack to listen",

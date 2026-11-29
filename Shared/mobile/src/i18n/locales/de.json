@@ -2688,7 +2688,6 @@
     "diyanet": {
       "packTitle": "Töne herunterladen ({{size}})",
       "packBody": "Die Töne der Lektionen werden auf dein Gerät geladen. Wir empfehlen WLAN. Die Lektionen lassen sich auch ohne Ton lesen.",
-      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
       "packExtracting": "Dateien werden entpackt",
       "packStorage": "Die Töne konnten nicht gespeichert werden. Prüfe, ob auf deinem Gerät genug Speicher frei ist.",
       "needPack": "Lade das Tonpaket herunter, um zu hören",

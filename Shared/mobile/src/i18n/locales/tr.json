@@ -2524,7 +2524,6 @@
     "diyanet": {
       "packTitle": "Sesleri indir ({{size}})",
       "packBody": "Derslerdeki sesler cihazına indirilir. Wi-Fi'de indirmen önerilir. Ses olmadan da dersleri okuyabilirsin.",
-      "packCredit": "Ses: T.C. Diyanet İşleri Başkanlığı",
       "packExtracting": "Dosyalar açılıyor",
       "packStorage": "Sesler kaydedilemedi. Cihazında boş yer olduğundan emin ol.",
       "needPack": "Ses için paketi indir",

@@ -57,7 +57,6 @@ struct DiyanetPackCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         Text(learnDirectional(t("learn.diyanet.packBody"))).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
-        Text(learnDirectional(t("learn.diyanet.packCredit"))).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.textSecondary)
         switch state {
         case .downloading(let value):
           progress(value, label: t("learn.recite.downloading", ["percent": Int((value * 100).rounded())]))

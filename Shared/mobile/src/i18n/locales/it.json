@@ -2688,7 +2688,6 @@
     "diyanet": {
       "packTitle": "Scarica i suoni ({{size}})",
       "packBody": "I suoni delle lezioni vengono scaricati sul tuo dispositivo. Si consiglia il Wi-Fi. Puoi leggere le lezioni anche senza audio.",
-      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
       "packExtracting": "Apertura dei file",
       "packStorage": "Impossibile salvare i suoni. Controlla che ci sia spazio libero sul dispositivo.",
       "needPack": "Scarica il pacchetto audio per ascoltare",

@@ -2688,7 +2688,6 @@
     "diyanet": {
       "packTitle": "Télécharger les sons ({{size}})",
       "packBody": "Les sons des leçons sont téléchargés sur votre appareil. Le Wi-Fi est recommandé. Vous pouvez aussi lire les leçons sans le son.",
-      "packCredit": "Audio : T.C. Diyanet İşleri Başkanlığı",
       "packExtracting": "Ouverture des fichiers",
       "packStorage": "Impossible d'enregistrer les sons. Vérifiez qu'il reste de l'espace sur votre appareil.",
       "needPack": "Téléchargez le pack de sons pour écouter",
