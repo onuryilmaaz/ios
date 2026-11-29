@@ -616,6 +616,10 @@
     "toggleA11y": "Afficher la carte {{label}}"
   },
   "homeSections": {
+    "discover": {
+      "label": "Découvrir",
+      "description": "Invocations, thèmes, récits et plus"
+    },
     "dhikr": {
       "label": "Compteur de dhikr",
       "description": "Le dhikr du jour et un raccourci vers le tasbih"
@@ -2653,6 +2657,146 @@
       "qText": "Quelle explication correspond à ce terme ?",
       "qLetter": "Laquelle est une lettre de la règle {{term}} ?",
       "qTitle": "Quel titre de leçon correspond à cette explication ? {{text}}"
+    }
+  },
+  "elifba": {
+    "tipLabel": "Note de leçon",
+    "newLetter": "Nouvelle lettre",
+    "q": {
+      "hear": "Lequel entends-tu ?",
+      "letterName": "Comment s'appelle cette lettre ?",
+      "findLetter": "Laquelle est {{name}} ?",
+      "formName": "De quelle lettre est cette forme ?",
+      "formGlyph": "De quelle lettre est cette forme ? Choisis sa forme isolée.",
+      "read": "Comment se lit-elle ?",
+      "find": "Laquelle se lit « {{reading}} » ?",
+      "listen": "Écoute et choisis le mot entendu"
+    },
+    "unit": {
+      "letters": {
+        "title": "Les lettres",
+        "desc": "Découvre les 28 lettres"
+      },
+      "forms": {
+        "title": "Formes des lettres",
+        "desc": "Leur aspect au début, au milieu et à la fin"
+      },
+      "harakat": {
+        "title": "Voyelles brèves",
+        "desc": "Fatha, kasra, damma"
+      },
+      "sukun": {
+        "title": "Sukun",
+        "desc": "Une lettre sans voyelle"
+      },
+      "shadda": {
+        "title": "Shadda",
+        "desc": "Une lettre lue deux fois"
+      },
+      "tanwin": {
+        "title": "Tanwin",
+        "desc": "Le son n en fin de mot"
+      },
+      "madd": {
+        "title": "Voyelles longues (madd)",
+        "desc": "Des sons que l'on allonge"
+      },
+      "reading": {
+        "title": "Lecture de mots",
+        "desc": "Des mots de sourates courtes"
+      }
+    },
+    "lesson": {
+      "letters1": "Alif, Ba, Ta, Tha",
+      "letters2": "Jim, Ḥa, Kha",
+      "letters3": "Dal, Dhal, Ra, Zay",
+      "letters4": "Sin, Chin, Ṣad, Ḍad",
+      "letters5": "Ṭa, Ẓa, ʿAyn, Ghayn",
+      "letters6": "Fa, Qaf, Kaf, Lam",
+      "letters7": "Mim, Nun, Waw, Ha, Ya",
+      "lettersReview": "Toutes les lettres",
+      "forms1": "Ba, Ta, Tha, Nun, Ya",
+      "forms2": "Jim, Ḥa, Kha, ʿAyn, Ghayn",
+      "forms3": "Sin, Chin, Ṣad, Ḍad, Ṭa, Ẓa",
+      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
+      "forms5": "Lettres qui ne se lient pas",
+      "fatha": "Fatha",
+      "kasra": "Kasra",
+      "damma": "Damma",
+      "heavy": "Lettres emphatiques",
+      "harakatWords": "Mots avec voyelles brèves",
+      "sukun": "Sukun",
+      "sukunWords": "Mots avec sukun",
+      "shadda": "Shadda",
+      "shaddaWords": "Mots avec shadda",
+      "tanwin": "Tanwin",
+      "tanwinWords": "Mots avec tanwin",
+      "madd": "Lettres du madd",
+      "maddWords": "Mots avec madd",
+      "reading1": "Sourate al-Ikhlas",
+      "reading2": "Sourate al-Fatiha",
+      "reading3": "Sourates al-Falaq et an-Nas"
+    },
+    "tip": {
+      "letters1": "L'arabe s'écrit et se lit de droite à gauche. Ba, Ta et Tha ont le même corps et ne diffèrent que par leurs points : un en dessous pour Ba, deux au-dessus pour Ta, trois au-dessus pour Tha.",
+      "letters2": "Jim, Ḥa et Kha ont un seul corps. Jim a un point à l'intérieur, Kha un point au-dessus, et Ḥa n'a pas de point.",
+      "letters3": "Dal et Dhal, Ra et Zay vont par paires. Dans chaque paire, la seule différence est un point.",
+      "letters4": "Sin a trois dents ; Chin a trois points au-dessus de ses dents. Ṣad et Ḍad ont un corps arrondi ; Ḍad a un point au-dessus.",
+      "letters5": "Ṭa et Ẓa ont un trait droit ; Ẓa a un point. ʿAyn et Ghayn ont le même corps ; Ghayn a un point au-dessus.",
+      "letters6": "Fa a un point au-dessus et Qaf en a deux. Kaf porte un petit signe à l'intérieur. Lam est un long trait courbe.",
+      "letters7": "Mim a une tête ronde. Nun a un point au-dessus, Ya a deux points en dessous. Avec Waw et Ha, tu connais les 28 lettres.",
+      "lettersReview": "Toutes les lettres, mélangées. Fais attention aux points des lettres semblables.",
+      "forms1": "Les lettres changent de forme au début, au milieu et à la fin d'un mot. Ba, Ta, Tha, Nun et Ya deviennent une petite dent au début et au milieu ; les points les distinguent toujours.",
+      "forms2": "Jim, Ḥa, Kha, ʿAyn et Ghayn ne gardent que leur partie haute au début et au milieu ; la queue apparaît à la fin.",
+      "forms3": "Les dents de Sin et Chin, le corps rond de Ṣad et Ḍad et le trait droit de Ṭa et Ẓa restent dans toutes les formes.",
+      "forms4": "Ha est la lettre qui change le plus de forme : elle est différente au début et au milieu. Les points séparent Qaf et Fa ; les longs traits marquent Lam et Kaf.",
+      "forms5": "Alif, Dal, Dhal, Ra, Zay et Waw ne se lient jamais à la lettre suivante ; elles n'ont donc que deux formes : isolée et finale.",
+      "fatha": "La fatha est un petit trait oblique au-dessus de la lettre. Elle donne le son « a » : بَ ba.",
+      "kasra": "La kasra est un petit trait oblique sous la lettre. Elle donne le son « i » : بِ bi.",
+      "damma": "La damma est un petit signe en forme de waw au-dessus de la lettre. Elle donne le son « ou » : بُ bu.",
+      "heavy": "Les lettres emphatiques (خ ص ض ط ظ غ ق) se prononcent pleines, depuis le fond de la bouche : صَ ṣa, صِ ṣi.",
+      "harakatWords": "Lisons maintenant des mots du Coran formés de lettres avec voyelles brèves. Tu peux écouter chaque mot dans l'enregistrement d'un récitant.",
+      "sukun": "Le sukun est un petit cercle au-dessus de la lettre. La lettre n'a pas de voyelle et se joint au son précédent : أَبْ ab.",
+      "sukunWords": "Cherchons le sukun dans de vrais mots. Une lettre avec sukun se lit avec la syllabe qui la précède.",
+      "shadda": "La shadda est un petit signe à dents au-dessus de la lettre. La lettre se lit deux fois ; la première se joint à la syllabe précédente : أَبَّ abba.",
+      "shaddaWords": "Lisons la shadda dans de vrais mots. N'oublie pas de marquer une courte pause et de lire la lettre deux fois.",
+      "tanwin": "Le tanwin est une fatha, une kasra ou une damma doublée. Il ajoute un son « n » à la fin : بًا ban, بٍ bin, بٌ bun.",
+      "tanwinWords": "Lisons des mots avec tanwin. Le tanwin se place toujours sur la dernière lettre du mot.",
+      "madd": "Lettres du madd : un alif après la fatha, un ya après la kasra et un waw après la damma allongent la voyelle : بَا bā, بِي bī, بُو bū.",
+      "maddWords": "Lisons des mots avec madd. Allonge un peu le son sur la lettre du madd.",
+      "reading1": "Des mots de la sourate al-Ikhlas. Écoute d'abord, puis forme chaque mot avec ses lettres.",
+      "reading2": "Des mots de la sourate al-Fatiha, que tu récites à chaque unité de prière.",
+      "reading3": "Des mots des sourates al-Falaq et an-Nas. Tu utiliseras toutes les règles ensemble."
+    },
+    "form": {
+      "isolated": "Isolée",
+      "initial": "Début",
+      "medial": "Milieu",
+      "final": "Fin"
+    },
+    "makhraj": {
+      "title": "D'où vient le son",
+      "zone": {
+        "throat": "Gorge",
+        "tongue": "Langue",
+        "lips": "Lèvres"
+      },
+      "cavity": "De l'espace ouvert de la bouche et de la gorge ; la langue et les lèvres ne touchent rien. L'alif comme voyelle longue vient d'ici.",
+      "deepThroat": "Du fond de la gorge.",
+      "midThroat": "Du milieu de la gorge.",
+      "nearThroat": "De la partie de la gorge la plus proche de la bouche.",
+      "tongueBack": "Du fond de la langue contre le palais mou au-dessus.",
+      "tongueMiddle": "Du milieu de la langue contre le palais au-dessus.",
+      "tongueSide": "Du côté de la langue.",
+      "tongueTip": "De la pointe de la langue près des gencives des dents du haut.",
+      "tongueTipTeeth": "De la pointe de la langue près des dents de devant, avec un son sifflant.",
+      "tongueTipEdge": "La pointe de la langue touche le bord des dents du haut.",
+      "lipTeeth": "De l'intérieur de la lèvre inférieure contre les dents du haut.",
+      "lips": "Des deux lèvres."
+    },
+    "example": {
+      "title": "Un mot du Coran",
+      "ref": "Verset {{ref}}"
     }
   }
 }

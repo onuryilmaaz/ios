@@ -103,6 +103,8 @@ struct LearnElifbaData: Decodable, Sendable {
   var letters: [Letter]
   var units: [Unit]
   var items: [String: Item]
+  /// `items` anahtarlarının dosyadaki sırası (Android `LinkedHashMap` sırası; çeldirici havuzu sırası buna bağlı). `LearnCatalog` doldurur.
+  var itemOrder: [String]?
 
   var lessonCount: Int { units.reduce(0) { $0 + $1.lessons.count } }
 }
@@ -207,7 +209,51 @@ enum LearnCatalog {
     return decode(type, from: data)
   }
 
-  static let elifba: LearnElifbaData? = load(LearnElifbaData.self, "elifba")
+  static let elifba: LearnElifbaData? = {
+    guard let url = Bundle.main.url(forResource: "elifba", withExtension: "json"), let data = try? Data(contentsOf: url),
+      var decoded = decode(LearnElifbaData.self, from: data)
+    else { return nil }
+    decoded.itemOrder = topLevelObjectKeys(data, object: "items")
+    return decoded
+  }()
+
+  /// Kök nesnedeki `object` anahtarının altındaki anahtarları dosya sırasıyla verir (JSONDecoder sırayı korumaz).
+  static func topLevelObjectKeys(_ data: Data, object name: String) -> [String] {
+    let b = [UInt8](data)
+    var i = 0, depth = 0
+    var keys: [String] = [], collecting = false, pending = false
+    while i < b.count {
+      let c = b[i]
+      if c == UInt8(ascii: "\"") {
+        var j = i + 1
+        var bytes: [UInt8] = []
+        while j < b.count, b[j] != UInt8(ascii: "\"") {
+          if b[j] == UInt8(ascii: "\\"), j + 1 < b.count { j += 1 }
+          bytes.append(b[j])
+          j += 1
+        }
+        var k = j + 1
+        while k < b.count, b[k] == 32 || b[k] == 10 || b[k] == 13 || b[k] == 9 { k += 1 }
+        let isKey = k < b.count && b[k] == UInt8(ascii: ":")
+        if isKey {
+          let text = String(decoding: bytes, as: UTF8.self)
+          if depth == 1, text == name { pending = true }
+          if collecting, depth == 2 { keys.append(text) }
+        }
+        i = j + 1
+        continue
+      }
+      if c == UInt8(ascii: "{") || c == UInt8(ascii: "[") {
+        depth += 1
+        if pending, c == UInt8(ascii: "{"), depth == 2 { collecting = true; pending = false }
+      } else if c == UInt8(ascii: "}") || c == UInt8(ascii: "]") {
+        if collecting, depth == 2 { collecting = false }
+        depth -= 1
+      }
+      i += 1
+    }
+    return keys
+  }
   static let tajweed: LearnTajweedData? = load(LearnTajweedData.self, "learn-tajweed")
   static let words: LearnWordsData? = load(LearnWordsData.self, "learn-words")
   /// Veri dosyasındaki kaynaklar ve okuyuş tanımanın kullandığı yazılım/model (Faz 3).
@@ -242,9 +288,11 @@ enum LearnCatalog {
     }
   }
 
-  /// Elif-Ba ses kayıtları pakete girdi mi (Faz 4 bayrağı: ilk öğenin ses dosyası var mı).
+  /// Elif-Ba ses kayıtları pakete girdi mi: ilk dersin ilk öğesinin (`l.elif`) dosyası var mı. Klasör ya da dosya yoksa bölüm "Yakında".
   static var elifbaAudioAvailable: Bool {
-    guard let path = elifba?.items.values.compactMap(\.audio).first else { return false }
+    guard let data = elifba else { return false }
+    let first = data.units.first?.lessons.first?.intro?.first ?? data.units.first?.lessons.first?.items?.first
+    guard let path = first.flatMap({ data.items[$0]?.audio }) ?? data.items.values.compactMap(\.audio).filter({ $0.hasPrefix("elifba/") }).sorted().first else { return false }
     return LearnAudio.local(path).localURL != nil
   }
 

@@ -608,6 +608,10 @@
     "toggleA11y": "Show {{label}} card"
   },
   "homeSections": {
+    "discover": {
+      "label": "Discover",
+      "description": "Dhikr, topics, stories and more"
+    },
     "dhikr": {
       "label": "Dhikr counter",
       "description": "Today's dhikr and a shortcut to tasbih"
@@ -2489,6 +2493,146 @@
       "qText": "Which explanation belongs to this term?",
       "qLetter": "Which of these is a letter of the rule {{term}}?",
       "qTitle": "Which lesson title fits this explanation? {{text}}"
+    }
+  },
+  "elifba": {
+    "tipLabel": "Lesson note",
+    "newLetter": "New letter",
+    "q": {
+      "hear": "Which one do you hear?",
+      "letterName": "What is this letter called?",
+      "findLetter": "Which one is {{name}}?",
+      "formName": "Which letter is this shape?",
+      "formGlyph": "Which letter is this shape? Pick its standalone form.",
+      "read": "How is it read?",
+      "find": "Which one reads \"{{reading}}\"?",
+      "listen": "Listen and pick the word you hear"
+    },
+    "unit": {
+      "letters": {
+        "title": "Letters",
+        "desc": "Get to know the 28 letters"
+      },
+      "forms": {
+        "title": "Letter shapes",
+        "desc": "How letters look at the start, middle and end"
+      },
+      "harakat": {
+        "title": "Short vowels",
+        "desc": "Fatha, kasra, damma"
+      },
+      "sukun": {
+        "title": "Sukun",
+        "desc": "A letter without a vowel"
+      },
+      "shadda": {
+        "title": "Shadda",
+        "desc": "A letter read twice"
+      },
+      "tanwin": {
+        "title": "Tanwin",
+        "desc": "The n sound at the end"
+      },
+      "madd": {
+        "title": "Long vowels (madd)",
+        "desc": "Sounds that are held longer"
+      },
+      "reading": {
+        "title": "Reading words",
+        "desc": "Words from short surahs"
+      }
+    },
+    "lesson": {
+      "letters1": "Alif, Ba, Ta, Tha",
+      "letters2": "Jim, Ḥa, Kha",
+      "letters3": "Dal, Dhal, Ra, Zay",
+      "letters4": "Sin, Shin, Ṣad, Ḍad",
+      "letters5": "Ṭa, Ẓa, ʿAyn, Ghayn",
+      "letters6": "Fa, Qaf, Kaf, Lam",
+      "letters7": "Mim, Nun, Waw, Ha, Ya",
+      "lettersReview": "All letters",
+      "forms1": "Ba, Ta, Tha, Nun, Ya",
+      "forms2": "Jim, Ḥa, Kha, ʿAyn, Ghayn",
+      "forms3": "Sin, Shin, Ṣad, Ḍad, Ṭa, Ẓa",
+      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
+      "forms5": "Non-connecting letters",
+      "fatha": "Fatha",
+      "kasra": "Kasra",
+      "damma": "Damma",
+      "heavy": "Heavy letters",
+      "harakatWords": "Words with short vowels",
+      "sukun": "Sukun",
+      "sukunWords": "Words with sukun",
+      "shadda": "Shadda",
+      "shaddaWords": "Words with shadda",
+      "tanwin": "Tanwin",
+      "tanwinWords": "Words with tanwin",
+      "madd": "Letters of madd",
+      "maddWords": "Words with madd",
+      "reading1": "Surah al-Ikhlas",
+      "reading2": "Surah al-Fatiha",
+      "reading3": "Surahs al-Falaq and an-Nas"
+    },
+    "tip": {
+      "letters1": "Arabic is written and read from right to left. Ba, Ta and Tha share the same body and differ only in their dots: one below for Ba, two above for Ta, three above for Tha.",
+      "letters2": "Jim, Ḥa and Kha share one body. Jim has a dot inside, Kha has a dot above, and Ḥa has no dot.",
+      "letters3": "Dal and Dhal, Ra and Zay come in pairs. In each pair the only difference is one dot.",
+      "letters4": "Sin has three teeth; Shin has three dots above its teeth. Ṣad and Ḍad have a rounded body; Ḍad has one dot above.",
+      "letters5": "Ṭa and Ẓa have an upright stroke; Ẓa has one dot. ʿAyn and Ghayn share one body; Ghayn has one dot above.",
+      "letters6": "Fa has one dot above and Qaf has two. Kaf carries a small mark inside. Lam is a tall curved stroke.",
+      "letters7": "Mim has a round head. Nun has one dot above, Ya has two dots below. With Waw and Ha you have met all 28 letters.",
+      "lettersReview": "All letters, mixed. Watch the dots on similar letters.",
+      "forms1": "Letters change shape at the start, middle and end of a word. Ba, Ta, Tha, Nun and Ya become a short tooth at the start and middle; the dots still tell them apart.",
+      "forms2": "Jim, Ḥa, Kha, ʿAyn and Ghayn keep only their upper part at the start and middle; the tail appears at the end.",
+      "forms3": "The teeth of Sin and Shin, the round body of Ṣad and Ḍad, and the upright stroke of Ṭa and Ẓa stay in every shape.",
+      "forms4": "Ha changes shape the most: it looks different at the start and middle. Dots separate Qaf and Fa; tall strokes mark Lam and Kaf.",
+      "forms5": "Alif, Dal, Dhal, Ra, Zay and Waw never join the letter after them, so they have only two shapes: alone and at the end.",
+      "fatha": "Fatha is a small slanted stroke above the letter. It gives the letter an \"a\" sound: بَ ba.",
+      "kasra": "Kasra is a small slanted stroke below the letter. It gives the letter an \"i\" sound: بِ bi.",
+      "damma": "Damma is a small waw-shaped mark above the letter. It gives the letter a \"u\" sound: بُ bu.",
+      "heavy": "The heavy letters (خ ص ض ط ظ غ ق) are pronounced full, from deeper in the mouth: صَ ṣa, صِ ṣi.",
+      "harakatWords": "Now read words from the Qur'an made of letters with short vowels. You can listen to each word from a reciter's recording.",
+      "sukun": "Sukun is a small circle above the letter. The letter has no vowel and joins the sound before it: أَبْ ab.",
+      "sukunWords": "Let's find sukun in real words. A letter with sukun is read together with the syllable before it.",
+      "shadda": "Shadda is a small toothed mark above the letter. The letter is read twice; the first joins the syllable before: أَبَّ abba.",
+      "shaddaWords": "Read shadda in real words. Remember to pause slightly and read the letter twice.",
+      "tanwin": "Tanwin is a doubled fatha, kasra or damma. It adds an \"n\" sound to the end: بًا ban, بٍ bin, بٌ bun.",
+      "tanwinWords": "Read words with tanwin. Tanwin always sits on the last letter of a word.",
+      "madd": "Letters of madd: alif after fatha, ya after kasra and waw after damma lengthen the vowel: بَا bā, بِي bī, بُو bū.",
+      "maddWords": "Read words with madd. Hold the sound a little longer at the letter of madd.",
+      "reading1": "Words from Surah al-Ikhlas. Listen first, then build each word from its letters.",
+      "reading2": "Words from Surah al-Fatiha, the surah you recite in every unit of prayer.",
+      "reading3": "Words from Surahs al-Falaq and an-Nas. You will use all the rules together."
+    },
+    "form": {
+      "isolated": "Alone",
+      "initial": "Start",
+      "medial": "Middle",
+      "final": "End"
+    },
+    "makhraj": {
+      "title": "Where the sound comes from",
+      "zone": {
+        "throat": "Throat",
+        "tongue": "Tongue",
+        "lips": "Lips"
+      },
+      "cavity": "From the open space of the mouth and throat; the tongue and lips touch nothing. Alif as a long vowel comes from here.",
+      "deepThroat": "From the deepest part of the throat.",
+      "midThroat": "From the middle of the throat.",
+      "nearThroat": "From the part of the throat closest to the mouth.",
+      "tongueBack": "From the back of the tongue against the soft palate above it.",
+      "tongueMiddle": "From the middle of the tongue against the palate above it.",
+      "tongueSide": "From the side of the tongue.",
+      "tongueTip": "From the tip of the tongue near the gums of the upper front teeth.",
+      "tongueTipTeeth": "From the tip of the tongue near the front teeth, with a whistling sound.",
+      "tongueTipEdge": "The tip of the tongue touches the edges of the upper front teeth.",
+      "lipTeeth": "From the inside of the lower lip against the upper front teeth.",
+      "lips": "From both lips."
+    },
+    "example": {
+      "title": "A word from the Qur'an",
+      "ref": "Verse {{ref}}"
     }
   }
 }

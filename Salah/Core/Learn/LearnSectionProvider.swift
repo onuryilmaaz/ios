@@ -22,7 +22,8 @@ protocol LearnSectionProvider {
 final class LearnProviders {
   static let shared: LearnProviders = {
     let providers = LearnProviders()
-    // Faz 2: Tecvid ve Kelimeler. Okuyuşunu dinlet Faz 3'te kaydolur. Elif-Ba (ses kaydı bekliyor) sonraki fazda.
+    // Elif-Ba da kayıtlı; ses dosyaları pakette olana kadar hub'da "Yakında" kalır (`isAvailable`).
+    providers.register(LearnElifbaProvider())
     providers.register(LearnTajweedProvider())
     providers.register(LearnWordsProvider())
     providers.register(LearnReciteProvider())
@@ -47,6 +48,6 @@ final class LearnProviders {
   /// Bölüm kartı açılabilir mi: sağlayıcı kayıtlı ve (Elif-Ba için) ses dosyaları pakette.
   func isAvailable(_ section: LearnSection) -> Bool {
     guard providers[section] != nil else { return false }
-    return section != .elifba || LearnCatalog.elifbaAudioAvailable
+    return section != .elifba || LearnCatalog.elifbaAudioAvailable || DebugLaunch.elifbaReady
   }
 }

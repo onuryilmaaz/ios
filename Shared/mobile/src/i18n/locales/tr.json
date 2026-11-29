@@ -608,6 +608,10 @@
     "toggleA11y": "{{label}} kartını göster"
   },
   "homeSections": {
+    "discover": {
+      "label": "Keşfet",
+      "description": "Zikirler, konular, kıssalar ve daha fazlası"
+    },
     "dhikr": {
       "label": "Zikirmatik",
       "description": "Bugünkü zikir ve tesbihata geçiş"
@@ -2489,6 +2493,146 @@
       "qText": "Bu terim hangi açıklamaya ait?",
       "qLetter": "{{term}} kuralının harflerinden hangisi?",
       "qTitle": "Bu açıklama hangi dersin başlığına ait? {{text}}"
+    }
+  },
+  "elifba": {
+    "tipLabel": "Ders notu",
+    "newLetter": "Yeni harf",
+    "q": {
+      "hear": "Duyduğun hangisi?",
+      "letterName": "Bu harfin adı ne?",
+      "findLetter": "Hangisi {{name}}?",
+      "formName": "Bu şekil hangi harfin?",
+      "formGlyph": "Bu şekil hangi harfin? Harfin tek hâlini seç.",
+      "read": "Nasıl okunur?",
+      "find": "Hangisi \"{{reading}}\" okunur?",
+      "listen": "Dinle ve duyduğun kelimeyi seç"
+    },
+    "unit": {
+      "letters": {
+        "title": "Harfler",
+        "desc": "28 harfi tanı"
+      },
+      "forms": {
+        "title": "Harflerin şekilleri",
+        "desc": "Başta, ortada ve sonda yazılış"
+      },
+      "harakat": {
+        "title": "Harekeler",
+        "desc": "Üstün, esre, ötre"
+      },
+      "sukun": {
+        "title": "Cezm",
+        "desc": "Harekesiz okunan harf"
+      },
+      "shadda": {
+        "title": "Şedde",
+        "desc": "İki kez okunan harf"
+      },
+      "tanwin": {
+        "title": "Tenvin",
+        "desc": "Sona gelen n sesi"
+      },
+      "madd": {
+        "title": "Uzatma (med)",
+        "desc": "Uzun okunan sesler"
+      },
+      "reading": {
+        "title": "Kelime okuma",
+        "desc": "Kısa surelerden kelimeler"
+      }
+    },
+    "lesson": {
+      "letters1": "Elif, Be, Te, Se",
+      "letters2": "Cim, Ha, Hı",
+      "letters3": "Dal, Zel, Ra, Ze",
+      "letters4": "Sin, Şın, Sad, Dad",
+      "letters5": "Tı, Zı, Ayn, Gayn",
+      "letters6": "Fe, Kaf, Kef, Lam",
+      "letters7": "Mim, Nun, Vav, He, Ye",
+      "lettersReview": "Bütün harfler",
+      "forms1": "Be, Te, Se, Nun, Ye",
+      "forms2": "Cim, Ha, Hı, Ayn, Gayn",
+      "forms3": "Sin, Şın, Sad, Dad, Tı, Zı",
+      "forms4": "Fe, Kaf, Kef, Lam, Mim, He",
+      "forms5": "Bitişmeyen harfler",
+      "fatha": "Üstün",
+      "kasra": "Esre",
+      "damma": "Ötre",
+      "heavy": "Kalın harfler",
+      "harakatWords": "Harekeli kelimeler",
+      "sukun": "Cezm",
+      "sukunWords": "Cezmli kelimeler",
+      "shadda": "Şedde",
+      "shaddaWords": "Şeddeli kelimeler",
+      "tanwin": "Tenvin",
+      "tanwinWords": "Tenvinli kelimeler",
+      "madd": "Uzatma harfleri",
+      "maddWords": "Uzatmalı kelimeler",
+      "reading1": "İhlas suresi",
+      "reading2": "Fâtiha suresi",
+      "reading3": "Felak ve Nas sureleri"
+    },
+    "tip": {
+      "letters1": "Arapça sağdan sola yazılır ve okunur. Be, Te ve Se aynı gövdeyle yazılır; onları noktalar ayırır: Be'nin altında bir, Te'nin üstünde iki, Se'nin üstünde üç nokta vardır.",
+      "letters2": "Cim, Ha ve Hı aynı gövdeyle yazılır. Cim'in noktası içinde, Hı'nın noktası üstündedir; Ha'nın noktası yoktur.",
+      "letters3": "Dal ile Zel, Ra ile Ze ikişer çifttir. Her çiftte fark yalnız bir noktadır.",
+      "letters4": "Sin üç dişlidir, Şın'ın dişlerinin üstünde üç nokta vardır. Sad ve Dad yuvarlak bir gövdeyle yazılır; Dad'ın üstünde bir nokta vardır.",
+      "letters5": "Tı ve Zı dik çizgili harflerdir; Zı'nın bir noktası vardır. Ayn ile Gayn aynı gövdeyle yazılır; Gayn'ın üstünde bir nokta vardır.",
+      "letters6": "Fe'nin üstünde bir, Kaf'ın üstünde iki nokta vardır. Kef'in içinde küçük bir işaret bulunur. Lam uzun, kıvrık bir çizgidir.",
+      "letters7": "Mim yuvarlak başlıdır. Nun'un üstünde bir, Ye'nin altında iki nokta vardır. Vav ve He ile 28 harfin hepsini tanımış olursun.",
+      "lettersReview": "Bütün harfleri karışık soruyoruz. Benzer harflerde noktalara dikkat et.",
+      "forms1": "Harfler kelimede başta, ortada ve sonda farklı yazılır. Be, Te, Se, Nun ve Ye başta ve ortada kısa bir dişe döner; onları yine noktalar ayırır.",
+      "forms2": "Cim, Ha, Hı, Ayn ve Gayn başta ve ortada yalnız üst kısımlarıyla yazılır; kuyrukları sonda görünür.",
+      "forms3": "Sin ve Şın'ın dişleri, Sad ve Dad'ın yuvarlak gövdesi, Tı ve Zı'nın dik çizgisi her şekilde korunur.",
+      "forms4": "He harfi en çok şekil değiştiren harftir: başta ve ortada farklı görünür. Kaf ve Fe'yi noktaları, Lam ve Kef'i uzun çizgileri ayırır.",
+      "forms5": "Elif, Dal, Zel, Ra, Ze ve Vav kendinden sonraki harfe bitişmez. Bu yüzden yalnız iki şekilleri vardır: tek ve sonda.",
+      "fatha": "Üstün (fetha), harfin üstüne konan küçük eğik çizgidir. Harfi \"e\" ya da \"a\" sesiyle okutur: بَ be.",
+      "kasra": "Esre (kesra), harfin altına konan küçük eğik çizgidir. Harfi \"i\" ya da \"ı\" sesiyle okutur: بِ bi.",
+      "damma": "Ötre (damme), harfin üstüne konan küçük bir vav şeklidir. Harfi \"u\" sesiyle okutur: بُ bu.",
+      "heavy": "Kalın harfler (خ ص ض ط ظ غ ق) ağzın içinden dolgun okunur. Üstünle \"a\", esreyle \"ı\" sesi verir: صَ sa, صِ sı.",
+      "harakatWords": "Şimdi harekeli harflerden oluşan, Kur'an'dan alınmış kelimeleri okuyalım. Kelimeleri hafızların kaydından dinleyebilirsin.",
+      "sukun": "Cezm (sükûn), harfin üstündeki küçük halkadır. Harfi harekesiz okutur ve önceki harfe bağlar: أَبْ eb.",
+      "sukunWords": "Cezmli harfleri kelimelerde bulalım. Cezmli harf, önceki heceye eklenerek okunur.",
+      "shadda": "Şedde, harfin üstündeki küçük bir dişli işarettir. Harfi iki kez okutur; ilki önceki heceye bağlanır: أَبَّ ebbe.",
+      "shaddaWords": "Şeddeli harfleri kelimelerde okuyalım. Şeddeli harfte biraz durup iki kez okumayı unutma.",
+      "tanwin": "Tenvin, iki üstün, iki esre ya da iki ötredir. Kelimenin sonuna bir \"n\" sesi ekler: بًا ben, بٍ bin, بٌ bun.",
+      "tanwinWords": "Tenvinli kelimeleri okuyalım. Tenvin hep kelimenin son harfinde bulunur.",
+      "madd": "Uzatma (med) harfleri: üstünden sonra elif, esreden sonra ye, ötreden sonra vav gelirse ses bir elif miktarı uzatılır: بَا bâ, بِي bî, بُو bû.",
+      "maddWords": "Uzatmalı kelimeleri okuyalım. Uzatma harfine gelince sesi biraz uzat.",
+      "reading1": "İhlas suresinin kelimeleri. Önce dinle, sonra kelimeyi harflerden kur.",
+      "reading2": "Fâtiha suresinin kelimeleri. Namazda her rekâtta okuduğun sureyi kelime kelime öğren.",
+      "reading3": "Felak ve Nas surelerinin kelimeleri. Bütün kuralları birlikte kullanacaksın."
+    },
+    "form": {
+      "isolated": "Tek",
+      "initial": "Başta",
+      "medial": "Ortada",
+      "final": "Sonda"
+    },
+    "makhraj": {
+      "title": "Sesin çıktığı yer",
+      "zone": {
+        "throat": "Boğaz",
+        "tongue": "Dil",
+        "lips": "Dudaklar"
+      },
+      "cavity": "Ağız ve boğaz boşluğundan çıkar; dil ve dudaklar bir yere dayanmaz. Elif uzatma harfi olarak buradan okunur.",
+      "deepThroat": "Boğazın en derin yerinden çıkar.",
+      "midThroat": "Boğazın ortasından çıkar.",
+      "nearThroat": "Boğazın ağza en yakın yerinden çıkar.",
+      "tongueBack": "Dilin kökü ile üstündeki damaktan çıkar.",
+      "tongueMiddle": "Dilin ortası ile üstündeki damaktan çıkar.",
+      "tongueSide": "Dilin kenarından çıkar.",
+      "tongueTip": "Dilin ucu ile üst ön dişlerin dibindeki damaktan çıkar.",
+      "tongueTipTeeth": "Dilin ucu ile ön dişlerin arasından, ıslık gibi bir sesle çıkar.",
+      "tongueTipEdge": "Dilin ucu üst ön dişlerin ucuna değerek çıkar.",
+      "lipTeeth": "Alt dudağın içi ile üst ön dişlerin ucundan çıkar.",
+      "lips": "İki dudaktan çıkar."
+    },
+    "example": {
+      "title": "Kur'an'da geçtiği kelime",
+      "ref": "Âyet {{ref}}"
     }
   }
 }

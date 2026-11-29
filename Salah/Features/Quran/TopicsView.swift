@@ -1,46 +1,9 @@
 import SwiftUI
 
-/// Kur'an sekmesinin üstündeki yatay "Keşfet" satırı. Yeni bölümler (Kıssalar, Günün okuması, ...) `items`e eklenir.
-struct QuranDiscoverRow: View {
-  @Environment(\.tokens) private var tokens
-
-  struct Item: Identifiable {
-    let id: String
-    let icon: String
-    let title: String
-    let route: QuranRoute
-  }
-
-  var items: [Item]
-  var open: (QuranRoute) -> Void
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 7) {
-      SectionLabel(t("discover.title"))
-      ScrollView(.horizontal) {
-        HStack(spacing: 10.5) {
-          ForEach(items) { item in
-            Button { Haptics.impact(.light); open(item.route) } label: {
-              HStack(spacing: 10.5) {
-                Ionicon(item.icon, size: 19, color: tokens.accent).frame(width: 38, height: 38)
-                  .background(tokens.accent.opacity(0.12), in: .circle)
-                Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-                Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
-              }.padding(.vertical, 10.5).padding(.leading, 10.5).padding(.trailing, 14)
-                .background(tokens.surface, in: .rect(cornerRadius: 21))
-                .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-            }.buttonStyle(PressableStyle()).accessibilityLabel(item.title)
-          }
-        }
-      }.scrollIndicators(.hidden)
-    }.padding(.bottom, 14)
-  }
-}
-
 /// Konu ızgarası; üstte kaydedilen ayetler satırı.
 struct TopicsView: View {
   @Environment(\.tokens) private var tokens
-  @Bindable private var nav = QuranNavigation.shared
+  @Bindable private var nav = HomeNavigation.shared
   private let saved = TopicSavedStore.shared
 
   private let columns = [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible(), spacing: 10.5)]
@@ -167,10 +130,10 @@ struct TopicVerseCard: View {
           .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
         if links { Menu {
           if let page = item.page {
-            Button(t("topics.openMushaf")) { Haptics.impact(.light); QuranNavigation.shared.mushaf = .init(id: page) }
+            Button(t("topics.openMushaf")) { Haptics.impact(.light); HomeNavigation.shared.mushaf = .init(id: page) }
           }
           if AppControlStore.shared.isOn("wallpapers") {
-            Button(t("topics.wallpaper")) { Haptics.impact(.light); QuranNavigation.shared.path.append(.wallpaper(ref)) }
+            Button(t("topics.wallpaper")) { Haptics.impact(.light); HomeNavigation.shared.path.append(.wallpaper(ref)) }
           }
         } label: {
           Ionicon("ellipsis-horizontal", size: 17, color: tokens.inkMuted).frame(width: 31.5, height: 31.5).background(tokens.fill, in: .circle)
@@ -198,7 +161,8 @@ struct TopicVerseCard: View {
       if links {
         Button {
           Haptics.impact(.light)
-          QuranNavigation.shared.path.append(.surah(ref.s, ref.a))
+          // Kur'an sekmesine geçip sureyi açar; sekmenin giriş kuralı geçerlidir (misafir giriş akışı görür).
+          AppLinks.shared.request = URL(string: "salah://sure/\(ref.s)/\(ref.a)")
         } label: {
           HStack(spacing: 3.5) {
             Text(t("topics.goToSurah")).font(.system(size: 14, weight: .semibold))

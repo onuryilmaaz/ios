@@ -45,7 +45,7 @@ struct LearnTabView: View {
     .task { openDebug() }
   }
 
-  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
+  /// -SalahDebugRoute learn|learn-onboarding|learn-demo|learn-credits|learn-elifba|learn-elifba-lesson|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
   private func openDebug() {
     guard !debugOpened, let mode = DebugLaunch.learn else { return }
     debugOpened = true
@@ -55,6 +55,10 @@ struct LearnTabView: View {
     case "learn-demo": nav.path = [.demo]
     #endif
     case "learn-credits": nav.path = [.credits]
+    case "learn-elifba": nav.path = [.section(.elifba)]
+    case "learn-elifba-lesson":
+      // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnElifbaPlan.order.first { nav.path = [.section(.elifba), .lesson(.elifba, id)] }
     case "learn-tajweed": nav.path = [.section(.tajweed)]
     case "learn-tajweed-lesson":
       // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).

@@ -22,6 +22,15 @@ struct HomeLayoutReconcileTests {
     #expect(Set(keys) == Set(HomeLayoutStore.Key.allCases))
   }
 
+  /// Eski kayıtlı düzende olmayan Keşfet kartı, varsayılandaki yerine (günün ilhamından önce) eklenir.
+  @Test func insertsDiscoverBeforeDailyInspiration() {
+    let stored = HomeLayoutStore.defaults.filter { $0.key != .discover }
+    let keys = HomeLayoutStore.reconcile(stored).map(\.key)
+    #expect(keys.firstIndex(of: .discover)! + 1 == keys.firstIndex(of: .dailyInspiration)!)
+    #expect(HomeLayoutStore.reconcile(stored).first { $0.key == .discover }?.visible == true)
+    #expect(HomeLayoutStore.Key(rawValue: "discover") == .discover)
+  }
+
   @Test func dropsDuplicates() {
     let stored = [S(key: .streak, visible: true), S(key: .streak, visible: false)]
     let result = HomeLayoutStore.reconcile(stored)

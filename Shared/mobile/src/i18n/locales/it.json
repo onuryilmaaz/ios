@@ -616,6 +616,10 @@
     "toggleA11y": "Mostra la scheda {{label}}"
   },
   "homeSections": {
+    "discover": {
+      "label": "Scopri",
+      "description": "Dhikr, temi, racconti e altro"
+    },
     "dhikr": {
       "label": "Contatore dhikr",
       "description": "Dhikr di oggi e scorciatoia al tasbih"
@@ -2653,6 +2657,146 @@
       "qText": "Quale spiegazione appartiene a questo termine?",
       "qLetter": "Quale di queste è una lettera della regola {{term}}?",
       "qTitle": "Quale titolo di lezione corrisponde a questa spiegazione? {{text}}"
+    }
+  },
+  "elifba": {
+    "tipLabel": "Nota della lezione",
+    "newLetter": "Nuova lettera",
+    "q": {
+      "hear": "Quale senti?",
+      "letterName": "Come si chiama questa lettera?",
+      "findLetter": "Qual è {{name}}?",
+      "formName": "Di quale lettera è questa forma?",
+      "formGlyph": "Di quale lettera è questa forma? Scegli la sua forma isolata.",
+      "read": "Come si legge?",
+      "find": "Quale si legge «{{reading}}»?",
+      "listen": "Ascolta e scegli la parola che senti"
+    },
+    "unit": {
+      "letters": {
+        "title": "Lettere",
+        "desc": "Conosci le 28 lettere"
+      },
+      "forms": {
+        "title": "Forme delle lettere",
+        "desc": "Come appaiono all'inizio, al centro e alla fine"
+      },
+      "harakat": {
+        "title": "Vocali brevi",
+        "desc": "Fatha, kasra, damma"
+      },
+      "sukun": {
+        "title": "Sukun",
+        "desc": "Una lettera senza vocale"
+      },
+      "shadda": {
+        "title": "Shadda",
+        "desc": "Una lettera letta due volte"
+      },
+      "tanwin": {
+        "title": "Tanwin",
+        "desc": "Il suono n alla fine"
+      },
+      "madd": {
+        "title": "Vocali lunghe (madd)",
+        "desc": "Suoni che si allungano"
+      },
+      "reading": {
+        "title": "Lettura di parole",
+        "desc": "Parole da sure brevi"
+      }
+    },
+    "lesson": {
+      "letters1": "Alif, Ba, Ta, Tha",
+      "letters2": "Gim, Ḥa, Kha",
+      "letters3": "Dal, Dhal, Ra, Zay",
+      "letters4": "Sin, Shin, Ṣad, Ḍad",
+      "letters5": "Ṭa, Ẓa, ʿAyn, Ghayn",
+      "letters6": "Fa, Qaf, Kaf, Lam",
+      "letters7": "Mim, Nun, Waw, Ha, Ya",
+      "lettersReview": "Tutte le lettere",
+      "forms1": "Ba, Ta, Tha, Nun, Ya",
+      "forms2": "Gim, Ḥa, Kha, ʿAyn, Ghayn",
+      "forms3": "Sin, Shin, Ṣad, Ḍad, Ṭa, Ẓa",
+      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
+      "forms5": "Lettere che non si uniscono",
+      "fatha": "Fatha",
+      "kasra": "Kasra",
+      "damma": "Damma",
+      "heavy": "Lettere enfatiche",
+      "harakatWords": "Parole con vocali brevi",
+      "sukun": "Sukun",
+      "sukunWords": "Parole con sukun",
+      "shadda": "Shadda",
+      "shaddaWords": "Parole con shadda",
+      "tanwin": "Tanwin",
+      "tanwinWords": "Parole con tanwin",
+      "madd": "Lettere del madd",
+      "maddWords": "Parole con madd",
+      "reading1": "Sura al-Ikhlas",
+      "reading2": "Sura al-Fatiha",
+      "reading3": "Sure al-Falaq e an-Nas"
+    },
+    "tip": {
+      "letters1": "L'arabo si scrive e si legge da destra a sinistra. Ba, Ta e Tha hanno lo stesso corpo e si distinguono solo per i punti: uno sotto per Ba, due sopra per Ta, tre sopra per Tha.",
+      "letters2": "Gim, Ḥa e Kha hanno un solo corpo. Gim ha un punto dentro, Kha ha un punto sopra e Ḥa non ha punti.",
+      "letters3": "Dal e Dhal, Ra e Zay sono a coppie. In ogni coppia l'unica differenza è un punto.",
+      "letters4": "Sin ha tre denti; Shin ha tre punti sopra i denti. Ṣad e Ḍad hanno un corpo arrotondato; Ḍad ha un punto sopra.",
+      "letters5": "Ṭa e Ẓa hanno un tratto verticale; Ẓa ha un punto. ʿAyn e Ghayn hanno lo stesso corpo; Ghayn ha un punto sopra.",
+      "letters6": "Fa ha un punto sopra e Qaf ne ha due. Kaf porta un piccolo segno all'interno. Lam è un tratto lungo e curvo.",
+      "letters7": "Mim ha la testa rotonda. Nun ha un punto sopra, Ya ha due punti sotto. Con Waw e Ha conosci tutte le 28 lettere.",
+      "lettersReview": "Tutte le lettere, mescolate. Fai attenzione ai punti delle lettere simili.",
+      "forms1": "Le lettere cambiano forma all'inizio, al centro e alla fine della parola. Ba, Ta, Tha, Nun e Ya diventano un piccolo dente all'inizio e al centro; i punti le distinguono ancora.",
+      "forms2": "Gim, Ḥa, Kha, ʿAyn e Ghayn conservano solo la parte superiore all'inizio e al centro; la coda compare alla fine.",
+      "forms3": "I denti di Sin e Shin, il corpo rotondo di Ṣad e Ḍad e il tratto verticale di Ṭa e Ẓa restano in ogni forma.",
+      "forms4": "Ha è la lettera che cambia di più: appare diversa all'inizio e al centro. I punti distinguono Qaf e Fa; i tratti alti segnano Lam e Kaf.",
+      "forms5": "Alif, Dal, Dhal, Ra, Zay e Waw non si uniscono mai alla lettera successiva, quindi hanno solo due forme: isolata e finale.",
+      "fatha": "La fatha è un piccolo tratto inclinato sopra la lettera. Dà alla lettera il suono «a»: بَ ba.",
+      "kasra": "La kasra è un piccolo tratto inclinato sotto la lettera. Dà alla lettera il suono «i»: بِ bi.",
+      "damma": "La damma è un piccolo segno a forma di waw sopra la lettera. Dà alla lettera il suono «u»: بُ bu.",
+      "heavy": "Le lettere enfatiche (خ ص ض ط ظ غ ق) si pronunciano piene, da più in fondo alla bocca: صَ ṣa, صِ ṣi.",
+      "harakatWords": "Ora leggi parole del Corano formate da lettere con vocali brevi. Puoi ascoltare ogni parola nella registrazione di un recitatore.",
+      "sukun": "Il sukun è un piccolo cerchio sopra la lettera. La lettera non ha vocale e si unisce al suono precedente: أَبْ ab.",
+      "sukunWords": "Cerchiamo il sukun in parole vere. Una lettera con sukun si legge insieme alla sillaba precedente.",
+      "shadda": "La shadda è un piccolo segno dentato sopra la lettera. La lettera si legge due volte; la prima si unisce alla sillaba precedente: أَبَّ abba.",
+      "shaddaWords": "Leggiamo la shadda in parole vere. Ricorda di fare una breve pausa e di leggere la lettera due volte.",
+      "tanwin": "Il tanwin è una fatha, una kasra o una damma doppia. Aggiunge un suono «n» alla fine: بًا ban, بٍ bin, بٌ bun.",
+      "tanwinWords": "Leggiamo parole con tanwin. Il tanwin sta sempre sull'ultima lettera della parola.",
+      "madd": "Lettere del madd: un alif dopo la fatha, una ya dopo la kasra e una waw dopo la damma allungano la vocale: بَا bā, بِي bī, بُو bū.",
+      "maddWords": "Leggiamo parole con madd. Allunga un po' il suono sulla lettera del madd.",
+      "reading1": "Parole dalla sura al-Ikhlas. Prima ascolta, poi costruisci ogni parola con le sue lettere.",
+      "reading2": "Parole dalla sura al-Fatiha, quella che reciti in ogni unità di preghiera.",
+      "reading3": "Parole dalle sure al-Falaq e an-Nas. Userai tutte le regole insieme."
+    },
+    "form": {
+      "isolated": "Isolata",
+      "initial": "Inizio",
+      "medial": "Centro",
+      "final": "Fine"
+    },
+    "makhraj": {
+      "title": "Da dove nasce il suono",
+      "zone": {
+        "throat": "Gola",
+        "tongue": "Lingua",
+        "lips": "Labbra"
+      },
+      "cavity": "Dallo spazio aperto di bocca e gola; lingua e labbra non toccano nulla. L'alif come vocale lunga nasce da qui.",
+      "deepThroat": "Dalla parte più profonda della gola.",
+      "midThroat": "Dal centro della gola.",
+      "nearThroat": "Dalla parte della gola più vicina alla bocca.",
+      "tongueBack": "Dal fondo della lingua contro il palato molle.",
+      "tongueMiddle": "Dal centro della lingua contro il palato.",
+      "tongueSide": "Dal lato della lingua.",
+      "tongueTip": "Dalla punta della lingua vicino alle gengive dei denti superiori.",
+      "tongueTipTeeth": "Dalla punta della lingua vicino ai denti anteriori, con un suono sibilante.",
+      "tongueTipEdge": "La punta della lingua tocca il bordo dei denti superiori.",
+      "lipTeeth": "Dall'interno del labbro inferiore contro i denti superiori.",
+      "lips": "Da entrambe le labbra."
+    },
+    "example": {
+      "title": "Una parola del Corano",
+      "ref": "Versetto {{ref}}"
     }
   }
 }

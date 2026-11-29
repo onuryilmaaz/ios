@@ -98,6 +98,24 @@ struct LearnInfoStep: Equatable, Sendable {
   var badge: String? = nil
   /// Arapça yazı boyutu (kelime kartında büyük).
   var arabicSize: Double = 30
+  /// Elif-Ba harf tanıtımı: harfin dört yazılışı (tek, başta, ortada, sonda), sesin çıktığı yer, Kur'an'dan örnek kelime.
+  var forms: [String]? = nil
+  var makhraj: LearnMakhraj? = nil
+  var example: LearnExampleWord? = nil
+}
+
+/// Harfin mahreci: grup anahtarı (`midThroat`, `lips`, `cavity` ...) ve boğazdan dudaklara konumu (0-1).
+struct LearnMakhraj: Equatable, Sendable {
+  var group: String
+  var point: Double
+}
+
+/// Harf tanıtımındaki örnek Kur'an kelimesi (kelime sesiyle).
+struct LearnExampleWord: Equatable, Sendable {
+  var arabic: String
+  var reading: String?
+  var ref: String?
+  var audio: LearnAudio?
 }
 
 struct LearnChoiceOption: Equatable, Sendable {

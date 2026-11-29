@@ -3,7 +3,7 @@ import Foundation
 /// `salah://` derin bağlantıları (widget'lar ve bildirimler). RN: App.tsx `handleUrl`.
 ///   home | prayer → Ana sayfa, qibla, alarms, hutbe → ana sayfa yığını,
 ///   zikirler[/sabah|/aksam] → sabah ve akşam zikirleri, gunun-okumasi → Günün okuması,
-///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n> → Kur'an'da sure, ogren[/<bölüm>] → Kur'an Öğren.
+///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n>[/<ayet>] → Kur'an'da sure, ogren[/<bölüm>] → Kur'an Öğren.
 ///   paywall: premium kapalıyken erişim zaten açık, yok sayılır.
 @Observable
 final class AppLinks {
@@ -21,8 +21,8 @@ final class AppLinks {
     case tracker(ActivityType?, insights: Bool)
     /// Kur'an sekmesinde ezber.
     case hifz
-    /// Kur'an sekmesinde sure (`sure/18`).
-    case surah(Int)
+    /// Kur'an sekmesinde sure, isteğe bağlı ayet (`sure/18`, `sure/18/10`).
+    case surah(Int, Int?)
     /// Kur'an sekmesinde Kur'an Öğren (`ogren`, `ogren/<elifba|tecvid|kelimeler|dinlet>`).
     case learn(LearnSection?)
   }
@@ -49,7 +49,8 @@ final class AppLinks {
     case "ogren": return .learn(parts.dropFirst().first.flatMap { LearnSection(link: $0) })
     case "sure":
       guard let id = parts.dropFirst().first.flatMap(Int.init), (1...114).contains(id) else { return nil }
-      return .surah(id)
+      let verse = parts.dropFirst(2).first.flatMap(Int.init).flatMap { $0 > 0 ? $0 : nil }
+      return .surah(id, verse)
     case "seri":
       if let code = parts.dropFirst().first { MainActor.assumeIsolated { StreakCircleAPI.pendingCode = code.uppercased() } }
       return .home(.circles)

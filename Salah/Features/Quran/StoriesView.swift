@@ -3,7 +3,7 @@ import SwiftUI
 /// Kıssa listesi: üstte "Devam et", altta her kıssa için bölüm sayısı ve okundu işareti.
 struct StoriesView: View {
   @Environment(\.tokens) private var tokens
-  @Bindable private var nav = QuranNavigation.shared
+  @Bindable private var nav = HomeNavigation.shared
   private let progress = StoryProgressStore.shared
 
   var body: some View {

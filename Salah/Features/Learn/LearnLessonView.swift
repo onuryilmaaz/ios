@@ -131,6 +131,9 @@ struct LearnLessonView: View {
       if let verse = info.verse { LearnVerseView(verse: verse) }
       if !info.text.isEmpty { Text(learnDirectional(info.text)).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary) }
       if let audio = info.audio { LearnListenButton(audio: audio).frame(maxWidth: .infinity, alignment: .center) }
+      if let forms = info.forms { LearnFormsRow(forms: forms) }
+      if let makhraj = info.makhraj { LearnMakhrajView(makhraj: makhraj) }
+      if let example = info.example { LearnExampleRow(example: example) }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
     .background(tokens.surface, in: .rect(cornerRadius: 24))

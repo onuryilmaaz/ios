@@ -36,6 +36,12 @@ enum HomeRoute: Hashable {
   case dhikr
   /// Sabah ve akşam zikirleri; oturum derin bağlantıdan gelir.
   case ezkar(EzkarSession?)
+  case topics
+  case topic(String)
+  case topicsSaved
+  case wallpaper(TopicRef?)
+  case stories
+  case story(String)
   case circles
   case circle(String)
   case yearSummary
@@ -62,6 +68,9 @@ enum HomeRoute: Hashable {
     case .circles, .circle: "streak_circles"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
+    case .topics, .topic, .topicsSaved: "topics"
+    case .wallpaper: "wallpapers"
+    case .stories, .story: "stories"
     #if PRAYER_LOCK
     case .prayerLock: "prayer_lock"
     #endif
@@ -99,6 +108,12 @@ enum HomeRoute: Hashable {
     case .esma: EsmaulHusnaView()
     case .dailyReading: DailyReadingView(embedded: true)
     case .greetings: GreetingsView()
+    case .topics: TopicsView()
+    case .topic(let id): TopicDetailView(topicID: id)
+    case .topicsSaved: TopicDetailView(topicID: nil)
+    case .wallpaper(let ref): WallpaperView(seed: ref)
+    case .stories: StoriesView()
+    case .story(let id): StoryDetailView(storyID: id)
     case .hutbe: HutbeView()
     case .alarms: AlarmsView()
     case .profile: ProfileView()

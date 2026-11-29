@@ -40,7 +40,13 @@ targets:
       - path: Salah
         excludes:
           - "Resources/Fonts/*.ttf"
+          - "Resources/elifba"
       - path: Salah/Resources/Fonts
+        buildPhase: resources
+      # Elif-Ba hoca kayıtları (`scripts/import-elifba-audio.sh`): klasör referansı, bundle içinde `elifba/<öğe-id>.m4a`.
+      # Klasör boşken (yalnız .gitkeep) bölüm hub'da "Yakında" kalır.
+      - path: Salah/Resources/elifba
+        type: folder
         buildPhase: resources
       # Uygulama ve widget aynı Keychain öğesini okur; dosya ortak.
       - path: Shared/mobile/widget-src/SalahKeychain.swift

@@ -67,7 +67,7 @@ struct RootView: View {
     #endif
     .onAppear {
       if let route = DebugLaunch.auth { AuthFlow.shared.present(route) }
-      if let route = DebugLaunch.route { HomeNavigation.shared.path = [route] }
+      if let path = DebugLaunch.homePath { HomeNavigation.shared.path = path }
       #if DEBUG
       switch UserDefaults.standard.string(forKey: "SalahDebugUpdate") {
       case "required": UpdateGate.shared.apply(.required(storeURL: UpdatePolicy.defaultStoreURL))
@@ -173,9 +173,9 @@ struct RootView: View {
     case .hifz:
       if tab != .quran { select(.quran) }
       if AuthStore.shared.isAuthenticated { QuranNavigation.shared.path = [.hifz] }
-    case .surah(let id):
+    case .surah(let id, let verse):
       if tab != .quran { select(.quran) }
-      QuranNavigation.shared.path = [.surah(id, nil)]
+      QuranNavigation.shared.path = [.surah(id, verse)]
     case .learn(let section):
       guard AppControlStore.shared.isOn("learn") else { return }
       if tab != .learn { select(.learn) }
@@ -278,7 +278,7 @@ enum DebugLaunch {
     return nil
     #endif
   }
-  /// -SalahDebugWallpaper verse|dua|esma [-SalahDebugDesign orman|gece|kagit|sade]: Duvar kağıdı ekranı (Kur'an sekmesi).
+  /// -SalahDebugWallpaper verse|dua|esma [-SalahDebugDesign orman|gece|kagit|sade]: Duvar kağıdı ekranı (ana sayfa).
   static var wallpaper: String? {
     #if DEBUG
     return UserDefaults.standard.string(forKey: "SalahDebugWallpaper")
@@ -286,7 +286,7 @@ enum DebugLaunch {
     return nil
     #endif
   }
-  /// -SalahDebugGreetings list|edit [-SalahDebugGreetingKind kandil] [-SalahDebugDesign ...]: Tebrik kartları (Kur'an sekmesi).
+  /// -SalahDebugGreetings list|edit [-SalahDebugGreetingKind kandil] [-SalahDebugDesign ...]: Tebrik kartları (ana sayfa).
   static var greetings: String? {
     #if DEBUG
     return UserDefaults.standard.string(forKey: "SalahDebugGreetings")
@@ -312,7 +312,7 @@ enum DebugLaunch {
   static var openQuranFallback: Bool {
     topics != nil || wallpaper != nil || stories != nil || daily || learn == "learn-demo" || learn?.hasPrefix("learn-tajweed") == true || learn?.hasPrefix("learn-words") == true || learn?.hasPrefix("learn-recite") == true || UserDefaults.standard.string(forKey: "SalahDebugRoute")?.hasPrefix("zikirler") == true
   }
-  /// -SalahDebugStories list|detail [-SalahDebugStory yusuf] [-SalahDebugStorySection 2]: Kıssalar (Kur'an sekmesi).
+  /// -SalahDebugStories list|detail [-SalahDebugStory yusuf] [-SalahDebugStorySection 2]: Kıssalar (ana sayfa).
   static var stories: String? {
     #if DEBUG
     return UserDefaults.standard.string(forKey: "SalahDebugStories")
@@ -334,7 +334,7 @@ enum DebugLaunch {
     return nil
     #endif
   }
-  /// -SalahDebugDaily YES: Günün okuması (Kur'an sekmesi).
+  /// -SalahDebugDaily YES: Günün okuması (ana sayfa).
   static var daily: Bool {
     #if DEBUG
     return UserDefaults.standard.bool(forKey: "SalahDebugDaily")
@@ -436,6 +436,15 @@ enum DebugLaunch {
     #endif
   }
 
+  /// -SalahDebugElifbaReady YES: ses dosyaları yokken de Elif-Ba bölümünü açar (dinle düğmeleri görünmez). Release'te yok sayılır.
+  static var elifbaReady: Bool {
+    #if DEBUG
+      return UserDefaults.standard.bool(forKey: "SalahDebugElifbaReady")
+    #else
+      return false
+    #endif
+  }
+
   static var tab: RootView.Tab? {
     #if DEBUG
       if learn != nil { return .learn }
@@ -466,6 +475,24 @@ enum DebugLaunch {
     #else
       return nil
     #endif
+  }
+
+  /// Ana sayfa yığınında debug ile açılan ekranlar: Konular, Kıssalar, Duvar kağıdı, Tebrik, Günün okuması ve `route`.
+  static var homePath: [HomeRoute]? {
+    #if DEBUG
+    if let mode = topics {
+      switch mode {
+      case "detail": return [.topics, .topic(topicID ?? "sabir")]
+      case "saved": return [.topics, .topicsSaved]
+      default: return [.topics]
+      }
+    }
+    if let mode = stories { return mode == "detail" ? [.stories, .story(storyID ?? "yusuf")] : [.stories] }
+    if daily { return [.dailyReading] }
+    if wallpaper != nil { return [.wallpaper(wallpaper == "verse" ? TopicCatalog.all.first?.verses.first : nil)] }
+    if greetings != nil { return [.greetings] }
+    #endif
+    return route.map { [$0] }
   }
 
   ///   -SalahDebugRoute settings|profile|account|location → Ana sayfa yığınında ekranı açar

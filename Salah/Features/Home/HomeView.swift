@@ -30,6 +30,8 @@ final class HomeModel {
 final class HomeNavigation {
   static let shared = HomeNavigation()
   var path: [HomeRoute] = []
+  /// Konu ayetinden açılan Mushaf sayfası.
+  var mushaf: QuranNavigation.Page?
 }
 
 struct HomeView: View {
@@ -58,6 +60,9 @@ struct HomeView: View {
         Task { await StoreReview.maybeRequest(streak: c.streak) }
       }
         .presentationBackground(.clear)
+    }
+    .fullScreenCover(item: $nav.mushaf) { page in
+      MushafReaderView(initialPage: page.id).environment(\.tokens, tokens)
     }
     .transaction { if celebrationStreak != nil { $0.disablesAnimations = true } }
   }
@@ -240,6 +245,8 @@ struct HomeView: View {
       if isAuthenticated { StreakCard(onCircles: StreakCircleAPI.available ? { push(.circles) } : nil).tourAnchor("home.streak") }
     case .quickActions:
       if isAuthenticated { QuickActionsCard { push($0) }.tourAnchor("home.quickActions") }
+    case .discover:
+      HomeDiscoverCard { push($0) }
     case .dailyInspiration:
       DailyInspirationCard()
     case .dayRing:
