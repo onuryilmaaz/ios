@@ -65,3 +65,13 @@ struct DhikrSharedTests {
     #expect(DhikrShared.load(defaults) == s)
   }
 }
+
+struct DhikrCountSymbolTests {
+  @Test func symbolNames() {
+    #expect(dhikrCountSymbolName(0) == "dhikr.count.0")
+    #expect(dhikrCountSymbolName(33) == "dhikr.count.33")
+    #expect(dhikrCountSymbolName(999) == "dhikr.count.999")
+    #expect(dhikrCountSymbolName(1000) == "dhikr.count.999plus")
+    #expect(dhikrCountSymbolName(-5) == "dhikr.count.0")
+  }
+}

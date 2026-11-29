@@ -1,5 +1,10 @@
 import Foundation
 
+/// Zikir kontrolünün ikonu: sayıyı gösteren özel sembolün adı (DhikrCountSymbols.xcassets). Negatif 0, 999 üstü "999plus".
+nonisolated func dhikrCountSymbolName(_ count: Int) -> String {
+  count > 999 ? "dhikr.count.999plus" : "dhikr.count.\(max(count, 0))"
+}
+
 /// Zikirmatik durumu ve kuralları. Uygulama (`DhikrStore`) ve widget (`DhikrWidget`, `DhikrTapIntent`) aynı dosyayı
 /// derler; durum App Group'ta (`salah_dhikr_v1`) tutulur, böylece ana ekrandan sayılan zikir uygulamada da görünür.
 /// Android `core/dhikr/DhikrStore.kt` aynı kurallar.

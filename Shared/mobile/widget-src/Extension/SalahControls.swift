@@ -110,7 +110,7 @@ struct DhikrControl: ControlWidget {
           Text(value.name)
           Text(value.target > 0 ? "\(value.count) / \(value.target)" : "\(value.count)")
         } icon: {
-          Image(systemName: "circle.hexagongrid.circle")
+          Image(dhikrCountSymbolName(value.count))
         }
       }
     }
