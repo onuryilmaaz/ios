@@ -15,13 +15,14 @@ struct LearnListGroup: Identifiable, Equatable {
   var rows: [LearnListRow]
 }
 
-/// Tecvid ve Kelimeler'in ortak ders listesi: sıralı kilit, durum, derse geçiş.
+/// Okumayı öğren, Tecvid ve Kelimeler'in ortak ders listesi: sıralı kilit, durum, derse geçiş. `top` listenin üstünde (ör. ses paketi kartı).
 struct LearnSectionListView: View {
   @Environment(\.tokens) private var tokens
   @Bindable private var nav = LearnNavigation.shared
   let section: LearnSection
   let order: [String]
   let groups: [LearnListGroup]
+  var top: AnyView?
 
   var body: some View {
     let progress = LearnProgressStore.shared
@@ -30,6 +31,7 @@ struct LearnSectionListView: View {
       StandardHeader(title: t(section.titleKey))
       ScrollView {
         VStack(alignment: .leading, spacing: 10.5) {
+          if let top { top }
           ForEach(groups) { group in
             if let heading = group.heading {
               Text(heading).font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.top, 14).padding(.horizontal, 3.5)

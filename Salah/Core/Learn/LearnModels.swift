@@ -57,58 +57,7 @@ enum LearnSection: String, CaseIterable, Identifiable, Codable, Sendable {
 
 // MARK: - Veri dosyaları (Resources/*.json, değiştirilmez)
 
-/// Bilinmeyen alanlar yok sayılır; yalnız kullanılan alanlar okunur, yoksa isteğe bağlı kalır.
-struct LearnElifbaData: Decodable, Sendable {
-  struct Meta: Decodable, Sendable {
-    var langs: [String]?
-    var readingLangs: [String]?
-    var readingFallback: String?
-  }
-  struct Letter: Decodable, Sendable, Identifiable {
-    var id: String
-    var c: String
-    var joins: Bool?
-  }
-  struct Lesson: Decodable, Sendable, Identifiable {
-    var id: String
-    var kind: String?
-    var items: [String]?
-    var count: Int?
-    var tip: String?
-    var intro: [String]?
-    /// Biçimi derse göre değişir (bool ya da yok).
-    var build: JSONValue?
-    var example: JSONValue?
-  }
-  struct Unit: Decodable, Sendable, Identifiable {
-    var id: String
-    var lessons: [Lesson]
-  }
-  struct Item: Decodable, Sendable {
-    var ar: String?
-    /// Dile göre okunuş (`tr`, `en`, ...).
-    var r: [String: String]?
-    /// Paket içi yol, ör. `elifba/l.be.m4a`.
-    var audio: String?
-    var ref: String?
-    var letter: String?
-    var forms: [String]?
-    var makhraj: String?
-    var point: Double?
-    var example: String?
-  }
-
-  var version: Int?
-  var meta: Meta?
-  var letters: [Letter]
-  var units: [Unit]
-  var items: [String: Item]
-  /// `items` anahtarlarının dosyadaki sırası (Android `LinkedHashMap` sırası; çeldirici havuzu sırası buna bağlı). `LearnCatalog` doldurur.
-  var itemOrder: [String]?
-
-  var lessonCount: Int { units.reduce(0) { $0 + $1.lessons.count } }
-}
-
+/// Bilinmeyen alanlar yok sayılır; yalnız kullanılan alanlar okunur, yoksa isteğe bağlı kalır. (Diyanet içeriği: `LearnDiyanet.swift`.)
 struct LearnTajweedData: Decodable, Sendable {
   struct Rule: Decodable, Sendable {
     var termAr: String?
@@ -209,51 +158,6 @@ enum LearnCatalog {
     return decode(type, from: data)
   }
 
-  static let elifba: LearnElifbaData? = {
-    guard let url = Bundle.main.url(forResource: "elifba", withExtension: "json"), let data = try? Data(contentsOf: url),
-      var decoded = decode(LearnElifbaData.self, from: data)
-    else { return nil }
-    decoded.itemOrder = topLevelObjectKeys(data, object: "items")
-    return decoded
-  }()
-
-  /// Kök nesnedeki `object` anahtarının altındaki anahtarları dosya sırasıyla verir (JSONDecoder sırayı korumaz).
-  static func topLevelObjectKeys(_ data: Data, object name: String) -> [String] {
-    let b = [UInt8](data)
-    var i = 0, depth = 0
-    var keys: [String] = [], collecting = false, pending = false
-    while i < b.count {
-      let c = b[i]
-      if c == UInt8(ascii: "\"") {
-        var j = i + 1
-        var bytes: [UInt8] = []
-        while j < b.count, b[j] != UInt8(ascii: "\"") {
-          if b[j] == UInt8(ascii: "\\"), j + 1 < b.count { j += 1 }
-          bytes.append(b[j])
-          j += 1
-        }
-        var k = j + 1
-        while k < b.count, b[k] == 32 || b[k] == 10 || b[k] == 13 || b[k] == 9 { k += 1 }
-        let isKey = k < b.count && b[k] == UInt8(ascii: ":")
-        if isKey {
-          let text = String(decoding: bytes, as: UTF8.self)
-          if depth == 1, text == name { pending = true }
-          if collecting, depth == 2 { keys.append(text) }
-        }
-        i = j + 1
-        continue
-      }
-      if c == UInt8(ascii: "{") || c == UInt8(ascii: "[") {
-        depth += 1
-        if pending, c == UInt8(ascii: "{"), depth == 2 { collecting = true; pending = false }
-      } else if c == UInt8(ascii: "}") || c == UInt8(ascii: "]") {
-        if collecting, depth == 2 { collecting = false }
-        depth -= 1
-      }
-      i += 1
-    }
-    return keys
-  }
   static let tajweed: LearnTajweedData? = load(LearnTajweedData.self, "learn-tajweed")
   static let words: LearnWordsData? = load(LearnWordsData.self, "learn-words")
   /// Veri dosyasındaki kaynaklar ve okuyuş tanımanın kullandığı yazılım/model (Faz 3).
@@ -271,29 +175,19 @@ enum LearnCatalog {
   /// Bölümdeki toplam ders sayısı (hub ilerlemesi). Dinletme bölümünün dersi henüz yok.
   static func lessonCount(_ section: LearnSection) -> Int {
     switch section {
-    case .elifba: return elifba?.lessonCount ?? 0
-    case .tajweed: return tajweed?.lessons.count ?? 0
+    case .elifba, .tajweed: return LearnDiyanetPlan.order(section).count
     case .words: return LearnWordsPlan.lessons.count
     case .recite: return 0
     }
   }
 
-  /// Bölümdeki toplam öğe sayısı (Elif-Ba öğeleri, tecvid kuralları, kelime kökleri).
+  /// Bölümdeki toplam öğe sayısı (Diyanet karoları, tecvid kuralları, kelime kökleri).
   static func itemCount(_ section: LearnSection) -> Int {
     switch section {
-    case .elifba: return elifba?.items.count ?? 0
-    case .tajweed: return tajweed?.rules.count ?? 0
+    case .elifba, .tajweed: return LearnDiyanetPlan.lessons(section).reduce(0) { $0 + $1.tiles.count }
     case .words: return words?.frequent.count ?? 0
     case .recite: return 0
     }
-  }
-
-  /// Elif-Ba ses kayıtları pakete girdi mi: ilk dersin ilk öğesinin (`l.elif`) dosyası var mı. Klasör ya da dosya yoksa bölüm "Yakında".
-  static var elifbaAudioAvailable: Bool {
-    guard let data = elifba else { return false }
-    let first = data.units.first?.lessons.first?.intro?.first ?? data.units.first?.lessons.first?.items?.first
-    guard let path = first.flatMap({ data.items[$0]?.audio }) ?? data.items.values.compactMap(\.audio).filter({ $0.hasPrefix("elifba/") }).sorted().first else { return false }
-    return LearnAudio.local(path).localURL != nil
   }
 
   /// Metni uygulama diliyle, yoksa dil sırasıyla (uygulama dili, İngilizce, Türkçe) döndürür.

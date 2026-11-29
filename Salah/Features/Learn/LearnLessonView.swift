@@ -92,12 +92,18 @@ struct LearnLessonView: View {
         Text(t(right ? "learn.correct" : "learn.wrongShowRight"))
           .font(.system(size: 15, weight: .semibold)).foregroundStyle(right ? tokens.accent : tokens.danger)
       }
-      AppButton(title: t("learn.continue"), disabled: !session.canContinue) {
+      AppButton(title: t(readOnlyEnd ? "learn.diyanet.markRead" : "learn.continue"), disabled: !session.canContinue) {
         Haptics.impact(.medium)
         stopAudio()
         session.advance()
       }
     }.padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 7)
+  }
+
+  /// Soru içermeyen (yalnız okunan) Diyanet alt dersinin son adımı: "Devam" yerine "Okundu".
+  private var readOnlyEnd: Bool {
+    guard case .tileBoard = session.current, session.total == 0 else { return false }
+    return session.index == session.queue.count - 1
   }
 
   private func stopAudio() {
@@ -114,6 +120,7 @@ struct LearnLessonView: View {
     case .choice(let choice): choiceCard(choice)
     case .tapInVerse(let tap): LearnTapInVerseCard(step: tap, session: session).id(tap.id + "#\(session.index)")
     case .listenRepeat(let repeatStep): LearnListenRepeatCard(step: repeatStep).id(repeatStep.id)
+    case .tileBoard(let board): LearnTileBoardCard(step: board).id(board.id)
     case .recite: EmptyView()
     }
   }
@@ -131,9 +138,6 @@ struct LearnLessonView: View {
       if let verse = info.verse { LearnVerseView(verse: verse) }
       if !info.text.isEmpty { Text(learnDirectional(info.text)).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary) }
       if let audio = info.audio { LearnListenButton(audio: audio).frame(maxWidth: .infinity, alignment: .center) }
-      if let forms = info.forms { LearnFormsRow(forms: forms) }
-      if let makhraj = info.makhraj { LearnMakhrajView(makhraj: makhraj) }
-      if let example = info.example { LearnExampleRow(example: example) }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
     .background(tokens.surface, in: .rect(cornerRadius: 24))

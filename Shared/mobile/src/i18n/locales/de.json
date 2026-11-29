@@ -2657,146 +2657,25 @@
       "qText": "Welche Erklärung gehört zu diesem Begriff?",
       "qLetter": "Welcher davon ist ein Buchstabe der Regel {{term}}?",
       "qTitle": "Welcher Lektionstitel passt zu dieser Erklärung? {{text}}"
-    }
-  },
-  "elifba": {
-    "tipLabel": "Lektionshinweis",
-    "newLetter": "Neuer Buchstabe",
-    "q": {
-      "hear": "Welches hörst du?",
-      "letterName": "Wie heißt dieser Buchstabe?",
-      "findLetter": "Welcher ist {{name}}?",
-      "formName": "Welcher Buchstabe ist diese Form?",
-      "formGlyph": "Welcher Buchstabe ist diese Form? Wähle die Einzelform.",
-      "read": "Wie wird es gelesen?",
-      "find": "Welches wird \"{{reading}}\" gelesen?",
-      "listen": "Hör zu und wähle das Wort, das du hörst"
     },
-    "unit": {
-      "letters": {
-        "title": "Buchstaben",
-        "desc": "Lerne die 28 Buchstaben kennen"
-      },
-      "forms": {
-        "title": "Buchstabenformen",
-        "desc": "Am Anfang, in der Mitte und am Ende"
-      },
-      "harakat": {
-        "title": "Kurzvokale",
-        "desc": "Fatha, Kasra, Damma"
-      },
-      "sukun": {
-        "title": "Sukun",
-        "desc": "Ein Buchstabe ohne Vokal"
-      },
-      "shadda": {
-        "title": "Schadda",
-        "desc": "Ein doppelt gelesener Buchstabe"
-      },
-      "tanwin": {
-        "title": "Tanwin",
-        "desc": "Der n-Laut am Ende"
-      },
-      "madd": {
-        "title": "Langvokale (Madd)",
-        "desc": "Länger gezogene Laute"
-      },
-      "reading": {
-        "title": "Wörter lesen",
-        "desc": "Wörter aus kurzen Suren"
-      }
-    },
-    "lesson": {
-      "letters1": "Alif, Ba, Ta, Tha",
-      "letters2": "Dschim, Ḥa, Cha",
-      "letters3": "Dal, Dhal, Ra, Zay",
-      "letters4": "Sin, Schin, Ṣad, Ḍad",
-      "letters5": "Ṭa, Ẓa, ʿAyn, Ghain",
-      "letters6": "Fa, Qaf, Kaf, Lam",
-      "letters7": "Mim, Nun, Waw, Ha, Ya",
-      "lettersReview": "Alle Buchstaben",
-      "forms1": "Ba, Ta, Tha, Nun, Ya",
-      "forms2": "Dschim, Ḥa, Cha, ʿAyn, Ghain",
-      "forms3": "Sin, Schin, Ṣad, Ḍad, Ṭa, Ẓa",
-      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
-      "forms5": "Nicht verbindende Buchstaben",
-      "fatha": "Fatha",
-      "kasra": "Kasra",
-      "damma": "Damma",
-      "heavy": "Schwere Buchstaben",
-      "harakatWords": "Wörter mit Kurzvokalen",
-      "sukun": "Sukun",
-      "sukunWords": "Wörter mit Sukun",
-      "shadda": "Schadda",
-      "shaddaWords": "Wörter mit Schadda",
-      "tanwin": "Tanwin",
-      "tanwinWords": "Wörter mit Tanwin",
-      "madd": "Dehnungsbuchstaben",
-      "maddWords": "Wörter mit Madd",
-      "reading1": "Sure al-Ikhlas",
-      "reading2": "Sure al-Fatiha",
-      "reading3": "Suren al-Falaq und an-Nas"
-    },
-    "tip": {
-      "letters1": "Arabisch wird von rechts nach links geschrieben und gelesen. Ba, Ta und Tha haben denselben Körper und unterscheiden sich nur durch Punkte: einer unten bei Ba, zwei oben bei Ta, drei oben bei Tha.",
-      "letters2": "Dschim, Ḥa und Cha haben denselben Körper. Dschim hat einen Punkt innen, Cha einen Punkt oben, Ḥa hat keinen Punkt.",
-      "letters3": "Dal und Dhal, Ra und Zay sind Paare. In jedem Paar ist der einzige Unterschied ein Punkt.",
-      "letters4": "Sin hat drei Zähne, Schin hat drei Punkte darüber. Ṣad und Ḍad haben einen runden Körper; Ḍad hat oben einen Punkt.",
-      "letters5": "Ṭa und Ẓa haben einen senkrechten Strich; Ẓa hat einen Punkt. ʿAyn und Ghain haben denselben Körper; Ghain hat oben einen Punkt.",
-      "letters6": "Fa hat oben einen Punkt, Qaf zwei. Kaf trägt innen ein kleines Zeichen. Lam ist ein hoher, gebogener Strich.",
-      "letters7": "Mim hat einen runden Kopf. Nun hat oben einen Punkt, Ya unten zwei. Mit Waw und Ha kennst du alle 28 Buchstaben.",
-      "lettersReview": "Alle Buchstaben gemischt. Achte bei ähnlichen Buchstaben auf die Punkte.",
-      "forms1": "Buchstaben verändern ihre Form am Anfang, in der Mitte und am Ende eines Wortes. Ba, Ta, Tha, Nun und Ya werden am Anfang und in der Mitte zu einem kurzen Zahn; die Punkte unterscheiden sie weiterhin.",
-      "forms2": "Dschim, Ḥa, Cha, ʿAyn und Ghain behalten am Anfang und in der Mitte nur ihren oberen Teil; der Schwanz erscheint am Ende.",
-      "forms3": "Die Zähne von Sin und Schin, der runde Körper von Ṣad und Ḍad und der senkrechte Strich von Ṭa und Ẓa bleiben in jeder Form erhalten.",
-      "forms4": "Ha verändert seine Form am stärksten: am Anfang und in der Mitte sieht es anders aus. Punkte unterscheiden Qaf und Fa; hohe Striche kennzeichnen Lam und Kaf.",
-      "forms5": "Alif, Dal, Dhal, Ra, Zay und Waw verbinden sich nie mit dem folgenden Buchstaben. Darum haben sie nur zwei Formen: allein und am Ende.",
-      "fatha": "Fatha ist ein kleiner schräger Strich über dem Buchstaben. Er gibt ihm den Laut \"a\": بَ ba.",
-      "kasra": "Kasra ist ein kleiner schräger Strich unter dem Buchstaben. Er gibt ihm den Laut \"i\": بِ bi.",
-      "damma": "Damma ist ein kleines Zeichen in Form eines Waw über dem Buchstaben. Er gibt ihm den Laut \"u\": بُ bu.",
-      "heavy": "Die schweren Buchstaben (خ ص ض ط ظ غ ق) werden voll und tiefer im Mund gesprochen: صَ ṣa, صِ ṣi.",
-      "harakatWords": "Lies jetzt Wörter aus dem Koran, die aus Buchstaben mit Kurzvokalen bestehen. Du kannst jedes Wort aus der Aufnahme eines Rezitators anhören.",
-      "sukun": "Sukun ist ein kleiner Kreis über dem Buchstaben. Der Buchstabe hat keinen Vokal und verbindet sich mit dem Laut davor: أَبْ ab.",
-      "sukunWords": "Suchen wir das Sukun in echten Wörtern. Ein Buchstabe mit Sukun wird mit der Silbe davor gelesen.",
-      "shadda": "Schadda ist ein kleines gezacktes Zeichen über dem Buchstaben. Der Buchstabe wird doppelt gelesen; der erste gehört zur Silbe davor: أَبَّ abba.",
-      "shaddaWords": "Lies das Schadda in echten Wörtern. Denk daran, den Buchstaben kurz zu halten und doppelt zu lesen.",
-      "tanwin": "Tanwin ist ein doppeltes Fatha, Kasra oder Damma. Es fügt am Ende einen \"n\"-Laut hinzu: بًا ban, بٍ bin, بٌ bun.",
-      "tanwinWords": "Lies Wörter mit Tanwin. Tanwin steht immer auf dem letzten Buchstaben eines Wortes.",
-      "madd": "Dehnungsbuchstaben: Alif nach Fatha, Ya nach Kasra und Waw nach Damma verlängern den Vokal: بَا bā, بِي bī, بُو bū.",
-      "maddWords": "Lies Wörter mit Madd. Halte den Laut beim Dehnungsbuchstaben etwas länger.",
-      "reading1": "Wörter aus der Sure al-Ikhlas. Hör zuerst zu und setze dann jedes Wort aus seinen Buchstaben zusammen.",
-      "reading2": "Wörter aus der Sure al-Fatiha, die du in jeder Gebetseinheit rezitierst.",
-      "reading3": "Wörter aus den Suren al-Falaq und an-Nas. Du wendest alle Regeln zusammen an."
-    },
-    "form": {
-      "isolated": "Allein",
-      "initial": "Anfang",
-      "medial": "Mitte",
-      "final": "Ende"
-    },
-    "makhraj": {
-      "title": "Wo der Laut entsteht",
-      "zone": {
-        "throat": "Kehle",
-        "tongue": "Zunge",
-        "lips": "Lippen"
-      },
-      "cavity": "Aus dem offenen Raum von Mund und Kehle; Zunge und Lippen berühren nichts. Alif als Langvokal entsteht hier.",
-      "deepThroat": "Aus dem tiefsten Teil der Kehle.",
-      "midThroat": "Aus der Mitte der Kehle.",
-      "nearThroat": "Aus dem Teil der Kehle, der dem Mund am nächsten ist.",
-      "tongueBack": "Vom hinteren Zungenteil am Gaumen darüber.",
-      "tongueMiddle": "Von der Zungenmitte am Gaumen darüber.",
-      "tongueSide": "Vom Zungenrand.",
-      "tongueTip": "Von der Zungenspitze am Zahnfleisch der oberen Schneidezähne.",
-      "tongueTipTeeth": "Von der Zungenspitze an den Schneidezähnen, mit einem pfeifenden Laut.",
-      "tongueTipEdge": "Die Zungenspitze berührt die Kanten der oberen Schneidezähne.",
-      "lipTeeth": "Von der Innenseite der Unterlippe an den oberen Schneidezähnen.",
-      "lips": "Von beiden Lippen."
-    },
-    "example": {
-      "title": "Ein Wort aus dem Koran",
-      "ref": "Vers {{ref}}"
+    "diyanet": {
+      "packTitle": "Töne herunterladen ({{size}})",
+      "packBody": "Die Töne der Lektionen werden auf dein Gerät geladen. Wir empfehlen WLAN. Die Lektionen lassen sich auch ohne Ton lesen.",
+      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
+      "packExtracting": "Dateien werden entpackt",
+      "packStorage": "Die Töne konnten nicht gespeichert werden. Prüfe, ob auf deinem Gerät genug Speicher frei ist.",
+      "needPack": "Lade das Tonpaket herunter, um zu hören",
+      "listenDescription": "Erklärung anhören",
+      "ritmik": "Rhythmisch lesen",
+      "ritmikHint": "Die Taste neben der Zeile liest die Zeile rhythmisch vor.",
+      "markRead": "Gelesen",
+      "qHear": "Was hast du gehört?",
+      "cardPrompt": "Hören und lesen",
+      "deletePacks": "Tonpakete löschen",
+      "deletePacksTitle": "Tonpakete löschen?",
+      "deletePacksBody": "Es wird Speicher frei; du kannst sie jederzeit erneut herunterladen.",
+      "deletePacksConfirm": "Löschen",
+      "packsDeleted": "Tonpakete gelöscht"
     }
   }
 }

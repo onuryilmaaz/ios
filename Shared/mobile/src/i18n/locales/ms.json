@@ -2657,146 +2657,25 @@
       "qText": "Penjelasan mana yang milik istilah ini?",
       "qLetter": "Yang manakah huruf bagi kaedah {{term}}?",
       "qTitle": "Tajuk pelajaran mana yang sesuai dengan penjelasan ini? {{text}}"
-    }
-  },
-  "elifba": {
-    "tipLabel": "Nota pelajaran",
-    "newLetter": "Huruf baharu",
-    "q": {
-      "hear": "Yang mana anda dengar?",
-      "letterName": "Apakah nama huruf ini?",
-      "findLetter": "Yang manakah {{name}}?",
-      "formName": "Bentuk ini huruf apa?",
-      "formGlyph": "Bentuk ini huruf apa? Pilih bentuk tunggalnya.",
-      "read": "Bagaimana cara membacanya?",
-      "find": "Yang manakah dibaca \"{{reading}}\"?",
-      "listen": "Dengar dan pilih perkataan yang anda dengar"
     },
-    "unit": {
-      "letters": {
-        "title": "Huruf",
-        "desc": "Kenali 28 huruf"
-      },
-      "forms": {
-        "title": "Bentuk huruf",
-        "desc": "Rupa di awal, tengah dan akhir perkataan"
-      },
-      "harakat": {
-        "title": "Baris",
-        "desc": "Fathah, kasrah, dammah"
-      },
-      "sukun": {
-        "title": "Sukun",
-        "desc": "Huruf tanpa baris"
-      },
-      "shadda": {
-        "title": "Syaddah",
-        "desc": "Huruf yang dibaca dua kali"
-      },
-      "tanwin": {
-        "title": "Tanwin",
-        "desc": "Bunyi n di hujung perkataan"
-      },
-      "madd": {
-        "title": "Mad (bacaan panjang)",
-        "desc": "Bunyi yang dipanjangkan"
-      },
-      "reading": {
-        "title": "Membaca perkataan",
-        "desc": "Perkataan daripada surah pendek"
-      }
-    },
-    "lesson": {
-      "letters1": "Alif, Ba, Ta, Tha",
-      "letters2": "Jim, Ḥa, Kha",
-      "letters3": "Dal, Zal, Ra, Zai",
-      "letters4": "Sin, Syin, Ṣad, Ḍad",
-      "letters5": "Ṭa, Ẓa, ʿAin, Ghain",
-      "letters6": "Fa, Qaf, Kaf, Lam",
-      "letters7": "Mim, Nun, Wau, Ha, Ya",
-      "lettersReview": "Semua huruf",
-      "forms1": "Ba, Ta, Tha, Nun, Ya",
-      "forms2": "Jim, Ḥa, Kha, ʿAin, Ghain",
-      "forms3": "Sin, Syin, Ṣad, Ḍad, Ṭa, Ẓa",
-      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
-      "forms5": "Huruf yang tidak bersambung",
-      "fatha": "Fathah",
-      "kasra": "Kasrah",
-      "damma": "Dammah",
-      "heavy": "Huruf tebal",
-      "harakatWords": "Perkataan berbaris",
-      "sukun": "Sukun",
-      "sukunWords": "Perkataan bersukun",
-      "shadda": "Syaddah",
-      "shaddaWords": "Perkataan bersyaddah",
-      "tanwin": "Tanwin",
-      "tanwinWords": "Perkataan bertanwin",
-      "madd": "Huruf mad",
-      "maddWords": "Perkataan dengan mad",
-      "reading1": "Surah Al-Ikhlas",
-      "reading2": "Surah Al-Fatihah",
-      "reading3": "Surah Al-Falaq dan An-Nas"
-    },
-    "tip": {
-      "letters1": "Bahasa Arab ditulis dan dibaca dari kanan ke kiri. Ba, Ta dan Tha mempunyai badan yang sama dan hanya dibezakan oleh titik: satu di bawah untuk Ba, dua di atas untuk Ta, tiga di atas untuk Tha.",
-      "letters2": "Jim, Ḥa dan Kha berkongsi satu badan. Jim bertitik di dalam, Kha bertitik di atas, dan Ḥa tiada titik.",
-      "letters3": "Dal dengan Zal, Ra dengan Zai berpasangan. Dalam setiap pasangan, bezanya hanya satu titik.",
-      "letters4": "Sin bergigi tiga; Syin mempunyai tiga titik di atas giginya. Ṣad dan Ḍad berbadan bulat; Ḍad mempunyai satu titik di atas.",
-      "letters5": "Ṭa dan Ẓa berupa garis tegak; Ẓa mempunyai satu titik. ʿAin dan Ghain berkongsi satu badan; Ghain mempunyai satu titik di atas.",
-      "letters6": "Fa mempunyai satu titik di atas dan Qaf mempunyai dua. Kaf membawa tanda kecil di dalamnya. Lam ialah garis panjang yang melengkung.",
-      "letters7": "Mim berkepala bulat. Nun mempunyai satu titik di atas, Ya mempunyai dua titik di bawah. Dengan Wau dan Ha, anda sudah mengenali semua 28 huruf.",
-      "lettersReview": "Semua huruf, dicampur. Perhatikan titik pada huruf yang serupa.",
-      "forms1": "Huruf berubah bentuk di awal, tengah dan akhir perkataan. Ba, Ta, Tha, Nun dan Ya menjadi gigi kecil di awal dan tengah; titik masih membezakannya.",
-      "forms2": "Jim, Ḥa, Kha, ʿAin dan Ghain hanya mengekalkan bahagian atasnya di awal dan tengah; ekornya muncul di akhir.",
-      "forms3": "Gigi Sin dan Syin, badan bulat Ṣad dan Ḍad, serta garis tegak Ṭa dan Ẓa kekal pada setiap bentuk.",
-      "forms4": "Ha ialah huruf yang paling banyak berubah bentuk: rupanya berbeza di awal dan tengah. Titik membezakan Qaf dan Fa; garis tinggi menandakan Lam dan Kaf.",
-      "forms5": "Alif, Dal, Zal, Ra, Zai dan Wau tidak pernah bersambung dengan huruf selepasnya, jadi hanya ada dua bentuk: tunggal dan akhir.",
-      "fatha": "Fathah ialah garis condong kecil di atas huruf. Ia memberi huruf bunyi \"a\": بَ ba.",
-      "kasra": "Kasrah ialah garis condong kecil di bawah huruf. Ia memberi huruf bunyi \"i\": بِ bi.",
-      "damma": "Dammah ialah tanda kecil berbentuk wau di atas huruf. Ia memberi huruf bunyi \"u\": بُ bu.",
-      "heavy": "Huruf tebal (خ ص ض ط ظ غ ق) disebut penuh, dari bahagian mulut yang lebih dalam: صَ ṣa, صِ ṣi.",
-      "harakatWords": "Sekarang baca perkataan daripada Al-Quran yang terdiri daripada huruf berbaris. Anda boleh mendengar setiap perkataan daripada rakaman qari.",
-      "sukun": "Sukun ialah bulatan kecil di atas huruf. Huruf tidak berbaris dan bersambung dengan bunyi sebelumnya: أَبْ ab.",
-      "sukunWords": "Mari cari sukun dalam perkataan sebenar. Huruf bersukun dibaca bersama suku kata sebelumnya.",
-      "shadda": "Syaddah ialah tanda kecil bergigi di atas huruf. Huruf dibaca dua kali; yang pertama bersambung dengan suku kata sebelumnya: أَبَّ abba.",
-      "shaddaWords": "Mari baca syaddah dalam perkataan sebenar. Ingat berhenti sebentar dan baca huruf itu dua kali.",
-      "tanwin": "Tanwin ialah fathah, kasrah atau dammah berganda. Ia menambah bunyi \"n\" di hujung: بًا ban, بٍ bin, بٌ bun.",
-      "tanwinWords": "Mari baca perkataan bertanwin. Tanwin sentiasa berada pada huruf terakhir perkataan.",
-      "madd": "Huruf mad: alif selepas fathah, ya selepas kasrah dan wau selepas dammah memanjangkan bunyi: بَا bā, بِي bī, بُو bū.",
-      "maddWords": "Mari baca perkataan dengan mad. Panjangkan bunyi sedikit pada huruf mad.",
-      "reading1": "Perkataan daripada Surah Al-Ikhlas. Dengar dahulu, kemudian susun setiap perkataan daripada hurufnya.",
-      "reading2": "Perkataan daripada Surah Al-Fatihah, surah yang anda baca pada setiap rakaat solat.",
-      "reading3": "Perkataan daripada Surah Al-Falaq dan An-Nas. Anda akan menggunakan semua peraturan sekali gus."
-    },
-    "form": {
-      "isolated": "Tunggal",
-      "initial": "Awal",
-      "medial": "Tengah",
-      "final": "Akhir"
-    },
-    "makhraj": {
-      "title": "Tempat keluar bunyi",
-      "zone": {
-        "throat": "Tekak",
-        "tongue": "Lidah",
-        "lips": "Bibir"
-      },
-      "cavity": "Dari ruang terbuka mulut dan tekak; lidah dan bibir tidak menyentuh apa-apa. Alif sebagai huruf mad keluar dari sini.",
-      "deepThroat": "Dari bahagian paling dalam tekak.",
-      "midThroat": "Dari tengah tekak.",
-      "nearThroat": "Dari bahagian tekak yang paling hampir dengan mulut.",
-      "tongueBack": "Dari pangkal lidah yang menyentuh lelangit lembut di atasnya.",
-      "tongueMiddle": "Dari tengah lidah yang menyentuh lelangit di atasnya.",
-      "tongueSide": "Dari sisi lidah.",
-      "tongueTip": "Dari hujung lidah berhampiran gusi gigi depan atas.",
-      "tongueTipTeeth": "Dari hujung lidah berhampiran gigi depan, dengan bunyi desis.",
-      "tongueTipEdge": "Hujung lidah menyentuh tepi gigi depan atas.",
-      "lipTeeth": "Dari bahagian dalam bibir bawah yang menyentuh gigi depan atas.",
-      "lips": "Dari kedua-dua bibir."
-    },
-    "example": {
-      "title": "Perkataan daripada Al-Quran",
-      "ref": "Ayat {{ref}}"
+    "diyanet": {
+      "packTitle": "Muat turun bunyi ({{size}})",
+      "packBody": "Bunyi pelajaran dimuat turun ke peranti anda. Disyorkan menggunakan Wi-Fi. Anda juga boleh membaca pelajaran tanpa bunyi.",
+      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
+      "packExtracting": "Membuka fail",
+      "packStorage": "Bunyi tidak dapat disimpan. Pastikan ada ruang kosong pada peranti anda.",
+      "needPack": "Muat turun pek bunyi untuk mendengar",
+      "listenDescription": "Dengar penerangan",
+      "ritmik": "Baca berirama",
+      "ritmikHint": "Butang di sebelah baris membaca baris itu dengan irama.",
+      "markRead": "Sudah dibaca",
+      "qHear": "Yang mana anda dengar?",
+      "cardPrompt": "Dengar dan baca",
+      "deletePacks": "Padam pek bunyi",
+      "deletePacksTitle": "Padam pek bunyi?",
+      "deletePacksBody": "Ruang dibebaskan; anda boleh memuat turunnya semula bila-bila masa.",
+      "deletePacksConfirm": "Padam",
+      "packsDeleted": "Pek bunyi dipadam"
     }
   }
 }

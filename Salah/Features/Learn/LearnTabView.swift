@@ -57,12 +57,11 @@ struct LearnTabView: View {
     case "learn-credits": nav.path = [.credits]
     case "learn-elifba": nav.path = [.section(.elifba)]
     case "learn-elifba-lesson":
-      // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).
-      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnElifbaPlan.order.first { nav.path = [.section(.elifba), .lesson(.elifba, id)] }
+      // -SalahDebugLearnLesson <ders/alt ders>: ilk alt ders yerine bu alt ders (Debug).
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.elifba).first { nav.path = [.section(.elifba), .lesson(.elifba, id)] }
     case "learn-tajweed": nav.path = [.section(.tajweed)]
     case "learn-tajweed-lesson":
-      // -SalahDebugLearnLesson <dersId>: ilk ders yerine bu ders (Debug).
-      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnTajweedProvider.sortedLessons.first?.id { nav.path = [.section(.tajweed), .lesson(.tajweed, id)] }
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.tajweed).first { nav.path = [.section(.tajweed), .lesson(.tajweed, id)] }
     case "learn-recite": nav.path = [.section(.recite)]
     case "learn-recite-verse": nav.path = [.section(.recite), .recite(TopicRef(s: 1, a: 1))]
     #if DEBUG

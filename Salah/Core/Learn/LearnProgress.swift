@@ -191,8 +191,13 @@ final class LearnProgressStore {
     LearnLessonRules.isUnlocked(lessonID, order: order) { status(section, $0) }
   }
 
-  func passedCount(_ section: LearnSection) -> Int {
-    lessons.filter { $0.key.hasPrefix(section.rawValue + ":") && $0.value.status == .passed }.count
+  /// Geçilen ders sayısı; `order` verilirse yalnız o listedeki dersler sayılır (eski sürümün ders kimlikleri hariç).
+  func passedCount(_ section: LearnSection, among order: [String]? = nil) -> Int {
+    let known = order.map(Set.init)
+    return lessons.filter { entry in
+      guard entry.key.hasPrefix(section.rawValue + ":"), entry.value.status == .passed else { return false }
+      return known?.contains(String(entry.key.dropFirst(section.rawValue.count + 1))) ?? true
+    }.count
   }
 
   func start(_ section: LearnSection, _ lessonID: String) {

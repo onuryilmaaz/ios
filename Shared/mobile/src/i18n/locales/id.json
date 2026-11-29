@@ -2657,146 +2657,25 @@
       "qText": "Penjelasan mana yang milik istilah ini?",
       "qLetter": "Manakah huruf dari kaidah {{term}}?",
       "qTitle": "Judul pelajaran mana yang cocok dengan penjelasan ini? {{text}}"
-    }
-  },
-  "elifba": {
-    "tipLabel": "Catatan pelajaran",
-    "newLetter": "Huruf baru",
-    "q": {
-      "hear": "Mana yang kamu dengar?",
-      "letterName": "Apa nama huruf ini?",
-      "findLetter": "Mana yang {{name}}?",
-      "formName": "Bentuk ini huruf apa?",
-      "formGlyph": "Bentuk ini huruf apa? Pilih bentuk sendirinya.",
-      "read": "Bagaimana cara membacanya?",
-      "find": "Mana yang dibaca \"{{reading}}\"?",
-      "listen": "Dengarkan dan pilih kata yang kamu dengar"
     },
-    "unit": {
-      "letters": {
-        "title": "Huruf",
-        "desc": "Kenali 28 huruf"
-      },
-      "forms": {
-        "title": "Bentuk huruf",
-        "desc": "Bentuk di awal, tengah, dan akhir kata"
-      },
-      "harakat": {
-        "title": "Harakat",
-        "desc": "Fathah, kasrah, dammah"
-      },
-      "sukun": {
-        "title": "Sukun",
-        "desc": "Huruf tanpa harakat"
-      },
-      "shadda": {
-        "title": "Tasydid",
-        "desc": "Huruf yang dibaca dua kali"
-      },
-      "tanwin": {
-        "title": "Tanwin",
-        "desc": "Bunyi n di akhir kata"
-      },
-      "madd": {
-        "title": "Mad (bacaan panjang)",
-        "desc": "Bunyi yang dipanjangkan"
-      },
-      "reading": {
-        "title": "Membaca kata",
-        "desc": "Kata-kata dari surah pendek"
-      }
-    },
-    "lesson": {
-      "letters1": "Alif, Ba, Ta, Tsa",
-      "letters2": "Jim, Ḥa, Kha",
-      "letters3": "Dal, Dzal, Ra, Zai",
-      "letters4": "Sin, Syin, Shad, Dhad",
-      "letters5": "Tha, Zha, ʿAin, Ghain",
-      "letters6": "Fa, Qaf, Kaf, Lam",
-      "letters7": "Mim, Nun, Wau, Ha, Ya",
-      "lettersReview": "Semua huruf",
-      "forms1": "Ba, Ta, Tsa, Nun, Ya",
-      "forms2": "Jim, Ḥa, Kha, ʿAin, Ghain",
-      "forms3": "Sin, Syin, Shad, Dhad, Tha, Zha",
-      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
-      "forms5": "Huruf yang tidak bersambung",
-      "fatha": "Fathah",
-      "kasra": "Kasrah",
-      "damma": "Dammah",
-      "heavy": "Huruf tebal",
-      "harakatWords": "Kata berharakat",
-      "sukun": "Sukun",
-      "sukunWords": "Kata bersukun",
-      "shadda": "Tasydid",
-      "shaddaWords": "Kata bertasydid",
-      "tanwin": "Tanwin",
-      "tanwinWords": "Kata bertanwin",
-      "madd": "Huruf mad",
-      "maddWords": "Kata dengan mad",
-      "reading1": "Surah Al-Ikhlas",
-      "reading2": "Surah Al-Fatihah",
-      "reading3": "Surah Al-Falaq dan An-Nas"
-    },
-    "tip": {
-      "letters1": "Bahasa Arab ditulis dan dibaca dari kanan ke kiri. Ba, Ta, dan Tsa berbadan sama dan hanya dibedakan oleh titik: satu di bawah untuk Ba, dua di atas untuk Ta, tiga di atas untuk Tsa.",
-      "letters2": "Jim, Ḥa, dan Kha berbadan sama. Jim bertitik di dalam, Kha bertitik di atas, dan Ḥa tidak bertitik.",
-      "letters3": "Dal dengan Dzal, Ra dengan Zai berpasangan. Pada tiap pasangan, bedanya hanya satu titik.",
-      "letters4": "Sin bergigi tiga; Syin punya tiga titik di atas giginya. Shad dan Dhad berbadan bulat; Dhad punya satu titik di atas.",
-      "letters5": "Tha dan Zha berupa garis tegak; Zha punya satu titik. ʿAin dan Ghain berbadan sama; Ghain punya satu titik di atas.",
-      "letters6": "Fa punya satu titik di atas dan Qaf punya dua. Kaf memuat tanda kecil di dalamnya. Lam adalah garis panjang melengkung.",
-      "letters7": "Mim berkepala bulat. Nun punya satu titik di atas, Ya punya dua titik di bawah. Dengan Wau dan Ha, kamu sudah mengenal semua 28 huruf.",
-      "lettersReview": "Semua huruf, diacak. Perhatikan titik pada huruf yang mirip.",
-      "forms1": "Huruf berubah bentuk di awal, tengah, dan akhir kata. Ba, Ta, Tsa, Nun, dan Ya menjadi gigi kecil di awal dan tengah; titik tetap membedakannya.",
-      "forms2": "Jim, Ḥa, Kha, ʿAin, dan Ghain hanya menyisakan bagian atasnya di awal dan tengah; ekornya muncul di akhir.",
-      "forms3": "Gigi Sin dan Syin, badan bulat Shad dan Dhad, serta garis tegak Tha dan Zha tetap ada pada setiap bentuk.",
-      "forms4": "Ha adalah huruf yang paling banyak berubah bentuk: tampil berbeda di awal dan tengah. Titik membedakan Qaf dan Fa; garis tinggi menandai Lam dan Kaf.",
-      "forms5": "Alif, Dal, Dzal, Ra, Zai, dan Wau tidak pernah bersambung dengan huruf sesudahnya, jadi hanya punya dua bentuk: sendiri dan akhir.",
-      "fatha": "Fathah adalah garis miring kecil di atas huruf. Ia membuat huruf berbunyi \"a\": بَ ba.",
-      "kasra": "Kasrah adalah garis miring kecil di bawah huruf. Ia membuat huruf berbunyi \"i\": بِ bi.",
-      "damma": "Dammah adalah tanda kecil berbentuk wau di atas huruf. Ia membuat huruf berbunyi \"u\": بُ bu.",
-      "heavy": "Huruf tebal (خ ص ض ط ظ غ ق) dibaca penuh, dari bagian mulut yang lebih dalam: صَ ṣa, صِ ṣi.",
-      "harakatWords": "Sekarang baca kata-kata dari Al-Qur'an yang tersusun dari huruf berharakat. Kamu bisa mendengar tiap kata dari rekaman qari.",
-      "sukun": "Sukun adalah lingkaran kecil di atas huruf. Huruf tidak berharakat dan menyatu dengan bunyi sebelumnya: أَبْ ab.",
-      "sukunWords": "Mari temukan sukun dalam kata sebenarnya. Huruf bersukun dibaca bersama suku kata sebelumnya.",
-      "shadda": "Tasydid adalah tanda kecil bergigi di atas huruf. Huruf dibaca dua kali; yang pertama menyatu dengan suku kata sebelumnya: أَبَّ abba.",
-      "shaddaWords": "Mari baca tasydid dalam kata sebenarnya. Ingat berhenti sejenak dan baca hurufnya dua kali.",
-      "tanwin": "Tanwin adalah fathah, kasrah, atau dammah ganda. Ia menambah bunyi \"n\" di akhir: بًا ban, بٍ bin, بٌ bun.",
-      "tanwinWords": "Mari baca kata bertanwin. Tanwin selalu berada pada huruf terakhir kata.",
-      "madd": "Huruf mad: alif setelah fathah, ya setelah kasrah, dan wau setelah dammah memanjangkan bunyi: بَا bā, بِي bī, بُو bū.",
-      "maddWords": "Mari baca kata dengan mad. Panjangkan bunyi sedikit pada huruf mad.",
-      "reading1": "Kata-kata dari Surah Al-Ikhlas. Dengarkan dulu, lalu susun tiap kata dari hurufnya.",
-      "reading2": "Kata-kata dari Surah Al-Fatihah, surah yang kamu baca di setiap rakaat salat.",
-      "reading3": "Kata-kata dari Surah Al-Falaq dan An-Nas. Kamu akan memakai semua aturan sekaligus."
-    },
-    "form": {
-      "isolated": "Sendiri",
-      "initial": "Awal",
-      "medial": "Tengah",
-      "final": "Akhir"
-    },
-    "makhraj": {
-      "title": "Tempat keluarnya bunyi",
-      "zone": {
-        "throat": "Tenggorokan",
-        "tongue": "Lidah",
-        "lips": "Bibir"
-      },
-      "cavity": "Dari rongga mulut dan tenggorokan; lidah dan bibir tidak menyentuh apa pun. Alif sebagai huruf mad keluar dari sini.",
-      "deepThroat": "Dari bagian terdalam tenggorokan.",
-      "midThroat": "Dari tengah tenggorokan.",
-      "nearThroat": "Dari bagian tenggorokan yang paling dekat dengan mulut.",
-      "tongueBack": "Dari pangkal lidah yang menyentuh langit-langit lunak di atasnya.",
-      "tongueMiddle": "Dari tengah lidah yang menyentuh langit-langit di atasnya.",
-      "tongueSide": "Dari sisi lidah.",
-      "tongueTip": "Dari ujung lidah dekat gusi gigi depan atas.",
-      "tongueTipTeeth": "Dari ujung lidah dekat gigi depan, dengan bunyi desis.",
-      "tongueTipEdge": "Ujung lidah menyentuh tepi gigi depan atas.",
-      "lipTeeth": "Dari bagian dalam bibir bawah yang menyentuh gigi depan atas.",
-      "lips": "Dari kedua bibir."
-    },
-    "example": {
-      "title": "Kata dari Al-Qur'an",
-      "ref": "Ayat {{ref}}"
+    "diyanet": {
+      "packTitle": "Unduh suara ({{size}})",
+      "packBody": "Suara pelajaran diunduh ke perangkatmu. Disarankan memakai Wi-Fi. Kamu juga bisa membaca pelajaran tanpa suara.",
+      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
+      "packExtracting": "Membuka berkas",
+      "packStorage": "Suara tidak dapat disimpan. Pastikan ruang kosong di perangkatmu cukup.",
+      "needPack": "Unduh paket suara untuk mendengarkan",
+      "listenDescription": "Dengarkan penjelasan",
+      "ritmik": "Baca berirama",
+      "ritmikHint": "Tombol di samping baris membacakan baris itu dengan irama.",
+      "markRead": "Sudah dibaca",
+      "qHear": "Mana yang kamu dengar?",
+      "cardPrompt": "Dengarkan dan baca",
+      "deletePacks": "Hapus paket suara",
+      "deletePacksTitle": "Hapus paket suara?",
+      "deletePacksBody": "Ruang penyimpanan dibebaskan; kamu bisa mengunduhnya lagi kapan saja.",
+      "deletePacksConfirm": "Hapus",
+      "packsDeleted": "Paket suara dihapus"
     }
   }
 }

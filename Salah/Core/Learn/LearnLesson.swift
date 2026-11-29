@@ -4,10 +4,11 @@ import Observation
 
 // MARK: - Ses
 
-/// Ders adımının sesi: uzak adres ya da pakete giren dosya (`elifba/l.be.m4a` gibi, klasörlü ya da düz).
+/// Ders adımının sesi: uzak adres, pakete giren dosya (klasörlü ya da düz) ya da indirilen Diyanet ses paketindeki yol (`diyanet/...m4a`).
 enum LearnAudio: Equatable, Sendable {
   case remote(URL)
   case local(String)
+  case diyanet(String)
 
   var localURL: URL? {
     guard case .local(let path) = self else { return nil }
@@ -22,7 +23,14 @@ enum LearnAudio: Equatable, Sendable {
     switch self {
     case .remote(let url): url
     case .local: localURL
+    case .diyanet(let path): DiyanetSound.url(path)
     }
+  }
+
+  /// Ses paketi indirilmediği için çalınamayan Diyanet sesi.
+  var needsPack: Bool {
+    guard case .diyanet = self else { return false }
+    return url == nil
   }
 }
 
@@ -98,24 +106,66 @@ struct LearnInfoStep: Equatable, Sendable {
   var badge: String? = nil
   /// Arapça yazı boyutu (kelime kartında büyük).
   var arabicSize: Double = 30
-  /// Elif-Ba harf tanıtımı: harfin dört yazılışı (tek, başta, ortada, sonda), sesin çıktığı yer, Kur'an'dan örnek kelime.
-  var forms: [String]? = nil
-  var makhraj: LearnMakhraj? = nil
-  var example: LearnExampleWord? = nil
 }
 
-/// Harfin mahreci: grup anahtarı (`midThroat`, `lips`, `cavity` ...) ve boğazdan dudaklara konumu (0-1).
-struct LearnMakhraj: Equatable, Sendable {
-  var group: String
-  var point: Double
-}
-
-/// Harf tanıtımındaki örnek Kur'an kelimesi (kelime sesiyle).
-struct LearnExampleWord: Equatable, Sendable {
-  var arabic: String
-  var reading: String?
-  var ref: String?
+/// Diyanet karosu: dokununca sesi çalar. İçerik Arapça (Kur'an yazı tipi), düz metin (başlık ve açıklama karoları), paket içi görsel ya da yalnız ses simgesi.
+struct LearnTile: Equatable, Sendable, Identifiable {
+  enum Content: Equatable, Sendable {
+    /// `marked`: odak harfi `{}` içinde işaretli yazı (aynı metin).
+    case arabic(String, marked: String?)
+    case label(String)
+    /// `diyanet-img/` altı göreli görsel yolu; karma karoda yanında açıklama metni olabilir.
+    case image(String, label: String?)
+    case speaker
+  }
+  var id: String
+  var content: Content
+  var header: Bool
   var audio: LearnAudio?
+}
+
+struct LearnTileRow: Equatable, Sendable, Identifiable {
+  var id: String
+  var tiles: [LearnTile]
+  /// Diyanet'te gri (vurgulu) satır.
+  var highlighted: Bool
+  /// "Ritmik oku": satırı baştan sona çalar.
+  var ritmik: LearnAudio?
+}
+
+/// Sure ya da alıştırma ayeti satırı; `words` doluysa kelimeler ayrı dokunulur (sesleri farklıysa).
+struct LearnTileVerse: Equatable, Sendable, Identifiable {
+  var id: String
+  var number: Int?
+  var arabic: String
+  var audio: LearnAudio?
+  var words: [LearnTile]
+}
+
+struct LearnTileGroup: Equatable, Sendable, Identifiable {
+  var id: String
+  var title: String?
+  var titleAudio: LearnAudio?
+  var preNote: String?
+  var preNoteAudio: LearnAudio?
+  var note: String?
+  var noteAudio: LearnAudio?
+  /// Bütün grubu ritmik okuyan ses.
+  var ritmik: LearnAudio?
+  var reference: String?
+  var rows: [LearnTileRow]
+  var verses: [LearnTileVerse]
+  var footerVerses: [LearnTileVerse]
+}
+
+/// Diyanet alt dersi: başlık (isteğe bağlı başlık görseliyle), açıklama (`**kalın**`, `⟦red:x⟧`, `⟦img:...⟧`), açıklama sesi ve karo grupları. Skora girmez; "Devam" ya da "Okundu" ile geçilir.
+struct LearnTileBoardStep: Equatable, Sendable {
+  var id: String
+  var title: String
+  var titleImage: String? = nil
+  var description: String?
+  var descriptionAudio: LearnAudio?
+  var groups: [LearnTileGroup]
 }
 
 struct LearnChoiceOption: Equatable, Sendable {
@@ -170,10 +220,12 @@ enum LearnStep: Equatable, Identifiable, Sendable {
   case choice(LearnChoiceStep)
   case tapInVerse(LearnTapInVerseStep)
   case listenRepeat(LearnListenRepeatStep)
+  case tileBoard(LearnTileBoardStep)
   case recite(LearnReciteStep)
 
   var id: String {
     switch self {
+    case .tileBoard(let s): s.id
     case .info(let s): s.id
     case .choice(let s): s.id
     case .tapInVerse(let s): s.id
@@ -185,7 +237,7 @@ enum LearnStep: Equatable, Identifiable, Sendable {
   /// Bu fazda ekranı olan türler. Diğerleri oturumda atlanır.
   var isPlayable: Bool {
     switch self {
-    case .info, .listenRepeat: true
+    case .info, .listenRepeat, .tileBoard: true
     case .choice(let s): s.isValid
     case .tapInVerse(let s): s.isValid
     case .recite: false

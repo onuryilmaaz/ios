@@ -187,7 +187,7 @@ struct LearnTests {
   // MARK: Veri
 
   @Test func dataFilesDecode() {
-    #expect(LearnCatalog.elifba?.lessonCount == 29 && (LearnCatalog.elifba?.items.count ?? 0) > 100)
+    #expect(LearnCatalog.diyanet?.parts.count == 4)
     #expect(LearnCatalog.tajweed?.lessons.count == 12 && LearnCatalog.tajweed?.rules.count == 20)
     #expect(LearnCatalog.words?.prayer.count == 13 && LearnCatalog.words?.frequent.count == 300)
     #expect(LearnCatalog.attributions.count == 7 && LearnCatalog.attributions.allSatisfy { !$0.link.isEmpty })
@@ -195,9 +195,9 @@ struct LearnTests {
   }
 
   @Test func decoderToleratesUnknownFields() {
-    let json = #"{"letters":[{"id":"x","c":"ب","extra":1}],"units":[{"id":"u","lessons":[{"id":"l","new":true}]}],"items":{"a":{"ar":"ب","future":[1]}},"zzz":1}"#
-    let data = LearnCatalog.decode(LearnElifbaData.self, from: Data(json.utf8))
-    #expect(data?.lessonCount == 1 && data?.items["a"]?.ar == "ب")
+    let json = #"{"parts":[{"key":"p","chapters":[{"key":"c","new":true,"lessons":[{"key":"l","groups":[{"rows":[{"tiles":[{"ar":"ب","future":[1]}]}]}]}]}]}],"zzz":1}"#
+    let data = LearnCatalog.decode(DiyanetData.self, from: Data(json.utf8))
+    #expect(data?.parts.first?.chapters.first?.lessons.first?.groups?.first?.rows?.first?.tiles.first?.ar == "ب")
   }
 
   #if DEBUG

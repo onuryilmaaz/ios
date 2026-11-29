@@ -64,17 +64,20 @@ struct LearnListenButton: View {
 
   var body: some View {
     let active = player.playing == audio
+    let needsPack = audio.needsPack
     Button {
       Haptics.impact(.light)
+      if needsPack { Toast.info(t("learn.diyanet.needPack")); return }
       if active { player.stop() } else { player.play(audio) }
       if player.failed { Toast.error(t("learn.audioFailed")) }
     } label: {
       HStack(spacing: 7) {
         Ionicon(active ? "stop-circle-outline" : "volume-high-outline", size: 18, color: tokens.accent)
-        Text(t("learn.listen")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+        Text(needsPack ? t("learn.diyanet.needPack") : t("learn.listen")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
       }
       .padding(.horizontal, 17.5).frame(height: 42)
       .background(tokens.accentSoft, in: .capsule)
+      .opacity(needsPack ? 0.7 : 1)
     }
     .buttonStyle(PressableStyle())
     .accessibilityLabel(t("learn.listen"))

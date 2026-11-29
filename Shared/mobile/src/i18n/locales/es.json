@@ -2657,146 +2657,25 @@
       "qText": "¿Qué explicación pertenece a este término?",
       "qLetter": "¿Cuál es una letra de la regla {{term}}?",
       "qTitle": "¿Qué título de lección corresponde a esta explicación? {{text}}"
-    }
-  },
-  "elifba": {
-    "tipLabel": "Nota de la lección",
-    "newLetter": "Letra nueva",
-    "q": {
-      "hear": "¿Cuál oyes?",
-      "letterName": "¿Cómo se llama esta letra?",
-      "findLetter": "¿Cuál es {{name}}?",
-      "formName": "¿De qué letra es esta forma?",
-      "formGlyph": "¿De qué letra es esta forma? Elige su forma aislada.",
-      "read": "¿Cómo se lee?",
-      "find": "¿Cuál se lee «{{reading}}»?",
-      "listen": "Escucha y elige la palabra que oyes"
     },
-    "unit": {
-      "letters": {
-        "title": "Letras",
-        "desc": "Conoce las 28 letras"
-      },
-      "forms": {
-        "title": "Formas de las letras",
-        "desc": "Cómo se ven al inicio, en medio y al final"
-      },
-      "harakat": {
-        "title": "Vocales breves",
-        "desc": "Fatha, kasra, damma"
-      },
-      "sukun": {
-        "title": "Sukun",
-        "desc": "Una letra sin vocal"
-      },
-      "shadda": {
-        "title": "Shadda",
-        "desc": "Una letra que se lee dos veces"
-      },
-      "tanwin": {
-        "title": "Tanwin",
-        "desc": "El sonido n al final"
-      },
-      "madd": {
-        "title": "Vocales largas (madd)",
-        "desc": "Sonidos que se alargan"
-      },
-      "reading": {
-        "title": "Lectura de palabras",
-        "desc": "Palabras de suras cortas"
-      }
-    },
-    "lesson": {
-      "letters1": "Alif, Ba, Ta, Tha",
-      "letters2": "Yim, Ḥa, Ja",
-      "letters3": "Dal, Zal, Ra, Zay",
-      "letters4": "Sin, Shin, Ṣad, Ḍad",
-      "letters5": "Ṭa, Ẓa, ʿAin, Gain",
-      "letters6": "Fa, Qaf, Kaf, Lam",
-      "letters7": "Mim, Nun, Waw, Ha, Ya",
-      "lettersReview": "Todas las letras",
-      "forms1": "Ba, Ta, Tha, Nun, Ya",
-      "forms2": "Yim, Ḥa, Ja, ʿAin, Gain",
-      "forms3": "Sin, Shin, Ṣad, Ḍad, Ṭa, Ẓa",
-      "forms4": "Fa, Qaf, Kaf, Lam, Mim, Ha",
-      "forms5": "Letras que no se unen",
-      "fatha": "Fatha",
-      "kasra": "Kasra",
-      "damma": "Damma",
-      "heavy": "Letras enfáticas",
-      "harakatWords": "Palabras con vocales breves",
-      "sukun": "Sukun",
-      "sukunWords": "Palabras con sukun",
-      "shadda": "Shadda",
-      "shaddaWords": "Palabras con shadda",
-      "tanwin": "Tanwin",
-      "tanwinWords": "Palabras con tanwin",
-      "madd": "Letras del madd",
-      "maddWords": "Palabras con madd",
-      "reading1": "Sura al-Ijlas",
-      "reading2": "Sura al-Fatiha",
-      "reading3": "Suras al-Falaq y an-Nas"
-    },
-    "tip": {
-      "letters1": "El árabe se escribe y se lee de derecha a izquierda. Ba, Ta y Tha comparten el mismo cuerpo y solo se diferencian por los puntos: uno debajo en Ba, dos encima en Ta, tres encima en Tha.",
-      "letters2": "Yim, Ḥa y Ja comparten un cuerpo. Yim tiene un punto dentro, Ja tiene un punto encima y Ḥa no tiene punto.",
-      "letters3": "Dal y Zal, Ra y Zay van en parejas. En cada pareja la única diferencia es un punto.",
-      "letters4": "Sin tiene tres dientes; Shin tiene tres puntos sobre sus dientes. Ṣad y Ḍad tienen un cuerpo redondeado; Ḍad tiene un punto encima.",
-      "letters5": "Ṭa y Ẓa tienen un trazo vertical; Ẓa tiene un punto. ʿAin y Gain comparten un cuerpo; Gain tiene un punto encima.",
-      "letters6": "Fa tiene un punto encima y Qaf tiene dos. Kaf lleva una pequeña marca dentro. Lam es un trazo largo y curvo.",
-      "letters7": "Mim tiene la cabeza redonda. Nun tiene un punto encima y Ya tiene dos puntos debajo. Con Waw y Ha ya conoces las 28 letras.",
-      "lettersReview": "Todas las letras, mezcladas. Fíjate en los puntos de las letras parecidas.",
-      "forms1": "Las letras cambian de forma al inicio, en medio y al final de la palabra. Ba, Ta, Tha, Nun y Ya se vuelven un pequeño diente al inicio y en medio; los puntos siguen distinguiéndolas.",
-      "forms2": "Yim, Ḥa, Ja, ʿAin y Gain conservan solo su parte superior al inicio y en medio; la cola aparece al final.",
-      "forms3": "Los dientes de Sin y Shin, el cuerpo redondo de Ṣad y Ḍad y el trazo vertical de Ṭa y Ẓa se mantienen en todas las formas.",
-      "forms4": "Ha es la letra que más cambia de forma: se ve distinta al inicio y en medio. Los puntos separan Qaf y Fa; los trazos altos marcan Lam y Kaf.",
-      "forms5": "Alif, Dal, Zal, Ra, Zay y Waw nunca se unen a la letra siguiente, así que solo tienen dos formas: aislada y final.",
-      "fatha": "La fatha es un pequeño trazo inclinado sobre la letra. Da a la letra el sonido «a»: بَ ba.",
-      "kasra": "La kasra es un pequeño trazo inclinado bajo la letra. Da a la letra el sonido «i»: بِ bi.",
-      "damma": "La damma es una pequeña marca en forma de waw sobre la letra. Da a la letra el sonido «u»: بُ bu.",
-      "heavy": "Las letras enfáticas (خ ص ض ط ظ غ ق) se pronuncian llenas, desde más al fondo de la boca: صَ ṣa, صِ ṣi.",
-      "harakatWords": "Ahora lee palabras del Corán formadas por letras con vocales breves. Puedes escuchar cada palabra en la grabación de un recitador.",
-      "sukun": "El sukun es un pequeño círculo sobre la letra. La letra no lleva vocal y se une al sonido anterior: أَبْ ab.",
-      "sukunWords": "Busquemos el sukun en palabras reales. Una letra con sukun se lee junto con la sílaba anterior.",
-      "shadda": "La shadda es una pequeña marca dentada sobre la letra. La letra se lee dos veces; la primera se une a la sílaba anterior: أَبَّ abba.",
-      "shaddaWords": "Leamos la shadda en palabras reales. Recuerda hacer una breve pausa y leer la letra dos veces.",
-      "tanwin": "El tanwin es una fatha, kasra o damma doble. Añade un sonido «n» al final: بًا ban, بٍ bin, بٌ bun.",
-      "tanwinWords": "Leamos palabras con tanwin. El tanwin siempre está en la última letra de la palabra.",
-      "madd": "Letras del madd: un alif tras fatha, un ya tras kasra y un waw tras damma alargan la vocal: بَا bā, بِي bī, بُو bū.",
-      "maddWords": "Leamos palabras con madd. Alarga un poco el sonido en la letra del madd.",
-      "reading1": "Palabras de la sura al-Ijlas. Escucha primero y luego forma cada palabra con sus letras.",
-      "reading2": "Palabras de la sura al-Fatiha, la que recitas en cada unidad de la oración.",
-      "reading3": "Palabras de las suras al-Falaq y an-Nas. Usarás todas las reglas juntas."
-    },
-    "form": {
-      "isolated": "Aislada",
-      "initial": "Inicio",
-      "medial": "Medio",
-      "final": "Final"
-    },
-    "makhraj": {
-      "title": "De dónde sale el sonido",
-      "zone": {
-        "throat": "Garganta",
-        "tongue": "Lengua",
-        "lips": "Labios"
-      },
-      "cavity": "Del espacio abierto de la boca y la garganta; la lengua y los labios no tocan nada. El alif como vocal larga sale de aquí.",
-      "deepThroat": "Del fondo más profundo de la garganta.",
-      "midThroat": "Del medio de la garganta.",
-      "nearThroat": "De la parte de la garganta más cercana a la boca.",
-      "tongueBack": "Del fondo de la lengua contra el paladar blando.",
-      "tongueMiddle": "Del medio de la lengua contra el paladar.",
-      "tongueSide": "Del lado de la lengua.",
-      "tongueTip": "De la punta de la lengua cerca de las encías de los dientes superiores.",
-      "tongueTipTeeth": "De la punta de la lengua cerca de los dientes delanteros, con un sonido silbante.",
-      "tongueTipEdge": "La punta de la lengua toca el borde de los dientes superiores.",
-      "lipTeeth": "Del interior del labio inferior contra los dientes superiores.",
-      "lips": "De ambos labios."
-    },
-    "example": {
-      "title": "Una palabra del Corán",
-      "ref": "Versículo {{ref}}"
+    "diyanet": {
+      "packTitle": "Descargar sonidos ({{size}})",
+      "packBody": "Los sonidos de las lecciones se descargan en tu dispositivo. Se recomienda usar Wi-Fi. También puedes leer las lecciones sin sonido.",
+      "packCredit": "Audio: T.C. Diyanet İşleri Başkanlığı",
+      "packExtracting": "Abriendo archivos",
+      "packStorage": "No se pudieron guardar los sonidos. Comprueba que haya espacio libre en tu dispositivo.",
+      "needPack": "Descarga el paquete de sonido para escuchar",
+      "listenDescription": "Escuchar la explicación",
+      "ritmik": "Leer con ritmo",
+      "ritmikHint": "El botón junto a la fila lee la fila con ritmo.",
+      "markRead": "Leído",
+      "qHear": "¿Cuál has oído?",
+      "cardPrompt": "Escucha y lee",
+      "deletePacks": "Eliminar paquetes de sonido",
+      "deletePacksTitle": "¿Eliminar los paquetes de sonido?",
+      "deletePacksBody": "Se libera espacio; puedes volver a descargarlos cuando quieras.",
+      "deletePacksConfirm": "Eliminar",
+      "packsDeleted": "Paquetes de sonido eliminados"
     }
   }
 }

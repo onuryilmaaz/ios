@@ -436,15 +436,6 @@ enum DebugLaunch {
     #endif
   }
 
-  /// -SalahDebugElifbaReady YES: ses dosyaları yokken de Elif-Ba bölümünü açar (dinle düğmeleri görünmez). Release'te yok sayılır.
-  static var elifbaReady: Bool {
-    #if DEBUG
-      return UserDefaults.standard.bool(forKey: "SalahDebugElifbaReady")
-    #else
-      return false
-    #endif
-  }
-
   static var tab: RootView.Tab? {
     #if DEBUG
       if learn != nil { return .learn }

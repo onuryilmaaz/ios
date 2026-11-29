@@ -55,6 +55,9 @@ struct LearnHubView: View {
       if ReciteModelStore.shared.isReady, AppControlStore.shared.reciteOn {
         Button(role: .destructive) { confirmDeleteModel() } label: { Label(t("learn.recite.deleteModel"), systemImage: "xmark.bin") }
       }
+      if DiyanetPackStore.shared.anyReady {
+        Button(role: .destructive) { confirmDeletePacks() } label: { Label(t("learn.diyanet.deletePacks"), systemImage: "xmark.bin") }
+      }
       Button(role: .destructive) { confirmReset() } label: { Label(t("learn.menuReset"), systemImage: "trash") }
     } label: {
       Ionicon("ellipsis-horizontal", size: 18, color: tokens.ink).frame(width: 35, height: 35)
@@ -68,6 +71,14 @@ struct LearnHubView: View {
     AppAlert.confirm(t("learn.recite.deleteTitle"), t("learn.recite.deleteBody"), confirmText: t("learn.recite.deleteConfirm"), destructive: true) {
       ReciteModelStore.shared.delete()
       Toast.success(t("learn.recite.deleted"))
+    }
+  }
+
+  private func confirmDeletePacks() {
+    Haptics.impact(.light)
+    AppAlert.confirm(t("learn.diyanet.deletePacksTitle"), t("learn.diyanet.deletePacksBody"), confirmText: t("learn.diyanet.deletePacksConfirm"), destructive: true) {
+      DiyanetPackStore.shared.deleteAll()
+      Toast.success(t("learn.diyanet.packsDeleted"))
     }
   }
 
@@ -153,7 +164,7 @@ struct LearnHubView: View {
   private func sectionCard(_ section: LearnSection, _ progress: LearnProgressStore) -> some View {
     let available = LearnProviders.shared.isAvailable(section)
     let total = LearnCatalog.lessonCount(section)
-    let done = progress.passedCount(section)
+    let done = progress.passedCount(section, among: LearnProviders.shared.provider(for: section)?.lessonOrder)
     let recommended = progress.recommendedSection == section
     return Button {
       Haptics.impact(.light)

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": "https://kuran.diyanet.gov.tr/elifba",
+  "packs": {
+    "okuma": {
+      "url": "https://salah-app.com/packs/diyanet-okuma-v1.zip",
+      "size": 19930977,
+      "sha256": "c6d3cbd203441d5a42559203b85f48a7cf237bc92fa619402ffe1dbde6c4afa8",
+      "files": 1273
+    },
+    "tecvid": {
+      "url": "https://salah-app.com/packs/diyanet-tecvid-v1.zip",
+      "size": 19919022,
+      "sha256": "b7ce95204d06dbda61098004b6edf61fed3d623c21b5bb9fd9581ecee01291d6",
+      "files": 732
+    }
+  }
+}
