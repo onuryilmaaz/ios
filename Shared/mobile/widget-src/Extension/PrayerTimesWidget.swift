@@ -470,29 +470,27 @@ struct NextPrayerRectContent: View {
   let window: PrayerWindowState
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 1) {
-      HStack(spacing: 4) {
-        Image(systemName: prayerIcon(window.key))
-          .font(.system(size: 11, weight: .semibold))
+    VStack(alignment: .leading, spacing: 0) {
+      // Üst satır: hangi vakit (solda) ve ezanın okunacağı saat (sağda). Simge yok, alan metne kalır.
+      HStack(alignment: .firstTextBaseline, spacing: 6) {
         Text(window.headline)
           .font(.footnote.weight(.semibold))
           .lineLimit(1)
           .minimumScaleFactor(0.8)
-      }
-      .widgetAccentable()
-      // Kalan süre ve ezanın okunacağı saat (o anki vakitte: sıradaki vaktin girişi).
-      HStack(alignment: .firstTextBaseline, spacing: 6) {
-        Text(timerInterval: Date.now...max(Date.now, window.endDate), pauseTime: nil, countsDown: true)
-          .font(.system(size: 26, weight: .medium).monospacedDigit())
-          .lineLimit(1)
-          .minimumScaleFactor(0.7)
         Spacer(minLength: 0)
         Text(window.endTime)
-          .font(.system(size: 15, weight: .semibold).monospacedDigit())
-          .foregroundStyle(.secondary)
+          .font(.footnote.weight(.semibold).monospacedDigit())
           .lineLimit(1)
           .fixedSize()
       }
+      .widgetAccentable()
+      // Alt satır: kalan süre tek başına ve büyük. Sayaç metni satırı kaplar; yanına öğe konmaz.
+      Text(timerInterval: Date.now...max(Date.now, window.endDate), pauseTime: nil, countsDown: true)
+        .font(.system(size: 30, weight: .semibold).monospacedDigit())
+        .multilineTextAlignment(.leading)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(maxWidth: .infinity, alignment: .leading)
       // Vaktin içindeyken canlı ilerleme (sıradaki vakte sayarken giriş anı bilinmez).
       if let start = window.startDate, start < window.endDate {
         ProgressView(timerInterval: start...window.endDate, countsDown: false) {
