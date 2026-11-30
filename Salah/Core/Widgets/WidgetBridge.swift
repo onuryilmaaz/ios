@@ -135,6 +135,12 @@ enum WidgetBridge {
     write(["date": date, "items": Array(items.prefix(TopicDay.maxItems))], key: "salah_inspiration_day", reload: "SalahInspirationWidget")
   }
 
+  /// Kilit ekranı saatlik ayetleri: bugün ve yarın (her gün en çok 24 öğe). Widget saat başı bir sonrakine geçer.
+  static func updateLockVerses(_ days: [[String: Any]]) {
+    guard !days.isEmpty else { return }
+    write(["days": days], key: "salah_lock_verses", reload: "SalahInspirationWidget")
+  }
+
   /// "Günün okuması" widget'ı: önümüzdeki günlerin esması, ayeti (meal dahil) ve duası. Widget ağa çıkmaz.
   static func updateDailyReading(_ days: [[String: Any]]) {
     guard !days.isEmpty else { return }

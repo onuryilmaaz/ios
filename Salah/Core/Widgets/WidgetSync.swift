@@ -18,6 +18,7 @@ enum WidgetSync {
     ramadanChanged()
     await syncVerses()
     await syncInspirationDay()
+    await syncLockVerses()
     await syncDailyReading()
   }
 
@@ -37,6 +38,7 @@ enum WidgetSync {
     WidgetBridge.setLanguage(Localizer.shared.language.rawValue)
     await syncVerses()
     await syncInspirationDay()
+    await syncLockVerses()
     await syncDailyReading()
   }
 
@@ -135,6 +137,50 @@ enum WidgetSync {
     }
     guard let stored else { return }
     WidgetBridge.updateInspirationDay(stored.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic] }, date: today)
+  }
+
+  // MARK: - Kilit ekranı saatlik ayetleri (havuz: lockVerses.json)
+
+  private struct StoredLockDay: Codable {
+    var date: String
+    var items: [Verse]
+    struct Verse: Codable { var text, source, arabic: String }
+  }
+  private struct StoredLock: Codable {
+    var lang: String
+    var days: [StoredLockDay]
+  }
+
+  private static let lockKey = "@salah_widget_lock_v1"
+
+  static func syncLockVerses() async {
+    guard !DebugLaunch.isIsolated else { return }
+    let lang = Localizer.shared.language.rawValue
+    let today = localDateString()
+    let tomorrow = localDateString(Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date())
+    let stored = LocalStore.decode(StoredLock.self, lockKey)
+    var days: [StoredLockDay] = []
+    for date in [today, tomorrow] {
+      if let have = stored, have.lang == lang, let day = have.days.first(where: { $0.date == date }) {
+        days.append(day)
+        continue
+      }
+      var items: [StoredLockDay.Verse] = []
+      for ref in LockVerses.order(LockVerses.refs, date: date) {
+        guard let v = await TopicVerses.load(ref), !v.text.isEmpty else { continue }
+        items.append(.init(text: v.text, source: v.source, arabic: v.arabic))
+        if items.count >= LockVerses.maxItems { break }
+      }
+      // Ağ yok: eldekini koru.
+      if !items.isEmpty { days.append(StoredLockDay(date: date, items: items)) }
+    }
+    guard !days.isEmpty else { return }
+    if stored?.lang != lang || stored?.days.map(\.date) != days.map(\.date) {
+      LocalStore.encode(StoredLock(lang: lang, days: days), for: lockKey)
+    }
+    WidgetBridge.updateLockVerses(days.map { day in
+      ["date": day.date, "items": day.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic] }]
+    })
   }
 
   private static func runVerses(force: Bool) async {

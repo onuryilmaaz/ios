@@ -154,6 +154,30 @@ struct InspirationDay: Codable {
   }
 }
 
+/// Kilit ekranı: uygulamanın bugün ve yarın için yazdığı saatlik ayetler. Saat başı bir sonraki öğeye geçilir.
+struct LockVerseDay: Codable {
+  var date: String
+  var items: [InspirationDay.Item]
+
+  private struct File: Codable { var days: [LockVerseDay] }
+
+  static func load(for day: String) -> LockVerseDay? {
+    guard
+      let ud = UserDefaults(suiteName: appGroupID),
+      let data = ud.data(forKey: "salah_lock_verses"),
+      let file = try? JSONDecoder().decode(File.self, from: data)
+    else { return nil }
+    return file.days.first { $0.date == day && !$0.items.isEmpty }
+  }
+
+  /// `items[saat % öğe sayısı]`.
+  func item(at date: Date, calendar: Calendar = .current) -> InspirationData? {
+    guard !items.isEmpty else { return nil }
+    let item = items[calendar.component(.hour, from: date) % items.count]
+    return InspirationData(text: item.text, source: item.source, type: item.type, arabic: item.arabic, date: self.date)
+  }
+}
+
 /// Uygulamanın önceden yazdığı günlük ayetler (widgetVerses.ts).
 struct InspirationVerse: Codable {
   var date: String

@@ -13,14 +13,16 @@ struct InspirationEntry: TimelineEntry {
     -> InspirationEntry
   {
     let day = dayKey(date)
+    // Kilit ekranı saatlik ayet; ana ekran mantığı aşağıda değişmedi.
+    let hourly = LockVerseDay.load(for: day)?.item(at: date)
     // Uygulama o gün için içerik yazdıysa 4 saatlik dilimin öğesi gösterilir (ana ve kilit ekranı aynı).
     if dayItems?.date == day, let slice = dayItems?.item(at: date) {
-      return InspirationEntry(date: date, data: slice, verse: slice, theme: theme)
+      return InspirationEntry(date: date, data: slice, verse: hourly ?? slice, theme: theme)
     }
     let verse = InspirationVerse.pick(for: day, in: verses)?.asInspiration
       ?? (app?.type == "ayet" ? app : nil)
     let todays = app?.date == day ? app : nil
-    return InspirationEntry(date: date, data: todays ?? verse ?? app, verse: verse, theme: theme)
+    return InspirationEntry(date: date, data: todays ?? verse ?? app, verse: hourly ?? verse, theme: theme)
   }
 
   /// Widget galerisi: saklı ilk ayetin kısa hali; hiç yoksa genel başlık.
@@ -59,12 +61,21 @@ struct InspirationProvider: TimelineProvider {
         entries.append(.make(at: boundary, app: app, verses: verses, theme: theme, dayItems: dayItems))
       }
     }
+    // Kilit ekranı: önümüzdeki 24 saatin her saat başı.
+    if let thisHour = cal.dateInterval(of: .hour, for: now)?.start {
+      for h in 1...24 {
+        guard let boundary = cal.date(byAdding: .hour, value: h, to: thisHour) else { continue }
+        entries.append(.make(at: boundary, app: app, verses: verses, theme: theme, dayItems: dayItems))
+      }
+    }
     var midnight = cal.startOfDay(for: now)
     for _ in 0..<7 {
       guard let next = cal.date(byAdding: .day, value: 1, to: midnight) else { break }
       midnight = next
       entries.append(.make(at: midnight, app: app, verses: verses, theme: theme, dayItems: dayItems))
     }
+    var seen = Set<Date>()
+    entries = entries.sorted { $0.date < $1.date }.filter { seen.insert($0.date).inserted }
     completion(Timeline(entries: entries, policy: .atEnd))
   }
 }
@@ -228,17 +239,41 @@ struct InspirationLargeView: View {
 @available(iOS 16.0, *)
 struct InspirationAccessoryRectangularView: View {
   let entry: InspirationEntry
-  private var style: InspirationStyle { styleForType("ayet") }
+  private var meaning: String { entry.verse?.text ?? WL.t("insp.loading") }
+  private var arabic: String { (entry.verse?.arabic ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+
+  /// (Arapça, meal) punto basamakları, büyükten küçüğe.
+  private static let sizes: [(CGFloat, CGFloat)] = [(22, 16), (20, 15), (18, 14), (16, 13), (14, 12)]
+
+  private func block(_ arabicSize: CGFloat, _ meaningSize: CGFloat, last: Bool = false) -> some View {
+    VStack(spacing: 2) {
+      if !arabic.isEmpty {
+        Text(arabic)
+          .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: arabicSize))
+          .multilineTextAlignment(.trailing)
+          .lineLimit(last ? 2 : 2)
+          .minimumScaleFactor(last ? 0.6 : 1)
+          .frame(maxWidth: .infinity, alignment: .trailing)
+          .environment(\.layoutDirection, .rightToLeft)
+      }
+      Text(meaning)
+        .font(.system(size: meaningSize, weight: .medium))
+        .multilineTextAlignment(.leading)
+        .lineLimit(last ? 3 : nil)
+        .minimumScaleFactor(last ? 0.6 : 1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .fixedSize(horizontal: false, vertical: !last)
+  }
 
   var body: some View {
-    // Kilit ekranı slotu sabit boyutlu: ikon metnin içinde akar, ayrı sütun kaplamaz; tüm alan
-    // ayete kalır, metin gerekirse küçülerek 4 satıra kadar açılır.
-    Text("\(Image(systemName: style.icon)) \(entry.verse?.text ?? WL.t("insp.loading"))")
-      .font(.caption.weight(.medium))
-      .lineLimit(4)
-      .minimumScaleFactor(0.7)
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      .widgetAccentable()
+    // Kilit ekranı slotu sabit boyutlu: sığan en büyük punto seçilir.
+    ViewThatFits(in: .vertical) {
+      ForEach(Array(Self.sizes.dropLast().enumerated()), id: \.offset) { _, s in block(s.0, s.1) }
+      block(Self.sizes[Self.sizes.count - 1].0, Self.sizes[Self.sizes.count - 1].1, last: true)
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .widgetAccentable()
   }
 }
 
