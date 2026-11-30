@@ -2461,7 +2461,7 @@
     "credits": "المصادر والتراخيص",
     "creditsIntro": "مصادر البيانات والمحتوى المستخدمة في تعلّم القرآن.",
     "creditsLicense": "الترخيص: {{license}}",
-    "menuGoal": "تغيير الهدف",
+    "menuGoal": "تغيير الهدف اليومي",
     "menuReminder": "التذكير",
     "menuRedo": "إعادة سؤال البداية",
     "menuReset": "إعادة ضبط التقدم",
@@ -2539,6 +2539,27 @@
       "deletePacksBody": "تتحرر مساحة، ويمكنك تنزيلها مجددًا متى شئت.",
       "deletePacksConfirm": "حذف",
       "packsDeleted": "حُذفت حزم الصوت"
+    },
+    "locked": {
+      "title": "هذا القسم قادم قريبًا",
+      "body": "هذا القسم غير متاح حاليًا. سيظهر هنا عندما يصبح جاهزًا."
+    },
+    "audio": {
+      "downloading": "جارٍ تنزيل الأصوات {{percent}}%",
+      "download": "أصوات هذا الدرس ({{size}})",
+      "ready": "الأصوات جاهزة",
+      "failed": "تعذّر التنزيل",
+      "retry": "أعد المحاولة",
+      "autoWifi": "تنزيل الأصوات تلقائيًا عبر Wi-Fi",
+      "delete": "حذف الأصوات ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} سور جاهزة"
+    },
+    "menu": {
+      "groupStudy": "الدراسة",
+      "groupLook": "المظهر والصوت",
+      "groupAbout": "حول"
     }
   }
 }

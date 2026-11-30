@@ -7,7 +7,7 @@ enum DiyanetPackID: String, CaseIterable, Sendable {
   case okuma, tecvid
 }
 
-struct DiyanetPackInfo: Decodable, Equatable, Sendable {
+struct DiyanetPackInfo: Codable, Equatable, Sendable {
   var url: String
   var size: Int64
   var sha256: String
@@ -23,12 +23,18 @@ struct DiyanetPacksFile: Decodable, Sendable {
 }
 
 enum DiyanetPackCatalog {
-  static let packs: [DiyanetPackID: DiyanetPackInfo] = {
-    guard let file = LearnCatalog.load(DiyanetPacksFile.self, "diyanet-packs") else { return [:] }
+  /// Katalogdaki (önbellek ya da gömülü) paket bilgisi; katalogda yoksa gömülü `diyanet-packs.json`.
+  private static let bundledFile: [String: DiyanetPackInfo] = LearnCatalog.load(DiyanetPacksFile.self, "diyanet-packs")?.packs ?? [:]
+
+  static var packs: [DiyanetPackID: DiyanetPackInfo] {
+    let file = bundledFile
+    let fromCatalog = LearnCatalogStore.shared.catalog.packs
     var out: [DiyanetPackID: DiyanetPackInfo] = [:]
-    for id in DiyanetPackID.allCases { if let info = file.packs[id.rawValue] { out[id] = info } }
+    for id in DiyanetPackID.allCases {
+      if let info = fromCatalog[id.rawValue] ?? file[id.rawValue] { out[id] = info }
+    }
     return out
-  }()
+  }
 }
 
 // MARK: - Ses yolu çözümü
@@ -135,17 +141,19 @@ final class DiyanetPackStore {
 
   private(set) var states: [DiyanetPackID: State] = [:]
   let root: URL
-  let packs: [DiyanetPackID: DiyanetPackInfo]
+  @ObservationIgnored private let injectedPacks: [DiyanetPackID: DiyanetPackInfo]?
+  /// Güncel paket bilgisi (katalog yenilenince sonraki okumada yeni değer).
+  var packs: [DiyanetPackID: DiyanetPackInfo] { injectedPacks ?? DiyanetPackCatalog.packs }
   @ObservationIgnored private let fetcher: ReciteModelFetching
   @ObservationIgnored private let debugDir: String?
   @ObservationIgnored private var tasks: [DiyanetPackID: Task<Void, Never>] = [:]
 
   init(
-    root: URL = DiyanetSound.defaultRoot, packs: [DiyanetPackID: DiyanetPackInfo] = DiyanetPackCatalog.packs,
+    root: URL = DiyanetSound.defaultRoot, packs: [DiyanetPackID: DiyanetPackInfo]? = nil,
     fetcher: ReciteModelFetching = URLSessionReciteFetcher(), debugDir: String? = DebugLaunch.diyanetDir
   ) {
     self.root = root
-    self.packs = packs
+    self.injectedPacks = packs
     self.fetcher = fetcher
     self.debugDir = debugDir
     for id in DiyanetPackID.allCases { states[id] = .missing }

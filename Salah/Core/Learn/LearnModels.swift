@@ -153,15 +153,17 @@ enum LearnCatalog {
 
   static func decode<T: Decodable>(_ type: T.Type, from data: Data) -> T? { try? JSONDecoder().decode(type, from: data) }
 
-  static func load<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
-    guard let url = Bundle.main.url(forResource: name, withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
+  static func load<T: Decodable>(_ type: T.Type, _ name: String, bundle: Bundle = .main) -> T? {
+    guard let url = bundle.url(forResource: name, withExtension: "json"), let data = try? Data(contentsOf: url) else { return nil }
     return decode(type, from: data)
   }
 
-  static let tajweed: LearnTajweedData? = load(LearnTajweedData.self, "learn-tajweed")
-  static let words: LearnWordsData? = load(LearnWordsData.self, "learn-words")
+  // İçerik dosyaları `LearnCatalogStore` içinden okunur: önbellekteki geçerli (sha256 doğrulanmış) dosya, yoksa paket.
+  static var diyanet: DiyanetData? { LearnCatalogStore.shared.content.diyanet }
+  static var tajweed: LearnTajweedData? { LearnCatalogStore.shared.content.tajweed }
+  static var words: LearnWordsData? { LearnCatalogStore.shared.content.words }
   /// Veri dosyasındaki kaynaklar ve okuyuş tanımanın kullandığı yazılım/model (Faz 3).
-  static let attributions: [LearnAttribution] = (load([LearnAttribution].self, "learn-attributions") ?? []) + reciteAttributions
+  static var attributions: [LearnAttribution] { LearnCatalogStore.shared.content.attributions + reciteAttributions }
 
   static let reciteAttributions: [LearnAttribution] = [
     LearnAttribution(

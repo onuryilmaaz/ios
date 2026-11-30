@@ -76,10 +76,6 @@ struct DiyanetData: Decodable, Sendable {
   var parts: [Part]
 }
 
-extension LearnCatalog {
-  static let diyanet: DiyanetData? = load(DiyanetData.self, "diyanet-elifba")
-}
-
 // MARK: - Görseller (Resources/diyanet-img, pakete gömülü)
 
 /// Diyanet Elifbâ PNG görselleri: ders başlık işaretleri (`baslik/`), şedde şemaları (`ders/eb/12/`), med işaretleri
@@ -153,49 +149,44 @@ struct DiyanetChapterEntry: Identifiable, Sendable {
   var part: DiyanetData.Part
   var chapter: DiyanetData.Chapter
   var lessons: [DiyanetLessonRef]
+  /// Katalogdaki ünite kimliği (`elifba:<chapter>`); yol ünitesinin kimliği.
+  var unitID: String?
   var id: String { chapter.key }
 }
 
 /// Okumayı öğren ve Tecvid'in ders listesi. Kilit sırası bu düz sıradır.
 ///
-/// - Okumayı öğren: `on-soz-giris` + `elifba` + `ekler/son-soz` (sesi Okuma paketinde).
-/// - Tecvid: `tecvid` (son ders grubu Uygulama hariç) + `ekler/mushaflarda-yer-alan-isaretler` + Uygulama grubu.
+/// Sıra ve ünite listesi katalogdan gelir (`LearnCatalogData`, kaynak türü `diyanet`: `<part>/<chapter>`); bugünkü düzen
+/// (Okumayı öğren: `on-soz-giris` + `elifba` + `ekler/son-soz`; Tecvid: `tecvid` + `ekler/mushaflarda-yer-alan-isaretler` +
+/// `uygulama`) gömülü `learn-catalog.json` içindedir. Sesi Okuma/Tecvid paketinde.
 enum LearnDiyanetPlan {
   static let packBySection: [LearnSection: DiyanetPackID] = [.elifba: .okuma, .tajweed: .tecvid]
 
-  static func chapters(_ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet) -> [DiyanetChapterEntry] {
-    guard let data else { return [] }
-    func part(_ key: String) -> DiyanetData.Part? { data.parts.first { $0.key == key } }
-    func entries(_ part: DiyanetData.Part?, where keep: (DiyanetData.Chapter) -> Bool = { _ in true }) -> [DiyanetChapterEntry] {
-      guard let part else { return [] }
-      return part.chapters.sorted { ($0.order ?? 0) < ($1.order ?? 0) }.filter(keep).map { chapter in
-        DiyanetChapterEntry(
-          part: part, chapter: chapter,
-          lessons: chapter.lessons.sorted { ($0.order ?? 0) < ($1.order ?? 0) }.map { DiyanetLessonRef(part: part.key, chapter: chapter, lesson: $0) })
-      }
-    }
-    switch section {
-    case .elifba:
-      return entries(part("on-soz-giris")) + entries(part("elifba")) + entries(part("ekler")) { $0.key == "son-soz" }
-    case .tajweed:
-      let tecvid = entries(part("tecvid"))
-      let practice = tecvid.filter { $0.chapter.key == "uygulama" }
-      return tecvid.filter { $0.chapter.key != "uygulama" } + entries(part("ekler")) { $0.key == "mushaflarda-yer-alan-isaretler" } + practice
-    case .words, .recite:
-      return []
+  static func chapters(
+    _ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog
+  ) -> [DiyanetChapterEntry] {
+    guard let data, section == .elifba || section == .tajweed else { return [] }
+    return catalog.units(section).compactMap { unit in
+      guard case .diyanet(let reference, _) = unit.source else { return nil }
+      let bits = reference.split(separator: "/", maxSplits: 1).map(String.init)
+      guard bits.count == 2, let part = data.parts.first(where: { $0.key == bits[0] }), let chapter = part.chapters.first(where: { $0.key == bits[1] }) else { return nil }
+      return DiyanetChapterEntry(
+        part: part, chapter: chapter,
+        lessons: chapter.lessons.sorted { ($0.order ?? 0) < ($1.order ?? 0) }.map { DiyanetLessonRef(part: part.key, chapter: chapter, lesson: $0) },
+        unitID: unit.id)
     }
   }
 
-  static func lessons(_ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet) -> [DiyanetLessonRef] {
-    chapters(section, data: data).flatMap(\.lessons)
+  static func lessons(_ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog) -> [DiyanetLessonRef] {
+    chapters(section, data: data, catalog: catalog).flatMap(\.lessons)
   }
 
-  static func order(_ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet) -> [String] {
-    lessons(section, data: data).map(\.id)
+  static func order(_ section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog) -> [String] {
+    lessons(section, data: data, catalog: catalog).map(\.id)
   }
 
-  static func ref(_ id: String, section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet) -> DiyanetLessonRef? {
-    lessons(section, data: data).first { $0.id == id }
+  static func ref(_ id: String, section: LearnSection, data: DiyanetData? = LearnCatalog.diyanet, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog) -> DiyanetLessonRef? {
+    lessons(section, data: data, catalog: catalog).first { $0.id == id }
   }
 
   /// Ders grubu başlığı: Okumayı öğren'de numarası yoksa "N. " eklenir (Diyanet 1-7. dersleri numarasız verir).
@@ -208,32 +199,25 @@ enum LearnDiyanetPlan {
 
 // MARK: - Tecvid eşleme tablosu
 
-/// Diyanet tecvid dersi (chapter) -> bizim renkli ayet alıştırmaları (`learn-tajweed.json` ders kimliği). Ek alıştırmalar o
-/// ders grubunun son alt dersinin sonuna eklenir. `rules` doluysa yalnız o kuralların örnek ve testleri alınır.
+/// Diyanet tecvid dersi (chapter) -> bizim renkli ayet alıştırmaları (`learn-tajweed.json` ders kimliği). Eşleme katalogdaki
+/// Tecvid ünitelerinin `tajweedLesson`/`tajweedExtras` alanlarından gelir. Ek alıştırmalar o ders grubunun son alt dersinin
+/// sonuna eklenir. `rules` doluysa yalnız o kuralların örnek ve testleri alınır.
 enum LearnDiyanetTajweedMap {
   struct Extra: Equatable, Sendable {
     var lesson: String
     var rules: Set<String>?
   }
 
-  static let table: [String: [Extra]] = [
-    "lafzatullahin-lami": [Extra(lesson: "tajweed_lafzatullah")],
-    "meddi-tabii-muttasil-munfasil": [
-      Extra(lesson: "tajweed_madd_tabii"), Extra(lesson: "tajweed_madd_types", rules: ["madd_muttasil", "madd_munfasil"]),
-    ],
-    "meddi-lazim-ariz-lin": [Extra(lesson: "tajweed_madd_types", rules: ["madd_lazim", "madd_arid"])],
-    "idgami-meal-gunne": [Extra(lesson: "tajweed_idgham", rules: ["idgham_ghunnah"])],
-    "idgami-bila-gunne": [Extra(lesson: "tajweed_idgham", rules: ["idgham_bila_ghunnah"])],
-    "iklab-ihfai-sefevviyye": [Extra(lesson: "tajweed_iqlab"), Extra(lesson: "tajweed_mim_sakin", rules: ["ikhfa_shafawi"])],
-    "ihfa-izhar": [Extra(lesson: "tajweed_ikhfa"), Extra(lesson: "tajweed_izhar")],
-    "kalkale": [Extra(lesson: "tajweed_qalqalah")],
-    "idgami-misleyn-meal-gunne": [Extra(lesson: "tajweed_ghunnah"), Extra(lesson: "tajweed_mim_sakin", rules: ["idgham_shafawi"])],
-  ]
+  static func table(in catalog: LearnCatalogData) -> [String: [Extra]] {
+    catalog.tajweedTable.mapValues { $0.map { Extra(lesson: $0.lesson, rules: $0.rules.map(Set.init)) } }
+  }
+
+  static var table: [String: [Extra]] { table(in: LearnCatalogStore.shared.catalog) }
 
   /// Ek alıştırma dersleri: yalnız `rules` süzgecindeki örnek ve testler kalır (kuralsız öğe süzgeçli derste atılır).
-  static func lessons(for chapter: String, data: LearnTajweedData) -> [LearnTajweedData.Lesson] {
+  static func lessons(for chapter: String, data: LearnTajweedData, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog) -> [LearnTajweedData.Lesson] {
     var out: [LearnTajweedData.Lesson] = []
-    for extra in table[chapter] ?? [] {
+    for extra in table(in: catalog)[chapter] ?? [] {
       guard var lesson = data.lessons.first(where: { $0.id == extra.lesson }) else { continue }
       if let keep = extra.rules {
         lesson.rules = (lesson.rules ?? []).filter { keep.contains($0) }

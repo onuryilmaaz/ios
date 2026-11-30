@@ -31,8 +31,7 @@ enum LearnWordsPlan {
     }
   }
 
-  /// Namaz suresi grupları bu sırayla öğretilir.
-  static let prayerOrder = ["fatiha", "s112", "s113", "s114", "s103", "s108", "s110", "s111", "s106", "s105", "s107", "s109", "ayat_kursi"]
+  /// Varsayılan ders boyutları (katalog `lessonSize` vermezse).
   static let prayerLessonSize = 8
   static let frequentLessonSize = LearnCatalog.frequentLessonSize
 
@@ -47,24 +46,50 @@ enum LearnWordsPlan {
     return nil
   }
 
-  static let lessons: [Lesson] = build(LearnCatalog.words)
+  /// Katalogdaki bir Kelimeler ünitesi ve dersleri.
+  struct PlanUnit: Equatable, Sendable {
+    var id: String
+    var source: LearnCatalogData.Source
+    var lessons: [Lesson]
+  }
 
-  static func build(_ data: LearnWordsData?) -> [Lesson] {
+  private static var cache: (generation: Int, units: [PlanUnit])?
+
+  /// Güncel katalog ve içerikle üniteler (etkin anlık görüntü değişene kadar önbellekli).
+  static var units: [PlanUnit] {
+    let store = LearnCatalogStore.shared
+    if let cache, cache.generation == store.generation { return cache.units }
+    let built = plan(LearnCatalog.words, catalog: store.catalog)
+    cache = (store.generation, built)
+    return built
+  }
+
+  static var lessons: [Lesson] { units.flatMap(\.lessons) }
+
+  static func build(_ data: LearnWordsData?, catalog: LearnCatalogData = LearnCatalogStore.shared.catalog) -> [Lesson] {
+    plan(data, catalog: catalog).flatMap(\.lessons)
+  }
+
+  /// Katalogun Kelimeler ünitelerinden dersleri kurar. Kelimeler lemma'ya göre tekilleştirilir: önce namaz üniteleri
+  /// (katalog sırasıyla), sonra kalan sık kelimeler sırayla `fromRank...toRank` konumlarına (tekilleştirilmiş kuyruk,
+  /// 1'den) göre ünitelere bölünür; sık kelime ders numaraları üniteler boyunca sürer.
+  static func plan(_ data: LearnWordsData?, catalog: LearnCatalogData) -> [PlanUnit] {
     guard let data else { return [] }
+    let units = catalog.units(.words)
     var taught = Set<String>()
-    var out: [Lesson] = []
+    var prayer: [String: [Lesson]] = [:]
 
-    let groups = data.prayer.sorted { (prayerOrder.firstIndex(of: $0.id) ?? Int.max) < (prayerOrder.firstIndex(of: $1.id) ?? Int.max) }
-    for group in groups {
+    for unit in units {
+      guard case .wordsPrayer(let id, let size) = unit.source, let group = data.prayer.first(where: { $0.id == id }) else { continue }
       var fresh: [Word] = []
       for word in group.words {
         guard let lemma = word.lemma, !lemma.isEmpty, taught.insert(lemma).inserted else { continue }
         fresh.append(Word(s: word.s, a: word.a, w: word.w, lemma: lemma, root: word.root))
       }
-      let parts = (fresh.count + prayerLessonSize - 1) / prayerLessonSize
-      for part in 0..<parts {
-        let slice = Array(fresh[part * prayerLessonSize..<min(fresh.count, (part + 1) * prayerLessonSize)])
-        out.append(Lesson(id: lessonID(group: group.id, part: part + 1), kind: .prayer(group: group.id, part: part + 1, parts: parts), words: slice))
+      let parts = (fresh.count + size - 1) / size
+      prayer[unit.id] = (0..<parts).map { part in
+        let slice = Array(fresh[part * size..<min(fresh.count, (part + 1) * size)])
+        return Lesson(id: lessonID(group: group.id, part: part + 1), kind: .prayer(group: group.id, part: part + 1, parts: parts), words: slice)
       }
     }
 
@@ -74,13 +99,28 @@ enum LearnWordsPlan {
       guard let first = item.examples?.first else { continue }
       queue.append(Word(s: first.s, a: first.a, w: first.w ?? 1, lemma: item.lemma, root: item.root, alternatives: Array((item.examples ?? []).dropFirst())))
     }
+
+    var out: [PlanUnit] = []
     var index = 1
-    var start = 0
-    while start < queue.count {
-      let slice = Array(queue[start..<min(queue.count, start + frequentLessonSize)])
-      out.append(Lesson(id: lessonID(frequent: index), kind: .frequent(index: index), words: slice))
-      index += 1
-      start += frequentLessonSize
+    for unit in units {
+      guard let source = unit.source else { continue }
+      switch source {
+      case .wordsPrayer:
+        if let lessons = prayer[unit.id], !lessons.isEmpty { out.append(PlanUnit(id: unit.id, source: source, lessons: lessons)) }
+      case .wordsFrequent(let from, let to, let size):
+        let low = max(1, from) - 1, high = min(queue.count, to)
+        guard low < high else { continue }
+        var lessons: [Lesson] = []
+        var start = low
+        while start < high {
+          lessons.append(Lesson(id: lessonID(frequent: index), kind: .frequent(index: index), words: Array(queue[start..<min(high, start + size)])))
+          index += 1
+          start += size
+        }
+        out.append(PlanUnit(id: unit.id, source: source, lessons: lessons))
+      default:
+        continue
+      }
     }
     return out
   }

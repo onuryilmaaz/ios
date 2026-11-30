@@ -2461,7 +2461,7 @@
     "credits": "Sources and licenses",
     "creditsIntro": "Data and content sources used in Learn the Qur'an.",
     "creditsLicense": "License: {{license}}",
-    "menuGoal": "Change goal",
+    "menuGoal": "Change daily goal",
     "menuReminder": "Reminder",
     "menuRedo": "Redo the starting question",
     "menuReset": "Reset progress",
@@ -2539,6 +2539,27 @@
       "deletePacksBody": "This frees up space; you can download them again any time.",
       "deletePacksConfirm": "Delete",
       "packsDeleted": "Sound packs deleted"
+    },
+    "locked": {
+      "title": "This section is coming soon",
+      "body": "This section isn't available yet. It will be here when it is ready."
+    },
+    "audio": {
+      "downloading": "Downloading audio {{percent}}%",
+      "download": "Audio for this lesson ({{size}})",
+      "ready": "Audio is ready",
+      "failed": "Download failed",
+      "retry": "Retry",
+      "autoWifi": "Download audio automatically on Wi-Fi",
+      "delete": "Delete audio ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} surahs ready"
+    },
+    "menu": {
+      "groupStudy": "Study",
+      "groupLook": "Look and sound",
+      "groupAbout": "About"
     }
   }
 }

@@ -2625,7 +2625,7 @@
     "credits": "Fuentes y licencias",
     "creditsIntro": "Fuentes de datos y contenido usadas en Aprender el Corán.",
     "creditsLicense": "Licencia: {{license}}",
-    "menuGoal": "Cambiar la meta",
+    "menuGoal": "Cambiar el objetivo diario",
     "menuReminder": "Recordatorio",
     "menuRedo": "Repetir la pregunta inicial",
     "menuReset": "Restablecer el progreso",
@@ -2703,6 +2703,27 @@
       "deletePacksBody": "Se libera espacio; puedes volver a descargarlos cuando quieras.",
       "deletePacksConfirm": "Eliminar",
       "packsDeleted": "Paquetes de sonido eliminados"
+    },
+    "locked": {
+      "title": "Esta sección llegará pronto",
+      "body": "Esta sección aún no está disponible. Aparecerá aquí cuando esté lista."
+    },
+    "audio": {
+      "downloading": "Descargando audio {{percent}}%",
+      "download": "Audio de esta lección ({{size}})",
+      "ready": "Audio listo",
+      "failed": "No se pudo descargar",
+      "retry": "Reintentar",
+      "autoWifi": "Descargar audio automáticamente con Wi-Fi",
+      "delete": "Eliminar audio ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} suras listas"
+    },
+    "menu": {
+      "groupStudy": "Estudio",
+      "groupLook": "Aspecto y sonido",
+      "groupAbout": "Acerca de"
     }
   }
 }

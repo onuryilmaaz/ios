@@ -1,0 +1,340 @@
+import Foundation
+import Testing
+
+@testable import Salah
+
+private func tempDirectory() -> URL {
+  let url = FileManager.default.temporaryDirectory.appendingPathComponent("learn-catalog-test-\(UUID().uuidString)", isDirectory: true)
+  try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+  return url
+}
+
+private func sha(_ data: Data) -> String {
+  let file = tempDirectory().appendingPathComponent("x")
+  try? data.write(to: file)
+  return ReciteModelStore.sha256(of: file) ?? ""
+}
+
+private func decode(_ json: String) throws -> LearnCatalogData {
+  try #require(LearnCatalog.decode(LearnCatalogData.self, from: Data(json.utf8)))
+}
+
+private let attributionsJSON = Data(#"[{"name":"Yeni Kaynak","license":"MIT","link":"https://example.com"}]"#.utf8)
+
+private struct FakeFetcher: LearnCatalogFetching {
+  var catalog: LearnCatalogData?
+  var contents: [String: Data] = [:]
+  func catalog(ifNoneMatch etag: String?) async throws -> LearnCatalogData? { catalog }
+  func content(_ key: String) async throws -> Data {
+    guard let data = contents[key] else { throw URLError(.fileDoesNotExist) }
+    return data
+  }
+}
+
+@MainActor
+struct LearnCatalogTests {
+  /// Gömülü katalog yeniden üretim betiğinin çıktısıyla aynı olmalı (içerik dosyaları değişince `sh scripts/gen-learn-catalog.sh`).
+  @Test func generateCatalog() throws {
+    let generated = try LegacyLearnPlan.makeCatalog()
+    if ProcessInfo.processInfo.environment["GEN_LEARN_CATALOG"] == "1" {
+      let data = try LegacyLearnPlan.encode(generated)
+      let out = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Salah/Resources/learn-catalog.json")
+      try data.write(to: out)
+    } else {
+      #expect(generated == LearnCatalogStore.loadBundled(), "learn-catalog.json eski: sh scripts/gen-learn-catalog.sh")
+    }
+  }
+
+  // MARK: Gömülü katalog
+
+  @Test func bundledCatalogDecodes() throws {
+    let catalog = LearnCatalogStore.loadBundled()
+    #expect(catalog.version == 1)
+    #expect(catalog.visibleCourses.map(\.id) == ["elifba", "tajweed", "words", "recite"])
+    #expect(catalog.units(.elifba).count == 16 && catalog.units(.tajweed).count == 18 && catalog.units(.words).count == 18 && catalog.units(.recite).count == 1)
+    #expect(catalog.courses.allSatisfy { $0.access == .free && $0.published && $0.units.allSatisfy { $0.access == .free && $0.published && $0.source != nil } })
+    #expect(catalog.units(.elifba).reduce(0) { $0 + $1.lessons.count } == 38 && catalog.units(.tajweed).reduce(0) { $0 + $1.lessons.count } == 53)
+    #expect(catalog.units(.words).reduce(0) { $0 + $1.lessons.count } == 50)
+    #expect(Set(catalog.content.keys) == Set(LearnContentKey.all))
+    #expect(catalog.packs.keys.sorted() == ["okuma", "tecvid"] && catalog.reciteModel?.sha256 == ReciteModel.sha256)
+    #expect(catalog.tajweedTable.count == 9)
+    // Kanonik Tecvid sırası: işaretler uygulamadan önce.
+    let ids = catalog.units(.tajweed).map(\.id)
+    let marks = try #require(ids.firstIndex(of: "tajweed:mushaflarda-yer-alan-isaretler")), practice = try #require(ids.firstIndex(of: "tajweed:uygulama"))
+    #expect(marks + 1 == practice && practice == ids.count - 1)
+  }
+
+  @Test func bundledShaMatchesBundledFiles() throws {
+    let catalog = LearnCatalogStore.loadBundled()
+    for key in LearnContentKey.all {
+      let url = try #require(Bundle.main.url(forResource: key, withExtension: "json"))
+      let info = try #require(catalog.content[key])
+      #expect(ReciteModelStore.sha256(of: url) == info.sha256, "\(key)")
+      #expect((try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) == info.size, "\(key)")
+    }
+    for (id, info) in DiyanetPackCatalog.packs { #expect(catalog.packs[id.rawValue] == info) }
+  }
+
+  @Test func catalogRoundTripsThroughJSON() throws {
+    let catalog = LearnCatalogStore.loadBundled()
+    let data = try JSONEncoder().encode(catalog)
+    #expect(try JSONDecoder().decode(LearnCatalogData.self, from: data) == catalog)
+  }
+
+  // MARK: Hoşgörülü çözücü
+
+  @Test func unknownSourceTypeIsSkipped() throws {
+    let catalog = try decode(
+      """
+      {"version":2,"courses":[{"id":"words","order":1,"access":"free","published":true,"units":[
+        {"id":"words:a","order":2,"access":"free","published":true,"source":{"type":"words-prayer","group":"fatiha","lessonSize":8}},
+        {"id":"words:video","order":1,"access":"free","published":true,"source":{"type":"video","url":"x"}},
+        {"id":"words:nosource","order":3,"access":"free","published":true},
+        {"order":4},
+        {"id":"words:b","order":5,"source":{"type":"words-frequent","fromRank":1,"toRank":10}}
+      ]}]}
+      """)
+    #expect(catalog.units(.words).map(\.id) == ["words:a", "words:b"])
+    #expect(catalog.courses[0].units.count == 4)  // kimliksiz öğe atıldı, bilinmeyen kaynaklı ünite durur ama gösterilmez
+    if case .wordsFrequent(_, _, let size) = catalog.units(.words)[1].source { #expect(size == 10) } else { Issue.record("sık kelime kaynağı bekleniyordu") }
+  }
+
+  @Test func unpublishedIsHidden() throws {
+    let catalog = try decode(
+      """
+      {"version":1,"courses":[
+        {"id":"elifba","order":2,"published":false,"units":[{"id":"elifba:x","order":1,"source":{"type":"diyanet","chapter":"elifba/x"}}]},
+        {"id":"words","order":1,"units":[
+          {"id":"words:a","order":1,"published":false,"source":{"type":"words-prayer","group":"fatiha"}},
+          {"id":"words:b","order":2,"source":{"type":"words-prayer","group":"s112"}}]}
+      ]}
+      """)
+    #expect(catalog.visibleCourses.map(\.id) == ["words"])
+    #expect(catalog.units(.elifba).isEmpty)
+    #expect(catalog.units(.words).map(\.id) == ["words:b"])
+    #expect(LearnPath.units(.elifba, catalog: catalog).isEmpty)
+  }
+
+  @Test func tajweedSourceAcceptsSingleLessonAndExtras() throws {
+    let catalog = try decode(
+      """
+      {"version":1,"courses":[{"id":"tajweed","order":1,"units":[
+        {"id":"tajweed:a","order":1,"source":{"type":"diyanet","chapter":"tecvid/a","tajweedLesson":"tajweed_qalqalah"}},
+        {"id":"tajweed:b","order":2,"source":{"type":"diyanet","chapter":"tecvid/b","tajweedExtras":[{"lesson":"tajweed_madd_types","rules":["madd_lazim"]}]}}
+      ]}]}
+      """)
+    let table = LearnDiyanetTajweedMap.table(in: catalog)
+    #expect(table["a"] == [.init(lesson: "tajweed_qalqalah", rules: nil)])
+    #expect(table["b"] == [.init(lesson: "tajweed_madd_types", rules: ["madd_lazim"])])
+  }
+
+  // MARK: Kilit
+
+  @Test func lockedMatrix() {
+    for access in [LearnAccess.free, .premium] {
+      for enforced in [false, true] {
+        for premium in [false, true] {
+          let expected = access == .premium && enforced && !premium
+          #expect(LearnAccessRule.isLocked(access: access, enforced: enforced, isPremium: premium) == expected)
+          // Sunucu `locked` gönderirse o geçerlidir.
+          #expect(LearnAccessRule.isLocked(access: access, serverLocked: true, enforced: enforced, isPremium: premium))
+          #expect(!LearnAccessRule.isLocked(access: access, serverLocked: false, enforced: enforced, isPremium: premium))
+        }
+      }
+    }
+  }
+
+  @Test func accessCascadesFromCourseToUnitToLesson() {
+    let units = [
+      LearnCatalogData.Unit(
+        id: "words:a", order: 1, source: .wordsPrayer(group: "fatiha", lessonSize: 8),
+        lessons: [.init(id: "l1"), .init(id: "l2", access: .premium)]),
+      LearnCatalogData.Unit(id: "words:b", order: 2, access: .premium, source: .wordsPrayer(group: "s112", lessonSize: 8), lessons: [.init(id: "l3")]),
+    ]
+    let catalog = LearnCatalogData(
+      version: 1,
+      courses: [
+        LearnCatalogData.Course(id: "words", order: 1, units: units),
+        LearnCatalogData.Course(id: "recite", order: 2, access: .premium, units: []),
+      ])
+    func locked(_ course: String, _ unit: String? = nil, _ lesson: String? = nil, enforced: Bool = true, premium: Bool = false) -> Bool {
+      catalog.isLocked(course: course, unit: unit, lesson: lesson, enforced: enforced, isPremium: premium)
+    }
+    #expect(!locked("words") && !locked("words", "words:a") && !locked("words", "words:a", "l1"))
+    #expect(locked("words", "words:a", "l2") && locked("words", "words:b") && locked("words", "words:b", "l3"))
+    #expect(locked("recite") && locked("recite", "x"))
+    // Premium kapalıyken ya da kullanıcı premium iken hiçbir şey kilitli değil.
+    #expect(!locked("words", "words:b", "l3", enforced: false) && !locked("words", "words:b", "l3", premium: true) && !locked("recite", enforced: false))
+    // Bugünkü uygulama durumu (premium kapalı): gömülü katalogda hiçbir şey kilitli değil.
+    let real = LearnCatalogStore.loadBundled()
+    for section in LearnSection.allCases {
+      #expect(!real.isLocked(course: section.rawValue))
+      #expect(LearnPath.units(section).allSatisfy { !$0.isLocked && $0.nodes.allSatisfy { !$0.isLocked } })
+    }
+    #expect(!LearnCatalogStore.shared.isLocked(lesson: "w_prayer_fatiha_1", section: .words))
+  }
+
+  @Test func serverLockedWinsOverAccess() throws {
+    let catalog = try decode(
+      """
+      {"version":1,"courses":[{"id":"words","order":1,"access":"free","units":[
+        {"id":"words:a","order":1,"access":"premium","locked":false,"source":{"type":"words-prayer","group":"fatiha"},"lessons":[{"id":"l1","locked":true}]}]}]}
+      """)
+    #expect(!catalog.isLocked(course: "words", unit: "words:a", enforced: true, isPremium: false))
+    #expect(catalog.isLocked(course: "words", unit: "words:a", lesson: "l1", enforced: false, isPremium: true))
+    #expect(catalog.isLessonLocked(.words, lessonID: "l1", enforced: false, isPremium: true))
+  }
+
+  // MARK: Önbellek
+
+  @Test func cachedContentBeatsBundleAndMismatchIsRejected() throws {
+    let cache = LearnContentCache(directory: tempDirectory())
+    let key = LearnContentKey.attributions
+    #expect(LearnContentSnapshot(cache: cache).usesCache(key) == false)
+    #expect(LearnContentSnapshot(cache: cache).attributions.count == 4)  // paketteki 4 kayıt
+
+    // Özet tutmuyor: atılır, dosya yazılmaz.
+    #expect(!cache.install(key: key, data: attributionsJSON, expectedSHA: String(repeating: "0", count: 64)))
+    #expect(!FileManager.default.fileExists(atPath: cache.fileURL(key).path))
+    #expect(LearnContentSnapshot(cache: cache).attributions.count == 4)
+
+    // Özet tutuyor ama şemaya uymuyor: atılır.
+    let junk = Data("{}".utf8)
+    #expect(!cache.install(key: key, data: junk, expectedSHA: sha(junk), validate: { LearnContentKey.isValid(key, $0) }))
+
+    // Geçerli: önbellek paketten önce okunur.
+    #expect(cache.install(key: key, data: attributionsJSON, expectedSHA: sha(attributionsJSON), validate: { LearnContentKey.isValid(key, $0) }))
+    #expect(cache.cachedSHA(key) == sha(attributionsJSON))
+    let snapshot = LearnContentSnapshot(cache: cache)
+    #expect(snapshot.usesCache(key) && snapshot.attributions.map(\.name) == ["Yeni Kaynak"])
+
+    // Diskte bozulan dosya yan dosyadaki özetle tutmaz: pakete düşülür.
+    try Data("[]".utf8).write(to: cache.fileURL(key))
+    #expect(cache.validData(key) == nil)
+    #expect(LearnContentSnapshot(cache: cache).attributions.count == 4)
+  }
+
+  @Test func snapshotDoesNotChangeWhenFilesLandLater() throws {
+    let cache = LearnContentCache(directory: tempDirectory())
+    let key = LearnContentKey.attributions
+    let before = LearnContentSnapshot(cache: cache)
+    #expect(cache.install(key: key, data: attributionsJSON, expectedSHA: sha(attributionsJSON)))
+    #expect(before.attributions.count == 4)  // eski görüntü kaymaz (ders ortasında içerik değişmez)
+    #expect(LearnContentSnapshot(cache: cache).attributions.count == 1)
+  }
+
+  @Test func catalogCachePrecedenceFollowsVersion() {
+    let bundled = LearnCatalogStore.loadBundled()
+    var newer = bundled
+    newer.version = bundled.version + 1
+    var older = bundled
+    older.version = bundled.version - 1
+    #expect(LearnCatalogStore.best(cached: nil, bundled: bundled) == bundled)
+    #expect(LearnCatalogStore.best(cached: newer, bundled: bundled) == newer)
+    #expect(LearnCatalogStore.best(cached: bundled, bundled: bundled) == bundled)
+    #expect(LearnCatalogStore.best(cached: older, bundled: bundled) == bundled)
+  }
+
+  @Test func cachedCatalogLoadsAtStartup() {
+    let cache = LearnContentCache(directory: tempDirectory())
+    var fresh = LearnCatalogStore.loadBundled()
+    fresh.version = 7
+    cache.saveCatalog(fresh)
+    let store = LearnCatalogStore(cache: cache, fetcher: FakeFetcher(), isEnabled: { false })
+    #expect(store.catalog.version == 7 && store.bundled.version == 1)
+    #expect(store.catalog == fresh)
+  }
+
+  // MARK: Yenileme
+
+  @Test func refreshStagesNewContentAndAppliesOnRequest() async throws {
+    let cache = LearnContentCache(directory: tempDirectory())
+    var fresh = LearnCatalogStore.loadBundled()
+    fresh.version = 2
+    fresh.content[LearnContentKey.attributions] = .init(version: 2, sha256: sha(attributionsJSON), size: attributionsJSON.count)
+    let store = LearnCatalogStore(
+      cache: cache, fetcher: FakeFetcher(catalog: fresh, contents: [LearnContentKey.attributions: attributionsJSON]), isEnabled: { true })
+    #expect(await store.refresh())
+    #expect(store.hasPending && store.pendingRevision == 1)
+    // Ekrandaki içerik ve katalog henüz eski.
+    #expect(store.catalog.version == 1 && store.content.attributions.count == 4)
+    #expect(cache.cachedSHA(LearnContentKey.attributions) == sha(attributionsJSON))
+    store.applyPending()
+    #expect(!store.hasPending && store.generation == 1)
+    #expect(store.catalog.version == 2 && store.content.attributions.map(\.name) == ["Yeni Kaynak"])
+    // Aynı katalog tekrar gelirse yeni değişiklik yok.
+    #expect(!(await store.refresh()))
+  }
+
+  @Test func refreshDiscardsContentWhoseShaDoesNotMatch() async throws {
+    let cache = LearnContentCache(directory: tempDirectory())
+    var fresh = LearnCatalogStore.loadBundled()
+    fresh.version = 2
+    fresh.content[LearnContentKey.attributions] = .init(version: 2, sha256: String(repeating: "a", count: 64), size: attributionsJSON.count)
+    let store = LearnCatalogStore(
+      cache: cache, fetcher: FakeFetcher(catalog: fresh, contents: [LearnContentKey.attributions: attributionsJSON]), isEnabled: { true })
+    _ = await store.refresh()
+    #expect(cache.cachedSHA(LearnContentKey.attributions) == nil)
+    store.applyPending()
+    #expect(store.content.attributions.count == 4)
+  }
+
+  @Test func refreshKeepsEverythingWhenServerIsUnavailable() async {
+    let store = LearnCatalogStore(cache: LearnContentCache(directory: tempDirectory()), fetcher: FakeFetcher(catalog: nil), isEnabled: { true })
+    #expect(await store.refresh() == false)
+    #expect(!store.hasPending && store.catalog == store.bundled)
+  }
+
+  @Test func refreshIfDueNeedsServerSupport() async {
+    let store = LearnCatalogStore(cache: LearnContentCache(directory: tempDirectory()), fetcher: FakeFetcher(catalog: LearnCatalogStore.loadBundled()), isEnabled: { false })
+    await store.refreshIfDue(minInterval: 0)
+    #expect(!store.hasPending)
+  }
+
+  // MARK: Yol (katalogla kurulan = bugünkü kodla kurulan)
+
+  @Test func catalogPathEqualsLegacyPathForAllSections() throws {
+    let diyanet = try #require(LearnCatalog.diyanet), words = try #require(LearnCatalog.words)
+    for section in LearnSection.allCases {
+      let legacy = LegacyLearnPlan.units(section, diyanet: diyanet, words: words)
+      let built = LearnPath.units(section).map { unit in
+        LegacyLearnPlan.Unit(
+          id: unit.id, lessonIDs: unit.lessonIDs, nodes: unit.nodes.map { .init(id: $0.id, kind: $0.kind) }, cardPrefixes: unit.cardPrefixes, cardIDs: unit.cardIDs)
+      }
+      #expect(!legacy.isEmpty)
+      #expect(built.map(\.id) == legacy.map(\.id), "\(section)")
+      #expect(built.map(\.lessonIDs) == legacy.map(\.lessonIDs), "\(section)")
+      #expect(built == legacy, "\(section)")
+    }
+    #expect(LegacyLearnPlan.presets == ReciteTargets.presets)
+    #expect(LegacyLearnPlan.reciteSets == LearnPath.reciteSets)
+    #expect(LegacyLearnPlan.wordLessons(words) == LearnWordsPlan.lessons)
+    #expect(LegacyLearnPlan.tajweedTable.mapValues { $0.map { LearnDiyanetTajweedMap.Extra(lesson: $0.lesson, rules: $0.rules.map(Set.init)) } } == LearnDiyanetTajweedMap.table)
+    #expect(LegacyLearnPlan.chapters(.elifba, data: diyanet).flatMap(\.lessonIDs) == LearnDiyanetPlan.order(.elifba))
+    #expect(LegacyLearnPlan.chapters(.tajweed, data: diyanet).flatMap(\.lessonIDs) == LearnDiyanetPlan.order(.tajweed))
+  }
+
+  @Test func wordsPlanFollowsCatalogUnits() throws {
+    let words = try #require(LearnCatalog.words)
+    let catalog = try decode(
+      """
+      {"version":1,"courses":[{"id":"words","order":1,"units":[
+        {"id":"words:x","order":2,"source":{"type":"words-frequent","fromRank":1,"toRank":25,"lessonSize":10}},
+        {"id":"words:y","order":1,"source":{"type":"words-prayer","group":"fatiha","lessonSize":2}}]}]}
+      """)
+    let units = LearnWordsPlan.plan(words, catalog: catalog)
+    #expect(units.map(\.id) == ["words:y", "words:x"])
+    #expect(units[0].lessons.allSatisfy { $0.words.count <= 2 } && units[0].lessons.first?.id == "w_prayer_fatiha_1")
+    #expect(units[1].lessons.map(\.id) == ["w_freq_1", "w_freq_2", "w_freq_3"] && units[1].lessons.map(\.words.count) == [10, 10, 5])
+  }
+
+  @Test func recitePathFollowsCatalogPresets() throws {
+    let catalog = try decode(
+      """
+      {"version":1,"courses":[{"id":"recite","order":4,"units":[{"id":"recite:ready","order":1,"source":{"type":"recite","presets":[{"s":112,"a":1,"to":4},{"s":1,"a":1},{"s":1,"a":2}],"pick":false}}]}]}
+      """)
+    let unit = try #require(LearnPath.units(.recite, catalog: catalog).first)
+    #expect(unit.nodes.map(\.id) == ["recite:1:1:1", "recite:112:1:4"])
+    #expect(!unit.nodes.contains { $0.kind == .pick })
+  }
+}

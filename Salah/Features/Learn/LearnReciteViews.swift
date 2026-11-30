@@ -26,7 +26,7 @@ struct ReciteModelCard: View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 10.5) {
         Ionicon("cloud-download-outline", size: 21, color: tokens.learn.accent).frame(width: 42, height: 42).background(tokens.learn.accentSoft, in: .circle)
-        Text(t("learn.recite.modelTitle", ["size": ReciteModel.sizeLabel])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(t("learn.recite.modelTitle", ["size": ReciteModel.current.sizeLabel])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           .frame(maxWidth: .infinity, alignment: .leading)
       }
       Text(t("learn.recite.modelBody")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)

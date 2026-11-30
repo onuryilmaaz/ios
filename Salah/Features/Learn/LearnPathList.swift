@@ -53,6 +53,8 @@ struct LearnPathList: View {
   @Binding var selected: String?
   var top: AnyView?
   let onStart: (LearnPathNode, LearnPathUnit) -> Void
+  /// Premium kilitli ünite başlığına ya da düğüme dokunulunca.
+  var onLocked: () -> Void = {}
   /// Kaydırılacak kimlik (sıradaki düğüm ya da ünite) ve değiştikçe yeniden kaydırma anahtarı.
   var scrollTarget: String?
   var scrollKey: String = ""
@@ -91,8 +93,11 @@ struct LearnPathList: View {
     let finished = unitsDone.contains(unit.id)
     let featured = unit.nodes.contains { node in state(node, unit) == .current }
     let subtitle = total > 0 ? t("learn.lessonsProgress", ["done": done, "total": total]) : ""
-    return LearnPathUnitHeader(title: unit.title, subtitle: subtitle, done: finished, featured: featured)
-      .onTapGesture { selected = nil }
+    return LearnPathUnitHeader(title: unit.title, subtitle: subtitle, done: finished, featured: featured, locked: unit.isLocked)
+      .onTapGesture {
+        selected = nil
+        if unit.isLocked { onLocked() }
+      }
   }
 
   // MARK: Düğüm satırı
@@ -111,7 +116,8 @@ struct LearnPathList: View {
   }
 
   private func row(_ unit: LearnPathUnit, _ index: Int, _ node: LearnPathNode) -> some View {
-    let st = state(node, unit)
+    let premiumLocked = node.isLocked || unit.isLocked
+    let st: LearnNodeState = premiumLocked ? .locked : state(node, unit)
     let isSelected = selected == node.id
     let hasNext = index + 1 < unit.nodes.count
     let filled: Bool
@@ -126,6 +132,7 @@ struct LearnPathList: View {
       }
       LearnNodeButton(icon: node.icon, state: st, label: label) {
         Haptics.impact(.light)
+        if premiumLocked { onLocked(); return }
         withAnimation(.easeOut(duration: 0.2)) { selected = isSelected ? nil : node.id }
       }
       .overlay(alignment: .top) {
@@ -139,6 +146,7 @@ struct LearnPathList: View {
         }
       }
       .offset(x: offset(index))
+      .opacity(premiumLocked ? 0.55 : 1)
     }
     .environment(\.layoutDirection, .leftToRight)
     .frame(maxWidth: .infinity).frame(height: Self.rowHeight)

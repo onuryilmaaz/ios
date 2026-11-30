@@ -64,6 +64,11 @@ private func smallData(tiles: [String]) throws -> DiyanetData {
   return try #require(LearnCatalog.decode(DiyanetData.self, from: Data(json.utf8)))
 }
 
+/// `smallData` için katalog: tek Okumayı öğren ünitesi (`elifba/c`).
+private let smallCatalog = LearnCatalogData(
+  version: 1,
+  courses: [LearnCatalogData.Course(id: "elifba", order: 1, units: [LearnCatalogData.Unit(id: "elifba:c", order: 1, source: .diyanet(chapter: "elifba/c", tajweed: []))])])
+
 // MARK: - Veri ve plan
 
 struct LearnDiyanetDataTests {
@@ -371,16 +376,16 @@ struct LearnDiyanetBuilderTests {
   @Test func exerciseNeedsAtLeastFourDistinctSoundedTiles() throws {
     // Ses yok: alıştırma yok.
     let silent = try smallData(tiles: ["ا", "ب", "ت", "ث", "ج"].map { tile($0, sound: nil) })
-    let silentRef = try #require(LearnDiyanetPlan.lessons(.elifba, data: silent).first)
+    let silentRef = try #require(LearnDiyanetPlan.lessons(.elifba, data: silent, catalog: smallCatalog).first)
     #expect(LearnDiyanetBuilder.exercise(silentRef).isEmpty)
     // 3 sesli karo: yalnız kaydet-karşılaştır.
     let few = try smallData(tiles: ["ا", "ب", "ت"].map { tile($0) })
-    let fewSteps = LearnDiyanetBuilder.exercise(try #require(LearnDiyanetPlan.lessons(.elifba, data: few).first))
+    let fewSteps = LearnDiyanetBuilder.exercise(try #require(LearnDiyanetPlan.lessons(.elifba, data: few, catalog: smallCatalog).first))
     #expect(fewSteps.count == 1)
     if case .listenRepeat = fewSteps[0] {} else { Issue.record("kaydet-karşılaştır bekleniyordu") }
     // Aynı yazı iki kez sayılmaz; başlık ve sessiz karolar havuza girmez.
     let mixed = try smallData(tiles: [tile("ا"), tile("ا"), tile("ب", header: true), tile("ت", sound: nil), tile("ث"), tile("ج"), tile("ح")])
-    #expect(LearnDiyanetBuilder.candidates(try #require(LearnDiyanetPlan.lessons(.elifba, data: mixed).first)).map(\.arabic) == ["ا", "ث", "ج", "ح"])
+    #expect(LearnDiyanetBuilder.candidates(try #require(LearnDiyanetPlan.lessons(.elifba, data: mixed, catalog: smallCatalog).first)).map(\.arabic) == ["ا", "ث", "ج", "ح"])
   }
 
   @Test func everyRealLessonHasFourToEightQuestionsWithFourDistinctOptions() throws {

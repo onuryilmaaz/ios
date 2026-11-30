@@ -98,8 +98,10 @@ struct LearnLessonLoaderView: View {
   let lessonID: String
   /// Alıştırma kipi (ünite tekrarı): ilerleme ve tekrar destesine yazılmaz.
   var practice = false
+  @Environment(\.dismiss) private var dismiss
   @State private var lesson: LearnLesson?
   @State private var failed = false
+  @State private var lockedOpen = false
 
   var body: some View {
     Group {
@@ -122,11 +124,14 @@ struct LearnLessonLoaderView: View {
     }
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
+    .sheet(isPresented: $lockedOpen, onDismiss: { dismiss() }) { LearnLockedSheet().environment(\.tokens, tokens) }
     .task { if lesson == nil { await load() } }
   }
 
   private func load() async {
     failed = false
+    // Premium kilidi (katalog erişimi): kilitli ders yüklenmez, "yakında" sayfası açılır ve kapanınca geri dönülür.
+    guard !LearnCatalogStore.shared.isLocked(lesson: lessonID, section: section) else { lockedOpen = true; return }
     guard let provider = LearnProviders.shared.provider(for: section), var built = await provider.lesson(id: lessonID) else {
       failed = true
       return

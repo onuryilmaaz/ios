@@ -51,12 +51,13 @@ struct ReciteResult: Equatable, Sendable {
 
 /// Seçilebilir ayet listesi ve son çalışılanlar.
 enum ReciteTargets {
-  /// Hazır liste: Fâtiha 1-7 (ayet ayet), İhlâs, Felak, Nâs, Kevser, Asr (sure bütün), Âyetü'l-Kürsî.
-  static let presets: [TopicRef] =
-    (1...7).map { TopicRef(s: 1, a: $0) } + [
-      TopicRef(s: 112, a: 1, to: 4), TopicRef(s: 113, a: 1, to: 5), TopicRef(s: 114, a: 1, to: 6), TopicRef(s: 108, a: 1, to: 3),
-      TopicRef(s: 103, a: 1, to: 3), TopicRef(s: 2, a: 255),
-    ]
+  /// Hazır liste (katalogdaki `recite` ünitesi): bugün Fâtiha 1-7 (ayet ayet), İhlâs, Felak, Nâs, Kevser, Asr (sure bütün), Âyetü'l-Kürsî.
+  static var presets: [TopicRef] {
+    for unit in LearnCatalogStore.shared.catalog.units(.recite) {
+      if case .recite(let list, _) = unit.source { return list.map(\.topic) }
+    }
+    return []
+  }
 
   private static let recentKey = "@salah_learn_recite_recent"
   private static let recentLimit = 6

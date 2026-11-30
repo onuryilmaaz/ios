@@ -2625,7 +2625,7 @@
     "credits": "Fonti e licenze",
     "creditsIntro": "Fonti dei dati e dei contenuti usate in Impara il Corano.",
     "creditsLicense": "Licenza: {{license}}",
-    "menuGoal": "Cambia obiettivo",
+    "menuGoal": "Cambia l'obiettivo giornaliero",
     "menuReminder": "Promemoria",
     "menuRedo": "Rifai la domanda iniziale",
     "menuReset": "Azzera i progressi",
@@ -2703,6 +2703,27 @@
       "deletePacksBody": "Si libera spazio; puoi riscaricarli quando vuoi.",
       "deletePacksConfirm": "Elimina",
       "packsDeleted": "Pacchetti audio eliminati"
+    },
+    "locked": {
+      "title": "Questa sezione arriverà presto",
+      "body": "Questa sezione non è ancora disponibile. Comparirà qui quando sarà pronta."
+    },
+    "audio": {
+      "downloading": "Scaricamento audio {{percent}}%",
+      "download": "Audio di questa lezione ({{size}})",
+      "ready": "Audio pronto",
+      "failed": "Download non riuscito",
+      "retry": "Riprova",
+      "autoWifi": "Scarica l'audio automaticamente con il Wi-Fi",
+      "delete": "Elimina audio ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} sure pronte"
+    },
+    "menu": {
+      "groupStudy": "Studio",
+      "groupLook": "Aspetto e suono",
+      "groupAbout": "Informazioni"
     }
   }
 }

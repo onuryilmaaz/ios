@@ -20,6 +20,7 @@ struct LearnLessonView: View {
   var body: some View {
     VStack(spacing: 0) {
       topBar
+      if !session.isFinished { LearnAudioStrip(section: lesson.section) }
       if session.isFinished {
         resultView
       } else if let step = session.current {
@@ -92,12 +93,33 @@ struct LearnLessonView: View {
         Text(t(right ? "learn.correct" : "learn.wrongShowRight"))
           .font(.system(size: 15, weight: .semibold)).foregroundStyle(right ? tokens.learn.accent : tokens.danger)
       }
-      LearnButton(title: t(readOnlyEnd ? "learn.diyanet.markRead" : "learn.continue"), disabled: !session.canContinue) {
-        Haptics.impact(.medium)
-        stopAudio()
-        session.advance()
+      if readOnlyEnd {
+        markReadButton
+      } else {
+        LearnButton(title: t("learn.continue"), disabled: !session.canContinue) {
+          Haptics.impact(.medium)
+          stopAudio()
+          session.advance()
+        }
       }
     }.padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 7)
+  }
+
+  /// "Okundu": tam yuvarlak, altın zemin, koyu yazı, solunda küçük yıldız.
+  private var markReadButton: some View {
+    let look = tokens.learn
+    return Button {
+      Haptics.impact(.medium)
+      stopAudio()
+      session.advance()
+    } label: {
+      HStack(spacing: 8) {
+        LearnStar().fill(look.hero).frame(width: 12, height: 12)
+        Text(t("learn.diyanet.markRead")).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.hero)
+      }
+      .frame(maxWidth: .infinity, minHeight: 52).background(look.goldLight, in: .capsule)
+      .opacity(session.canContinue ? 1 : 0.5)
+    }.buttonStyle(PressableStyle(pressedOpacity: 0.8)).disabled(!session.canContinue)
   }
 
   /// Soru içermeyen (yalnız okunan) Diyanet alt dersinin son adımı: "Devam" yerine "Okundu".
@@ -120,7 +142,7 @@ struct LearnLessonView: View {
     case .choice(let choice): choiceCard(choice)
     case .tapInVerse(let tap): LearnTapInVerseCard(step: tap, session: session).id(tap.id + "#\(session.index)")
     case .listenRepeat(let repeatStep): LearnListenRepeatCard(step: repeatStep).id(repeatStep.id)
-    case .tileBoard(let board): LearnTileBoardCard(step: board).id(board.id)
+    case .tileBoard(let board): LearnTileBoardCard(step: board, section: lesson.section, lessonTitle: lesson.title).id(board.id)
     case .recite: EmptyView()
     }
   }

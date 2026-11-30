@@ -130,6 +130,7 @@ struct LearnLessonResultView: View {
         VStack(spacing: 14) {
           VStack(spacing: 10.5) {
             LearnScoreRing(ratio: result.ratio, icon: result.passed ? "checkmark" : "refresh-outline")
+              .background { if result.passed { LearnLottie(name: "learn_lesson_done", onDark: true).frame(width: 190, height: 190) } }
             Text(t(result.passed ? "learn.resultPassed" : "learn.resultRetry")).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
               .multilineTextAlignment(.center)
             if !result.passed {
@@ -214,6 +215,7 @@ struct LearnUnitMedalView: View {
             .environment(\.layoutDirection, .rightToLeft)
         }
         .scaleEffect(shown || reduceMotion ? 1 : 0.5).opacity(shown || reduceMotion ? 1 : 0)
+        .background { LearnLottie(name: "learn_unit_done", onDark: true).frame(width: 320, height: 320) }
         .accessibilityHidden(true)
         Text(t("learn.path.unitDone")).font(.system(size: 24, weight: .heavy)).foregroundStyle(look.heroInk).padding(.top, 56)
         Text(learnDirectional(title)).font(.system(size: 15)).foregroundStyle(look.goldLight).multilineTextAlignment(.center).padding(.top, 8).padding(.horizontal, 32)

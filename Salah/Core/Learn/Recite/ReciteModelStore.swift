@@ -9,6 +9,22 @@ nonisolated enum ReciteModel {
   static let sizeBytes: Int64 = 55_295_433
   static let sha256 = "1eb6255686651cb496e7ef52bc15c4f4f3fe197af6eea40eeb60e9f212a96950"
   static let sizeLabel = "55 MB"
+
+  /// Katalogdaki (`reciteModel`) güncel model bilgisi; katalogda yoksa yukarıdaki sabitler.
+  struct Info: Equatable {
+    var url: URL
+    var sizeBytes: Int64
+    var sha256: String
+
+    var sizeLabel: String { "\(max(1, Int((Double(sizeBytes) / 1_000_000).rounded()))) MB" }
+  }
+
+  @MainActor static var current: Info {
+    if let info = LearnCatalogStore.shared.catalog.reciteModel, let url = URL(string: info.url), info.sha256.count == 64 {
+      return Info(url: url, sizeBytes: info.size, sha256: info.sha256)
+    }
+    return Info(url: url, sizeBytes: sizeBytes, sha256: sha256)
+  }
 }
 
 /// Model dosyasını getirir. Üretimde URLSession; testte sahte.
@@ -73,17 +89,17 @@ final class ReciteModelStore {
   private(set) var state: State = .missing
   let directory: URL
   @ObservationIgnored private let fetcher: ReciteModelFetching
-  @ObservationIgnored private let expectedSHA: String
+  @ObservationIgnored private let injectedSHA: String?
   @ObservationIgnored private let debugPath: String?
   @ObservationIgnored private var task: Task<Void, Never>?
 
   init(
-    directory: URL = ReciteModelStore.defaultDirectory, fetcher: ReciteModelFetching = URLSessionReciteFetcher(), expectedSHA: String = ReciteModel.sha256,
+    directory: URL = ReciteModelStore.defaultDirectory, fetcher: ReciteModelFetching = URLSessionReciteFetcher(), expectedSHA: String? = nil,
     debugPath: String? = DebugLaunch.reciteModel
   ) {
     self.directory = directory
     self.fetcher = fetcher
-    self.expectedSHA = expectedSHA
+    self.injectedSHA = expectedSHA
     self.debugPath = debugPath
     refresh()
   }
@@ -112,7 +128,7 @@ final class ReciteModelStore {
     }
     if let debugPath, FileManager.default.fileExists(atPath: debugPath) { state = .ready; return }
     let size = (try? FileManager.default.attributesOfItem(atPath: storedURL.path)[.size] as? Int64) ?? nil
-    state = size == ReciteModel.sizeBytes ? .ready : .missing
+    state = size == ReciteModel.current.sizeBytes ? .ready : .missing
   }
 
   func download() {
@@ -143,7 +159,7 @@ final class ReciteModelStore {
       return
     }
     do {
-      try await fetcher.fetch(ReciteModel.url, to: partial) { [weak self] value in
+      try await fetcher.fetch(ReciteModel.current.url, to: partial) { [weak self] value in
         Task { @MainActor in
           guard let self, case .downloading = self.state else { return }
           self.state = .downloading(value)
@@ -156,7 +172,7 @@ final class ReciteModelStore {
     }
     if Task.isCancelled { try? fm.removeItem(at: partial); state = .missing; return }
     state = .verifying
-    let expected = expectedSHA
+    let expected = injectedSHA ?? ReciteModel.current.sha256
     let digest = await Task.detached(priority: .utility) { Self.sha256(of: partial) }.value
     guard digest == expected else {
       try? fm.removeItem(at: partial)

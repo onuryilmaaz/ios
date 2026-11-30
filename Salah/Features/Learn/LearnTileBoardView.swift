@@ -140,13 +140,22 @@ func learnMarkedArabic(_ marked: String, size: Double, color: Color, accent: Col
 struct LearnTileBoardCard: View {
   @Environment(\.tokens) private var tokens
   let step: LearnTileBoardStep
+  /// Okuma sayfası etiketi için (yalnız metin adımlarında kullanılır).
+  var section: LearnSection?
+  var lessonTitle: String?
   @State private var active: String?
   @Bindable private var player = LearnAudioPlayer.shared
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 14) {
-      header
-      ForEach(step.groups) { group in groupView(group) }
+    Group {
+      if step.isReadingPage, let section {
+        LearnReadingPage(step: step, section: section, lessonTitle: lessonTitle)
+      } else {
+        VStack(alignment: .leading, spacing: 14) {
+          header
+          ForEach(step.groups) { group in groupView(group) }
+        }
+      }
     }
     .onChange(of: player.playing) { _, playing in if playing == nil { active = nil } }
     .onDisappear { active = nil }

@@ -2625,7 +2625,7 @@
     "credits": "Sumber dan lesen",
     "creditsIntro": "Sumber data dan kandungan yang digunakan dalam Belajar Al-Quran.",
     "creditsLicense": "Lesen: {{license}}",
-    "menuGoal": "Tukar sasaran",
+    "menuGoal": "Tukar sasaran harian",
     "menuReminder": "Peringatan",
     "menuRedo": "Ulang soalan permulaan",
     "menuReset": "Tetapkan semula kemajuan",
@@ -2703,6 +2703,27 @@
       "deletePacksBody": "Ruang dibebaskan; anda boleh memuat turunnya semula bila-bila masa.",
       "deletePacksConfirm": "Padam",
       "packsDeleted": "Pek bunyi dipadam"
+    },
+    "locked": {
+      "title": "Bahagian ini akan hadir tidak lama lagi",
+      "body": "Bahagian ini belum tersedia. Ia akan muncul di sini apabila sedia."
+    },
+    "audio": {
+      "downloading": "Memuat turun audio {{percent}}%",
+      "download": "Audio pelajaran ini ({{size}})",
+      "ready": "Audio sedia",
+      "failed": "Gagal dimuat turun",
+      "retry": "Cuba lagi",
+      "autoWifi": "Muat turun audio secara automatik melalui Wi-Fi",
+      "delete": "Padam audio ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} surah sedia"
+    },
+    "menu": {
+      "groupStudy": "Belajar",
+      "groupLook": "Paparan dan bunyi",
+      "groupAbout": "Tentang"
     }
   }
 }

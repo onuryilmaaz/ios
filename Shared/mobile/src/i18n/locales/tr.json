@@ -2461,7 +2461,7 @@
     "credits": "Kaynaklar ve lisanslar",
     "creditsIntro": "Kur'an Öğren'de kullanılan veri ve içerik kaynakları.",
     "creditsLicense": "Lisans: {{license}}",
-    "menuGoal": "Hedefi değiştir",
+    "menuGoal": "Günlük hedefi değiştir",
     "menuReminder": "Hatırlatma",
     "menuRedo": "Başlangıç sorusunu yeniden yap",
     "menuReset": "İlerlemeyi sıfırla",
@@ -2539,6 +2539,27 @@
       "deletePacksBody": "Yer açılır; istediğinde yeniden indirebilirsin.",
       "deletePacksConfirm": "Sil",
       "packsDeleted": "Ses paketleri silindi"
+    },
+    "locked": {
+      "title": "Bu bölüm yakında",
+      "body": "Bu bölüm şu an kullanıma açık değil. Hazır olunca burada olacak."
+    },
+    "audio": {
+      "downloading": "Sesler iniyor %{{percent}}",
+      "download": "Bu dersin sesleri ({{size}})",
+      "ready": "Sesler hazır",
+      "failed": "İndirilemedi",
+      "retry": "Tekrar",
+      "autoWifi": "Sesleri Wi-Fi'de otomatik indir",
+      "delete": "Sesleri sil ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} sure hazır"
+    },
+    "menu": {
+      "groupStudy": "Çalışma",
+      "groupLook": "Görünüm ve ses",
+      "groupAbout": "Hakkında"
     }
   }
 }

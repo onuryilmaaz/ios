@@ -27,6 +27,8 @@ struct LearnPathNode: Identifiable, Equatable, Sendable {
   var kind: Kind
   var title: String
   var icon: LearnNodeIcon
+  /// Premium kilidi (katalog erişimi): kilitliyse açılmaz. İlerleme kilidi (`LearnNodeState.locked`) ayrıdır.
+  var isLocked = false
 
   var lessonID: String? { if case .lesson(let id) = kind { id } else { nil } }
   var isReview: Bool { kind == .review }
@@ -43,6 +45,8 @@ struct LearnPathUnit: Identifiable, Equatable, Sendable {
   /// Üniteye ait tekrar kartı öneki ve tek tek kimlikleri.
   var cardPrefixes: [String] = []
   var cardIDs: Set<String> = []
+  /// Premium kilidi (katalog erişimi).
+  var isLocked = false
 
   func owns(card id: String) -> Bool { cardIDs.contains(id) || cardPrefixes.contains { id.hasPrefix($0) } }
   var hasReview: Bool { nodes.contains { $0.isReview } }
@@ -58,78 +62,83 @@ enum LearnPath {
   /// Dinlet düğümü: eşleşen kelime oranı bu eşikte biter.
   static let reciteThreshold = 0.8
 
-  /// Bölümün üniteleri. `surahName`: Kelimeler ünite adları için sure adı.
-  static func units(_ section: LearnSection, language: String = Localizer.shared.language.rawValue, surahName: (Int) -> String = { "\($0)" }) -> [LearnPathUnit] {
+  /// Bölümün üniteleri; liste, sıra ve erişim katalogdan gelir (`LearnCatalogData`). `surahName`: Kelimeler ünite adları için sure adı.
+  static func units(
+    _ section: LearnSection, language: String = Localizer.shared.language.rawValue, surahName: (Int) -> String = { "\($0)" },
+    catalog: LearnCatalogData = LearnCatalogStore.shared.catalog
+  ) -> [LearnPathUnit] {
+    func locked(_ unit: String, _ lesson: String? = nil) -> Bool { catalog.isLocked(course: section.rawValue, unit: unit, lesson: lesson) }
     switch section {
     case .elifba, .tajweed:
       let icon: LearnNodeIcon = section == .elifba ? .letter : .board
-      return LearnDiyanetPlan.chapters(section).map { entry in
+      let table = LearnDiyanetTajweedMap.table(in: catalog)
+      return LearnDiyanetPlan.chapters(section, catalog: catalog).map { entry in
+        let unitID = entry.unitID ?? "\(section.rawValue):\(entry.id)"
         let ids = entry.lessons.map(\.id)
         var nodes = entry.lessons.map { ref in
-          LearnPathNode(id: "\(section.rawValue):\(ref.id)", kind: .lesson(ref.id), title: LearnCatalog.text(ref.lesson.title, language: language) ?? ref.lesson.key, icon: icon)
+          LearnPathNode(
+            id: "\(section.rawValue):\(ref.id)", kind: .lesson(ref.id), title: LearnCatalog.text(ref.lesson.title, language: language) ?? ref.lesson.key, icon: icon,
+            isLocked: locked(unitID, ref.id))
         }
-        nodes.append(reviewNode(section, entry.id))
+        nodes.append(reviewNode(section, unitID, isLocked: locked(unitID)))
         var prefixes: [String] = []
         if section == .elifba {
           prefixes = ["\(section.cardPrefix)\(entry.chapter.key)/"]
         } else {
-          prefixes = (LearnDiyanetTajweedMap.table[entry.chapter.key] ?? []).map { "tj:\($0.lesson):" }
+          prefixes = (table[entry.chapter.key] ?? []).map { "tj:\($0.lesson):" }
         }
         return LearnPathUnit(
-          id: "\(section.rawValue):\(entry.id)", section: section, title: LearnDiyanetPlan.heading(entry, section: section, language: language),
-          lessonIDs: ids, nodes: nodes, cardPrefixes: prefixes)
+          id: unitID, section: section, title: LearnDiyanetPlan.heading(entry, section: section, language: language),
+          lessonIDs: ids, nodes: nodes, cardPrefixes: prefixes, isLocked: locked(unitID))
       }
     case .words:
-      return wordUnits(surahName: surahName)
+      return wordUnits(surahName: surahName, catalog: catalog, locked: locked)
     case .recite:
-      var nodes = reciteSets.map { set in
-        LearnPathNode(id: "recite:\(set[0].id)", kind: .verses(set), title: "", icon: .mic)
+      return catalog.units(.recite).compactMap { unit in
+        guard case .recite(let presets, let pick) = unit.source else { return nil }
+        let unitLocked = locked(unit.id)
+        var nodes = reciteSets(presets.map(\.topic)).map { set in
+          LearnPathNode(id: "recite:\(set[0].id)", kind: .verses(set), title: "", icon: .mic, isLocked: unitLocked)
+        }
+        if pick { nodes.append(LearnPathNode(id: "recite:pick", kind: .pick, title: t("learn.path.pickVerse"), icon: .mic, isLocked: unitLocked)) }
+        return LearnPathUnit(id: unit.id, section: .recite, title: t("learn.recite.presets"), lessonIDs: [], nodes: nodes, isLocked: unitLocked)
       }
-      nodes.append(LearnPathNode(id: "recite:pick", kind: .pick, title: t("learn.path.pickVerse"), icon: .mic))
-      return [LearnPathUnit(id: "recite:ready", section: .recite, title: t("learn.recite.presets"), lessonIDs: [], nodes: nodes)]
     }
   }
 
   /// Hazır ayetler düğüm kümeleri: Fâtiha 1-7 tek düğüm, diğer sureler/Âyetü'l-Kürsî birer düğüm (7 düğüm).
-  static var reciteSets: [[TopicRef]] {
-    let fatiha = ReciteTargets.presets.filter { $0.s == 1 }
-    return [fatiha] + ReciteTargets.presets.filter { $0.s != 1 }.map { [$0] }
+  static var reciteSets: [[TopicRef]] { reciteSets(ReciteTargets.presets) }
+
+  static func reciteSets(_ presets: [TopicRef]) -> [[TopicRef]] {
+    let fatiha = presets.filter { $0.s == 1 }
+    return (fatiha.isEmpty ? [] : [fatiha]) + presets.filter { $0.s != 1 }.map { [$0] }
   }
 
   /// Dinlet düğümü bitti mi: kümenin her ayeti için eşiği geçen kayıt var.
   static func reciteSetDone(_ set: [TopicRef], done: Set<String>) -> Bool { set.allSatisfy { done.contains($0.id) } }
 
-  private static func wordUnits(surahName: (Int) -> String) -> [LearnPathUnit] {
-    let lessons = LearnWordsPlan.lessons
-    var units: [LearnPathUnit] = []
-    var seen: [String] = []
-    func make(id: String, title: String, plans: [LearnWordsPlan.Lesson]) -> LearnPathUnit {
-      var nodes = plans.map { LearnPathNode(id: "words:\($0.id)", kind: .lesson($0.id), title: LearnWordsBuilder.title($0, surahName: surahName), icon: .word) }
-      nodes.append(reviewNode(.words, id))
+  private static func wordUnits(surahName: (Int) -> String, catalog: LearnCatalogData, locked: (String, String?) -> Bool) -> [LearnPathUnit] {
+    LearnWordsPlan.plan(LearnCatalog.words, catalog: catalog).map { unit in
+      var nodes = unit.lessons.map {
+        LearnPathNode(id: "words:\($0.id)", kind: .lesson($0.id), title: LearnWordsBuilder.title($0, surahName: surahName), icon: .word, isLocked: locked(unit.id, $0.id))
+      }
+      nodes.append(reviewNode(.words, unit.id, isLocked: locked(unit.id, nil)))
+      let title: String
+      switch unit.source {
+      case .wordsPrayer(let group, _):
+        title = group == "ayat_kursi" ? t("learn.ayatKursi") : LearnWordsPlan.surah(of: group).map(surahName) ?? group
+      default:
+        let indexes = unit.lessons.compactMap { lesson -> Int? in if case .frequent(let index) = lesson.kind { index } else { nil } }
+        title = t("learn.word.freqTitle", ["n": "\(indexes.first ?? 0)-\(indexes.last ?? 0)"])
+      }
       return LearnPathUnit(
-        id: "words:\(id)", section: .words, title: title, lessonIDs: plans.map(\.id), nodes: nodes,
-        cardIDs: Set(plans.flatMap { $0.words.map { $0.key.cardID } }))
+        id: unit.id, section: .words, title: title, lessonIDs: unit.lessons.map(\.id), nodes: nodes,
+        cardIDs: Set(unit.lessons.flatMap { $0.words.map { $0.key.cardID } }), isLocked: locked(unit.id, nil))
     }
-    for lesson in lessons {
-      guard case .prayer(let group, _, _) = lesson.kind, !seen.contains(group) else { continue }
-      seen.append(group)
-      let plans = lessons.filter { if case .prayer(let g, _, _) = $0.kind { g == group } else { false } }
-      let name = group == "ayat_kursi" ? t("learn.ayatKursi") : LearnWordsPlan.surah(of: group).map(surahName) ?? group
-      units.append(make(id: group, title: name, plans: plans))
-    }
-    let frequent = lessons.filter { if case .frequent = $0.kind { true } else { false } }
-    var chunk = 0
-    while chunk * frequentUnitSize < frequent.count {
-      let plans = Array(frequent[(chunk * frequentUnitSize)..<min(frequent.count, (chunk + 1) * frequentUnitSize)])
-      let from = chunk * frequentUnitSize + 1
-      units.append(make(id: "frequent\(chunk + 1)", title: t("learn.word.freqTitle", ["n": "\(from)-\(from + plans.count - 1)"]), plans: plans))
-      chunk += 1
-    }
-    return units
   }
 
-  private static func reviewNode(_ section: LearnSection, _ unitID: String) -> LearnPathNode {
-    LearnPathNode(id: "\(section.rawValue):\(unitID):review", kind: .review, title: t("learn.path.reviewNode"), icon: .review)
+  private static func reviewNode(_ section: LearnSection, _ unitID: String, isLocked: Bool = false) -> LearnPathNode {
+    LearnPathNode(id: "\(unitID):review", kind: .review, title: t("learn.path.reviewNode"), icon: .review, isLocked: isLocked)
   }
 
   /// Bölümün düğüm sayısı (ders düğümleri, tekrar düğümleri, Dinlet'te ayetler ve "Başka ayet seç").

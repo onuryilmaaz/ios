@@ -2625,7 +2625,7 @@
     "credits": "Quellen und Lizenzen",
     "creditsIntro": "Daten- und Inhaltsquellen, die in Koran lernen verwendet werden.",
     "creditsLicense": "Lizenz: {{license}}",
-    "menuGoal": "Ziel ändern",
+    "menuGoal": "Tagesziel ändern",
     "menuReminder": "Erinnerung",
     "menuRedo": "Startfrage erneut beantworten",
     "menuReset": "Fortschritt zurücksetzen",
@@ -2703,6 +2703,27 @@
       "deletePacksBody": "Es wird Speicher frei; du kannst sie jederzeit erneut herunterladen.",
       "deletePacksConfirm": "Löschen",
       "packsDeleted": "Tonpakete gelöscht"
+    },
+    "locked": {
+      "title": "Dieser Bereich kommt bald",
+      "body": "Dieser Bereich ist noch nicht verfügbar. Er erscheint hier, sobald er fertig ist."
+    },
+    "audio": {
+      "downloading": "Audio wird geladen {{percent}}%",
+      "download": "Audio für diese Lektion ({{size}})",
+      "ready": "Audio ist bereit",
+      "failed": "Download fehlgeschlagen",
+      "retry": "Erneut",
+      "autoWifi": "Audio automatisch über WLAN laden",
+      "delete": "Audio löschen ({{size}})"
+    },
+    "course": {
+      "reciteReady": "{{count}} Suren bereit"
+    },
+    "menu": {
+      "groupStudy": "Lernen",
+      "groupLook": "Darstellung und Ton",
+      "groupAbout": "Info"
     }
   }
 }

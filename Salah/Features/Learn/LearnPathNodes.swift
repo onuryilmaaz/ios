@@ -185,6 +185,8 @@ struct LearnPathUnitHeader: View {
   let subtitle: String
   let done: Bool
   let featured: Bool
+  /// Premium kilidi: kartuş soluk, sağda kilit.
+  var locked = false
 
   var body: some View {
     let look = LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark)
@@ -197,12 +199,18 @@ struct LearnPathUnitHeader: View {
           .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
         if !subtitle.isEmpty { Text(subtitle).font(.system(size: 12)).foregroundStyle(look.goldLight).tabularNumbers() }
       }
-      .padding(.horizontal, 42).padding(.trailing, done ? 28 : 0)
+      .padding(.horizontal, 42).padding(.trailing, done || locked ? 28 : 0)
       HStack {
         LearnStar().fill(look.goldLight).frame(width: 12, height: 12)
         Spacer()
         LearnStar().fill(look.goldLight).frame(width: 12, height: 12)
       }.padding(.horizontal, 14)
+      if locked {
+        HStack {
+          Spacer()
+          Ionicon("lock-closed", size: 17, color: look.goldLight).accessibilityLabel(t("learn.statusLocked"))
+        }.padding(.trailing, 40)
+      }
       if done {
         HStack {
           Spacer()
@@ -217,6 +225,7 @@ struct LearnPathUnitHeader: View {
       }
     }
     .frame(maxWidth: .infinity).frame(height: 60)
+    .opacity(locked ? 0.55 : 1)
     .accessibilityElement(children: .combine)
   }
 }
