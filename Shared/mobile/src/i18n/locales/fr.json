@@ -2341,7 +2341,8 @@
     "all": "Tout",
     "cuma": "Vendredi",
     "message": "Message",
-    "classic": "Classique"
+    "classic": "Classique",
+    "saveFailed": "Impossible d'enregistrer la carte"
   },
   "discover": {
     "title": "Découvrir",

@@ -81,6 +81,7 @@ struct GreetingEditorView: View {
   @State private var messageIndex = 0
   @State private var design: CardDesign
   @State private var sharing = false
+  @State private var saving = false
 
   private static let designs: [CardDesign] = [.orman, .kagit, .gece]
 
@@ -108,14 +109,8 @@ struct GreetingEditorView: View {
       StandardHeader(title: occasion.name) { EmptyView() }
       ScrollView {
         VStack(spacing: 14) {
-          VStack(spacing: 0) {
-            ShareCardHeader()
-            GreetingCardBody(kind: occasion.kind, dayName: dayName, dateText: dateText, message: message, design: design)
-          }
-          .padding(.horizontal, 21).padding(.top, 24.5).padding(.bottom, 21)
-          .frame(maxWidth: .infinity)
-          .background(design.background, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: design == .kagit ? 1 : 0))
+          card(message)
+            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: design == .kagit ? 1 : 0))
 
           VStack(spacing: 7) {
             SectionLabel(t("greetings.message"))
@@ -130,8 +125,10 @@ struct GreetingEditorView: View {
           }
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 14)
       }.scrollIndicators(.hidden)
-      AppButton(title: t("common.share")) { Haptics.impact(.medium); sharing = true }
-        .padding(.horizontal, 14).padding(.vertical, 10.5)
+      HStack(spacing: 10.5) {
+        AppButton(title: t("common.share"), variant: .secondary, disabled: saving) { Haptics.impact(.medium); sharing = true }
+        AppButton(title: t("wallpaper.save"), loading: saving) { Task { await save(message) } }
+      }.padding(.horizontal, 14).padding(.vertical, 10.5)
     }
     .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
     .fullScreenCover(isPresented: $sharing) {
@@ -139,6 +136,52 @@ struct GreetingEditorView: View {
         ShareCardHeader()
         GreetingCardBody(kind: occasion.kind, dayName: dayName, dateText: dateText, message: message, design: design)
       }.environment(\.tokens, tokens)
+    }
+  }
+
+  /// Önizlemede ve kaydedilen görselde aynı kart.
+  private func card(_ message: String) -> some View {
+    VStack(spacing: 0) {
+      ShareCardHeader()
+      GreetingCardBody(kind: occasion.kind, dayName: dayName, dateText: dateText, message: message, design: design)
+    }
+    .padding(.horizontal, 21).padding(.top, 24.5).padding(.bottom, 21)
+    .frame(maxWidth: .infinity)
+    .background(design.background, in: .rect(cornerRadius: 21))
+  }
+
+  /// Paylaşım görseliyle aynı genişlik ve ölçek; köşeler kart zeminiyle doldurulur.
+  private func render(_ message: String) -> UIImage? {
+    let renderer = ImageRenderer(
+      content: card(message).frame(width: WallpaperExport.screen.size.width - 40).background(design.background)
+        .environment(\.tokens, tokens)
+        .environment(\.locale, Localizer.shared.locale)
+        .environment(\.layoutDirection, Localizer.shared.layoutDirection))
+    renderer.scale = 3
+    renderer.isOpaque = true
+    return renderer.uiImage
+  }
+
+  private func save(_ message: String) async {
+    Haptics.impact(.medium)
+    guard let image = render(message) else {
+      Haptics.notify(.error)
+      AppAlert.error(t("greetings.saveFailed"))
+      return
+    }
+    saving = true
+    let result = await WallpaperExport.save(image)
+    saving = false
+    switch result {
+    case .saved:
+      Haptics.notify(.success)
+      Toast.success(t("wallpaper.saved"))
+    case .denied:
+      Haptics.notify(.error)
+      AppAlert.error(t("wallpaper.denied"), t("wallpaper.deniedHint"))
+    case .failed:
+      Haptics.notify(.error)
+      AppAlert.error(t("greetings.saveFailed"))
     }
   }
 

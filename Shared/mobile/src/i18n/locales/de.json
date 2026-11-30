@@ -2341,7 +2341,8 @@
     "all": "Alle",
     "cuma": "Freitag",
     "message": "Nachricht",
-    "classic": "Klassisch"
+    "classic": "Klassisch",
+    "saveFailed": "Die Karte konnte nicht gespeichert werden"
   },
   "discover": {
     "title": "Entdecken",

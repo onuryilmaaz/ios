@@ -2341,7 +2341,8 @@
     "all": "سب",
     "cuma": "جمعہ",
     "message": "پیغام",
-    "classic": "کلاسک"
+    "classic": "کلاسک",
+    "saveFailed": "کارڈ محفوظ نہیں ہو سکا"
   },
   "discover": {
     "title": "دریافت کریں",

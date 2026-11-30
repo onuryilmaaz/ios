@@ -2341,7 +2341,8 @@
     "all": "Todas",
     "cuma": "Viernes",
     "message": "Mensaje",
-    "classic": "Clásico"
+    "classic": "Clásico",
+    "saveFailed": "No se pudo guardar la tarjeta"
   },
   "discover": {
     "title": "Descubrir",

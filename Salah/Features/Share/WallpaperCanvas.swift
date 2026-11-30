@@ -182,11 +182,21 @@ enum WallpaperExport {
   static func save(_ image: UIImage) async -> SaveResult {
     let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
     guard status == .authorized || status == .limited else { return .denied }
+    guard let data = image.pngData() else { return .failed }
+    return await addToLibrary(data) ? .saved : .failed
+  }
+
+  /// `performChanges` bloğu Photos'un arka kuyruğunda çalışır. Varsayılan MainActor yalıtımında
+  /// kapanış ana aktöre bağlanır ve Swift 6 çalışma zamanı kuyruk denetiminde uygulamayı çökertir;
+  /// bu yüzden blok yalıtımsız bir fonksiyonda kurulur.
+  private nonisolated static func addToLibrary(_ data: Data) async -> Bool {
     do {
-      try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: image) }
-      return .saved
+      try await PHPhotoLibrary.shared().performChanges { @Sendable in
+        PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
+      }
+      return true
     } catch {
-      return .failed
+      return false
     }
   }
 }

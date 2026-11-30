@@ -2341,7 +2341,8 @@
     "all": "Tutti",
     "cuma": "Venerdì",
     "message": "Messaggio",
-    "classic": "Classico"
+    "classic": "Classico",
+    "saveFailed": "Impossibile salvare il biglietto"
   },
   "discover": {
     "title": "Scopri",

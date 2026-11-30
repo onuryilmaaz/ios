@@ -2177,7 +2177,8 @@
     "all": "Tümü",
     "cuma": "Cuma",
     "message": "Mesaj",
-    "classic": "Klasik"
+    "classic": "Klasik",
+    "saveFailed": "Kart kaydedilemedi"
   },
   "discover": {
     "title": "Keşfet",

@@ -2341,7 +2341,8 @@
     "all": "Semua",
     "cuma": "Jumaat",
     "message": "Ucapan",
-    "classic": "Klasik"
+    "classic": "Klasik",
+    "saveFailed": "Kad tidak dapat disimpan"
   },
   "discover": {
     "title": "Teroka",

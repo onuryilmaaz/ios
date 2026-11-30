@@ -2177,7 +2177,8 @@
     "all": "All",
     "cuma": "Friday",
     "message": "Message",
-    "classic": "Classic"
+    "classic": "Classic",
+    "saveFailed": "The card could not be saved"
   },
   "discover": {
     "title": "Discover",

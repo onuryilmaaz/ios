@@ -2341,7 +2341,8 @@
     "all": "Semua",
     "cuma": "Jumat",
     "message": "Pesan",
-    "classic": "Klasik"
+    "classic": "Klasik",
+    "saveFailed": "Kartu tidak dapat disimpan"
   },
   "discover": {
     "title": "Jelajahi",
