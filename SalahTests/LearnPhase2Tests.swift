@@ -83,7 +83,7 @@ struct LearnPhase2Tests {
     for (i, word) in plan.words.enumerated() {
       out[word.key] = LearnWordInfo(
         position: word.w, arabic: "كلمة\(i)", transliteration: "kelime\(i)", meaning: "anlam \(i)",
-        audio: audio ? "https://audio.qurancdn.com/wbw/\(i).mp3" : nil)
+        audio: audio ? "learnwords/\(i).mp3" : nil)
     }
     return out
   }
@@ -142,7 +142,7 @@ struct LearnPhase2Tests {
   }
 
   @Test func wordReviewCardAndRoot() {
-    let info = LearnWordInfo(position: 1, arabic: "بِسْمِ", transliteration: "bis'mi", meaning: "adıyla", audio: "https://audio.qurancdn.com/wbw/001_001_001.mp3")
+    let info = LearnWordInfo(position: 1, arabic: "بِسْمِ", transliteration: "bis'mi", meaning: "adıyla", audio: "learnwords/001_001_001.mp3")
     let card = LearnWordsBuilder.reviewCard(id: "w:1:1:1", info: info)
     #expect(card?.arabic == "بِسْمِ" && card?.answer == "adıyla" && card?.audio != nil)
     #expect(LearnWordKey(cardID: "w:1:1:1") == LearnWordKey(s: 1, a: 1, w: 1) && LearnWordKey(cardID: "tj:a:1:1") == nil)
@@ -151,7 +151,7 @@ struct LearnPhase2Tests {
 
   // MARK: Tecvid: kelime-sınıf eşlemesi
 
-  /// 2:255'ten parça (quran.com `uthmani_tajweed`): sınıf etiketi boşluğu aşıyor (`ةٌ و`).
+  /// 2:255'ten parça (`learn-tajweed-verses` ham HTML'i): sınıf etiketi boşluğu aşıyor (`ةٌ و`).
   static let html = "ٱللَّهُ ل<tajweed class=madda_obligatory>َآ</tajweed> إِلَ<tajweed class=madda_normal>ـٰ</tajweed>هَ إِلَّا هُوَ <tajweed class=ham_wasl>ٱ</tajweed>لْحَىُّ سِنَ<tajweed class=idgham_ghunnah>ةٌ و</tajweed>َلَا نَوْمٌ <span class=end>٢٥٥</span>"
 
   @Test func wordsSplitBySpaceWithClasses() {

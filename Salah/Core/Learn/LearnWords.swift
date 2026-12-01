@@ -155,18 +155,18 @@ struct LearnWordKey: Hashable, Sendable, Codable {
   }
 }
 
-/// quran.com kelime kaydı: Arapça (text_uthmani), okunuş, anlam, ses.
+/// Kelime kaydı (`learn-quran-words` içeriği): Arapça (text_uthmani), okunuş, anlam, ses.
 struct LearnWordInfo: Codable, Equatable, Sendable {
   var position: Int
   var arabic: String
   var transliteration: String?
   var meaning: String?
-  /// Tam adres (`https://audio.qurancdn.com/wbw/001_001_001.mp3`).
+  /// Kelime sesi yolu (`learnwords/001_001_001.mp3`); adres = katalog `wordAudioBase` + yol. Yoksa ses düğmesi pasif.
   var audio: String?
   /// Anlam uygulama dilinde değil İngilizce geldi (kartta "EN" etiketi).
   var meaningIsEnglish = false
 
-  var audioURL: LearnAudio? { audio.flatMap(URL.init(string:)).map(LearnAudio.remote) }
+  var audioURL: LearnAudio? { LearnWordAudio.url(audio).map(LearnAudio.remote) }
 }
 
 /// Kelime dersi adımları. Ağ yok: kelime kayıtları dışarıdan verilir.

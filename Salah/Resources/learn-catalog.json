@@ -6,13 +6,23 @@
       "version" : 1
     },
     "learn-attributions" : {
-      "sha256" : "82ec09eaf853dbd834d03f465ea7053926262d3e41c1853b59e94f2228cea4fc",
-      "size" : 1023,
+      "sha256" : "12332f9f9f74c835a8ea7bb1ce71f87d061aebcbce6bdd97db84837bbcde2888",
+      "size" : 1300,
+      "version" : 1
+    },
+    "learn-quran-words" : {
+      "sha256" : "c8577863b166c45e6627aed262796b767d269c60fe12274e550fa78ff3894dc4",
+      "size" : 1330222,
       "version" : 1
     },
     "learn-tajweed" : {
       "sha256" : "885cd9fa7433aa8695794c7d225e764a0726f4aaba42df39aeddb5be9ba01e7b",
       "size" : 88537,
+      "version" : 1
+    },
+    "learn-tajweed-verses" : {
+      "sha256" : "4b38610dcdbead2a77664b4228acf04d7eec121b75cc11cfa5404518415de756",
+      "size" : 21423,
       "version" : 1
     },
     "learn-words" : {
@@ -31,6 +41,9 @@
         {
           "access" : "free",
           "id" : "elifba:on-soz",
+          "lessonIds" : [
+            "on-soz/on-soz"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -47,6 +60,9 @@
         {
           "access" : "free",
           "id" : "elifba:giris",
+          "lessonIds" : [
+            "giris/giris"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -63,6 +79,13 @@
         {
           "access" : "free",
           "id" : "elifba:harfler",
+          "lessonIds" : [
+            "harfler/harfler",
+            "harfler/isimleri",
+            "harfler/sesleri",
+            "harfler/sekilleri",
+            "harfler/pekistirme"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -95,6 +118,10 @@
         {
           "access" : "free",
           "id" : "elifba:fetha",
+          "lessonIds" : [
+            "fetha/fetha",
+            "fetha/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -115,6 +142,11 @@
         {
           "access" : "free",
           "id" : "elifba:fethanin-uzatilmasi",
+          "lessonIds" : [
+            "fethanin-uzatilmasi/fethanin-uzatilmasi",
+            "fethanin-uzatilmasi/karsilastirma",
+            "fethanin-uzatilmasi/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -139,6 +171,11 @@
         {
           "access" : "free",
           "id" : "elifba:fetha-tenvin",
+          "lessonIds" : [
+            "fetha-tenvin/fetha-tenvin",
+            "fetha-tenvin/karsilastirma",
+            "fetha-tenvin/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -163,6 +200,10 @@
         {
           "access" : "free",
           "id" : "elifba:kesra",
+          "lessonIds" : [
+            "kesra/kesra",
+            "kesra/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -183,6 +224,11 @@
         {
           "access" : "free",
           "id" : "elifba:kesranin-uzatilmasi",
+          "lessonIds" : [
+            "kesranin-uzatilmasi/kesranin-uzatilmasi",
+            "kesranin-uzatilmasi/karsilastirma",
+            "kesranin-uzatilmasi/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -207,6 +253,11 @@
         {
           "access" : "free",
           "id" : "elifba:kesranin-tenvini",
+          "lessonIds" : [
+            "kesranin-tenvini/kesranin-tenvini",
+            "kesranin-tenvini/karsilastirma",
+            "kesranin-tenvini/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -231,6 +282,10 @@
         {
           "access" : "free",
           "id" : "elifba:damme",
+          "lessonIds" : [
+            "damme/damme",
+            "damme/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -251,6 +306,11 @@
         {
           "access" : "free",
           "id" : "elifba:dammenin-uzatilmasi",
+          "lessonIds" : [
+            "dammenin-uzatilmasi/dammenin-uzatilmasi",
+            "dammenin-uzatilmasi/karsilastirma",
+            "dammenin-uzatilmasi/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -275,6 +335,11 @@
         {
           "access" : "free",
           "id" : "elifba:dammenin-tenvini",
+          "lessonIds" : [
+            "dammenin-tenvini/dammenin-tenvini",
+            "dammenin-tenvini/karsilastirma",
+            "dammenin-tenvini/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -299,6 +364,11 @@
         {
           "access" : "free",
           "id" : "elifba:cezm",
+          "lessonIds" : [
+            "cezm/cezm",
+            "cezm/kavrama",
+            "cezm/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -323,6 +393,10 @@
         {
           "access" : "free",
           "id" : "elifba:sedde",
+          "lessonIds" : [
+            "sedde/sedde",
+            "sedde/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -343,6 +417,9 @@
         {
           "access" : "free",
           "id" : "elifba:pekistirme",
+          "lessonIds" : [
+            "pekistirme/pekistirme"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -359,6 +436,9 @@
         {
           "access" : "free",
           "id" : "elifba:son-soz",
+          "lessonIds" : [
+            "son-soz/son-soz"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -383,6 +463,11 @@
         {
           "access" : "free",
           "id" : "tajweed:zamir",
+          "lessonIds" : [
+            "zamir/uzatildigi-konumlar",
+            "zamir/uzatilmadigi-konumlar",
+            "zamir/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -407,6 +492,9 @@
         {
           "access" : "free",
           "id" : "tajweed:vakf",
+          "lessonIds" : [
+            "vakf/kurallari"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -423,6 +511,10 @@
         {
           "access" : "free",
           "id" : "tajweed:ra-harfi",
+          "lessonIds" : [
+            "ra-harfi/ra-harfi",
+            "ra-harfi/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -443,6 +535,10 @@
         {
           "access" : "free",
           "id" : "tajweed:lafzatullahin-lami",
+          "lessonIds" : [
+            "lafzatullahin-lami/lafzatullahin-lami",
+            "lafzatullahin-lami/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -464,6 +560,11 @@
         {
           "access" : "free",
           "id" : "tajweed:ihfa-izhar",
+          "lessonIds" : [
+            "ihfa-izhar/ihfa",
+            "ihfa-izhar/izhar",
+            "ihfa-izhar/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -496,6 +597,10 @@
         {
           "access" : "free",
           "id" : "tajweed:idgami-bila-gunne",
+          "lessonIds" : [
+            "idgami-bila-gunne/idgami-bila-gunne",
+            "idgami-bila-gunne/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -524,6 +629,10 @@
         {
           "access" : "free",
           "id" : "tajweed:idgami-meal-gunne",
+          "lessonIds" : [
+            "idgami-meal-gunne/idgami-meal-gunne",
+            "idgami-meal-gunne/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -552,6 +661,10 @@
         {
           "access" : "free",
           "id" : "tajweed:idgami-misleyn-meal-gunne",
+          "lessonIds" : [
+            "idgami-misleyn-meal-gunne/idgami-misleyn-meal-gunne",
+            "idgami-misleyn-meal-gunne/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -583,6 +696,11 @@
         {
           "access" : "free",
           "id" : "tajweed:iklab-ihfai-sefevviyye",
+          "lessonIds" : [
+            "iklab-ihfai-sefevviyye/iklab",
+            "iklab-ihfai-sefevviyye/ihfai-sefevviyye",
+            "iklab-ihfai-sefevviyye/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -618,6 +736,10 @@
         {
           "access" : "free",
           "id" : "tajweed:idgami-misleyn-bila-gunne",
+          "lessonIds" : [
+            "idgami-misleyn-bila-gunne/idgami-misleyn-bila-gunne",
+            "idgami-misleyn-bila-gunne/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -638,6 +760,11 @@
         {
           "access" : "free",
           "id" : "tajweed:idgami-mutekaribeyn-idgami-mütecaniseyn",
+          "lessonIds" : [
+            "idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutekaribeyn",
+            "idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutecaniseyn",
+            "idgami-mutekaribeyn-idgami-mütecaniseyn/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -662,6 +789,10 @@
         {
           "access" : "free",
           "id" : "tajweed:kalkale",
+          "lessonIds" : [
+            "kalkale/kalkale",
+            "kalkale/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -683,6 +814,12 @@
         {
           "access" : "free",
           "id" : "tajweed:meddi-tabii-muttasil-munfasil",
+          "lessonIds" : [
+            "meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil",
+            "meddi-tabii-muttasil-munfasil/meddi-tabii",
+            "meddi-tabii-muttasil-munfasil/meddi-muttasil",
+            "meddi-tabii-muttasil-munfasil/meddi-munfasil"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -723,6 +860,12 @@
         {
           "access" : "free",
           "id" : "tajweed:meddi-lazim-ariz-lin",
+          "lessonIds" : [
+            "meddi-lazim-ariz-lin/meddi-lazim",
+            "meddi-lazim-ariz-lin/meddi-ariz",
+            "meddi-lazim-ariz-lin/meddi-lin",
+            "meddi-lazim-ariz-lin/uygulama"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -760,6 +903,9 @@
         {
           "access" : "free",
           "id" : "tajweed:hurufu-mukattaa",
+          "lessonIds" : [
+            "hurufu-mukattaa/hurufu-mukattaa"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -776,6 +922,9 @@
         {
           "access" : "free",
           "id" : "tajweed:tenvinli-kelimelerden-gecis",
+          "lessonIds" : [
+            "tenvinli-kelimelerden-gecis/tenvinli-kelimelerden-gecis"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -792,6 +941,9 @@
         {
           "access" : "free",
           "id" : "tajweed:mushaflarda-yer-alan-isaretler",
+          "lessonIds" : [
+            "mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -808,6 +960,23 @@
         {
           "access" : "free",
           "id" : "tajweed:uygulama",
+          "lessonIds" : [
+            "uygulama/fatiha-suresi",
+            "uygulama/bakara-suresi",
+            "uygulama/fil-suresi",
+            "uygulama/kureys-suresi",
+            "uygulama/maun-suresi",
+            "uygulama/kevser-suresi",
+            "uygulama/kafirun-suresi",
+            "uygulama/nasr-suresi",
+            "uygulama/tebbet-suresi",
+            "uygulama/ihlas-suresi",
+            "uygulama/felak-suresi",
+            "uygulama/nas-suresi",
+            "uygulama/hasr-suresi",
+            "uygulama/ayetel-kursi",
+            "uygulama/bakara-suresi-285-286"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -888,6 +1057,11 @@
         {
           "access" : "free",
           "id" : "words:fatiha",
+          "lessonIds" : [
+            "w_prayer_fatiha_1",
+            "w_prayer_fatiha_2",
+            "w_prayer_fatiha_3"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -913,6 +1087,10 @@
         {
           "access" : "free",
           "id" : "words:s112",
+          "lessonIds" : [
+            "w_prayer_s112_1",
+            "w_prayer_s112_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -934,6 +1112,10 @@
         {
           "access" : "free",
           "id" : "words:s113",
+          "lessonIds" : [
+            "w_prayer_s113_1",
+            "w_prayer_s113_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -955,6 +1137,9 @@
         {
           "access" : "free",
           "id" : "words:s114",
+          "lessonIds" : [
+            "w_prayer_s114_1"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -972,6 +1157,10 @@
         {
           "access" : "free",
           "id" : "words:s103",
+          "lessonIds" : [
+            "w_prayer_s103_1",
+            "w_prayer_s103_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -993,6 +1182,9 @@
         {
           "access" : "free",
           "id" : "words:s108",
+          "lessonIds" : [
+            "w_prayer_s108_1"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1010,6 +1202,10 @@
         {
           "access" : "free",
           "id" : "words:s110",
+          "lessonIds" : [
+            "w_prayer_s110_1",
+            "w_prayer_s110_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1031,6 +1227,11 @@
         {
           "access" : "free",
           "id" : "words:s111",
+          "lessonIds" : [
+            "w_prayer_s111_1",
+            "w_prayer_s111_2",
+            "w_prayer_s111_3"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1056,6 +1257,10 @@
         {
           "access" : "free",
           "id" : "words:s106",
+          "lessonIds" : [
+            "w_prayer_s106_1",
+            "w_prayer_s106_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1077,6 +1282,10 @@
         {
           "access" : "free",
           "id" : "words:s105",
+          "lessonIds" : [
+            "w_prayer_s105_1",
+            "w_prayer_s105_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1098,6 +1307,10 @@
         {
           "access" : "free",
           "id" : "words:s107",
+          "lessonIds" : [
+            "w_prayer_s107_1",
+            "w_prayer_s107_2"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1119,6 +1332,9 @@
         {
           "access" : "free",
           "id" : "words:s109",
+          "lessonIds" : [
+            "w_prayer_s109_1"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1136,6 +1352,12 @@
         {
           "access" : "free",
           "id" : "words:ayat_kursi",
+          "lessonIds" : [
+            "w_prayer_ayat_kursi_1",
+            "w_prayer_ayat_kursi_2",
+            "w_prayer_ayat_kursi_3",
+            "w_prayer_ayat_kursi_4"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1165,6 +1387,13 @@
         {
           "access" : "free",
           "id" : "words:frequent1",
+          "lessonIds" : [
+            "w_freq_1",
+            "w_freq_2",
+            "w_freq_3",
+            "w_freq_4",
+            "w_freq_5"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1199,6 +1428,13 @@
         {
           "access" : "free",
           "id" : "words:frequent2",
+          "lessonIds" : [
+            "w_freq_6",
+            "w_freq_7",
+            "w_freq_8",
+            "w_freq_9",
+            "w_freq_10"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1233,6 +1469,13 @@
         {
           "access" : "free",
           "id" : "words:frequent3",
+          "lessonIds" : [
+            "w_freq_11",
+            "w_freq_12",
+            "w_freq_13",
+            "w_freq_14",
+            "w_freq_15"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1267,6 +1510,13 @@
         {
           "access" : "free",
           "id" : "words:frequent4",
+          "lessonIds" : [
+            "w_freq_16",
+            "w_freq_17",
+            "w_freq_18",
+            "w_freq_19",
+            "w_freq_20"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1301,6 +1551,11 @@
         {
           "access" : "free",
           "id" : "words:frequent5",
+          "lessonIds" : [
+            "w_freq_21",
+            "w_freq_22",
+            "w_freq_23"
+          ],
           "lessons" : [
             {
               "access" : "free",
@@ -1335,6 +1590,9 @@
         {
           "access" : "free",
           "id" : "recite:ready",
+          "lessonIds" : [
+
+          ],
           "lessons" : [
 
           ],
@@ -1435,5 +1693,6 @@
     "url" : "https://salah-app.com/models/ggml-base-ar-quran-q5_0.bin"
   },
   "updatedAt" : "2026-12-01T00:00:00Z",
-  "version" : 1
+  "version" : 2,
+  "wordAudioBase" : "https://salah-app.com/audio/"
 }

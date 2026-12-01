@@ -169,7 +169,8 @@ enum LegacyLearnPlan {
 
   // MARK: Katalog üretimi
 
-  static let catalogVersion = 1
+  static let catalogVersion = 2
+  static let wordAudioBase = "https://salah-app.com/audio/"
   static let catalogUpdatedAt = "2026-12-01T00:00:00Z"
 
   /// Bugünkü planın katalog karşılığı (`GET /learn/catalog` `data` nesnesi). Hepsi `free` ve `published`.
@@ -184,7 +185,7 @@ enum LegacyLearnPlan {
         Catalog.Unit(
           id: "\(section.rawValue):\(entry.chapter)", order: index + 1,
           source: .diyanet(chapter: "\(entry.part)/\(entry.chapter)", tajweed: section == .tajweed ? (tajweedTable[entry.chapter] ?? []) : []),
-          lessons: entry.lessonIDs.map { Catalog.LessonEntry(id: $0) })
+          lessons: entry.lessonIDs.map { Catalog.LessonEntry(id: $0) }, lessonIds: entry.lessonIDs)
       }
       return Catalog.Course(id: section.rawValue, order: order, units: units)
     }
@@ -202,11 +203,11 @@ enum LegacyLearnPlan {
         source = .wordsFrequent(fromRank: queuePosition, toRank: queuePosition + count - 1, lessonSize: frequentLessonSize)
         queuePosition += count
       }
-      wordUnits.append(Catalog.Unit(id: unit.id, order: wordUnits.count + 1, source: source, lessons: unit.lessonIDs.map { Catalog.LessonEntry(id: $0) }))
+      wordUnits.append(Catalog.Unit(id: unit.id, order: wordUnits.count + 1, source: source, lessons: unit.lessonIDs.map { Catalog.LessonEntry(id: $0) }, lessonIds: unit.lessonIDs))
     }
 
     let recite = Catalog.Unit(
-      id: "recite:ready", order: 1, source: .recite(presets: presets.map { Catalog.Preset(s: $0.s, a: $0.a, to: $0.to) }, pick: true))
+      id: "recite:ready", order: 1, source: .recite(presets: presets.map { Catalog.Preset(s: $0.s, a: $0.a, to: $0.to) }, pick: true), lessonIds: [])
 
     var content: [String: Catalog.ContentInfo] = [:]
     for key in LearnContentKey.all {
@@ -225,7 +226,8 @@ enum LegacyLearnPlan {
         Catalog.Course(id: LearnSection.recite.rawValue, order: 4, units: [recite]),
       ],
       content: content, packs: packs,
-      reciteModel: Catalog.ModelInfo(url: ReciteModel.url.absoluteString, size: ReciteModel.sizeBytes, sha256: ReciteModel.sha256))
+      reciteModel: Catalog.ModelInfo(url: ReciteModel.url.absoluteString, size: ReciteModel.sizeBytes, sha256: ReciteModel.sha256),
+      wordAudioBase: wordAudioBase)
   }
 
   static func encode(_ catalog: LearnCatalogData) throws -> Data {

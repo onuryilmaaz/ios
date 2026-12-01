@@ -50,7 +50,12 @@ final class LearnAudioPlayer {
     failed = false
     try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
     try? AVAudioSession.sharedInstance().setActive(true)
-    let item = AVPlayerItem(url: url)
+    var source = url
+    if !url.isFileURL {
+      // Kelime sesi: önbellekte varsa oradan, yoksa akıştan çal ve arkada indir.
+      if let hit = LearnWordAudio.cached(url) { source = hit } else { LearnWordAudio.prefetch(url) }
+    }
+    let item = AVPlayerItem(url: source)
     player = AVPlayer(playerItem: item)
     playing = audio
     endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
@@ -74,7 +79,7 @@ final class LearnAudioPlayer {
 struct LearnVerseWord: Equatable, Sendable {
   var segments: [TajweedSegment]
   var text: String { segments.map(\.text).joined() }
-  /// Kelimedeki tecvid sınıfları (quran.com sınıf adı).
+  /// Kelimedeki tecvid sınıfları (tecvid HTML sınıf adı).
   var classes: Set<String> { Set(segments.compactMap { $0.rule == "end" ? nil : $0.rule }) }
 }
 

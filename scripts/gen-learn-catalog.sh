@@ -8,4 +8,4 @@ cd "$(dirname "$0")/.."
 SIM="${1:-$(xcrun simctl list devices booted | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1)}"
 [ -n "$SIM" ] || { echo "Açık simülatör yok; id ver." >&2; exit 1; }
 TEST_RUNNER_GEN_LEARN_CATALOG=1 xcodebuild test -project Salah.xcodeproj -scheme Salah -destination "id=$SIM" \
-  -only-testing:SalahTests/LearnCatalogTests/generateCatalog CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= | tail -5
+  -only-testing:SalahTests/LearnCatalogTests CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= | tail -5

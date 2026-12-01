@@ -1,6 +1,6 @@
 import Foundation
 
-/// Tecvid HTML'inden (quran.com `uthmani_tajweed`, `TajweedParser` çıktısı) kelime ve sınıf eşlemesi.
+/// Tecvid HTML'inden (`learn-tajweed-verses` içeriği, `TajweedParser` çıktısı) kelime ve sınıf eşlemesi.
 enum LearnVerseWords {
   /// Boşlukla kelimelere böler; sınıf etiketi boşluğu aşsa da (ör. idgam `ةٌ و`) her karakter kendi sınıfını taşır.
   /// Ayet sonu işareti (`end`) atılır.
@@ -77,7 +77,7 @@ enum LearnTajweedBuilder {
     return name
   }
 
-  /// Hedef sınıf: öğenin kuralı varsa onun quran.com sınıfı (sınıfı yoksa nil), kuralı yoksa dersin ilk renk sınıfı.
+  /// Hedef sınıf: öğenin kuralı varsa onun renk sınıfı (tecvid HTML sınıf adı) (sınıfı yoksa nil), kuralı yoksa dersin ilk renk sınıfı.
   static func targetClass(rule: String?, lesson: LearnTajweedData.Lesson, data: LearnTajweedData) -> String? {
     if let rule { return data.rules[baseRule(rule)]?.quranComClass }
     return lesson.colorClasses?.first

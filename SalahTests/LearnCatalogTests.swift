@@ -49,7 +49,8 @@ struct LearnCatalogTests {
 
   @Test func bundledCatalogDecodes() throws {
     let catalog = LearnCatalogStore.loadBundled()
-    #expect(catalog.version == 1)
+    #expect(catalog.version == 2 && catalog.wordAudioBase == "https://salah-app.com/audio/")
+    #expect(catalog.courses.flatMap(\.units).allSatisfy { $0.lessonIds == $0.lessons.map(\.id) })
     #expect(catalog.visibleCourses.map(\.id) == ["elifba", "tajweed", "words", "recite"])
     #expect(catalog.units(.elifba).count == 16 && catalog.units(.tajweed).count == 18 && catalog.units(.words).count == 18 && catalog.units(.recite).count == 1)
     #expect(catalog.courses.allSatisfy { $0.access == .free && $0.published && $0.units.allSatisfy { $0.access == .free && $0.published && $0.source != nil } })
@@ -241,7 +242,7 @@ struct LearnCatalogTests {
     fresh.version = 7
     cache.saveCatalog(fresh)
     let store = LearnCatalogStore(cache: cache, fetcher: FakeFetcher(), isEnabled: { false })
-    #expect(store.catalog.version == 7 && store.bundled.version == 1)
+    #expect(store.catalog.version == 7 && store.bundled.version == LearnCatalogStore.loadBundled().version)
     #expect(store.catalog == fresh)
   }
 
@@ -250,18 +251,18 @@ struct LearnCatalogTests {
   @Test func refreshStagesNewContentAndAppliesOnRequest() async throws {
     let cache = LearnContentCache(directory: tempDirectory())
     var fresh = LearnCatalogStore.loadBundled()
-    fresh.version = 2
+    fresh.version = 9
     fresh.content[LearnContentKey.attributions] = .init(version: 2, sha256: sha(attributionsJSON), size: attributionsJSON.count)
     let store = LearnCatalogStore(
       cache: cache, fetcher: FakeFetcher(catalog: fresh, contents: [LearnContentKey.attributions: attributionsJSON]), isEnabled: { true })
     #expect(await store.refresh())
     #expect(store.hasPending && store.pendingRevision == 1)
     // Ekrandaki içerik ve katalog henüz eski.
-    #expect(store.catalog.version == 1 && store.content.attributions.count == 4)
+    #expect(store.catalog.version == 2 && store.content.attributions.count == 4)
     #expect(cache.cachedSHA(LearnContentKey.attributions) == sha(attributionsJSON))
     store.applyPending()
     #expect(!store.hasPending && store.generation == 1)
-    #expect(store.catalog.version == 2 && store.content.attributions.map(\.name) == ["Yeni Kaynak"])
+    #expect(store.catalog.version == 9 && store.content.attributions.map(\.name) == ["Yeni Kaynak"])
     // Aynı katalog tekrar gelirse yeni değişiklik yok.
     #expect(!(await store.refresh()))
   }
@@ -269,7 +270,7 @@ struct LearnCatalogTests {
   @Test func refreshDiscardsContentWhoseShaDoesNotMatch() async throws {
     let cache = LearnContentCache(directory: tempDirectory())
     var fresh = LearnCatalogStore.loadBundled()
-    fresh.version = 2
+    fresh.version = 9
     fresh.content[LearnContentKey.attributions] = .init(version: 2, sha256: String(repeating: "a", count: 64), size: attributionsJSON.count)
     let store = LearnCatalogStore(
       cache: cache, fetcher: FakeFetcher(catalog: fresh, contents: [LearnContentKey.attributions: attributionsJSON]), isEnabled: { true })
@@ -336,5 +337,68 @@ struct LearnCatalogTests {
     let unit = try #require(LearnPath.units(.recite, catalog: catalog).first)
     #expect(unit.nodes.map(\.id) == ["recite:1:1:1", "recite:112:1:4"])
     #expect(!unit.nodes.contains { $0.kind == .pick })
+  }
+
+  // MARK: Ayet içeriği (quran.com yerine katalog içeriği)
+
+  @Test func quranContentDecodes() throws {
+    let words = try #require(LearnCatalog.quranWords), verses = try #require(LearnCatalog.tajweedVerses)
+    #expect(words.version == 1 && words.verses.count == 850 && verses.verses.count == 99)
+    let first = try #require(words.verses["1:1"]?.first)
+    #expect(first.position == 1 && !(first.text_uthmani ?? "").isEmpty && first.audio?.hasPrefix("learnwords/") == true)
+  }
+
+  @Test func everyReferencedWordAndVerseExists() throws {
+    let words = try #require(LearnCatalog.words), quran = try #require(LearnCatalog.quranWords)
+    let tajweed = try #require(LearnCatalog.tajweed), verses = try #require(LearnCatalog.tajweedVerses)
+    func has(_ s: Int, _ a: Int, _ w: Int?) -> Bool {
+      guard let list = quran.verses["\(s):\(a)"] else { return false }
+      return w.map { position in list.contains { $0.position == position } } ?? !list.isEmpty
+    }
+    for group in words.prayer {
+      for ref in group.ayahs { #expect(has(ref.s, ref.a, nil), "prayer \(group.id) \(ref.s):\(ref.a)") }
+      for word in group.words { #expect(has(word.s, word.a, word.w), "prayer word \(word.s):\(word.a):\(word.w)") }
+    }
+    for item in words.frequent {
+      for ref in item.examples ?? [] { #expect(has(ref.s, ref.a, ref.w ?? 1), "frequent \(item.rank) \(ref.s):\(ref.a):\(ref.w ?? 1)") }
+    }
+    for lesson in tajweed.lessons {
+      for ref in (lesson.examples ?? []) + (lesson.tests ?? []) {
+        let html = verses.verses["\(ref.s):\(ref.a)"]
+        #expect(html != nil && !TajweedParser.parse(html ?? "").isEmpty, "tajweed \(lesson.id) \(ref.s):\(ref.a)")
+      }
+    }
+  }
+
+  @Test func wordInfoFollowsLanguageWithEnglishFallback() throws {
+    let data = try #require(LearnCatalog.decode(LearnQuranWordsData.self, from: Data(
+      #"{"version":1,"verses":{"1:1":[{"position":2,"text_uthmani":"b","translations":{"en":"E"},"audio":"learnwords/b.mp3"},{"position":1,"text_uthmani":"a","transliteration":"a","translations":{"en":"E","tr":"T"}}]}}"#.utf8)))
+    let tr = try #require(LearnWordSource.words(s: 1, a: 1, data: data, language: "tr"))
+    #expect(tr.map(\.position) == [1, 2] && tr[0].meaning == "T" && !tr[0].meaningIsEnglish)
+    #expect(tr[1].meaning == "E" && tr[1].meaningIsEnglish)
+    let en = try #require(LearnWordSource.words(s: 1, a: 1, data: data, language: "en"))
+    #expect(en[1].meaning == "E" && !en[1].meaningIsEnglish)
+    #expect(LearnWordSource.words(s: 9, a: 9, data: data, language: "tr") == nil)
+    #expect(tr[0].audio == nil && tr[0].audioURL == nil && tr[1].audioURL != nil)
+  }
+
+  @Test func wordAudioURLBuilding() {
+    let base = "https://salah-app.com/audio/"
+    #expect(LearnWordAudio.url("learnwords/001_001_001.mp3", base: base)?.absoluteString == "https://salah-app.com/audio/learnwords/001_001_001.mp3")
+    #expect(LearnWordAudio.url("learnwords/a.mp3", base: "https://salah-app.com/audio")?.absoluteString == "https://salah-app.com/audio/learnwords/a.mp3")
+    #expect(LearnWordAudio.url("/learnwords/a.mp3", base: base)?.absoluteString == "https://salah-app.com/audio/learnwords/a.mp3")
+    #expect(LearnWordAudio.url(nil, base: base) == nil && LearnWordAudio.url("", base: base) == nil)
+    #expect(LearnWordAudio.url("learnwords/a.mp3", base: nil) == nil && LearnWordAudio.url("../x.mp3", base: base) == nil)
+    let url = URL(string: "https://salah-app.com/audio/learnwords/a.mp3")!
+    let dir = tempDirectory()
+    #expect(LearnWordAudio.cached(url, directory: dir) == nil)
+    #expect(LearnWordAudio.cacheFile(for: url, directory: dir).lastPathComponent == "audio_learnwords_a.mp3")
+  }
+
+  @Test func tajweedSegmentsComeFromContent() throws {
+    let key = LearnTajweedBuilder.Key(s: 101, a: 11)
+    let data = try #require(LearnCatalog.decode(LearnTajweedVersesData.self, from: Data(#"{"verses":{"101:11":"نَارٌ حَامِيَةُۢ <span class=end>١١</span>"}}"#.utf8)))
+    #expect(LearnTajweedSource.segments(key, data: data) != nil)
+    #expect(LearnTajweedSource.segments(.init(s: 1, a: 1), data: data) == nil)
   }
 }

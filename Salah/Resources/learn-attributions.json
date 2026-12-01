@@ -21,6 +21,6 @@
     "name": "Quran Foundation",
     "license": "Quran.com API terms",
     "link": "https://quran.com",
-    "note": "Quran data provided by Quran Foundation. Word-by-word meanings and tajweed color classes are read from the Quran.com API."
+    "note": "Quran data provided by Quran Foundation. Word-by-word meanings and tajweed color classes are read from the Quran.com API. Word-by-word audio (audio.qurancdn.com, wbw recordings) and the word-by-word meanings, transliterations and tajweed-colored verse text used in the lessons were downloaded once from the Quran.com API and are served from our own servers; the audio is bundled in an offline pack."
   }
 ]

@@ -138,6 +138,26 @@ struct LearnWordsData: Decodable, Sendable {
   var frequent: [Frequent]
 }
 
+/// `learn-quran-words.json`: ayet (`"s:a"`) -> kelimeler. Anlam olmayan dilde `translations` alanı yoktur (istemci İngilizceye düşer).
+struct LearnQuranWordsData: Decodable, Sendable {
+  struct Word: Decodable, Sendable {
+    var position: Int
+    var text_uthmani: String?
+    var transliteration: String?
+    var translations: [String: String]?
+    /// `learnwords/001_001_001.mp3` (katalogdaki `wordAudioBase` altında); yoksa kelime sesi yok.
+    var audio: String?
+  }
+  var version: Int?
+  var verses: [String: [Word]]
+}
+
+/// `learn-tajweed-verses.json`: ayet (`"s:a"`) -> ham tecvid HTML'i (`TajweedParser` girdisi).
+struct LearnTajweedVersesData: Decodable, Sendable {
+  var version: Int?
+  var verses: [String: String]
+}
+
 struct LearnAttribution: Decodable, Sendable, Identifiable, Equatable {
   var name: String
   var license: String
@@ -162,6 +182,8 @@ enum LearnCatalog {
   static var diyanet: DiyanetData? { LearnCatalogStore.shared.content.diyanet }
   static var tajweed: LearnTajweedData? { LearnCatalogStore.shared.content.tajweed }
   static var words: LearnWordsData? { LearnCatalogStore.shared.content.words }
+  static var quranWords: LearnQuranWordsData? { LearnCatalogStore.shared.content.quranWords }
+  static var tajweedVerses: LearnTajweedVersesData? { LearnCatalogStore.shared.content.tajweedVerses }
   /// Veri dosyasındaki kaynaklar ve okuyuş tanımanın kullandığı yazılım/model (Faz 3).
   static var attributions: [LearnAttribution] { LearnCatalogStore.shared.content.attributions + reciteAttributions }
 

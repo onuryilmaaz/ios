@@ -93,6 +93,7 @@ struct LearnMenuSheet: View {
     }
     .scrollIndicators(.hidden)
     .background(look.canvas.ignoresSafeArea())
+    .environment(\.layoutDirection, Localizer.shared.layoutDirection)
     .sheet(isPresented: $settingsOpen) {
       LearnSettingsSheet().environment(\.tokens, tokens).presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
     }
@@ -269,6 +270,7 @@ struct LearnLockedSheet: View {
     .padding(.horizontal, 20).padding(.bottom, 16)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(look.canvas)
+    .environment(\.layoutDirection, Localizer.shared.layoutDirection)
     .presentationDetents([.height(330)])
     .presentationDragIndicator(.visible)
     .accessibilityElement(children: .contain)

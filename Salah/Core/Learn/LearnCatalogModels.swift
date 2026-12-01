@@ -85,15 +85,18 @@ struct LearnCatalogData: Codable, Equatable, Sendable {
     var published: Bool
     var source: Source?
     var lessons: [LessonEntry]
+    /// Salt okunur: ünitenin bugünkü ders kimlikleri, sırayla (istemci dersleri kaynaktan kurar, bu liste bilgi içindir).
+    var lessonIds: [String]?
     var locked: Bool?
 
-    init(id: String, order: Int, access: LearnAccess = .free, published: Bool = true, source: Source?, lessons: [LessonEntry] = [], locked: Bool? = nil) {
+    init(id: String, order: Int, access: LearnAccess = .free, published: Bool = true, source: Source?, lessons: [LessonEntry] = [], lessonIds: [String]? = nil, locked: Bool? = nil) {
       self.id = id
       self.order = order
       self.access = access
       self.published = published
       self.source = source
       self.lessons = lessons
+      self.lessonIds = lessonIds
       self.locked = locked
     }
 
@@ -103,6 +106,7 @@ struct LearnCatalogData: Codable, Equatable, Sendable {
       order = (try? c.decodeIfPresent(Int.self, forKey: .order)) ?? 0
       access = (try? c.decodeIfPresent(LearnAccess.self, forKey: .access)) ?? .free
       published = (try? c.decodeIfPresent(Bool.self, forKey: .published)) ?? true
+      lessonIds = try? c.decodeIfPresent([String].self, forKey: .lessonIds)
       source = try? c.decodeIfPresent(Source.self, forKey: .source)
       lessons = (try? c.decodeIfPresent(LearnLossy<LessonEntry>.self, forKey: .lessons))?.items ?? []
       locked = try? c.decodeIfPresent(Bool.self, forKey: .locked)
@@ -164,14 +168,17 @@ struct LearnCatalogData: Codable, Equatable, Sendable {
   var content: [String: ContentInfo]
   var packs: [String: DiyanetPackInfo]
   var reciteModel: ModelInfo?
+  /// Kelime seslerinin taban adresi; ses adresi = taban + kelimenin `audio` yolu. Yoksa kelime sesi kapalı.
+  var wordAudioBase: String?
 
-  init(version: Int, updatedAt: String? = nil, courses: [Course], content: [String: ContentInfo] = [:], packs: [String: DiyanetPackInfo] = [:], reciteModel: ModelInfo? = nil) {
+  init(version: Int, updatedAt: String? = nil, courses: [Course], content: [String: ContentInfo] = [:], packs: [String: DiyanetPackInfo] = [:], reciteModel: ModelInfo? = nil, wordAudioBase: String? = nil) {
     self.version = version
     self.updatedAt = updatedAt
     self.courses = courses
     self.content = content
     self.packs = packs
     self.reciteModel = reciteModel
+    self.wordAudioBase = wordAudioBase
   }
 
   init(from decoder: Decoder) throws {
@@ -182,6 +189,7 @@ struct LearnCatalogData: Codable, Equatable, Sendable {
     content = (try? c.decodeIfPresent(LearnLossyMap<ContentInfo>.self, forKey: .content))?.items ?? [:]
     packs = (try? c.decodeIfPresent(LearnLossyMap<DiyanetPackInfo>.self, forKey: .packs))?.items ?? [:]
     reciteModel = try? c.decodeIfPresent(ModelInfo.self, forKey: .reciteModel)
+    wordAudioBase = try? c.decodeIfPresent(String.self, forKey: .wordAudioBase)
   }
 
   /// Yayımlanmış kurslar, `order` sırasıyla.

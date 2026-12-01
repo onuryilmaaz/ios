@@ -10,7 +10,9 @@ enum LearnContentKey {
   static let tajweed = "learn-tajweed"
   static let words = "learn-words"
   static let attributions = "learn-attributions"
-  static let all = [diyanet, tajweed, words, attributions]
+  static let quranWords = "learn-quran-words"
+  static let tajweedVerses = "learn-tajweed-verses"
+  static let all = [diyanet, tajweed, words, attributions, quranWords, tajweedVerses]
 
   /// İndirilen dosya beklenen şemada çözülüyor mu (sha256 tutsa bile bozuk dosya önbelleğe girmesin).
   static func isValid(_ key: String, _ data: Data) -> Bool {
@@ -19,6 +21,8 @@ enum LearnContentKey {
     case tajweed: LearnCatalog.decode(LearnTajweedData.self, from: data) != nil
     case words: LearnCatalog.decode(LearnWordsData.self, from: data) != nil
     case attributions: LearnCatalog.decode([LearnAttribution].self, from: data) != nil
+    case quranWords: LearnCatalog.decode(LearnQuranWordsData.self, from: data) != nil
+    case tajweedVerses: LearnCatalog.decode(LearnTajweedVersesData.self, from: data) != nil
     default: false
     }
   }
@@ -126,6 +130,8 @@ final class LearnContentSnapshot {
   lazy var diyanet: DiyanetData? = read(DiyanetData.self, LearnContentKey.diyanet)
   lazy var tajweed: LearnTajweedData? = read(LearnTajweedData.self, LearnContentKey.tajweed)
   lazy var words: LearnWordsData? = read(LearnWordsData.self, LearnContentKey.words)
+  lazy var quranWords: LearnQuranWordsData? = read(LearnQuranWordsData.self, LearnContentKey.quranWords)
+  lazy var tajweedVerses: LearnTajweedVersesData? = read(LearnTajweedVersesData.self, LearnContentKey.tajweedVerses)
   lazy var attributions: [LearnAttribution] = read([LearnAttribution].self, LearnContentKey.attributions) ?? []
 }
 
