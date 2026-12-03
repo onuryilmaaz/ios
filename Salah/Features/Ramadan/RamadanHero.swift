@@ -396,7 +396,8 @@ struct RamadanVerseCard: View {
         }
       }
     }
-    .task(id: day) {
+    // Dil değişince meal yeni dilde yeniden yüklenir.
+    .task(id: "\(day)|\(Localizer.shared.language.rawValue)") {
       let ref = RamadanPlan.dailyVerse(day: day)
       guard let found = await QuranService.verse(surahId: ref.surah, verseNumber: ref.verse),
         let surah = await QuranService.surahs().first(where: { $0.id == ref.surah }) else { return }

@@ -85,6 +85,8 @@ struct DailyInspirationCard: View {
     }
     .onChange(of: NotificationNavigation.shared.homeRequest) { expanded = true }
     .onChange(of: NotificationStore.shared.preferences.inspirationTopics) { Task { await model.load() } }
+    // Uygulama dili değişince kart yeni dilde yüklenir (meal seçili dilde; çık-gir gerekmesin).
+    .onChange(of: Localizer.shared.language) { Task { await model.load() } }
     // Panel içeriği sonradan gelirse (ilk okuma) kart güncellenir.
     .onChange(of: AppControlStore.shared.dailyItem(for: localDateString())) { _, item in
       if item != nil, NotificationNavigation.shared.inspiration == nil, NotificationStore.shared.preferences.inspirationTopics.isEmpty { Task { await model.load() } }
