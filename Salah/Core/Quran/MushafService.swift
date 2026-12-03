@@ -95,8 +95,8 @@ enum MushafService {
   private static var memory: [String: MushafPage] = [:]
   private static var inflight: [String: Task<MushafPage, Error>] = [:]
 
-  /// Kelime meali dili: Arapça arayüzde meal gösterilmez, veri İngilizce iner.
-  static var language: String { Localizer.shared.language == .tr ? "tr" : "en" }
+  /// Kelime meali dili: uygulama dili (sunucuda yoksa İngilizce döner). Arapça arayüzde meal gösterilmez.
+  static var language: String { Localizer.shared.language.rawValue }
   static var showsMeanings: Bool { Localizer.shared.language != .ar }
 
   nonisolated static var root: URL {
@@ -146,7 +146,7 @@ enum MushafService {
 
   /// Ağdan bir sayfa (İndirilenler'deki toplu indirme de kullanır).
   nonisolated static func fetch(_ number: Int, language: String) async throws -> MushafPage {
-    let url = URL(string: "https://api.quran.com/api/v4/verses/by_page/\(number)?words=true&word_fields=text_qpc_hafs,line_number,code_v2&per_page=50&mushaf=5&fields=juz_number&language=\(language)")!
+    let url = QuranEndpoints.v4("verses/by_page/\(number)?words=true&word_fields=text_qpc_hafs,line_number,code_v2&per_page=50&mushaf=5&fields=juz_number&language=\(language)")
     var request = URLRequest(url: url)
     request.timeoutInterval = 20
     let (data, response) = try await URLSession.shared.data(for: request)

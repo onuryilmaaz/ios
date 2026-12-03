@@ -296,6 +296,6 @@ final class QuranDownloads {
   /// Metni önbellekte olan sure sayısı.
   var cachedTextCount: Int {
     _ = textProgress
-    return (1...114).filter { LocalStore.string("QURAN_SURAH_CACHE_v2_\($0)") != nil }.count
+    return (1...114).filter { LocalStore.string(QuranEndpoints.surahCacheKey($0, lang: Localizer.shared.language.rawValue)) != nil }.count
   }
 }

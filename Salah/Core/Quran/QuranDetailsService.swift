@@ -60,17 +60,17 @@ extension QuranService {
     // Yalnız Debug ekran görüntüsü (Kıssalar): izole oturumda açık quran.com verisi (gerçek metin, uydurma yok).
     if DebugLaunch.openQuranFallback, DebugLaunch.isIsolated { return await debugOpenSurah(id) }
     #endif
-    let key = "QURAN_SURAH_CACHE_v2_\(id)"
-    if let cached = LocalStore.decode([Verse].self, key), !cached.isEmpty {
-      return await localize(surahId: id, cached)
-    }
+    QuranEndpoints.dropLegacyKeys()
+    let lang = Localizer.shared.language.rawValue
+    let key = QuranEndpoints.surahCacheKey(id, lang: lang)
+    if let cached = LocalStore.decode([Verse].self, key), !cached.isEmpty { return cached }
     struct Response: Decodable {
       struct Body: Decodable { var verses: [Verse] }
       var data: Body
     }
-    guard let response = try? await APIClient.shared.get("/quran/surah/\(id)", as: Response.self), !response.data.verses.isEmpty else { return [] }
+    guard let response = try? await APIClient.shared.get(QuranEndpoints.surahPath(id, lang: lang), as: Response.self), !response.data.verses.isEmpty else { return [] }
     LocalStore.encode(response.data.verses, for: key)
-    return await localize(surahId: id, response.data.verses)
+    return response.data.verses
   }
 
   #if DEBUG
@@ -114,7 +114,7 @@ extension QuranService {
       struct Item: Decodable { var verse_key: String; var text_uthmani_tajweed: String }
       var verses: [Item]
     }
-    let url = URL(string: "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=\(id)")!
+    let url = QuranEndpoints.v4("quran/verses/uthmani_tajweed?chapter_number=\(id)")
     guard let result = try? await external(url, as: Response.self) else { return [:] }
     var map: [Int: [TajweedSegment]] = [:]
     for item in result.verses {
@@ -130,22 +130,20 @@ extension QuranService {
       return .init(authorId: author, authorName: v.translation.author?.name ?? "", text: v.translation.text, footnotes: [])
     }
     #endif
-    if let lang = AppLanguage(rawValue: author), lang != .tr {
-      let map = await chapterMeaning(surahId: surah, lang: lang)
-      return map[verse].map { .init(authorId: author, authorName: foreignMeaningSource[lang] ?? "", text: $0, footnotes: []) }
-    }
-    guard mealAuthors.contains(where: { $0.id == author }) else { return nil }
-    let key = "@salah_meal_v2_\(surah)_\(verse)_\(author)"
+    // Yabancı dilde tek meal var (sunucu `lang`a göre verir; `author` dil kodudur).
+    let lang = Localizer.shared.language.rawValue
+    if lang == "tr" { guard mealAuthors.contains(where: { $0.id == author }) else { return nil } } else if author != lang { return nil }
+    let key = QuranEndpoints.mealCacheKey(surah, verse, lang: lang, author: author)
     if let cached = LocalStore.decode(VerseTranslation.self, key) { return cached }
     struct Response: Decodable { var data: Verse? }
-    guard let response = try? await APIClient.shared.get("/quran/verse/\(surah)/\(verse)?meal=\(author)", as: Response.self), let t = response.data?.translation else { return nil }
-    let result = VerseTranslation(authorId: author, authorName: t.author?.name ?? "", text: t.text, footnotes: [])
+    guard let response = try? await APIClient.shared.get(QuranEndpoints.versePath(surah, verse, lang: lang, meal: author), as: Response.self), let t = response.data?.translation else { return nil }
+    let result = VerseTranslation(authorId: author, authorName: t.author?.name ?? (foreignMeaningSource[AppLanguage(rawValue: lang) ?? .en] ?? ""), text: t.text, footnotes: [])
     LocalStore.encode(result, for: key)
     return result
   }
 
-  /// Kelime meali dili: Türkçe arayüzde Türkçe, diğerlerinde İngilizce (quran.com kelime kelime çevirileri).
-  static var wordLanguage: String { Localizer.shared.language == .tr ? "tr" : "en" }
+  /// Kelime meali dili: uygulama dili (sunucuda o dil yoksa İngilizce döner).
+  static var wordLanguage: String { Localizer.shared.language.rawValue }
 
   static func words(surah: Int, verse: Int) async -> [VerseWord] {
     let lang = wordLanguage
@@ -164,7 +162,7 @@ extension QuranService {
       }
       var verse: Body
     }
-    let url = URL(string: "https://api.quran.com/api/v4/verses/by_key/\(surah):\(verse)?words=true&word_fields=text_uthmani,transliteration&language=\(lang)")!
+    let url = QuranEndpoints.v4("verses/by_key/\(surah):\(verse)?words=true&word_fields=text_uthmani,transliteration&language=\(lang)")
     guard let result = try? await external(url, as: Response.self) else { return [] }
     let words = result.verse.words.filter { $0.char_type_name == "word" }.map {
       VerseWord(arabic: $0.text_uthmani ?? "", transliteration: $0.transliteration?.text, meaning: $0.translation?.text)
@@ -195,7 +193,7 @@ extension QuranService {
     var result: [Int: [VerseWord]] = [:]
     var page = 1, total = 1
     repeat {
-      let url = URL(string: "https://api.quran.com/api/v4/verses/by_chapter/\(surah)?words=true&word_fields=text_qpc_hafs&per_page=50&page=\(page)&language=\(lang)")!
+      let url = QuranEndpoints.v4("verses/by_chapter/\(surah)?words=true&word_fields=text_qpc_hafs&per_page=50&page=\(page)&language=\(lang)")
       guard let response = try? await external(url, as: Response.self) else { return [:] }
       for verse in response.verses {
         result[verse.verse_number] = verse.words.filter { $0.char_type_name == "word" }.map {

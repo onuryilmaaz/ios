@@ -34,11 +34,10 @@ struct Verse: Codable, Equatable, Identifiable, Sendable {
 
 /// Kur'an verisi. RN'deki services/quran.service.ts ile aynı kaynaklar ve cache anahtarları:
 /// - Metin ve Türkçe meal kendi backend'imizden (`/quran/*`).
-/// - İngilizce anlam: Sahih International, Arapça: et-Tefsîru'l-Müyesser (quran.com).
+/// - Meal seçili dilde sunucudan gelir (`lang=<uygulama dili>`).
 enum QuranService {
   private static let surahsCacheKey = "@salah_surahs_cache_v2"
   private static var memoSurahs: [Surah]?
-  private static var meaningTasks: [String: Task<[Int: String], Never>] = [:]
 
   static let foreignMeaningSource: [AppLanguage: String] = [
     .en: "Saheeh International",
@@ -56,10 +55,6 @@ enum QuranService {
     .th: "Society of Institutes and Universities",
   ]
 
-  /// quran.com meal kimlikleri (Türkçe kendi sunucumuzdan, Arapça tefsirden).
-  static let translationId: [AppLanguage: Int] = [.en: 20, .de: 27, .fr: 31, .id: 33, .ur: 234, .ru: 45,
-    .es: 83, .it: 153, .ms: 39, .bn: 161, .hi: 122, .th: 230]
-
   static func surahs() async -> [Surah] {
     #if DEBUG
     if DebugLaunch.quran != nil { return QuranPreview.surahs }
@@ -68,7 +63,7 @@ enum QuranService {
         struct C: Decodable { let id: Int; let name_simple: String; let verses_count: Int; let name_arabic: String }
         let chapters: [C]
       }
-      if let url = URL(string: "https://api.quran.com/api/v4/chapters?language=tr"),
+      if let url = URL(string: "https://api.quran.com/api/v4/chapters?language=tr"), // yalnız DEBUG ekran görüntüsü
         let (data, _) = try? await URLSession.shared.data(from: url), let r = try? JSONDecoder().decode(R.self, from: data) {
         memoSurahs = r.chapters.map { Surah(id: $0.id, name: $0.name_simple, verse_count: $0.verses_count, page_number: nil, revelation_order: nil, revelation_place: nil, name_arabic: $0.name_arabic) }
       }
@@ -95,10 +90,11 @@ enum QuranService {
     if DebugLaunch.openQuranFallback, DebugLaunch.isIsolated { return await debugOpenVerse(surahId, verseNumber) }
     #endif
     struct Response: Decodable { let data: Verse? }
-    guard let res = try? await APIClient.shared.get("/quran/verse/\(surahId)/\(verseNumber)", as: Response.self),
+    let lang = Localizer.shared.language.rawValue
+    guard let res = try? await APIClient.shared.get(QuranEndpoints.versePath(surahId, verseNumber, lang: lang), as: Response.self),
       let verse = res.data
     else { return nil }
-    return await localize(surahId: surahId, [verse]).first ?? verse
+    return verse
   }
 
   #if DEBUG
@@ -129,80 +125,6 @@ enum QuranService {
       return nil
     }
     return (verse, surah)
-  }
-
-  /// Ayetlerin anlamını seçili dile çevirir (Türkçe'de dokunmaz). Anlam alınamazsa Türkçe meal kalır.
-  static func localize(surahId: Int, _ verses: [Verse]) async -> [Verse] {
-    let lang = Localizer.shared.language
-    guard lang != .tr, let sourceName = foreignMeaningSource[lang] else { return verses }
-    let map = await chapterMeaning(surahId: surahId, lang: lang)
-    guard !map.isEmpty else { return verses }
-    return verses.map { v in
-      guard let text = map[v.verse_number] else { return v }
-      var copy = v
-      copy.translation.text = text
-      copy.translation.author = .init(id: lang.rawValue, name: sourceName)
-      return copy
-    }
-  }
-
-  /// Bir surenin seçili dildeki ayet anlamları: ayet no → metin.
-  static func chapterMeaning(surahId: Int, lang: AppLanguage) async -> [Int: String] {
-    let key = "\(lang.rawValue)_\(surahId)"
-    if let task = meaningTasks[key] { return await task.value }
-    let task = Task { await fetchChapterMeaning(surahId: surahId, lang: lang) }
-    meaningTasks[key] = task
-    let result = await task.value
-    if result.isEmpty { meaningTasks[key] = nil }
-    return result
-  }
-
-  private static func fetchChapterMeaning(surahId: Int, lang: AppLanguage) async -> [Int: String] {
-    guard !DebugLaunch.isIsolated else { return [:] }
-    let cacheKey = "@salah_meaning_\(lang.rawValue)_\(surahId)"
-    if let cached = LocalStore.decode([String: String].self, cacheKey) {
-      return Dictionary(uniqueKeysWithValues: cached.compactMap { k, v in Int(k).map { ($0, v) } })
-    }
-
-    var map: [Int: String] = [:]
-    if let translation = translationId[lang] {
-      struct Response: Decodable {
-        struct Item: Decodable { let text: String? }
-        let translations: [Item]?
-      }
-      let url = URL(string: "https://api.quran.com/api/v4/quran/translations/\(translation)?chapter_number=\(surahId)")!
-      if let (data, _) = try? await URLSession.shared.data(from: url),
-        let res = try? JSONDecoder().decode(Response.self, from: data)
-      {
-        for (i, item) in (res.translations ?? []).enumerated() { map[i + 1] = stripHTML(item.text ?? "") }
-      }
-    } else {
-      struct Response: Decodable {
-        struct Item: Decodable {
-          let verse_key: String?
-          let text: String?
-        }
-        struct Pagination: Decodable { let next_page: Int? }
-        let tafsirs: [Item]?
-        let pagination: Pagination?
-      }
-      for page in 1..<20 {
-        let url = URL(string: "https://api.quran.com/api/v4/tafsirs/16/by_chapter/\(surahId)?per_page=50&page=\(page)")!
-        guard let (data, _) = try? await URLSession.shared.data(from: url),
-          let res = try? JSONDecoder().decode(Response.self, from: data)
-        else { break }
-        for item in res.tafsirs ?? [] {
-          if let n = item.verse_key?.split(separator: ":").last.flatMap({ Int($0) }) {
-            map[n] = stripHTML(item.text ?? "")
-          }
-        }
-        if res.pagination?.next_page == nil { break }
-      }
-    }
-    if !map.isEmpty {
-      LocalStore.encode(Dictionary(uniqueKeysWithValues: map.map { (String($0.key), $0.value) }), for: cacheKey)
-    }
-    return map
   }
 
   static func stripHTML(_ html: String) -> String {

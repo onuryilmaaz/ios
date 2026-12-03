@@ -18,7 +18,7 @@ enum MushafFonts {
 
   nonisolated static func remote(_ script: MushafScript, page: Int) -> URL {
     let path = script == .tajweed ? "v4/colrv1/ttf" : "v2/ttf"
-    return URL(string: "https://verses.quran.foundation/fonts/quran/hafs/\(path)/p\(page).ttf")!
+    return QuranEndpoints.font(path: path, page: page)
   }
 
   nonisolated static func file(_ script: MushafScript, page: Int) -> URL {

@@ -4,7 +4,7 @@ import SQLite3
 /// Gömülü hadis veritabanı (mobile/assets/data/hadiths_v2.db, RN ile aynı dosya).
 /// Paket içinden salt okunur açılır; kopyalamaya gerek yok.
 ///
-/// Numaralama fawazahmed0/hadith-api'nin Türkçe baskısıyla aynı; İngilizce/Arapça
+/// Numaralama hadith-api'nin Türkçe baskısıyla aynı; İngilizce/Arapça
 /// arayüzde aynı hadisin o dildeki metni oradan çekilir. Ağ yoksa Türkçe metne düşülür.
 /// RN: services/hadith.service.ts
 enum HadithService {
@@ -98,7 +98,7 @@ enum HadithService {
   }
 
   private static func editionText(prefix: String, book: String, number: Int) async -> String? {
-    let url = URL(string: "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/\(prefix)-\(book)/\(number).json")!
+    let url = QuranEndpoints.hadith(prefix: prefix, book: book, number: number)
     var request = URLRequest(url: url)
     request.timeoutInterval = 6
     struct Response: Decodable {

@@ -41,10 +41,15 @@ final class APIClient {
     var sessionDead: Bool
   }
 
-  private init() {
+  /// Info.plist'teki API adresi; izolasyonsuz (MainActor dışı) kodun da (ör. Mushaf indirmeleri) kullanması için statik.
+  nonisolated static let configuredBaseURL: URL = {
     let raw = (Bundle.main.object(forInfoDictionaryKey: "SalahAPIURL") as? String) ?? ""
     let trimmed = raw.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
-    baseURL = URL(string: trimmed.isEmpty ? "http://localhost:3000" : trimmed)!
+    return URL(string: trimmed.isEmpty ? "http://localhost:3000" : trimmed)!
+  }()
+
+  private init() {
+    baseURL = Self.configuredBaseURL
     let config = URLSessionConfiguration.default
     config.waitsForConnectivity = false
     session = URLSession(configuration: config)

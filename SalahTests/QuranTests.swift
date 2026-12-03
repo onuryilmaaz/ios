@@ -139,3 +139,48 @@ struct QuranSearchAndAudioTests {
     #expect(words.range(of: #"^(kelime )+…$"#, options: .regularExpression) != nil)
   }
 }
+
+@MainActor
+struct QuranServerEndpointTests {
+  @Test func v4UrlsUseOurApiBase() {
+    let base = APIClient.configuredBaseURL.absoluteString
+    let url = QuranEndpoints.v4("verses/by_page/5?words=true&language=de").absoluteString
+    #expect(url == "\(base)/quran/v4/verses/by_page/5?words=true&language=de")
+    #expect(QuranEndpoints.hadith(prefix: "eng", book: "bukhari", number: 7).absoluteString == "\(base)/hadith/editions/eng-bukhari/7")
+    #expect(QuranEndpoints.font(path: "v2/ttf", page: 12).absoluteString == "https://salah-app.com/fonts/quran/hafs/v2/ttf/p12.ttf")
+    #expect(MushafFonts.remote(.tajweed, page: 3).absoluteString == "https://salah-app.com/fonts/quran/hafs/v4/colrv1/ttf/p3.ttf")
+    #expect(!MushafFonts.remote(.text, page: 3).absoluteString.contains("quran.foundation"))
+  }
+
+  @Test func langParamPresentAndMealOnlyForTurkish() {
+    #expect(QuranEndpoints.surahPath(2, lang: "de") == "/quran/surah/2?lang=de")
+    #expect(QuranEndpoints.surahPath(2, lang: "de", meal: "elmalili") == "/quran/surah/2?lang=de")
+    #expect(QuranEndpoints.versePath(2, 255, lang: "tr", meal: "elmalili") == "/quran/verse/2/255?lang=tr&meal=elmalili")
+    #expect(QuranEndpoints.versePath(1, 1, lang: "ar") == "/quran/verse/1/1?lang=ar")
+  }
+
+  @Test func cacheKeysIncludeLanguage() {
+    #expect(QuranEndpoints.surahCacheKey(5, lang: "fr") != QuranEndpoints.surahCacheKey(5, lang: "tr"))
+    #expect(QuranEndpoints.mealCacheKey(1, 2, lang: "en", author: "en") != QuranEndpoints.mealCacheKey(1, 2, lang: "tr", author: "en"))
+  }
+
+  @Test func wordAndMushafLanguageIsAppLanguage() {
+    #expect(QuranService.wordLanguage == Localizer.shared.language.rawValue)
+    #expect(MushafService.language == Localizer.shared.language.rawValue)
+  }
+
+  @Test func legacyKeysAreCleanedOnce() {
+    LocalStore.remove(QuranEndpoints.legacyCleanupFlag)
+    LocalStore.set("x", for: "@salah_meaning_de_2")
+    LocalStore.set("[]", for: "QURAN_SURAH_CACHE_v2_2")
+    LocalStore.remove(QuranEndpoints.surahCacheKey(2, lang: "tr"))
+    QuranEndpoints.dropLegacyKeys()
+    #expect(LocalStore.string("@salah_meaning_de_2") == nil)
+    #expect(LocalStore.string("QURAN_SURAH_CACHE_v2_2") == nil)
+    #expect(LocalStore.string(QuranEndpoints.surahCacheKey(2, lang: "tr")) == "[]")
+    LocalStore.set("y", for: "@salah_meaning_de_2")
+    QuranEndpoints.dropLegacyKeys()
+    #expect(LocalStore.string("@salah_meaning_de_2") == "y")
+    LocalStore.remove("@salah_meaning_de_2", QuranEndpoints.surahCacheKey(2, lang: "tr"))
+  }
+}

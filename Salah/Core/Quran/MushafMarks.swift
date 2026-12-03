@@ -1,7 +1,7 @@
 import Foundation
 
 /// Mushaf kenar işaretleri: cüz, hizb ve çeyrek (rub) başları ile secde ayetleri.
-/// Veri `mushaf-marks.generated.json` (ios/scripts/gen-mushaf-marks.py; Medine Mushafı, api.quran.com).
+/// Veri `mushaf-marks.generated.json` (ios/scripts/gen-mushaf-marks.py; Medine Mushafı, Quran Foundation verisi).
 nonisolated enum MushafMarks {
   enum Kind: Equatable, Sendable {
     case juz(Int)
