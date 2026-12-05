@@ -166,24 +166,4 @@ struct WatchTests {
     old.removeValue(forKey: "ramadan")
     #expect(WatchState.decode(try JSONSerialization.data(withJSONObject: old))?.ramadan == nil)
   }
-
-  @Test func tasbihHapticsAndLaps() {
-    var c = TasbihCounter()
-    var events: [Int: TasbihCounter.Event] = [:]
-    for i in 1...100 { events[i] = c.tap(dayKey: "2026-10-01") }
-    #expect(events[32] == TasbihCounter.Event.none && events[33] == .light && events[66] == .light)
-    #expect(events[99] == .strong && events[100] == TasbihCounter.Event.none)
-    // 100. dokunuş yeni tur: sayı 1, tur 2.
-    #expect(c.count == 1 && c.laps == 1 && c.round == 2 && c.total == 100)
-  }
-
-  @Test func tasbihDayTotalResetsAtMidnight() {
-    var c = TasbihCounter()
-    _ = c.tap(dayKey: "2026-10-01"); _ = c.tap(dayKey: "2026-10-01")
-    #expect(c.todayTotal("2026-10-01") == 2 && c.todayTotal("2026-10-02") == 0)
-    _ = c.tap(dayKey: "2026-10-02")
-    #expect(c.total == 1 && c.count == 3)
-    c.reset()
-    #expect(c.count == 0 && c.laps == 0 && c.total == 1)
-  }
 }

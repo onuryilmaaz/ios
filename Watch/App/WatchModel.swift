@@ -16,6 +16,7 @@ final class WatchModel {
   @ObservationIgnored private let client = WatchConnectivityClient()
 
   init() {
+    UserDefaults.standard.removeObject(forKey: "salah_watch_tasbih")
     #if DEBUG
     if UserDefaults.standard.bool(forKey: "SalahWatchSample") {
       // `-SalahWatchRamadan iftar|sahur` verilip saat verilmediyse o duruma uygun saat.

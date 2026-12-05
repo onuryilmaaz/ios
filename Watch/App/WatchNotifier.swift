@@ -44,5 +44,15 @@ enum WatchNotifier {
         try? await center.add(request)
       }
     }
+    #if DEBUG
+    // `-SalahWatchNotifyIn N`: ilk planlanan girişin aynı içeriği N saniye sonra da gelir (simülatörde saat değiştirilemiyor).
+    let delay = UserDefaults.standard.double(forKey: "SalahWatchNotifyIn")
+    if delay > 0, let first = await center.pendingNotificationRequests().filter({ $0.identifier.hasPrefix(prefix) })
+      .min(by: { (($0.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() ?? .distantFuture) < (($1.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() ?? .distantFuture) }) {
+      try? await center.add(UNNotificationRequest(
+        identifier: "debug.\(first.identifier)", content: first.content,
+        trigger: UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)))
+    }
+    #endif
   }
 }
