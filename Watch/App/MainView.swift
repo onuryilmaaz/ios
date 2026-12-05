@@ -73,7 +73,8 @@ struct MainView: View {
         .foregroundStyle(ambient ? Color.white : theme.secondary)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-      Text(WL.remaining(minutes: WatchLogic.remainingMinutes(until: next.at, from: now)))
+      // Dakika sayacı tam :00'da tikler; aşağı yuvarlama için 1 sn sonrasına bakılır (telefon: 8:16:00 -> 15 dk 59 sn).
+      Text(WL.remaining(minutes: WatchLogic.remainingMinutes(until: next.at, from: now.addingTimeInterval(1))))
         .font(.system(size: max(28, side * 0.17), weight: .bold).monospacedDigit())
         .foregroundStyle(theme.text)
         .lineLimit(1)

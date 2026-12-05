@@ -71,11 +71,13 @@ struct WatchTests {
     #expect(formatHHMM(n.previous) == "20:10")
   }
 
-  @Test func remainingMinutesRoundUpAndNeverZero() {
+  @Test func remainingMinutesRoundDownAndNeverZero() {
     let now = at("12:00")
     #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(42 * 60), from: now) == 42)
-    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(42 * 60 - 20), from: now) == 42)
-    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(42 * 60 + 1), from: now) == 43)
+    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(42 * 60 - 20), from: now) == 41)
+    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(42 * 60 + 1), from: now) == 42)
+    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(8 * 3600 + 17 * 60 + 16), from: now) == 497)
+    #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(30), from: now) == 1)
     #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(5), from: now) == 1)
     #expect(WatchLogic.remainingMinutes(until: now.addingTimeInterval(192 * 60), from: now) == 192)
   }

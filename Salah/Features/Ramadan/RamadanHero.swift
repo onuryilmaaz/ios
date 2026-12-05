@@ -177,7 +177,7 @@ struct RamadanHero: View {
   }
 
   private func nextPrayer(_ times: PrayerTimes, now: Date) -> String {
-    let w = PrayerWindow.compute(times, completed: GamificationStore.shared.stats?.today_prayers ?? [], now: now)
+    let w = PrayerWindow.compute(times, completed: GamificationStore.shared.stats?.today_prayers ?? [], now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let name = w.mode == .current ? w.nextPrayer : w.prayerName
     return t("ramadan.nextPrayer", ["prayer": prayerLabel(name), "time": formatHHMM(w.end)])
   }

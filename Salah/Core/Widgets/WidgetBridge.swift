@@ -182,11 +182,11 @@ enum PrayerLiveActivity {
     guard !DebugLaunch.isIsolated, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
     // Ramazan modunda Dinamik Ada iftar ve sahura sayar; görünüm aynı.
     let ramadan = RamadanSchedule.liveTimeline(today: times, now: now)
-    let w = ramadan?.first?.window ?? PrayerWindow.compute(times, completed: completed, now: now)
+    let w = ramadan?.first?.window ?? PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let key = "\(w.mode.rawValue)|\(w.prayerName)|\(Int(w.end.timeIntervalSince1970))"
     guard key != lastKey else { return }
     lastKey = key
-    let timeline = ramadan ?? PrayerWindow.timeline(times, completed: completed, now: now)
+    let timeline = ramadan ?? PrayerWindow.timeline(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     Task { await start(w, timeline: timeline) }
   }
 

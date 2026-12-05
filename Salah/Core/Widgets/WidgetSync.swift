@@ -54,7 +54,7 @@ enum WidgetSync {
     guard let times = self.times else { return }
     let completed = GamificationStore.shared.stats?.today_prayers ?? []
     let now = Date()
-    let w = PrayerWindow.compute(times, completed: completed, now: now)
+    let w = PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     WidgetBridge.updatePrayerTimes(times, window: w)
     PrayerLiveActivity.sync(times: times, completed: completed, now: now)
 

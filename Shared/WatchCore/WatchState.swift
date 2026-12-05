@@ -197,9 +197,10 @@ nonisolated enum WatchLogic {
     return current
   }
 
-  /// Kalan dakika (yukarı yuvarlanır, en az 1): "42 dk" metni için.
+  /// Kalan dakika (aşağı yuvarlanır, vakit varken en az 1): "42 dk" metni için. Telefondaki SS:DD:SS sayacıyla
+  /// tutarlı: 8:16:16 kalmışsa "8 sa 16 dk".
   static func remainingMinutes(until at: Date, from now: Date) -> Int {
-    max(1, Int((at.timeIntervalSince(now) / 60).rounded(.up)))
+    max(1, Int(at.timeIntervalSince(now) / 60))
   }
 
   /// `now`'dan sonraki vakit sınırları (+1 sn): zaman çizelgesi giriş noktaları.

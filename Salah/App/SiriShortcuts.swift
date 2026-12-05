@@ -162,7 +162,7 @@ enum SiriPrayer {
   static func nextPrayerText(now: Date) async -> String {
     guard let times = await todayTimes() else { return t("siri.noTimes") }
     // Kılınanlardan bağımsız: soru vaktin kendisi.
-    let w = PrayerWindow.compute(times, completed: [], now: now)
+    let w = PrayerWindow.compute(times, completed: [], now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let vars: [String: any CustomStringConvertible] = [
       "prayer": prayerLabel(w.prayerName), "time": formatHHMM(w.end), "remaining": remaining(from: now, to: w.end),
     ]
@@ -175,7 +175,7 @@ enum SiriPrayer {
     guard !OzelGunStore.shared.isActive else { return t("siri.ozelGun") }
     guard let times = await todayTimes() else { return t("siri.noTimes") }
 
-    let w = PrayerWindow.compute(times, completed: [], now: now)
+    let w = PrayerWindow.compute(times, completed: [], now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     guard w.mode == .current, let id = PrayerSlotState.idsByName[w.prayerName],
       PrayerSlotState.of(id, times: times, now: now) == .current
     else {
@@ -208,8 +208,8 @@ enum SiriPrayer {
     var cal = Calendar.current
     cal.locale = Localizer.shared.locale
     f.calendar = cal
-    // Dakikanın kesri yukarı yuvarlanır: 30 sn kalmışsa "1 dakika".
-    let seconds = max(60, (end.timeIntervalSince(now) / 60).rounded(.up) * 60)
+    // Ana sayfa sayacı ve saatlerle aynı: dakika aşağı yuvarlanır (08:16:16 -> 8 saat 16 dakika), en az "1 dakika".
+    let seconds = max(60, (end.timeIntervalSince(now) / 60).rounded(.down) * 60)
     return f.string(from: seconds) ?? ""
   }
 }

@@ -43,7 +43,7 @@ struct DayRingCard: View {
   }
 
   private func ring(now: Date, completed: [String]) -> some View {
-    let window = PrayerWindow.compute(times, completed: completed, now: now)
+    let window = PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let left = window.end.timeIntervalSince(now)
     let headline = t(window.mode == .current ? "home.hero.untilEnd" : "home.hero.untilStart", ["prayer": prayerLabel(window.prayerName)])
     let nowMin = DayRing.minutes(of: now)

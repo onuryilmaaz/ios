@@ -16,7 +16,7 @@ struct PrayerHeroCard: View {
   var body: some View {
     let completed = GamificationStore.shared.stats?.today_prayers ?? []
     TimelineView(.periodic(from: .now, by: 1)) { context in
-      let window = today.map { PrayerWindow.compute($0.times, completed: completed, now: context.date) }
+      let window = today.map { PrayerWindow.compute($0.times, completed: completed, now: context.date, tomorrow: PrayerTimesService.tomorrowTimes(now: context.date)) }
       content(window: window, now: context.date)
     }
   }

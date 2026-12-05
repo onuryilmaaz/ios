@@ -42,6 +42,21 @@ struct PrayerWindowTests {
     #expect(day(w.end) == 2)
   }
 
+  @Test func afterYatsiCountsToTomorrowsImsak() {
+    let tomorrow = PrayerTimes(imsak: "05:26", gunes: "06:50", ogle: "12:55", ikindi: "16:12", aksam: "18:50", yatsi: "20:09")
+    let w = PrayerWindow.compute(times, completed: [], now: at("22:14"), tomorrow: tomorrow)
+    #expect(w.prayerName == "Yatsı")
+    #expect(day(w.end) == 2)
+    #expect(formatHHMM(w.end) == "05:26")
+    // Yatsı kılındıysa "Sabah vaktine" sayaç da yarının imsakına.
+    let done = PrayerWindow.compute(times, completed: ["isha"], now: at("22:14"), tomorrow: tomorrow)
+    #expect(done.mode == .upcoming)
+    #expect(done.prayerName == "Sabah")
+    #expect(formatHHMM(done.end) == "05:26")
+    // Yarın yoksa bugünün saatine düşer.
+    #expect(formatHHMM(PrayerWindow.compute(times, completed: [], now: at("22:14")).end) == "05:25")
+  }
+
   @Test func fajrDoneSkipsSunriseToDhuhr() {
     let w = PrayerWindow.compute(times, completed: ["fajr"], now: at("05:40"))
     #expect(w.mode == .upcoming)
@@ -167,10 +182,12 @@ struct PrayerSlotStateTests {
     #expect(PrayerSlotState.of(id, times: times, now: at(hhmm)) == expected)
   }
 
-  @Test func remainingRoundsUpToMinutes() {
+  @Test func remainingRoundsDownToMinutes() {
     Localizer.shared.setPreference(.fixed(.en))
     defer { Localizer.shared.setPreference(.system) }
     #expect(SiriPrayer.remaining(from: at("12:00"), to: at("13:05")) == "1 hour, 5 minutes")
     #expect(SiriPrayer.remaining(from: at("12:00"), to: at("12:00").addingTimeInterval(30)) == "1 minute")
+    // 1 sa 5 dk 50 sn kalmışsa hero 01:05:50 gösterir; Siri de "1 hour, 5 minutes" der.
+    #expect(SiriPrayer.remaining(from: at("12:00"), to: at("13:05").addingTimeInterval(50)) == "1 hour, 5 minutes")
   }
 }

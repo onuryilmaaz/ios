@@ -33,7 +33,7 @@ struct NextPrayerEntry: TimelineEntry {
     guard let next = WatchLogic.next(state, now: date) else { return .empty(date) }
     return NextPrayerEntry(
       date: date, hasData: true, name: WL.prayer(next.key),
-      remaining: WL.remaining(minutes: WatchLogic.remainingMinutes(until: next.at, from: date)),
+      remaining: WL.remaining(minutes: WatchLogic.remainingMinutes(until: next.at, from: date.addingTimeInterval(1))),
       time: formatHHMM(next.at), progress: next.progress(at: date),
       icon: prayerIcon(WatchLogic.iconKey(next.key)), rtl: WatchLogic.isRTL(state.language),
       ring: state.times(on: date).flatMap {

@@ -125,6 +125,20 @@ enum PrayerTimesService {
     withFallback(fromToday(readCache(districtId)?.days ?? []), districtId: districtId)
   }
 
+  /// `now`'ın ertesi gününün vakitleri (önbellekten; ağa çıkmaz). Yatsıdan sonra geri sayım yarının imsakına işlesin
+  /// diye; yoksa nil (çağıran bugünün saatine düşer). Saniyelik ekranlar için bulunan sonuç gün boyu bellekte tutulur.
+  static func tomorrowTimes(now: Date = Date(), districtId: String = Locations.selectedDistrictId) -> PrayerTimes? {
+    let cal = Calendar.current
+    let start = cal.startOfDay(for: now)
+    if let m = tomorrowMemo, m.district == districtId, m.day == start { return m.times }
+    guard let next = cal.date(byAdding: .day, value: 1, to: start),
+      let times = cachedDays(districtId: districtId).first(where: { $0.localDay == next })?.times
+    else { return nil }
+    tomorrowMemo = (districtId, start, times)
+    return times
+  }
+  private static var tomorrowMemo: (district: String, day: Date, times: PrayerTimes)?
+
   static func today(districtId: String) async -> PrayerDay? {
     let days = await upcomingDays(districtId: districtId)
     let today = Calendar.current.startOfDay(for: now())

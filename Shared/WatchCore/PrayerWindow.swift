@@ -23,7 +23,9 @@ nonisolated struct PrayerWindow: Equatable, Sendable {
   var nextPrayer: String
 
   /// - Parameter completed: Bugün kılınanlar (backend id: fajr, dhuhr, asr, maghrib, isha).
-  static func compute(_ times: PrayerTimes, completed: [String], now: Date = Date()) -> PrayerWindow {
+  /// - Parameter tomorrow: Yarının vakitleri; yatsıdan sonra sayaç yarının imsakına işler. Yoksa (önbellekte
+  ///   yarın yok) bugünün imsak saati kullanılır.
+  static func compute(_ times: PrayerTimes, completed: [String], now: Date = Date(), tomorrow: @autoclosure () -> PrayerTimes? = nil) -> PrayerWindow {
     let imsak = timeOn(times.imsak, now)
     let gunes = timeOn(times.gunes, now)
     let ogle = timeOn(times.ogle, now)
@@ -47,7 +49,7 @@ nonisolated struct PrayerWindow: Equatable, Sendable {
     } else if now < yatsi {
       w = ("maghrib", "Akşam", aksam, yatsi, "Yatsı")
     } else {
-      w = ("isha", "Yatsı", yatsi, timeOn(times.imsak, now, dayOffset: 1), "Sabah")
+      w = ("isha", "Yatsı", yatsi, timeOn((tomorrow() ?? times).imsak, now, dayOffset: 1), "Sabah")
     }
 
     if completed.contains(w.id) {
@@ -71,17 +73,17 @@ nonisolated extension PrayerWindow {
   /// Şu andan itibaren `horizon` içindeki vakit geçişleri: geçiş anı ve o andan sonraki pencere.
   /// Sunucu bunları Live Activity'ye push ile gönderir. Kılınan namazlar yalnız o namaz gününün
   /// (ertesi imsaka kadar) pencerelerini etkiler. RN: services/prayerWindow.ts `buildPrayerTimeline`.
-  static func timeline(_ times: PrayerTimes, completed: [String], now: Date = Date(), horizon: TimeInterval = 8 * 3600) -> [(at: Date, window: PrayerWindow)] {
+  static func timeline(_ times: PrayerTimes, completed: [String], now: Date = Date(), horizon: TimeInterval = 8 * 3600, tomorrow: PrayerTimes? = nil) -> [(at: Date, window: PrayerWindow)] {
     var out: [(Date, PrayerWindow)] = []
     let limit = now.addingTimeInterval(horizon)
     // Bugünün namaz günü ertesi imsakta biter (gece yarısından önceyse yarın).
     let imsakToday = timeOn(times.imsak, now)
-    let dayEnd = now < imsakToday ? imsakToday : timeOn(times.imsak, now, dayOffset: 1)
+    let dayEnd = now < imsakToday ? imsakToday : timeOn((tomorrow ?? times).imsak, now, dayOffset: 1)
 
-    var w = compute(times, completed: completed, now: now)
+    var w = compute(times, completed: completed, now: now, tomorrow: tomorrow)
     for _ in 0..<12 where w.end <= limit {
       let t = w.end.addingTimeInterval(1)
-      let next = compute(times, completed: t < dayEnd ? completed : [], now: t)
+      let next = compute(times, completed: t < dayEnd ? completed : [], now: t, tomorrow: tomorrow)
       guard next.end > w.end else { break }  // güvenlik: ilerlemiyorsa dur
       out.append((w.end, next))
       w = next

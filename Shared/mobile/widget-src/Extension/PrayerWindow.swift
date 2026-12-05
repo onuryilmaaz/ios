@@ -63,7 +63,7 @@ func computePrayerWindow(data: WidgetData?, completed: [String], at now: Date) -
     let imsak = toDate(data.imsak), let gunes = toDate(data.gunes),
     let ogle = toDate(data.ogle), let ikindi = toDate(data.ikindi),
     let aksam = toDate(data.aksam), let yatsi = toDate(data.yatsi),
-    let tomorrowImsak = toDate(data.imsak, dayOffset: 1),
+    let tomorrowImsak = toDate(data.days?.first(where: { $0.date == dayKey(cal.date(byAdding: .day, value: 1, to: now) ?? now) })?.imsak ?? data.imsak, dayOffset: 1),
     let yesterdayYatsi = toDate(data.yatsi, dayOffset: -1)
   else { return nil }
 
