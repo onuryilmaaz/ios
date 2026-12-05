@@ -1,0 +1,71 @@
+import Foundation
+import Observation
+import WatchConnectivity
+import WidgetKit
+
+/// Saatin durumu: telefondan gelen son paket (kalıcı). Saat yalnız gösterir, telefona bir şey göndermez.
+@MainActor
+@Observable
+final class WatchModel {
+  private(set) var state: WatchState?
+
+  /// DEBUG: `-SalahWatchNow HH:mm` ile sahte saat (gerçek saate göre fark).
+  private(set) var clockOffset: TimeInterval = 0
+  /// "Vakit girince titret" anahtarı (varsayılan kapalı).
+  private(set) var vibrate = UserDefaults.standard.bool(forKey: "salah_watch_vibrate")
+  @ObservationIgnored private let client = WatchConnectivityClient()
+
+  init() {
+    #if DEBUG
+    if UserDefaults.standard.bool(forKey: "SalahWatchSample") {
+      // `-SalahWatchRamadan iftar|sahur` verilip saat verilmediyse o duruma uygun saat.
+      let ud = UserDefaults.standard
+      let fake = ud.string(forKey: "SalahWatchNow") ?? (ud.string(forKey: "SalahWatchRamadan").map { $0 == "sahur" ? "03:00" : "14:00" })
+      if let hhmm = fake { clockOffset = timeOn(hhmm, Date()).timeIntervalSince(Date()) }
+      let sample = WatchSample.make(now: Date().addingTimeInterval(clockOffset))
+      state = sample
+      WL.languageOverride = sample.language
+      return
+    }
+    #endif
+    state = WatchStore.loadState()
+    WL.languageOverride = state?.language ?? Self.systemLanguage
+    client.onState = { [weak self] data in self?.receive(data) }
+    client.activate()
+    refreshNotifications()
+  }
+
+  func setVibrate(_ on: Bool) {
+    vibrate = on
+    UserDefaults.standard.set(on, forKey: "salah_watch_vibrate")
+    refreshNotifications()
+  }
+
+  /// Anahtar ya da paket değişince 7 günlük yerel bildirim planı yenilenir.
+  func refreshNotifications() {
+    let (state, on) = (state, vibrate)
+    Task { await WatchNotifier.refresh(state: state, enabled: on) }
+  }
+
+  private static var systemLanguage: String {
+    let code = Locale.current.language.languageCode?.identifier ?? "tr"
+    return WL.languages.contains(code) ? code : "en"
+  }
+
+  var theme: WatchTheme { WatchTheme(state?.appColor) }
+  var isRTL: Bool { WatchLogic.isRTL(state?.language ?? WL.lang) }
+
+  /// Ekranın saati (üretimde gerçek saat; DEBUG örnek kipinde kaydırılmış olabilir).
+  func shifted(_ date: Date) -> Date { date.addingTimeInterval(clockOffset) }
+
+  func receive(_ data: Data) {
+    guard let new = WatchState.decode(data) else { return }
+    // Eski paket yenisinin üstüne yazmasın.
+    if let state, new.updatedAt < state.updatedAt { return }
+    state = new
+    WL.languageOverride = new.language
+    WatchStore.saveState(new)
+    WidgetCenter.shared.reloadAllTimelines()
+    refreshNotifications()
+  }
+}

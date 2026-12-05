@@ -10,6 +10,7 @@ enum WidgetSync {
   /// Açılışta ve öne gelişte: dil, sunucu adresi, premium erişimi, bekleyen "Kıldım"lar, ayetler.
   static func activate() async {
     WidgetBridge.setLanguage(Localizer.shared.language.rawValue)
+    WatchBridge.shared.push(force: true)
     WidgetBridge.setAPIURL(APIClient.shared.baseURL.absoluteString)
     // Premium kapalı: widget'lar herkese açık (RN: setPremiumStatus(!PREMIUM_ENABLED || isPremium)).
     WidgetBridge.setPremiumAccess(true)
@@ -24,6 +25,7 @@ enum WidgetSync {
 
   /// Oruç işareti ya da Ramazan modu değişti.
   static func ramadanChanged() {
+    WatchBridge.shared.push()
     let window = RamadanSchedule.window(ReligiousCalendarService.cached())
     WidgetBridge.updateRamadan(on: RamadanMode.shared.isOn(), window: window, fasted: RamadanStore.shared.ledger.days(window.hijriYear).sorted())
   }
@@ -36,6 +38,7 @@ enum WidgetSync {
 
   static func languageChanged() async {
     WidgetBridge.setLanguage(Localizer.shared.language.rawValue)
+    WatchBridge.shared.push()
     await syncVerses()
     await syncInspirationDay()
     await syncLockVerses()
@@ -45,6 +48,8 @@ enum WidgetSync {
   /// Vakit widget'ı ve Live Activity. Kılınan namaz ya da vakit geçişi pencereyi değiştirir;
   /// pencere bitince kendiliğinden yeniden hesaplanır.
   static func updatePrayer(_ times: PrayerTimes?) {
+    // Vakit önbelleği değişti: Apple Watch paketi de güncellenir (eşleşmiş saat yoksa etkisiz).
+    WatchBridge.shared.push()
     if let times { self.times = times }
     guard let times = self.times else { return }
     let completed = GamificationStore.shared.stats?.today_prayers ?? []

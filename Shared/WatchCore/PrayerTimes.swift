@@ -1,7 +1,7 @@
 import Foundation
 
 /// Bir günün vakitleri ("HH:mm", yerel saat).
-struct PrayerTimes: Codable, Equatable, Sendable {
+nonisolated struct PrayerTimes: Codable, Equatable, Sendable {
   var imsak: String
   var gunes: String
   var ogle: String
@@ -22,54 +22,8 @@ struct PrayerTimes: Codable, Equatable, Sendable {
   }
 }
 
-/// ezanvakti API'sinin gün kaydı (yalnız kullanılan alanlar).
-struct PrayerDay: Codable, Equatable, Sendable {
-  /// ISO tarih, ör. "2026-07-01T00:00:00.000Z".
-  var date: String
-  var times: PrayerTimes
-  /// Hicri tarih (yalnız ay kullanılır: Ramazan = 9, sahur alarmı için).
-  var hijri_date: Hijri?
-
-  struct Hijri: Codable, Equatable, Sendable {
-    var month: Int?
-
-    init(month: Int?) { self.month = month }
-
-    /// Biçim beklenmedik gelirse (ör. metin) alan boş kalır; kayıt yine okunur.
-    init(from decoder: Decoder) throws {
-      let c = try decoder.container(keyedBy: CodingKeys.self)
-      month = (try? c.decodeIfPresent(JSONValue.self, forKey: .month))?.flatMap(\.intValue)
-    }
-  }
-
-  init(date: String, times: PrayerTimes, hijri_date: Hijri? = nil) {
-    self.date = date
-    self.times = times
-    self.hijri_date = hijri_date
-  }
-
-  init(from decoder: Decoder) throws {
-    let c = try decoder.container(keyedBy: CodingKeys.self)
-    date = try c.decode(String.self, forKey: .date)
-    times = try c.decode(PrayerTimes.self, forKey: .times)
-    hijri_date = try? c.decodeIfPresent(Hijri.self, forKey: .hijri_date)
-  }
-
-  /// Kaydın ait olduğu yerel günün başlangıcı. API tarihi UTC gece yarısı
-  /// verir; RN'deki `new Date(date).setHours(0,0,0,0)` ile aynı sonuç.
-  var localDay: Date? {
-    guard let instant = Self.parse(date) else { return nil }
-    return Calendar.current.startOfDay(for: instant)
-  }
-
-  private static func parse(_ s: String) -> Date? {
-    if let d = ISO8601DateFormatter.withFractionalSeconds.date(from: s) { return d }
-    return ISO8601DateFormatter().date(from: s)
-  }
-}
-
 /// "HH:mm" saatini verilen günün (gün kaydırmalı) anına çevirir.
-func timeOn(_ hhmm: String, _ base: Date, dayOffset: Int = 0) -> Date {
+nonisolated func timeOn(_ hhmm: String, _ base: Date, dayOffset: Int = 0) -> Date {
   let parts = hhmm.split(separator: ":").compactMap { Int($0) }
   let cal = Calendar.current
   let day = cal.date(byAdding: .day, value: dayOffset, to: cal.startOfDay(for: base)) ?? base
@@ -77,7 +31,7 @@ func timeOn(_ hhmm: String, _ base: Date, dayOffset: Int = 0) -> Date {
 }
 
 /// Bugünkü bir namazın o anki durumu (ana sayfa takip kartı ve Siri "Kıldım" aynı kuralı kullanır).
-enum PrayerSlotState: Equatable, Sendable {
+nonisolated enum PrayerSlotState: Equatable, Sendable {
   case upcoming, current, expired
 
   /// id → (vaktin anahtarı, çıkış anahtarı). Yatsının çıkışı ertesi imsaktır.
@@ -115,7 +69,7 @@ enum PrayerSlotState: Equatable, Sendable {
 }
 
 /// Geçmiş ekranında vakti girmemiş namazın işaretlenmesini engeller.
-enum PrayerSlotGate {
+nonisolated enum PrayerSlotGate {
   /// Kayıt id'si → vakit anahtarı.
   static let timeKeys = ["fajr": "imsak", "dhuhr": "ogle", "asr": "ikindi", "maghrib": "aksam", "isha": "yatsi"]
 
@@ -132,14 +86,14 @@ enum PrayerSlotGate {
 }
 
 /// "HH:mm"
-func formatHHMM(_ date: Date) -> String {
+nonisolated func formatHHMM(_ date: Date) -> String {
   let c = Calendar.current.dateComponents([.hour, .minute], from: date)
   return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
 }
 
 /// Backend'deki islamicDateStr ile aynı: gece 04:00'dan önce hâlâ önceki İslami gün.
 /// Offline kuyruğa alınan kayıtlar bu tarihle damgalanır.
-func islamicDateString(_ now: Date = Date()) -> String {
+nonisolated func islamicDateString(_ now: Date = Date()) -> String {
   let cal = Calendar.current
   let d = cal.component(.hour, from: now) < 4 ? now.addingTimeInterval(-5 * 3600) : now
   let c = cal.dateComponents([.year, .month, .day], from: d)

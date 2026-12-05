@@ -9,9 +9,17 @@ enum WL {
   /// Sütun sırası: tr, en, ar, de, fr, id, ur, ru, es, it, ms, bn, hi, th.
   static let languages = ["tr", "en", "ar", "de", "fr", "id", "ur", "ru", "es", "it", "ms", "bn", "hi", "th"]
 
+  /// Saat uygulaması dili durum paketinden verir (App Group yok); doluysa `lang` bunu kullanır.
+  nonisolated(unsafe) static var languageOverride: String?
+
   static var lang: String {
+    if let forced = languageOverride { return languages.contains(forced) ? forced : "tr" }
+    #if os(watchOS)
+    return "tr"
+    #else
     let raw = UserDefaults(suiteName: appGroupID)?.string(forKey: "appLanguage") ?? "tr"
     return languages.contains(raw) ? raw : "tr"
+    #endif
   }
 
   private static var index: Int { languages.firstIndex(of: lang) ?? 0 }
@@ -25,6 +33,13 @@ enum WL {
       if let r = s.range(of: "%@") { s.replaceSubrange(r, with: a) }
     }
     return s
+  }
+
+  /// Kalan süre, dakika hassasiyetinde: "42 dk", "3 sa 12 dk".
+  static func remaining(minutes: Int) -> String {
+    let m = max(1, minutes)
+    if m < 60 { return t("watch.min", String(m)) }
+    return t("watch.hourMin", String(m / 60), String(m % 60))
   }
 
   /// Kanonik (Türkçe) vakit adı ya da anahtarı → seçili dilde ad.
@@ -172,6 +187,21 @@ enum WL {
     "control.dhikrName": ["Zikirmatik", "Dhikr counter", "المسبحة", "Dhikr-Zähler", "Compteur de dhikr", "Penghitung zikir", "ذکر کاؤنٹر", "Счётчик зикра", "Contador de dhikr", "Contatore di dhikr", "Pembilang zikir", "জিকির কাউন্টার", "ज़िक्र काउंटर", "ตัวนับซิกิร"],
     "control.dhikrDesc": ["Her dokunuşta bir zikir sayar.", "Counts one dhikr with each tap.", "يعدّ ذكرًا واحدًا مع كل لمسة.", "Zählt mit jedem Tippen einen Dhikr.", "Compte un dhikr à chaque toucher.", "Menghitung satu zikir setiap ketukan.", "ہر ٹیپ پر ایک ذکر گنتا ہے۔", "Считает один зикр при каждом нажатии.", "Cuenta un dhikr con cada toque.", "Conta un dhikr a ogni tocco.", "Mengira satu zikir setiap ketikan.", "প্রতি ট্যাপে একটি জিকির গোনে।", "हर टैप पर एक ज़िक्र गिनता है।", "นับซิกิรหนึ่งครั้งทุกครั้งที่แตะ"],
     "premium.cta": ["Premium'a geç", "Go Premium", "اشترك في بريميوم", "Premium holen", "Passer à Premium", "Beralih ke Premium", "پریمیم لیں", "Перейти на Premium", "Hazte Premium", "Passa a Premium", "Dapatkan Premium", "প্রিমিয়াম নিন", "प्रीमियम लें", "อัปเกรดเป็นพรีเมียม"],
+
+    "watch.openPhone": ["Telefonda Salah'ı aç", "Open Salah on your iPhone", "افتح Salah على هاتفك", "Öffne Salah auf dem iPhone", "Ouvrez Salah sur l'iPhone", "Buka Salah di iPhone", "iPhone پر Salah کھولیں", "Откройте Salah на iPhone", "Abre Salah en el iPhone", "Apri Salah su iPhone", "Buka Salah pada iPhone", "iPhone-এ Salah খুলুন", "iPhone पर Salah खोलें", "เปิด Salah บน iPhone"],
+
+    "watch.min": ["%@ dk", "%@ min", "%@ د", "%@ Min.", "%@ min", "%@ mnt", "%@ منٹ", "%@ мин", "%@ min", "%@ min", "%@ min", "%@ মি.", "%@ मि", "%@ นาที"],
+    "watch.hourMin": ["%@ sa %@ dk", "%@ h %@ min", "%@ س %@ د", "%@ Std. %@ Min.", "%@ h %@ min", "%@ jam %@ mnt", "%@ گھنٹے %@ منٹ", "%@ ч %@ мин", "%@ h %@ min", "%@ h %@ min", "%@ jam %@ min", "%@ ঘণ্টা %@ মি.", "%@ घं %@ मि", "%@ ชม. %@ นาที"],
+    "watch.stale": ["Veri eski, telefonda Salah'ı aç", "Data is old, open Salah on iPhone", "البيانات قديمة، افتح Salah على هاتفك", "Daten veraltet, öffne Salah auf dem iPhone", "Données anciennes, ouvrez Salah sur l'iPhone", "Data lama, buka Salah di iPhone", "ڈیٹا پرانا ہے، iPhone پر Salah کھولیں", "Данные устарели, откройте Salah на iPhone", "Datos antiguos, abre Salah en el iPhone", "Dati vecchi, apri Salah su iPhone", "Data lama, buka Salah pada iPhone", "ডেটা পুরনো, iPhone-এ Salah খুলুন", "डेटा पुराना है, iPhone पर Salah खोलें", "ข้อมูลเก่า เปิด Salah บน iPhone"],
+    "watch.timeZone": ["Saat dilimi telefondan farklı", "Time zone differs from iPhone", "المنطقة الزمنية تختلف عن الهاتف", "Zeitzone weicht vom iPhone ab", "Fuseau horaire différent de l'iPhone", "Zona waktu berbeda dari iPhone", "ٹائم زون iPhone سے مختلف ہے", "Часовой пояс отличается от iPhone", "Zona horaria distinta a la del iPhone", "Fuso orario diverso da iPhone", "Zon waktu berbeza daripada iPhone", "টাইম জোন iPhone থেকে আলাদা", "टाइम ज़ोन iPhone से अलग है", "เขตเวลาต่างจาก iPhone"],
+
+    "watch.reset": ["Sıfırla", "Reset", "إعادة تعيين", "Zurücksetzen", "Réinitialiser", "Atur ulang", "ری سیٹ کریں", "Сбросить", "Restablecer", "Azzera", "Set semula", "রিসেট", "रीसेट", "รีเซ็ต"],
+    "watch.resetConfirm": ["Sayaç sıfırlansın mı?", "Reset the counter?", "إعادة تعيين العداد؟", "Zähler zurücksetzen?", "Réinitialiser le compteur ?", "Atur ulang penghitung?", "کاؤنٹر ری سیٹ کریں؟", "Сбросить счётчик?", "¿Restablecer el contador?", "Azzerare il contatore?", "Set semula pembilang?", "কাউন্টার রিসেট করবেন?", "काउंटर रीसेट करें?", "รีเซ็ตตัวนับหรือไม่?"],
+    "watch.cancel": ["İptal", "Cancel", "إلغاء", "Abbrechen", "Annuler", "Batal", "منسوخ کریں", "Отмена", "Cancelar", "Annulla", "Batal", "বাতিল", "रद्द करें", "ยกเลิก"],
+    "watch.todayTotal": ["Bugün: %@", "Today: %@", "اليوم: %@", "Heute: %@", "Aujourd'hui : %@", "Hari ini: %@", "آج: %@", "Сегодня: %@", "Hoy: %@", "Oggi: %@", "Hari ini: %@", "আজ: %@", "आज: %@", "วันนี้: %@"],
+    "watch.lap": ["%@. tur", "Round %@", "الجولة %@", "Runde %@", "Tour %@", "Putaran %@", "دور %@", "Круг %@", "Vuelta %@", "Giro %@", "Pusingan %@", "পর্ব %@", "चक्र %@", "รอบที่ %@"],
+    "watch.vibrate": ["Vakit girince titret", "Vibrate at prayer time", "اهتزاز عند دخول الوقت", "Bei Gebetszeit vibrieren", "Vibrer à l'heure de la prière", "Getar saat waktu salat", "نماز کے وقت پر وائبریٹ", "Вибрация в начале намаза", "Vibrar al entrar la hora", "Vibra all'ora della preghiera", "Getar apabila masuk waktu", "ওয়াক্ত শুরুতে কম্পন", "वक़्त होने पर कंपन", "สั่นเมื่อเข้าเวลา"],
+    "watch.entered": ["%@ vakti girdi", "%@ time has begun", "دخل وقت %@", "%@-Gebetszeit hat begonnen", "L'heure de %@ est entrée", "Waktu %@ telah masuk", "%@ کا وقت شروع ہوا", "Наступило время: %@", "Ha entrado la hora de %@", "È entrato il tempo di %@", "Waktu %@ telah masuk", "%@ ওয়াক্ত শুরু হয়েছে", "%@ का वक़्त हो गया", "เข้าเวลา %@ แล้ว"],
 
     "alarmW.open": ["Alarmlar", "Alarms", "المنبّهات", "Wecker", "Alarmes", "Alarm", "الارم", "Будильники", "Alarmas", "Sveglie", "Penggera", "অ্যালার্ম", "अलार्म", "นาฬิกาปลุก"],
     "alarmW.next": ["Sıradaki alarm %@", "Next alarm %@", "المنبّه التالي %@", "Nächster Wecker %@", "Prochaine alarme %@", "Alarm berikutnya %@", "اگلا الارم %@", "Следующий будильник %@", "Próxima alarma %@", "Prossima sveglia %@", "Penggera seterusnya %@", "পরবর্তী অ্যালার্ম %@", "अगला अलार्म %@", "ปลุกครั้งถัดไป %@"],

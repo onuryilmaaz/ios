@@ -20,6 +20,7 @@ struct SalahApp: App {
         .task {
           guard !DebugLaunch.isIsolated else { return }
           _ = NetworkMonitor.shared
+          WatchBridge.shared.activate()
           OfflineQueue.shared.onFlushed = { _ in
             Task { await GamificationStore.shared.fetchStats(force: true) }
           }

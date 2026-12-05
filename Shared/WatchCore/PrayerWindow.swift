@@ -9,7 +9,7 @@ import Foundation
 /// - Yatsı–ertesi İmsak: Yatsı vakti (gece yarısından sonra da)
 ///
 /// O anki vakit kılınmışsa sıradaki namazın girmesine sayılır.
-struct PrayerWindow: Equatable, Sendable {
+nonisolated struct PrayerWindow: Equatable, Sendable {
   enum Mode: String, Sendable { case current, upcoming }
 
   /// current: vaktin içindeyiz, `end` = çıkış. upcoming: vakit girmedi, `end` = giriş.
@@ -67,7 +67,7 @@ struct PrayerWindow: Equatable, Sendable {
   }
 }
 
-extension PrayerWindow {
+nonisolated extension PrayerWindow {
   /// Şu andan itibaren `horizon` içindeki vakit geçişleri: geçiş anı ve o andan sonraki pencere.
   /// Sunucu bunları Live Activity'ye push ile gönderir. Kılınan namazlar yalnız o namaz gününün
   /// (ertesi imsaka kadar) pencerelerini etkiler. RN: services/prayerWindow.ts `buildPrayerTimeline`.

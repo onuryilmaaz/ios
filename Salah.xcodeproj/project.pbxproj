@@ -9,14 +9,17 @@
 /* Begin PBXBuildFile section */
 		004E0FE0C66329A5ECC253F1 /* HomeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88502AFE7A692141AF1321B /* HomeTests.swift */; };
 		00D4C70EE8459F7FA0ED7040 /* ReadableLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773C7A646D310C89F0304373 /* ReadableLayout.swift */; };
+		010E143B1F10AB8BDBAB2706 /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */; };
 		01391D11E5CD4F7D921F6238 /* MushafListeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6ABDDDCB2025479C3C1B3FD /* MushafListeningTests.swift */; };
 		01A9669F5A5816B915F69A9D /* ShareImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF364C10F8FE7568F4DC064B /* ShareImageTests.swift */; };
 		01E3762BDE27D66466D65AB1 /* DailyReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38615078B91E1C4878813F25 /* DailyReading.swift */; };
+		0224F3E9952D62C64A50662F /* PrayerDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72478E7CA4C6F6FAA155FF92 /* PrayerDay.swift */; };
 		0291096A1673173180556595 /* UpdateGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2546970F27CFBA632288C15 /* UpdateGate.swift */; };
 		034D2A9E6C0E6113EAFBA502 /* LearnLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67303F2E0C38DA9F060F8C6 /* LearnLook.swift */; };
 		055B8D5F754CEB12F8441147 /* HijriCalendarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1812A4EEF9C1003701EDF58F /* HijriCalendarStore.swift */; };
 		056DF63188BE0C04B0FA3C11 /* mushaf-marks.generated.json in Resources */ = {isa = PBXBuildFile; fileRef = D6DDB00A862AD4AD9D9A90B7 /* mushaf-marks.generated.json */; };
 		059203200C11C2A5100BC890 /* QuranEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0358E964F54DF56817DBBD07 /* QuranEndpoints.swift */; };
+		06089D80E1A5A652FA459C46 /* DayRingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */; };
 		065F4767794414648DD9B107 /* LockVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC42C87E8A2536A9DA1EDB8 /* LockVerses.swift */; };
 		07892DD2C6A8B4C93697113A /* LearnReciteBench.swift in Sources */ = {isa = PBXBuildFile; fileRef = F63B3B6A8E4DA79EAD7BF566 /* LearnReciteBench.swift */; };
 		083E57A1E54AA7976CD9EDA1 /* LearnPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B240B6E57F33D775947C29F /* LearnPath.swift */; };
@@ -43,6 +46,7 @@
 		1749599CED0A12C362B65E0F /* WidgetL10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C61881BE84EDF9AE4892BE0 /* WidgetL10n.swift */; };
 		1808BFDA65E21250208CA068 /* tone_soft.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8EB233DFAB6DFA9B9B7C9134 /* tone_soft.caf */; };
 		18206F4EC7567FE5E912CD03 /* MushafCurlPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19FB487434B1DFE7D7B7FF52 /* MushafCurlPager.swift */; };
+		187C25931EB0C7E0E8389BB5 /* TasbihView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864E944BCA0BA53588DC340E /* TasbihView.swift */; };
 		1ABA9CB0960BC80DAD3D5247 /* YearSummaryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17896DAA3C9AC1C19355BCD /* YearSummaryStore.swift */; };
 		1ABC48E7189847506779C696 /* QuranTextViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1ADB71E88770B87267DEBEC /* QuranTextViews.swift */; };
 		1B89374A8A643AF27BDD9B27 /* LearnDiyanet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739282127E074CD0417A8BAE /* LearnDiyanet.swift */; };
@@ -68,6 +72,7 @@
 		2596210867A3BFDA44234004 /* StatusBanners.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA99883FDCD3F89F215B49F /* StatusBanners.swift */; };
 		2781AADCE31EE9095B32477D /* notif_ezan_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = 257E7D92BF0D847DD089D557 /* notif_ezan_ikindi.caf */; };
 		27CB8EEF6AC1C0C863031913 /* DebugSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B2B4F437243809E1B0912F /* DebugSession.swift */; };
+		28187338C0CBF6E99A984486 /* WatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0008B0C4DA325D0B3FB89C00 /* WatchTests.swift */; };
 		28C810E162362E55FAEDA48F /* tone_chime.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5BD24F7B6106D2978BEACA57 /* tone_chime.caf */; };
 		28DEE794B96172538D244763 /* whisper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 948EBB69539F1D445CC967B5 /* whisper.xcframework */; };
 		29714C5B13BF40820A527BB3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82A86969D99B5BF1C4C9515 /* HomeView.swift */; };
@@ -76,8 +81,10 @@
 		2B99C87CD55E7051A241285F /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = D625A5AF193F17EE5001F3FD /* Card.swift */; };
 		2BBCBE9467DDD913639D5B80 /* MushafService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689267F984E887C48891363B /* MushafService.swift */; };
 		2D9D3FC2358DF73A54424107 /* QiblaMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E173586CFB9360C9533984 /* QiblaMath.swift */; };
+		2DA77D400FA5BED528B7BC22 /* WatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8CAD9B10EBF9E29DA9479B /* WatchModel.swift */; };
 		2E0131BC7D95EE0651526C66 /* StoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1165527BB1E256FE2AD9ABC7 /* StoriesView.swift */; };
 		2E25D7907625FB814DBACFC9 /* SitePongActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE5F28B0ACD63C96E3519FE /* SitePongActivityAttributes.swift */; };
+		2FC4025A9F620A1FE6AD66AA /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */; };
 		309C9C277BA472E8A199F85F /* LearnOrnamentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4CD8BA35D107D5B0D10A739 /* LearnOrnamentsTests.swift */; };
 		30D01D671109C612E65EE44F /* HifzView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0967ED3AFAC20FE62201D2 /* HifzView.swift */; };
 		30F69D21B005CCDE5515A658 /* LearnDiyanetBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76648A471B4C92CE1431D8B7 /* LearnDiyanetBuilder.swift */; };
@@ -130,6 +137,7 @@
 		457C8D211FEBC0522733D48D /* SharedColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E87C28910AB9BC3FEB8065 /* SharedColors.swift */; };
 		4661C737E9BC876B9EB2C196 /* HadithService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8CF70659F3FB12E63DBDAA /* HadithService.swift */; };
 		483472FA9494D5CEB4C6A06A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5C82705437F6C410251410BD /* LaunchScreen.storyboard */; };
+		4854116AEA844ED25431E2D4 /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */; };
 		48B4524844C38992061CAEBC /* KazaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F1CAD18414848ED28E22B9B /* KazaView.swift */; };
 		48C54A91321D0A432EF76C8F /* QuickActionsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D0591C168649C03FD6ED81 /* QuickActionsCard.swift */; };
 		4BA9CC21A2CDF20816A61428 /* all-districts.json in Resources */ = {isa = PBXBuildFile; fileRef = 32AA8A562E388B3E9E51D654 /* all-districts.json */; };
@@ -149,11 +157,13 @@
 		52BE56FFDDBFBF2D4140111D /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA52A173C357E93302F90E2 /* AppLinks.swift */; };
 		53039AF064769C6868655A6C /* VerseShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 517854F936CF5F971BB441F1 /* VerseShareView.swift */; };
 		530BB2D859469B13B89CA7A8 /* GoalsShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CAB11B5AEB2030EB09F7CE /* GoalsShared.swift */; };
+		537C7264DF7999301F5EF4DF /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
 		53FD92D4DE652FBDC7608043 /* PrayerHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7784B32FEF0F484EF5E677B7 /* PrayerHistoryView.swift */; };
 		554F5A0D61F29C0AF441AB6D /* MarkPrayerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824CCCB888C0B01F0FE904F8 /* MarkPrayerIntent.swift */; };
 		557669F230AC5181FF9F2B3B /* notif_ezan_aksam.caf in Resources */ = {isa = PBXBuildFile; fileRef = 1E4764465130CB92CB13A034 /* notif_ezan_aksam.caf */; };
 		57E53A8DE86F9F65C99E1F7B /* MushafMarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D34B270F1468A15484E1BF /* MushafMarks.swift */; };
 		597C727FE1C811A59C45FC97 /* AdminPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA388482C2FBF20A8AFB0BC /* AdminPreview.swift */; };
+		59DE3057A3C5028BD1E93D3F /* PrayerIcons.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C2F15890DE58488C93B75C /* PrayerIcons.generated.swift */; };
 		5B95689A1B54B304BF92AC81 /* PrayerHeroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1078A5D6F6355A9F2E21B708 /* PrayerHeroCard.swift */; };
 		5C2887FE78B28D4355860643 /* Ionicon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8DCB0BF4A0E3D0A82C4932 /* Ionicon.swift */; };
 		5CC56BB297EED5C4BFEAF77F /* PrayerCalc.swift in Sources */ = {isa = PBXBuildFile; fileRef = B927037E5D0775A9B66D8D66 /* PrayerCalc.swift */; };
@@ -178,6 +188,7 @@
 		68E20C49383324A6803693A4 /* ReciteModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C335523C3713048E5917F51B /* ReciteModelStore.swift */; };
 		691E4CEDF68CFFF2AC43AA9C /* fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 1F3EB290B651C9A27CC4B61E /* fixtures */; };
 		6A4CB8D5D47F60F25F5A16C5 /* HutbeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B369E0133519ABAEA73722 /* HutbeService.swift */; };
+		6BF5C3C5368A4316704F8887 /* DayRingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */; };
 		6DE39837D22F7259D2D5CF7A /* VerseListenButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A6312FD4200E8CE2995359 /* VerseListenButton.swift */; };
 		6EBCB5FA08793DD5C95AFE9C /* notif_ezan.caf in Resources */ = {isa = PBXBuildFile; fileRef = 20837FCE0C663F7883782C28 /* notif_ezan.caf */; };
 		6FDF22D2F0CAF6A505E8666B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1321C431D8179FF7AC36B0A /* SettingsView.swift */; };
@@ -198,8 +209,10 @@
 		78CFF1143B93F9EFF18E1315 /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F67CBE6ED7C4259A36CC70 /* PrayerWindow.swift */; };
 		78EF681DF8A79370CA6CE7C7 /* diyanet-packs.json in Resources */ = {isa = PBXBuildFile; fileRef = 5BE1E5C839527A54B738273C /* diyanet-packs.json */; };
 		79EF84319E98D3C580F86345 /* RamadanPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621107C5E5ECDF526E11B5DC /* RamadanPlanTests.swift */; };
+		7A11EBBC8B2FD279AC06BC1C /* WatchNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5E4463AF5B180E664BB94E /* WatchNotifier.swift */; };
 		7A674EBDC7EFB0C2140DF3B7 /* QuranReadingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3C5B110F9BCFF62159C132 /* QuranReadingStore.swift */; };
 		7B3BFFFA41A3035865313CCF /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25474C18EC276429C04AFBEB /* JSONValue.swift */; };
+		7B93B4E4D6AB34C0F45801DF /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A833F27B55298168903580 /* PrayerTimes.swift */; };
 		7BC01AFE1816328B64BB0CD1 /* UthmanicHafs.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EF3764F4AE470045987AE09 /* UthmanicHafs.ttf */; };
 		7BEE6251E7865594304620CD /* VerseTextCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5758D2C2690B475EEA30FBDE /* VerseTextCache.swift */; };
 		7C32E89B2FCD884BA39BE33B /* MushafReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7BA5547C03FB1B64B2FF2E0 /* MushafReaderView.swift */; };
@@ -223,12 +236,13 @@
 		8409143CD0B7E8E90325006C /* LearnAudioSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F39B2A60B07F0594190F708 /* LearnAudioSupport.swift */; };
 		8476B01EDD31D934AFD490E6 /* PrayerLockShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACCF6AC284553E691F84F7DD /* PrayerLockShared.swift */; };
 		84B6455CB035F96FE3393101 /* SalahKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C5D0B6EEC66C6448D65AF5A /* SalahKeychain.swift */; };
-		85B998ACE8CD0C1EFAC2E9C0 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6182A5CD648CD8336403ECDD /* PrayerTimes.swift */; };
 		85E7733336DB0DE208F7614F /* DiyanetPackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6877DE83D30C0F585B59FA7A /* DiyanetPackStore.swift */; };
 		865D0F93CF02BAFA331056E4 /* OzelGunTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABBC1D6D420BE94A0C2B09A /* OzelGunTests.swift */; };
+		866852645985BE66F385E15E /* NextPrayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79FF60C00609C24171C958CB /* NextPrayerViews.swift */; };
 		86712D28D508BD1B537101E8 /* QuranPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = D118C21C788FB1677A4B7621 /* QuranPalette.swift */; };
 		87787FC323C68262D86300A7 /* FastingReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B303FF6E6DE9A5915F177A0 /* FastingReminderTests.swift */; };
 		878946B30A497B1B5820ECB9 /* DhikrStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0593F84D20019BD1E8326353 /* DhikrStore.swift */; };
+		87EE6793BABA6CEEF253020E /* WatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2C5DACBBE217FECB6E043B /* WatchState.swift */; };
 		8837029B12B6B5B684628039 /* MissedPrayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25351DF45178A351522A83E3 /* MissedPrayerTests.swift */; };
 		888CC011620D57AADD96B6C7 /* SurahDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967E4AF5CC19C06E4E7E4294 /* SurahDetailView.swift */; };
 		8913A60C95E402E45FCAA111 /* AlarmKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D8E7D54817985EE40F5D40 /* AlarmKitBridge.swift */; };
@@ -242,18 +256,24 @@
 		8F35444F04FB0EA842AC8E0F /* QuranPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC66533845486FCFA4E09393 /* QuranPreview.swift */; };
 		8FD43BA6FF093FDE17C46FD3 /* TrackerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855B5A726C99E16190A63956 /* TrackerStore.swift */; };
 		9038F61DBB687D3389097BFD /* Feedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08B4196FC47180C559AC6FE /* Feedback.swift */; };
+		92294F676598B464C5EBF199 /* SalahWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9457310F989F941F946B46 /* SalahWatchWidgets.swift */; };
 		9232EC550C3F627E18A06CCF /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC1E0ED6B1B54C94FEB09A8 /* ShareCard.swift */; };
+		9258D60264922A1109480762 /* WatchSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95944AE1A4D9DC2E8DA7659A /* WatchSample.swift */; };
 		925E303ABEB5B0D6AC986CD1 /* LearnCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6863F0767E8D4CA8FB3E366F /* LearnCatalogTests.swift */; };
+		93841BB01993DBC967633589 /* PrayerIcons.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C2F15890DE58488C93B75C /* PrayerIcons.generated.swift */; };
 		93A55E43414EA7EABCDD8191 /* DayRingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C493D346437B47D853EF6AC1 /* DayRingCard.swift */; };
+		94AAD47AEE3CB82FDA0190C3 /* DayRingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */; };
 		94F9050EA2906CA5A4D3C8ED /* AppIconPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C1BDBCB829B0D8D8CE1813 /* AppIconPicker.swift */; };
 		95422BDEBB4A552D270D07D0 /* esma.generated.json in Resources */ = {isa = PBXBuildFile; fileRef = 52114CF02BE4A2D0C89849B2 /* esma.generated.json */; };
 		95982457E44F44B6E8BE263F /* HutbePdfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E803C43D072C766BF7F8F5A /* HutbePdfView.swift */; };
 		96BC051B8A46E240CEAE1AE2 /* PrayerLockCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6511045410DE307F8F267B9 /* PrayerLockCard.swift */; };
+		96C503ACB41B69ABB4ED8DDF /* Tasbih.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C6E9FE3D2747150D0DDC60 /* Tasbih.swift */; };
 		97170ACE33FD214D4660C1B2 /* alarm_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = 53DDC09421DDA9332FF1DB37 /* alarm_ikindi.caf */; };
 		97407931468BD3975F5730CC /* LearnReadingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1714C59CE6CC51DE58F4F100 /* LearnReadingPage.swift */; };
 		9839719482BB449259188D7B /* DuaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CC6B58AD65D6A1AF54DDE2 /* DuaTests.swift */; };
 		9895FD3B372CF0F4D156086B /* mushaf-pages.json in Resources */ = {isa = PBXBuildFile; fileRef = 170B9C0E40FB3326E2BD7508 /* mushaf-pages.json */; };
 		98DCC7032D106EA3E02832DF /* StandardHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF855CCC494A2D4271A4DE0 /* StandardHeader.swift */; };
+		99265B7CB45ECF9901FEF0B5 /* WatchConnectivityClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80C94DAEFD906DDD4EE6E86F /* WatchConnectivityClient.swift */; };
 		9A819A52405B1941D32B9E2D /* LearnOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF09735773C69B6D865F51B9 /* LearnOnboardingView.swift */; };
 		9BD7E6437A59C662F84CBAA9 /* Ionicons.glyphmap.json in Resources */ = {isa = PBXBuildFile; fileRef = 26E68430EE8E20A0AEE6AC14 /* Ionicons.glyphmap.json */; };
 		9CBF68721E40227C3316769F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 744BFB28CD9C4D1740B92B13 /* PrivacyInfo.xcprivacy */; };
@@ -268,6 +288,7 @@
 		9F578BA23F520D26D4553ACF /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
 		9F9B7D9EAA486D62C4DD889C /* DailyReadingSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C18F6A213B410AE74E24F1B7 /* DailyReadingSync.swift */; };
 		9FAB6761DB299AB07874A079 /* SalahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCDC01270443ADA8787FCBF /* SalahApp.swift */; };
+		A25356B07B69E0383409F7FB /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31432C081AD6E1EDD14B6148 /* WatchBridge.swift */; };
 		A2CB14AE7E355D52347B74F2 /* SceneAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2028B67341DBA3E7426C304 /* SceneAnimation.swift */; };
 		A2DFFB554A2041DC1C450A1B /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C34D1C386A70AE5BB19958A /* LocalStore.swift */; };
 		A38F36C7A1C74025EFDF228A /* QuranDownloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = E475DBB0F960F5F51B7D0C43 /* QuranDownloads.swift */; };
@@ -275,6 +296,7 @@
 		A60A56FD9534D5973D6CE9CB /* learn-tajweed-verses.json in Resources */ = {isa = PBXBuildFile; fileRef = 42700C23D5290B078E06E072 /* learn-tajweed-verses.json */; };
 		A66CCB0CC0AED9564E559864 /* diyanet-img in Resources */ = {isa = PBXBuildFile; fileRef = C11E1C939E71B7764C679048 /* diyanet-img */; };
 		A712C9E3FA6A7216305D6AEF /* LocationWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = E77470DBA965A6BF6E127F30 /* LocationWatch.swift */; };
+		A73B64997ABEE0E9EC5061C8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 49211F9E5DBE5143B79FEFAC /* Assets.xcassets */; };
 		A77A65BCC59B8928DA06EDF0 /* GreetingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453A4CACE113CECD380AF8D0 /* GreetingsView.swift */; };
 		A8834A372FF5157BB5B6A8C5 /* Bungee-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CFD6C7662F80AEA92F24822 /* Bungee-Regular.ttf */; };
 		A8E8AD7E97BCA46172CCD96C /* AuthComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5DB7F1E0553B8F7B3358AAA /* AuthComponents.swift */; };
@@ -286,7 +308,6 @@
 		AE85049D2228377A467AB00E /* DhikrView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3326328436A300CFB9838E4C /* DhikrView.swift */; };
 		AF0BFD8E6FA89AC6FDE90753 /* LearnStepViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC8ADCCF93319347FA6170B5 /* LearnStepViews.swift */; };
 		AFE415B7618C29F66BD9F721 /* PushStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0153E5F6E154AC6C16849FAA /* PushStore.swift */; };
-		B04416C8C517A91178A7D658 /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E31E6F68655210276170666 /* PrayerWindow.swift */; };
 		B1054BEC4EFEBB9DEBE13E1F /* Locations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758B8C3DB714977DC17EED13 /* Locations.swift */; };
 		B260BEEC23A6A22AC0E63E6F /* UserAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A83B00A78EA5DF93E7B0AC /* UserAPI.swift */; };
 		B35AF0C2BD269D698EAD2864 /* Localizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B9C492BC66266E207CDC53 /* Localizer.swift */; };
@@ -299,11 +320,13 @@
 		B678E57FF31B10232D6F5884 /* LegacyTokenMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789B8278D9EF23079EECB926 /* LegacyTokenMigration.swift */; };
 		B7AA0F0BA63B39349D5B0BD2 /* PrayerLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09E24BDC1E27314CE7F4D57 /* PrayerLockView.swift */; };
 		B7FA7EA9236D1B910ED4435B /* AdminUsersStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA9B8FC3180390B92528257 /* AdminUsersStore.swift */; };
+		B84113F00937BBC8C0011948 /* WatchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8960F76E1A979C00B94846AB /* WatchTheme.swift */; };
 		BB812A36101737F11B023CDC /* AlarmPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42533B88E2E9434BBF0CCE08 /* AlarmPlan.swift */; };
 		BB9E16E5C75E5162AED68FC4 /* alarm_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = F9C2C1CE18F599E28173337A /* alarm_yatsi.caf */; };
 		BC03D825BC9B580878798195 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D26D845F6DFA0938D28DBB /* AuthStore.swift */; };
 		BC065C41FBDCD883D48886A6 /* TrackerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70468BEA1F7AC82EBB41FA7F /* TrackerModels.swift */; };
 		BC48C533917CDC97CA6865EF /* AppColorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0CFBA6575003A4807D4B5A /* AppColorTests.swift */; };
+		BC8560B285D568372EC7F093 /* SalahWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2E7320DE7B4AA9AA0B50704B /* SalahWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BC9CC46F4CE56401A1D79435 /* LearnWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44626CCB22B7DE04DB1CB3F8 /* LearnWords.swift */; };
 		BCACC2D05ACC6A73A37EBD68 /* InspirationWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CA3A50A100C125289E3F965 /* InspirationWidget.swift */; };
 		BD55F1163A67A1337ECFEF92 /* RamadanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CD747D6ADF333ACEB515B8 /* RamadanStore.swift */; };
@@ -317,9 +340,13 @@
 		C1754B50937DCF8A1C659314 /* BrandMarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B2F39640F00C371833D9D8 /* BrandMarks.swift */; };
 		C19E65ACDBDC8FF6494167C3 /* PrayerLockShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACCF6AC284553E691F84F7DD /* PrayerLockShared.swift */; };
 		C451FE4563DEDCED8F8ADC9D /* prayerIcons.json in Resources */ = {isa = PBXBuildFile; fileRef = 547C50097DE9A2FE40A0B83A /* prayerIcons.json */; };
+		C4C5A923D31B638F59F015E5 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A833F27B55298168903580 /* PrayerTimes.swift */; };
 		C4E0856CF8B1A5E552293557 /* topics.json in Resources */ = {isa = PBXBuildFile; fileRef = 2E7CBA0E41ED6B0BFA24A1FD /* topics.json */; };
+		C4E9E1AA8DB8A603259662F7 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A833F27B55298168903580 /* PrayerTimes.swift */; };
 		C5F4740B07DED78A26E8D1F9 /* SitePongActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE5F28B0ACD63C96E3519FE /* SitePongActivityAttributes.swift */; };
 		C766FE466245A269AE0088DA /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 33B7008C7CDCD952F4A215D1 /* MainInterface.storyboard */; };
+		C8030418AD72841FD574CC76 /* ComplicationGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459370EAC4796DCF1C87C05F /* ComplicationGallery.swift */; };
+		C851DD49858FE7134B2D42BD /* WidgetL10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C61881BE84EDF9AE4892BE0 /* WidgetL10n.swift */; };
 		CB06B774D43AF864F859097C /* duas.generated.json in Resources */ = {isa = PBXBuildFile; fileRef = 11D3987D4DF54340DA9F0B8D /* duas.generated.json */; };
 		CB726E03A85E137712A12EE6 /* SalahAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013F9F34E74990A7124E5055 /* SalahAlarmMetadata.swift */; };
 		CC99A8E3FF5B1868227E5E22 /* SplashSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9F2271A9AB47D6F780A695 /* SplashSequence.swift */; };
@@ -328,6 +355,7 @@
 		CE107EB4CC46754A4284A786 /* DuaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E34AC73DEA9E769C17A9A5 /* DuaView.swift */; };
 		CEF93D700D06B094D88A5C19 /* LearnProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB6DA375A69918DC9A1368F /* LearnProgress.swift */; };
 		CF2AA83D3B3E8FF75A06248B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36264E6E136C8B18AA92A6A8 /* RootView.swift */; };
+		CF3175003D9B7A2A3F67407C /* WatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2C5DACBBE217FECB6E043B /* WatchState.swift */; };
 		CFE53CD013D9B0E1BC9AFB09 /* HomeLayoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D496B3539DC7A0C8FDD1696A /* HomeLayoutView.swift */; };
 		D09D67DC6161B16590FFAD32 /* HomeLayoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461F927C2B922FE4FB1D43CB /* HomeLayoutStore.swift */; };
 		D0E8C163145B208AE38A8D9C /* DhikrTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C23A58212D17F75A654924 /* DhikrTests.swift */; };
@@ -336,6 +364,7 @@
 		D1C7EB729F0FEFB703FBFF34 /* LearnPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725CA59F73CBF366EC697E10 /* LearnPathTests.swift */; };
 		D1E548110C006AB4E7B15E24 /* learn-tajweed.json in Resources */ = {isa = PBXBuildFile; fileRef = DD3A747DCFF2C14F576F3706 /* learn-tajweed.json */; };
 		D1F4E4F28C58696880F2DBF2 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = D9A731ADE68CFBC52F9348C6 /* AppShortcuts.strings */; };
+		D20357666C658F10D992F5DA /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E6956EC5EABA8ADC523921 /* MainView.swift */; };
 		D239958D93A90D494C3532AD /* Ezkar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4846010ACB99E006A8073743 /* Ezkar.swift */; };
 		D28C8E805385BF8A474EAAC9 /* EzkarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606188A370D2BE7389F6CF3D /* EzkarTests.swift */; };
 		D2EAB8DEC2AD52A0519DD9C1 /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E598ACB7A64E51F4B44C2B /* NotificationViewController.swift */; };
@@ -351,13 +380,16 @@
 		D94833B7F5751E10A1A3BE6A /* LearnPathList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D7AAF0548A43E09D9E4BC8D /* LearnPathList.swift */; };
 		DA1181975D03DCDE8EA46B5B /* LearnChoices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42BF0223D3BA50AC159F021F /* LearnChoices.swift */; };
 		DA56611C85C75EF6FFE74C5C /* HutbeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F38CCDBD74B3D7EB657A67 /* HutbeParser.swift */; };
+		DA866E881D68B1C38411576A /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
 		DBBA4336E96227BAE6200818 /* AlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97EC94B518A1156C80D459CB /* AlarmTests.swift */; };
 		DD11A9AE0D334B622B9F8C07 /* DayRingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69114D82EBC55C58DE1C8BA6 /* DayRingWidget.swift */; };
 		DE1F4A9BB1A3E09BC071AF1F /* UsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE69FE39EE1A9141D673491 /* UsageStore.swift */; };
 		DE8F16C6DAA12C381DBCDC15 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531374705ABB082E8BFBFE9D /* APIClient.swift */; };
+		DE9DFD8BB493BC8BBB3CF528 /* SalahWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F07E2AB1E1F42F26AA4B65FD /* SalahWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DF6CCE4C6E712E333F12C830 /* GoalsShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CAB11B5AEB2030EB09F7CE /* GoalsShared.swift */; };
 		DF8F9722483EF4D7CFF477D8 /* LearnDiyanetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C45ABE142A37B2DEA7A9E1 /* LearnDiyanetTests.swift */; };
 		E0B1629EC8772C9186A8BD92 /* EzkarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C41481894F4AA3F912CE666 /* EzkarView.swift */; };
+		E0ECDD0EF35744AD35CD3EB4 /* WatchColorScales.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61689E68E6C56AD05CC2C207 /* WatchColorScales.swift */; };
 		E1115260FB46F91F3A0C257F /* BookFold.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB6DD597FBEF010D1FA9860 /* BookFold.swift */; };
 		E1730038C6015A521F0539FB /* LearnLottie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775DA538D8CFA9964093274A /* LearnLottie.swift */; };
 		E1B8B39A46312503370EB200 /* QuranDownloadsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25535720DD1766151E191D8 /* QuranDownloadsTests.swift */; };
@@ -371,10 +403,14 @@
 		E6BB4F123CD08A451E986C99 /* AssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A59A6EF543FAE1DB5801596 /* AssistantView.swift */; };
 		E80C77941CD6B95CA917B814 /* align-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = A759521CAF531B7C7D760B6F /* align-vectors.json */; };
 		E8404F08A071E870699E840A /* QuranPreview.json in Resources */ = {isa = PBXBuildFile; fileRef = F6426D83C4D0FF4A6CC4EB94 /* QuranPreview.json */; };
+		E87A278BD4CCFA43737B7623 /* WidgetL10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C61881BE84EDF9AE4892BE0 /* WidgetL10n.swift */; };
 		E90180748D3B6652F582A780 /* LearnWordsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91A089A896F1459B9186E1C /* LearnWordsSection.swift */; };
 		E9BBA24D71311122C3245897 /* LearnCatalogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8304E85BAA8A5735689DF23C /* LearnCatalogStore.swift */; };
 		E9BFDF198EDED447C7909C69 /* PrayerLockMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 72095D2F1B70A77F210DE404 /* PrayerLockMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EA145B9786AA568C64B85ACF /* LearnSectionList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098EC72FFC46FC147DCBC9AF /* LearnSectionList.swift */; };
+		EA9D08869E3F0E232376A7DC /* SalahWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A659D6A2B9D55FE41F04B710 /* SalahWatchApp.swift */; };
+		EAA9B07243C773012F581B58 /* NextPrayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79FF60C00609C24171C958CB /* NextPrayerViews.swift */; };
+		EBAEAB2AC6FD9ADF4C17D23D /* WatchColorScales.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61689E68E6C56AD05CC2C207 /* WatchColorScales.swift */; };
 		EC644399CBF7EB97D64DCBF4 /* LockVersesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8360D95FD15AB5F0D7F5D020 /* LockVersesTests.swift */; };
 		ED4F740BB9F2B50E9CB9D0CC /* AuthFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45E4E464507B55E85A6D0E8B /* AuthFlow.swift */; };
 		ED4FB3B4F10BA20D36BF3420 /* SitePongLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA70FBAA735905226DB3324 /* SitePongLiveActivityWidget.swift */; };
@@ -390,6 +426,7 @@
 		F0752CABDFE38573EB000F9D /* LearnReviewSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED95DCE598009177E6434FD /* LearnReviewSessionView.swift */; };
 		F09C301662521C90922B0815 /* HijriCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321727F6662E6F3112FA9B47 /* HijriCalendarView.swift */; };
 		F0A09A5A643E36023DE0BCAE /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1D7C31823A6572A8BEC95E94 /* InfoPlist.strings */; };
+		F106403D5DE00C4776862A7B /* WatchColorScales.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61689E68E6C56AD05CC2C207 /* WatchColorScales.swift */; };
 		F15F0F16FAA8FEAB349414A6 /* DailyReadingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EF3DA19491C6FEEC590649 /* DailyReadingWidget.swift */; };
 		F1FE60C977D195238873CD78 /* HomeRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 723673953F59D7D0C03779D8 /* HomeRoute.swift */; };
 		F2C6FBB840DE16164C23837B /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F88D79BA20084E5B661BA01 /* WidgetSync.swift */; };
@@ -397,11 +434,14 @@
 		F39AA86D1D17A836D45CE0A1 /* SalahAlarmLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A9EA48BDA05096C57B1C14 /* SalahAlarmLiveActivity.swift */; };
 		F3B66EEE8A771C59583B21FA /* WidgetThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9200DD28F40C1A92A2A55D48 /* WidgetThemeTests.swift */; };
 		F579CF7E9EB9F28678EBC8BF /* AmelWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08544C223F1CD8A69C6B4D3 /* AmelWidget.swift */; };
+		F622D9AFCAC04E70757433B5 /* Tasbih.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C6E9FE3D2747150D0DDC60 /* Tasbih.swift */; };
+		F6230C93658E89DBA4493B61 /* WatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2C5DACBBE217FECB6E043B /* WatchState.swift */; };
 		F911E9AB6665647466482C4A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F857A0DD8834B0A1240E1C7 /* Assets.xcassets */; };
 		F94D6E51A89621026C335E0A /* HifzStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CE7AD059D293AACDFC27E2 /* HifzStore.swift */; };
 		FA2AC2F1A5DD99B21DE3B6EA /* YearSummaryRevealTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90709E6B3AF9F65EFD8826E7 /* YearSummaryRevealTests.swift */; };
 		FA88F37BAA3340F13A2A20B3 /* StoreReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE23B203682DEE0C823BCC1F /* StoreReview.swift */; };
 		FB564C53FC5C0745EB3EC2BC /* LearnDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05D4929848046A9B3C85FAF /* LearnDemo.swift */; };
+		FBC6CD314EA474D280B31829 /* Tasbih.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C6E9FE3D2747150D0DDC60 /* Tasbih.swift */; };
 		FBCCDD7BBB9D278EEFFD3590 /* StreakCircleAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EF1A6346BA10C9023F20A3A /* StreakCircleAPI.swift */; };
 		FC70BB6C6CC6E100499C4E1A /* PrayerTrackerCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6C5CBA42808F9C679DEEDE /* PrayerTrackerCard.swift */; };
 		FC836E6AA555D0247BD90A62 /* PrayerTimesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3316ABA0BECCEA21A396D4 /* PrayerTimesService.swift */; };
@@ -416,12 +456,26 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		7F32ED7232E138A876A2DB26 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A95D210DB698E4F7E3E7212 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 72DD56D7C648DA279C8ABDFD;
+			remoteInfo = SalahWatch;
+		};
 		B9C2DEDFF54D710518253281 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 1A95D210DB698E4F7E3E7212 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = F3AC5B8AE26DE2A4F7EB5D20;
 			remoteInfo = SalahWidgets;
+		};
+		BCA02FF98AFF90F7630274E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A95D210DB698E4F7E3E7212 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA5926368CFB67EA64B10CAB;
+			remoteInfo = SalahWatchWidgets;
 		};
 		C759660428788C6000EE65F0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -454,6 +508,28 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		08537EA3AA92F04B62C33308 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BC8560B285D568372EC7F093 /* SalahWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E81B214850DE78172B05BA4 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				DE9DFD8BB493BC8BBB3CF528 /* SalahWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		963721C7E2112C69C1136952 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -471,6 +547,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0008B0C4DA325D0B3FB89C00 /* WatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchTests.swift; sourceTree = "<group>"; };
 		0073749447E62E202EF92EDE /* LearnSectionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnSectionProvider.swift; sourceTree = "<group>"; };
 		00A4055A5CA4DDC236E86213 /* NotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationStore.swift; sourceTree = "<group>"; };
 		013F9F34E74990A7124E5055 /* SalahAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalahAlarmMetadata.swift; sourceTree = "<group>"; };
@@ -481,10 +558,10 @@
 		05BAC1C525BA0B2B7C7665DB /* PrayerLockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLockTests.swift; sourceTree = "<group>"; };
 		06E598ACB7A64E51F4B44C2B /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
 		098EC72FFC46FC147DCBC9AF /* LearnSectionList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnSectionList.swift; sourceTree = "<group>"; };
+		0C2C5DACBBE217FECB6E043B /* WatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchState.swift; sourceTree = "<group>"; };
 		0D0CFBA6575003A4807D4B5A /* AppColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColorTests.swift; sourceTree = "<group>"; };
 		0D8CF70659F3FB12E63DBDAA /* HadithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithService.swift; sourceTree = "<group>"; };
 		0DCC727942763A8C01CAC694 /* learn-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-words.json"; sourceTree = "<group>"; };
-		0E31E6F68655210276170666 /* PrayerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerWindow.swift; sourceTree = "<group>"; };
 		0F6B8C584228EF943412E1D8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1076DA819BC3496E0F85C8C4 /* locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = locales; path = Shared/mobile/src/i18n/locales; sourceTree = SOURCE_ROOT; };
 		1078A5D6F6355A9F2E21B708 /* PrayerHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerHeroCard.swift; sourceTree = "<group>"; };
@@ -538,11 +615,13 @@
 		2D0967ED3AFAC20FE62201D2 /* HifzView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HifzView.swift; sourceTree = "<group>"; };
 		2D7AAF0548A43E09D9E4BC8D /* LearnPathList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnPathList.swift; sourceTree = "<group>"; };
 		2E6C5CBA42808F9C679DEEDE /* PrayerTrackerCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTrackerCard.swift; sourceTree = "<group>"; };
+		2E7320DE7B4AA9AA0B50704B /* SalahWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SalahWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E7CBA0E41ED6B0BFA24A1FD /* topics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = topics.json; sourceTree = "<group>"; };
 		2F1CAD18414848ED28E22B9B /* KazaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KazaView.swift; sourceTree = "<group>"; };
 		2FF002F977EF6F8BCAEA40BA /* LearnHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnHubView.swift; sourceTree = "<group>"; };
 		305477F2C81CBAB4B9D08142 /* DailyReadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReadingView.swift; sourceTree = "<group>"; };
 		30EF3DA19491C6FEEC590649 /* DailyReadingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReadingWidget.swift; sourceTree = "<group>"; };
+		31432C081AD6E1EDD14B6148 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		321727F6662E6F3112FA9B47 /* HijriCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijriCalendarView.swift; sourceTree = "<group>"; };
 		32AA8A562E388B3E9E51D654 /* all-districts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "all-districts.json"; sourceTree = "<group>"; };
 		3326328436A300CFB9838E4C /* DhikrView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DhikrView.swift; sourceTree = "<group>"; };
@@ -585,6 +664,7 @@
 		44D0591C168649C03FD6ED81 /* QuickActionsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionsCard.swift; sourceTree = "<group>"; };
 		450F25E294C9D15B9B621EA1 /* GoalsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsWidget.swift; sourceTree = "<group>"; };
 		453A4CACE113CECD380AF8D0 /* GreetingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingsView.swift; sourceTree = "<group>"; };
+		459370EAC4796DCF1C87C05F /* ComplicationGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComplicationGallery.swift; sourceTree = "<group>"; };
 		45E4E464507B55E85A6D0E8B /* AuthFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlow.swift; sourceTree = "<group>"; };
 		461F927C2B922FE4FB1D43CB /* HomeLayoutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeLayoutStore.swift; sourceTree = "<group>"; };
 		46AAF4DF4299E043DD0DA181 /* ezkar.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ezkar.json; sourceTree = "<group>"; };
@@ -592,8 +672,10 @@
 		47C3685A6B3BB09BD5216BFC /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 		4846010ACB99E006A8073743 /* Ezkar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ezkar.swift; sourceTree = "<group>"; };
 		48F1BF7DC5F5597D27048928 /* QuranService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranService.swift; sourceTree = "<group>"; };
+		49211F9E5DBE5143B79FEFAC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		49C5D730AB84F24697991AD9 /* DuaJournalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuaJournalStore.swift; sourceTree = "<group>"; };
 		4A59A6EF543FAE1DB5801596 /* AssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistantView.swift; sourceTree = "<group>"; };
+		4B8CAD9B10EBF9E29DA9479B /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
 		4BF764652662DDC95ABC0B78 /* NotificationSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettings.swift; sourceTree = "<group>"; };
 		4C3316ABA0BECCEA21A396D4 /* PrayerTimesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesService.swift; sourceTree = "<group>"; };
 		4D9F2271A9AB47D6F780A695 /* SplashSequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashSequence.swift; sourceTree = "<group>"; };
@@ -629,13 +711,14 @@
 		5D8B15C3C905DA455775D5BB /* SurahBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurahBrowserView.swift; sourceTree = "<group>"; };
 		5DC04AD29F9B9E7C929C7154 /* SalahTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SalahTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E41EE46C447140ED613B1A2 /* LearnTajweedSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnTajweedSection.swift; sourceTree = "<group>"; };
+		5E5E4463AF5B180E664BB94E /* WatchNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchNotifier.swift; sourceTree = "<group>"; };
 		5EF1A6346BA10C9023F20A3A /* StreakCircleAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCircleAPI.swift; sourceTree = "<group>"; };
 		5EF3764F4AE470045987AE09 /* UthmanicHafs.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = UthmanicHafs.ttf; sourceTree = "<group>"; };
 		5FF855CCC494A2D4271A4DE0 /* StandardHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardHeader.swift; sourceTree = "<group>"; };
 		606188A370D2BE7389F6CF3D /* EzkarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EzkarTests.swift; sourceTree = "<group>"; };
 		607EACF9953D05E03F315F71 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		61689E68E6C56AD05CC2C207 /* WatchColorScales.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchColorScales.swift; sourceTree = "<group>"; };
 		61777C40E2416E7B802943CD /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
-		6182A5CD648CD8336403ECDD /* PrayerTimes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimes.swift; sourceTree = "<group>"; };
 		621107C5E5ECDF526E11B5DC /* RamadanPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RamadanPlanTests.swift; sourceTree = "<group>"; };
 		622246360CCEF0F32193B0A9 /* stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = stories.json; sourceTree = "<group>"; };
 		6371FBCE01469BC6D5D22E02 /* QiblaFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaFinderView.swift; sourceTree = "<group>"; };
@@ -671,6 +754,7 @@
 		70B5E90E570E1E240F1C9133 /* InsightCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCards.swift; sourceTree = "<group>"; };
 		72095D2F1B70A77F210DE404 /* PrayerLockMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrayerLockMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		723673953F59D7D0C03779D8 /* HomeRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRoute.swift; sourceTree = "<group>"; };
+		72478E7CA4C6F6FAA155FF92 /* PrayerDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerDay.swift; sourceTree = "<group>"; };
 		725CA59F73CBF366EC697E10 /* LearnPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnPathTests.swift; sourceTree = "<group>"; };
 		72B2B4F437243809E1B0912F /* DebugSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSession.swift; sourceTree = "<group>"; };
 		739282127E074CD0417A8BAE /* LearnDiyanet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnDiyanet.swift; sourceTree = "<group>"; };
@@ -686,6 +770,7 @@
 		775DA538D8CFA9964093274A /* LearnLottie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnLottie.swift; sourceTree = "<group>"; };
 		7784B32FEF0F484EF5E677B7 /* PrayerHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerHistoryView.swift; sourceTree = "<group>"; };
 		789B8278D9EF23079EECB926 /* LegacyTokenMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyTokenMigration.swift; sourceTree = "<group>"; };
+		79FF60C00609C24171C958CB /* NextPrayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextPrayerViews.swift; sourceTree = "<group>"; };
 		7A293950A09220EAC5C93E99 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		7A46711268EE853863C7E38B /* HijriCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijriCalendarTests.swift; sourceTree = "<group>"; };
 		7B8F2AFF3A9E81A42582CC4D /* LearnComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnComponents.swift; sourceTree = "<group>"; };
@@ -697,17 +782,20 @@
 		8001355913CEA9D610F797EC /* learn-quran-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-quran-words.json"; sourceTree = "<group>"; };
 		802FAF502E1C7872AC82354B /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
 		8098D1C8E823B0D1B0481EEA /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		80C94DAEFD906DDD4EE6E86F /* WatchConnectivityClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnectivityClient.swift; sourceTree = "<group>"; };
 		824CCCB888C0B01F0FE904F8 /* MarkPrayerIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkPrayerIntent.swift; sourceTree = "<group>"; };
 		8304E85BAA8A5735689DF23C /* LearnCatalogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnCatalogStore.swift; sourceTree = "<group>"; };
 		8360D95FD15AB5F0D7F5D020 /* LockVersesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockVersesTests.swift; sourceTree = "<group>"; };
 		83CB86DE1C8801450993BC3E /* RamadanPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RamadanPlan.swift; sourceTree = "<group>"; };
 		855B5A726C99E16190A63956 /* TrackerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerStore.swift; sourceTree = "<group>"; };
+		864E944BCA0BA53588DC340E /* TasbihView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbihView.swift; sourceTree = "<group>"; };
 		87A6E849A47EAC16EB85CD19 /* PrayerCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerCacheTests.swift; sourceTree = "<group>"; };
 		87B045BE47D1A9236C7B982F /* MushafWordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafWordCard.swift; sourceTree = "<group>"; };
 		87BF5CF784E8C08642A17A24 /* OneTimeCodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneTimeCodeTests.swift; sourceTree = "<group>"; };
 		886FAF350718359CBE5CBF10 /* LearnLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnLesson.swift; sourceTree = "<group>"; };
 		8883E7CF41C2A62B1506D380 /* AlarmsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmsView.swift; sourceTree = "<group>"; };
 		888E6A69D9AD07B07F3B2C9E /* MigrationUpgradeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationUpgradeTests.swift; sourceTree = "<group>"; };
+		8960F76E1A979C00B94846AB /* WatchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchTheme.swift; sourceTree = "<group>"; };
 		89D34B270F1468A15484E1BF /* MushafMarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafMarks.swift; sourceTree = "<group>"; };
 		89D91E1E832FC49D42D923FF /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		8A235E62CD2ADFBA86376BC9 /* LearnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnTests.swift; sourceTree = "<group>"; };
@@ -735,11 +823,14 @@
 		949A565E1D24819DD81C2748 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		949BAB68AF535780DFB055BE /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9572439A490C31896F211CB6 /* DailyInspirationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyInspirationCard.swift; sourceTree = "<group>"; };
+		95944AE1A4D9DC2E8DA7659A /* WatchSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSample.swift; sourceTree = "<group>"; };
 		967E4AF5CC19C06E4E7E4294 /* SurahDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurahDetailView.swift; sourceTree = "<group>"; };
 		96D960F0011A8ED873BFD358 /* LearnReciteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReciteViews.swift; sourceTree = "<group>"; };
 		97EC94B518A1156C80D459CB /* AlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTests.swift; sourceTree = "<group>"; };
 		97FDDE5FF7F67D3A12F3214A /* NotificationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViews.swift; sourceTree = "<group>"; };
 		98275571C309DDB1E99037C7 /* ShareCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCards.swift; sourceTree = "<group>"; };
+		988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayRingGeometry.swift; sourceTree = "<group>"; };
+		98C6E9FE3D2747150D0DDC60 /* Tasbih.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tasbih.swift; sourceTree = "<group>"; };
 		994A2A9589D57C2CB33116B0 /* AdminViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminViews.swift; sourceTree = "<group>"; };
 		9988F17DC12786F66390A0FF /* SiriShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriShortcuts.swift; sourceTree = "<group>"; };
 		99E836E6064FBF0A32A9E9CE /* ReciteReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciteReading.swift; sourceTree = "<group>"; };
@@ -755,6 +846,7 @@
 		9F68C7BA2E8950D58DE59B05 /* QiblaCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaCameraView.swift; sourceTree = "<group>"; };
 		9F857A0DD8834B0A1240E1C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9F8DCB0BF4A0E3D0A82C4932 /* Ionicon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ionicon.swift; sourceTree = "<group>"; };
+		9F9457310F989F941F946B46 /* SalahWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalahWatchWidgets.swift; sourceTree = "<group>"; };
 		9FF5F74F84A8A66AAC3FD191 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A03F8C8B61793BE26B2322EF /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		A056C70A3A8C99BA35E5B2EE /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -770,6 +862,7 @@
 		A4CD8BA35D107D5B0D10A739 /* LearnOrnamentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnOrnamentsTests.swift; sourceTree = "<group>"; };
 		A52506BF84FD50D8D65FF64C /* LogFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFormView.swift; sourceTree = "<group>"; };
 		A6487CE2004CD37681772B01 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		A659D6A2B9D55FE41F04B710 /* SalahWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalahWatchApp.swift; sourceTree = "<group>"; };
 		A66B7A82BCBC2599C8F841D5 /* ReciteAlign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciteAlign.swift; sourceTree = "<group>"; };
 		A759521CAF531B7C7D760B6F /* align-vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "align-vectors.json"; sourceTree = "<group>"; };
 		A838500FB826FEA163230153 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
@@ -824,6 +917,7 @@
 		C5DB7F1E0553B8F7B3358AAA /* AuthComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthComponents.swift; sourceTree = "<group>"; };
 		C6511045410DE307F8F267B9 /* PrayerLockCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLockCard.swift; sourceTree = "<group>"; };
 		C7D26D845F6DFA0938D28DBB /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		C8A833F27B55298168903580 /* PrayerTimes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimes.swift; sourceTree = "<group>"; };
 		C8C7BF4DBA0B8CB868E0B872 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C8CA2E65405E5DEB34F6ABED /* SalahNotificationContent.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SalahNotificationContent.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8D82C743332EB1F76531D84 /* LearnHubCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnHubCards.swift; sourceTree = "<group>"; };
@@ -893,6 +987,7 @@
 		ECA7B3782CB0ECDC496A548E /* ForbiddenTimes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForbiddenTimes.swift; sourceTree = "<group>"; };
 		EE4F996431FCABEF436292F1 /* LearnPhase2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnPhase2Tests.swift; sourceTree = "<group>"; };
 		F05D4929848046A9B3C85FAF /* LearnDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnDemo.swift; sourceTree = "<group>"; };
+		F07E2AB1E1F42F26AA4B65FD /* SalahWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SalahWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F188AFCED4006CD6C5C180FF /* LearnReciteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReciteTests.swift; sourceTree = "<group>"; };
 		F1D4C233C2AC8E0A59735EEA /* DhikrCountSymbols.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = DhikrCountSymbols.xcassets; sourceTree = "<group>"; };
 		F1E7D3A88388884CA052CB28 /* LearnContentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnContentService.swift; sourceTree = "<group>"; };
@@ -900,6 +995,7 @@
 		F262EDDA8021346ED7D93239 /* MushafOrnaments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafOrnaments.swift; sourceTree = "<group>"; };
 		F3E9095DDF736CDCA1376FBF /* QuranTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranTests.swift; sourceTree = "<group>"; };
 		F4B99D80A55C9441161A095C /* surahNamesEn.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = surahNamesEn.json; sourceTree = "<group>"; };
+		F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerWindow.swift; sourceTree = "<group>"; };
 		F5CAB11B5AEB2030EB09F7CE /* GoalsShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsShared.swift; sourceTree = "<group>"; };
 		F63B3B6A8E4DA79EAD7BF566 /* LearnReciteBench.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReciteBench.swift; sourceTree = "<group>"; };
 		F6426D83C4D0FF4A6CC4EB94 /* QuranPreview.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = QuranPreview.json; sourceTree = "<group>"; };
@@ -907,6 +1003,7 @@
 		F82A86969D99B5BF1C4C9515 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F8B2F39640F00C371833D9D8 /* BrandMarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandMarks.swift; sourceTree = "<group>"; };
 		F8CB8313061692ADE4AAC76B /* AdminTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminTests.swift; sourceTree = "<group>"; };
+		F8E6956EC5EABA8ADC523921 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		F9C2C1CE18F599E28173337A /* alarm_yatsi.caf */ = {isa = PBXFileReference; path = alarm_yatsi.caf; sourceTree = "<group>"; };
 		FBEF22BC60DCFD32E8F78336 /* LearnReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReview.swift; sourceTree = "<group>"; };
 		FC112E77656DDBC07614A72B /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -934,6 +1031,16 @@
 				948EBB69539F1D445CC967B5 /* whisper.xcframework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0B621A046AD33F2BCD9DC3CD /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				A446D91B616F8608590E56C0 /* App */,
+				54781466AEEC667EA6FF97F4 /* Shared */,
+				9861C3D24478D849093334F5 /* Widgets */,
+			);
+			path = Watch;
 			sourceTree = "<group>";
 		};
 		0CA52DE2984EF1D0E3318BC8 /* Alarm */ = {
@@ -1011,6 +1118,7 @@
 				9A02269AEAEB6C3E65768730 /* TrackerTests.swift */,
 				440AA574173D8837F45931AD /* UsageTests.swift */,
 				C9C94FF3E35310C4326C037F /* WallpaperSaveTests.swift */,
+				0008B0C4DA325D0B3FB89C00 /* WatchTests.swift */,
 				9200DD28F40C1A92A2A55D48 /* WidgetThemeTests.swift */,
 				90709E6B3AF9F65EFD8826E7 /* YearSummaryRevealTests.swift */,
 			);
@@ -1094,6 +1202,7 @@
 				F0718792249B6E6563D0F8FC /* Salah */,
 				18BC47C8F4CA074587E2F61C /* SalahTests */,
 				93B5E14F017C998CF1D6FE84 /* Shared */,
+				0B621A046AD33F2BCD9DC3CD /* Watch */,
 				F494F10B6D8853D4ECA068AD /* Widgets */,
 				082B3B3692A4BBD5BCB47C27 /* Frameworks */,
 				CC006CE3826E35F4BBF02B9D /* Products */,
@@ -1214,6 +1323,7 @@
 				B136F9BFB54EF00B31F6A66C /* Theme */,
 				DF22374FEF3A09BA7147F2A3 /* Tracker */,
 				EFDC24633D1ADE8B94036371 /* Usage */,
+				EE60D34CE4620259DA76E3B3 /* Watch */,
 				3D37F8F05C4D9FBF63BC3EE4 /* Widgets */,
 			);
 			path = Core;
@@ -1269,6 +1379,14 @@
 				F261D05107478B1257BB7EB9 /* HutbeView.swift */,
 			);
 			path = Dua;
+			sourceTree = "<group>";
+		};
+		54781466AEEC667EA6FF97F4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				79FF60C00609C24171C958CB /* NextPrayerViews.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		5617FF2AAB1760BDDCAA0F2D /* constants */ = {
@@ -1469,6 +1587,7 @@
 			children = (
 				D08544C223F1CD8A69C6B4D3 /* AmelWidget.swift */,
 				30EF3DA19491C6FEEC590649 /* DailyReadingWidget.swift */,
+				988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */,
 				69114D82EBC55C58DE1C8BA6 /* DayRingWidget.swift */,
 				F1D4C233C2AC8E0A59735EEA /* DhikrCountSymbols.xcassets */,
 				13999726778E8400A00206B6 /* DhikrWidget.swift */,
@@ -1625,6 +1744,7 @@
 			isa = PBXGroup;
 			children = (
 				4B5F55FBCB312D88260B96CC /* mobile */,
+				D3512305FCA6FE3480343E98 /* WatchCore */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1635,6 +1755,14 @@
 				2C41481894F4AA3F912CE666 /* EzkarView.swift */,
 			);
 			path = Ezkar;
+			sourceTree = "<group>";
+		};
+		9861C3D24478D849093334F5 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				9F9457310F989F941F946B46 /* SalahWatchWidgets.swift */,
+			);
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 		9C518A0872102584BC79CE19 /* widget-src */ = {
@@ -1661,9 +1789,8 @@
 				E77470DBA965A6BF6E127F30 /* LocationWatch.swift */,
 				E3E987422567A969490CA49A /* OzelGunStore.swift */,
 				B927037E5D0775A9B66D8D66 /* PrayerCalc.swift */,
-				6182A5CD648CD8336403ECDD /* PrayerTimes.swift */,
+				72478E7CA4C6F6FAA155FF92 /* PrayerDay.swift */,
 				4C3316ABA0BECCEA21A396D4 /* PrayerTimesService.swift */,
-				0E31E6F68655210276170666 /* PrayerWindow.swift */,
 				C9E173586CFB9360C9533984 /* QiblaMath.swift */,
 				CF2C0444A25AD417755E0B01 /* QiblaStore.swift */,
 			);
@@ -1684,6 +1811,23 @@
 				ACCF6AC284553E691F84F7DD /* PrayerLockShared.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		A446D91B616F8608590E56C0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				49211F9E5DBE5143B79FEFAC /* Assets.xcassets */,
+				459370EAC4796DCF1C87C05F /* ComplicationGallery.swift */,
+				F8E6956EC5EABA8ADC523921 /* MainView.swift */,
+				A659D6A2B9D55FE41F04B710 /* SalahWatchApp.swift */,
+				864E944BCA0BA53588DC340E /* TasbihView.swift */,
+				80C94DAEFD906DDD4EE6E86F /* WatchConnectivityClient.swift */,
+				4B8CAD9B10EBF9E29DA9479B /* WatchModel.swift */,
+				5E5E4463AF5B180E664BB94E /* WatchNotifier.swift */,
+				95944AE1A4D9DC2E8DA7659A /* WatchSample.swift */,
+				8960F76E1A979C00B94846AB /* WatchTheme.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 		AF4A359A76A90FE22BFFF338 /* PrayerLock */ = {
@@ -1828,6 +1972,8 @@
 				1A090191B2CF26A55B3E6D08 /* Salah.app */,
 				C8CA2E65405E5DEB34F6ABED /* SalahNotificationContent.appex */,
 				5DC04AD29F9B9E7C929C7154 /* SalahTests.xctest */,
+				F07E2AB1E1F42F26AA4B65FD /* SalahWatch.app */,
+				2E7320DE7B4AA9AA0B50704B /* SalahWatchWidgets.appex */,
 				3B9EC4EEB18C95297002D195 /* SalahWidgets.appex */,
 			);
 			name = Products;
@@ -1878,6 +2024,18 @@
 				A36A9CC54678150F27DD3F44 /* WallpaperView.swift */,
 			);
 			path = Share;
+			sourceTree = "<group>";
+		};
+		D3512305FCA6FE3480343E98 /* WatchCore */ = {
+			isa = PBXGroup;
+			children = (
+				C8A833F27B55298168903580 /* PrayerTimes.swift */,
+				F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */,
+				98C6E9FE3D2747150D0DDC60 /* Tasbih.swift */,
+				61689E68E6C56AD05CC2C207 /* WatchColorScales.swift */,
+				0C2C5DACBBE217FECB6E043B /* WatchState.swift */,
+			);
+			path = WatchCore;
 			sourceTree = "<group>";
 		};
 		D48B06BD374B39B5F33DD6BE /* Alarm */ = {
@@ -1951,6 +2109,14 @@
 				36B3849493B4B1665D90CF03 /* DuaLibrary.swift */,
 			);
 			path = Dua;
+			sourceTree = "<group>";
+		};
+		EE60D34CE4620259DA76E3B3 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				31432C081AD6E1EDD14B6148 /* WatchBridge.swift */,
+			);
+			path = Watch;
 			sourceTree = "<group>";
 		};
 		EFA7E02DA1C19527920E61F9 /* __tests__ */ = {
@@ -2029,6 +2195,26 @@
 			productReference = 72095D2F1B70A77F210DE404 /* PrayerLockMonitor.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		72DD56D7C648DA279C8ABDFD /* SalahWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 160F3D2B90BE03BEFF675C48 /* Build configuration list for PBXNativeTarget "SalahWatch" */;
+			buildPhases = (
+				D943FBDEC1C775A4EE3FF827 /* Sources */,
+				FC610CC8C23E506ABCCA817B /* Resources */,
+				08537EA3AA92F04B62C33308 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE1F9879AABBCB48A012A159 /* PBXTargetDependency */,
+			);
+			name = SalahWatch;
+			packageProductDependencies = (
+			);
+			productName = SalahWatch;
+			productReference = F07E2AB1E1F42F26AA4B65FD /* SalahWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		78790FDE2403CA818DCB4424 /* PrayerLockShield */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7801316BED15CE44F7BF413E /* Build configuration list for PBXNativeTarget "PrayerLockShield" */;
@@ -2084,6 +2270,23 @@
 			productReference = C8CA2E65405E5DEB34F6ABED /* SalahNotificationContent.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		AA5926368CFB67EA64B10CAB /* SalahWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CEB4F979E4348FEBE08AFB2A /* Build configuration list for PBXNativeTarget "SalahWatchWidgets" */;
+			buildPhases = (
+				09126297517467E800C9CF77 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SalahWatchWidgets;
+			packageProductDependencies = (
+			);
+			productName = SalahWatchWidgets;
+			productReference = 2E7320DE7B4AA9AA0B50704B /* SalahWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F3AC5B8AE26DE2A4F7EB5D20 /* SalahWidgets */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = DF9C944B954A6CB9EA2EBE03 /* Build configuration list for PBXNativeTarget "SalahWidgets" */;
@@ -2110,6 +2313,7 @@
 				BA9B253CA3126ECB7B8C440C /* Resources */,
 				641C186F81CB4575734E182D /* Frameworks */,
 				963721C7E2112C69C1136952 /* Embed Foundation Extensions */,
+				4E81B214850DE78172B05BA4 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
@@ -2118,6 +2322,7 @@
 				21D5A09E1E426C4507AA1C65 /* PBXTargetDependency */,
 				753991AB298479681EE58719 /* PBXTargetDependency */,
 				7C4DE9A4AE7B1FD56EDF81EE /* PBXTargetDependency */,
+				E6C5F0E377394428FA1B8D88 /* PBXTargetDependency */,
 			);
 			name = Salah;
 			packageProductDependencies = (
@@ -2139,6 +2344,9 @@
 					5AEAD799470E9DA59E1A0ECB = {
 						DevelopmentTeam = T9F78GA3Y9;
 					};
+					72DD56D7C648DA279C8ABDFD = {
+						DevelopmentTeam = T9F78GA3Y9;
+					};
 					78790FDE2403CA818DCB4424 = {
 						DevelopmentTeam = T9F78GA3Y9;
 					};
@@ -2146,6 +2354,9 @@
 						DevelopmentTeam = T9F78GA3Y9;
 					};
 					9611C04D85F6E823E06AAD8A = {
+						DevelopmentTeam = T9F78GA3Y9;
+					};
+					AA5926368CFB67EA64B10CAB = {
 						DevelopmentTeam = T9F78GA3Y9;
 					};
 					F3AC5B8AE26DE2A4F7EB5D20 = {
@@ -2191,6 +2402,8 @@
 				78790FDE2403CA818DCB4424 /* PrayerLockShield */,
 				9611C04D85F6E823E06AAD8A /* SalahNotificationContent */,
 				F3AC5B8AE26DE2A4F7EB5D20 /* SalahWidgets */,
+				72DD56D7C648DA279C8ABDFD /* SalahWatch */,
+				AA5926368CFB67EA64B10CAB /* SalahWatchWidgets */,
 				877ED6A841EF0A94B555F645 /* SalahTests */,
 			);
 		};
@@ -2293,9 +2506,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FC610CC8C23E506ABCCA817B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A73B64997ABEE0E9EC5061C8 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		09126297517467E800C9CF77 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA866E881D68B1C38411576A /* CustomPalette.swift in Sources */,
+				94AAD47AEE3CB82FDA0190C3 /* DayRingGeometry.swift in Sources */,
+				866852645985BE66F385E15E /* NextPrayerViews.swift in Sources */,
+				59DE3057A3C5028BD1E93D3F /* PrayerIcons.generated.swift in Sources */,
+				C4C5A923D31B638F59F015E5 /* PrayerTimes.swift in Sources */,
+				010E143B1F10AB8BDBAB2706 /* PrayerWindow.swift in Sources */,
+				92294F676598B464C5EBF199 /* SalahWatchWidgets.swift in Sources */,
+				FBC6CD314EA474D280B31829 /* Tasbih.swift in Sources */,
+				F106403D5DE00C4776862A7B /* WatchColorScales.swift in Sources */,
+				F6230C93658E89DBA4493B61 /* WatchState.swift in Sources */,
+				E87A278BD4CCFA43737B7623 /* WidgetL10n.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		2B69B4CCF5E82CA41B6909CB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2303,6 +2542,7 @@
 				F579CF7E9EB9F28678EBC8BF /* AmelWidget.swift in Sources */,
 				9F578BA23F520D26D4553ACF /* CustomPalette.swift in Sources */,
 				F15F0F16FAA8FEAB349414A6 /* DailyReadingWidget.swift in Sources */,
+				6BF5C3C5368A4316704F8887 /* DayRingGeometry.swift in Sources */,
 				DD11A9AE0D334B622B9F8C07 /* DayRingWidget.swift in Sources */,
 				75190FD5A1301EF91D97E207 /* DhikrShared.swift in Sources */,
 				FD26077A8A421453A4B5BECE /* DhikrWidget.swift in Sources */,
@@ -2380,6 +2620,7 @@
 				129D12BA462A40339B17ED40 /* TrackerTests.swift in Sources */,
 				BF8A3AD73001AAB16485EEDA /* UsageTests.swift in Sources */,
 				5D57DD897617CC7F3052E1C0 /* WallpaperSaveTests.swift in Sources */,
+				28187338C0CBF6E99A984486 /* WatchTests.swift in Sources */,
 				F3B66EEE8A771C59583B21FA /* WidgetThemeTests.swift in Sources */,
 				FA2AC2F1A5DD99B21DE3B6EA /* YearSummaryRevealTests.swift in Sources */,
 			);
@@ -2553,6 +2794,7 @@
 				1C1B3F4BC543F9DE28B4E533 /* OzelGunView.swift in Sources */,
 				3233DF4CD41182CC0B33F677 /* Palette.swift in Sources */,
 				5CC56BB297EED5C4BFEAF77F /* PrayerCalc.swift in Sources */,
+				0224F3E9952D62C64A50662F /* PrayerDay.swift in Sources */,
 				5B95689A1B54B304BF92AC81 /* PrayerHeroCard.swift in Sources */,
 				53FD92D4DE652FBDC7608043 /* PrayerHistoryView.swift in Sources */,
 				96BC051B8A46E240CEAE1AE2 /* PrayerLockCard.swift in Sources */,
@@ -2560,10 +2802,10 @@
 				34A5D063290D00527A79556D /* PrayerLockStore.swift in Sources */,
 				B7AA0F0BA63B39349D5B0BD2 /* PrayerLockView.swift in Sources */,
 				325B607AC7281152A2F08D07 /* PrayerNames.swift in Sources */,
-				85B998ACE8CD0C1EFAC2E9C0 /* PrayerTimes.swift in Sources */,
+				C4E9E1AA8DB8A603259662F7 /* PrayerTimes.swift in Sources */,
 				FC836E6AA555D0247BD90A62 /* PrayerTimesService.swift in Sources */,
 				FC70BB6C6CC6E100499C4E1A /* PrayerTrackerCard.swift in Sources */,
-				B04416C8C517A91178A7D658 /* PrayerWindow.swift in Sources */,
+				2FC4025A9F620A1FE6AD66AA /* PrayerWindow.swift in Sources */,
 				1F607BD374B138B44269348E /* ProfileView.swift in Sources */,
 				AFE415B7618C29F66BD9F721 /* PushStore.swift in Sources */,
 				EF8CEAD06686BBC615CDFAD6 /* QiblaCameraView.swift in Sources */,
@@ -2621,6 +2863,7 @@
 				1138B8A95B5A004E2A04AA3D /* StreakCirclesView.swift in Sources */,
 				8CADF54CC490DB5DA8077920 /* SurahBrowserView.swift in Sources */,
 				888CC011620D57AADD96B6C7 /* SurahDetailView.swift in Sources */,
+				96C503ACB41B69ABB4ED8DDF /* Tasbih.swift in Sources */,
 				0DA8CEDECEC83C3F1B813F23 /* Theme.swift in Sources */,
 				3891AAB8D3DDBE27A9DAA8C1 /* TokenStore.swift in Sources */,
 				FCD26BDDDB405B5C01758D9F /* Topics.swift in Sources */,
@@ -2639,6 +2882,9 @@
 				7BEE6251E7865594304620CD /* VerseTextCache.swift in Sources */,
 				0F0E9E3691A9525AB68C98EE /* WallpaperCanvas.swift in Sources */,
 				E25FB915967BD10924B45FF5 /* WallpaperView.swift in Sources */,
+				A25356B07B69E0383409F7FB /* WatchBridge.swift in Sources */,
+				EBAEAB2AC6FD9ADF4C17D23D /* WatchColorScales.swift in Sources */,
+				CF3175003D9B7A2A3F67407C /* WatchState.swift in Sources */,
 				CD82579CE4A157752677C5AA /* WeekDays.swift in Sources */,
 				3DC971D64A9F1E6E22FA63D1 /* WelcomeView.swift in Sources */,
 				D577AD5CCC3BC9EEE70C3706 /* WidgetBridge.swift in Sources */,
@@ -2666,6 +2912,32 @@
 				7159EDE818BC986073CA5C94 /* CustomPalette.swift in Sources */,
 				12A74CF74DD52391ACC7AC23 /* PrayerLockShared.swift in Sources */,
 				E3880C21D98BCFA8DD488F60 /* PrayerLockShield.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D943FBDEC1C775A4EE3FF827 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8030418AD72841FD574CC76 /* ComplicationGallery.swift in Sources */,
+				537C7264DF7999301F5EF4DF /* CustomPalette.swift in Sources */,
+				06089D80E1A5A652FA459C46 /* DayRingGeometry.swift in Sources */,
+				D20357666C658F10D992F5DA /* MainView.swift in Sources */,
+				EAA9B07243C773012F581B58 /* NextPrayerViews.swift in Sources */,
+				93841BB01993DBC967633589 /* PrayerIcons.generated.swift in Sources */,
+				7B93B4E4D6AB34C0F45801DF /* PrayerTimes.swift in Sources */,
+				4854116AEA844ED25431E2D4 /* PrayerWindow.swift in Sources */,
+				EA9D08869E3F0E232376A7DC /* SalahWatchApp.swift in Sources */,
+				F622D9AFCAC04E70757433B5 /* Tasbih.swift in Sources */,
+				187C25931EB0C7E0E8389BB5 /* TasbihView.swift in Sources */,
+				E0ECDD0EF35744AD35CD3EB4 /* WatchColorScales.swift in Sources */,
+				99265B7CB45ECF9901FEF0B5 /* WatchConnectivityClient.swift in Sources */,
+				2DA77D400FA5BED528B7BC22 /* WatchModel.swift in Sources */,
+				7A11EBBC8B2FD279AC06BC1C /* WatchNotifier.swift in Sources */,
+				9258D60264922A1109480762 /* WatchSample.swift in Sources */,
+				87EE6793BABA6CEEF253020E /* WatchState.swift in Sources */,
+				B84113F00937BBC8C0011948 /* WatchTheme.swift in Sources */,
+				C851DD49858FE7134B2D42BD /* WidgetL10n.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2704,6 +2976,16 @@
 			isa = PBXTargetDependency;
 			target = 5AEAD799470E9DA59E1A0ECB /* PrayerLockMonitor */;
 			targetProxy = D2FEA492E6F6ECCEF921D6DB /* PBXContainerItemProxy */;
+		};
+		E6C5F0E377394428FA1B8D88 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 72DD56D7C648DA279C8ABDFD /* SalahWatch */;
+			targetProxy = 7F32ED7232E138A876A2DB26 /* PBXContainerItemProxy */;
+		};
+		FE1F9879AABBCB48A012A159 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA5926368CFB67EA64B10CAB /* SalahWatchWidgets */;
+			targetProxy = BCA02FF98AFF90F7630274E8 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2855,6 +3137,23 @@
 			};
 			name = Debug;
 		};
+		4D45E67600FAB29A71C6075A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Watch/SalahWatch.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/AppInfo.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onur6541.salah.watchkitapp;
+				SALAH_COMPANION_BUNDLE_ID = com.onur6541.salah;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
 		541708C0D4369923265ECAE6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2988,12 +3287,12 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SALAH_API_URL = "https://api.onur-yilmaz.com/salah";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Debug;
 		};
@@ -3015,6 +3314,27 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A09814B82255DAAA04136EBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Watch/SalahWatchWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/WidgetsInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.onur6541.salah.dev.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Debug;
 		};
@@ -3090,6 +3410,44 @@
 			};
 			name = Release;
 		};
+		CD2A8C626D1B58EFD479199E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Watch/SalahWatchWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/WidgetsInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.onur6541.salah.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		D0EA273E248D7467FF2F305D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Watch/SalahWatch.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/AppInfo.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.onur6541.salah.dev.watchkitapp;
+				SALAH_COMPANION_BUNDLE_ID = com.onur6541.salah.dev;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
 		E361D543C788A96C6FA2365C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3164,18 +3522,27 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SALAH_API_URL = "https://api.onur-yilmaz.com/salah";
-				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		160F3D2B90BE03BEFF675C48 /* Build configuration list for PBXNativeTarget "SalahWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0EA273E248D7467FF2F305D /* Debug */,
+				4D45E67600FAB29A71C6075A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		27A28D8466AB665DABD3CA04 /* Build configuration list for PBXNativeTarget "SalahNotificationContent" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -3208,6 +3575,15 @@
 			buildConfigurations = (
 				7BE22A85041AE5D0FF4923BF /* Debug */,
 				EDDD3FB9C953C6E75975E9B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CEB4F979E4348FEBE08AFB2A /* Build configuration list for PBXNativeTarget "SalahWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A09814B82255DAAA04136EBA /* Debug */,
+				CD2A8C626D1B58EFD479199E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

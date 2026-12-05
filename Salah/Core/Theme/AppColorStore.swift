@@ -42,6 +42,7 @@ final class AppColorStore {
     LocalStore.set(value.rawValue, for: Self.key)
     WidgetBridge.setAppColor(value.rawValue)
     refresh()
+    WatchBridge.shared.push()
   }
 
   /// Paletten seçilen rengi kaydeder ve özel rengi etkinleştirir.
@@ -56,6 +57,7 @@ final class AppColorStore {
     // Seçim zaten özelse `current` değişmez: palet elle yenilenir.
     if current == .custom { palette = AppPalette(.custom) }
     refresh()
+    WatchBridge.shared.push()
   }
 
   /// Açılışta bir kez: dakikada bir Ramazan tonunu yeniden hesaplar.
@@ -75,6 +77,7 @@ final class AppColorStore {
     guard next != current else { return }
     current = next
     palette = AppPalette(next)
+    WatchBridge.shared.push()
   }
 
   private func ramadanColor(now: Date = Date()) -> AppColor? {
