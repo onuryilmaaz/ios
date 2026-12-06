@@ -717,6 +717,10 @@
       "streak": "Jours de série"
     }
   },
+  "liveAlert": {
+    "title": "L'heure de {{prayer}} est entrée",
+    "body": "Prochaine : {{next}} à {{time}}"
+  },
   "location": {
     "changedBody": "Les horaires de prière sont actuellement affichés pour {{current}}. Passer à {{next}} ?",
     "changedTitle": "Votre position semble avoir changé",
@@ -2285,6 +2289,7 @@
     }
   },
   "prayerLockCard": {
+    "ozelGun": "Le verrou de prière est désactivé pendant tes jours spéciaux",
     "empty": "Verrouillez les apps choisies pendant l'heure de la prière",
     "noApps": "Choisissez les apps à verrouiller",
     "lockedNow": "Verrouillé maintenant : {{prayer}}",
@@ -2725,5 +2730,17 @@
       "groupLook": "Apparence et son",
       "groupAbout": "À propos"
     }
+  },
+  "presence": {
+    "title": "Carte des utilisateurs",
+    "menuSub": "Où sont les utilisateurs, sur un globe 3D",
+    "total": "{{count}} personnes",
+    "range": "{{count}} jours",
+    "hint": "Touchez un point pour les détails",
+    "point": "{{place}} : {{count}} personnes",
+    "countries": "Pays",
+    "empty": "Aucune donnée de localisation sur les {{days}} derniers jours",
+    "error": "Impossible de charger les données de la carte",
+    "retry": "Réessayer"
   }
 }

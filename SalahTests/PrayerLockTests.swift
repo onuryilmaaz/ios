@@ -76,3 +76,14 @@ struct PrayerLockTests {
     #expect(schedule.warningTime == nil)
   }
 }
+
+/// Özel gün: vakit kilidi askıdayken hiçbir koşulda devreye girmez.
+@MainActor
+struct PrayerLockOzelGunTests {
+  @Test func suspendedNeverLocks() {
+    #expect(!PrayerLockShared.shouldLock(enabled: true, suspended: true, prayed: false))
+    #expect(PrayerLockShared.shouldLock(enabled: true, suspended: false, prayed: false))
+    #expect(!PrayerLockShared.shouldLock(enabled: false, suspended: false, prayed: false))
+    #expect(!PrayerLockShared.shouldLock(enabled: true, suspended: false, prayed: true))
+  }
+}

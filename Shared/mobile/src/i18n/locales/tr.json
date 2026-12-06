@@ -709,6 +709,10 @@
       "streak": "Günlük seri"
     }
   },
+  "liveAlert": {
+    "title": "{{prayer}} vakti girdi",
+    "body": "Sıradaki: {{next}} {{time}}"
+  },
   "location": {
     "changedBody": "Namaz vakitleri şu an {{current}} için gösteriliyor. {{next}} olarak güncellensin mi?",
     "changedTitle": "Konumunuz değişmiş görünüyor",
@@ -2121,6 +2125,7 @@
     }
   },
   "prayerLockCard": {
+    "ozelGun": "Özel gün boyunca vakit kilidi kapalı",
     "empty": "Namaz vaktinde seçtiğin uygulamaları kilitle",
     "noApps": "Kilitlenecek uygulamaları seç",
     "lockedNow": "Şu an kilitli: {{prayer}}",
@@ -2561,5 +2566,17 @@
       "groupLook": "Görünüm ve ses",
       "groupAbout": "Hakkında"
     }
+  },
+  "presence": {
+    "title": "Kullanıcı haritası",
+    "menuSub": "Kullanıcılar dünyada nerede, 3D küre",
+    "total": "{{count}} kişi",
+    "range": "{{count}} gün",
+    "hint": "Ayrıntı için bir noktaya dokun",
+    "point": "{{place}}: {{count}} kişi",
+    "countries": "Ülkeler",
+    "empty": "Son {{days}} günde konum verisi yok",
+    "error": "Harita verisi alınamadı",
+    "retry": "Tekrar dene"
   }
 }

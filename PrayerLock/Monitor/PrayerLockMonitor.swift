@@ -5,8 +5,10 @@ import Foundation
 final class PrayerLockMonitor: DeviceActivityMonitor {
   override func intervalDidStart(for activity: DeviceActivityName) {
     super.intervalDidStart(for: activity)
-    guard let (prayer, day) = PrayerLockShared.parse(activity.rawValue), PrayerLockShared.settings().enabled,
-      !PrayerLockShared.isPrayed(prayer, day: day)
+    guard let (prayer, day) = PrayerLockShared.parse(activity.rawValue),
+      PrayerLockShared.shouldLock(
+        enabled: PrayerLockShared.settings().enabled, suspended: PrayerLockShared.suspended,
+        prayed: PrayerLockShared.isPrayed(prayer, day: day))
     else { return }
     PrayerLockShared.lock(prayer: prayer)
   }

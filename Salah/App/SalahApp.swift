@@ -48,6 +48,7 @@ struct SalahApp: App {
             PrayerLockStore.shared.foreground()
             #endif
             Task { await UsageStore.shared.flush() }
+            Task { await PresenceStore.shared.sync() }
           }
           if phase == .active, !DebugLaunch.isIsolated {
             Task { await PushStore.shared.sync() }

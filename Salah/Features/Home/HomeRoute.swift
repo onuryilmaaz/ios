@@ -26,6 +26,7 @@ enum HomeRoute: Hashable {
   case adminRoles
   case adminGroupReports
   case adminNotifications
+  case adminPresence
   case imsakiye
   case hatimPlan
   case fastJournal
@@ -132,6 +133,7 @@ enum HomeRoute: Hashable {
     case .adminRoles: AdminRolesView()
     case .adminGroupReports: AdminGroupReportsView()
     case .adminNotifications: AdminNotificationsView()
+    case .adminPresence: AdminPresenceView()
     case .imsakiye: ImsakiyeView()
     case .hatimPlan: HatimPlanView()
     case .fastJournal: FastJournalView()

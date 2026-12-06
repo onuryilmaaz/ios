@@ -116,7 +116,7 @@ enum WidgetSync {
   private struct StoredDay: Codable {
     var date, lang, topics: String
     var items: [Verse]
-    struct Verse: Codable { var text, source, arabic: String }
+    struct Verse: Codable { var text, source, arabic: String; var ref: String? }
   }
 
   private static let dayKey = "@salah_widget_day_v1"
@@ -149,7 +149,7 @@ enum WidgetSync {
   private struct StoredLockDay: Codable {
     var date: String
     var items: [Verse]
-    struct Verse: Codable { var text, source, arabic: String }
+    struct Verse: Codable { var text, source, arabic: String; var ref: String? }
   }
   private struct StoredLock: Codable {
     var lang: String
@@ -166,25 +166,31 @@ enum WidgetSync {
     let stored = LocalStore.decode(StoredLock.self, lockKey)
     var days: [StoredLockDay] = []
     for date in [today, tomorrow] {
-      if let have = stored, have.lang == lang, let day = have.days.first(where: { $0.date == date }) {
+      // Eski önbellekte (ref alanı yok) gün yeniden üretilir.
+      if let have = stored, have.lang == lang, let day = have.days.first(where: { $0.date == date }),
+        day.items.allSatisfy({ !($0.ref ?? "").isEmpty })
+      {
         days.append(day)
         continue
       }
       var items: [StoredLockDay.Verse] = []
       for ref in LockVerses.order(LockVerses.refs, date: date) {
         guard let v = await TopicVerses.load(ref), !v.text.isEmpty else { continue }
-        items.append(.init(text: v.text, source: v.source, arabic: v.arabic))
+        let end = min(ref.to, ref.a + TopicVerses.maxRange - 1)
+        items.append(.init(text: v.text, source: v.source, arabic: v.arabic, ref: end > ref.a ? "\(ref.s):\(ref.a)-\(end)" : "\(ref.s):\(ref.a)"))
         if items.count >= LockVerses.maxItems { break }
       }
       // Ağ yok: eldekini koru.
       if !items.isEmpty { days.append(StoredLockDay(date: date, items: items)) }
     }
     guard !days.isEmpty else { return }
-    if stored?.lang != lang || stored?.days.map(\.date) != days.map(\.date) {
+    // Ref'siz eski günler yeniden üretildiyse de kaydedilir; yoksa her açılışta yeniden çekilir.
+    let refsChanged = stored?.days.contains { day in days.contains { $0.date == day.date } && day.items.contains { ($0.ref ?? "").isEmpty } } ?? false
+    if stored?.lang != lang || stored?.days.map(\.date) != days.map(\.date) || refsChanged {
       LocalStore.encode(StoredLock(lang: lang, days: days), for: lockKey)
     }
     WidgetBridge.updateLockVerses(days.map { day in
-      ["date": day.date, "items": day.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic] }]
+      ["date": day.date, "items": day.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic, "ref": $0.ref ?? ""] }]
     })
   }
 

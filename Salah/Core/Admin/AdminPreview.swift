@@ -12,6 +12,10 @@ enum AdminPreview {
     let value: Any
     if path == "/admin/dashboard" {
       value = ["users": ["total": 128, "active": 120, "inactive": 8], "sessions": ["active": 42]]
+    } else if path.hasPrefix("/admin/presence") {
+      value = ["success": true, "data": ["total": 128, "activeDays": 30, "points": [
+        ["lat": 41.0, "lon": 29.0, "country": "TR", "city": "İstanbul", "count": 42], ["lat": 52.5, "lon": 13.4, "country": "DE", "city": "Berlin", "count": 12],
+        ["lat": 24.7, "lon": 46.7, "country": "SA", "city": "Riyad", "count": 7]], "countries": [["country": "TR", "count": 110], ["country": "DE", "count": 12], ["country": "SA", "count": 6]]]]
     } else if path == "/admin/roles" { value = roles }
     else if path.hasPrefix("/admin/hatim-group-reports") {
       value = ["data": ["items": [["id": "preview-report", "groupId": "preview-group", "groupName": "Örnek grup", "currentName": "Örnek grup", "reason": "name", "memberCount": 4, "createdAt": "2026-11-07T10:00:00Z"]]]]

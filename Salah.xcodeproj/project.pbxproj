@@ -61,6 +61,7 @@
 		20F22BCECA7F31AA3B24C2D7 /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058B5FBC0985AAE76DE7B97B /* SharedData.swift */; };
 		20F2F60512244D4D48E2A593 /* notif_ezan_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = A90613AF3F4DE03DF00606DF /* notif_ezan_yatsi.caf */; };
 		21AF8FD84864AE70F8CCC908 /* lottie in Resources */ = {isa = PBXBuildFile; fileRef = B918C10AE31E080E9F809BAB /* lottie */; };
+		21B629C782B04B6EB1A7BE5E /* AdminPresenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1FCF58AACF2A2058FFC372 /* AdminPresenceView.swift */; };
 		21CD53D54F1797434C0E01D7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0F6B8C584228EF943412E1D8 /* PrivacyInfo.xcprivacy */; };
 		22EE24BEF5B53CBAB1DB56DA /* LearnLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886FAF350718359CBE5CBF10 /* LearnLesson.swift */; };
 		23C318E4789F9713E5F0F28B /* StatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 341AB5C0399FA0E9318246BB /* StatusBar.swift */; };
@@ -130,6 +131,7 @@
 		41DFC6CF3CACD36B0CE5EA12 /* learn-attributions.json in Resources */ = {isa = PBXBuildFile; fileRef = 590897072762960204EC51D8 /* learn-attributions.json */; };
 		43404B0F83FE1E7A4B0963B2 /* StoreReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4E406896E81CE212421A89 /* StoreReviewTests.swift */; };
 		4381F1CE51ABB5A0C8E5C771 /* PrayerCalcTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F1DB5E602F9BC042A61C1 /* PrayerCalcTests.swift */; };
+		43DDC7B67E7483D2F21F5AC4 /* PresenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F80AD6FA3FAEFB2C32F07A6 /* PresenceStore.swift */; };
 		451DD608A395E31757B0683D /* NotificationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69A7BC9D6A5123AA117379B /* NotificationDelegate.swift */; };
 		4541AD203B56F56E30141E8D /* LearnSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 182741B886022BED70DD4692 /* LearnSyncTests.swift */; };
 		4553E42F48DE61BCFCADE4CC /* NotificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2ACD3A5177559FE66B1C3E1 /* NotificationTests.swift */; };
@@ -560,6 +562,7 @@
 		0D8CF70659F3FB12E63DBDAA /* HadithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithService.swift; sourceTree = "<group>"; };
 		0DCC727942763A8C01CAC694 /* learn-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-words.json"; sourceTree = "<group>"; };
 		0F6B8C584228EF943412E1D8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0F80AD6FA3FAEFB2C32F07A6 /* PresenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresenceStore.swift; sourceTree = "<group>"; };
 		1076DA819BC3496E0F85C8C4 /* locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = locales; path = Shared/mobile/src/i18n/locales; sourceTree = SOURCE_ROOT; };
 		1078A5D6F6355A9F2E21B708 /* PrayerHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerHeroCard.swift; sourceTree = "<group>"; };
 		1165527BB1E256FE2AD9ABC7 /* StoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoriesView.swift; sourceTree = "<group>"; };
@@ -956,6 +959,7 @@
 		DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnTabView.swift; sourceTree = "<group>"; };
 		DB3A1E65580039825CA9BAAB /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		DBBC69C33AB789FC5E3CC9E9 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		DD1FCF58AACF2A2058FFC372 /* AdminPresenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminPresenceView.swift; sourceTree = "<group>"; };
 		DD3A747DCFF2C14F576F3706 /* learn-tajweed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-tajweed.json"; sourceTree = "<group>"; };
 		DDE9830CD3E9DDBD805C86BD /* Salah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Salah.entitlements; sourceTree = "<group>"; };
 		DE8E7319AD67CA3C09E0A75B /* LearnCelebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnCelebration.swift; sourceTree = "<group>"; };
@@ -1312,6 +1316,7 @@
 				F6BF2A138F863F250BE5F769 /* Network */,
 				C97D301F08BBEA567FFFAF8D /* Notifications */,
 				9E2138D6B9AAD101B2361E02 /* Prayer */,
+				70FA2BB8AB8F9F33EDADD1C4 /* Presence */,
 				C1081AF16A9AA3C9B9247744 /* Quran */,
 				69C0B837E8EDC3B16A56F86B /* Ramadan */,
 				35678345EC3406CAA600AAD8 /* Review */,
@@ -1570,6 +1575,14 @@
 			path = Monitor;
 			sourceTree = "<group>";
 		};
+		70FA2BB8AB8F9F33EDADD1C4 /* Presence */ = {
+			isa = PBXGroup;
+			children = (
+				0F80AD6FA3FAEFB2C32F07A6 /* PresenceStore.swift */,
+			);
+			path = Presence;
+			sourceTree = "<group>";
+		};
 		75D8F61DAA186897FB6CDA0C /* __tests__ */ = {
 			isa = PBXGroup;
 			children = (
@@ -1648,6 +1661,7 @@
 			isa = PBXGroup;
 			children = (
 				6AE83292F31DDD0D408C6118 /* AdminNotificationsView.swift */,
+				DD1FCF58AACF2A2058FFC372 /* AdminPresenceView.swift */,
 				994A2A9589D57C2CB33116B0 /* AdminViews.swift */,
 			);
 			path = Admin;
@@ -2629,6 +2643,7 @@
 				4F5030B0733BC27B1A4DBFC8 /* AccountViews.swift in Sources */,
 				FD94FB1157C97C7E291F8060 /* AdhanPlayer.swift in Sources */,
 				FCF223733701AA857C7BBF94 /* AdminNotificationsView.swift in Sources */,
+				21B629C782B04B6EB1A7BE5E /* AdminPresenceView.swift in Sources */,
 				597C727FE1C811A59C45FC97 /* AdminPreview.swift in Sources */,
 				B7FA7EA9236D1B910ED4435B /* AdminUsersStore.swift in Sources */,
 				50BD843B6C5012B5D6E3C4B9 /* AdminViews.swift in Sources */,
@@ -2800,6 +2815,7 @@
 				FC836E6AA555D0247BD90A62 /* PrayerTimesService.swift in Sources */,
 				FC70BB6C6CC6E100499C4E1A /* PrayerTrackerCard.swift in Sources */,
 				2FC4025A9F620A1FE6AD66AA /* PrayerWindow.swift in Sources */,
+				43DDC7B67E7483D2F21F5AC4 /* PresenceStore.swift in Sources */,
 				1F607BD374B138B44269348E /* ProfileView.swift in Sources */,
 				AFE415B7618C29F66BD9F721 /* PushStore.swift in Sources */,
 				EF8CEAD06686BBC615CDFAD6 /* QiblaCameraView.swift in Sources */,

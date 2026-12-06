@@ -109,6 +109,7 @@ struct InspirationData: Codable {
   var type: String
   var arabic: String
   var date: String
+  var ref: String? = nil
 
   /// Uygulamanın son yazdığı içerik (tarih kontrolü çağırana kalır).
   static func loadRaw() -> InspirationData? {
@@ -129,6 +130,8 @@ struct InspirationDay: Codable {
     var source: String
     var type: String
     var arabic: String
+    /// Kısa sure:ayet referansı ("3:5", "3:5-6"); eski kayıtlarda yok.
+    var ref: String? = nil
   }
   var date: String
   var items: [Item]
@@ -174,7 +177,7 @@ struct LockVerseDay: Codable {
   func item(at date: Date, calendar: Calendar = .current) -> InspirationData? {
     guard !items.isEmpty else { return nil }
     let item = items[calendar.component(.hour, from: date) % items.count]
-    return InspirationData(text: item.text, source: item.source, type: item.type, arabic: item.arabic, date: self.date)
+    return InspirationData(text: item.text, source: item.source, type: item.type, arabic: item.arabic, date: self.date, ref: item.ref)
   }
 }
 

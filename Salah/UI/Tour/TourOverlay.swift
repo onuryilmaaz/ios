@@ -7,10 +7,13 @@ struct TourOverlay: View {
   @Environment(\.layoutDirection) private var direction
   @State private var visible = false
   @State private var breathe = false
+  @State private var bodyHeight: CGFloat = 0
 
   private static let gap: CGFloat = 16
   private static let caret: CGFloat = 9
   private static let maxCardWidth: CGFloat = 420
+  /// Gövde metni dışındaki sabit kısım (başlık, ilerleme, düğmeler, boşluklar).
+  private static let cardChrome: CGFloat = 190
 
   var body: some View {
     let store = TourStore.shared
@@ -25,6 +28,8 @@ struct TourOverlay: View {
         // Balon, öğenin hangi yanında daha çok yer varsa oraya.
         let safe = TourStore.safeInsets()
         let below = bounds.maxY - safe.bottom - hole.maxY >= hole.minY - safe.top
+        // Balonun sığabileceği yükseklik; gövde metni taşarsa kaydırılır.
+        let availableHeight = below ? bounds.height - safe.bottom - hole.maxY - Self.gap - 12 : hole.minY - Self.gap - safe.top - 12
         let cardWidth = min(bounds.width - 32, Self.maxCardWidth)
         let cardMinX = (bounds.width - cardWidth) / 2
         // Ok balonun köşelerine taşmadan öğenin ortasına bakar.
@@ -65,7 +70,7 @@ struct TourOverlay: View {
           .fill(tokens.hero)
           .allowsHitTesting(false)
 
-          card(tour: tour, step: step)
+          card(tour: tour, step: step, bodyMax: max(60, availableHeight - Self.cardChrome))
             .environment(\.layoutDirection, direction)
             .frame(width: cardWidth)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: below ? .top : .bottom)
@@ -86,7 +91,7 @@ struct TourOverlay: View {
     }
   }
 
-  private func card(tour: Tour, step: Tour.Step) -> some View {
+  private func card(tour: Tour, step: Tour.Step, bodyMax: CGFloat) -> some View {
     let store = TourStore.shared
     let isLast = store.index == store.steps.count - 1
     return VStack(alignment: .leading, spacing: 0) {
@@ -103,12 +108,20 @@ struct TourOverlay: View {
           .foregroundStyle(.white.opacity(0.55))
           .tabularNumbers()
       }
-      Text(t("tour.\(step.text).body"))
+      // Sığıyorsa olduğu gibi; sığmıyorsa (uzun metin, büyük yazı, küçük ekran) gövde kaydırılır, düğmeler sabit kalır.
+      let body = Text(t("tour.\(step.text).body"))
         .font(.system(size: 15))
         .foregroundStyle(.white.opacity(0.78))
         .lineSpacing(2)
         .fixedSize(horizontal: false, vertical: true)
-        .padding(.top, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      // Metnin gerçek yüksekliği ölçülür; balon metin kadar, en çok bodyMax kadar uzar.
+      ScrollView(.vertical, showsIndicators: true) {
+        body.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bodyHeight = $0 }
+      }
+      .scrollBounceBehavior(.basedOnSize)
+      .frame(height: bodyHeight > 0 ? min(bodyHeight, bodyMax) : nil)
+      .padding(.top, 12)
 
       HStack(spacing: 4) {
         ForEach(store.steps.indices, id: \.self) { i in

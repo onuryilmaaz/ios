@@ -717,6 +717,10 @@
       "streak": "Días de racha"
     }
   },
+  "liveAlert": {
+    "title": "Ha comenzado la hora de {{prayer}}",
+    "body": "Siguiente: {{next}} a las {{time}}"
+  },
   "location": {
     "changedBody": "Los horarios de oración se muestran para {{current}}. ¿Actualizar a {{next}}?",
     "changedTitle": "Parece que tu ubicación cambió",
@@ -2285,6 +2289,7 @@
     }
   },
   "prayerLockCard": {
+    "ozelGun": "El bloqueo de oración está desactivado en tus días especiales",
     "empty": "Bloquea las apps que elijas durante el horario de oración",
     "noApps": "Elige las apps a bloquear",
     "lockedNow": "Bloqueado ahora: {{prayer}}",
@@ -2725,5 +2730,17 @@
       "groupLook": "Aspecto y sonido",
       "groupAbout": "Acerca de"
     }
+  },
+  "presence": {
+    "title": "Mapa de usuarios",
+    "menuSub": "Dónde están los usuarios, en un globo 3D",
+    "total": "{{count}} personas",
+    "range": "{{count}} días",
+    "hint": "Toca un punto para ver detalles",
+    "point": "{{place}}: {{count}} personas",
+    "countries": "Países",
+    "empty": "No hay datos de ubicación en los últimos {{days}} días",
+    "error": "No se pudieron cargar los datos del mapa",
+    "retry": "Reintentar"
   }
 }

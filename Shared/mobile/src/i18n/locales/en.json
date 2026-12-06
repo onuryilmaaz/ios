@@ -709,6 +709,10 @@
       "streak": "Day streak"
     }
   },
+  "liveAlert": {
+    "title": "{{prayer}} time has started",
+    "body": "Next: {{next}} at {{time}}"
+  },
   "location": {
     "changedBody": "Prayer times are currently shown for {{current}}. Update to {{next}}?",
     "changedTitle": "Your location seems to have changed",
@@ -2121,6 +2125,7 @@
     }
   },
   "prayerLockCard": {
+    "ozelGun": "Prayer lock is off during your special days",
     "empty": "Lock the apps you choose during prayer time",
     "noApps": "Choose the apps to lock",
     "lockedNow": "Locked now: {{prayer}}",
@@ -2561,5 +2566,17 @@
       "groupLook": "Look and sound",
       "groupAbout": "About"
     }
+  },
+  "presence": {
+    "title": "User map",
+    "menuSub": "Where users are, on a 3D globe",
+    "total": "{{count}} people",
+    "range": "{{count}} days",
+    "hint": "Tap a point for details",
+    "point": "{{place}}: {{count}} people",
+    "countries": "Countries",
+    "empty": "No location data in the last {{days}} days",
+    "error": "Map data could not be loaded",
+    "retry": "Try again"
   }
 }

@@ -241,6 +241,12 @@ struct InspirationAccessoryRectangularView: View {
   let entry: InspirationEntry
   private var meaning: String { entry.verse?.text ?? WL.t("insp.loading") }
   private var arabic: String { (entry.verse?.arabic ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+  private var ref: String? {
+    // Sure adı + ayet no (ör. "Mü'minûn 118"); kaynak yoksa [s:a].
+    if let s = entry.verse?.source, !s.isEmpty { return s }
+    guard let r = entry.verse?.ref, !r.isEmpty else { return nil }
+    return "[\(r)]"
+  }
 
   /// (Arapça, meal) punto basamakları, büyükten küçüğe.
   private static let sizes: [(CGFloat, CGFloat)] = [(22, 16), (20, 15), (18, 14), (16, 13), (14, 12)]
@@ -262,6 +268,12 @@ struct InspirationAccessoryRectangularView: View {
         .lineLimit(last ? 3 : nil)
         .minimumScaleFactor(last ? 0.6 : 1)
         .frame(maxWidth: .infinity, alignment: .leading)
+      if let ref {
+        Text(ref)
+          .font(.system(size: max(10, meaningSize - 4), weight: .semibold).monospacedDigit())
+          .opacity(0.7)
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }
     }
     .fixedSize(horizontal: false, vertical: !last)
   }
@@ -284,7 +296,7 @@ struct InspirationAccessoryInlineView: View {
 
   var body: some View {
     Label {
-      Text(entry.verse?.text ?? WL.t("insp.fallback"))
+      Text(((entry.verse?.source).flatMap { $0.isEmpty ? nil : "\($0): " } ?? "") + (entry.verse?.text ?? WL.t("insp.fallback")))
         .lineLimit(1)
     } icon: {
       Image(systemName: style.icon)

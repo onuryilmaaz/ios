@@ -135,6 +135,13 @@ final class OzelGunStore {
     fetching = false
     mutating = false
     failed = false
+    applyPrayerLock()
+  }
+
+  /// Vakit kilidi özel günde kapalı; durum App Group bayrağına yazılır (izleme uzantısı da okur).
+  private func applyPrayerLock() {
+    guard !DebugLaunch.isIsolated else { return }
+    PrayerLockStore.shared.ozelGunChanged(isActive)
   }
 
   func fetch() async {
@@ -150,6 +157,7 @@ final class OzelGunStore {
         snapshot = status
         didLoad = true
         failed = false
+        applyPrayerLock()
       } catch {
         guard account() == owner, self.owner == owner, revision == version, !Task.isCancelled else { return }
         didLoad = true
@@ -188,6 +196,7 @@ final class OzelGunStore {
     guard account() == owner, self.owner == owner, mutationID == id else { throw OzelGunFailure.superseded }
     snapshot = .init(gender: gender, todayIsOzelGun: starting, period: period)
     failed = false
+    applyPrayerLock()
     // İstatistik yenilemesi eylem düğmesini bekletmez; hesap değişirse başlamaz.
     Task { if account() == owner { await onChanged() } }
   }

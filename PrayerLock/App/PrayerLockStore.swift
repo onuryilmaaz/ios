@@ -106,6 +106,13 @@ final class PrayerLockStore {
     reschedule()
   }
 
+  /// Özel gün başlayınca/bitince (ve açılışta durum okununca): kilit kapanır, kalkan kalkar; bitince plan geri gelir.
+  func ozelGunChanged(_ active: Bool) {
+    guard PrayerLockShared.suspended != active else { return }
+    PrayerLockShared.setSuspended(active)
+    reschedule()
+  }
+
   /// Namaz işaretlenince: o vaktin kilidi kalkar.
   func prayerMarked(_ prayerId: String) {
     if PrayerLockShared.currentPrayer == prayerId { PrayerLockShared.unlock() }
@@ -125,6 +132,7 @@ final class PrayerLockStore {
     defer { current = PrayerLockShared.currentPrayer }
     let center = DeviceActivityCenter()
     center.stopMonitoring(center.activities.filter { $0.rawValue.hasPrefix(PrayerLockShared.activityPrefix) })
+    guard !PrayerLockShared.suspended else { PrayerLockShared.unlock(); return }
     guard settings.enabled, authorized, hasSelection else { return }
     // Yatsının çıkışı ertesi günün imsakı: bir gün fazlası okunur.
     let days = Array(PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).prefix(4))

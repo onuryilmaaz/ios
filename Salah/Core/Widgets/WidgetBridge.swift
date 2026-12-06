@@ -210,7 +210,7 @@ enum PrayerLiveActivity {
       activity = fallback
     }
     var pushing = false
-    if let token = await firstPushToken(activity) { pushing = await schedulePushes(token, timeline: timeline) }
+    if let token = await firstPushToken(activity) { pushing = await schedulePushes(token, initial: w, timeline: timeline) }
     if !pushing { await armAutoEnd(id: activity.id) }
   }
 
@@ -242,20 +242,52 @@ enum PrayerLiveActivity {
   }
 
   /// Sunucu push gönderebiliyorsa true (uç yok / APNs ayarsız / hata: false).
-  private static func schedulePushes(_ token: String, timeline: [(at: Date, window: PrayerWindow)]) async -> Bool {
+  private static func schedulePushes(_ token: String, initial: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)]) async -> Bool {
     struct Response: Decodable { let pushEnabled: Bool? }
+    var previous = initial
     let updates = timeline.map { item -> JSONValue in
       let s = state(item.window)
-      return .object([
+      var obj: [String: JSONValue] = [
         "atMs": .number(item.at.timeIntervalSince1970 * 1000),
         "state": .object([
           "prayerName": .string(s.prayerName), "nextPrayer": .string(s.nextPrayer), "endTimeMs": .number(s.endTimeMs),
           "mode": .string(s.mode), "startTimeMs": .number(s.startTimeMs),
         ]),
-      ])
+      ]
+      if let alert = entryAlert(at: item.at, from: previous, to: item.window) {
+        obj["alert"] = .object(["title": .string(alert.title), "body": .string(alert.body)])
+      }
+      previous = item.window
+      return .object(obj)
     }
     let res = try? await APIClient.shared.post("/live-activity/schedule", body: ["pushToken": .string(token), "updates": .array(updates)], as: Response.self)
     return res?.pushEnabled == true
+  }
+
+  /// Yeni bir namaz vaktinin (ya da Ramazan'da iftar/sahur anının) GİRDİĞİ geçişe Dinamik Ada uyarısı.
+  /// Güneş gibi namaz olmayan geçişlerde ve şu andan önceki ilk öğede nil.
+  private static func entryAlert(at: Date, from prev: PrayerWindow, to next: PrayerWindow) -> (title: String, body: String)? {
+    guard at > Date().addingTimeInterval(5) else { return nil }
+    let entered: String
+    if next.mode == .current, let start = next.start, abs(start.timeIntervalSince(at)) < 5 {
+      entered = next.prayerName
+    } else if prev.mode == .upcoming, abs(prev.end.timeIntervalSince(at)) < 5 {
+      entered = prev.prayerName
+    } else {
+      return nil
+    }
+    func label(_ name: String) -> String {
+      switch name {
+      case "İftar": t("ramadan.iftar")
+      case "Sahur": t("ramadan.sahur")
+      default: prayerLabel(name)
+      }
+    }
+    // Sahur biter, imsak girer: başlıkta İmsak yazar.
+    let title = t("liveAlert.title", ["prayer": entered == "Sahur" ? prayerLabel("İmsak") : label(entered)])
+    let upcomingName = next.mode == .current ? next.nextPrayer : next.prayerName
+    let body = t("liveAlert.body", ["next": label(upcomingName), "time": formatHHMM(next.end)])
+    return (title, body)
   }
 
   /// Push yoksa vakit bitince (1 dk sonra) kart kilit ekranından kalkar.

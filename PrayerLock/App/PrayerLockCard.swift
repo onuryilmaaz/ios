@@ -10,7 +10,7 @@ struct PrayerLockCard: View {
     let s = store.settings
     let dark = tokens.isDark
     let active = s.enabled && store.authorized
-    let locked = active ? store.current : nil
+    let locked = active && !OzelGunStore.shared.isActive ? store.current : nil
 
     Card {
       Button {
@@ -40,7 +40,12 @@ struct PrayerLockCard: View {
       }
       .buttonStyle(PressableStyle())
 
-      if active, store.hasSelection, locked == nil, !s.prayers.isEmpty {
+      if s.enabled, OzelGunStore.shared.isActive {
+        Text(t("prayerLockCard.ozelGun"))
+          .font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.top, 14)
+      } else if active, store.hasSelection, locked == nil, !s.prayers.isEmpty {
         FlowLayout(spacing: 7) {
           ForEach(PrayerLockStore.prayerIds.filter(s.prayers.contains), id: \.self) { id in
             Text(prayerLabel(id))

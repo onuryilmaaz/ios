@@ -142,6 +142,7 @@ enum Locations {
     LocalStore.set(districtId, for: districtIdKey)
     LocalStore.set(source, for: sourceKey)
     LocationChanges.shared.nonce += 1
+    Task { @MainActor in await PresenceStore.shared.sync() }
   }
 
   /// Türkiye verisi büyük harfle gelir ("KOCAELİ"); Türkçe kurallarına göre "Kocaeli" yapar.

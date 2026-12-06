@@ -717,6 +717,10 @@
       "streak": "Tage Serie"
     }
   },
+  "liveAlert": {
+    "title": "{{prayer}}-Gebetszeit hat begonnen",
+    "body": "Als Nächstes: {{next}} um {{time}}"
+  },
   "location": {
     "changedBody": "Die Gebetszeiten werden derzeit für {{current}} angezeigt. Auf {{next}} umstellen?",
     "changedTitle": "Dein Standort scheint sich geändert zu haben",
@@ -2285,6 +2289,7 @@
     }
   },
   "prayerLockCard": {
+    "ozelGun": "Das Gebetsschloss ist an besonderen Tagen aus",
     "empty": "Sperre deine ausgewählten Apps während der Gebetszeit",
     "noApps": "Wähle die zu sperrenden Apps",
     "lockedNow": "Jetzt gesperrt: {{prayer}}",
@@ -2725,5 +2730,17 @@
       "groupLook": "Darstellung und Ton",
       "groupAbout": "Info"
     }
+  },
+  "presence": {
+    "title": "Nutzerkarte",
+    "menuSub": "Wo die Nutzer sind, auf einem 3D-Globus",
+    "total": "{{count}} Personen",
+    "range": "{{count}} Tage",
+    "hint": "Tippe auf einen Punkt für Details",
+    "point": "{{place}}: {{count}} Personen",
+    "countries": "Länder",
+    "empty": "Keine Standortdaten in den letzten {{days}} Tagen",
+    "error": "Kartendaten konnten nicht geladen werden",
+    "retry": "Erneut versuchen"
   }
 }

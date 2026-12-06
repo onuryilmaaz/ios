@@ -10,6 +10,7 @@ nonisolated enum PrayerLockShared {
   private static let selectionKey = "salah_prayer_lock_selection"
   private static let settingsKey = "salah_prayer_lock_settings"
   private static let currentKey = "salah_prayer_lock_current"
+  private static let suspendedKey = "salah_prayer_lock_suspended"
   static var storeName: ManagedSettingsStore.Name { ManagedSettingsStore.Name("salah.prayerLock") }
   /// Etkinlik adı: "prayer.<id>.<yyyy-MM-dd>" (id: fajr, dhuhr, asr, maghrib, isha; gün: namaz günü).
   static let activityPrefix = "prayer."
@@ -115,7 +116,19 @@ nonisolated enum PrayerLockShared {
   /// Kilitteki vakit (kilit ekranı metni için).
   static var currentPrayer: String? { defaults?.string(forKey: currentKey) }
 
+  /// Özel gün boyunca kilit kapalı: yalnız bool bayrağı (uygulama yazar, izleme uzantısı okur).
+  static var suspended: Bool { defaults?.bool(forKey: suspendedKey) ?? false }
+
+  static func setSuspended(_ on: Bool) {
+    defaults?.set(on, forKey: suspendedKey)
+    if on { unlock() }
+  }
+
+  /// Saf karar: kilit yalnız etkinse, askıda değilse ve vakit kılınmadıysa devreye girer.
+  static func shouldLock(enabled: Bool, suspended: Bool, prayed: Bool) -> Bool { enabled && !suspended && !prayed }
+
   static func lock(prayer: String) {
+    guard !suspended else { return }
     let s = selection()
     guard hasSelection(s) else { return }
     let store = ManagedSettingsStore(named: storeName)
