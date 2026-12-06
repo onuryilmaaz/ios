@@ -2730,17 +2730,5 @@
       "groupLook": "Paparan dan bunyi",
       "groupAbout": "Tentang"
     }
-  },
-  "presence": {
-    "title": "Peta pengguna",
-    "menuSub": "Di mana pengguna berada, pada glob 3D",
-    "total": "{{count}} orang",
-    "range": "{{count}} hari",
-    "hint": "Ketik satu titik untuk butiran",
-    "point": "{{place}}: {{count}} orang",
-    "countries": "Negara",
-    "empty": "Tiada data lokasi dalam {{days}} hari lepas",
-    "error": "Data peta tidak dapat dimuatkan",
-    "retry": "Cuba lagi"
   }
 }

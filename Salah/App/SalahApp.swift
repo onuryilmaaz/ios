@@ -27,6 +27,7 @@ struct SalahApp: App {
           await AuthStore.shared.hydrate()
           await DebugSession.run()
           Task { await WidgetSync.activate() }
+          LiveActivityStarter.shared.listen()
           await OfflineQueue.shared.flush()
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
@@ -55,6 +56,7 @@ struct SalahApp: App {
             Task { await OfflineQueue.shared.flush() }
             Task { await AdhanPlayer.shared.activate() }
             Task { await WidgetSync.activate() }
+            Task { await LiveActivityStarter.shared.send() }
             Task { await LocationWatch.check() }
             Task { await LearnSync.shared.sync(.foreground) }
             Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
@@ -67,6 +69,9 @@ struct SalahApp: App {
             if phase == .background {
               BackgroundRefresh.schedule()
               DhikrStore.shared.syncWidget()
+              #if DEBUG
+              PrayerLiveActivity.debugAlertOnBackground()
+              #endif
               Task { await LearnSync.shared.flushForBackground() }
             }
           }
@@ -94,6 +99,7 @@ struct SalahApp: App {
         .onChange(of: Localizer.shared.language) {
           Task { await PushStore.shared.sync() }
           Task { await WidgetSync.languageChanged() }
+          Task { await LiveActivityStarter.shared.send() }
           Task { await NotificationStore.shared.reschedule(force: true) }
           // Alarm başlıkları ve düğme metinleri yeni dilde kurulsun.
           Task { await AlarmStore.shared.sync(force: true) }

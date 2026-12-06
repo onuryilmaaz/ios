@@ -527,7 +527,6 @@ enum DebugLaunch {
       case "adminRoles": return .adminRoles
       case "adminGroupReports": return .adminGroupReports
       case "adminNotifications": return .adminNotifications
-      case "adminPresence": return .adminPresence
       case "adminSelf": return .adminUser(AuthStore.shared.user?.id ?? "")
       case "alarms": return .alarms
       #if PRAYER_LOCK

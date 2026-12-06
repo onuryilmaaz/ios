@@ -2730,17 +2730,5 @@
       "groupLook": "Darstellung und Ton",
       "groupAbout": "Info"
     }
-  },
-  "presence": {
-    "title": "Nutzerkarte",
-    "menuSub": "Wo die Nutzer sind, auf einem 3D-Globus",
-    "total": "{{count}} Personen",
-    "range": "{{count}} Tage",
-    "hint": "Tippe auf einen Punkt für Details",
-    "point": "{{place}}: {{count}} Personen",
-    "countries": "Länder",
-    "empty": "Keine Standortdaten in den letzten {{days}} Tagen",
-    "error": "Kartendaten konnten nicht geladen werden",
-    "retry": "Erneut versuchen"
   }
 }

@@ -2730,17 +2730,5 @@
       "groupLook": "Tampilan dan suara",
       "groupAbout": "Tentang"
     }
-  },
-  "presence": {
-    "title": "Peta pengguna",
-    "menuSub": "Di mana pengguna berada, pada globe 3D",
-    "total": "{{count}} orang",
-    "range": "{{count}} hari",
-    "hint": "Ketuk sebuah titik untuk detail",
-    "point": "{{place}}: {{count}} orang",
-    "countries": "Negara",
-    "empty": "Tidak ada data lokasi dalam {{days}} hari terakhir",
-    "error": "Data peta tidak dapat dimuat",
-    "retry": "Coba lagi"
   }
 }

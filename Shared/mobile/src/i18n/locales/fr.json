@@ -2730,17 +2730,5 @@
       "groupLook": "Apparence et son",
       "groupAbout": "À propos"
     }
-  },
-  "presence": {
-    "title": "Carte des utilisateurs",
-    "menuSub": "Où sont les utilisateurs, sur un globe 3D",
-    "total": "{{count}} personnes",
-    "range": "{{count}} jours",
-    "hint": "Touchez un point pour les détails",
-    "point": "{{place}} : {{count}} personnes",
-    "countries": "Pays",
-    "empty": "Aucune donnée de localisation sur les {{days}} derniers jours",
-    "error": "Impossible de charger les données de la carte",
-    "retry": "Réessayer"
   }
 }

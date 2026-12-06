@@ -2730,17 +2730,5 @@
       "groupLook": "Aspecto y sonido",
       "groupAbout": "Acerca de"
     }
-  },
-  "presence": {
-    "title": "Mapa de usuarios",
-    "menuSub": "Dónde están los usuarios, en un globo 3D",
-    "total": "{{count}} personas",
-    "range": "{{count}} días",
-    "hint": "Toca un punto para ver detalles",
-    "point": "{{place}}: {{count}} personas",
-    "countries": "Países",
-    "empty": "No hay datos de ubicación en los últimos {{days}} días",
-    "error": "No se pudieron cargar los datos del mapa",
-    "retry": "Reintentar"
   }
 }
