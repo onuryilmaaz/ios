@@ -1,7 +1,8 @@
 import Foundation
 import WatchConnectivity
 
-/// iPhone tarafı: Apple Watch'a durum paketi gönderir (tek yön; saat telefona bir şey göndermez).
+/// iPhone tarafı: Apple Watch'a durum paketi gönderir. Saat yalnız tesbihat sayımını geri yollar
+/// (`transferUserInfo`, bağlantı yoksa kuyrukta bekler); vakit ve ayarlar tek yönlüdür.
 /// Eşleşmiş saat yoksa ya da WatchConnectivity desteklenmiyorsa hiçbir etkisi yoktur.
 ///
 /// Akış: vakit önbelleği / dil / renk değişince ya da uygulama öne gelince `push()`
@@ -12,6 +13,7 @@ final class WatchBridge: NSObject {
 
   private var session: WCSession?
   private var lastSent: WatchState?
+  private var lastDhikr: WatchDhikrSnapshot?
   private var pushTask: Task<Void, Never>?
 
   private override init() { super.init() }
@@ -40,11 +42,15 @@ final class WatchBridge: NSObject {
   private func send(force: Bool) {
     guard let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
     let state = WatchStateBuilder.build()
-    if !force, let lastSent, lastSent.sameContent(as: state) { return }
+    let dhikr = DhikrStore.shared.watchSnapshot()
+    if !force, let lastSent, lastSent.sameContent(as: state), lastDhikr == dhikr { return }
     guard let data = WatchState.encode(state) else { return }
+    var context: [String: Any] = ["state": data]
+    if let dhikrData = WatchDhikrSync.encode(dhikr) { context["dhikr"] = dhikrData }
     do {
-      try session.updateApplicationContext(["state": data])
+      try session.updateApplicationContext(context)
       lastSent = state
+      lastDhikr = dhikr
     } catch {
       // Eşleşme ya da oturum hazır değil: sonraki tetikleyicide yeniden denenir.
     }
@@ -61,6 +67,12 @@ extension WatchBridge: WCSessionDelegate {
 
   nonisolated func sessionDidDeactivate(_ session: WCSession) {
     session.activate()
+  }
+
+  /// Saatin tesbihat sayımı (artış + ilerleme); uygulama kapalıyken de iletilir.
+  nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+    guard let data = userInfo["dhikr"] as? Data, let delta = WatchDhikrSync.decode(WatchDhikrDelta.self, data) else { return }
+    Task { @MainActor in DhikrStore.shared.applyWatch(delta) }
   }
 
   nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
@@ -95,6 +107,7 @@ enum WatchStateBuilder {
       timeZone: PrayerZone.zone.identifier,
       days: days(),
       ramadan: ramadan(now),
+      qibla: QiblaPlace.current(),
       updatedAt: Int(now.timeIntervalSince1970 * 1000))
   }
 }

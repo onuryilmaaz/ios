@@ -4,6 +4,18 @@ import SwiftUI
 /// ekran açıkken kilitlenmez.
 struct DhikrView: View {
   @Environment(\.tokens) private var tokens
+  private enum Editor: Identifiable {
+    case new
+    case edit(DhikrShared.CustomItem)
+    var id: String {
+      switch self {
+      case .new: "new"
+      case .edit(let c): c.id
+      }
+    }
+  }
+  @State private var editor: Editor?
+  @State private var showTarget = false
 
   var body: some View {
     let store = DhikrStore.shared
@@ -34,6 +46,14 @@ struct DhikrView: View {
       DhikrStore.shared.syncWidget()
     }
     .onAppear { DhikrStore.shared.reload() }
+    .sheet(item: $editor) { route in
+      DhikrCustomEditorSheet(editing: { if case .edit(let c) = route { c } else { nil } }())
+        .environment(\.tokens, tokens).presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
+    }
+    .sheet(isPresented: $showTarget) {
+      DhikrTargetSheet(current: DhikrStore.shared.target)
+        .environment(\.tokens, tokens).presentationDetents([.height(320)]).presentationDragIndicator(.visible)
+    }
     .task(id: TourStore.shared.replayNonce) {
       await TourStore.shared.startIfNeeded(.dhikr) { TourStore.shared.anchors["dhikr.mode"] != nil }
     }
@@ -67,8 +87,14 @@ struct DhikrView: View {
     VStack(alignment: .leading, spacing: 10.5) {
       ScrollView(.horizontal) {
         HStack(spacing: 7) {
-          ForEach(DhikrItem.all) { item in
-            chip(t("dhikr.items.\(item.id).name"), selected: store.item.id == item.id) { store.select(item.id) }
+          ForEach(store.allItems) { item in
+            chip(item.displayName, selected: store.item.id == item.id) { store.select(item.id) }
+          }
+          if store.customItems.count < DhikrShared.customLimit {
+            chip("+ " + t("dhikr.customAdd"), selected: false) { editor = .new }
+          }
+          if let custom = store.item.custom {
+            chip(t("dhikr.customEdit"), selected: false) { editor = .edit(custom) }
           }
         }
       }.scrollIndicators(.hidden)
@@ -78,6 +104,8 @@ struct DhikrView: View {
           ForEach(DhikrPlan.targets, id: \.self) { value in
             chip(value == 0 ? t("dhikr.noTarget") : "\(value)", selected: store.target == value) { store.setTarget(value) }
           }
+          let isCustomTarget = DhikrPlan.isCustomTarget(store.target)
+          chip(isCustomTarget ? "\(t("dhikr.targetCustom")) \(store.target)" : t("dhikr.targetCustom"), selected: isCustomTarget) { showTarget = true }
         }
       }.scrollIndicators(.hidden)
     }
@@ -97,19 +125,27 @@ struct DhikrView: View {
 
   private func textCard(_ item: DhikrItem) -> some View {
     VStack(spacing: 10.5) {
-      Text(QuranFont.text(item.arabic))
-        .font(.custom(QuranFont.name, size: item.arabic.count > 40 ? 24 : 32))
-        .foregroundStyle(tokens.textPrimary)
-        .multilineTextAlignment(.center)
-        .lineSpacing(10)
-        .environment(\.layoutDirection, .rightToLeft)
-      // Arapça arayüzde okunuş gösterilmez (metnin kendisi).
-      let reading = t("dhikr.items.\(item.id).reading")
-      if !reading.isEmpty {
-        Text(reading).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).multilineTextAlignment(.center)
+      if let custom = item.custom {
+        // Kullanıcının zikrinde Arapça metin ve okunuş yok: ad ve (varsa) not.
+        Text(custom.name).font(.system(size: 22, weight: .bold)).foregroundStyle(tokens.textPrimary).multilineTextAlignment(.center)
+        if !custom.note.isEmpty {
+          Text(custom.note).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
+        }
+      } else {
+        Text(QuranFont.text(item.arabic))
+          .font(.custom(QuranFont.name, size: item.arabic.count > 40 ? 24 : 32))
+          .foregroundStyle(tokens.textPrimary)
+          .multilineTextAlignment(.center)
+          .lineSpacing(10)
+          .environment(\.layoutDirection, .rightToLeft)
+        // Arapça arayüzde okunuş gösterilmez (metnin kendisi).
+        let reading = t("dhikr.items.\(item.id).reading")
+        if !reading.isEmpty {
+          Text(reading).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).multilineTextAlignment(.center)
+        }
+        Text(t("dhikr.items.\(item.id).meaning"))
+          .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
       }
-      Text(t("dhikr.items.\(item.id).meaning"))
-        .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
     }
     .frame(maxWidth: .infinity)
     .padding(17.5)

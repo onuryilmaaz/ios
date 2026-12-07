@@ -35,6 +35,12 @@ nonisolated struct WatchState: Codable, Equatable, Sendable {
     var end: String
   }
 
+  /// Telefonda seçili yerin kıble açısı (kuzeyden saat yönünde derece) ve yer adı.
+  struct Qibla: Codable, Equatable, Sendable {
+    var bearing: Double
+    var place: String
+  }
+
   var version: Int
   /// 14 dil kodundan biri.
   var language: String
@@ -47,14 +53,17 @@ nonisolated struct WatchState: Codable, Equatable, Sendable {
   var days: [Day]
   /// Telefondaki Ramazan kipi; Ramazan dışında ya da eski paketlerde nil.
   var ramadan: Ramadan?
+  /// Kıble açısı; hesaplanamadıysa ya da eski paketlerde nil.
+  var qibla: Qibla?
   /// Epoch milisaniye.
   var updatedAt: Int
 
   init(
     version: Int = WatchState.currentVersion, language: String, appColor: AppColorInfo, district: String,
-    timeZone: String?, days: [Day], ramadan: Ramadan? = nil, updatedAt: Int
+    timeZone: String?, days: [Day], ramadan: Ramadan? = nil, qibla: Qibla? = nil, updatedAt: Int
   ) {
     self.ramadan = ramadan
+    self.qibla = qibla
     self.version = version
     self.language = language
     self.appColor = appColor

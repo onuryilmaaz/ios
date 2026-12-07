@@ -32,6 +32,7 @@ struct SalahApp: App {
           LiveActivityStarter.shared.listen()
           await OfflineQueue.shared.flush()
           Task { await LearnSync.shared.sync(.foreground) }
+          Task { await DhikrSync.shared.sync(.open) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
           await AdhanPlayer.shared.activate()
           Task { await LocationTimeZone.resolveIfNeeded() }
@@ -62,6 +63,7 @@ struct SalahApp: App {
             Task { await LiveActivityStarter.shared.send() }
             Task { await LocationWatch.check() }
             Task { await LearnSync.shared.sync(.foreground) }
+            Task { await DhikrSync.shared.sync(.foreground) }
             Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
             Task {
               await AlarmStore.shared.sync()
@@ -76,11 +78,15 @@ struct SalahApp: App {
               PrayerLiveActivity.debugAlertOnBackground()
               #endif
               Task { await LearnSync.shared.flushForBackground() }
+              Task { await DhikrSync.shared.flushForBackground() }
             }
           }
         }
         .onChange(of: AuthStore.shared.isAuthenticated) { _, authenticated in
-          guard authenticated, !DebugLaunch.isIsolated else { return }
+          guard !DebugLaunch.isIsolated else { return }
+          if !authenticated { DhikrSync.shared.reset() }
+          guard authenticated else { return }
+          Task { await DhikrSync.shared.sync(.open) }
           Task { await OfflineQueue.shared.flush() }
           Task { await WidgetSync.activate() }
         }

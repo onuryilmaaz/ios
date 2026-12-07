@@ -5,6 +5,8 @@ import WatchKit
 /// kalan süre (en büyük, dakika hassasiyetinde) ve vakit saati. Çember ekranın kısa kenarına sığar.
 struct MainView: View {
   let model: WatchModel
+  /// Sayfa değiştir (1 tesbihat, 2 kıble).
+  var onOpen: (Int) -> Void = { _ in }
   /// Bilek inikken (her zaman açık ekran): sade, soluk ve ince çember; saniye ya da animasyon yok.
   @Environment(\.isLuminanceReduced) private var luminanceReduced
 
@@ -17,6 +19,38 @@ struct MainView: View {
   }
 
   var body: some View {
+    VStack(spacing: 2) {
+      prayerScreen
+      if !ambient { shortcuts }
+    }
+  }
+
+  /// Tesbihat ve Kıble kısayolları.
+  private var shortcuts: some View {
+    let theme = model.theme
+    return HStack(spacing: 6) {
+      shortcut("circle.dotted", WL.t("dhikrW.tesbihat"), theme: theme) { onOpen(1) }
+      shortcut("location.north.fill", WL.t("watch.qibla"), theme: theme) { onOpen(2) }
+    }
+    .frame(height: 30)
+  }
+
+  private func shortcut(_ icon: String, _ title: String, theme: WatchTheme, action: @escaping () -> Void) -> some View {
+    Button {
+      WKInterfaceDevice.current().play(.click)
+      action()
+    } label: {
+      HStack(spacing: 4) {
+        Image(systemName: icon).font(.system(size: 11, weight: .semibold)).foregroundStyle(theme.accent)
+        Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(theme.text).lineLimit(1).minimumScaleFactor(0.7)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(theme.surface, in: Capsule())
+    }
+    .buttonStyle(.plain)
+  }
+
+  private var prayerScreen: some View {
     TimelineView(.everyMinute) { context in
       let now = model.shifted(context.date)
       if let state = model.state {

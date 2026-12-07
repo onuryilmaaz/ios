@@ -16,7 +16,7 @@ final class PresenceStore {
 
   private var running = false
 
-  private var installId: String {
+  var installId: String {
     if let id = LocalStore.string(Self.idKey) { return id }
     let id = UUID().uuidString
     LocalStore.set(id, for: Self.idKey)

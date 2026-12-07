@@ -306,6 +306,11 @@ targets:
       - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       - path: Shared/mobile/widget-src/Extension/PrayerIcons.generated.swift
       - path: Shared/mobile/widget-src/Extension/DayRingGeometry.swift
+      # Tesbihat adımları ve kuralları telefonla ortak; kıble açısı ve hizalama telefonun hesabı.
+      - path: Shared/mobile/widget-src/DhikrShared.swift
+      - path: Salah/Core/Prayer/QiblaMath.swift
+      # Konum izni açıklaması (14 dil).
+      - path: Watch/Resources
     dependencies:
       - target: SalahWatchWidgets
         embed: true
@@ -323,6 +328,8 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
         WKCompanionAppBundleIdentifier: $(SALAH_COMPANION_BUNDLE_ID)
+        # Kıble pusulası (saatin yönü); metin Watch/Resources/<dil>.lproj/InfoPlist.strings içinde de.
+        NSLocationWhenInUseUsageDescription: Namaz vakitlerini ve kıble yönünü gösterebilmek için konumunuz kullanılır.
     settings:
       base:
         GENERATE_INFOPLIST_FILE: NO
@@ -350,6 +357,7 @@ targets:
       - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       - path: Shared/mobile/widget-src/Extension/PrayerIcons.generated.swift
       - path: Shared/mobile/widget-src/Extension/DayRingGeometry.swift
+      - path: Shared/mobile/widget-src/DhikrShared.swift
     entitlements:
       path: Watch/SalahWatchWidgets.entitlements
       properties:

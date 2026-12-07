@@ -25,6 +25,7 @@ enum WatchSample {
       ramadan: ud.string(forKey: "SalahWatchRamadan") == nil ? nil : WatchState.Ramadan(
         active: true, start: WatchState.dateKey(cal.date(byAdding: .day, value: -10, to: now) ?? now),
         end: WatchState.dateKey(cal.date(byAdding: .day, value: 19, to: now) ?? now)),
+      qibla: QiblaMath.bearing(latitude: 40.77, longitude: 29.94).map { .init(bearing: $0, place: "Kocaeli") },
       updatedAt: Int((Date().timeIntervalSince1970 - age) * 1000))
   }
 }

@@ -3,7 +3,7 @@ import Observation
 import WatchConnectivity
 import WidgetKit
 
-/// Saatin durumu: telefondan gelen son paket (kalıcı). Saat yalnız gösterir, telefona bir şey göndermez.
+/// Saatin durumu: telefondan gelen son paket (kalıcı). Vakitler yalnız gösterilir; telefona yalnız tesbihat sayımı gider.
 @MainActor
 @Observable
 final class WatchModel {
@@ -14,6 +14,7 @@ final class WatchModel {
   /// "Vakit girince titret" anahtarı (varsayılan kapalı).
   private(set) var vibrate = UserDefaults.standard.bool(forKey: "salah_watch_vibrate")
   @ObservationIgnored private let client = WatchConnectivityClient()
+  let tasbih = WatchTasbihModel()
 
   init() {
     UserDefaults.standard.removeObject(forKey: "salah_watch_tasbih")
@@ -26,12 +27,16 @@ final class WatchModel {
       let sample = WatchSample.make(now: Date().addingTimeInterval(clockOffset))
       state = sample
       WL.languageOverride = sample.language
+      tasbih.applyDebugLaunch()
       return
     }
     #endif
     state = WatchStore.loadState()
     WL.languageOverride = state?.language ?? Self.systemLanguage
     client.onState = { [weak self] data in self?.receive(data) }
+    client.onDhikr = { [weak self] data in self?.tasbih.receive(data) }
+    client.onActivated = { [weak self] in self?.tasbih.flush() }
+    tasbih.send = { [client] data in client.sendDhikr(data) }
     client.activate()
     refreshNotifications()
   }

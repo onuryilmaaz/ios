@@ -24,11 +24,15 @@ struct DhikrUndoIntent: AppIntent {
 
   func perform() async throws -> some IntentResult {
     var s = DhikrShared.rolled(DhikrShared.load() ?? DhikrShared.State())
+    let id = DhikrShared.currentItemId(s)
     if s.mode == "free", s.count > 0 {
       s.count -= 1
+      if s.today > 0 { DhikrShared.bump(&s, id: id, by: -1, day: s.day) }
       s.today = max(0, s.today - 1)
     } else if s.mode != "free", !s.tesbihat.done, s.tesbihat.count > 0 {
       s.tesbihat.count -= 1
+      s.tesbihatStamp = DhikrShared.stampNow()
+      if s.today > 0 { DhikrShared.bump(&s, id: id, by: -1, day: s.day) }
       s.today = max(0, s.today - 1)
     }
     DhikrShared.save(s)
@@ -44,7 +48,7 @@ struct DhikrRestartIntent: AppIntent {
 
   func perform() async throws -> some IntentResult {
     var s = DhikrShared.load() ?? DhikrShared.State()
-    if s.mode == "free" { s.count = 0 } else { s.tesbihat = DhikrShared.Tesbihat() }
+    if s.mode == "free" { s.count = 0 } else { s.tesbihat = DhikrShared.Tesbihat(); s.tesbihatStamp = DhikrShared.stampNow() }
     DhikrShared.save(s)
     return .result()
   }
@@ -100,7 +104,10 @@ private struct DhikrRing: View {
   }
 }
 
-private func dhikrName(_ id: String) -> String { WL.t("dhikrW.\(id)") }
+/// Hazır zikir dil tablosundan, kullanıcının zikri kendi adıyla.
+private func dhikrName(_ id: String, _ state: DhikrShared.State) -> String {
+  state.customName(id) ?? WL.t("dhikrW.\(id)")
+}
 
 /// Tesbihat tamamlandı: yeniden başlat düğmesi.
 @available(iOS 17.0, *)
@@ -133,13 +140,13 @@ struct DhikrSmallView: View {
         Button(intent: DhikrTapIntent()) {
           VStack(spacing: 6) {
             DhikrRing(count: c.count, target: c.target, theme: t, size: 86, lineWidth: 7)
-            Text(dhikrName(c.id)).font(.system(.caption, weight: .semibold)).foregroundColor(t.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+            Text(dhikrName(c.id, entry.state)).font(.system(.caption, weight: .semibold)).foregroundColor(t.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
           }
           .frame(maxWidth: .infinity, maxHeight: .infinity)
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id), String(c.count)))
+        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id, entry.state), String(c.count)))
       }
     }
     .padding(14)
@@ -157,12 +164,19 @@ struct DhikrMediumView: View {
     HStack(spacing: 14) {
       VStack(alignment: .leading, spacing: 6) {
         Eyebrow(text: entry.state.mode == "free" ? WL.t("dhikrW.eyebrow") : WL.t("dhikrW.tesbihat"), color: t.textSecondary)
-        Text(DhikrShared.arabic[c.id] ?? "")
-          .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: c.id == "tesbihatClosing" ? 15 : 24, relativeTo: .title2))
-          .foregroundColor(t.textPrimary).lineLimit(3).minimumScaleFactor(0.6)
-          .environment(\.layoutDirection, .rightToLeft)
-          .frame(maxWidth: .infinity, alignment: .leading)
-        Text(dhikrName(c.id)).font(.system(.subheadline, weight: .semibold)).foregroundColor(Color.brand(t)).lineLimit(1)
+        if let arabic = DhikrShared.arabic[c.id] {
+          Text(arabic)
+            .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: c.id == "tesbihatClosing" ? 15 : 24, relativeTo: .title2))
+            .foregroundColor(t.textPrimary).lineLimit(3).minimumScaleFactor(0.6)
+            .environment(\.layoutDirection, .rightToLeft)
+            .frame(maxWidth: .infinity, alignment: .leading)
+          Text(dhikrName(c.id, entry.state)).font(.system(.subheadline, weight: .semibold)).foregroundColor(Color.brand(t)).lineLimit(1)
+        } else {
+          // Kullanıcının zikrinde Arapça metin yok: ad büyük yazılır.
+          Text(dhikrName(c.id, entry.state))
+            .font(.system(size: 22, weight: .bold)).foregroundColor(t.textPrimary).lineLimit(3).minimumScaleFactor(0.6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
         Spacer(minLength: 0)
         HStack(spacing: 8) {
           Text(WL.t("dhikrW.today", String(entry.state.todayCount(entry.date))))
@@ -187,7 +201,7 @@ struct DhikrMediumView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id), String(c.count)))
+        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id, entry.state), String(c.count)))
       }
     }
     .padding(16)
@@ -203,14 +217,14 @@ struct DhikrCircularView: View {
     let c = entry.state.current
     Button(intent: DhikrTapIntent()) {
       Gauge(value: Double(c.target > 0 ? c.count % max(c.target, 1) : 0), in: 0...Double(max(c.target, 1))) {
-        Text(dhikrName(c.id))
+        Text(dhikrName(c.id, entry.state))
       } currentValueLabel: {
         Text("\(c.count)").monospacedDigit()
       }
       .gaugeStyle(.accessoryCircularCapacity)
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id), String(c.count)))
+    .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id, entry.state), String(c.count)))
   }
 }
 
