@@ -9,6 +9,8 @@ struct SalahApp: App {
     // Her store'dan ÖNCE: RN sürümünün verisi (ilçe, tema, dil, cache, kuyruk)
     // ilk açılışta yerel depoya kopyalanır.
     LegacyMigration.runIfNeeded()
+    // Vakit saatleri seçilen yerin saat diliminde yorumlanır; ilk vakit hesabından önce sabitlenir.
+    LocationTimeZone.apply()
     #if DEBUG
     if DebugLaunch.sample { StorePreview.install() }
     #endif
@@ -32,6 +34,7 @@ struct SalahApp: App {
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
           await AdhanPlayer.shared.activate()
+          Task { await LocationTimeZone.resolveIfNeeded() }
           // Önce alarmlar: tam vaktinde alarm olan vakitte bildirim atlanır.
           await AlarmStore.shared.sync()
           await NotificationStore.shared.reschedule()

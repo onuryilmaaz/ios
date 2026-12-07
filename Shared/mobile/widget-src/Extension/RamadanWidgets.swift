@@ -42,10 +42,10 @@ struct RamadanState {
 
   /// Widget galerisi için örnek gün.
   static func gallerySample(at now: Date) -> RamadanState {
-    let today = Calendar.current.startOfDay(for: now)
+    let today = PrayerZone.calendar.startOfDay(for: now)
     let rows = (5...11).map { d in
       RamadanDayRow(
-        day: d, date: Calendar.current.date(byAdding: .day, value: d - 5, to: today) ?? today,
+        day: d, date: PrayerZone.calendar.date(byAdding: .day, value: d - 5, to: today) ?? today,
         imsak: String(format: "05:%02d", 50 - d), iftar: String(format: "18:%02d", 20 + d))
     }
     return RamadanState(
@@ -56,7 +56,7 @@ struct RamadanState {
   static func make(at now: Date) -> RamadanState? {
     guard let data = RamadanData.load(), data.on,
       let start = dayDate(data.start), let last = dayDate(data.last) else { return nil }
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     let today = calendar.startOfDay(for: now)
     guard today >= start, today <= last else { return nil }
     let stored = (UserDefaults(suiteName: appGroupID)?.data(forKey: "salah_widget_data")).flatMap { try? JSONDecoder().decode(WidgetData.self, from: $0) }
@@ -91,13 +91,13 @@ struct RamadanState {
   private static func dayDate(_ key: String) -> Date? {
     let p = key.split(separator: "-").compactMap { Int($0) }
     guard p.count == 3 else { return nil }
-    return Calendar.current.date(from: DateComponents(year: p[0], month: p[1], day: p[2]))
+    return PrayerZone.calendar.date(from: DateComponents(year: p[0], month: p[1], day: p[2]))
   }
 
   private static func clock(_ raw: String, on day: Date) -> Date? {
     let p = raw.split(separator: ":").compactMap { Int($0) }
     guard p.count >= 2 else { return nil }
-    return Calendar.current.date(bySettingHour: p[0], minute: p[1], second: 0, of: day)
+    return PrayerZone.calendar.date(bySettingHour: p[0], minute: p[1], second: 0, of: day)
   }
 }
 
@@ -115,7 +115,7 @@ struct RamadanProvider: TimelineProvider {
   }
   func getTimeline(in _: Context, completion: @escaping (Timeline<RamadanEntry>) -> Void) {
     let now = Date()
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     // Sayaç bitince hedef değişir; gece yarısı gün değişir.
     var dates = [now]
     var cursor = now
@@ -419,7 +419,7 @@ struct RamadanLockView: View {
   }
 
   private func formatClock(_ date: Date) -> String {
-    let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+    let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
     return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
   }
 }

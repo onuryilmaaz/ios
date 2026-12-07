@@ -33,7 +33,7 @@ struct MarkPrayerIntent: AppIntent {
     applyLocalUpdate(ud: ud, backendId: backendId, isKaza: isKaza)
     ud.synchronize()
     // Uygulamanın kurduğu "vakit çıkmak üzere" hatırlatması (MissedPrayers.id ile aynı kimlik) silinir.
-    let day = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+    let day = PrayerZone.calendar.dateComponents([.year, .month, .day], from: Date())
     let ymd = String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
     UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["missed.\(ymd).\(backendId)"])
 
@@ -153,7 +153,7 @@ private func timeToMinutes(_ timeStr: String) -> Int {
 
 /// Vaktin çıkışı geçti mi (işaretlenirse kaza). Kontrol Merkezi düğmesi de kullanır.
 func prayerWindowExpired(prayerId: String, widget: WidgetData, at date: Date = Date()) -> Bool {
-  let now = Calendar.current.dateComponents([.hour, .minute], from: date)
+  let now = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   let nowMin = (now.hour ?? 0) * 60 + (now.minute ?? 0)
 
   let imsakMin = timeToMinutes(widget.imsak)

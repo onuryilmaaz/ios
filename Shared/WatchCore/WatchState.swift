@@ -40,7 +40,8 @@ nonisolated struct WatchState: Codable, Equatable, Sendable {
   var language: String
   var appColor: AppColorInfo
   var district: String
-  /// Paketi üreten telefonun saat dilimi (IANA, ör. "Europe/Istanbul"). Saatinki farklıysa vakitler yanlış olur.
+  /// Vakitlerin ait olduğu saat dilimi: telefonda SEÇİLEN YERİN saat dilimi (IANA, ör. "Europe/Berlin"), cihazınki değil.
+  /// Saat bu dilimle hesaplar (`PrayerZone`); yoksa (eski paket) cihaz saat dilimi.
   var timeZone: String?
   /// Bugünden itibaren en çok 31 gün.
   var days: [Day]
@@ -84,9 +85,9 @@ nonisolated struct WatchState: Codable, Equatable, Sendable {
 
   // MARK: - Okuma yardımcıları
 
-  /// Yerel takvim günü "YYYY-MM-DD".
+  /// Vakit yerinin takvim günü "YYYY-MM-DD".
   static func dateKey(_ date: Date) -> String {
-    let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+    let c = PrayerZone.calendar.dateComponents([.year, .month, .day], from: date)
     return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
   }
 
@@ -118,18 +119,14 @@ nonisolated enum WatchLogic {
     case stale
     /// Paket bugünü kapsamıyor: vakit gösterilmez.
     case noToday
-    /// Saatin saat dilimi telefondakinden farklı: vakit gösterilmez.
+    /// Eski paket tipi; vakitler artık yerin saat dilimiyle hesaplandığından üretilmez.
     case timeZoneMismatch
   }
 
   static let staleDays = 25
 
-  static func health(_ state: WatchState, now: Date, zone: TimeZone = .current) -> Health {
+  static func health(_ state: WatchState, now: Date) -> Health {
     if state.times(on: now) == nil { return .noToday }
-    if let id = state.timeZone, !id.isEmpty, let phone = TimeZone(identifier: id),
-      phone.secondsFromGMT(for: now) != zone.secondsFromGMT(for: now) {
-      return .timeZoneMismatch
-    }
     let age = now.timeIntervalSince1970 - Double(state.updatedAt) / 1000
     return age > Double(staleDays) * 86_400 ? .stale : .ok
   }
@@ -161,7 +158,7 @@ nonisolated enum WatchLogic {
     guard isRamadan(state, now: now), let today = state.times(on: now) else { return n }
     let imsak = timeOn(today.imsak, now), aksam = timeOn(today.aksam, now)
     if now >= imsak && now < aksam { return Next(key: "iftar", at: aksam, previous: imsak) }
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     if now < imsak {
       // Gece yarısından sonra: bugünün imsakına; önceki sınır dünün akşamı.
       let yAksam = cal.date(byAdding: .day, value: -1, to: now).flatMap { state.times(on: $0) }?.aksam ?? today.aksam
@@ -174,7 +171,7 @@ nonisolated enum WatchLogic {
   /// Zamana göre sıradaki vakit (Güneş dahil; kılınmışlığa bakılmaz). Yarının verisi yoksa bugünün saatleri kullanılır.
   static func nextPrayer(_ state: WatchState, now: Date) -> Next? {
     guard let today = state.times(on: now) else { return nil }
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let tomorrow = cal.date(byAdding: .day, value: 1, to: now).flatMap { state.times(on: $0) } ?? today
     let yesterday = cal.date(byAdding: .day, value: -1, to: now).flatMap { state.times(on: $0) } ?? today
     var previous = timeOn(yesterday.yatsi, now, dayOffset: -1)
@@ -205,7 +202,7 @@ nonisolated enum WatchLogic {
 
   /// `now`'dan sonraki vakit sınırları (+1 sn): zaman çizelgesi giriş noktaları.
   static func boundaries(_ state: WatchState, after now: Date, days: Int = 3, limit: Int = 40) -> [Date] {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     var out: [Date] = []
     for offset in 0..<days {
       guard let day = cal.date(byAdding: .day, value: offset, to: now), let times = state.times(on: day) else { continue }
@@ -218,4 +215,11 @@ nonisolated enum WatchLogic {
 
   /// Dil kodu sağdan sola mı.
   static func isRTL(_ language: String) -> Bool { language == "ar" || language == "ur" }
+}
+
+nonisolated extension WatchState {
+  /// Paketin saat dilimini bu süreçte vakit saat dilimi yapar (saat uygulaması ve komplikasyonlar paketi okuyunca çağırır).
+  func applyPrayerZone() {
+    PrayerZone.pin(timeZone.flatMap { $0.isEmpty ? nil : TimeZone(identifier: $0) })
+  }
 }

@@ -32,7 +32,7 @@ struct PrayerTrackerProvider: TimelineProvider {
 private func buildTrackerTimeline(theme: SalahTheme) -> Timeline<PrayerTrackerEntry> {
   let widget = WidgetData.load()
   let tracker = TrackerData.load()
-  let cal = Calendar.current
+  let cal = PrayerZone.calendar
   let now = Date()
   var entries: [PrayerTrackerEntry] = [PrayerTrackerEntry(date: now, tracker: tracker, widget: widget, theme: theme)]
 
@@ -96,7 +96,7 @@ func isPrayerAvailable(_ p: PrayerInfo, widget: WidgetData?, at date: Date = Dat
   default: return false
   }
   guard let pMin = hhmmMinutes(timeStr) else { return false }
-  let now = Calendar.current.dateComponents([.hour, .minute], from: date)
+  let now = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   let nowMin = (now.hour ?? 0) * 60 + (now.minute ?? 0)
   if let imsakMin = hhmmMinutes(w.imsak), nowMin < imsakMin {
     return nowMin < trackerDayRolloverMinutes

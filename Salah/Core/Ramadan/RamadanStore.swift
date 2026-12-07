@@ -20,7 +20,7 @@ final class RamadanMode {
   /// Panelden kapalı: takvimde Ramazan olsa da görünmez.
   var isForcedOff: Bool { !AppControlStore.shared.isOn("ramadan") && !debugForced }
 
-  func isOn(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+  func isOn(now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> Bool {
     if debugForced { return true }
     if !AppControlStore.shared.isOn("ramadan") { return false }
     let real = RamadanPlan.window(ReligiousCalendarService.cached(), now: now, calendar: calendar)
@@ -56,7 +56,7 @@ final class RamadanStore {
 
   /// Yerel işaretler, artı formdan girilmiş bugünkü kayıt.
   func count(hijriYear: Int) -> Int {
-    let today = localDateString()
+    let today = PrayerZone.dayKey()
     let days = ledger.days(hijriYear)
     let extra = !days.contains(today) && Self.todayLog(today) != nil
     return days.count + (extra ? 1 : 0)
@@ -72,7 +72,7 @@ final class RamadanStore {
     // Önizlemede de eşleşir (yönetici denemesi): bugünün kaydı gerçek İbadet kaydıdır.
     if !fasted {
       if let log = Self.todayLog(day) { try? await TrackerStore.shared.delete(log.id) }
-    } else if day == localDateString(), AuthStore.shared.isAuthenticated {
+    } else if day == PrayerZone.dayKey(), AuthStore.shared.isAuthenticated {
       _ = try? await TrackerStore.shared.log(.fasting, value: .object(["type": .string("ramazan")]), notes: nil)
     }
     await sync(force: true)
@@ -101,7 +101,7 @@ final class RamadanStore {
     if kind == Self.teravihKind {
       if !on {
         if let log = Self.teravihLog(day) { try? await TrackerStore.shared.delete(log.id) }
-      } else if day == localDateString(), AuthStore.shared.isAuthenticated {
+      } else if day == PrayerZone.dayKey(), AuthStore.shared.isAuthenticated {
         _ = try? await TrackerStore.shared.log(.nafile, value: .object(["type": .string("teravih"), "rakaat": .number(20)]), notes: nil)
       }
     }
@@ -135,7 +135,7 @@ final class RamadanStore {
     if !force, !waiting, let lastSync, Date().timeIntervalSince(lastSync) < Self.refreshInterval { return }
     syncing = true
     defer { syncing = false }
-    let window = RamadanPlan.window(ReligiousCalendarService.cached(), now: Date(), calendar: .current)
+    let window = RamadanPlan.window(ReligiousCalendarService.cached(), now: Date(), calendar: PrayerZone.calendar)
     let current = window.hijriYear
     let years = Set(ledger.pending.keys.compactMap { Int($0) }).union(ledger.pendingMarks.keys.compactMap { Int($0) }).union([current])
     do {
@@ -154,7 +154,7 @@ final class RamadanStore {
           }),
         ]
         if year == current {
-          fields["window"] = .object(["start": .string(localDateString(window.start)), "end": .string(localDateString(window.last))])
+          fields["window"] = .object(["start": .string(PrayerZone.dayKey(window.start)), "end": .string(PrayerZone.dayKey(window.last))])
         }
         let body: JSONValue = .object(fields)
         let res = try await APIClient.shared.post("/ramadan/sync", body: body, as: SyncResponse.self)

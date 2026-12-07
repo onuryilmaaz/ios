@@ -109,6 +109,9 @@ struct LocationSelectionView: View {
       }
       .scrollIndicators(.hidden)
       .scrollDismissesKeyboard(.interactively)
+      // Adım değişince liste en üstten başlar: il listesinde aşağıdaki bir ile (ör. Edirne) dokununca
+      // kısa ilçe listesi eski kaydırma konumunun üstünde kalıp boş görünüyordu.
+      .id(step)
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)

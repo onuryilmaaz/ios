@@ -24,7 +24,7 @@ enum BackgroundRefresh {
     let task = BackgroundTime()
     defer { task.end() }
     let days = await PrayerTimesService.upcomingDays(districtId: Locations.selectedDistrictId)
-    let today = Calendar.current.startOfDay(for: Date())
+    let today = PrayerZone.calendar.startOfDay(for: Date())
     WidgetSync.updatePrayer((days.first { $0.localDay == today } ?? days.first)?.times)
     // Önce alarmlar: tam vaktinde alarm olan vakitte bildirim atlanır.
     await AlarmStore.shared.sync()

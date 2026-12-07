@@ -56,7 +56,7 @@ struct WidgetData: Codable {
   }
 
   func resolved(for date: Date) -> WidgetData {
-    let key = dayKey(date)
+    let key = PrayerZone.dayKey(date)
     guard let d = days?.first(where: { $0.date == key }) else { return self }
     var w = self
     w.imsak = d.imsak; w.gunes = d.gunes; w.ogle = d.ogle
@@ -224,7 +224,7 @@ func dayKey(_ date: Date) -> String {
 
 /// Namaz gününün tarihi ("yyyy-MM-dd"): İmsak'tan önceyse bir önceki gün.
 func prayerDayKey(now: Date = Date(), imsak: String?) -> String {
-  let cal = Calendar.current
+  let cal = PrayerZone.calendar
   var day = now
   let parts = (imsak ?? "").split(separator: ":").compactMap { Int($0) }
   if parts.count >= 2 {
@@ -233,9 +233,7 @@ func prayerDayKey(now: Date = Date(), imsak: String?) -> String {
       day = cal.date(byAdding: .day, value: -1, to: now) ?? now
     }
   }
-  let f = DateFormatter()
-  f.dateFormat = "yyyy-MM-dd"
-  return f.string(from: day)
+  return PrayerZone.dayKey(day)
 }
 
 // MARK: - Dynamic Prayer Computation

@@ -112,7 +112,6 @@
       "snoozeMinutes": "Lama penundaan",
       "minutes": "{{min}} mnt",
       "tone": {
-        "chime": "Lonceng",
         "soft": "Lembut",
         "beep": "Klasik"
       },
@@ -172,6 +171,9 @@
       "title": "Tidak tersedia di perangkat ini",
       "message": "Alarm memerlukan iOS 26 atau yang lebih baru."
     },
+    "addTime": "Tambah waktu",
+    "maxTimes": "Kamu bisa memilih hingga {{count}} waktu.",
+    "multiHint": "Kamu bisa memilih lebih dari satu waktu.",
     "customOffset": {
       "chip": "Kustom",
       "before": "Sebelum",

@@ -75,7 +75,7 @@ enum WatchStateBuilder {
     PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).prefix(31).compactMap { d -> WatchState.Day? in
       guard let day = d.localDay else { return nil }
       return WatchState.Day(
-        date: localDateString(day), imsak: d.times.imsak, gunes: d.times.gunes, ogle: d.times.ogle,
+        date: PrayerZone.dayKey(day), imsak: d.times.imsak, gunes: d.times.gunes, ogle: d.times.ogle,
         ikindi: d.times.ikindi, aksam: d.times.aksam, yatsi: d.times.yatsi)
     }
   }
@@ -83,7 +83,7 @@ enum WatchStateBuilder {
   /// Telefondaki Ramazan kipi ve penceresi (`RamadanMode.isOn`, `RamadanSchedule.window`).
   static func ramadan(_ now: Date) -> WatchState.Ramadan {
     let window = RamadanSchedule.window(ReligiousCalendarService.cached(), now: now)
-    return .init(active: RamadanMode.shared.isOn(now: now), start: localDateString(window.start), end: localDateString(window.last))
+    return .init(active: RamadanMode.shared.isOn(now: now), start: PrayerZone.dayKey(window.start), end: PrayerZone.dayKey(window.last))
   }
 
   static func build(now: Date = Date()) -> WatchState {
@@ -92,7 +92,7 @@ enum WatchStateBuilder {
       language: Localizer.shared.language.rawValue,
       appColor: .init(preset: store.current.rawValue, custom: store.customHex),
       district: Locations.selectedDisplayName,
-      timeZone: TimeZone.current.identifier,
+      timeZone: PrayerZone.zone.identifier,
       days: days(),
       ramadan: ramadan(now),
       updatedAt: Int(now.timeIntervalSince1970 * 1000))

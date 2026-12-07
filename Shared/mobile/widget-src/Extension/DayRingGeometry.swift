@@ -13,7 +13,7 @@ func ringMinutes(_ hhmm: String) -> Double? {
 }
 
 func ringMinutes(of date: Date) -> Double {
-  let c = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
+  let c = PrayerZone.calendar.dateComponents([.hour, .minute, .second], from: date)
   return Double(c.hour ?? 0) * 60 + Double(c.minute ?? 0) + Double(c.second ?? 0) / 60
 }
 

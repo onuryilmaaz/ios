@@ -154,7 +154,7 @@ final class AdhanPlayer: NSObject, AVAudioPlayerDelegate {
 
   private func scheduleNext() {
     timer?.cancel()
-    guard isActive, let next = AdhanTiming.next(days: days, now: Date()) else { return }
+    guard isActive, let next = AdhanTiming.next(days: days, now: Date(), calendar: PrayerZone.calendar) else { return }
     timer = Task { [weak self] in
       do { try await Task.sleep(for: .seconds(max(0, next.date.timeIntervalSinceNow))) }
       catch { return }

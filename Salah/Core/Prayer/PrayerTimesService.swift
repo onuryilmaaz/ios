@@ -56,10 +56,10 @@ enum PrayerTimesService {
   }
 
   static func withFallback(_ days: [PrayerDay], districtId: String) -> [PrayerDay] {
-    let today = Calendar.current.startOfDay(for: now())
+    let today = PrayerZone.calendar.startOfDay(for: now())
     guard days.first?.localDay != today, let c = coordinates(districtId) else { return days }
     return (0..<fallbackDays).compactMap { offset in
-      Calendar.current.date(byAdding: .day, value: offset, to: today).flatMap { PrayerCalc.day($0, at: c) }
+      PrayerZone.calendar.date(byAdding: .day, value: offset, to: today).flatMap { PrayerCalc.day($0, at: c) }
     }
   }
 
@@ -128,7 +128,7 @@ enum PrayerTimesService {
   /// `now`'ın ertesi gününün vakitleri (önbellekten; ağa çıkmaz). Yatsıdan sonra geri sayım yarının imsakına işlesin
   /// diye; yoksa nil (çağıran bugünün saatine düşer). Saniyelik ekranlar için bulunan sonuç gün boyu bellekte tutulur.
   static func tomorrowTimes(now: Date = Date(), districtId: String = Locations.selectedDistrictId) -> PrayerTimes? {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let start = cal.startOfDay(for: now)
     if let m = tomorrowMemo, m.district == districtId, m.day == start { return m.times }
     guard let next = cal.date(byAdding: .day, value: 1, to: start),
@@ -141,7 +141,7 @@ enum PrayerTimesService {
 
   static func today(districtId: String) async -> PrayerDay? {
     let days = await upcomingDays(districtId: districtId)
-    let today = Calendar.current.startOfDay(for: now())
+    let today = PrayerZone.calendar.startOfDay(for: now())
     return days.first { $0.localDay == today } ?? days.first
   }
 
@@ -157,7 +157,7 @@ enum PrayerTimesService {
     for day in (readCache(districtId)?.days ?? []) + newDays {
       if let d = day.localDay { byDay[d] = day }
     }
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let yesterday = cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: now()))!
     let days = byDay.filter { $0.key >= yesterday }.sorted { $0.key < $1.key }.map(\.value)
     LocalStore.encode(Cache(fetchedAt: now().timeIntervalSince1970 * 1000, days: days), for: cachePrefix + districtId)
@@ -165,7 +165,7 @@ enum PrayerTimesService {
   }
 
   private static func fromToday(_ days: [PrayerDay]) -> [PrayerDay] {
-    let today = Calendar.current.startOfDay(for: now())
+    let today = PrayerZone.calendar.startOfDay(for: now())
     return days.filter { ($0.localDay ?? .distantPast) >= today }
   }
 
@@ -178,6 +178,6 @@ enum PrayerTimesService {
   }
 
   private static func covers(_ days: [PrayerDay]) -> Bool {
-    days.count >= minCoverDays && days.first?.localDay == Calendar.current.startOfDay(for: now())
+    days.count >= minCoverDays && days.first?.localDay == PrayerZone.calendar.startOfDay(for: now())
   }
 }

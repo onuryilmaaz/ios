@@ -138,7 +138,7 @@ final class PrayerLockStore {
     let days = Array(PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).prefix(4))
     for (index, day) in days.prefix(3).enumerated() {
       guard let date = day.localDay else { continue }
-      let dayKey = localDateString(date)
+      let dayKey = PrayerZone.dayKey(date)
       for prayer in Self.prayerIds where settings.prayers.contains(prayer) {
         guard let keys = PrayerSlotState.keys[prayer], let hhmm = day.times[keys.start] else { continue }
         let start = timeOn(hhmm, date)

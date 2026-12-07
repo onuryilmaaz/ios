@@ -83,13 +83,13 @@ final class AppColorStore {
   private func ramadanColor(now: Date = Date()) -> AppColor? {
     guard RamadanMode.shared.isOn(now: now) else { return nil }
     let times = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId)
-      .first { $0.localDay.map { Calendar.current.isDate($0, inSameDayAs: now) } == true }?.times
+      .first { $0.localDay.map { PrayerZone.calendar.isDate($0, inSameDayAs: now) } == true }?.times
     let window = RamadanSchedule.window(ReligiousCalendarService.cached(), now: now)
     guard case .active = RamadanSchedule.phase(window, now: now, today: times) else { return nil }
     #if DEBUG
     if let raw = UserDefaults.standard.string(forKey: "SalahDebugTint"), let phase = RamadanTintPhase(rawValue: raw) { return AppColor.of(phase) }
     #endif
-    return AppColor.of(RamadanPlan.tint(now: now, today: times, calendar: .current))
+    return AppColor.of(RamadanPlan.tint(now: now, today: times, calendar: PrayerZone.calendar))
   }
 
   /// Debug'da `-SalahDebugColor navy|purple|burgundy` (ekran görüntüleri için).

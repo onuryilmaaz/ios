@@ -208,7 +208,7 @@ enum AlarmMarkPrayer {
 
   /// Vakit penceresi kapandı mı (ana sayfa takip kartıyla aynı kural; imsaktan önce dünkü gün).
   static func isExpired(_ id: String, times: PrayerTimes, now: Date) -> Bool {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let nowMin = cal.component(.hour, from: now) * 60 + cal.component(.minute, from: now)
     func minutes(_ s: String) -> Int {
       let p = s.split(separator: ":").compactMap { Int($0) }

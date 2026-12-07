@@ -62,7 +62,7 @@ enum PrayerCalc {
   }
 
   /// Hesaplanmış gün (Diyanet biçiminde; Hicri tarih yok).
-  static func day(_ date: Date, at c: Coordinates, calendar: Calendar = .current) -> PrayerDay? {
+  static func day(_ date: Date, at c: Coordinates, calendar: Calendar = PrayerZone.calendar) -> PrayerDay? {
     let parts = calendar.dateComponents([.year, .month, .day], from: date)
     guard let y = parts.year, let m = parts.month, let d = parts.day else { return nil }
     let tz = Double((calendar.timeZone).secondsFromGMT(for: calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? date)) / 3600
@@ -73,7 +73,7 @@ enum PrayerCalc {
   }
 
   /// Diyanet vakitlerinden koordinat: boylam her günün öğlesinden, enlem güneşin sapması büyük günlerin gün uzunluğundan.
-  static func fit(_ days: [PrayerDay], calendar: Calendar = .current) -> Coordinates? {
+  static func fit(_ days: [PrayerDay], calendar: Calendar = PrayerZone.calendar) -> Coordinates? {
     func minutes(_ s: String) -> Double? {
       let p = s.split(separator: ":").compactMap { Double($0) }
       return p.count == 2 ? (p[0] * 60 + p[1]) / 60 : nil

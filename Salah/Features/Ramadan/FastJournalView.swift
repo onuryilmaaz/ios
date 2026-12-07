@@ -11,8 +11,8 @@ struct FastJournalView: View {
     let store = RamadanStore.shared
     let teravihCount = store.markCount("taraweeh", hijriYear: window.hijriYear)
     let now = Date()
-    let todayKey = localDateString(now)
-    let calendar = Calendar.current
+    let todayKey = PrayerZone.dayKey(now)
+    let calendar = PrayerZone.calendar
     let today = calendar.startOfDay(for: now)
     let isOn = today >= window.start && today <= window.last
     VStack(spacing: 0) {
@@ -95,7 +95,7 @@ struct FastJournalView: View {
   }
 
   private func grid(todayKey: String, today: Date) -> some View {
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     // Pazartesi başlangıçlı hafta.
     let lead = (calendar.component(.weekday, from: window.start) + 5) % 7
     let cells: [Int?] = Array(repeating: nil, count: lead) + (1...window.days).map { Optional($0) }
@@ -116,8 +116,8 @@ struct FastJournalView: View {
 
   private func cell(_ day: Int, todayKey: String, today: Date) -> some View {
     let store = RamadanStore.shared
-    let date = Calendar.current.date(byAdding: .day, value: day - 1, to: window.start) ?? window.start
-    let key = localDateString(date)
+    let date = PrayerZone.calendar.date(byAdding: .day, value: day - 1, to: window.start) ?? window.start
+    let key = PrayerZone.dayKey(date)
     let done = teravihTab ? store.isMarked("taraweeh", day: key, hijriYear: window.hijriYear) : store.isFasted(key, hijriYear: window.hijriYear)
     let isToday = key == todayKey
     let future = date > today
@@ -156,7 +156,7 @@ struct FastJournalView: View {
   @ViewBuilder
   private func kazaSuggestion(now: Date) -> some View {
     let store = RamadanStore.shared
-    let unmarked = RamadanPlan.unmarkedDays(window, now: now, marked: store.ledger.days(window.hijriYear), calendar: .current)
+    let unmarked = RamadanPlan.unmarkedDays(window, now: now, marked: store.ledger.days(window.hijriYear), calendar: PrayerZone.calendar)
     let done = store.ledger.markDays(window.hijriYear, kind: "kaza")
     let toAdd = unmarked.filter { !done.contains($0) }
     if !toAdd.isEmpty {

@@ -112,7 +112,6 @@
       "snoozeMinutes": "Durée du rappel",
       "minutes": "{{min}} min",
       "tone": {
-        "chime": "Carillon",
         "soft": "Doux",
         "beep": "Classique"
       },
@@ -172,6 +171,9 @@
       "title": "Indisponible sur cet appareil",
       "message": "Les alarmes nécessitent iOS 26 ou une version ultérieure."
     },
+    "addTime": "Ajouter une heure",
+    "maxTimes": "Tu peux choisir jusqu'à {{count}} heures.",
+    "multiHint": "Tu peux choisir plusieurs heures.",
     "customOffset": {
       "chip": "Personnalisé",
       "before": "Avant",

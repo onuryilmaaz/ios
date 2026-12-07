@@ -26,7 +26,7 @@ struct DayPrayerList: View {
       .task {
         while !Task.isCancelled {
           now = Date()
-          let today = Calendar.current.startOfDay(for: now)
+          let today = PrayerZone.calendar.startOfDay(for: now)
           todayTimes = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId)
             .first { $0.localDay == today }?.times
           try? await Task.sleep(for: .seconds(30))

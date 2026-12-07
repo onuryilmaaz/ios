@@ -100,7 +100,7 @@ enum StorePreview {
 
     var alarms = AlarmSettings.defaults
     alarms.prayers["imsak"] = .init(enabled: true, offset: 15)
-    alarms.prayers["ogle"] = .init(enabled: true, offset: 0)
+    alarms.prayers["ogle"] = .init(enabled: true, offsets: [-15, 0])
     alarms.tahajjud.enabled = true
     alarms.custom = [
       .init(id: "preview", hour: 9, minute: 30, days: [1, 2, 3, 4, 5], onceAt: nil, label: t("alarm.custom.labelPlaceholder"), enabled: true),

@@ -49,7 +49,7 @@ struct PrayerWindowState {
 /// O anki vakit kılınmışsa aciliyet kalmaz; sıradaki namazın girmesine sayılır.
 func computePrayerWindow(data: WidgetData?, completed: [String], at now: Date) -> PrayerWindowState? {
   guard let data = data else { return nil }
-  let cal = Calendar.current
+  let cal = PrayerZone.calendar
 
   func toDate(_ timeStr: String, dayOffset: Int = 0) -> Date? {
     let parts = timeStr.split(separator: ":").compactMap { Int($0) }

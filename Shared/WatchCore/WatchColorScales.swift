@@ -31,7 +31,9 @@ nonisolated enum WatchStore {
   static var defaults: UserDefaults { UserDefaults(suiteName: groupID) ?? .standard }
 
   static func loadState() -> WatchState? {
-    defaults.data(forKey: stateKey).flatMap(WatchState.decode)
+    let state = defaults.data(forKey: stateKey).flatMap(WatchState.decode)
+    state?.applyPrayerZone()
+    return state
   }
 
   static func saveState(_ state: WatchState) {

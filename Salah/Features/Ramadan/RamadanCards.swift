@@ -115,7 +115,7 @@ private struct HatimBar: View {
 /// Ramazan penceresi ve durumu; Debug önizlemesinde `-SalahDebugRamadan` ile kurgusal tarih.
 @MainActor
 enum RamadanSchedule {
-  static func window(_ religious: ReligiousCalendar, now: Date = Date(), calendar: Calendar = .current) -> RamadanWindow {
+  static func window(_ religious: ReligiousCalendar, now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> RamadanWindow {
     #if DEBUG
     if let preview = DebugLaunch.ramadan {
       let today = calendar.startOfDay(for: now)
@@ -130,14 +130,14 @@ enum RamadanSchedule {
   }
 
   /// Mod açıksa son on gece bildirimi. Önizlemede de gerçek takvime bakar: kurgusal geceye bildirim kurulmaz.
-  static func nightsReminder(now: Date = Date(), calendar: Calendar = .current) -> RamadanNightsReminder? {
+  static func nightsReminder(now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> RamadanNightsReminder? {
     guard RamadanMode.shared.isOn(now: now, calendar: calendar) else { return nil }
     let real = RamadanPlan.window(ReligiousCalendarService.cached(), now: now, calendar: calendar)
     return .init(nights: RamadanPlan.lastNights(real, calendar: calendar), kadir: RamadanPlan.kadirDate(real, calendar: calendar))
   }
 
   /// Ramazan'da Dinamik Ada çizelgesi; mod kapalı ya da gün dışındaysa nil.
-  static func liveTimeline(today: PrayerTimes, now: Date = Date(), calendar: Calendar = .current) -> [(at: Date, window: PrayerWindow)]? {
+  static func liveTimeline(today: PrayerTimes, now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> [(at: Date, window: PrayerWindow)]? {
     guard RamadanMode.shared.isOn(now: now, calendar: calendar) else { return nil }
     let w = window(ReligiousCalendarService.cached(), now: now, calendar: calendar)
     let days = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId)
@@ -154,7 +154,7 @@ enum RamadanSchedule {
     }
   }
 
-  static func phase(_ window: RamadanWindow, now: Date = Date(), today: PrayerTimes?, calendar: Calendar = .current) -> RamadanPhase {
+  static func phase(_ window: RamadanWindow, now: Date = Date(), today: PrayerTimes?, calendar: Calendar = PrayerZone.calendar) -> RamadanPhase {
     if RamadanMode.shared.isForcedOff { return .none }
     let next = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
     let tomorrow = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay == next }?.times

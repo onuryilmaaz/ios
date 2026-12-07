@@ -36,7 +36,7 @@ struct ImsakiyeView: View {
   private func header(_ window: RamadanWindow) -> some View {
     let now = Date()
     let tint = RamadanTint.current(nil, now: now)
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     let row = days?.first { $0.localDay.map(calendar.isDateInToday) == true }
     let times = row?.times ?? PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay.map(calendar.isDateInToday) == true }?.times
     let date = now.formatted(Date.FormatStyle.dateTime.day().month(.wide).weekday(.wide).locale(Localizer.shared.locale))
@@ -111,7 +111,7 @@ struct ImsakiyeView: View {
   }
 
   private func table(_ days: [PrayerDay]) -> some View {
-    let today = Calendar.current.startOfDay(for: Date())
+    let today = PrayerZone.calendar.startOfDay(for: Date())
     return VStack(spacing: 0) {
       row(moon: nil, day: t("imsakiye.dayColumn"), date: t("imsakiye.dateColumn"), imsak: t("prayers.imsak"), iftar: t("ramadan.iftar"), header: true, today: false, past: false)
         .padding(.top, 10)
@@ -161,7 +161,7 @@ struct ImsakiyeView: View {
     if DebugLaunch.ramadan != nil {
       let base = PrayerTimes(imsak: "05:48", gunes: "07:10", ogle: "12:50", ikindi: "15:50", aksam: "18:21", yatsi: "19:40")
       days = (0..<window.days).compactMap { offset in
-        Calendar.current.date(byAdding: .day, value: offset, to: window.start).map {
+        PrayerZone.calendar.date(byAdding: .day, value: offset, to: window.start).map {
           PrayerDay(date: ISO8601DateFormatter().string(from: $0), times: base, hijri_date: .init(month: 9))
         }
       }
@@ -187,7 +187,7 @@ struct ImsakiyeShareSheet: View {
   let place: String
   let window: RamadanWindow
 
-  private var today: Date { Calendar.current.startOfDay(for: Date()) }
+  private var today: Date { PrayerZone.calendar.startOfDay(for: Date()) }
   private var todayIndex: Int? { days.firstIndex { $0.localDay == today } }
 
   var body: some View {

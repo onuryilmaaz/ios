@@ -141,6 +141,7 @@ enum Locations {
     LocalStore.set(stateId, for: stateIdKey)
     LocalStore.set(districtId, for: districtIdKey)
     LocalStore.set(source, for: sourceKey)
+    LocationTimeZone.districtChanged()
     LocationChanges.shared.nonce += 1
     Task { @MainActor in await PresenceStore.shared.sync() }
   }

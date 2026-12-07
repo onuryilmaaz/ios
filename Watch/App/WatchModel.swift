@@ -64,6 +64,7 @@ final class WatchModel {
     // Eski paket yenisinin üstüne yazmasın.
     if let state, new.updatedAt < state.updatedAt { return }
     state = new
+    new.applyPrayerZone()
     WL.languageOverride = new.language
     WatchStore.saveState(new)
     WidgetCenter.shared.reloadAllTimelines()

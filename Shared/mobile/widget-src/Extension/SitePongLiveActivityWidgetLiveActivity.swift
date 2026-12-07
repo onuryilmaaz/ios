@@ -29,7 +29,7 @@ private func isExpired(endTimeMs: Double) -> Bool {
 }
 
 private func hhmm(_ ms: Double) -> String {
-  let c = Calendar.current.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: ms / 1000))
+  let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: ms / 1000))
   return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
 }
 

@@ -36,6 +36,39 @@ struct AlarmPlanTests {
     #expect(AlarmPlan.build(days: days, settings: s, now: at(3, 1, 0)).map { fmt($0.fireAt) } == ["03 05:56", "04 05:57", "05 05:58"])
   }
 
+  @Test func multipleOffsetsProduceSeparateAlarms() {
+    let s = settings { $0.prayers["imsak"] = .init(enabled: true, offsets: [15, -10]) }
+    let plan = AlarmPlan.build(days: days, settings: s, now: at(3, 1, 0))
+    #expect(plan.map { fmt($0.fireAt) } == ["03 05:31", "03 05:56", "04 05:32", "04 05:57", "05 05:33", "05 05:58"])
+    #expect(plan.prefix(2).map { if case .prayer(_, _, let o) = $0 { o } else { 99 } } == [-10, 15])
+  }
+
+  @Test func prayerOffsetsAreNormalizedAndCapped() {
+    #expect(AlarmSettings.Prayer(enabled: true, offsets: [30, 5, 5, -5, 60]).offsets == [-5, 5, 30])
+    #expect(AlarmSettings.Prayer(enabled: true, offsets: []).offsets == [0])
+  }
+
+  @Test func legacyJSONWithoutOffsetsUsesSingleOffset() throws {
+    let raw = #"{"prayers":{"ogle":{"enabled":true,"offset":-10}}}"#
+    let s = try JSONDecoder().decode(AlarmSettings.self, from: Data(raw.utf8))
+    #expect(s.prayers["ogle"]?.offsets == [-10])
+  }
+
+  @Test func encodeKeepsLegacyOffsetKey() throws {
+    let p = AlarmSettings.Prayer(enabled: true, offsets: [15, -10])
+    let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(p)) as? [String: Any]
+    #expect(json?["offset"] as? Int == -10)
+    #expect(json?["offsets"] as? [Int] == [-10, 15])
+    let back = try JSONDecoder().decode(AlarmSettings.Prayer.self, from: JSONEncoder().encode(p))
+    #expect(back == p)
+  }
+
+  @Test func savedChimeSoundBecomesSoft() throws {
+    let s = try JSONDecoder().decode(AlarmSettings.self, from: Data(#"{"sound":"chime"}"#.utf8))
+    #expect(s.sound == "soft")
+    #expect(!AlarmPlan.tones.contains("chime"))
+  }
+
   @Test func pastAlarmsAreSkipped() {
     let s = settings { $0.prayers["ogle"] = .init(enabled: true, offset: -10) }
     #expect(AlarmPlan.build(days: days, settings: s, now: at(3, 14, 0)).map { fmt($0.fireAt) } == ["04 12:55", "05 12:55"])

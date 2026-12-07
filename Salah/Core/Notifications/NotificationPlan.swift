@@ -90,19 +90,23 @@ enum NotificationPlan {
 
   static func build(
     days: [PrayerDay], preferences p: NotificationPreferences, now: Date,
-    calendar: Calendar = .current, verses: [NotificationInspiration] = [], hadiths: [NotificationInspiration] = [],
+    calendar: Calendar = .current, prayerCalendar prayerCalendarOverride: Calendar? = nil,
+    verses: [NotificationInspiration] = [], hadiths: [NotificationInspiration] = [],
     religiousDays: [ReligiousDay] = [], alarmCovered: Set<String> = [], hatim: HatimReminder? = nil, nights: RamadanNightsReminder? = nil,
     missed: MissedReminder? = nil, journal: [JournalReminder] = [], fasting: [FastingDay] = [], ezkarDone: Set<EzkarSession> = [], learnDoneToday: Bool? = nil
   ) -> [PlannedNotification] {
     guard p.enabled else { return [] }
+    // Vakit saatleri seçilen yerin saat dilimindedir (uygulama `PrayerZone.calendar` verir); kullanıcının kendi
+    // saatleri (hatırlatmalar, ilham, dua defteri) cihaz takvimiyle kurulur. Bildirim anı yine mutlak Date'tir.
+    let prayerCalendar = prayerCalendarOverride ?? calendar
     // Sessiz aralık sonrasını ŞİMDİ kur: uygulama kapalıyken de süre bitince
     // teslimat devam eder. Sessiz aralıktaki bildirimler atlanır.
     let cutoff = max(now, p.muteUntil ?? now)
     var plan: [PlannedNotification] = []
     for day in days.prefix(daysAhead) {
-      guard let base = parseDay(day.date, calendar: calendar) else { continue }
+      guard let base = parseDay(day.date, calendar: prayerCalendar) else { continue }
       for key in NotificationPreferences.prayers {
-        guard let raw = day.times[key], let exact = clock(raw, on: base, calendar: calendar) else { continue }
+        guard let raw = day.times[key], let exact = clock(raw, on: base, calendar: prayerCalendar) else { continue }
         for offset in prayerOffsets(key, p) where plan.count < prayerLimit {
           guard offset >= 0 else { continue }
           if offset == 0 && alarmCovered.contains(key) { continue }
@@ -118,11 +122,11 @@ enum NotificationPlan {
     // Kılınmamış vakit: vakit çıkmadan 30 dk önce (yatsıda en geç 23.00), bugün ve yarın, günde en fazla iki vakit.
     if p.missed, let missed {
       for day in days.prefix(2) {
-        guard let base = parseDay(day.date, calendar: calendar) else { continue }
-        let ymd = MissedPrayers.ymd(base, calendar: calendar)
+        guard let base = parseDay(day.date, calendar: prayerCalendar) else { continue }
+        let ymd = MissedPrayers.ymd(base, calendar: prayerCalendar)
         for key in missed.prayers.prefix(2) {
           guard let backend = MissedPrayers.backendID[key], !missed.done.contains("\(ymd).\(backend)"),
-            let date = MissedPrayers.reminderDate(key, day: day, base: base, calendar: calendar), date > cutoff
+            let date = MissedPrayers.reminderDate(key, day: day, base: base, calendar: prayerCalendar), date > cutoff
           else { continue }
           plan.append(.init(id: MissedPrayers.id(ymd: ymd, prayer: backend), date: date, kind: .missed, prayerKey: key,
                             title: t("notif.missedTitle", ["prayer": prayerLabel(key == "imsak" ? "sabah" : key)]),
@@ -159,9 +163,9 @@ enum NotificationPlan {
 
     if let nights {
       for day in days {
-        guard let base = parseDay(day.date, calendar: calendar), nights.nights.contains(calendar.startOfDay(for: base)),
-          let raw = day.times["yatsi"], let date = clock(raw, on: base, calendar: calendar), date > cutoff else { continue }
-        let kadir = calendar.startOfDay(for: base) == nights.kadir
+        guard let base = parseDay(day.date, calendar: prayerCalendar), nights.nights.contains(prayerCalendar.startOfDay(for: base)),
+          let raw = day.times["yatsi"], let date = clock(raw, on: base, calendar: prayerCalendar), date > cutoff else { continue }
+        let kadir = prayerCalendar.startOfDay(for: base) == nights.kadir
         plan.append(.init(id: "ramadan_night.\(Int(date.timeIntervalSince1970))", date: date, kind: .ramadanNight,
                           title: t(kadir ? "notif.kadirTitle" : "notif.nightTitle"), body: t(kadir ? "notif.kadirBody" : "notif.nightBody")))
       }
@@ -169,13 +173,13 @@ enum NotificationPlan {
 
     // Sabah zikirleri: güneşten 20 dk, akşam zikirleri: ikindiden 30 dk sonra. O gün tamamlanan oturum kurulmaz.
     if p.ezkarMorning || p.ezkarEvening {
-      let today = calendar.startOfDay(for: now)
+      let today = prayerCalendar.startOfDay(for: now)
       let sessions: [(EzkarSession, Bool, String, Double)] = [(.morning, p.ezkarMorning, "gunes", 20), (.evening, p.ezkarEvening, "ikindi", 30)]
       for day in days.prefix(daysAhead) {
-        guard let base = parseDay(day.date, calendar: calendar) else { continue }
+        guard let base = parseDay(day.date, calendar: prayerCalendar) else { continue }
         for (session, enabled, key, minutes) in sessions where enabled && plan.count < budget - 4 {
-          if calendar.startOfDay(for: base) == today, ezkarDone.contains(session) { continue }
-          guard let raw = day.times[key], let exact = clock(raw, on: base, calendar: calendar) else { continue }
+          if prayerCalendar.startOfDay(for: base) == today, ezkarDone.contains(session) { continue }
+          guard let raw = day.times[key], let exact = clock(raw, on: base, calendar: prayerCalendar) else { continue }
           let date = exact.addingTimeInterval(minutes * 60)
           guard date > cutoff else { continue }
           let prefix = session == .morning ? "ezkar.notifMorning" : "ezkar.notifEvening"
@@ -200,7 +204,8 @@ enum NotificationPlan {
 
     // Nafile oruç: oruç gününden önceki akşam 21.00; "sahur" açıksa oruç günü imsaktan 45 dk önce ikinci bildirim.
     if p.fasting {
-      let times = Dictionary(days.compactMap { day in parseDay(day.date, calendar: calendar).map { (calendar.startOfDay(for: $0), day.times) } },
+      // Oruç günleri cihaz takviminde başlar; vakitler yerin takviminde. Gün anahtarı ortak: yıl-ay-gün.
+      let times = Dictionary(days.compactMap { day in parseDay(day.date, calendar: prayerCalendar).map { (MissedPrayers.ymd($0, calendar: prayerCalendar), day.times) } },
                              uniquingKeysWith: { first, _ in first })
       for fast in fasting where plan.count < budget - 4 {
         let ymd = MissedPrayers.ymd(fast.date, calendar: calendar)
@@ -210,7 +215,9 @@ enum NotificationPlan {
           plan.append(.init(id: "fasting.\(ymd).eve", date: date, kind: .fasting, dayID: fast.kind.rawValue, when: "eve",
                             title: t("nafile.notifTitle"), body: t(fast.kind.notificationKey)))
         }
-        if p.fastingSuhoor, let raw = times[fast.date]?.imsak, let imsak = clock(raw, on: fast.date, calendar: calendar) {
+        if p.fastingSuhoor, let raw = times[ymd]?.imsak,
+          let placeDay = parseDay(ymd, calendar: prayerCalendar), let imsak = clock(raw, on: placeDay, calendar: prayerCalendar)
+        {
           let date = imsak.addingTimeInterval(-FastingReminder.suhoorLead)
           if date > cutoff {
             plan.append(.init(id: "fasting.\(ymd).suhoor", date: date, kind: .fasting, dayID: fast.kind.rawValue, when: "suhoor",
@@ -327,7 +334,14 @@ enum NotificationPlan {
       return calendar.date(from: DateComponents(year: pieces[0], month: pieces[1], day: pieces[2]))
     }
     guard let date = ISO8601DateFormatter.withFractionalSeconds.date(from: raw) ?? ISO8601DateFormatter().date(from: raw) else { return nil }
-    return calendar.startOfDay(for: date)
+    // API günü UTC gece yarısı verir: takvim tarihi UTC'deki tarihtir (yerin saat dilimi UTC'nin batısındaysa bir gün geri kaymasın).
+    var utc = Calendar(identifier: .gregorian)
+    utc.timeZone = TimeZone(secondsFromGMT: 0)!
+    let c = utc.dateComponents([.year, .month, .day], from: date)
+    guard raw.hasSuffix("Z") || raw.hasSuffix("z"), let day = calendar.date(from: DateComponents(year: c.year, month: c.month, day: c.day)) else {
+      return calendar.startOfDay(for: date)
+    }
+    return calendar.startOfDay(for: day)
   }
 
   static func clock(_ raw: String, on day: Date, calendar: Calendar) -> Date? {

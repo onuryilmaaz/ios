@@ -26,7 +26,7 @@ enum LiveActivityStarts {
     ramadan: (Date) -> Bool = { _ in false },
     alert: (String, String, Date) -> (title: String, body: String)
   ) -> [LiveStartEntry] {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let sorted = days.sorted { $0.day < $1.day }
     let limit = now.addingTimeInterval(Double(horizonDays) * 86400)
     var out: [LiveStartEntry] = []
@@ -72,6 +72,12 @@ final class LiveActivityStarter {
   static let shared = LiveActivityStarter()
 
   private static let tokenKey = "@salah_live_start_token"
+
+  /// iOS 17.2+ ve başlatma token'ı alınmışsa her vakit girişi "start" push'uyla gelir.
+  static var handlesEntryAlerts: Bool {
+    guard #available(iOS 17.2, *), !DebugLaunch.isIsolated else { return false }
+    return UserDefaults.standard.string(forKey: tokenKey) != nil
+  }
   private static let stampKey = "@salah_live_start_stamp"
   private static let sentAtKey = "@salah_live_start_sent_at"
   private static let minInterval: TimeInterval = 12 * 3600
@@ -120,7 +126,9 @@ final class LiveActivityStarter {
     defer { sending = false }
 
     let now = Date()
-    let covered = PrayerLiveActivity.hasCard ? PrayerLiveActivity.coveredUntil : nil
+    // Açık kartın kapsadığı girişler artık çıkarılmaz: kart kullanıcı tarafından kaldırılabilir ya da
+    // iOS 8 saatte kapatır; o zaman güncelleme push'u boşa gider. Uyarı yalnız "start" push'unda.
+    let covered: Date? = nil
     let districtId = Locations.selectedDistrictId
     let ramadanOn = RamadanMode.shared.isOn(now: now)
     let days = PrayerTimesService.cachedDays(districtId: districtId).compactMap { d in d.localDay.map { (day: $0, times: d.times) } }
@@ -128,7 +136,7 @@ final class LiveActivityStarter {
       ramadanOn && RamadanMode.shared.isOn(now: day.addingTimeInterval(12 * 3600))
     }, alert: { PrayerLiveActivity.alertText(entered: $0, upcoming: $1, end: $2) })
 
-    let stamp = "\(token)|\(Localizer.shared.language.rawValue)|\(districtId)|\(ramadanOn)|\(Int(covered?.timeIntervalSince1970 ?? 0))|\(starts.count)"
+    let stamp = "\(token)|\(Localizer.shared.language.rawValue)|\(districtId)|\(PrayerZone.zone.identifier)|\(ramadanOn)|\(Int(covered?.timeIntervalSince1970 ?? 0))|\(starts.count)"
     let last = ud.double(forKey: Self.sentAtKey)
     if !force, ud.string(forKey: Self.stampKey) == stamp, now.timeIntervalSince1970 - last < Self.minInterval { return }
 

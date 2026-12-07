@@ -64,14 +64,14 @@ enum WidgetAppColor: String {
 
   private static func ramadan(_ now: Date) -> WidgetAppColor? {
     guard let data = RamadanData.load(), data.on else { return nil }
-    let key = dayKey(now)
+    let key = PrayerZone.dayKey(now)
     guard key >= data.start, key <= data.last else { return nil }
     guard let times = WidgetData.load(at: now) else { return .navy }
     func minutes(_ s: String) -> Int? {
       let p = s.split(separator: ":").compactMap { Int($0) }
       return p.count >= 2 ? p[0] * 60 + p[1] : nil
     }
-    let c = Calendar.current.dateComponents([.hour, .minute], from: now)
+    let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: now)
     let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
     guard let imsak = minutes(times.imsak), let ogle = minutes(times.ogle), let aksam = minutes(times.aksam) else { return .navy }
     if m < imsak || m >= aksam { return .navy }
@@ -222,7 +222,7 @@ struct DayRail: View {
   }
 
   var body: some View {
-    let c = Calendar.current.dateComponents([.hour, .minute], from: now)
+    let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: now)
     let nowMin = Double((c.hour ?? 0) * 60 + (c.minute ?? 0))
     let lo = (marks.first ?? 0) - 30, hi = (marks.last ?? 1440) + 30
     let pos = min(1, max(0, (nowMin - lo) / (hi - lo)))

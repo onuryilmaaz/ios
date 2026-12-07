@@ -104,12 +104,8 @@ struct WatchTests {
     // 25 günden eski paket.
     #expect(WatchLogic.health(state(updatedAt: at("12:00", day: 0 - 30)), now: at("12:00")) == .stale)
     #expect(WatchLogic.health(state(updatedAt: at("12:00", day: 1 - 24)), now: at("12:00")) == .ok)
-    // Telefon başka saat diliminde.
-    let other = TimeZone(identifier: "Asia/Tokyo")!
-    let local = TimeZone(identifier: "Europe/Istanbul")!
-    #expect(WatchLogic.health(state(zone: "Asia/Tokyo"), now: at("12:00"), zone: local) == .timeZoneMismatch)
-    #expect(WatchLogic.health(state(zone: "Europe/Istanbul"), now: at("12:00"), zone: local) == .ok)
-    #expect(WatchLogic.health(state(zone: nil), now: at("12:00"), zone: other) == .ok)
+    // Vakitler yerin saat dilimiyle hesaplanır; saatin kendi saat dilimi fark etmez.
+    #expect(WatchLogic.health(state(zone: "Asia/Tokyo"), now: at("12:00")) == .ok)
   }
 
   // MARK: - Ortak kod

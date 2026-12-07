@@ -33,11 +33,19 @@ struct PrayerDay: Codable, Equatable, Sendable {
     hijri_date = try? c.decodeIfPresent(Hijri.self, forKey: .hijri_date)
   }
 
-  /// Kaydın ait olduğu yerel günün başlangıcı. API tarihi UTC gece yarısı
-  /// verir; RN'deki `new Date(date).setHours(0,0,0,0)` ile aynı sonuç.
-  var localDay: Date? {
+  /// Kaydın ait olduğu günün başlangıcı, SEÇİLEN YERİN saat diliminde. API tarihi UTC gece yarısı verir;
+  /// günün takvim tarihi o UTC tarihidir (RN'deki `new Date(date).setHours(0,0,0,0)` Türkiye'de aynı sonucu verir).
+  var localDay: Date? { localDay(in: PrayerZone.calendar) }
+
+  func localDay(in calendar: Calendar) -> Date? {
     guard let instant = Self.parse(date) else { return nil }
-    return Calendar.current.startOfDay(for: instant)
+    var utc = Calendar(identifier: .gregorian)
+    utc.timeZone = TimeZone(secondsFromGMT: 0)!
+    let c = utc.dateComponents([.year, .month, .day], from: instant)
+    var greg = Calendar(identifier: .gregorian)
+    greg.timeZone = calendar.timeZone
+    guard let day = greg.date(from: DateComponents(year: c.year, month: c.month, day: c.day)) else { return nil }
+    return greg.startOfDay(for: day)
   }
 
   private static func parse(_ s: String) -> Date? {

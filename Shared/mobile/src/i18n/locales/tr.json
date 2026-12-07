@@ -112,7 +112,6 @@
       "snoozeMinutes": "Erteleme süresi",
       "minutes": "{{min}} dk",
       "tone": {
-        "chime": "Çan",
         "soft": "Yumuşak",
         "beep": "Klasik"
       },
@@ -172,6 +171,9 @@
       "title": "Bu cihazda kullanılamıyor",
       "message": "Alarmlar iOS 26 ve üzeri sürümlerde kullanılabilir."
     },
+    "addTime": "Zaman ekle",
+    "maxTimes": "En fazla {{count}} zaman seçebilirsin.",
+    "multiHint": "Birden fazla zaman seçebilirsin.",
     "customOffset": {
       "chip": "Özel",
       "before": "Önce",

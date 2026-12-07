@@ -81,7 +81,7 @@ struct RamadanHero: View {
 
   private func content(now: Date) -> some View {
     let store = RamadanStore.shared
-    let key = localDateString(now)
+    let key = PrayerZone.dayKey(now)
     let fasted = store.isFasted(key, hijriYear: window.hijriYear)
     let headline = t(countdown?.kind == .sahur ? "ramadan.untilSahur" : "ramadan.untilIftar")
     return VStack(alignment: .leading, spacing: 0) {
@@ -200,7 +200,7 @@ struct RamadanJourneyCard: View {
 
   var body: some View {
     let store = RamadanStore.shared
-    let today = localDateString()
+    let today = PrayerZone.dayKey()
     Card {
       Button {
         Haptics.impact(.light)
@@ -288,7 +288,7 @@ struct RamadanJourneyCard: View {
   }
 
   private func moon(_ day: Int, today: String) -> some View {
-    let date = localDateString(Calendar.current.date(byAdding: .day, value: day - 1, to: window.start) ?? window.start)
+    let date = PrayerZone.dayKey(PrayerZone.calendar.date(byAdding: .day, value: day - 1, to: window.start) ?? window.start)
     let done = RamadanStore.shared.isFasted(date, hijriYear: window.hijriYear)
     let isToday = date == today
     let lit: Color = done || isToday ? Gold.s300 : date < today ? Forest.s400 : tokens.inkSubtle.opacity(0.3)
@@ -302,11 +302,11 @@ struct LastNightsCard: View {
   let window: RamadanWindow
 
   var body: some View {
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     let today = calendar.startOfDay(for: Date())
     let nights = RamadanPlan.lastNights(window, calendar: calendar)
     if let first = nights.first, today >= first, today <= window.last {
-      let done = nights.filter { RamadanStore.shared.isMarked("night", day: localDateString($0), hijriYear: window.hijriYear) }.count
+      let done = nights.filter { RamadanStore.shared.isMarked("night", day: PrayerZone.dayKey($0), hijriYear: window.hijriYear) }.count
       Card {
         HStack {
           Text(t("ramadan.nights.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
@@ -334,12 +334,12 @@ struct NightsRow: View {
   let doneInk: Color
 
   var body: some View {
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     let today = calendar.startOfDay(for: Date())
     let kadir = RamadanPlan.kadirDate(window, calendar: calendar)
     HStack(spacing: 4) {
       ForEach(RamadanPlan.lastNights(window, calendar: calendar), id: \.self) { night in
-        let key = localDateString(night)
+        let key = PrayerZone.dayKey(night)
         let on = RamadanStore.shared.isMarked("night", day: key, hijriYear: window.hijriYear)
         let number = (calendar.dateComponents([.day], from: window.start, to: night).day ?? 0) + 1
         Button {
@@ -447,8 +447,8 @@ struct IftarMomentHost: View {
     #endif
     guard !RamadanMode.shared.isForcedOff else { return }
     let shown = UserDefaults.standard.string(forKey: Self.shownKey)
-    if RamadanPlan.iftarMomentDue(current, now: Date(), today: today?.times, shownDay: shown, calendar: .current) {
-      UserDefaults.standard.set(localDateString(), forKey: Self.shownKey)
+    if RamadanPlan.iftarMomentDue(current, now: Date(), today: today?.times, shownDay: shown, calendar: PrayerZone.calendar) {
+      UserDefaults.standard.set(PrayerZone.dayKey(), forKey: Self.shownKey)
       window = current
     }
   }
@@ -464,9 +464,9 @@ struct IftarMomentView: View {
   var body: some View {
     let store = RamadanStore.shared
     let now = Date()
-    let key = localDateString(now)
+    let key = PrayerZone.dayKey(now)
     let fasted = store.isFasted(key, hijriYear: window.hijriYear)
-    let calendar = Calendar.current
+    let calendar = PrayerZone.calendar
     let day = max(1, (calendar.dateComponents([.day], from: window.start, to: calendar.startOfDay(for: now)).day ?? 0) + 1)
     let next = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
     let sahur = next <= window.last ? PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay == next }?.times["imsak"] : nil

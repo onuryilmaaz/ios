@@ -1,0 +1,806 @@
+{
+ "countries": {
+  "1": "Asia/Nicosia",
+  "10": "Europe/Vatican",
+  "100": "Asia/Macau",
+  "101": "Asia/Dushanbe",
+  "102": "Africa/Dakar",
+  "103": "Indian/Maldives",
+  "104": "Asia/Yerevan",
+  "105": "America/Tegucigalpa",
+  "106": "Africa/Nouakchott",
+  "107": "Asia/Kuala_Lumpur",
+  "108": "Asia/Taipei",
+  "109": "Africa/Banjul",
+  "11": "Europe/Brussels",
+  "110": "Africa/Dar_es_Salaam",
+  "111": "Africa/Conakry",
+  "112": "Indian/Reunion",
+  "113": "Asia/Hong_Kong",
+  "114": "Africa/Nairobi",
+  "115": "Pacific/Noumea",
+  "116": "Asia/Tokyo",
+  "117": "Asia/Jakarta",
+  "118": "Africa/Tunis",
+  "119": "America/Jamaica",
+  "12": "Europe/Stockholm",
+  "120": "Africa/Abidjan",
+  "122": "Atlantic/Reykjavik",
+  "123": "America/Dominica",
+  "124": "Asia/Baghdad",
+  "125": "America/Anguilla",
+  "126": "Asia/Manila",
+  "127": "Africa/Lagos",
+  "128": "Asia/Seoul",
+  "129": "Africa/Khartoum",
+  "13": "Europe/Berlin",
+  "130": "Pacific/Tongatapu",
+  "131": "Asia/Tashkent",
+  "132": "Asia/Bahrain",
+  "133": "Asia/Kuwait",
+  "134": "Asia/Vientiane",
+  "135": "Asia/Ho_Chi_Minh",
+  "136": "America/St_Lucia",
+  "137": "Asia/Bangkok",
+  "138": "Indian/Mahe",
+  "139": "America/Guayaquil",
+  "14": "Europe/Bratislava",
+  "140": "Africa/Luanda",
+  "141": "America/Managua",
+  "142": "Asia/Pyongyang",
+  "143": "Africa/Accra",
+  "144": "Atlantic/Cape_Verde",
+  "145": "Africa/Casablanca",
+  "146": "America/Sao_Paulo",
+  "147": "America/Montserrat",
+  "148": "Asia/Aden",
+  "149": "Pacific/Palau",
+  "15": "Europe/London",
+  "150": "Africa/Mogadishu",
+  "151": "Africa/Maputo",
+  "152": "Africa/Bamako",
+  "153": "America/Aruba",
+  "154": "Asia/Yangon",
+  "155": "Asia/Thimphu",
+  "156": "Africa/Ndjamena",
+  "157": "Indian/Mayotte",
+  "158": "Africa/Lusaka",
+  "159": "Asia/Ashgabat",
+  "16": "Europe/Prague",
+  "160": "Africa/Djibouti",
+  "161": "Asia/Phnom_Penh",
+  "162": "America/Costa_Rica",
+  "163": "Arctic/Longyearbyen",
+  "164": "Indian/Mauritius",
+  "165": "America/El_Salvador",
+  "166": "Asia/Kabul",
+  "167": "Africa/Gaborone",
+  "168": "Asia/Bishkek",
+  "169": "Pacific/Guam",
+  "17": "Europe/Andorra",
+  "170": "Africa/Mbabane",
+  "171": "America/Guadeloupe",
+  "172": "America/Paramaribo",
+  "173": "Asia/Muscat",
+  "174": "Africa/Maseru",
+  "175": "Africa/Asmara",
+  "176": "Asia/Dili",
+  "177": "Asia/Dhaka",
+  "178": "Pacific/Niue",
+  "179": "Asia/Singapore",
+  "18": "Europe/Belgrade",
+  "180": "Africa/Kinshasa",
+  "181": "Africa/Porto-Novo",
+  "182": "America/Belize",
+  "183": "Pacific/Pitcairn",
+  "184": "Africa/Douala",
+  "185": "Pacific/Port_Moresby",
+  "186": "America/Caracas",
+  "187": "Asia/Kolkata",
+  "188": "America/Barbados",
+  "189": "Africa/Cairo",
+  "19": "Europe/Ljubljana",
+  "191": "Asia/Damascus",
+  "192": "Asia/Amman",
+  "193": "Pacific/Auckland",
+  "194": "America/Asuncion",
+  "196": "Africa/Windhoek",
+  "197": "Pacific/Fiji",
+  "198": "Pacific/Apia",
+  "199": "America/Argentina/Buenos_Aires",
+  "20": "Europe/Riga",
+  "200": "America/Santiago",
+  "201": "America/Montevideo",
+  "202": "Asia/Tehran",
+  "203": "Africa/Tripoli",
+  "204": "Asia/Gaza",
+  "206": "Asia/Jerusalem",
+  "207": "Europe/Moscow",
+  "208": "Europe/Minsk",
+  "209": "America/Havana",
+  "21": "Europe/Paris",
+  "210": "Africa/Freetown",
+  "212": "Europe/Isle_of_Man",
+  "213": "Atlantic/St_Helena",
+  "214": "Africa/Juba",
+  "216": "Africa/Harare",
+  "22": "Europe/Athens",
+  "23": "Europe/Madrid",
+  "24": "Europe/Malta",
+  "25": "Europe/Tirane",
+  "26": "Europe/Copenhagen",
+  "27": "Europe/Belgrade",
+  "28": "Europe/Skopje",
+  "29": "Europe/Simferopol",
+  "3": "Europe/Monaco",
+  "30": "Europe/Zagreb",
+  "31": "Europe/Luxembourg",
+  "32": "Europe/Dublin",
+  "33": "America/New_York",
+  "34": "Europe/Podgorica",
+  "35": "Europe/Vienna",
+  "36": "Europe/Oslo",
+  "37": "Europe/Bucharest",
+  "38": "Europe/Vaduz",
+  "39": "Europe/Warsaw",
+  "4": "Europe/Amsterdam",
+  "40": "Europe/Kyiv",
+  "41": "Europe/Helsinki",
+  "42": "Asia/Beirut",
+  "43": "Europe/Moscow",
+  "44": "Europe/Sofia",
+  "45": "Europe/Lisbon",
+  "46": "Europe/Chisinau",
+  "47": "Europe/Vilnius",
+  "48": "America/Nuuk",
+  "49": "Europe/Zurich",
+  "5": "Asia/Baku",
+  "51": "Atlantic/Bermuda",
+  "52": "America/Toronto",
+  "53": "America/Mexico_City",
+  "54": "America/Nassau",
+  "55": "Africa/Blantyre",
+  "56": "Pacific/Efate",
+  "57": "America/Bogota",
+  "58": "America/Grenada",
+  "59": "Australia/Sydney",
+  "6": "Europe/Tallinn",
+  "60": "Asia/Ulaanbaatar",
+  "61": "Asia/Shanghai",
+  "62": "Asia/Tbilisi",
+  "63": "Africa/Malabo",
+  "64": "Asia/Riyadh",
+  "65": "Africa/Bujumbura",
+  "66": "America/Curacao",
+  "67": "Africa/Johannesburg",
+  "68": "America/Puerto_Rico",
+  "69": "America/Lima",
+  "7": "Europe/Budapest",
+  "70": "America/Port-au-Prince",
+  "71": "Africa/Lome",
+  "72": "America/Santo_Domingo",
+  "73": "Africa/Monrovia",
+  "74": "Asia/Colombo",
+  "75": "Africa/Kampala",
+  "76": "Asia/Kathmandu",
+  "77": "Asia/Karachi",
+  "79": "Africa/Libreville",
+  "8": "Europe/Rome",
+  "80": "Africa/Bangui",
+  "81": "Africa/Kigali",
+  "82": "America/Guyana",
+  "83": "America/La_Paz",
+  "84": "Africa/Niamey",
+  "85": "Pacific/Pohnpei",
+  "86": "Africa/Algiers",
+  "87": "America/Martinique",
+  "88": "Indian/Comoro",
+  "89": "America/Panama",
+  "9": "Europe/Sarajevo",
+  "90": "America/Antigua",
+  "91": "Africa/Ouagadougou",
+  "92": "Asia/Almaty",
+  "93": "Asia/Dubai",
+  "94": "Asia/Qatar",
+  "95": "Africa/Addis_Ababa",
+  "96": "America/Port_of_Spain",
+  "97": "Asia/Brunei",
+  "98": "Indian/Antananarivo",
+  "99": "America/Guatemala"
+ },
+ "multi": {
+  "117": [
+   {
+    "lat": -6.167,
+    "lon": 106.8,
+    "zone": "Asia/Jakarta"
+   },
+   {
+    "lat": -0.033,
+    "lon": 109.333,
+    "zone": "Asia/Pontianak"
+   },
+   {
+    "lat": -5.117,
+    "lon": 119.4,
+    "zone": "Asia/Makassar"
+   },
+   {
+    "lat": -2.533,
+    "lon": 140.7,
+    "zone": "Asia/Jayapura"
+   }
+  ],
+  "139": [
+   {
+    "lat": -2.167,
+    "lon": -79.833,
+    "zone": "America/Guayaquil"
+   },
+   {
+    "lat": -0.9,
+    "lon": -89.6,
+    "zone": "Pacific/Galapagos"
+   }
+  ],
+  "146": [
+   {
+    "lat": -3.85,
+    "lon": -32.417,
+    "zone": "America/Noronha"
+   },
+   {
+    "lat": -1.45,
+    "lon": -48.483,
+    "zone": "America/Belem"
+   },
+   {
+    "lat": -3.717,
+    "lon": -38.5,
+    "zone": "America/Fortaleza"
+   },
+   {
+    "lat": -8.05,
+    "lon": -34.9,
+    "zone": "America/Recife"
+   },
+   {
+    "lat": -7.2,
+    "lon": -48.2,
+    "zone": "America/Araguaina"
+   },
+   {
+    "lat": -9.667,
+    "lon": -35.717,
+    "zone": "America/Maceio"
+   },
+   {
+    "lat": -12.983,
+    "lon": -38.517,
+    "zone": "America/Bahia"
+   },
+   {
+    "lat": -23.533,
+    "lon": -46.617,
+    "zone": "America/Sao_Paulo"
+   },
+   {
+    "lat": -20.45,
+    "lon": -54.617,
+    "zone": "America/Campo_Grande"
+   },
+   {
+    "lat": -15.583,
+    "lon": -56.083,
+    "zone": "America/Cuiaba"
+   },
+   {
+    "lat": -2.433,
+    "lon": -54.867,
+    "zone": "America/Santarem"
+   },
+   {
+    "lat": -8.767,
+    "lon": -63.9,
+    "zone": "America/Porto_Velho"
+   },
+   {
+    "lat": 2.817,
+    "lon": -60.667,
+    "zone": "America/Boa_Vista"
+   },
+   {
+    "lat": -3.133,
+    "lon": -60.017,
+    "zone": "America/Manaus"
+   },
+   {
+    "lat": -6.667,
+    "lon": -69.867,
+    "zone": "America/Eirunepe"
+   },
+   {
+    "lat": -9.967,
+    "lon": -67.8,
+    "zone": "America/Rio_Branco"
+   }
+  ],
+  "180": [
+   {
+    "lat": -4.3,
+    "lon": 15.3,
+    "zone": "Africa/Kinshasa"
+   },
+   {
+    "lat": -11.667,
+    "lon": 27.467,
+    "zone": "Africa/Lubumbashi"
+   }
+  ],
+  "185": [
+   {
+    "lat": -9.5,
+    "lon": 147.167,
+    "zone": "Pacific/Port_Moresby"
+   },
+   {
+    "lat": -6.217,
+    "lon": 155.567,
+    "zone": "Pacific/Bougainville"
+   }
+  ],
+  "193": [
+   {
+    "lat": -36.867,
+    "lon": 174.767,
+    "zone": "Pacific/Auckland"
+   },
+   {
+    "lat": -43.95,
+    "lon": -176.55,
+    "zone": "Pacific/Chatham"
+   }
+  ],
+  "200": [
+   {
+    "lat": -33.45,
+    "lon": -70.667,
+    "zone": "America/Santiago"
+   },
+   {
+    "lat": -45.567,
+    "lon": -72.067,
+    "zone": "America/Coyhaique"
+   },
+   {
+    "lat": -53.15,
+    "lon": -70.917,
+    "zone": "America/Punta_Arenas"
+   },
+   {
+    "lat": -27.15,
+    "lon": -109.433,
+    "zone": "Pacific/Easter"
+   }
+  ],
+  "207": [
+   {
+    "lat": 54.717,
+    "lon": 20.5,
+    "zone": "Europe/Kaliningrad"
+   },
+   {
+    "lat": 55.756,
+    "lon": 37.618,
+    "zone": "Europe/Moscow"
+   },
+   {
+    "lat": 58.6,
+    "lon": 49.65,
+    "zone": "Europe/Kirov"
+   },
+   {
+    "lat": 48.733,
+    "lon": 44.417,
+    "zone": "Europe/Volgograd"
+   },
+   {
+    "lat": 46.35,
+    "lon": 48.05,
+    "zone": "Europe/Astrakhan"
+   },
+   {
+    "lat": 51.567,
+    "lon": 46.033,
+    "zone": "Europe/Saratov"
+   },
+   {
+    "lat": 54.333,
+    "lon": 48.4,
+    "zone": "Europe/Ulyanovsk"
+   },
+   {
+    "lat": 53.2,
+    "lon": 50.15,
+    "zone": "Europe/Samara"
+   },
+   {
+    "lat": 56.85,
+    "lon": 60.6,
+    "zone": "Asia/Yekaterinburg"
+   },
+   {
+    "lat": 55.0,
+    "lon": 73.4,
+    "zone": "Asia/Omsk"
+   },
+   {
+    "lat": 55.033,
+    "lon": 82.917,
+    "zone": "Asia/Novosibirsk"
+   },
+   {
+    "lat": 53.367,
+    "lon": 83.75,
+    "zone": "Asia/Barnaul"
+   },
+   {
+    "lat": 56.5,
+    "lon": 84.967,
+    "zone": "Asia/Tomsk"
+   },
+   {
+    "lat": 53.75,
+    "lon": 87.117,
+    "zone": "Asia/Novokuznetsk"
+   },
+   {
+    "lat": 56.017,
+    "lon": 92.833,
+    "zone": "Asia/Krasnoyarsk"
+   },
+   {
+    "lat": 52.267,
+    "lon": 104.333,
+    "zone": "Asia/Irkutsk"
+   },
+   {
+    "lat": 52.05,
+    "lon": 113.467,
+    "zone": "Asia/Chita"
+   },
+   {
+    "lat": 62.0,
+    "lon": 129.667,
+    "zone": "Asia/Yakutsk"
+   },
+   {
+    "lat": 62.656,
+    "lon": 135.554,
+    "zone": "Asia/Khandyga"
+   },
+   {
+    "lat": 43.167,
+    "lon": 131.933,
+    "zone": "Asia/Vladivostok"
+   },
+   {
+    "lat": 64.56,
+    "lon": 143.227,
+    "zone": "Asia/Ust-Nera"
+   },
+   {
+    "lat": 59.567,
+    "lon": 150.8,
+    "zone": "Asia/Magadan"
+   },
+   {
+    "lat": 46.967,
+    "lon": 142.7,
+    "zone": "Asia/Sakhalin"
+   },
+   {
+    "lat": 67.467,
+    "lon": 153.717,
+    "zone": "Asia/Srednekolymsk"
+   },
+   {
+    "lat": 53.017,
+    "lon": 158.65,
+    "zone": "Asia/Kamchatka"
+   },
+   {
+    "lat": 64.75,
+    "lon": 177.483,
+    "zone": "Asia/Anadyr"
+   }
+  ],
+  "23": [
+   {
+    "lat": 40.4,
+    "lon": -3.683,
+    "zone": "Europe/Madrid"
+   },
+   {
+    "lat": 35.883,
+    "lon": -5.317,
+    "zone": "Africa/Ceuta"
+   },
+   {
+    "lat": 28.1,
+    "lon": -15.4,
+    "zone": "Atlantic/Canary"
+   }
+  ],
+  "45": [
+   {
+    "lat": 38.717,
+    "lon": -9.133,
+    "zone": "Europe/Lisbon"
+   },
+   {
+    "lat": 32.633,
+    "lon": -16.9,
+    "zone": "Atlantic/Madeira"
+   },
+   {
+    "lat": 37.733,
+    "lon": -25.667,
+    "zone": "Atlantic/Azores"
+   }
+  ],
+  "48": [
+   {
+    "lat": 64.183,
+    "lon": -51.733,
+    "zone": "America/Nuuk"
+   },
+   {
+    "lat": 76.767,
+    "lon": -18.667,
+    "zone": "America/Danmarkshavn"
+   },
+   {
+    "lat": 70.483,
+    "lon": -21.967,
+    "zone": "America/Scoresbysund"
+   },
+   {
+    "lat": 76.567,
+    "lon": -68.783,
+    "zone": "America/Thule"
+   }
+  ],
+  "53": [
+   {
+    "lat": 19.4,
+    "lon": -99.15,
+    "zone": "America/Mexico_City"
+   },
+   {
+    "lat": 21.083,
+    "lon": -86.767,
+    "zone": "America/Cancun"
+   },
+   {
+    "lat": 20.967,
+    "lon": -89.617,
+    "zone": "America/Merida"
+   },
+   {
+    "lat": 25.667,
+    "lon": -100.317,
+    "zone": "America/Monterrey"
+   },
+   {
+    "lat": 25.833,
+    "lon": -97.5,
+    "zone": "America/Matamoros"
+   },
+   {
+    "lat": 28.633,
+    "lon": -106.083,
+    "zone": "America/Chihuahua"
+   },
+   {
+    "lat": 31.733,
+    "lon": -106.483,
+    "zone": "America/Ciudad_Juarez"
+   },
+   {
+    "lat": 29.567,
+    "lon": -104.417,
+    "zone": "America/Ojinaga"
+   },
+   {
+    "lat": 23.217,
+    "lon": -106.417,
+    "zone": "America/Mazatlan"
+   },
+   {
+    "lat": 20.8,
+    "lon": -105.25,
+    "zone": "America/Bahia_Banderas"
+   },
+   {
+    "lat": 29.067,
+    "lon": -110.967,
+    "zone": "America/Hermosillo"
+   },
+   {
+    "lat": 32.533,
+    "lon": -117.017,
+    "zone": "America/Tijuana"
+   }
+  ],
+  "59": [
+   {
+    "lat": -31.55,
+    "lon": 159.083,
+    "zone": "Australia/Lord_Howe"
+   },
+   {
+    "lat": -54.5,
+    "lon": 158.95,
+    "zone": "Antarctica/Macquarie"
+   },
+   {
+    "lat": -42.883,
+    "lon": 147.317,
+    "zone": "Australia/Hobart"
+   },
+   {
+    "lat": -37.817,
+    "lon": 144.967,
+    "zone": "Australia/Melbourne"
+   },
+   {
+    "lat": -33.867,
+    "lon": 151.217,
+    "zone": "Australia/Sydney"
+   },
+   {
+    "lat": -31.95,
+    "lon": 141.45,
+    "zone": "Australia/Broken_Hill"
+   },
+   {
+    "lat": -27.467,
+    "lon": 153.033,
+    "zone": "Australia/Brisbane"
+   },
+   {
+    "lat": -20.267,
+    "lon": 149.0,
+    "zone": "Australia/Lindeman"
+   },
+   {
+    "lat": -34.917,
+    "lon": 138.583,
+    "zone": "Australia/Adelaide"
+   },
+   {
+    "lat": -12.467,
+    "lon": 130.833,
+    "zone": "Australia/Darwin"
+   },
+   {
+    "lat": -31.95,
+    "lon": 115.85,
+    "zone": "Australia/Perth"
+   },
+   {
+    "lat": -31.717,
+    "lon": 128.867,
+    "zone": "Australia/Eucla"
+   }
+  ],
+  "60": [
+   {
+    "lat": 47.917,
+    "lon": 106.883,
+    "zone": "Asia/Ulaanbaatar"
+   },
+   {
+    "lat": 48.017,
+    "lon": 91.65,
+    "zone": "Asia/Hovd"
+   }
+  ],
+  "61": [
+   {
+    "lat": 31.233,
+    "lon": 121.467,
+    "zone": "Asia/Shanghai"
+   },
+   {
+    "lat": 43.8,
+    "lon": 87.583,
+    "zone": "Asia/Urumqi"
+   }
+  ],
+  "85": [
+   {
+    "lat": 7.417,
+    "lon": 151.783,
+    "zone": "Pacific/Chuuk"
+   },
+   {
+    "lat": 6.967,
+    "lon": 158.217,
+    "zone": "Pacific/Pohnpei"
+   },
+   {
+    "lat": 5.317,
+    "lon": 162.983,
+    "zone": "Pacific/Kosrae"
+   }
+  ]
+ },
+ "states": {
+  "1875": "America/Edmonton",
+  "581": "America/Chicago",
+  "582": "America/Anchorage",
+  "583": "America/Phoenix",
+  "584": "America/Chicago",
+  "585": "America/Los_Angeles",
+  "587": "America/Denver",
+  "588": "America/New_York",
+  "589": "America/New_York",
+  "590": "America/New_York",
+  "591": "America/New_York",
+  "592": "America/New_York",
+  "593": "Pacific/Honolulu",
+  "594": "America/Boise",
+  "595": "America/Chicago",
+  "596": "America/Indiana/Indianapolis",
+  "597": "America/Chicago",
+  "598": "America/Chicago",
+  "599": "America/New_York",
+  "600": "America/Chicago",
+  "601": "America/New_York",
+  "602": "America/New_York",
+  "603": "America/New_York",
+  "604": "America/Detroit",
+  "605": "America/Chicago",
+  "606": "America/Chicago",
+  "607": "America/Chicago",
+  "608": "America/Denver",
+  "609": "America/Chicago",
+  "610": "America/Los_Angeles",
+  "611": "America/New_York",
+  "612": "America/New_York",
+  "613": "America/Denver",
+  "614": "America/New_York",
+  "615": "America/New_York",
+  "616": "America/Chicago",
+  "617": "America/New_York",
+  "618": "America/Chicago",
+  "619": "America/Los_Angeles",
+  "620": "America/New_York",
+  "621": "America/New_York",
+  "622": "America/New_York",
+  "623": "America/Chicago",
+  "624": "America/Chicago",
+  "625": "America/Chicago",
+  "626": "America/Denver",
+  "627": "America/New_York",
+  "628": "America/New_York",
+  "629": "America/Los_Angeles",
+  "630": "America/New_York",
+  "631": "America/Chicago",
+  "632": "America/Denver",
+  "633": "America/Edmonton",
+  "634": "America/Vancouver",
+  "635": "America/Winnipeg",
+  "636": "America/St_Johns",
+  "637": "America/Halifax",
+  "638": "America/Halifax",
+  "639": "America/Iqaluit",
+  "640": "America/Toronto",
+  "641": "America/Halifax",
+  "642": "America/Toronto",
+  "643": "America/Regina"
+ },
+ "turkey": "Europe/Istanbul"
+}

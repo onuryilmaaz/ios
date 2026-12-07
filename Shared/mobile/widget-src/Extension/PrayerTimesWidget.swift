@@ -25,7 +25,7 @@ struct PrayerTimesProvider: TimelineProvider {
   func getTimeline(in _: Context, completion: @escaping (Timeline<PrayerTimesEntry>) -> Void) {
     let data = WidgetData.load()
     let tracker = TrackerData.load()
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let now = Date()
     var entries: [PrayerTimesEntry] = [PrayerTimesEntry(date: now, data: data, tracker: tracker, theme: theme)]
 
@@ -75,7 +75,7 @@ private func buildDaySlots(entry: PrayerTimesEntry) -> [PrayerSlot] {
     ("ogle", WL.prayer("ogle"), w.ogle), ("ikindi", WL.prayer("ikindi"), w.ikindi),
     ("aksam", WL.prayer("aksam"), w.aksam), ("yatsi", WL.prayer("yatsi"), w.yatsi),
   ]
-  let c = Calendar.current.dateComponents([.hour, .minute], from: entry.date)
+  let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: entry.date)
   let nowMin = (c.hour ?? 0) * 60 + (c.minute ?? 0)
   let completed = entry.tracker?.completedPrayers ?? []
 

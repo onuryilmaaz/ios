@@ -80,7 +80,7 @@ enum WidgetBridge {
         // Uygulama günlerce açılmasa da widget'lar o günün saatlerini kullansın (önbellekteki aylık veri).
         "days": PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).prefix(31).compactMap { d -> [String: String]? in
           guard let day = d.localDay else { return nil }
-          return ["date": localDateString(day), "imsak": d.times.imsak, "gunes": d.times.gunes, "ogle": d.times.ogle,
+          return ["date": PrayerZone.dayKey(day), "imsak": d.times.imsak, "gunes": d.times.gunes, "ogle": d.times.ogle,
                   "ikindi": d.times.ikindi, "aksam": d.times.aksam, "yatsi": d.times.yatsi]
         },
       ], key: "salah_widget_data", reload: "SalahPrayerTimesWidget")
@@ -102,7 +102,7 @@ enum WidgetBridge {
   /// Oruç ve imsakiye widget'ları: Ramazan penceresi ve tutulan günler (vakitler `salah_widget_data` içinde).
   static func updateRamadan(on: Bool, window: RamadanWindow, fasted: [String]) {
     guard let ud = defaults, let data = try? JSONSerialization.data(withJSONObject: [
-      "on": on, "hijriYear": window.hijriYear, "start": localDateString(window.start), "last": localDateString(window.last),
+      "on": on, "hijriYear": window.hijriYear, "start": PrayerZone.dayKey(window.start), "last": PrayerZone.dayKey(window.last),
       "total": window.days, "fasted": fasted,
     ] as [String: Any]) else { return }
     if ud.data(forKey: "salah_ramadan_data") == data { return }
@@ -300,7 +300,9 @@ enum PrayerLiveActivity {
           "mode": .string(s.mode), "startTimeMs": .number(s.startTimeMs),
         ]),
       ]
-      if let alert = entryAlert(at: item.at, from: previous, to: item.window) {
+      // Push ile başlatma kayıtlıysa vakit uyarısını "start" push'u verir (kart kapansa da gelir);
+      // burada da verilirse uyarı iki kez gelir.
+      if !LiveActivityStarter.handlesEntryAlerts, let alert = entryAlert(at: item.at, from: previous, to: item.window) {
         obj["alert"] = .object(["title": .string(alert.title), "body": .string(alert.body)])
       }
       previous = item.window

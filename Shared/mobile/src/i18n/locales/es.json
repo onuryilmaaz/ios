@@ -112,7 +112,6 @@
       "snoozeMinutes": "Duración al posponer",
       "minutes": "{{min}} min",
       "tone": {
-        "chime": "Campanilla",
         "soft": "Suave",
         "beep": "Clásico"
       },
@@ -172,6 +171,9 @@
       "title": "No disponible en este dispositivo",
       "message": "Las alarmas requieren iOS 26 o posterior."
     },
+    "addTime": "Añadir hora",
+    "maxTimes": "Puedes elegir hasta {{count}} horas.",
+    "multiHint": "Puedes elegir más de una hora.",
     "customOffset": {
       "chip": "Personalizado",
       "before": "Antes",

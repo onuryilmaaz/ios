@@ -142,7 +142,7 @@ struct RamadanTint: Equatable {
     #if DEBUG
     if let raw = UserDefaults.standard.string(forKey: "SalahDebugTint"), let phase = RamadanTintPhase(rawValue: raw) { return of(phase) }
     #endif
-    let times = today ?? PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay.map(Calendar.current.isDateInToday) == true }?.times
-    return of(RamadanPlan.tint(now: now, today: times, calendar: .current))
+    let times = today ?? PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay.map(PrayerZone.calendar.isDateInToday) == true }?.times
+    return of(RamadanPlan.tint(now: now, today: times, calendar: PrayerZone.calendar))
   }
 }

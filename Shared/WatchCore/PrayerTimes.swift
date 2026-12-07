@@ -22,10 +22,11 @@ nonisolated struct PrayerTimes: Codable, Equatable, Sendable {
   }
 }
 
-/// "HH:mm" saatini verilen günün (gün kaydırmalı) anına çevirir.
-nonisolated func timeOn(_ hhmm: String, _ base: Date, dayOffset: Int = 0) -> Date {
+/// "HH:mm" saatini verilen günün (gün kaydırmalı) anına çevirir. Saat ve gün SEÇİLEN YERİN saat dilimindedir
+/// (`PrayerZone`); `zone` verilmezse seçili yerin.
+nonisolated func timeOn(_ hhmm: String, _ base: Date, dayOffset: Int = 0, zone: TimeZone? = nil) -> Date {
   let parts = hhmm.split(separator: ":").compactMap { Int($0) }
-  let cal = Calendar.current
+  let cal = zone.map { PrayerZone.calendar(in: $0) } ?? PrayerZone.calendar
   let day = cal.date(byAdding: .day, value: dayOffset, to: cal.startOfDay(for: base)) ?? base
   return cal.date(bySettingHour: parts.first ?? 0, minute: parts.count > 1 ? parts[1] : 0, second: 0, of: day) ?? day
 }
@@ -44,7 +45,7 @@ nonisolated enum PrayerSlotState: Equatable, Sendable {
   static let idsByName = ["Sabah": "fajr", "Öğle": "dhuhr", "İkindi": "asr", "Akşam": "maghrib", "Yatsı": "isha"]
 
   static func of(_ prayerId: String, times: PrayerTimes, now: Date) -> PrayerSlotState {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let nowMin = cal.component(.hour, from: now) * 60 + cal.component(.minute, from: now)
     func minutes(_ hhmm: String) -> Int {
       let p = hhmm.split(separator: ":").compactMap { Int($0) }
@@ -76,7 +77,7 @@ nonisolated enum PrayerSlotGate {
   /// Gelecek günde her vakit kapalıdır; bugünde vakit girene kadar kapalıdır.
   /// Geçmiş günlerde ya da vakit bilinmiyorsa (önbellek boş) açık bırakılır.
   static func notYet(_ prayerId: String, day: Date, now: Date, times: PrayerTimes?) -> Bool {
-    let cal = Calendar.current
+    let cal = PrayerZone.calendar
     let d = cal.startOfDay(for: day)
     let today = cal.startOfDay(for: now)
     if d > today { return true }
@@ -85,16 +86,16 @@ nonisolated enum PrayerSlotGate {
   }
 }
 
-/// "HH:mm"
+/// "HH:mm" (seçilen yerin saat diliminde; Diyanet'in yazdığı saatle aynı).
 nonisolated func formatHHMM(_ date: Date) -> String {
-  let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+  let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
 }
 
 /// Backend'deki islamicDateStr ile aynı: gece 04:00'dan önce hâlâ önceki İslami gün.
-/// Offline kuyruğa alınan kayıtlar bu tarihle damgalanır.
+/// Offline kuyruğa alınan kayıtlar bu tarihle damgalanır. Gün seçilen yerin saat dilimine göredir.
 nonisolated func islamicDateString(_ now: Date = Date()) -> String {
-  let cal = Calendar.current
+  let cal = PrayerZone.calendar
   let d = cal.component(.hour, from: now) < 4 ? now.addingTimeInterval(-5 * 3600) : now
   let c = cal.dateComponents([.year, .month, .day], from: d)
   return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)

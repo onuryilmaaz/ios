@@ -112,7 +112,6 @@
       "snoozeMinutes": "Schlummerdauer",
       "minutes": "{{min}} Min.",
       "tone": {
-        "chime": "Glockenspiel",
         "soft": "Sanft",
         "beep": "Klassisch"
       },
@@ -172,6 +171,9 @@
       "title": "Auf diesem Gerät nicht verfügbar",
       "message": "Wecker erfordern iOS 26 oder neuer."
     },
+    "addTime": "Zeit hinzufügen",
+    "maxTimes": "Du kannst höchstens {{count}} Zeiten wählen.",
+    "multiHint": "Du kannst mehrere Zeiten wählen.",
     "customOffset": {
       "chip": "Eigene",
       "before": "Vorher",

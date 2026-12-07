@@ -112,7 +112,6 @@
       "snoozeMinutes": "Durata posticipo",
       "minutes": "{{min}} min",
       "tone": {
-        "chime": "Campanello",
         "soft": "Delicato",
         "beep": "Classico"
       },
@@ -172,6 +171,9 @@
       "title": "Non disponibile su questo dispositivo",
       "message": "Le sveglie richiedono iOS 26 o versioni successive."
     },
+    "addTime": "Aggiungi orario",
+    "maxTimes": "Puoi scegliere fino a {{count}} orari.",
+    "multiHint": "Puoi scegliere più di un orario.",
     "customOffset": {
       "chip": "Personalizzato",
       "before": "Prima",

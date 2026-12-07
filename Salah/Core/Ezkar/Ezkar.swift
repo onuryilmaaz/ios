@@ -102,7 +102,7 @@ enum EzkarCatalog {
   }
 
   /// Varsayılan oturum: ikindi vaktinden önce Sabah, sonra Akşam. Vakit yoksa 15.30.
-  static func defaultSession(now: Date, ikindi: String?, calendar: Calendar = .current) -> EzkarSession {
+  static func defaultSession(now: Date, ikindi: String?, calendar: Calendar = PrayerZone.calendar) -> EzkarSession {
     let cutoff = ikindi.flatMap { NotificationPlan.clock($0, on: now, calendar: calendar) }
       ?? calendar.date(bySettingHour: 15, minute: 30, second: 0, of: now) ?? now
     return now < cutoff ? .morning : .evening
@@ -110,7 +110,7 @@ enum EzkarCatalog {
 
   @MainActor
   static func todayIkindi(now: Date = Date()) -> String? {
-    let today = Calendar.current.startOfDay(for: now)
+    let today = PrayerZone.calendar.startOfDay(for: now)
     return PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay == today }?.times.ikindi
   }
 }

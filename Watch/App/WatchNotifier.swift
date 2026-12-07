@@ -28,7 +28,7 @@ enum WatchNotifier {
     // Sabah, Öğle, İkindi, Akşam, Yatsı girişi (Güneş vakit girişi değildir).
     let rows: [(key: String, label: String)] = [("imsak", "sabah"), ("ogle", "ogle"), ("ikindi", "ikindi"), ("aksam", "aksam"), ("yatsi", "yatsi")]
     for offset in 0..<7 {
-      guard let day = cal.date(byAdding: .day, value: offset, to: now), let times = state.times(on: day) else { continue }
+      guard let day = PrayerZone.calendar.date(byAdding: .day, value: offset, to: now), let times = state.times(on: day) else { continue }
       for row in rows {
         guard let hhmm = times[row.key] else { continue }
         let at = timeOn(hhmm, day)

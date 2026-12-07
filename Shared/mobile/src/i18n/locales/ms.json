@@ -112,7 +112,6 @@
       "snoozeMinutes": "Tempoh tunda",
       "minutes": "{{min}} min",
       "tone": {
-        "chime": "Loceng",
         "soft": "Lembut",
         "beep": "Klasik"
       },
@@ -172,6 +171,9 @@
       "title": "Tidak tersedia pada peranti ini",
       "message": "Penggera memerlukan iOS 26 atau lebih baharu."
     },
+    "addTime": "Tambah masa",
+    "maxTimes": "Anda boleh memilih sehingga {{count}} masa.",
+    "multiHint": "Anda boleh memilih lebih daripada satu masa.",
     "customOffset": {
       "chip": "Tersuai",
       "before": "Sebelum",

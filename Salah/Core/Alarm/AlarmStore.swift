@@ -38,7 +38,7 @@ final class AlarmStore {
   /// Tam vaktinde alarm çalan vakitler: o vakitlerin "vakit girdi" bildirimi atlanır.
   var coveredPrayerKeys: Set<String> {
     guard authorized else { return [] }
-    return Set(settings.prayers.filter { $0.value.enabled && $0.value.offset == 0 }.map(\.key))
+    return Set(settings.prayers.filter { $0.value.enabled && $0.value.offsets.contains(0) }.map(\.key))
   }
 
   /// Alarmları ayarlara ve önümüzdeki günlerin vakitlerine göre yeniden kurar.
@@ -84,12 +84,13 @@ final class AlarmStore {
 
   /// Vakit alarmını günceller; bildirim planı da yenilenebilir (tam vakit bildirimi atlansın).
   @discardableResult
-  func setPrayer(_ key: String, enabled: Bool? = nil, offset: Int? = nil, rescheduleNotifications: Bool = true) async -> Bool {
+  func setPrayer(_ key: String, enabled: Bool? = nil, offset: Int? = nil, offsets: [Int]? = nil, rescheduleNotifications: Bool = true) async -> Bool {
     if enabled == true, !(await ensureAuthorized()) { return false }
     await update { s in
       var p = s.prayers[key] ?? .init(enabled: false, offset: 0)
       if let enabled { p.enabled = enabled }
-      if let offset { p.offset = offset }
+      if let offset { p.offsets = AlarmSettings.Prayer.normalized([offset]) }
+      if let offsets { p.offsets = AlarmSettings.Prayer.normalized(offsets) }
       s.prayers[key] = p
     }
     if rescheduleNotifications { Task { await NotificationStore.shared.reschedule(force: true) } }
@@ -155,7 +156,7 @@ final class AlarmStore {
         times: ["imsak": d.times.imsak, "gunes": d.times.gunes, "ogle": d.times.ogle, "ikindi": d.times.ikindi, "aksam": d.times.aksam, "yatsi": d.times.yatsi],
         hijriMonth: d.hijri_date?.month)
     }
-    return AlarmPlan.build(days: planDays, settings: settings, now: Date())
+    return AlarmPlan.build(days: planDays, settings: settings, now: Date(), prayerCalendar: PrayerZone.calendar)
   }
 
   private static func nextOf(_ plan: [AlarmPlan.Planned]) -> (fireAt: Date, title: String)? {

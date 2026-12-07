@@ -135,7 +135,7 @@ final class NotificationStore {
       // 1. aşama: vakit bildirimleri içerik indirmeyi beklemeden hemen kurulur; ezan
       // sesi gibi ayar değişiklikleri saniyeler içinde eski bildirimlerin yerini alır.
       let missed = persists ? MissedPrayers.current() : nil
-      let prayers = NotificationPlan.build(days: days, preferences: snapshot, now: now(), alarmCovered: alarmCovered, missed: missed)
+      let prayers = NotificationPlan.build(days: days, preferences: snapshot, now: now(), prayerCalendar: PrayerZone.calendar, alarmCovered: alarmCovered, missed: missed)
         .filter { $0.isPrayer || $0.kind == .missed }
       // Plan önce silinip sonra kurulmaz: iş yarıda kalırsa (gece sessiz bildiriminde süre dolar, uygulama askıya alınır)
       // telefonda bildirim kalmıyordu. Aynı kimlikli bildirimler yerinde güncellenir, yalnız yeni planda olmayanlar silinir;
@@ -155,7 +155,7 @@ final class NotificationStore {
                                                                     enabled: snapshot.fastingGroups) : []
       let learnDone: Bool? = persists && AppControlStore.shared.isOn("learn") ? LearnProgressStore.shared.completedToday : nil
       let ezkarDone = persists ? EzkarProgressStore.shared.completedSessions(date: localDateString(now())) : []
-      let rest = NotificationPlan.build(days: days, preferences: snapshot, now: now(), verses: pools.verses,
+      let rest = NotificationPlan.build(days: days, preferences: snapshot, now: now(), prayerCalendar: PrayerZone.calendar, verses: pools.verses,
                                         hadiths: pools.hadiths, religiousDays: calendar.religiousDays(now: now()),
                                         alarmCovered: alarmCovered, hatim: persists ? HatimPlanStore.shared.reminder(now: now()) : nil,
                                         nights: persists ? RamadanSchedule.nightsReminder(now: now()) : nil,
@@ -212,6 +212,7 @@ final class NotificationStore {
       LocalStore.string(Locations.districtIdKey) ?? "",
       Localizer.shared.language.rawValue,
       TimeZone.current.identifier,
+      PrayerZone.zone.identifier,
       AlarmStore.shared.coveredPrayerKeys.sorted().joined(separator: ","),
       localDateString(now()),
       persists ? DuaJournalStore.shared.signature : "",

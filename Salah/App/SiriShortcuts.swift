@@ -152,7 +152,7 @@ enum SiriPrayer {
 
   static func todayTimes() async -> PrayerTimes? {
     let district = Locations.selectedDistrictId
-    let today = Calendar.current.startOfDay(for: Date())
+    let today = PrayerZone.calendar.startOfDay(for: Date())
     if let cached = PrayerTimesService.cachedDays(districtId: district).first(where: { $0.localDay == today }) {
       return cached.times
     }

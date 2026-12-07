@@ -7,9 +7,9 @@ import Foundation
 /// her gün için ayrı, tarihli bir alarm üretilir.
 nonisolated enum AlarmPlan {
   static let prayerKeys = ["imsak", "gunes", "ogle", "ikindi", "aksam", "yatsi"]
-  static let tones = ["chime", "soft", "beep"]
+  static let tones = ["soft", "beep"]
   /// Ton → paketteki ses dosyası.
-  static let toneSounds = ["chime": "tone_chime.caf", "soft": "tone_soft.caf", "beep": "tone_beep.caf"]
+  static let toneSounds = ["soft": "tone_soft.caf", "beep": "tone_beep.caf"]
   /// Elle girilen dakika ayarlarının üst sınırı.
   static let maxOffsetMinutes = 180
   /// Kaç günlük alarm kurulur; uygulama açıldıkça yenilenir.
@@ -48,13 +48,19 @@ nonisolated enum AlarmPlan {
     return today > now ? today : calendar.date(byAdding: .day, value: 1, to: today) ?? today
   }
 
-  static func build(days: [Day], settings: AlarmSettings, now: Date, horizonDays: Int = planDays, calendar: Calendar = .current) -> [Planned] {
+  /// - Parameter calendar: kullanıcının kendi alarmları (cihaz saati). `prayerCalendar`: vakitler (uygulama seçilen yerin
+  ///   saat dilimini verir; yoksa `calendar`).
+  static func build(
+    days: [Day], settings: AlarmSettings, now: Date, horizonDays: Int = planDays, calendar: Calendar = .current,
+    prayerCalendar prayerCalendarOverride: Calendar? = nil
+  ) -> [Planned] {
+    let prayerCalendar = prayerCalendarOverride ?? calendar
     let today = calendar.startOfDay(for: now)
-    let horizonEnd = calendar.date(byAdding: .day, value: horizonDays, to: today)!
+    let horizonEnd = prayerCalendar.date(byAdding: .day, value: horizonDays, to: prayerCalendar.startOfDay(for: now))!
     var out: [Planned] = []
 
     let parsed = days.compactMap { d -> (day: Date, raw: Day)? in
-      guard let day = localDay(d.date, calendar: calendar), day < horizonEnd else { return nil }
+      guard let day = localDay(d.date, calendar: prayerCalendar), day < horizonEnd else { return nil }
       return (day, d)
     }
     .sorted { $0.day < $1.day }
@@ -62,7 +68,7 @@ nonisolated enum AlarmPlan {
     // Gece yarısından sonra açıldıysa içinde bulunulan gecenin (dün akşam → bugün imsak)
     // teheccüdü için dünün akşamı bugününkinden tahmin edilir.
     if settings.tahajjud.enabled, let first = parsed.first,
-      let fajr = at(first.day, first.raw.times["imsak"], calendar), let maghribToday = at(first.day, first.raw.times["aksam"], calendar)
+      let fajr = at(first.day, first.raw.times["imsak"], prayerCalendar), let maghribToday = at(first.day, first.raw.times["aksam"], prayerCalendar)
     {
       let start = lastThirdStart(maghrib: maghribToday.addingTimeInterval(-24 * 3600), nextFajr: fajr)
       out.append(.tahajjud(fireAt: start.addingTimeInterval(Double(settings.tahajjud.offset) * 60)))
@@ -71,20 +77,22 @@ nonisolated enum AlarmPlan {
     for (i, entry) in parsed.enumerated() {
       let (day, raw) = entry
       for key in prayerKeys {
-        guard let s = settings.prayers[key], s.enabled, let base = at(day, raw.times[key], calendar) else { continue }
-        out.append(.prayer(fireAt: base.addingTimeInterval(Double(s.offset) * 60), key: key, offset: s.offset))
+        guard let s = settings.prayers[key], s.enabled, let base = at(day, raw.times[key], prayerCalendar) else { continue }
+        for offset in s.offsets {
+          out.append(.prayer(fireAt: base.addingTimeInterval(Double(offset) * 60), key: key, offset: offset))
+        }
       }
 
       if settings.tahajjud.enabled, i + 1 < parsed.count {
         let next = parsed[i + 1]
         let isNextDay = next.day.timeIntervalSince(day) < 36 * 3600
-        if isNextDay, let maghrib = at(day, raw.times["aksam"], calendar), let fajr = at(next.day, next.raw.times["imsak"], calendar), fajr > maghrib {
+        if isNextDay, let maghrib = at(day, raw.times["aksam"], prayerCalendar), let fajr = at(next.day, next.raw.times["imsak"], prayerCalendar), fajr > maghrib {
           let start = lastThirdStart(maghrib: maghrib, nextFajr: fajr)
           out.append(.tahajjud(fireAt: start.addingTimeInterval(Double(settings.tahajjud.offset) * 60)))
         }
       }
 
-      if settings.sahur.enabled, !settings.sahur.onlyRamadan || raw.hijriMonth == 9, let fajr = at(day, raw.times["imsak"], calendar) {
+      if settings.sahur.enabled, !settings.sahur.onlyRamadan || raw.hijriMonth == 9, let fajr = at(day, raw.times["imsak"], prayerCalendar) {
         out.append(.sahur(fireAt: fajr.addingTimeInterval(-Double(settings.sahur.minutesBefore) * 60)))
       }
     }
@@ -118,7 +126,15 @@ nonisolated enum AlarmPlan {
       f.formatOptions = [.withFullDate]
       return f.date(from: raw)
     }()
-    return instant.map { calendar.startOfDay(for: $0) }
+    // Vakit günü: UTC takvim tarihi, seçilen yerin gün başlangıcı.
+    return instant.flatMap { instant -> Date? in
+      var utc = Calendar(identifier: .gregorian)
+      utc.timeZone = TimeZone(secondsFromGMT: 0)!
+      let c = utc.dateComponents([.year, .month, .day], from: instant)
+      var greg = Calendar(identifier: .gregorian)
+      greg.timeZone = calendar.timeZone
+      return greg.date(from: DateComponents(year: c.year, month: c.month, day: c.day)).map { greg.startOfDay(for: $0) }
+    }
   }
 
   /// "HH:mm" → o günün yerel saati.
@@ -134,8 +150,44 @@ nonisolated enum AlarmPlan {
 nonisolated struct AlarmSettings: Codable, Equatable, Sendable {
   struct Prayer: Codable, Equatable, Sendable {
     var enabled: Bool
-    /// Vakte göre dakika: negatif = önce, pozitif = sonra.
-    var offset: Int
+    /// Vakte göre dakikalar: negatif = önce, pozitif = sonra. Sıralı, tekrarsız, 1-3 eleman.
+    var offsets: [Int]
+
+    static let maxOffsets = 3
+
+    /// İlk zaman (eski tek zamanlı kod ve eski sürüm okuması için).
+    var offset: Int { offsets.first ?? 0 }
+
+    init(enabled: Bool, offsets: [Int]) {
+      self.enabled = enabled
+      self.offsets = Self.normalized(offsets)
+    }
+
+    init(enabled: Bool, offset: Int) { self.init(enabled: enabled, offsets: [offset]) }
+
+    static func normalized(_ raw: [Int]) -> [Int] {
+      let list = Array(Set(raw)).sorted().prefix(maxOffsets)
+      return list.isEmpty ? [0] : Array(list)
+    }
+
+    private enum CodingKeys: String, CodingKey { case enabled, offset, offsets }
+
+    init(from decoder: Decoder) throws {
+      let c = try decoder.container(keyedBy: CodingKeys.self)
+      let enabled = try c.decode(Bool.self, forKey: .enabled)
+      if let list = try? c.decodeIfPresent([Int].self, forKey: .offsets), !list.isEmpty {
+        self.init(enabled: enabled, offsets: list)
+      } else {
+        self.init(enabled: enabled, offset: try c.decode(Int.self, forKey: .offset))
+      }
+    }
+
+    func encode(to encoder: Encoder) throws {
+      var c = encoder.container(keyedBy: CodingKeys.self)
+      try c.encode(enabled, forKey: .enabled)
+      try c.encode(offset, forKey: .offset)
+      try c.encode(offsets, forKey: .offsets)
+    }
   }
 
   struct Tahajjud: Codable, Equatable, Sendable {
@@ -168,7 +220,7 @@ nonisolated struct AlarmSettings: Codable, Equatable, Sendable {
   var tahajjud: Tahajjud
   var sahur: Sahur
   var custom: [Custom]
-  /// adhan | default | chime | soft | beep
+  /// adhan | default | soft | beep
   var sound: String
   /// Vakit alarmında ikinci düğme: mark (Kıldım) | snooze (Ertele).
   var secondary: String
@@ -211,7 +263,9 @@ nonisolated struct AlarmSettings: Codable, Equatable, Sendable {
     sahur = (try? c.decodeIfPresent(Sahur.self, forKey: .sahur)) ?? d.sahur
     custom = (try? c.decodeIfPresent([Custom].self, forKey: .custom)) ?? []
     let s = (try? c.decodeIfPresent(String.self, forKey: .sound)) ?? d.sound
-    sound = s == "adhan" || s == "default" || AlarmPlan.tones.contains(s) ? s : d.sound
+    // Kaldırılan "chime" sesi "soft"a taşınır.
+    let migrated = s == "chime" ? "soft" : s
+    sound = migrated == "adhan" || migrated == "default" || AlarmPlan.tones.contains(migrated) ? migrated : d.sound
     secondary = (try? c.decodeIfPresent(String.self, forKey: .secondary)) ?? d.secondary
     snoozeMinutes = (try? c.decodeIfPresent(Int.self, forKey: .snoozeMinutes)) ?? d.snoozeMinutes
   }

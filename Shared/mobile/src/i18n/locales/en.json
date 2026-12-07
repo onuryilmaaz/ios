@@ -112,7 +112,6 @@
       "snoozeMinutes": "Snooze length",
       "minutes": "{{min}} min",
       "tone": {
-        "chime": "Chime",
         "soft": "Gentle",
         "beep": "Classic"
       },
@@ -172,6 +171,9 @@
       "title": "Not available on this device",
       "message": "Alarms require iOS 26 or later."
     },
+    "addTime": "Add time",
+    "maxTimes": "You can choose up to {{count}} times.",
+    "multiHint": "You can choose more than one time.",
     "customOffset": {
       "chip": "Custom",
       "before": "Before",

@@ -117,11 +117,11 @@ struct AlarmsView: View {
         section(t("alarm.section.prayers")) {
           ForEach(Array(AlarmPlan.prayerKeys.enumerated()), id: \.element) { i, key in
             let p = s.prayers[key] ?? .init(enabled: false, offset: 0)
-            ToggleRow(icon: prayerIcon(key), label: prayerLabel(key), sublabel: p.enabled ? AlarmText.offset(p.offset) : nil, value: p.enabled, last: i == AlarmPlan.prayerKeys.count - 1) { enabled in
+            ToggleRow(icon: prayerIcon(key), label: prayerLabel(key), sublabel: p.enabled ? p.offsets.map(AlarmText.offset).joined(separator: ", ") : nil, value: p.enabled, last: i == AlarmPlan.prayerKeys.count - 1) { enabled in
               Task { if await store.setPrayer(key, enabled: enabled, rescheduleNotifications: false) { prayerAlarmsChanged = true } }
             } content: {
-              OffsetPicker(presets: Self.prayerOffsets, value: p.offset, mode: .both, label: AlarmText.offset) { offset in
-                Task { if await store.setPrayer(key, offset: offset, rescheduleNotifications: false) { prayerAlarmsChanged = true } }
+              MultiOffsetPicker(presets: Self.prayerOffsets, values: p.offsets, max: AlarmSettings.Prayer.maxOffsets) { offsets in
+                Task { if await store.setPrayer(key, offsets: offsets, rescheduleNotifications: false) { prayerAlarmsChanged = true } }
               }
             }
           }
@@ -493,6 +493,81 @@ private struct OffsetPicker: View {
         }
       }
     }
+  }
+}
+
+/// Vakit alarmı zamanları: tek sırada çoklu seçim (en çok `max`), "Zaman ekle" ile elle dakika girilir.
+private struct MultiOffsetPicker: View {
+  @Environment(\.tokens) private var tokens
+  let presets: [Int]
+  let values: [Int]
+  let max: Int
+  let onChange: ([Int]) -> Void
+  @State private var editing = false
+
+  var body: some View {
+    let chips = Array(Set(presets + values)).sorted()
+    VStack(alignment: .leading, spacing: 0) {
+      ScrollViewReader { proxy in
+        ScrollView(.horizontal) {
+          HStack(spacing: 7) {
+            ForEach(chips, id: \.self) { min in
+              AlarmChip(label: AlarmText.offset(min), selected: values.contains(min)) { toggle(min) }
+                .id(min)
+            }
+          }
+          .padding(.horizontal, 14)
+          .padding(.bottom, 7)
+        }
+        .scrollIndicators(.hidden)
+        .onAppear { if let first = values.first { proxy.scrollTo(first, anchor: .center) } }
+      }
+      HStack(spacing: 8) {
+        Text(t("alarm.multiHint"))
+          .font(.system(size: 12))
+          .foregroundStyle(tokens.textSecondary)
+        Spacer(minLength: 0)
+        Button {
+          Haptics.impact(.light)
+          editing.toggle()
+        } label: {
+          HStack(spacing: 4) {
+            Ionicon(editing ? "close" : "add", size: 15, color: tokens.accent)
+            Text(t("alarm.addTime")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.accent)
+          }
+          .padding(.vertical, 4)
+        }
+        .buttonStyle(PressableStyle())
+      }
+      .padding(.horizontal, 14)
+      .padding(.bottom, editing ? 7 : 12)
+      if editing {
+        CustomOffsetEditor(mode: .both, initial: nil) { v in
+          editing = false
+          if values.contains(v) { return }
+          add(v)
+        }
+      }
+    }
+  }
+
+  private func toggle(_ min: Int) {
+    if values.contains(min) {
+      // Son zaman kaldırılamaz; vakti kapatmak için anahtar kullanılır.
+      guard values.count > 1 else { return }
+      onChange(values.filter { $0 != min })
+    } else {
+      add(min)
+    }
+  }
+
+  private func add(_ min: Int) {
+    guard values.count < max else {
+      Haptics.notify(.warning)
+      Toast.info(t("alarm.maxTimes", ["count": max]))
+      return
+    }
+    onChange((values + [min]).sorted())
   }
 }
 
