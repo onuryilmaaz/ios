@@ -1,7 +1,7 @@
 import CoreLocation
 import Foundation
 
-/// Anonim bölge dağılımı: seçili şehir/ilçe adı ve şehir merkezinin kaba koordinatı (1 ondalık) `/presence` ile
+/// Anonim bölge dağılımı: seçili şehir/ilçe adı ve ilçe merkezinin kaba koordinatı (2 ondalık, ~1 km) `/presence` ile
 /// gönderilir (sunucu `presence` özelliğini destekliyorsa). Hesaba bağlanmaz, GPS konumu gönderilmez; kimlik yalnız
 /// cihazda üretilen rastgele UUID'dir. Seçili ilçe değişince ve günde en fazla bir kez gönderilir; hata sessizce yutulur.
 @MainActor
@@ -9,10 +9,10 @@ final class PresenceStore {
   static let shared = PresenceStore()
   private static let idKey = "@salah_install_id_v1"
   private static let sentKey = "@salah_presence_sent_v1"
-  private static let geoKey = "@salah_presence_geo_v1"
+  private static let geoKey = "@salah_presence_geo_v2"
 
   private struct Sent: Codable { let day: String; let districtId: String }
-  private struct Geo: Codable { let stateId: String; let lat: Double?; let lon: Double? }
+  private struct Geo: Codable { let districtId: String; let lat: Double?; let lon: Double? }
 
   private var running = false
 
@@ -34,12 +34,14 @@ final class PresenceStore {
 
     let country = Locations.country(state.countryId)
     let city = Locations.displayName(state.name)
-    let geo = await coordinates(state: state, city: city, countryName: country?.name ?? "")
+    let district = Locations.displayName(Locations.district(districtId)?.name ?? state.name)
+    let geo = await coordinates(districtId: districtId, district: district, city: city, countryName: country?.name ?? "")
     var body: [String: JSONValue] = [
       "installId": .string(installId),
       "platform": .string("ios"),
       "country": .string(country?.iso ?? country?.name ?? "Türkiye"),
       "city": .string(city),
+      "district": .string(district),
       "districtId": .string(districtId),
     ]
     if let lat = geo?.lat, let lon = geo?.lon {
@@ -54,17 +56,20 @@ final class PresenceStore {
     }
   }
 
-  /// Şehir adından merkez (CLGeocoder, ileri kodlama); sonuç il başına önbelleğe alınır. GPS kullanılmaz.
-  private func coordinates(state: Locations.State, city: String, countryName: String) async -> (lat: Double, lon: Double)? {
-    if let c = LocalStore.decode(Geo.self, Self.geoKey), c.stateId == state._id {
+  /// İlçe merkezi (CLGeocoder, ileri kodlama): önce "ilçe, il, ülke", olmazsa "il, ülke"; sonuç ilçe başına
+  /// önbelleğe alınır. GPS kullanılmaz.
+  private func coordinates(districtId: String, district: String, city: String, countryName: String) async -> (lat: Double, lon: Double)? {
+    if let c = LocalStore.decode(Geo.self, Self.geoKey), c.districtId == districtId {
       if let lat = c.lat, let lon = c.lon { return (lat, lon) }
       return nil
     }
-    let query = countryName.isEmpty ? city : "\(city), \(countryName)"
-    guard let loc = try? await CLGeocoder().geocodeAddressString(query).first?.location else { return nil }
-    let r = { (v: Double) in (v * 10).rounded() / 10 }
+    let suffix = countryName.isEmpty ? "" : ", \(countryName)"
+    var loc = try? await CLGeocoder().geocodeAddressString("\(district), \(city)\(suffix)").first?.location
+    if loc == nil { loc = try? await CLGeocoder().geocodeAddressString("\(city)\(suffix)").first?.location }
+    guard let loc else { return nil }
+    let r = { (v: Double) in (v * 100).rounded() / 100 }
     let result = (lat: r(loc.coordinate.latitude), lon: r(loc.coordinate.longitude))
-    LocalStore.encode(Geo(stateId: state._id, lat: result.lat, lon: result.lon), for: Self.geoKey)
+    LocalStore.encode(Geo(districtId: districtId, lat: result.lat, lon: result.lon), for: Self.geoKey)
     return result
   }
 }
