@@ -2746,5 +2746,113 @@
       "groupLook": "Aspetto e suono",
       "groupAbout": "Informazioni"
     }
+  },
+  "orgs": {
+    "title": "La mia associazione",
+    "settingsSub": "Iscrizioni e aspetto",
+    "signIn": "Accedi per unirti alla tua associazione.",
+    "intro": "Unisciti con il codice della tua associazione, scansionando un QR o tramite un link. Qui vedrai annunci ed eventi.",
+    "joinWithCode": "Unisciti con codice",
+    "scan": {
+      "title": "Scansiona QR",
+      "hint": "Inquadra il codice QR dell'associazione.",
+      "unreadable": "Questo codice QR non è un invito di un'associazione",
+      "denied": "Serve l'accesso alla fotocamera per scansionare il QR. Puoi consentirlo in Impostazioni."
+    },
+    "pendingStatus": "In attesa di approvazione",
+    "pendingHint": "L'amministratore non ha ancora approvato la richiesta.",
+    "showcase": "Mostrata nella schermata iniziale",
+    "makeShowcase": "Mostra nella schermata iniziale",
+    "view": {
+      "title": "Aspetto dell'associazione",
+      "sub": "Il colore dell'app segue l'associazione mostrata nella home. La tua scelta resta salvata."
+    },
+    "privacy": "L'associazione vede il tuo nome e la data di iscrizione, non i tuoi registri di preghiera.",
+    "joinTitle": "Unisciti a un'associazione",
+    "codeHint": "Inserisci il codice di 8 caratteri della tua associazione.",
+    "code": "Codice associazione",
+    "preview": "Anteprima",
+    "join": "Unisciti",
+    "joined": "Ti sei unito all'associazione",
+    "joinedPending": "Richiesta inviata. Diventerai membro quando un amministratore approverà.",
+    "approvalNote": "Questa associazione approva i nuovi membri.",
+    "error": {
+      "invalidCode": "Codice non valido o scaduto",
+      "suspended": "Questa associazione al momento non è attiva",
+      "alreadyMember": "Sei già un membro",
+      "tooMany": "Puoi unirti al massimo a 5 associazioni",
+      "notFound": "Associazione non trovata",
+      "forbidden": "Non hai l'autorizzazione per farlo",
+      "ownerCannotLeave": "Il fondatore non può lasciare l'associazione",
+      "failed": "Qualcosa è andato storto. Riprova."
+    },
+    "logo": "Logo dell'associazione",
+    "role": {
+      "owner": "Fondatore",
+      "admin": "Amministratore",
+      "teacher": "Insegnante",
+      "member": "Membro"
+    },
+    "stats": {
+      "members": "Membri",
+      "today": "Preghiere oggi",
+      "week": "Preghiere questa settimana"
+    },
+    "announcements": "Annunci",
+    "noAnnouncements": "Nessun annuncio",
+    "events": "Eventi",
+    "noEvents": "Nessun evento in programma",
+    "eventKind": {
+      "sohbet": "Conversazione",
+      "ders": "Lezione",
+      "iftar": "Iftar",
+      "other": "Evento"
+    },
+    "hatims": "Hatim",
+    "hatim": "Hatim di gruppo",
+    "hatimProgress": "{{taken}}/30 juz presi, {{done}} completati",
+    "hatimJoin": "Unisciti",
+    "hatimStart": "Avvia un hatim",
+    "manage": "Gestione",
+    "invites": "Codici di invito",
+    "pending": "Membri in attesa",
+    "learners": "I miei studenti",
+    "learnersHint": "Sono elencati solo i membri che condividono i progressi.",
+    "noLearners": "Nessuno studente condivide ancora i progressi",
+    "lessons": "{{count}} lezioni",
+    "lastStudied": "Ultimo studio: {{date}}",
+    "settings": "Impostazioni",
+    "shareLearn": "Condividi i miei progressi di Impara il Corano con l'insegnante",
+    "shareLearnSub": "L'insegnante vede quante lezioni hai completato e quando hai studiato l'ultima volta.",
+    "setLocation": "Imposta gli orari sulla posizione dell'associazione",
+    "setLocationConfirm": "Impostare gli orari per {{place}}?",
+    "locationSet": "Posizione aggiornata",
+    "locationNotFound": "La posizione dell'associazione non è nell'elenco",
+    "leave": "Lascia l'associazione",
+    "leaveConfirm": "Vuoi lasciare {{name}}?",
+    "invite": {
+      "member": "Codice membro",
+      "teacher": "Codice insegnante",
+      "empty": "Nessun codice di invito",
+      "uses": "{{used}} / {{max}} utilizzi",
+      "usesOpen": "{{used}} utilizzi",
+      "expires": "Valido fino al {{date}}",
+      "revoked": "Revocato",
+      "revoke": "Revoca codice",
+      "revokeConfirm": "Nessuno potrà più unirsi con questo codice.",
+      "share": "Condividi",
+      "showQR": "Mostra QR",
+      "text": "Unisciti a {{name}} su Salah: {{link}}\nCodice: {{code}}"
+    },
+    "copy": "Copia codice",
+    "copied": "Codice copiato",
+    "qr": {
+      "title": "Codice QR di invito",
+      "hint": "Chi si unisce può scansionarlo con Scansiona QR nella schermata La mia associazione."
+    },
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "rejectConfirm": "Rifiutare la richiesta di {{name}}?",
+    "noPending": "Nessuna richiesta in sospeso"
   }
 }

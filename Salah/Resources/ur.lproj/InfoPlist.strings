@@ -1,6 +1,6 @@
 /* Permission descriptions. No app name here so Debug stays "Salah Dev". */
 "NSLocationWhenInUseUsageDescription" = "نماز کے اوقات اور قبلہ کی سمت دکھانے کے لیے آپ کا مقام استعمال کیا جاتا ہے۔";
 "NSAlarmKitUsageDescription" = "الارم کی اجازت سے نماز، تہجد اور سحری کے الارم خاموش موڈ میں بھی بجتے ہیں۔";
-"NSCameraUsageDescription" = "کیمرے کی تصویر پر قبلہ کی سمت دکھانے کے لیے کیمرا استعمال کیا جاتا ہے۔";
+"NSCameraUsageDescription" = "کیمرے کی تصویر پر قبلہ کی سمت دکھانے کے لیے کیمرا استعمال کیا جاتا ہے۔ یہ انجمن کا QR کوڈ اسکین کرنے کے لیے بھی استعمال ہوتا ہے۔";
 "NSPhotoLibraryAddUsageDescription" = "وال پیپر اور کارڈ تصاویر میں محفوظ کرنے کے لیے فوٹو لائبریری میں شامل کرنے کی اجازت درکار ہے۔";
 "NSMicrophoneUsageDescription" = "مائیکروفون آپ کی تلاوت ریکارڈ کرنے اور خود سننے کے لیے استعمال ہوتا ہے۔ ریکارڈنگ آپ کے آلے سے باہر نہیں جاتی۔";

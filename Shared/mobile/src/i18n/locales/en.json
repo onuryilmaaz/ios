@@ -2582,5 +2582,113 @@
       "groupLook": "Look and sound",
       "groupAbout": "About"
     }
+  },
+  "orgs": {
+    "title": "My association",
+    "settingsSub": "Memberships and appearance",
+    "signIn": "Sign in to join your association.",
+    "intro": "Join with the code your association gave you, by scanning a QR code, or through a link. You will see its announcements and events here.",
+    "joinWithCode": "Join with association code",
+    "scan": {
+      "title": "Scan QR",
+      "hint": "Point the camera at the association QR code.",
+      "unreadable": "This QR code is not an association invite",
+      "denied": "Camera access is needed to scan the QR code. You can allow it in Settings."
+    },
+    "pendingStatus": "Awaiting approval",
+    "pendingHint": "The administrator has not approved your request yet.",
+    "showcase": "Shown on home screen",
+    "makeShowcase": "Show on home screen",
+    "view": {
+      "title": "Association appearance",
+      "sub": "The app color follows the association shown on your home screen. Your own choice is kept."
+    },
+    "privacy": "The association sees your name and join date. It does not see your prayer records.",
+    "joinTitle": "Join an association",
+    "codeHint": "Enter the 8-character code from your association.",
+    "code": "Association code",
+    "preview": "Preview",
+    "join": "Join",
+    "joined": "You joined the association",
+    "joinedPending": "Request sent. You become a member once an administrator approves.",
+    "approvalNote": "This association approves new members.",
+    "error": {
+      "invalidCode": "Invalid or expired code",
+      "suspended": "This association is currently inactive",
+      "alreadyMember": "You are already a member",
+      "tooMany": "You can join at most 5 associations",
+      "notFound": "Association not found",
+      "forbidden": "You do not have permission for this",
+      "ownerCannotLeave": "The founder cannot leave the association",
+      "failed": "Something went wrong. Try again."
+    },
+    "logo": "Association logo",
+    "role": {
+      "owner": "Founder",
+      "admin": "Administrator",
+      "teacher": "Teacher",
+      "member": "Member"
+    },
+    "stats": {
+      "members": "Members",
+      "today": "Prayers today",
+      "week": "Prayers this week"
+    },
+    "announcements": "Announcements",
+    "noAnnouncements": "No announcements",
+    "events": "Events",
+    "noEvents": "No upcoming events",
+    "eventKind": {
+      "sohbet": "Talk",
+      "ders": "Lesson",
+      "iftar": "Iftar",
+      "other": "Event"
+    },
+    "hatims": "Hatims",
+    "hatim": "Group hatim",
+    "hatimProgress": "{{taken}}/30 juz taken, {{done}} completed",
+    "hatimJoin": "Join",
+    "hatimStart": "Start a hatim",
+    "manage": "Management",
+    "invites": "Invite codes",
+    "pending": "Pending members",
+    "learners": "My students",
+    "learnersHint": "Only members who chose to share their progress are listed.",
+    "noLearners": "No students are sharing progress yet",
+    "lessons": "{{count}} lessons",
+    "lastStudied": "Last studied: {{date}}",
+    "settings": "Settings",
+    "shareLearn": "Share my Quran Learning progress with my teacher",
+    "shareLearnSub": "Your teacher sees how many lessons you completed and when you last studied.",
+    "setLocation": "Set prayer times to the association's location",
+    "setLocationConfirm": "Set prayer times for {{place}}?",
+    "locationSet": "Location updated",
+    "locationNotFound": "The association's location was not found in the list",
+    "leave": "Leave association",
+    "leaveConfirm": "Do you want to leave {{name}}?",
+    "invite": {
+      "member": "Member code",
+      "teacher": "Teacher code",
+      "empty": "No invite codes yet",
+      "uses": "{{used}} / {{max}} uses",
+      "usesOpen": "{{used}} uses",
+      "expires": "Valid until {{date}}",
+      "revoked": "Revoked",
+      "revoke": "Revoke code",
+      "revokeConfirm": "People will no longer be able to join with this code.",
+      "share": "Share",
+      "showQR": "Show QR",
+      "text": "Join {{name}} on Salah: {{link}}\nCode: {{code}}"
+    },
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "qr": {
+      "title": "Invite QR code",
+      "hint": "The person joining can scan this with Scan QR on the My association screen."
+    },
+    "approve": "Approve",
+    "reject": "Decline",
+    "rejectConfirm": "Decline the request from {{name}}?",
+    "noPending": "No pending requests"
   }
 }

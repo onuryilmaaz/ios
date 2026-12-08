@@ -73,7 +73,7 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Kıble yönünü kamera görüntüsü üzerinde gösterebilmek için kamera kullanılır.</string>
+	<string>Kıble yönünü kamera görüntüsü üzerinde gösterebilmek için kamera kullanılır. Dernek QR kodunu okutmak için de kullanılır.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Namaz vakitlerini ve kıble yönünü gösterebilmek için konumunuz kullanılır.</string>
 	<key>NSMicrophoneUsageDescription</key>

@@ -2746,5 +2746,113 @@
       "groupLook": "Paparan dan bunyi",
       "groupAbout": "Tentang"
     }
+  },
+  "orgs": {
+    "title": "Persatuan saya",
+    "settingsSub": "Keahlian dan penampilan",
+    "signIn": "Log masuk untuk menyertai persatuan anda.",
+    "intro": "Sertai dengan kod daripada persatuan anda, imbas kod QR atau melalui pautan. Pengumuman dan acaranya akan dipaparkan di sini.",
+    "joinWithCode": "Sertai dengan kod",
+    "scan": {
+      "title": "Imbas QR",
+      "hint": "Halakan kamera ke kod QR persatuan.",
+      "unreadable": "Kod QR ini bukan jemputan persatuan",
+      "denied": "Akses kamera diperlukan untuk mengimbas kod QR. Anda boleh membenarkannya dalam Tetapan."
+    },
+    "pendingStatus": "Menunggu kelulusan",
+    "pendingHint": "Pentadbir belum meluluskan permintaan anda.",
+    "showcase": "Dipaparkan di skrin utama",
+    "makeShowcase": "Papar di skrin utama",
+    "view": {
+      "title": "Penampilan persatuan",
+      "sub": "Warna aplikasi mengikuti persatuan di skrin utama. Pilihan anda kekal disimpan."
+    },
+    "privacy": "Persatuan melihat nama dan tarikh anda menyertai, bukan rekod solat anda.",
+    "joinTitle": "Sertai persatuan",
+    "codeHint": "Masukkan kod 8 aksara daripada persatuan anda.",
+    "code": "Kod persatuan",
+    "preview": "Pratonton",
+    "join": "Sertai",
+    "joined": "Anda telah menyertai persatuan",
+    "joinedPending": "Permintaan dihantar. Anda menjadi ahli setelah pentadbir meluluskan.",
+    "approvalNote": "Persatuan ini meluluskan ahli baharu.",
+    "error": {
+      "invalidCode": "Kod tidak sah atau tamat tempoh",
+      "suspended": "Persatuan ini tidak aktif buat masa ini",
+      "alreadyMember": "Anda sudah menjadi ahli",
+      "tooMany": "Anda boleh menyertai paling banyak 5 persatuan",
+      "notFound": "Persatuan tidak ditemui",
+      "forbidden": "Anda tiada kebenaran untuk ini",
+      "ownerCannotLeave": "Pengasas tidak boleh keluar daripada persatuan",
+      "failed": "Sesuatu tidak kena. Cuba lagi."
+    },
+    "logo": "Logo persatuan",
+    "role": {
+      "owner": "Pengasas",
+      "admin": "Pentadbir",
+      "teacher": "Guru",
+      "member": "Ahli"
+    },
+    "stats": {
+      "members": "Ahli",
+      "today": "Solat hari ini",
+      "week": "Solat minggu ini"
+    },
+    "announcements": "Pengumuman",
+    "noAnnouncements": "Tiada pengumuman",
+    "events": "Acara",
+    "noEvents": "Tiada acara akan datang",
+    "eventKind": {
+      "sohbet": "Perbualan",
+      "ders": "Pelajaran",
+      "iftar": "Iftar",
+      "other": "Acara"
+    },
+    "hatims": "Khatam",
+    "hatim": "Khatam berkumpulan",
+    "hatimProgress": "{{taken}}/30 juz diambil, {{done}} selesai",
+    "hatimJoin": "Sertai",
+    "hatimStart": "Mulakan khatam",
+    "manage": "Pengurusan",
+    "invites": "Kod jemputan",
+    "pending": "Ahli menunggu",
+    "learners": "Murid saya",
+    "learnersHint": "Hanya ahli yang memilih berkongsi kemajuan disenaraikan.",
+    "noLearners": "Belum ada murid yang berkongsi kemajuan",
+    "lessons": "{{count}} pelajaran",
+    "lastStudied": "Terakhir belajar: {{date}}",
+    "settings": "Tetapan",
+    "shareLearn": "Kongsi kemajuan Belajar Al-Quran dengan guru",
+    "shareLearnSub": "Guru anda melihat bilangan pelajaran yang selesai dan tarikh terakhir anda belajar.",
+    "setLocation": "Tetapkan waktu solat ikut lokasi persatuan",
+    "setLocationConfirm": "Tetapkan waktu solat untuk {{place}}?",
+    "locationSet": "Lokasi dikemas kini",
+    "locationNotFound": "Lokasi persatuan tidak ditemui dalam senarai",
+    "leave": "Keluar daripada persatuan",
+    "leaveConfirm": "Adakah anda mahu keluar daripada {{name}}?",
+    "invite": {
+      "member": "Kod ahli",
+      "teacher": "Kod guru",
+      "empty": "Belum ada kod jemputan",
+      "uses": "{{used}} / {{max}} penggunaan",
+      "usesOpen": "{{used}} penggunaan",
+      "expires": "Sah sehingga {{date}}",
+      "revoked": "Dibatalkan",
+      "revoke": "Batalkan kod",
+      "revokeConfirm": "Tiada sesiapa boleh menyertai dengan kod ini lagi.",
+      "share": "Kongsi",
+      "showQR": "Papar QR",
+      "text": "Sertai {{name}} di Salah: {{link}}\nKod: {{code}}"
+    },
+    "copy": "Salin kod",
+    "copied": "Kod disalin",
+    "qr": {
+      "title": "Kod QR jemputan",
+      "hint": "Orang yang menyertai boleh mengimbasnya dengan Imbas QR pada skrin Persatuan saya."
+    },
+    "approve": "Luluskan",
+    "reject": "Tolak",
+    "rejectConfirm": "Tolak permintaan daripada {{name}}?",
+    "noPending": "Tiada permintaan menunggu"
   }
 }

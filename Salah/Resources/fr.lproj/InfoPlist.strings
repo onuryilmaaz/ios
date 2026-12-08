@@ -1,6 +1,6 @@
 /* Permission descriptions. No app name here so Debug stays "Salah Dev". */
 "NSLocationWhenInUseUsageDescription" = "Votre position est utilisée pour afficher les horaires de prière et la direction de la Qibla.";
 "NSAlarmKitUsageDescription" = "L'accès aux alarmes permet à vos alarmes de prière, de tahajjud et de suhur de sonner même en mode silencieux.";
-"NSCameraUsageDescription" = "La caméra est utilisée pour afficher la direction de la Qibla sur l'image de la caméra.";
+"NSCameraUsageDescription" = "La caméra est utilisée pour afficher la direction de la Qibla sur l'image de la caméra. Elle sert aussi à scanner le QR code d'une association.";
 "NSPhotoLibraryAddUsageDescription" = "L'ajout à la photothèque est nécessaire pour enregistrer les fonds d'écran et les cartes dans Photos.";
 "NSMicrophoneUsageDescription" = "Le micro sert à enregistrer ta récitation pour que tu puisses t'écouter. L'enregistrement ne quitte jamais ton appareil.";

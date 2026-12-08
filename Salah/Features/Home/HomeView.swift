@@ -114,6 +114,7 @@ struct HomeView: View {
     }
     .onChange(of: LocationChanges.shared.nonce) { Task { await model.load() } }
     .onChange(of: AuthStore.shared.user) { Task { await OzelGunStore.shared.fetch() } }
+    .onChange(of: AuthStore.shared.isAuthenticated) { Task { await OrganizationStore.shared.refresh() } }
   }
 
   private func header(_ hero: Color) -> some View {
@@ -205,6 +206,7 @@ struct HomeView: View {
       CumaCard(onOpen: AppControlStore.shared.isOn("hutbe") ? { push(.hutbe) } : nil)
       RamadanCard(today: model.today, onImsakiye: { push(.imsakiye) }, onHatim: { push(.hatimPlan) }, onJournal: { push(.fastJournal) })
       HolidayGreetingCard(onAll: AppControlStore.shared.isOn("greetings") ? { push(.greetings) } : nil)
+      OrganizationCard { push(.organization($0)) }
 
       if NotificationNavigation.shared.inspiration != nil, !layout.sections.contains(where: { $0.key == .dailyInspiration && $0.visible }) {
         DailyInspirationCard()
@@ -290,6 +292,7 @@ struct HomeView: View {
 
   private func refresh() async {
     Task { await HatimPlanStore.shared.sync() }
+    Task { await OrganizationStore.shared.refresh() }
     GamificationStore.shared.ensureFreshToday()
     async let times: Void = model.load()
     if AuthStore.shared.isAuthenticated {

@@ -1,6 +1,6 @@
 /* Permission descriptions. No app name here so Debug stays "Salah Dev". */
 "NSLocationWhenInUseUsageDescription" = "ใช้ตำแหน่งของคุณเพื่อแสดงเวลาละหมาดและทิศกิบลัต";
 "NSAlarmKitUsageDescription" = "การเข้าถึงนาฬิกาปลุกช่วยให้การปลุกละหมาด ตะฮัจญุด และซุฮูรดังได้แม้ในโหมดเงียบ";
-"NSCameraUsageDescription" = "ใช้กล้องเพื่อแสดงทิศกิบลัตบนภาพจากกล้อง";
+"NSCameraUsageDescription" = "ใช้กล้องเพื่อแสดงทิศกิบลัตบนภาพจากกล้อง และใช้สแกน QR ของสมาคมด้วย";
 "NSPhotoLibraryAddUsageDescription" = "ต้องได้รับอนุญาตให้เพิ่มลงคลังภาพ เพื่อบันทึกวอลเปเปอร์และการ์ดลงในรูปภาพ";
 "NSMicrophoneUsageDescription" = "ใช้ไมโครโฟนเพื่อบันทึกการอ่านของคุณและฟังเสียงตัวเอง เสียงที่บันทึกจะไม่ออกจากอุปกรณ์ของคุณ";

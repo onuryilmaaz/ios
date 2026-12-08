@@ -1,0 +1,338 @@
+import SwiftUI
+
+/// Dernek sayfası: başlık, istatistik, duyurular, etkinlikler, hatimler, yönetim ve ayarlar.
+struct OrganizationView: View {
+  @Environment(\.tokens) private var tokens
+  @Environment(\.dismiss) private var dismiss
+  let id: String
+  @State private var page: OrgModels.Page?
+  @State private var failed = false
+  @State private var attempt = 0
+  @State private var appeared = false
+  @State private var joiningHatim: String?
+  @State private var startingHatim = false
+
+  var body: some View {
+    VStack(spacing: 0) {
+      StandardHeader(title: page?.membership.org.name ?? t("orgs.title"))
+      if let page {
+        ScrollView {
+          VStack(alignment: .leading, spacing: 14) {
+            hero(page)
+            stats(page.stats)
+            announcements(page.announcements)
+            events(page.events)
+            hatims(page.hatims, role: page.membership.role)
+            management(page)
+            settings(page)
+          }
+          .padding(14).padding(.bottom, 84)
+        }
+        .scrollIndicators(.hidden)
+        .refreshable { await load() }
+      } else if failed {
+        Spacer()
+        VStack(spacing: 16) {
+          Text(t("orgs.error.failed")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
+          AppButton(title: t("common.retry")) { attempt += 1 }.frame(width: 180)
+        }
+        Spacer()
+      } else {
+        ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+    }
+    .background(tokens.canvas)
+    .toolbar(.hidden, for: .navigationBar)
+    .task(id: attempt) { await load() }
+    .onAppear {
+      if appeared { attempt += 1 }
+      appeared = true
+    }
+  }
+
+  // MARK: Bölümler
+
+  private func hero(_ page: OrgModels.Page) -> some View {
+    let org = page.membership.org
+    return HStack(spacing: 14) {
+      OrgLogo(org: org, size: 64, onDark: true)
+      VStack(alignment: .leading, spacing: 3) {
+        Text(org.name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(2)
+        if !OrgFormat.place(org).isEmpty {
+          Text(OrgFormat.place(org)).font(.system(size: 14)).foregroundStyle(.white.opacity(0.85))
+        }
+        Text(t("orgs.role.\(page.membership.role)")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .padding(17.5)
+    .background(Accent.s800, in: .rect(cornerRadius: 24))
+    .accessibilityElement(children: .combine)
+  }
+
+  private func stats(_ stats: OrgModels.Stats) -> some View {
+    Card {
+      HStack(spacing: 0) {
+        stat(stats.members, "orgs.stats.members")
+        stat(stats.todayPrayers, "orgs.stats.today")
+        stat(stats.weekPrayers, "orgs.stats.week")
+      }
+    }
+  }
+
+  private func stat(_ value: Int, _ key: String) -> some View {
+    VStack(spacing: 3) {
+      Text("\(value)").font(.system(size: 22, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+      Text(t(key)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
+    }
+    .frame(maxWidth: .infinity)
+    .accessibilityElement(children: .combine)
+  }
+
+  private func section(_ icon: String, _ key: String) -> some View {
+    HStack(spacing: 8) {
+      Ionicon(icon, size: 18, color: tokens.accent)
+      Text(t(key)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+    }
+    .padding(.bottom, 8)
+  }
+
+  private func announcements(_ list: [OrgModels.Announcement]) -> some View {
+    Card {
+      section("megaphone-outline", "orgs.announcements")
+      if list.isEmpty {
+        Text(t("orgs.noAnnouncements")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
+      }
+      ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
+        if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
+        VStack(alignment: .leading, spacing: 3) {
+          Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          Text(item.body).font(.system(size: 14)).lineSpacing(2).foregroundStyle(tokens.textPrimary)
+          Text(OrgFormat.date(item.startsAt)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+      }
+    }
+  }
+
+  private func events(_ list: [OrgModels.Event]) -> some View {
+    Card {
+      section("calendar-outline", "orgs.events")
+      if list.isEmpty {
+        Text(t("orgs.noEvents")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
+      }
+      ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
+        if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t("orgs.eventKind.\(item.kind)")).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.accent)
+          Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          if let description = item.description, !description.isEmpty {
+            Text(description).font(.system(size: 14)).lineSpacing(2).foregroundStyle(tokens.textPrimary)
+          }
+          Text([OrgFormat.date(item.startsAt, time: true), item.place ?? ""].filter { !$0.isEmpty }.joined(separator: "  ·  "))
+            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func hatims(_ list: [OrgModels.Hatim], role: String) -> some View {
+    let canStart = OrgLogic.canCreateHatim(role) && AppControlStore.shared.isOn("hatim_groups")
+    if !list.isEmpty || canStart {
+      Card {
+        section("book-outline", "orgs.hatims")
+        ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
+          if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
+          HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+              Text(t("orgs.hatim")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+              Text(t("orgs.hatimProgress", ["taken": item.takenJuz, "done": item.completedJuz]))
+                .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if AppControlStore.shared.isOn("hatim_groups") {
+              Button { joinHatim(item) } label: {
+                Text(t("orgs.hatimJoin")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                  .padding(.horizontal, 16).frame(height: 44)
+                  .background(tokens.isDark ? Accent.s500 : Accent.s600, in: .capsule)
+              }
+              .buttonStyle(PressableStyle())
+              .disabled(joiningHatim == item.id)
+            }
+          }
+        }
+        if canStart {
+          AppButton(title: t("orgs.hatimStart"), variant: .outline, loading: startingHatim) { startHatim() }
+            .padding(.top, list.isEmpty ? 0 : 12)
+        }
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func management(_ page: OrgModels.Page) -> some View {
+    let org = page.membership.org
+    let role = page.membership.role
+    if OrgLogic.canSeeLearners(role) {
+      Card {
+        section("key-outline", "orgs.manage")
+        if OrgLogic.canManage(role) {
+          navRow("person-add-outline", t("orgs.invites")) { HomeNavigation.shared.path.append(.organizationInvites(org)) }
+          navRow("people-outline", t("orgs.pending"), badge: page.pendingCount ?? 0) { HomeNavigation.shared.path.append(.organizationPending(org)) }
+        }
+        navRow("school-outline", t("orgs.learners")) { HomeNavigation.shared.path.append(.organizationLearners(org)) }
+      }
+    }
+  }
+
+  private func navRow(_ icon: String, _ title: String, badge: Int = 0, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.light); action() } label: {
+      HStack(spacing: 10) {
+        Ionicon(icon, size: 18, color: tokens.accent).frame(width: 34, height: 34).background(tokens.accentSoft, in: .circle)
+        Text(title).font(.system(size: 15)).foregroundStyle(tokens.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+        if badge > 0 {
+          Text("\(badge)").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white).tabularNumbers()
+            .padding(.horizontal, 8).frame(minWidth: 22, minHeight: 22).background(tokens.accent, in: .capsule)
+        }
+        Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
+      }
+      .frame(minHeight: 44)
+      .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle(pressedOpacity: 0.7))
+  }
+
+  private func settings(_ page: OrgModels.Page) -> some View {
+    let membership = page.membership
+    let org = membership.org
+    return Card {
+      section("settings-outline", "orgs.settings")
+      Toggle(isOn: Binding(get: { membership.shareLearn }, set: { on in Haptics.impact(.medium); Task { await setShareLearn(on) } })) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t("orgs.shareLearn")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+          Text(t("orgs.shareLearnSub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
+        }
+      }
+      .tint(tokens.accent)
+      if !(org.city ?? "").isEmpty {
+        Divider().overlay(tokens.line).padding(.vertical, 6)
+        quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
+      }
+      if !membership.isShowcase {
+        quiet("orgs.makeShowcase", color: tokens.accent) { Task { await makeShowcase() } }
+      }
+      if OrgLogic.canLeave(membership.role) {
+        quiet("orgs.leave", color: tokens.danger) {
+          AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave() }
+        }
+      }
+    }
+  }
+
+  private func quiet(_ key: String, color: Color, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.light); action() } label: {
+      Text(t(key)).font(.system(size: 15, weight: .medium)).foregroundStyle(color)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle())
+  }
+
+  // MARK: İşlemler
+
+  private func load() async {
+    failed = false
+    do {
+      let result = try await OrganizationAPI.page(id)
+      if Task.isCancelled { return }
+      page = result
+    } catch {
+      if Task.isCancelled || error is CancellationError { return }
+      if page == nil { failed = true }
+    }
+  }
+
+  private func setShareLearn(_ on: Bool) async {
+    do {
+      let membership = try await OrganizationAPI.setShareLearn(id, on)
+      page?.membership = membership
+      OrganizationStore.shared.update(membership)
+    } catch {
+      Haptics.notify(.error)
+      Toast.error(t("common.error"), OrganizationAPI.errorText(error))
+    }
+  }
+
+  private func makeShowcase() async {
+    do {
+      OrganizationStore.shared.replace(try await OrganizationAPI.makeShowcase(id))
+      page?.membership.isShowcase = true
+      Haptics.notify(.success)
+    } catch {
+      Haptics.notify(.error)
+      Toast.error(t("common.error"), OrganizationAPI.errorText(error))
+    }
+  }
+
+  private func leave() async {
+    do {
+      try await OrganizationAPI.leave(id)
+      OrganizationStore.shared.remove(id)
+      Haptics.notify(.success)
+      dismiss()
+    } catch {
+      Haptics.notify(.error)
+      Toast.error(t("common.error"), OrganizationAPI.errorText(error))
+    }
+  }
+
+  private func setLocation(_ org: OrgModels.Summary) {
+    guard let place = OrgLogic.location(city: org.city, district: org.district) else {
+      Toast.warning(t("orgs.locationNotFound"))
+      return
+    }
+    let name = Locations.displayName(Locations.district(place.districtId)?.name ?? org.city ?? "")
+    AppAlert.confirm(t("orgs.setLocation"), t("orgs.setLocationConfirm", ["place": name])) {
+      Locations.select(stateId: place.stateId, districtId: place.districtId, source: "manual")
+      Haptics.notify(.success)
+      Toast.success(t("orgs.locationSet"))
+    }
+  }
+
+  private func startHatim() {
+    guard !startingHatim else { return }
+    Haptics.impact(.medium)
+    startingHatim = true
+    Task {
+      defer { startingHatim = false }
+      do {
+        _ = try await OrganizationAPI.createHatim(id)
+        Haptics.notify(.success)
+        await load()
+      } catch {
+        Haptics.notify(.error)
+        AppAlert.error(t("common.error"), OrganizationAPI.errorText(error))
+      }
+    }
+  }
+
+  private func joinHatim(_ item: OrgModels.Hatim) {
+    guard joiningHatim == nil else { return }
+    Haptics.impact(.medium)
+    joiningHatim = item.id
+    Task {
+      defer { joiningHatim = nil }
+      do {
+        let detail = try await HatimGroupAPI.join(code: item.inviteCode)
+        HomeNavigation.shared.path.append(.hatimGroup(detail.id))
+      } catch {
+        Haptics.notify(.error)
+        Toast.error(t("common.error"), HatimGroupAPI.errorText(error))
+      }
+    }
+  }
+}

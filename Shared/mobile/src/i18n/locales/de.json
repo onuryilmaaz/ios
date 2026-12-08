@@ -2746,5 +2746,113 @@
       "groupLook": "Darstellung und Ton",
       "groupAbout": "Info"
     }
+  },
+  "orgs": {
+    "title": "Mein Verein",
+    "settingsSub": "Mitgliedschaften und Darstellung",
+    "signIn": "Melde dich an, um deinem Verein beizutreten.",
+    "intro": "Tritt mit dem Code deines Vereins, per QR-Scan oder über einen Link bei. Ankündigungen und Veranstaltungen siehst du hier.",
+    "joinWithCode": "Mit Vereinscode beitreten",
+    "scan": {
+      "title": "QR scannen",
+      "hint": "Richte die Kamera auf den QR-Code des Vereins.",
+      "unreadable": "Dieser QR-Code ist keine Vereinseinladung",
+      "denied": "Zum Scannen des QR-Codes wird der Kamerazugriff benötigt. Du kannst ihn in den Einstellungen erlauben."
+    },
+    "pendingStatus": "Wartet auf Freigabe",
+    "pendingHint": "Der Administrator hat deine Anfrage noch nicht freigegeben.",
+    "showcase": "Wird auf dem Startbildschirm gezeigt",
+    "makeShowcase": "Auf dem Startbildschirm zeigen",
+    "view": {
+      "title": "Vereinsdarstellung",
+      "sub": "Die App-Farbe folgt dem Verein auf deinem Startbildschirm. Deine eigene Wahl bleibt erhalten."
+    },
+    "privacy": "Der Verein sieht deinen Namen und das Beitrittsdatum, nicht aber deine Gebetsaufzeichnungen.",
+    "joinTitle": "Einem Verein beitreten",
+    "codeHint": "Gib den 8-stelligen Code deines Vereins ein.",
+    "code": "Vereinscode",
+    "preview": "Vorschau",
+    "join": "Beitreten",
+    "joined": "Du bist dem Verein beigetreten",
+    "joinedPending": "Anfrage gesendet. Du wirst Mitglied, sobald ein Administrator zustimmt.",
+    "approvalNote": "Dieser Verein nimmt neue Mitglieder nach Freigabe auf.",
+    "error": {
+      "invalidCode": "Code ungültig oder abgelaufen",
+      "suspended": "Dieser Verein ist derzeit nicht aktiv",
+      "alreadyMember": "Du bist bereits Mitglied",
+      "tooMany": "Du kannst höchstens 5 Vereinen beitreten",
+      "notFound": "Verein nicht gefunden",
+      "forbidden": "Dafür fehlt dir die Berechtigung",
+      "ownerCannotLeave": "Der Gründer kann den Verein nicht verlassen",
+      "failed": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "logo": "Vereinslogo",
+    "role": {
+      "owner": "Gründer",
+      "admin": "Administrator",
+      "teacher": "Lehrer",
+      "member": "Mitglied"
+    },
+    "stats": {
+      "members": "Mitglieder",
+      "today": "Gebete heute",
+      "week": "Gebete diese Woche"
+    },
+    "announcements": "Ankündigungen",
+    "noAnnouncements": "Keine Ankündigungen",
+    "events": "Veranstaltungen",
+    "noEvents": "Keine anstehenden Veranstaltungen",
+    "eventKind": {
+      "sohbet": "Gespräch",
+      "ders": "Unterricht",
+      "iftar": "Iftar",
+      "other": "Veranstaltung"
+    },
+    "hatims": "Hatims",
+    "hatim": "Gruppen-Hatim",
+    "hatimProgress": "{{taken}}/30 Dschuz vergeben, {{done}} abgeschlossen",
+    "hatimJoin": "Beitreten",
+    "hatimStart": "Hatim starten",
+    "manage": "Verwaltung",
+    "invites": "Einladungscodes",
+    "pending": "Ausstehende Mitglieder",
+    "learners": "Meine Schüler",
+    "learnersHint": "Es werden nur Mitglieder gezeigt, die ihren Fortschritt teilen.",
+    "noLearners": "Noch teilt kein Schüler seinen Fortschritt",
+    "lessons": "{{count}} Lektionen",
+    "lastStudied": "Zuletzt gelernt: {{date}}",
+    "settings": "Einstellungen",
+    "shareLearn": "Meinen Fortschritt in Koran lernen mit meinem Lehrer teilen",
+    "shareLearnSub": "Dein Lehrer sieht, wie viele Lektionen du abgeschlossen hast und wann du zuletzt gelernt hast.",
+    "setLocation": "Gebetszeiten auf den Standort des Vereins einstellen",
+    "setLocationConfirm": "Gebetszeiten für {{place}} einstellen?",
+    "locationSet": "Standort aktualisiert",
+    "locationNotFound": "Der Standort des Vereins wurde in der Liste nicht gefunden",
+    "leave": "Verein verlassen",
+    "leaveConfirm": "Möchtest du {{name}} verlassen?",
+    "invite": {
+      "member": "Mitgliedscode",
+      "teacher": "Lehrercode",
+      "empty": "Noch keine Einladungscodes",
+      "uses": "{{used}} / {{max}} Verwendungen",
+      "usesOpen": "{{used}} Verwendungen",
+      "expires": "Gültig bis {{date}}",
+      "revoked": "Widerrufen",
+      "revoke": "Code widerrufen",
+      "revokeConfirm": "Mit diesem Code kann niemand mehr beitreten.",
+      "share": "Teilen",
+      "showQR": "QR anzeigen",
+      "text": "Tritt {{name}} bei Salah bei: {{link}}\nCode: {{code}}"
+    },
+    "copy": "Code kopieren",
+    "copied": "Code kopiert",
+    "qr": {
+      "title": "QR-Code zur Einladung",
+      "hint": "Wer beitreten möchte, kann dies im Bildschirm Mein Verein mit QR scannen einlesen."
+    },
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "rejectConfirm": "Anfrage von {{name}} ablehnen?",
+    "noPending": "Keine ausstehenden Anfragen"
   }
 }

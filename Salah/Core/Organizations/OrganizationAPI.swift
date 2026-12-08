@@ -1,0 +1,264 @@
+import Foundation
+
+/// Dernekler: üyelikler, dernek sayfası, davet ve yönetim uçları (`/organizations`). Yalnız çevrimiçi, kaynak sunucu.
+/// Sözleşme: DERNEK-PLAN.md.
+enum OrgModels {
+  struct Summary: Codable, Identifiable, Hashable {
+    var id: String
+    var slug: String
+    var name: String
+    var logoUrl: String?
+    var color: String
+    var city: String?
+    var district: String?
+    var joinMode: String
+  }
+  struct Membership: Codable, Identifiable, Hashable {
+    var org: Summary
+    var role: String
+    var status: String
+    var isShowcase: Bool
+    var shareLearn: Bool
+    var joinedAt: String?
+    var id: String { org.id }
+    var isActive: Bool { status == "active" }
+  }
+  struct Announcement: Codable, Identifiable, Hashable {
+    var id: String
+    var title: String
+    var body: String
+    var startsAt: String?
+    var endsAt: String?
+  }
+  struct Event: Codable, Identifiable, Hashable {
+    var id: String
+    var title: String
+    var description: String?
+    var startsAt: String
+    var place: String?
+    var kind: String
+  }
+  struct Hatim: Codable, Identifiable, Hashable {
+    var id: String
+    var inviteCode: String
+    var takenJuz: Int
+    var completedJuz: Int
+  }
+  struct Stats: Codable, Hashable {
+    var members: Int
+    var todayPrayers: Int
+    var weekPrayers: Int
+  }
+  struct Page: Codable, Hashable {
+    var membership: Membership
+    var announcements: [Announcement]
+    var events: [Event]
+    var hatims: [Hatim]
+    var stats: Stats
+    var pendingCount: Int?
+  }
+  struct Preview: Codable, Hashable {
+    var org: Summary
+    var inviteValid: Bool
+  }
+  struct Member: Codable, Identifiable, Hashable {
+    var userId: String
+    var name: String?
+    var role: String
+    var status: String
+    var joinedAt: String?
+    var shareLearn: Bool?
+    var id: String { userId }
+  }
+  struct Invite: Codable, Identifiable, Hashable {
+    var code: String
+    var role: String
+    var expiresAt: String?
+    var maxUses: Int?
+    var usedCount: Int
+    var revoked: Bool
+    var id: String { code }
+  }
+  struct Learner: Codable, Identifiable, Hashable {
+    var userId: String
+    var name: String?
+    var completedLessons: Int
+    var lastStudiedAt: String?
+    var id: String { userId }
+  }
+}
+
+@MainActor
+enum OrganizationAPI {
+  private struct Envelope<T: Decodable>: Decodable { let data: T? }
+  struct Empty: Error {}
+
+  /// Ekran ve giriş noktaları yalnız bu doğruysa görünür (uzak ayar modülü `organizations`).
+  static var available: Bool {
+    AppControlStore.shared.supports("organizations") && AppControlStore.shared.isOn("organizations")
+  }
+
+  private static func value<T: Decodable>(_ path: String, as type: T.Type = T.self) async throws -> T {
+    guard let data = try await APIClient.shared.get(path, as: Envelope<T>.self).data else { throw Empty() }
+    return data
+  }
+
+  private static func value<T: Decodable>(_ method: String, _ path: String, body: JSONValue? = nil, as type: T.Type = T.self) async throws -> T {
+    let raw = try await APIClient.shared.send(method, path, body: body)
+    guard let data = try JSONDecoder().decode(Envelope<T>.self, from: raw).data else { throw Empty() }
+    return data
+  }
+
+  static func list() async throws -> [OrgModels.Membership] {
+    try await value("/organizations")
+  }
+
+  static func preview(code: String?, slug: String?) async throws -> OrgModels.Preview {
+    var query = ""
+    if let code, !code.isEmpty { query = "code=\(code)" } else if let slug { query = "slug=\(slug)" }
+    return try await value("/organizations/preview?\(query)")
+  }
+
+  static func join(code: String) async throws -> OrgModels.Membership {
+    try await value("POST", "/organizations/join", body: ["code": .string(code)])
+  }
+
+  static func page(_ id: String) async throws -> OrgModels.Page {
+    try await value("/organizations/\(id)")
+  }
+
+  static func makeShowcase(_ id: String) async throws -> [OrgModels.Membership] {
+    try await value("POST", "/organizations/\(id)/showcase")
+  }
+
+  static func setShareLearn(_ id: String, _ on: Bool) async throws -> OrgModels.Membership {
+    try await value("PATCH", "/organizations/\(id)/me", body: ["shareLearn": .bool(on)])
+  }
+
+  static func leave(_ id: String) async throws {
+    try await APIClient.shared.send("DELETE", "/organizations/\(id)/members/me")
+  }
+
+  // MARK: Yönetim
+
+  static func members(_ id: String, status: String) async throws -> [OrgModels.Member] {
+    try await value("/organizations/\(id)/members?status=\(status)")
+  }
+
+  static func approve(_ id: String, userId: String) async throws {
+    try await APIClient.shared.send("POST", "/organizations/\(id)/members/\(userId)/approve")
+  }
+
+  static func removeMember(_ id: String, userId: String) async throws {
+    try await APIClient.shared.send("DELETE", "/organizations/\(id)/members/\(userId)")
+  }
+
+  static func invites(_ id: String) async throws -> [OrgModels.Invite] {
+    try await value("/organizations/\(id)/invites")
+  }
+
+  static func createInvite(_ id: String, role: String, expiresInDays: Int) async throws -> OrgModels.Invite {
+    try await value("POST", "/organizations/\(id)/invites", body: ["role": .string(role), "expiresInDays": .number(Double(expiresInDays))])
+  }
+
+  static func revokeInvite(_ id: String, code: String) async throws {
+    try await APIClient.shared.send("DELETE", "/organizations/\(id)/invites/\(code)")
+  }
+
+  static func createHatim(_ id: String) async throws -> OrgModels.Hatim {
+    try await value("POST", "/organizations/\(id)/hatims")
+  }
+
+  static func learners(_ id: String) async throws -> [OrgModels.Learner] {
+    try await value("/organizations/\(id)/learners")
+  }
+
+  /// Sunucu hata kodu → kullanıcı metni.
+  static func errorText(_ error: Error) -> String {
+    var body = ""
+    if case .http(_, let data)? = error as? APIError { body = String(decoding: data, as: UTF8.self) }
+    let known = ["invalid_code": "invalidCode", "org_suspended": "suspended", "already_member": "alreadyMember", "too_many_orgs": "tooMany",
+      "not_found": "notFound", "forbidden": "forbidden", "owner_cannot_leave": "ownerCannotLeave"]
+    for (code, key) in known where body.contains(code) { return t("orgs.error.\(key)") }
+    return t("orgs.error.failed")
+  }
+}
+
+/// Saf mantık: rol yetkisi, renk seçimi, bağlantı ayrıştırma, konum eşleme.
+enum OrgLogic {
+  static let codeAlphabet = Set("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+  static let linkHosts = ["salah-app.com", "www.salah-app.com"]
+
+  /// Davet kodları, bekleyen üyeler (owner ve admin).
+  static func canManage(_ role: String) -> Bool { role == "owner" || role == "admin" }
+  /// Dernek hatmi başlatma (owner, admin, hoca).
+  static func canCreateHatim(_ role: String) -> Bool { role == "teacher" || canManage(role) }
+  /// Öğrencilerim listesi (hoca, owner, admin).
+  static func canSeeLearners(_ role: String) -> Bool { role == "teacher" || canManage(role) }
+  /// Owner dernekten ayrılamaz.
+  static func canLeave(_ role: String) -> Bool { role != "owner" }
+
+  /// Derneğin rengi yalnız dört hazır renkten biri olabilir.
+  static func color(_ raw: String) -> AppColor? {
+    AppColor(rawValue: raw).flatMap { AppColor.presets.contains($0) ? $0 : nil }
+  }
+
+  /// Ramazan kuralı önce; sonra (dernek görünümü açıksa) vitrin derneğin rengi; yoksa kullanıcının seçimi.
+  static func effectiveColor(choice: AppColor, showcase: AppColor?, viewOn: Bool, ramadan: AppColor?) -> AppColor {
+    ramadan ?? (viewOn ? showcase : nil) ?? choice
+  }
+
+  /// Vitrin: işaretli aktif üyelik; işaret yoksa ilk aktif üyelik.
+  static func showcase(_ list: [OrgModels.Membership]) -> OrgModels.Membership? {
+    list.first { $0.isActive && $0.isShowcase } ?? list.first { $0.isActive }
+  }
+
+  struct Link: Equatable {
+    var slug: String?
+    var code: String?
+  }
+
+  /// 8 karakterli geçerli kod (büyük harf), değilse nil.
+  static func normalizedCode(_ text: String) -> String? {
+    let clean = String(text.uppercased().filter { $0.isLetter || $0.isNumber })
+    return clean.count == 8 && clean.allSatisfy { codeAlphabet.contains($0) } ? clean : nil
+  }
+
+  static func inviteLink(slug: String, code: String) -> String {
+    "https://salah-app.com/d/\(slug)?c=\(code)"
+  }
+
+  /// `https://salah-app.com/d/<slug>?c=<KOD>` bağlantısı ya da yalın kod (QR içeriği).
+  static func parse(_ text: String) -> Link? {
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    if let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" {
+      return parse(url: url)
+    }
+    return normalizedCode(trimmed).map { Link(slug: nil, code: $0) }
+  }
+
+  static func parse(url: URL) -> Link? {
+    guard url.scheme?.lowercased() == "https", let host = url.host?.lowercased(), linkHosts.contains(host) else { return nil }
+    let parts = url.pathComponents.filter { $0 != "/" }
+    guard parts.count >= 2, parts[0].lowercased() == "d" else { return nil }
+    let slug = parts[1].lowercased()
+    guard slug.count >= 3, slug.count <= 40, slug.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
+    let code = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "c" }?.value.flatMap(normalizedCode)
+    return Link(slug: slug, code: code)
+  }
+
+  /// Derneğin il ve ilçesinin vakit konumundaki karşılığı. İlçe bulunamazsa ilin merkezi.
+  @MainActor
+  static func location(city: String?, district: String?) -> (stateId: String, districtId: String)? {
+    guard let city, !city.trimmingCharacters(in: .whitespaces).isEmpty, let state = Locations.state(matching: city) else { return nil }
+    let list = Locations.districts(ofState: state._id)
+    if let district, !district.isEmpty {
+      let key = Locations.foldKey(district)
+      if let match = list.first(where: { Locations.foldKey($0.name) == key }) { return (state._id, match._id) }
+    }
+    return Locations.defaultDistrict(ofState: state._id).map { (state._id, $0._id) }
+  }
+
+  /// ISO tarih metni → Date.
+  static func date(_ text: String?) -> Date? { text.flatMap(AppControlLogic.date) }
+}

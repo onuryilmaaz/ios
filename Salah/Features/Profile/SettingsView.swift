@@ -56,6 +56,17 @@ struct SettingsView: View {
             }
           }
 
+          if OrganizationStore.shared.enabled {
+            group {
+              row(
+                "business-outline", t("orgs.title"),
+                sub: OrganizationStore.shared.showcase?.org.name ?? t("orgs.settingsSub"), chevron: true, last: true
+              ) {
+                HomeNavigation.shared.path.append(.organizations)
+              }
+            }
+          }
+
           AppColorPicker().id("appColor")
 
           AppIconPicker().id("appIcon")

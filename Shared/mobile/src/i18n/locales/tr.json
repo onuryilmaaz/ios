@@ -2582,5 +2582,113 @@
       "groupLook": "Görünüm ve ses",
       "groupAbout": "Hakkında"
     }
+  },
+  "orgs": {
+    "title": "Derneğim",
+    "settingsSub": "Üyelikler ve görünüm",
+    "signIn": "Derneğine katılmak için giriş yap.",
+    "intro": "Derneğinin verdiği kodla, QR okutarak ya da bağlantıyla katıl. Dernek duyurularını ve etkinliklerini burada görürsün.",
+    "joinWithCode": "Dernek koduyla katıl",
+    "scan": {
+      "title": "QR okut",
+      "hint": "Kamerayı dernek QR koduna doğrult.",
+      "unreadable": "Bu QR kodu bir dernek daveti değil",
+      "denied": "QR kodu okutmak için kamera izni gerekir. İzni Ayarlar'dan verebilirsin."
+    },
+    "pendingStatus": "Onay bekliyor",
+    "pendingHint": "Yönetici isteğini henüz onaylamadı.",
+    "showcase": "Ana sayfada gösteriliyor",
+    "makeShowcase": "Ana sayfada göster",
+    "view": {
+      "title": "Dernek görünümü",
+      "sub": "Uygulama rengi ana sayfadaki derneğin rengine geçer. Kendi seçimin silinmez."
+    },
+    "privacy": "Dernek adını ve katılma tarihini görür; namaz kayıtlarını görmez.",
+    "joinTitle": "Derneğe katıl",
+    "codeHint": "Derneğinin verdiği 8 karakterli kodu gir.",
+    "code": "Dernek kodu",
+    "preview": "Önizle",
+    "join": "Katıl",
+    "joined": "Derneğe katıldın",
+    "joinedPending": "İsteğin gönderildi. Yönetici onaylayınca üye olursun.",
+    "approvalNote": "Bu dernek yeni üyeleri onayla kabul eder.",
+    "error": {
+      "invalidCode": "Kod geçersiz ya da süresi dolmuş",
+      "suspended": "Bu dernek şu an etkin değil",
+      "alreadyMember": "Zaten bu derneğin üyesisin",
+      "tooMany": "En çok 5 derneğe üye olabilirsin",
+      "notFound": "Dernek bulunamadı",
+      "forbidden": "Bunun için yetkin yok",
+      "ownerCannotLeave": "Kurucu dernekten ayrılamaz",
+      "failed": "Bir sorun oluştu. Tekrar dene."
+    },
+    "logo": "Dernek logosu",
+    "role": {
+      "owner": "Kurucu",
+      "admin": "Yönetici",
+      "teacher": "Hoca",
+      "member": "Üye"
+    },
+    "stats": {
+      "members": "Üye",
+      "today": "Bugün kılınan",
+      "week": "Bu hafta kılınan"
+    },
+    "announcements": "Duyurular",
+    "noAnnouncements": "Duyuru yok",
+    "events": "Etkinlikler",
+    "noEvents": "Yaklaşan etkinlik yok",
+    "eventKind": {
+      "sohbet": "Sohbet",
+      "ders": "Ders",
+      "iftar": "İftar",
+      "other": "Etkinlik"
+    },
+    "hatims": "Hatimler",
+    "hatim": "Grup hatmi",
+    "hatimProgress": "{{taken}}/30 cüz alındı, {{done}} tamamlandı",
+    "hatimJoin": "Katıl",
+    "hatimStart": "Hatim başlat",
+    "manage": "Yönetim",
+    "invites": "Davet kodları",
+    "pending": "Bekleyen üyeler",
+    "learners": "Öğrencilerim",
+    "learnersHint": "Yalnız ilerlemesini paylaşmayı seçen üyeler listelenir.",
+    "noLearners": "İlerlemesini paylaşan öğrenci yok",
+    "lessons": "{{count}} ders",
+    "lastStudied": "Son çalışma: {{date}}",
+    "settings": "Ayarlar",
+    "shareLearn": "Kur'an Öğren ilerlememi hocamla paylaş",
+    "shareLearnSub": "Hocan tamamladığın ders sayısını ve son çalışma tarihini görür.",
+    "setLocation": "Vakitleri dernek konumuna göre ayarla",
+    "setLocationConfirm": "Namaz vakitleri {{place}} konumuna göre ayarlansın mı?",
+    "locationSet": "Konum güncellendi",
+    "locationNotFound": "Derneğin konumu listede bulunamadı",
+    "leave": "Dernekten ayrıl",
+    "leaveConfirm": "{{name}} derneğinden ayrılmak istiyor musun?",
+    "invite": {
+      "member": "Üye kodu",
+      "teacher": "Hoca kodu",
+      "empty": "Henüz davet kodu yok",
+      "uses": "{{used}} / {{max}} kullanım",
+      "usesOpen": "{{used}} kullanım",
+      "expires": "Son geçerlilik: {{date}}",
+      "revoked": "İptal edildi",
+      "revoke": "Kodu iptal et",
+      "revokeConfirm": "Bu kodla artık kimse katılamaz.",
+      "share": "Paylaş",
+      "showQR": "QR göster",
+      "text": "{{name}} derneğine Salah ile katıl: {{link}}\nKod: {{code}}"
+    },
+    "copy": "Kodu kopyala",
+    "copied": "Kod kopyalandı",
+    "qr": {
+      "title": "Davet QR kodu",
+      "hint": "Katılacak kişi bunu Derneğim ekranındaki QR okut ile okutabilir."
+    },
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "rejectConfirm": "{{name}} isteği reddedilsin mi?",
+    "noPending": "Bekleyen istek yok"
   }
 }

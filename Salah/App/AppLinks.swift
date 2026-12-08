@@ -4,6 +4,7 @@ import Foundation
 ///   home | prayer → Ana sayfa, qibla, alarms, hutbe → ana sayfa yığını,
 ///   zikirler[/sabah|/aksam] → sabah ve akşam zikirleri, gunun-okumasi → Günün okuması,
 ///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n>[/<ayet>] → Kur'an'da sure, ogren[/<bölüm>] → Kur'an Öğren.
+///   https://salah-app.com/d/<slug>?c=<KOD> → dernek katılma önizlemesi.
 ///   paywall: premium kapalıyken erişim zaten açık, yok sayılır.
 @Observable
 final class AppLinks {
@@ -28,6 +29,11 @@ final class AppLinks {
   }
 
   static func target(for url: URL) -> Target? {
+    // Evrensel bağlantı `https://salah-app.com/d/<slug>?c=<KOD>`: Derneğim ekranında katılma önizlemesi.
+    if let link = OrgLogic.parse(url: url) {
+      MainActor.assumeIsolated { OrganizationStore.shared.pendingLink = link }
+      return .home(.organizations)
+    }
     guard let scheme = url.scheme?.lowercased(), ["salah", "com.onur6541.salah"].contains(scheme) else { return nil }
     let parts = ([url.host ?? ""] + url.pathComponents.filter { $0 != "/" }).filter { !$0.isEmpty }
     switch parts.first?.lowercased() {

@@ -137,6 +137,9 @@ targets:
           - $(AppIdentifierPrefix)com.onur6541.salah.shared
         com.apple.developer.applesignin:
           - Default
+        # Dernek davet bağlantısı: https://salah-app.com/d/<slug>?c=<KOD>
+        com.apple.developer.associated-domains:
+          - applinks:salah-app.com
     info:
       path: Salah/Info.plist
       properties:
@@ -173,7 +176,7 @@ targets:
         UIStatusBarStyle: UIStatusBarStyleLightContent
         NSAlarmKitUsageDescription: Namaz, teheccüd ve sahur alarmlarınızı sessiz modda da çalabilmek için alarm izni gerekir.
         NSLocationWhenInUseUsageDescription: Namaz vakitlerini ve kıble yönünü gösterebilmek için konumunuz kullanılır.
-        NSCameraUsageDescription: Kıble yönünü kamera görüntüsü üzerinde gösterebilmek için kamera kullanılır.
+        NSCameraUsageDescription: Kıble yönünü kamera görüntüsü üzerinde gösterebilmek için kamera kullanılır. Dernek QR kodunu okutmak için de kullanılır.
         NSMicrophoneUsageDescription: Okuyuşunu kaydedip kendin dinleyebilmen için mikrofon kullanılır. Kayıt cihazından çıkmaz.
         NSPhotoLibraryAddUsageDescription: Duvar kağıdı ve kartları fotoğraflarınıza kaydedebilmek için fotoğraf arşivine ekleme izni gerekir.
         # remote-notification: sunucunun gece gönderdiği sessiz "planı yenile" bildirimi.

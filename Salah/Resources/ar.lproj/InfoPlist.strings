@@ -1,6 +1,6 @@
 /* أوصاف الأذونات (مطابقة لـ RN mobile/ios/Salah/Supporting). */
 "NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك لعرض مواقيت الصلاة واتجاه القبلة.";
 "NSAlarmKitUsageDescription" = "يلزم إذن المنبّهات لكي تعمل منبّهات الصلاة والتهجد والسحور حتى في الوضع الصامت.";
-"NSCameraUsageDescription" = "تُستخدم الكاميرا لعرض اتجاه القبلة فوق صورة الكاميرا.";
+"NSCameraUsageDescription" = "تُستخدم الكاميرا لعرض اتجاه القبلة فوق صورة الكاميرا. وتُستخدم أيضاً لمسح رمز QR الخاص بالجمعية.";
 "NSPhotoLibraryAddUsageDescription" = "يلزم إذن الإضافة إلى مكتبة الصور لحفظ الخلفيات والبطاقات في الصور.";
 "NSMicrophoneUsageDescription" = "يُستخدم الميكروفون لتسجيل قراءتك والاستماع إليها. لا يغادر التسجيل جهازك أبداً.";

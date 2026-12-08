@@ -2746,5 +2746,113 @@
       "groupLook": "Tampilan dan suara",
       "groupAbout": "Tentang"
     }
+  },
+  "orgs": {
+    "title": "Organisasi saya",
+    "settingsSub": "Keanggotaan dan tampilan",
+    "signIn": "Masuk untuk bergabung dengan organisasimu.",
+    "intro": "Bergabunglah dengan kode dari organisasimu, pindai QR, atau lewat tautan. Pengumuman dan acaranya tampil di sini.",
+    "joinWithCode": "Gabung dengan kode",
+    "scan": {
+      "title": "Pindai QR",
+      "hint": "Arahkan kamera ke kode QR organisasi.",
+      "unreadable": "Kode QR ini bukan undangan organisasi",
+      "denied": "Akses kamera diperlukan untuk memindai kode QR. Kamu bisa mengizinkannya di Pengaturan."
+    },
+    "pendingStatus": "Menunggu persetujuan",
+    "pendingHint": "Admin belum menyetujui permintaanmu.",
+    "showcase": "Ditampilkan di beranda",
+    "makeShowcase": "Tampilkan di beranda",
+    "view": {
+      "title": "Tampilan organisasi",
+      "sub": "Warna aplikasi mengikuti organisasi di beranda. Pilihanmu tetap tersimpan."
+    },
+    "privacy": "Organisasi melihat namamu dan tanggal bergabung, bukan catatan salatmu.",
+    "joinTitle": "Bergabung dengan organisasi",
+    "codeHint": "Masukkan kode 8 karakter dari organisasimu.",
+    "code": "Kode organisasi",
+    "preview": "Pratinjau",
+    "join": "Gabung",
+    "joined": "Kamu telah bergabung",
+    "joinedPending": "Permintaan terkirim. Kamu menjadi anggota setelah admin menyetujui.",
+    "approvalNote": "Organisasi ini menyetujui anggota baru.",
+    "error": {
+      "invalidCode": "Kode tidak valid atau kedaluwarsa",
+      "suspended": "Organisasi ini sedang tidak aktif",
+      "alreadyMember": "Kamu sudah menjadi anggota",
+      "tooMany": "Kamu bisa bergabung dengan maksimal 5 organisasi",
+      "notFound": "Organisasi tidak ditemukan",
+      "forbidden": "Kamu tidak memiliki izin untuk ini",
+      "ownerCannotLeave": "Pendiri tidak dapat keluar dari organisasi",
+      "failed": "Terjadi kesalahan. Coba lagi."
+    },
+    "logo": "Logo organisasi",
+    "role": {
+      "owner": "Pendiri",
+      "admin": "Admin",
+      "teacher": "Pengajar",
+      "member": "Anggota"
+    },
+    "stats": {
+      "members": "Anggota",
+      "today": "Salat hari ini",
+      "week": "Salat pekan ini"
+    },
+    "announcements": "Pengumuman",
+    "noAnnouncements": "Tidak ada pengumuman",
+    "events": "Acara",
+    "noEvents": "Tidak ada acara mendatang",
+    "eventKind": {
+      "sohbet": "Obrolan",
+      "ders": "Pelajaran",
+      "iftar": "Buka puasa",
+      "other": "Acara"
+    },
+    "hatims": "Khatam",
+    "hatim": "Khatam bersama",
+    "hatimProgress": "{{taken}}/30 juz diambil, {{done}} selesai",
+    "hatimJoin": "Gabung",
+    "hatimStart": "Mulai khatam",
+    "manage": "Pengelolaan",
+    "invites": "Kode undangan",
+    "pending": "Anggota menunggu",
+    "learners": "Murid saya",
+    "learnersHint": "Hanya anggota yang memilih membagikan kemajuannya yang ditampilkan.",
+    "noLearners": "Belum ada murid yang membagikan kemajuan",
+    "lessons": "{{count}} pelajaran",
+    "lastStudied": "Terakhir belajar: {{date}}",
+    "settings": "Pengaturan",
+    "shareLearn": "Bagikan kemajuan Belajar Al-Qur'an ke pengajar",
+    "shareLearnSub": "Pengajar melihat jumlah pelajaran yang kamu selesaikan dan kapan terakhir belajar.",
+    "setLocation": "Atur waktu salat sesuai lokasi organisasi",
+    "setLocationConfirm": "Atur waktu salat untuk {{place}}?",
+    "locationSet": "Lokasi diperbarui",
+    "locationNotFound": "Lokasi organisasi tidak ditemukan dalam daftar",
+    "leave": "Keluar dari organisasi",
+    "leaveConfirm": "Ingin keluar dari {{name}}?",
+    "invite": {
+      "member": "Kode anggota",
+      "teacher": "Kode pengajar",
+      "empty": "Belum ada kode undangan",
+      "uses": "{{used}} / {{max}} penggunaan",
+      "usesOpen": "{{used}} penggunaan",
+      "expires": "Berlaku hingga {{date}}",
+      "revoked": "Dicabut",
+      "revoke": "Cabut kode",
+      "revokeConfirm": "Tidak ada lagi yang dapat bergabung dengan kode ini.",
+      "share": "Bagikan",
+      "showQR": "Tampilkan QR",
+      "text": "Bergabung dengan {{name}} di Salah: {{link}}\nKode: {{code}}"
+    },
+    "copy": "Salin kode",
+    "copied": "Kode disalin",
+    "qr": {
+      "title": "Kode QR undangan",
+      "hint": "Yang ingin bergabung dapat memindainya dengan Pindai QR di layar Organisasi saya."
+    },
+    "approve": "Setujui",
+    "reject": "Tolak",
+    "rejectConfirm": "Tolak permintaan dari {{name}}?",
+    "noPending": "Tidak ada permintaan menunggu"
   }
 }

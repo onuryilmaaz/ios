@@ -45,6 +45,11 @@ enum HomeRoute: Hashable {
   case circles
   case circle(String)
   case yearSummary
+  case organizations
+  case organization(String)
+  case organizationInvites(OrgModels.Summary)
+  case organizationPending(OrgModels.Summary)
+  case organizationLearners(OrgModels.Summary)
   #if PRAYER_LOCK
   case prayerLock
   #endif
@@ -66,6 +71,7 @@ enum HomeRoute: Hashable {
     case .dhikr: "dhikr"
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
+    case .organizations, .organization, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
     case .topics, .topic, .topicsSaved: "topics"
@@ -82,6 +88,7 @@ enum HomeRoute: Hashable {
   var destination: some View {
     if let module, !AppControlStore.shared.isOn(module) || (self == .kaza && !AppControlStore.shared.supports("kaza"))
       || (module == "streak_circles" && !AppControlStore.shared.supports("streakCircles"))
+      || (module == "organizations" && !OrganizationAPI.available)
       || (self == .yearSummary && !YearSummaryStore.available) {
       ModuleClosedView().readableScreen()
     } else if fullBleed {
@@ -144,6 +151,11 @@ enum HomeRoute: Hashable {
     case .circles: StreakCirclesView()
     case .circle(let id): StreakCircleView(id: id)
     case .yearSummary: YearSummaryView()
+    case .organizations: OrganizationsView()
+    case .organization(let id): OrganizationView(id: id)
+    case .organizationInvites(let org): OrgInvitesView(org: org)
+    case .organizationPending(let org): OrgPendingView(org: org)
+    case .organizationLearners(let org): OrgLearnersView(org: org)
     #if PRAYER_LOCK
     case .prayerLock: PrayerLockView()
     #endif

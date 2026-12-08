@@ -40,7 +40,6 @@ final class AppColorStore {
   func set(_ value: AppColor) {
     choice = value
     LocalStore.set(value.rawValue, for: Self.key)
-    WidgetBridge.setAppColor(value.rawValue)
     refresh()
     WatchBridge.shared.push()
   }
@@ -53,7 +52,6 @@ final class AppColorStore {
     WidgetBridge.setCustomColor(customHex)
     choice = .custom
     LocalStore.set(AppColor.custom.rawValue, for: Self.key)
-    WidgetBridge.setAppColor(AppColor.custom.rawValue)
     // Seçim zaten özelse `current` değişmez: palet elle yenilenir.
     if current == .custom { palette = AppPalette(.custom) }
     refresh()
@@ -63,7 +61,6 @@ final class AppColorStore {
   /// Açılışta bir kez: dakikada bir Ramazan tonunu yeniden hesaplar.
   func start() {
     WidgetBridge.setCustomColor(customHex)
-    WidgetBridge.setAppColor(choice.rawValue)
     WidgetBridge.setAppIcon(UIApplication.shared.alternateIconName)
     refresh()
     guard timer == nil else { return }
@@ -73,7 +70,10 @@ final class AppColorStore {
   }
 
   func refresh(now: Date = Date()) {
-    let next = debugColor ?? ramadanColor(now: now) ?? choice
+    // Widget'lar Ramazan tonunu kendileri hesaplar; Dernek görünümü açıksa tabanı vitrin derneğin rengidir.
+    let base = OrganizationStore.shared.baseColor(choice: choice)
+    WidgetBridge.setAppColor(base.rawValue)
+    let next = debugColor ?? ramadanColor(now: now) ?? base
     guard next != current else { return }
     current = next
     palette = AppPalette(next)
