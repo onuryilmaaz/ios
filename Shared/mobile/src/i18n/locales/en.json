@@ -2597,11 +2597,9 @@
     },
     "pendingStatus": "Awaiting approval",
     "pendingHint": "The administrator has not approved your request yet.",
-    "showcase": "Shown on home screen",
-    "makeShowcase": "Show on home screen",
     "view": {
       "title": "Association appearance",
-      "sub": "The app color follows the association shown on your home screen. Your own choice is kept."
+      "sub": "The app color follows your association's color. Your own choice is kept."
     },
     "privacy": "The association sees your name and join date. It does not see your prayer records.",
     "joinTitle": "Join an association",
@@ -2616,13 +2614,14 @@
       "invalidCode": "Invalid or expired code",
       "suspended": "This association is currently inactive",
       "alreadyMember": "You are already a member",
-      "tooMany": "You can join at most 5 associations",
+      "alreadyInOrg": "You can be a member of only one association. Leave your current one first.",
       "notFound": "Association not found",
       "forbidden": "You do not have permission for this",
       "ownerCannotLeave": "The founder cannot leave the association",
       "failed": "Something went wrong. Try again."
     },
     "logo": "Association logo",
+    "open": "{{name}}, association page",
     "role": {
       "owner": "Founder",
       "admin": "Administrator",

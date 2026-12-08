@@ -6,11 +6,13 @@ import UIKit
 /// bu görünüm bellek önbelleğinden anında gösterir, yoksa birkaç kez yeniden dener.
 struct RemoteImage<Placeholder: View>: View {
   let url: URL?
+  var fit = false
   @ViewBuilder var placeholder: Placeholder
   @State private var image: UIImage?
 
-  init(url: URL?, @ViewBuilder placeholder: () -> Placeholder) {
+  init(url: URL?, fit: Bool = false, @ViewBuilder placeholder: () -> Placeholder) {
     self.url = url
+    self.fit = fit
     self.placeholder = placeholder()
     _image = State(initialValue: url.flatMap { RemoteImageCache.shared.object(forKey: $0 as NSURL) })
   }
@@ -18,7 +20,11 @@ struct RemoteImage<Placeholder: View>: View {
   var body: some View {
     Group {
       if let image {
-        Image(uiImage: image).resizable().scaledToFill()
+        if fit {
+          Image(uiImage: image).resizable().scaledToFit()
+        } else {
+          Image(uiImage: image).resizable().scaledToFill()
+        }
       } else {
         placeholder
       }

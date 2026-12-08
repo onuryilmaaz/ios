@@ -5,20 +5,57 @@ struct HomeHeader: View {
   @Environment(\.tokens) private var tokens
   var color: Color?
   var onQibla: () -> Void = {}
+  var onOrg: (String) -> Void = { _ in }
   var onProfile: () -> Void = {}
 
-  var body: some View {
-    HStack {
-      Button(action: onQibla) {
-        Ionicon("compass-outline", size: 21, color: .white.opacity(0.9))
-          .frame(width: 35, height: 35)
-          .background(.white.opacity(0.1), in: .circle)
-      }
-      .buttonStyle(PressableStyle())
-      .accessibilityLabel(t("common.qibla"))
-      .tourAnchor("home.qibla")
+  /// SALAH yazısının yarım genişliği (26,25 pt Bungee + aralık, yaklaşık) ve yazıyla banner arasındaki en az boşluk.
+  private static let titleHalf: CGFloat = 64
+  private static let gap: CGFloat = 6
 
-      Spacer()
+  var body: some View {
+    GeometryReader { proxy in
+      content(width: proxy.size.width)
+    }
+    .padding(.horizontal, 16)
+    .frame(height: 56)
+    .readableColumn()
+    .background(color ?? tokens.hero)
+  }
+
+  /// Banner kapsülünün en çok genişliği: ortadaki SALAH yazısına ve profil düğmesine çarpmayacak kadar, en çok 96.
+  static func bannerMaxWidth(headerWidth: CGFloat) -> CGFloat {
+    let free = headerWidth / 2 - titleHalf - gap - 35 - 10
+    return max(48, min(96, free))
+  }
+
+  private func content(width: CGFloat) -> some View {
+    ZStack {
+      HStack {
+        Button(action: onQibla) {
+          Ionicon("compass-outline", size: 21, color: .white.opacity(0.9))
+            .frame(width: 35, height: 35)
+            .background(.white.opacity(0.1), in: .circle)
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel(t("common.qibla"))
+        .tourAnchor("home.qibla")
+
+        Spacer()
+
+        HStack(spacing: 10) {
+          orgLogo(maxBannerWidth: Self.bannerMaxWidth(headerWidth: width))
+          Button(action: onProfile) {
+            ProfileAvatar()
+              .frame(width: 35, height: 35)
+              .background(.white.opacity(0.1), in: .circle)
+              .clipShape(.circle)
+              .overlay(Circle().stroke(.white.opacity(0.25), lineWidth: 1))
+          }
+          .buttonStyle(PressableStyle())
+          .accessibilityLabel(t("common.profile"))
+          .tourAnchor("home.profile")
+        }
+      }
 
       // Logo değişmez: Bungee, amber-500, hafif altın parıltı.
       Text(verbatim: "SALAH")
@@ -28,24 +65,27 @@ struct HomeHeader: View {
         .foregroundStyle(Amber.s500)
         .shadow(color: Color(red: 246 / 255, green: 195 / 255, blue: 88 / 255, opacity: 0.4), radius: 4)
         .environment(\.layoutDirection, .leftToRight)
+    }
+    .frame(height: 56)
+  }
 
-      Spacer()
-
-      Button(action: onProfile) {
-        ProfileAvatar()
-          .frame(width: 35, height: 35)
-          .background(.white.opacity(0.1), in: .circle)
-          .clipShape(.circle)
-          .overlay(Circle().stroke(.white.opacity(0.25), lineWidth: 1))
+  /// Aktif dernek üyeliğinde banner (varsa) ya da küçük yuvarlak logo; üyelik yoksa, bekliyorsa ya da modül kapalıysa hiçbir şey çizilmez.
+  @ViewBuilder
+  private func orgLogo(maxBannerWidth: CGFloat) -> some View {
+    if let membership = OrganizationStore.shared.active {
+      Button {
+        Haptics.impact(.light)
+        onOrg(membership.id)
+      } label: {
+        if let banner = OrgBannerShared.bannerURL(membership.org) {
+          OrgBanner(url: banner, height: 32, maxWidth: maxBannerWidth)
+        } else {
+          OrgLogo(org: membership.org, size: 32, onDark: true)
+        }
       }
       .buttonStyle(PressableStyle())
-      .accessibilityLabel(t("common.profile"))
-      .tourAnchor("home.profile")
+      .accessibilityLabel(t("orgs.open", ["name": membership.org.name]))
     }
-    .padding(.horizontal, 16)
-    .frame(height: 56)
-    .readableColumn()
-    .background(color ?? tokens.hero)
   }
 }
 

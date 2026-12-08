@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "Wartet auf Freigabe",
     "pendingHint": "Der Administrator hat deine Anfrage noch nicht freigegeben.",
-    "showcase": "Wird auf dem Startbildschirm gezeigt",
-    "makeShowcase": "Auf dem Startbildschirm zeigen",
     "view": {
       "title": "Vereinsdarstellung",
-      "sub": "Die App-Farbe folgt dem Verein auf deinem Startbildschirm. Deine eigene Wahl bleibt erhalten."
+      "sub": "Die App-Farbe folgt der Farbe deines Vereins. Deine eigene Wahl bleibt erhalten."
     },
     "privacy": "Der Verein sieht deinen Namen und das Beitrittsdatum, nicht aber deine Gebetsaufzeichnungen.",
     "joinTitle": "Einem Verein beitreten",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Code ungültig oder abgelaufen",
       "suspended": "Dieser Verein ist derzeit nicht aktiv",
       "alreadyMember": "Du bist bereits Mitglied",
-      "tooMany": "Du kannst höchstens 5 Vereinen beitreten",
+      "alreadyInOrg": "Du kannst nur in einem Verein Mitglied sein. Verlasse zuerst deinen aktuellen Verein.",
       "notFound": "Verein nicht gefunden",
       "forbidden": "Dafür fehlt dir die Berechtigung",
       "ownerCannotLeave": "Der Gründer kann den Verein nicht verlassen",
       "failed": "Etwas ist schiefgelaufen. Versuche es erneut."
     },
     "logo": "Vereinslogo",
+    "open": "{{name}}, Vereinsseite",
     "role": {
       "owner": "Gründer",
       "admin": "Administrator",

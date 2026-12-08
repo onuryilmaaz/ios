@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Üyeliklerim, vitrin dernek ve "Dernek görünümü" ayarı. Üyelikler önbelleğe yazılır (renk açılışta hazır olsun);
+/// Üyeliğim (tek dernek) ve "Dernek görünümü" ayarı. Üyelikler önbelleğe yazılır (renk açılışta hazır olsun);
 /// ayar cihazda tutulur, varsayılan kapalı.
 @MainActor
 @Observable
@@ -11,8 +11,6 @@ final class OrganizationStore {
   private static let viewKey = "@salah_org_view_v1"
 
   private(set) var memberships: [OrgModels.Membership]
-  /// Vitrin derneğin sayfası (ana sayfa kartı).
-  private(set) var showcasePage: OrgModels.Page?
   private(set) var orgView: Bool
 
   /// Derneğim ekranı açılınca katılma önizlemesine gidecek bağlantı (bir kez tüketilir).
@@ -23,20 +21,24 @@ final class OrganizationStore {
     orgView = LocalStore.string(Self.viewKey) == "1"
   }
 
-  var showcase: OrgModels.Membership? { OrgLogic.showcase(memberships) }
+  /// Üyelik (aktif ya da bekleyen); yoksa nil.
+  var current: OrgModels.Membership? { OrgLogic.current(memberships) }
+
+  /// Aktif üyelik: ana sayfa logosu, widget ve paylaşım kartları bunu kullanır. Modül kapalıysa ya da oturum yoksa nil.
+  var active: OrgModels.Membership? { enabled ? OrgLogic.active(memberships) : nil }
 
   /// Modül görünür ve oturum açık.
   var enabled: Bool { OrganizationAPI.available && AuthStore.shared.isAuthenticated }
 
-  /// Dernek görünümü açıkken uygulama rengini belirleyen vitrin rengi.
-  var showcaseColor: AppColor? {
-    guard enabled, let showcase else { return nil }
-    return OrgLogic.color(showcase.org.color)
+  /// Dernek görünümü açıkken uygulama rengini belirleyen dernek rengi.
+  var orgColor: AppColor? {
+    guard let active else { return nil }
+    return OrgLogic.color(active.org.color)
   }
 
-  /// Ayarlardaki seçim ile vitrin renginden çıkan taban renk (Ramazan tonu `AppColorStore`da üstüne biner).
+  /// Ayarlardaki seçim ile dernek renginden çıkan taban renk (Ramazan tonu `AppColorStore`da üstüne biner).
   func baseColor(choice: AppColor) -> AppColor {
-    OrgLogic.effectiveColor(choice: choice, showcase: showcaseColor, viewOn: orgView, ramadan: nil)
+    OrgLogic.effectiveColor(choice: choice, org: orgColor, viewOn: orgView, ramadan: nil)
   }
 
   func setOrgView(_ on: Bool) {
@@ -45,10 +47,10 @@ final class OrganizationStore {
     AppColorStore.shared.refresh()
   }
 
-  /// Üyelikleri ve vitrin sayfasını yeniler; oturum ya da modül kapalıysa temizler.
+  /// Üyeliği yeniler; oturum ya da modül kapalıysa temizler (widget logosu da silinir).
   func refresh() async {
     guard enabled else {
-      if !memberships.isEmpty || showcasePage != nil { apply([]) }
+      if !memberships.isEmpty { apply([]) } else { OrgLogoSync.sync([], enabled: false) }
       return
     }
     do {
@@ -56,27 +58,15 @@ final class OrganizationStore {
     } catch {
       return
     }
-    await loadShowcasePage()
-  }
-
-  func loadShowcasePage() async {
-    guard let showcase else {
-      showcasePage = nil
-      return
-    }
-    if let page = try? await OrganizationAPI.page(showcase.id) { showcasePage = page }
   }
 
   func replace(_ list: [OrgModels.Membership]) {
     apply(list)
-    Task { await loadShowcasePage() }
   }
 
-  /// Tek üyelik değişti (katıl, paylaşım izni).
+  /// Üyelik değişti (katıl, paylaşım izni). Tek üyelik: yeni kayıt eskisinin yerine geçer.
   func update(_ membership: OrgModels.Membership) {
-    var list = memberships
-    if let index = list.firstIndex(where: { $0.id == membership.id }) { list[index] = membership } else { list.append(membership) }
-    replace(list)
+    replace([membership])
   }
 
   func remove(_ id: String) {
@@ -85,10 +75,10 @@ final class OrganizationStore {
 
   private func apply(_ list: [OrgModels.Membership]) {
     memberships = list
-    if list.isEmpty { showcasePage = nil }
     if let data = try? JSONEncoder().encode(list), let text = String(data: data, encoding: .utf8) {
       LocalStore.set(text, for: Self.cacheKey)
     }
+    OrgLogoSync.sync(list, enabled: enabled)
     AppColorStore.shared.refresh()
   }
 }

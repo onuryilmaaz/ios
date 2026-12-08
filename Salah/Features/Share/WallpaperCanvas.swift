@@ -94,6 +94,7 @@ struct WallpaperCanvas: View {
 
   var body: some View {
     let s = size.width / 390
+    let hasOrg = OrganizationStore.shared.active != nil
     ZStack {
       design.background
       if design == .orman {
@@ -112,8 +113,15 @@ struct WallpaperCanvas: View {
         } else {
           Color.clear.frame(maxHeight: .infinity)
         }
-        Color.clear.frame(height: size.height * 0.12)
+        Color.clear.frame(height: size.height * 0.12 + (hasOrg ? WallpaperSignatureStyle.reserve * s : 0))
       }.padding(.horizontal, 38 * s)
+      // Alt %12 kilit ekranı kısayollarına ayrılmış; imza onun hemen üstünde, ortada. Stil zemin luminansına göre.
+      VStack(spacing: 0) {
+        Spacer(minLength: 0)
+        WallpaperOrgSignature(style: .forLuminance(WallpaperSignatureStyle.luminance(of: design.background)), scale: s)
+          .padding(.horizontal, 38 * s)
+        Color.clear.frame(height: size.height * 0.12 + WallpaperSignatureStyle.gap * s)
+      }
     }
     .frame(width: size.width, height: size.height)
     .clipped()

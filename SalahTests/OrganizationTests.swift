@@ -1,14 +1,15 @@
 import Foundation
 import Testing
+import UIKit
 @testable import Salah
 
 /// Dernekler: rol yetkisi, renk seçimi, bağlantı ayrıştırma, konum eşleme, model çözümleme.
 @MainActor
 struct OrganizationTests {
-  func membership(role: String = "member", status: String = "active", showcase: Bool = false, color: String = "navy") -> OrgModels.Membership {
+  func membership(role: String = "member", status: String = "active", color: String = "navy") -> OrgModels.Membership {
     .init(
       org: .init(id: "o1", slug: "yildiz", name: "Yıldız Derneği", logoUrl: nil, color: color, city: "Kocaeli", district: "Gebze", joinMode: "open"),
-      role: role, status: status, isShowcase: showcase, shareLearn: false, joinedAt: nil)
+      role: role, status: status, shareLearn: false, joinedAt: nil)
   }
 
   @Test func rolePermissions() {
@@ -26,22 +27,125 @@ struct OrganizationTests {
     #expect(OrgLogic.color("custom") == nil)
     #expect(OrgLogic.color("red") == nil)
     // Görünüm kapalı: kullanıcının seçimi. Açık: vitrin rengi. Ramazan her ikisinden önce.
-    #expect(OrgLogic.effectiveColor(choice: .forest, showcase: .navy, viewOn: false, ramadan: nil) == .forest)
-    #expect(OrgLogic.effectiveColor(choice: .forest, showcase: .navy, viewOn: true, ramadan: nil) == .navy)
-    #expect(OrgLogic.effectiveColor(choice: .forest, showcase: .navy, viewOn: true, ramadan: .burgundy) == .burgundy)
-    #expect(OrgLogic.effectiveColor(choice: .custom, showcase: nil, viewOn: true, ramadan: nil) == .custom)
+    #expect(OrgLogic.effectiveColor(choice: .forest, org: .navy, viewOn: false, ramadan: nil) == .forest)
+    #expect(OrgLogic.effectiveColor(choice: .forest, org: .navy, viewOn: true, ramadan: nil) == .navy)
+    #expect(OrgLogic.effectiveColor(choice: .forest, org: .navy, viewOn: true, ramadan: .burgundy) == .burgundy)
+    #expect(OrgLogic.effectiveColor(choice: .custom, org: nil, viewOn: true, ramadan: nil) == .custom)
   }
 
-  @Test func showcasePicksFlaggedActive() {
-    var a = membership(showcase: false), b = membership(showcase: true)
-    a.org.id = "a"
-    b.org.id = "b"
-    #expect(OrgLogic.showcase([a, b])?.id == "b")
-    #expect(OrgLogic.showcase([a])?.id == "a")
-    var pending = membership(status: "pending", showcase: true)
+  @Test func singleMembership() {
+    let active = membership()
+    var pending = membership(status: "pending")
     pending.org.id = "p"
-    #expect(OrgLogic.showcase([pending]) == nil)
-    #expect(OrgLogic.showcase([]) == nil)
+    #expect(OrgLogic.current([]) == nil && OrgLogic.active([]) == nil)
+    #expect(OrgLogic.active([active])?.id == "o1")
+    // Bekleyen üyelikte ana sayfa logosu, widget ve kart imzası yok; ama Derneğim ekranı bekleme durumunu gösterir.
+    #expect(OrgLogic.active([pending]) == nil)
+    #expect(OrgLogic.current([pending])?.id == "p")
+    // Bir hesap yalnız bir derneğe katılır (bekleyen dahil); ayrılınca yeniden katılabilir.
+    #expect(OrgLogic.canJoin([]))
+    #expect(!OrgLogic.canJoin([active]) && !OrgLogic.canJoin([pending]))
+  }
+
+  @Test func alreadyInOrgErrorMapsToText() {
+    let body = Data(#"{"error":"already_in_org"}"#.utf8)
+    #expect(OrganizationAPI.errorText(APIError.http(status: 409, body: body)) == t("orgs.error.alreadyInOrg"))
+    #expect(t("orgs.error.alreadyInOrg") != "orgs.error.alreadyInOrg")
+  }
+
+  @Test func logoSyncDecisions() {
+    var withLogo = membership()
+    withLogo.org.logoUrl = "https://cdn.example.com/yildiz.png"
+    var pending = withLogo
+    pending.status = "pending"
+    #expect(OrgLogoSync.target([withLogo], enabled: true) == "https://cdn.example.com/yildiz.png")
+    // Modül kapalı / oturum yok, bekleyen üyelik, logosuz dernek: kopya tutulmaz.
+    #expect(OrgLogoSync.target([withLogo], enabled: false) == nil)
+    #expect(OrgLogoSync.target([pending], enabled: true) == nil)
+    #expect(OrgLogoSync.target([membership()], enabled: true) == nil)
+    #expect(OrgLogoSync.target([], enabled: true) == nil)
+
+    let url = "https://cdn.example.com/yildiz.png"
+    #expect(OrgLogoSync.action(target: nil, stored: url, fileExists: true) == .remove)
+    #expect(OrgLogoSync.action(target: url, stored: url, fileExists: true) == .keep)
+    // Dosya silinmişse ya da logo değiştiyse yeniden indirilir.
+    #expect(OrgLogoSync.action(target: url, stored: url, fileExists: false) == .download(URL(string: url)!))
+    let next = "https://cdn.example.com/yeni.png"
+    #expect(OrgLogoSync.action(target: next, stored: url, fileExists: true) == .download(URL(string: next)!))
+    #expect(OrgLogoSync.action(target: "http://cdn.example.com/a.png", stored: nil, fileExists: false) == .remove)
+  }
+
+  @Test func logoFileWriteAndCleanup() throws {
+    let container = FileManager.default.temporaryDirectory.appendingPathComponent("orglogo-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: container) }
+    #expect(OrgLogoShared.fileURL(in: container).path.hasSuffix("OrgLogo/org_logo.png"))
+    #expect(!OrgLogoShared.exists(in: container) && !OrgLogoShared.remove(in: container))
+
+    // Büyük, dikdörtgen kaynak 96x96 kareye küçülür.
+    let source = UIGraphicsImageRenderer(size: CGSize(width: 400, height: 200)).pngData { context in
+      UIColor.red.setFill()
+      context.fill(CGRect(x: 0, y: 0, width: 400, height: 200))
+    }
+    let png = try #require(OrgLogoSync.resized(source))
+    let image = try #require(UIImage(data: png))
+    #expect(Int(image.size.width * image.scale) == OrgLogoShared.pixelSize)
+    #expect(Int(image.size.height * image.scale) == OrgLogoShared.pixelSize)
+    #expect(OrgLogoSync.resized(Data("not an image".utf8)) == nil)
+
+    try OrgLogoShared.write(png, in: container)
+    #expect(OrgLogoShared.exists(in: container) && OrgLogoShared.load(in: container) != nil)
+    #expect(OrgLogoShared.remove(in: container))
+    #expect(!OrgLogoShared.exists(in: container) && OrgLogoShared.load(in: container) == nil)
+  }
+
+  @Test func bannerSelectionAndSync() throws {
+    var org = membership().org
+    #expect(OrgBannerShared.bannerURL(org) == nil)
+    org.bannerUrl = ""
+    #expect(OrgBannerShared.bannerURL(org) == nil)
+    org.bannerUrl = "https://cdn.example.com/b.png"
+    #expect(OrgBannerShared.bannerURL(org) == URL(string: "https://cdn.example.com/b.png"))
+    // Eski yanıtta bannerUrl yok: çözülür, nil kalır.
+    let old = Data(#"{"id":"o1","slug":"y","name":"Y","logoUrl":null,"color":"navy","city":null,"district":null,"joinMode":"open"}"#.utf8)
+    #expect(try JSONDecoder().decode(OrgModels.Summary.self, from: old).bannerUrl == nil)
+
+    var withBanner = membership()
+    withBanner.org.bannerUrl = "https://cdn.example.com/b.png"
+    var pending = withBanner
+    pending.status = "pending"
+    #expect(OrgBannerSync.target([withBanner], enabled: true) == "https://cdn.example.com/b.png")
+    #expect(OrgBannerSync.target([withBanner], enabled: false) == nil)
+    #expect(OrgBannerSync.target([pending], enabled: true) == nil)
+    #expect(OrgBannerSync.target([membership()], enabled: true) == nil)
+
+    // Dar ekranda banner SALAH yazısına çarpmaz, geniş ekranda 96'yı geçmez.
+    #expect(HomeHeader.bannerMaxWidth(headerWidth: 343) < 96)
+    #expect(HomeHeader.bannerMaxWidth(headerWidth: 800) == 96)
+    #expect(HomeHeader.bannerMaxWidth(headerWidth: 288) >= 48)
+  }
+
+  @Test func bannerFileLifecycle() throws {
+    let container = FileManager.default.temporaryDirectory.appendingPathComponent("orgbanner-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: container) }
+    #expect(OrgBannerShared.fileURL(in: container).path.hasSuffix("OrgBanner/org_banner.png"))
+    #expect(!OrgBannerShared.exists(in: container) && !OrgBannerShared.remove(in: container))
+
+    // 1200x400 kaynak: oran korunarak 600x200.
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    let source = UIGraphicsImageRenderer(size: CGSize(width: 1200, height: 400), format: format).pngData { context in
+      UIColor.red.setFill()
+      context.fill(CGRect(x: 0, y: 0, width: 1200, height: 400))
+    }
+    let png = try #require(OrgBannerSync.resized(source))
+    let image = try #require(UIImage(data: png))
+    #expect(Int(image.size.width * image.scale) == 600 && Int(image.size.height * image.scale) == 200)
+    #expect(OrgBannerSync.resized(Data("not an image".utf8)) == nil)
+
+    try OrgBannerShared.write(png, in: container)
+    #expect(OrgBannerShared.exists(in: container) && OrgBannerShared.load(in: container) != nil)
+    #expect(OrgBannerShared.remove(in: container))
+    #expect(!OrgBannerShared.exists(in: container) && OrgBannerShared.load(in: container) == nil)
   }
 
   @Test func parsesLinksAndCodes() {
@@ -96,5 +200,19 @@ struct OrganizationTests {
 
   @Test func qrImageIsGenerated() {
     #expect(OrgQR.image(OrgLogic.inviteLink(slug: "yildiz", code: "K7M2QPXA")) != nil)
+  }
+
+  @Test func wallpaperSignatureStyle() {
+    #expect(WallpaperSignatureStyle.forLuminance(0) == .onDark)
+    #expect(WallpaperSignatureStyle.forLuminance(0.49) == .onDark)
+    #expect(WallpaperSignatureStyle.forLuminance(0.5) == .onLight)
+    #expect(WallpaperSignatureStyle.forLuminance(1) == .onLight)
+    #expect(WallpaperSignatureStyle.onDark.nameAlpha == 0.85)
+    #expect(WallpaperSignatureStyle.onLight.nameAlpha == 0.8)
+    #expect(!WallpaperSignatureStyle.onDark.hasBorder && WallpaperSignatureStyle.onLight.hasBorder)
+    #expect(WallpaperSignatureStyle.luminance(red: 0, green: 0, blue: 0) == 0)
+    #expect(abs(WallpaperSignatureStyle.luminance(red: 1, green: 1, blue: 1) - 1) < 0.0001)
+    #expect(WallpaperSignatureStyle.forLuminance(WallpaperSignatureStyle.luminance(of: CardDesign.sade.background)) == .onDark)
+    #expect(WallpaperSignatureStyle.forLuminance(WallpaperSignatureStyle.luminance(of: CardDesign.kagit.background)) == .onLight)
   }
 }

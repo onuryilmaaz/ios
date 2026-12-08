@@ -248,7 +248,7 @@ struct DhikrWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: DhikrProvider()) { entry in
-      SystemThemed { theme in
+      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 8, trailing: 14), .systemMedium: OrgLogoSpot(top: 10, trailing: 148)]) { theme in
         DhikrWidgetEntryView(entry: DhikrEntry(date: entry.date, state: entry.state, theme: theme))
       }
       .widgetURL(URL(string: "salah://zikir"))

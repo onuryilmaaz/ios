@@ -115,6 +115,8 @@ struct AmelMediumView: View {
             .font(.system(.caption, design: .default, weight: .semibold))
             .foregroundColor(t.textTertiary)
         }
+        // Logo sağ uçta durur; sayı ona çarpmasın.
+        .padding(.trailing, OrgLogoShared.exists() ? 34 : 0)
       }
       Spacer(minLength: 8)
       VStack(spacing: 8) {
@@ -155,7 +157,7 @@ struct AmelWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: AmelProvider(theme: .dark)) { entry in
-      SystemThemed { theme in
+      SystemThemed(orgLogoSpot: [.systemMedium: OrgLogoSpot(top: 16, trailing: 16)]) { theme in
         AmelWidgetEntryView(entry: AmelEntry(date: entry.date, data: entry.data, theme: theme))
           .premiumGated(isWidgetPremiumActive())
       }

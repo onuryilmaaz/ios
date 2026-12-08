@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "Menunggu kelulusan",
     "pendingHint": "Pentadbir belum meluluskan permintaan anda.",
-    "showcase": "Dipaparkan di skrin utama",
-    "makeShowcase": "Papar di skrin utama",
     "view": {
       "title": "Penampilan persatuan",
-      "sub": "Warna aplikasi mengikuti persatuan di skrin utama. Pilihan anda kekal disimpan."
+      "sub": "Warna aplikasi mengikuti warna persatuan anda. Pilihan anda kekal disimpan."
     },
     "privacy": "Persatuan melihat nama dan tarikh anda menyertai, bukan rekod solat anda.",
     "joinTitle": "Sertai persatuan",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Kod tidak sah atau tamat tempoh",
       "suspended": "Persatuan ini tidak aktif buat masa ini",
       "alreadyMember": "Anda sudah menjadi ahli",
-      "tooMany": "Anda boleh menyertai paling banyak 5 persatuan",
+      "alreadyInOrg": "Anda hanya boleh menjadi ahli satu persatuan. Keluar dahulu dari persatuan semasa.",
       "notFound": "Persatuan tidak ditemui",
       "forbidden": "Anda tiada kebenaran untuk ini",
       "ownerCannotLeave": "Pengasas tidak boleh keluar daripada persatuan",
       "failed": "Sesuatu tidak kena. Cuba lagi."
     },
     "logo": "Logo persatuan",
+    "open": "{{name}}, halaman persatuan",
     "role": {
       "owner": "Pengasas",
       "admin": "Pentadbir",

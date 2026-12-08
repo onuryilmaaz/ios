@@ -203,7 +203,7 @@ struct DayRingWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: DayRingProvider()) { entry in
-      SystemThemed { theme in
+      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 7, trailing: 7), .systemMedium: OrgLogoSpot(top: 11, trailing: 14), .systemLarge: OrgLogoSpot(top: 13, trailing: 16)]) { theme in
         DayRingWidgetEntryView(entry: entry, theme: theme)
       }
       .widgetURL(URL(string: "salah://home"))

@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "En attente d'approbation",
     "pendingHint": "L'administrateur n'a pas encore approuvé votre demande.",
-    "showcase": "Affichée sur l'accueil",
-    "makeShowcase": "Afficher sur l'accueil",
     "view": {
       "title": "Apparence de l'association",
-      "sub": "La couleur de l'app suit l'association affichée sur l'accueil. Votre choix est conservé."
+      "sub": "La couleur de l'app suit celle de votre association. Votre choix est conservé."
     },
     "privacy": "L'association voit votre nom et la date d'adhésion, pas vos enregistrements de prière.",
     "joinTitle": "Rejoindre une association",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Code invalide ou expiré",
       "suspended": "Cette association est actuellement inactive",
       "alreadyMember": "Vous êtes déjà membre",
-      "tooMany": "Vous pouvez rejoindre 5 associations au maximum",
+      "alreadyInOrg": "Vous ne pouvez être membre que d'une seule association. Quittez d'abord l'actuelle.",
       "notFound": "Association introuvable",
       "forbidden": "Vous n'avez pas l'autorisation pour cela",
       "ownerCannotLeave": "Le fondateur ne peut pas quitter l'association",
       "failed": "Une erreur s'est produite. Réessayez."
     },
     "logo": "Logo de l'association",
+    "open": "{{name}}, page de l'association",
     "role": {
       "owner": "Fondateur",
       "admin": "Administrateur",

@@ -100,7 +100,7 @@ struct GoalsWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: GoalsProvider()) { entry in
-      SystemThemed { theme in
+      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 6, trailing: 12), .systemMedium: OrgLogoSpot(top: 6, trailing: 12), .systemLarge: OrgLogoSpot(top: 6, trailing: 12)]) { theme in
         GoalsWidgetEntryView(entry: GoalsEntry(date: entry.date, snapshot: entry.snapshot, theme: theme))
       }
       .widgetURL(URL(string: "salah://kaza"))

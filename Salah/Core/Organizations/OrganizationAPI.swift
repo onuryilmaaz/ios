@@ -12,12 +12,13 @@ enum OrgModels {
     var city: String?
     var district: String?
     var joinMode: String
+    /// Geniş banner (isteğe bağlı; eski yanıtlarda yok). Varsa logonun yerine her yerde banner kullanılır.
+    var bannerUrl: String?
   }
   struct Membership: Codable, Identifiable, Hashable {
     var org: Summary
     var role: String
     var status: String
-    var isShowcase: Bool
     var shareLearn: Bool
     var joinedAt: String?
     var id: String { org.id }
@@ -127,10 +128,6 @@ enum OrganizationAPI {
     try await value("/organizations/\(id)")
   }
 
-  static func makeShowcase(_ id: String) async throws -> [OrgModels.Membership] {
-    try await value("POST", "/organizations/\(id)/showcase")
-  }
-
   static func setShareLearn(_ id: String, _ on: Bool) async throws -> OrgModels.Membership {
     try await value("PATCH", "/organizations/\(id)/me", body: ["shareLearn": .bool(on)])
   }
@@ -177,7 +174,7 @@ enum OrganizationAPI {
   static func errorText(_ error: Error) -> String {
     var body = ""
     if case .http(_, let data)? = error as? APIError { body = String(decoding: data, as: UTF8.self) }
-    let known = ["invalid_code": "invalidCode", "org_suspended": "suspended", "already_member": "alreadyMember", "too_many_orgs": "tooMany",
+    let known = ["invalid_code": "invalidCode", "org_suspended": "suspended", "already_member": "alreadyMember", "already_in_org": "alreadyInOrg",
       "not_found": "notFound", "forbidden": "forbidden", "owner_cannot_leave": "ownerCannotLeave"]
     for (code, key) in known where body.contains(code) { return t("orgs.error.\(key)") }
     return t("orgs.error.failed")
@@ -203,15 +200,23 @@ enum OrgLogic {
     AppColor(rawValue: raw).flatMap { AppColor.presets.contains($0) ? $0 : nil }
   }
 
-  /// Ramazan kuralı önce; sonra (dernek görünümü açıksa) vitrin derneğin rengi; yoksa kullanıcının seçimi.
-  static func effectiveColor(choice: AppColor, showcase: AppColor?, viewOn: Bool, ramadan: AppColor?) -> AppColor {
-    ramadan ?? (viewOn ? showcase : nil) ?? choice
+  /// Ramazan kuralı önce; sonra (dernek görünümü açıksa) derneğin rengi; yoksa kullanıcının seçimi.
+  static func effectiveColor(choice: AppColor, org: AppColor?, viewOn: Bool, ramadan: AppColor?) -> AppColor {
+    ramadan ?? (viewOn ? org : nil) ?? choice
   }
 
-  /// Vitrin: işaretli aktif üyelik; işaret yoksa ilk aktif üyelik.
-  static func showcase(_ list: [OrgModels.Membership]) -> OrgModels.Membership? {
-    list.first { $0.isActive && $0.isShowcase } ?? list.first { $0.isActive }
+  /// Tek üyelik: bir hesap yalnız bir derneğe üye olabilir (bekleyen dahil). Listede birden fazla gelirse aktif olan öne geçer.
+  static func current(_ list: [OrgModels.Membership]) -> OrgModels.Membership? {
+    list.first { $0.isActive } ?? list.first
   }
+
+  /// Ana sayfa logosu, widget ve paylaşım kartları yalnız aktif üyelikte kullanılır (bekleyen üyelikte yok).
+  static func active(_ list: [OrgModels.Membership]) -> OrgModels.Membership? {
+    current(list).flatMap { $0.isActive ? $0 : nil }
+  }
+
+  /// Katılma: zaten üyeliği (bekleyen dahil) olan kullanıcı ikinci derneğe katılamaz.
+  static func canJoin(_ list: [OrgModels.Membership]) -> Bool { list.isEmpty }
 
   struct Link: Equatable {
     var slug: String?

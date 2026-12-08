@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "In attesa di approvazione",
     "pendingHint": "L'amministratore non ha ancora approvato la richiesta.",
-    "showcase": "Mostrata nella schermata iniziale",
-    "makeShowcase": "Mostra nella schermata iniziale",
     "view": {
       "title": "Aspetto dell'associazione",
-      "sub": "Il colore dell'app segue l'associazione mostrata nella home. La tua scelta resta salvata."
+      "sub": "Il colore dell'app segue quello della tua associazione. La tua scelta resta salvata."
     },
     "privacy": "L'associazione vede il tuo nome e la data di iscrizione, non i tuoi registri di preghiera.",
     "joinTitle": "Unisciti a un'associazione",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Codice non valido o scaduto",
       "suspended": "Questa associazione al momento non è attiva",
       "alreadyMember": "Sei già un membro",
-      "tooMany": "Puoi unirti al massimo a 5 associazioni",
+      "alreadyInOrg": "Puoi essere membro di una sola associazione. Lascia prima quella attuale.",
       "notFound": "Associazione non trovata",
       "forbidden": "Non hai l'autorizzazione per farlo",
       "ownerCannotLeave": "Il fondatore non può lasciare l'associazione",
       "failed": "Qualcosa è andato storto. Riprova."
     },
     "logo": "Logo dell'associazione",
+    "open": "{{name}}, pagina dell'associazione",
     "role": {
       "owner": "Fondatore",
       "admin": "Amministratore",

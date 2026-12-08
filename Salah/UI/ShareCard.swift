@@ -68,6 +68,8 @@ struct ShareImageSheet<Card: View>: View {
   let fallbackText: String
   /// Kart zemini; imsakiye kartı Ramazan rengini kullanır.
   var cardColor: Color = Accent.s900
+  /// Alt köşedeki dernek imzasının yazı rengi (açık zeminli kartta koyulaşır).
+  var signatureColor: Color = Forest.s200
   @ViewBuilder var card: Card
   @State private var shareItems: ShareItems?
 
@@ -105,7 +107,10 @@ struct ShareImageSheet<Card: View>: View {
   }
 
   private var framed: some View {
-    VStack(spacing: 0) { card }
+    VStack(spacing: 0) {
+      card
+      OrgShareSignature(color: signatureColor)
+    }
       .padding(.horizontal, 21)
       .padding(.top, 24.5)
       .padding(.bottom, 21)

@@ -19,20 +19,27 @@ struct OrganizationsView: View {
 
   var body: some View {
     let signedIn = AuthStore.shared.isAuthenticated
-    VStack(spacing: 0) {
-      StandardHeader(title: t("orgs.title"))
-      if !signedIn {
-        Spacer()
-        Text(t("orgs.signIn")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center).padding(.horizontal, 24)
-        AppButton(title: t("auth.login.submit")) { AuthFlow.shared.present() }.frame(width: 200).padding(.top, 16)
-        Spacer()
+    Group {
+      if signedIn, let membership = store.current, membership.isActive {
+        // Tek üyelik: Derneğim ekranı doğrudan dernek sayfasıdır.
+        OrganizationView(id: membership.id, embedded: true)
       } else {
-        ScrollView {
-          VStack(alignment: .leading, spacing: 14) { content }
-            .padding(14).padding(.bottom, 84)
+        VStack(spacing: 0) {
+          StandardHeader(title: t("orgs.title"))
+          if !signedIn {
+            Spacer()
+            Text(t("orgs.signIn")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center).padding(.horizontal, 24)
+            AppButton(title: t("auth.login.submit")) { AuthFlow.shared.present() }.frame(width: 200).padding(.top, 16)
+            Spacer()
+          } else {
+            ScrollView {
+              VStack(alignment: .leading, spacing: 14) { content }
+                .padding(14).padding(.bottom, 84)
+            }
+            .scrollIndicators(.hidden)
+            .refreshable { await load() }
+          }
         }
-        .scrollIndicators(.hidden)
-        .refreshable { await load() }
       }
     }
     .background(tokens.canvas)
@@ -56,89 +63,67 @@ struct OrganizationsView: View {
   private func consumeLink() {
     guard AuthStore.shared.isAuthenticated, let link = store.pendingLink else { return }
     store.pendingLink = nil
+    guard OrgLogic.canJoin(store.memberships) else {
+      Toast.warning(t("orgs.error.alreadyInOrg"))
+      return
+    }
     request = OrgJoinRequest(slug: link.slug, code: link.code)
   }
 
   @ViewBuilder
   private var content: some View {
-    let list = store.memberships
-    if list.isEmpty && !loaded && !failed {
+    if let membership = store.current {
+      pending(membership)
+    } else if !loaded && !failed {
       ProgressView().tint(tokens.accent).frame(maxWidth: .infinity).padding(30)
     } else {
-      if list.isEmpty {
-        Card { Text(t("orgs.intro")).font(.system(size: 15)).lineSpacing(3).foregroundStyle(tokens.textPrimary) }
-      }
+      Card { Text(t("orgs.intro")).font(.system(size: 15)).lineSpacing(3).foregroundStyle(tokens.textPrimary) }
       HStack(spacing: 10) {
         AppButton(title: t("orgs.joinWithCode")) { Haptics.impact(.light); request = OrgJoinRequest() }
         AppButton(title: t("orgs.scan.title"), variant: .outline) { Haptics.impact(.light); request = OrgJoinRequest(scan: true) }
       }
-      if failed && list.isEmpty {
+      if failed {
         VStack(spacing: 16) {
           Text(t("orgs.error.failed")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
           AppButton(title: t("common.retry")) { attempt += 1 }.frame(width: 180)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 24)
       }
-      ForEach(list) { membership in row(membership) }
-      if list.contains(where: \.isActive) { viewToggle }
       Text(t("orgs.privacy")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).padding(.horizontal, 4)
     }
   }
 
-  private var viewToggle: some View {
-    Card {
-      Toggle(isOn: Binding(get: { store.orgView }, set: { Haptics.impact(.medium); store.setOrgView($0) })) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.view.title")).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-          Text(t("orgs.view.sub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        }
-      }
-      .tint(tokens.accent)
-    }
-  }
-
-  private func row(_ membership: OrgModels.Membership) -> some View {
+  /// Onay bekleyen üyelik: dernek, bekliyor durumu ve geri çekme.
+  private func pending(_ membership: OrgModels.Membership) -> some View {
     let org = membership.org
-    return HStack(spacing: 4) {
+    return VStack(alignment: .leading, spacing: 14) {
+      HStack(spacing: 12) {
+        OrgLogo(org: org, size: 48)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(org.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(2)
+          Text(t("orgs.pendingStatus")).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.gold)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      Text(t("orgs.pendingHint")).font(.system(size: 14)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
       Button {
         Haptics.impact(.light)
-        if membership.isActive { HomeNavigation.shared.path.append(.organization(membership.id)) } else { Toast.info(t("orgs.pendingStatus"), t("orgs.pendingHint")) }
+        AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave(org.id) }
       } label: {
-        HStack(spacing: 12) {
-          OrgLogo(org: org, size: 48)
-          VStack(alignment: .leading, spacing: 2) {
-            Text(org.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-            Text(membership.isActive ? t("orgs.role.\(membership.role)") : t("orgs.pendingStatus"))
-              .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).lineLimit(1)
-          }
-          .frame(maxWidth: .infinity, alignment: .leading)
-          if membership.isActive { Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle) }
-        }
-        .contentShape(.rect)
+        Text(t("orgs.leave")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.danger)
+          .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect)
       }
-      .buttonStyle(PressableStyle(pressedOpacity: 0.85))
-      if membership.isActive {
-        let showcase = store.showcase?.id == membership.id
-        Button {
-          Haptics.impact(.medium)
-          Task { await makeShowcase(membership.id) }
-        } label: {
-          Ionicon(showcase ? "star" : "star-outline", size: 20, color: showcase ? tokens.gold : tokens.inkSubtle).frame(width: 44, height: 44)
-        }
-        .buttonStyle(PressableStyle())
-        .disabled(showcase)
-        .accessibilityLabel(t(showcase ? "orgs.showcase" : "orgs.makeShowcase"))
-        .accessibilityAddTraits(showcase ? .isSelected : [])
-      }
+      .buttonStyle(PressableStyle())
     }
-    .padding(.leading, 14).padding(.trailing, 4).padding(.vertical, 10)
+    .padding(17.5)
     .background(tokens.surface, in: .rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
   }
 
-  private func makeShowcase(_ id: String) async {
+  private func leave(_ id: String) async {
     do {
-      store.replace(try await OrganizationAPI.makeShowcase(id))
+      try await OrganizationAPI.leave(id)
+      store.remove(id)
       Haptics.notify(.success)
     } catch {
       Haptics.notify(.error)

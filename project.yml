@@ -52,6 +52,7 @@ targets:
       - path: Shared/mobile/widget-src/CustomPalette.swift
       - path: Shared/mobile/widget-src/DhikrShared.swift
       - path: Shared/mobile/widget-src/GoalsShared.swift
+      - path: Shared/mobile/widget-src/OrgLogoShared.swift
       # Saf vakit hesabı, saat durum paketi ve takip kuralları: Salah ve Apple Watch hedefleri ortak derler.
       - path: Shared/WatchCore
       # AlarmKit alarmlarına eşlik eden veri; widget uzantısıyla aynı tip olmalı.
@@ -258,6 +259,7 @@ targets:
       - path: Shared/mobile/widget-src/CustomPalette.swift
       - path: Shared/mobile/widget-src/DhikrShared.swift
       - path: Shared/mobile/widget-src/GoalsShared.swift
+      - path: Shared/mobile/widget-src/OrgLogoShared.swift
       - path: Shared/mobile/widget-src/SalahAlarmMetadata.swift
       # Seçilen yerin saat dilimi (uygulama App Group'a yazar; Watch ile aynı dosya).
       - path: Shared/WatchCore/PrayerZone.swift

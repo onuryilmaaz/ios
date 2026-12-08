@@ -2597,11 +2597,9 @@
     },
     "pendingStatus": "Onay bekliyor",
     "pendingHint": "Yönetici isteğini henüz onaylamadı.",
-    "showcase": "Ana sayfada gösteriliyor",
-    "makeShowcase": "Ana sayfada göster",
     "view": {
       "title": "Dernek görünümü",
-      "sub": "Uygulama rengi ana sayfadaki derneğin rengine geçer. Kendi seçimin silinmez."
+      "sub": "Uygulama rengi derneğinin rengine geçer. Kendi seçimin silinmez."
     },
     "privacy": "Dernek adını ve katılma tarihini görür; namaz kayıtlarını görmez.",
     "joinTitle": "Derneğe katıl",
@@ -2616,13 +2614,14 @@
       "invalidCode": "Kod geçersiz ya da süresi dolmuş",
       "suspended": "Bu dernek şu an etkin değil",
       "alreadyMember": "Zaten bu derneğin üyesisin",
-      "tooMany": "En çok 5 derneğe üye olabilirsin",
+      "alreadyInOrg": "Yalnız bir derneğe üye olabilirsin. Önce şu anki derneğinden ayrıl.",
       "notFound": "Dernek bulunamadı",
       "forbidden": "Bunun için yetkin yok",
       "ownerCannotLeave": "Kurucu dernekten ayrılamaz",
       "failed": "Bir sorun oluştu. Tekrar dene."
     },
     "logo": "Dernek logosu",
+    "open": "{{name}}, dernek sayfası",
     "role": {
       "owner": "Kurucu",
       "admin": "Yönetici",

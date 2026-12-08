@@ -429,7 +429,7 @@ struct RamadanLockView: View {
 struct RamadanFastWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "SalahRamadanFastWidget", provider: RamadanProvider()) { entry in
-      SystemThemed { theme in RamadanFastEntryView(entry: entry, theme: theme).galleryPlaceholderReadable() }
+      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 9, trailing: 15), .systemMedium: OrgLogoSpot(top: 25, trailing: 69)]) { theme in RamadanFastEntryView(entry: entry, theme: theme).galleryPlaceholderReadable() }
         .widgetURL(URL(string: "salah://oruc"))
     }
     .contentMarginsDisabled()
@@ -452,7 +452,7 @@ private struct RamadanFastEntryView: View {
 struct RamadanTimetableWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "SalahRamadanTimetableWidget", provider: RamadanProvider()) { entry in
-      SystemThemed { theme in RamadanTableEntryView(entry: entry, theme: theme).galleryPlaceholderReadable() }
+      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 9, trailing: 15), .systemMedium: OrgLogoSpot(top: 11, trailing: 127), .systemLarge: OrgLogoSpot(top: 11, trailing: 127)]) { theme in RamadanTableEntryView(entry: entry, theme: theme).galleryPlaceholderReadable() }
         .widgetURL(URL(string: "salah://imsakiye"))
     }
     .contentMarginsDisabled()

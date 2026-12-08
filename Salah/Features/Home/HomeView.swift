@@ -121,6 +121,7 @@ struct HomeView: View {
     HomeHeader(
       color: hero,
       onQibla: { push(.qibla) },
+      onOrg: { push(.organization($0)) },
       onProfile: { AuthStore.shared.isAuthenticated ? push(.profile) : AuthFlow.shared.present() }
     )
   }
@@ -206,7 +207,6 @@ struct HomeView: View {
       CumaCard(onOpen: AppControlStore.shared.isOn("hutbe") ? { push(.hutbe) } : nil)
       RamadanCard(today: model.today, onImsakiye: { push(.imsakiye) }, onHatim: { push(.hatimPlan) }, onJournal: { push(.fastJournal) })
       HolidayGreetingCard(onAll: AppControlStore.shared.isOn("greetings") ? { push(.greetings) } : nil)
-      OrganizationCard { push(.organization($0)) }
 
       if NotificationNavigation.shared.inspiration != nil, !layout.sections.contains(where: { $0.key == .dailyInspiration && $0.visible }) {
         DailyInspirationCard()

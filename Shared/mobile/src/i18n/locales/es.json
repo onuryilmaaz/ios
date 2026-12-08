@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "Pendiente de aprobación",
     "pendingHint": "El administrador aún no ha aprobado tu solicitud.",
-    "showcase": "Se muestra en la pantalla de inicio",
-    "makeShowcase": "Mostrar en la pantalla de inicio",
     "view": {
       "title": "Apariencia de la asociación",
-      "sub": "El color de la app sigue a la asociación de tu pantalla de inicio. Tu elección se conserva."
+      "sub": "El color de la app sigue al de tu asociación. Tu elección se conserva."
     },
     "privacy": "La asociación ve tu nombre y la fecha de ingreso; no ve tus registros de oración.",
     "joinTitle": "Unirse a una asociación",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Código no válido o caducado",
       "suspended": "Esta asociación no está activa ahora",
       "alreadyMember": "Ya eres miembro",
-      "tooMany": "Puedes unirte como máximo a 5 asociaciones",
+      "alreadyInOrg": "Solo puedes ser miembro de una asociación. Sal primero de la actual.",
       "notFound": "Asociación no encontrada",
       "forbidden": "No tienes permiso para esto",
       "ownerCannotLeave": "El fundador no puede salir de la asociación",
       "failed": "Algo salió mal. Inténtalo de nuevo."
     },
     "logo": "Logotipo de la asociación",
+    "open": "{{name}}, página de la asociación",
     "role": {
       "owner": "Fundador",
       "admin": "Administrador",

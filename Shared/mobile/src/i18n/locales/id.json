@@ -2761,11 +2761,9 @@
     },
     "pendingStatus": "Menunggu persetujuan",
     "pendingHint": "Admin belum menyetujui permintaanmu.",
-    "showcase": "Ditampilkan di beranda",
-    "makeShowcase": "Tampilkan di beranda",
     "view": {
       "title": "Tampilan organisasi",
-      "sub": "Warna aplikasi mengikuti organisasi di beranda. Pilihanmu tetap tersimpan."
+      "sub": "Warna aplikasi mengikuti warna organisasimu. Pilihanmu tetap tersimpan."
     },
     "privacy": "Organisasi melihat namamu dan tanggal bergabung, bukan catatan salatmu.",
     "joinTitle": "Bergabung dengan organisasi",
@@ -2780,13 +2778,14 @@
       "invalidCode": "Kode tidak valid atau kedaluwarsa",
       "suspended": "Organisasi ini sedang tidak aktif",
       "alreadyMember": "Kamu sudah menjadi anggota",
-      "tooMany": "Kamu bisa bergabung dengan maksimal 5 organisasi",
+      "alreadyInOrg": "Kamu hanya bisa menjadi anggota satu organisasi. Keluar dulu dari organisasi saat ini.",
       "notFound": "Organisasi tidak ditemukan",
       "forbidden": "Kamu tidak memiliki izin untuk ini",
       "ownerCannotLeave": "Pendiri tidak dapat keluar dari organisasi",
       "failed": "Terjadi kesalahan. Coba lagi."
     },
     "logo": "Logo organisasi",
+    "open": "{{name}}, halaman organisasi",
     "role": {
       "owner": "Pendiri",
       "admin": "Admin",

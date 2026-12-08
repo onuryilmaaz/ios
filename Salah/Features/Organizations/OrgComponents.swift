@@ -2,6 +2,24 @@
 import CoreImage.CIFilterBuiltins
 import SwiftUI
 
+/// Dernek banner'ı: beyaz kapsül (yatay 8, dikey 4 dolgu), banner aspect fit; kapsül en çok `maxWidth` olur. Kırpma yok.
+struct OrgBanner: View {
+  @Environment(\.tokens) private var tokens
+  let url: URL?
+  var height: CGFloat = 32
+  var maxWidth: CGFloat = 96
+
+  var body: some View {
+    RemoteImage(url: url, fit: true) { Color.clear }
+      .frame(maxWidth: maxWidth - 16, maxHeight: height - 8)
+      .padding(.horizontal, 8).padding(.vertical, 4)
+      .frame(height: height)
+      .background(Color.white, in: .capsule)
+      .overlay(Capsule().stroke(tokens.line, lineWidth: 1))
+      .accessibilityLabel(t("orgs.logo"))
+  }
+}
+
 /// Dernek logosu: yuvarlak kapta; koyu temada beyaz zemin. Logo yoksa adın baş harfi.
 struct OrgLogo: View {
   @Environment(\.tokens) private var tokens
@@ -12,10 +30,12 @@ struct OrgLogo: View {
 
   var body: some View {
     let url = org.logoUrl.flatMap { URL(string: $0) }
-    RemoteImage(url: url) {
+    RemoteImage(url: url, fit: true) {
       Text(String(org.name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
         .font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(tokens.accent)
     }
+    // Aspect fit, kırpma yok: logo kabın %92'sine sığar.
+    .frame(width: size * 0.92, height: size * 0.92)
     .frame(width: size, height: size)
     .background(onDark || tokens.isDark ? Color.white : tokens.accentSoft, in: .circle)
     .clipShape(.circle)
@@ -162,6 +182,114 @@ final class QRScannerController: UIViewController, AVCaptureMetadataOutputObject
       if onCode?(text) != true {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.paused = false }
       }
+    }
+  }
+}
+
+/// Paylaşım kartlarının alt köşesindeki dernek imzası: küçük yuvarlak beyaz zeminli logo ve dernek adı. Aktif üyelik
+/// yoksa hiçbir şey çizilmez. Logo App Group'taki küçük PNG'den okunur (paylaşım anında ağ beklenmez); yoksa baş harf.
+struct OrgShareSignature: View {
+  var color: Color = Forest.s200
+
+  var body: some View {
+    if let membership = OrganizationStore.shared.active, let banner = OrgBannerShared.display(for: membership.org) {
+      // Banner varsa yalnız banner (beyaz kapsülde, logonun eski yüksekliğinde), ad yazılmaz.
+      Image(uiImage: banner).resizable().scaledToFit()
+        .frame(height: 20 - 6).padding(.horizontal, 6).padding(.vertical, 3)
+        .background(Color.white, in: .capsule)
+        .environment(\.layoutDirection, .leftToRight)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.top, 14)
+        .accessibilityLabel(membership.org.name)
+    } else if let membership = OrganizationStore.shared.active {
+      let name = membership.org.name
+      HStack(spacing: 6) {
+        Group {
+          if let image = OrgLogoShared.load() {
+            Image(uiImage: image).resizable().scaledToFit().padding(2)
+          } else {
+            Text(String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
+              .font(.system(size: 11, weight: .semibold)).foregroundStyle(Accent.s800)
+          }
+        }
+        .frame(width: 20, height: 20)
+        .background(Color.white, in: .circle)
+        .clipShape(.circle)
+        Text(name).font(.system(size: 11)).foregroundStyle(color).lineLimit(1)
+      }
+      // Kart üstündeki SALAH başlığı gibi yön sabit: imza sağ altta.
+      .environment(\.layoutDirection, .leftToRight)
+      .frame(maxWidth: .infinity, alignment: .trailing)
+      .padding(.top, 14)
+      .accessibilityElement(children: .combine)
+    }
+  }
+}
+
+/// Duvar kağıdındaki dernek imzasının zemine göre stili (Android `WallpaperSignatureStyle` ile aynı kural).
+/// Göreli luminans 0.5'in altı koyu zemin: beyaz ad (%85), kenarsız beyaz logo kabı. Üstü açık zemin: koyu ad (slate-900, %80),
+/// ince slate-300 kenarlı beyaz logo kabı.
+enum WallpaperSignatureStyle {
+  case onDark, onLight
+
+  static let threshold = 0.5
+  /// Logo çapı, imzanın kısayol alanı (alt %12) üstündeki boşluğu ve içerik için ayrılan yükseklik (390 genişlikli birim).
+  static let logo: CGFloat = 30
+  static let gap: CGFloat = 8
+  static let reserve: CGFloat = 62
+
+  static func forLuminance(_ luminance: Double) -> WallpaperSignatureStyle { luminance < threshold ? .onDark : .onLight }
+
+  /// WCAG göreli luminans (sRGB doğrusallaştırılmış).
+  static func luminance(red: Double, green: Double, blue: Double) -> Double {
+    func lin(_ c: Double) -> Double { c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+    return 0.2126 * lin(red) + 0.7152 * lin(green) + 0.0722 * lin(blue)
+  }
+
+  static func luminance(of color: Color) -> Double {
+    var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+    UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a)
+    return luminance(red: r, green: g, blue: b)
+  }
+
+  var nameAlpha: Double { self == .onDark ? 0.85 : 0.8 }
+  var hasBorder: Bool { self == .onLight }
+}
+
+/// Duvar kağıdının alt ortası: yuvarlak logo ve altında dernek adı. Aktif üyelik yoksa hiçbir şey çizilmez; logo yoksa baş harf.
+struct WallpaperOrgSignature: View {
+  let style: WallpaperSignatureStyle
+  let scale: CGFloat
+
+  var body: some View {
+    if let membership = OrganizationStore.shared.active, let banner = OrgBannerShared.display(for: membership.org) {
+      let h = WallpaperSignatureStyle.logo * scale
+      Image(uiImage: banner).resizable().scaledToFit()
+        .frame(maxWidth: 180 * scale, maxHeight: h - 8 * scale)
+        .padding(.horizontal, 8 * scale).padding(.vertical, 4 * scale)
+        .background(Color.white, in: .capsule)
+        .overlay { if style.hasBorder { Capsule().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityLabel(membership.org.name)
+    } else if let membership = OrganizationStore.shared.active {
+      let name = membership.org.name
+      let ink = style == .onDark ? Color.white : Forest.s900
+      VStack(spacing: 4 * scale) {
+        Group {
+          if let image = OrgLogoShared.load() {
+            Image(uiImage: image).resizable().scaledToFit().padding(WallpaperSignatureStyle.logo * 0.12 * scale)
+          } else {
+            Text(String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
+              .font(.system(size: WallpaperSignatureStyle.logo * 0.36 * scale, weight: .semibold)).foregroundStyle(Accent.s700)
+          }
+        }
+        .frame(width: WallpaperSignatureStyle.logo * scale, height: WallpaperSignatureStyle.logo * scale)
+        .background(Color.white, in: .circle)
+        .clipShape(.circle)
+        .overlay { if style.hasBorder { Circle().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
+        Text(name).font(.system(size: 11 * scale, weight: .medium)).foregroundStyle(ink.opacity(style.nameAlpha)).lineLimit(1)
+      }
+      .environment(\.layoutDirection, .leftToRight)
     }
   }
 }

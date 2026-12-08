@@ -60,7 +60,7 @@ struct SettingsView: View {
             group {
               row(
                 "business-outline", t("orgs.title"),
-                sub: OrganizationStore.shared.showcase?.org.name ?? t("orgs.settingsSub"), chevron: true, last: true
+                sub: OrganizationStore.shared.current?.org.name ?? t("orgs.settingsSub"), chevron: true, last: true
               ) {
                 HomeNavigation.shared.path.append(.organizations)
               }

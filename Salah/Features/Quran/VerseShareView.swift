@@ -54,6 +54,7 @@ struct VerseShareView: View {
       Text(body).font(.system(size: textSize)).lineSpacing(11).foregroundStyle(Forest.s100)
         .multilineTextAlignment(body.count > 220 ? .leading : .center)
       Text(source).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300).multilineTextAlignment(.center).padding(.top, 20)
+      OrgShareSignature()
     }.padding(.horizontal, 24).padding(.top, 28).padding(.bottom, 24).frame(maxWidth: .infinity)
       .background(Accent.s900, in: .rect(cornerRadius: 21))
   }

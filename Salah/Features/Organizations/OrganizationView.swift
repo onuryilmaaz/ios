@@ -5,6 +5,8 @@ struct OrganizationView: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.dismiss) private var dismiss
   let id: String
+  /// Derneğim ekranına gömülü: ayrılınca ekran kapanmaz, katılma seçenekleri görünür.
+  var embedded = false
   @State private var page: OrgModels.Page?
   @State private var failed = false
   @State private var attempt = 0
@@ -54,8 +56,17 @@ struct OrganizationView: View {
 
   private func hero(_ page: OrgModels.Page) -> some View {
     let org = page.membership.org
-    return HStack(spacing: 14) {
-      OrgLogo(org: org, size: 64, onDark: true)
+    let banner = OrgBannerShared.bannerURL(org)
+    return VStack(alignment: .leading, spacing: 12) {
+      if let banner {
+        RemoteImage(url: banner, fit: true) { Color.clear }
+          .padding(8)
+          .frame(maxWidth: .infinity).frame(height: 72)
+          .background(Color.white, in: .rect(cornerRadius: 16))
+          .accessibilityLabel(t("orgs.logo"))
+      }
+      HStack(spacing: 14) {
+      if banner == nil { OrgLogo(org: org, size: 64, onDark: true) }
       VStack(alignment: .leading, spacing: 3) {
         Text(org.name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(2)
         if !OrgFormat.place(org).isEmpty {
@@ -64,6 +75,7 @@ struct OrganizationView: View {
         Text(t("orgs.role.\(page.membership.role)")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
+      }
     }
     .padding(17.5)
     .background(Accent.s800, in: .rect(cornerRadius: 24))
@@ -222,9 +234,14 @@ struct OrganizationView: View {
         Divider().overlay(tokens.line).padding(.vertical, 6)
         quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
       }
-      if !membership.isShowcase {
-        quiet("orgs.makeShowcase", color: tokens.accent) { Task { await makeShowcase() } }
+      Divider().overlay(tokens.line).padding(.vertical, 6)
+      Toggle(isOn: Binding(get: { OrganizationStore.shared.orgView }, set: { Haptics.impact(.medium); OrganizationStore.shared.setOrgView($0) })) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t("orgs.view.title")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+          Text(t("orgs.view.sub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
+        }
       }
+      .tint(tokens.accent)
       if OrgLogic.canLeave(membership.role) {
         quiet("orgs.leave", color: tokens.danger) {
           AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave() }
@@ -267,23 +284,12 @@ struct OrganizationView: View {
     }
   }
 
-  private func makeShowcase() async {
-    do {
-      OrganizationStore.shared.replace(try await OrganizationAPI.makeShowcase(id))
-      page?.membership.isShowcase = true
-      Haptics.notify(.success)
-    } catch {
-      Haptics.notify(.error)
-      Toast.error(t("common.error"), OrganizationAPI.errorText(error))
-    }
-  }
-
   private func leave() async {
     do {
       try await OrganizationAPI.leave(id)
       OrganizationStore.shared.remove(id)
       Haptics.notify(.success)
-      dismiss()
+      if !embedded { dismiss() }
     } catch {
       Haptics.notify(.error)
       Toast.error(t("common.error"), OrganizationAPI.errorText(error))

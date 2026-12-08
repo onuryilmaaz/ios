@@ -132,7 +132,7 @@ struct GreetingEditorView: View {
     }
     .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
     .fullScreenCover(isPresented: $sharing) {
-      ShareImageSheet(fallbackText: [message, dayName].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n"), cardColor: design.background) {
+      ShareImageSheet(fallbackText: [message, dayName].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n"), cardColor: design.background, signatureColor: design.textColor.opacity(0.8)) {
         ShareCardHeader()
         GreetingCardBody(kind: occasion.kind, dayName: dayName, dateText: dateText, message: message, design: design)
       }.environment(\.tokens, tokens)
@@ -144,6 +144,7 @@ struct GreetingEditorView: View {
     VStack(spacing: 0) {
       ShareCardHeader()
       GreetingCardBody(kind: occasion.kind, dayName: dayName, dateText: dateText, message: message, design: design)
+      OrgShareSignature(color: design.textColor.opacity(0.8))
     }
     .padding(.horizontal, 21).padding(.top, 24.5).padding(.bottom, 21)
     .frame(maxWidth: .infinity)
