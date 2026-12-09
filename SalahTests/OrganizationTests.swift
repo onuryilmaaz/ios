@@ -75,6 +75,58 @@ struct OrganizationTests {
     #expect(OrgLogoSync.action(target: "http://cdn.example.com/a.png", stored: nil, fileExists: false) == .remove)
   }
 
+  @Test func plateToneFollowsLuminance() {
+    func px(_ r: UInt8, _ g: UInt8, _ b: UInt8, _ a: UInt8 = 255, n: Int = 4) -> [UInt8] {
+      Array((0..<n).map { _ in [r, g, b, a] }.joined())
+    }
+    #expect(orgPlateTone(pixels: px(255, 255, 255), width: 2, height: 2) == .dark)
+    #expect(orgPlateTone(pixels: px(0, 0, 0), width: 2, height: 2) == .light)
+    #expect(orgPlateTone(pixels: px(255, 255, 255, 0), width: 2, height: 2) == .light)
+    // Saydam pikseller sayılmaz: opak beyaz + saydam siyah => açık logo.
+    #expect(orgPlateTone(pixels: px(255, 255, 255, 255, n: 2) + px(0, 0, 0, 0, n: 2), width: 2, height: 2) == .dark)
+    // Eşik: 0.82'nin altı beyaz kap (210/255 ~ 0.82).
+    #expect(orgPlateTone(pixels: px(200, 200, 200), width: 2, height: 2) == .light)
+    #expect(orgPlateTone(pixels: px(215, 215, 215), width: 2, height: 2) == .dark)
+    #expect(orgPlateTone(pixels: [], width: 0, height: 0) == .light)
+  }
+
+  @Test func headerVisualRules() {
+    #expect(orgHeaderVisual(hasBanner: true, logoAspect: 3) == .banner)
+    #expect(orgHeaderVisual(hasBanner: false, logoAspect: 1.8) == .wideLogo)
+    #expect(orgHeaderVisual(hasBanner: false, logoAspect: 1.79) == .logo)
+    #expect(orgHeaderVisual(hasBanner: false, logoAspect: 1) == .logo)
+    #expect(orgHeaderVisual(hasBanner: false, logoAspect: nil) == .logo)
+  }
+
+  @Test func logoVisibleKeyDefaultsToTrue() throws {
+    let name = "orglogo-visible-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: name))
+    defer { defaults.removePersistentDomain(forName: name) }
+    #expect(OrgLogoShared.visibleKey == "@salah_org_logo_visible")
+    #expect(OrgLogoShared.isVisible(defaults: defaults))
+    OrgLogoShared.setVisible(false, defaults: defaults)
+    #expect(!OrgLogoShared.isVisible(defaults: defaults))
+    OrgLogoShared.setVisible(true, defaults: defaults)
+    #expect(OrgLogoShared.isVisible(defaults: defaults))
+  }
+
+  @Test func imageMetaAnalyzeAndStore() throws {
+    let white = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 100)).pngData { context in
+      UIColor.white.setFill()
+      context.fill(CGRect(x: 0, y: 0, width: 200, height: 100))
+    }
+    let meta = try #require(OrgImageMeta.analyze(white))
+    #expect(meta.tone == .dark && meta.aspect == 2)
+    let container = FileManager.default.temporaryDirectory.appendingPathComponent("orgmeta-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: container) }
+    OrgLogoShared.writeMeta(meta, in: container)
+    #expect(OrgLogoShared.loadMeta(in: container) == meta)
+    #expect(OrgLogoShared.tone(in: container) == .dark)
+    try OrgLogoShared.write(Data([0]), in: container)
+    #expect(OrgLogoShared.remove(in: container))
+    #expect(OrgLogoShared.loadMeta(in: container) == nil && OrgLogoShared.tone(in: container) == .light)
+  }
+
   @Test func logoFileWriteAndCleanup() throws {
     let container = FileManager.default.temporaryDirectory.appendingPathComponent("orglogo-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: container) }

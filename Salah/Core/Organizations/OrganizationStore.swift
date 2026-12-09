@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /// Üyeliğim (tek dernek) ve "Dernek görünümü" ayarı. Üyelikler önbelleğe yazılır (renk açılışta hazır olsun);
 /// ayar cihazda tutulur, varsayılan kapalı.
@@ -12,6 +13,8 @@ final class OrganizationStore {
 
   private(set) var memberships: [OrgModels.Membership]
   private(set) var orgView: Bool
+  /// "Dernek logosunu uygulamada göster" (cihaz tercihi, App Group; widget okur). Varsayılan açık.
+  private(set) var logoVisible: Bool
 
   /// Derneğim ekranı açılınca katılma önizlemesine gidecek bağlantı (bir kez tüketilir).
   var pendingLink: OrgLogic.Link?
@@ -19,6 +22,7 @@ final class OrganizationStore {
   private init() {
     memberships = LocalStore.decode([OrgModels.Membership].self, Self.cacheKey) ?? []
     orgView = LocalStore.string(Self.viewKey) == "1"
+    logoVisible = OrgLogoShared.isVisible()
   }
 
   /// Üyelik (aktif ya da bekleyen); yoksa nil.
@@ -45,6 +49,12 @@ final class OrganizationStore {
     orgView = on
     LocalStore.set(on ? "1" : "0", for: Self.viewKey)
     AppColorStore.shared.refresh()
+  }
+
+  func setLogoVisible(_ on: Bool) {
+    logoVisible = on
+    OrgLogoShared.setVisible(on)
+    WidgetCenter.shared.reloadAllTimelines()
   }
 
   /// Üyeliği yeniler; oturum ya da modül kapalıysa temizler (widget logosu da silinir).

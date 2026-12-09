@@ -13,6 +13,21 @@ nonisolated enum OrgBannerShared {
 
   static var containerURL: URL? { OrgLogoShared.containerURL }
 
+  static func metaURL(in container: URL) -> URL {
+    container.appendingPathComponent(directory, isDirectory: true).appendingPathComponent("org_banner.json")
+  }
+
+  static func hasMeta(in container: URL? = containerURL) -> Bool {
+    guard let container else { return false }
+    return FileManager.default.fileExists(atPath: metaURL(in: container).path)
+  }
+
+  /// Banner kabının tonu; bilgi yoksa beyaz.
+  static func tone(in container: URL? = containerURL) -> OrgPlateTone {
+    guard let container else { return .light }
+    return OrgImageMeta.read(from: metaURL(in: container))?.tone ?? .light
+  }
+
   static func load(in container: URL? = containerURL) -> UIImage? {
     guard let container, let data = try? Data(contentsOf: fileURL(in: container)) else { return nil }
     return UIImage(data: data)
@@ -29,6 +44,7 @@ nonisolated enum OrgBannerShared {
     guard let container else { return false }
     let url = fileURL(in: container)
     guard FileManager.default.fileExists(atPath: url.path) else { return false }
+    try? FileManager.default.removeItem(at: metaURL(in: container))
     return (try? FileManager.default.removeItem(at: url)) != nil
   }
 
@@ -62,7 +78,7 @@ enum OrgBannerSync {
 
   static func sync(_ list: [OrgModels.Membership], enabled: Bool) {
     let target = target(list, enabled: enabled)
-    switch OrgLogoSync.action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgBannerShared.exists()) {
+    switch OrgLogoSync.action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgBannerShared.exists() && OrgBannerShared.hasMeta()) {
     case .keep:
       return
     case .remove:
@@ -85,6 +101,7 @@ enum OrgBannerSync {
     else { return }
     do {
       try OrgBannerShared.write(png, in: container)
+      if let meta = OrgImageMeta.analyze(data) { OrgImageMeta.write(meta, to: OrgBannerShared.metaURL(in: container)) }
     } catch {
       return
     }

@@ -1,11 +1,15 @@
 import Foundation
 
 /// Ağdan bağımsız, iptal edilebilir açılış akışı. Bekleyen görev iptal olursa ekranı kapatmaz.
+/// Kapanış Lottie'nin bitiş geri çağrısına değil sabit süreye bağlıdır: animasyon yüklenemese de ekran kapanır.
 @MainActor
 enum SplashSequence {
   enum Event: Equatable {
-    case drawMark, revealMoon, revealLetter(Int), pulse, showBrand, fade, finish
+    case play, showBrand, fade, finish
   }
+
+  /// `splash.json` süresi (285 kare / 78 fps, scripts/gen-splash-lottie.py) ve kaybolmadan önce logonun ek duruşu.
+  static let animationMs = 3650 + 350
 
   static func run(
     reduceMotion: Bool,
@@ -15,11 +19,7 @@ enum SplashSequence {
     let steps: [(Duration, Event)] = reduceMotion ? [
       (.zero, .showBrand), (.milliseconds(450), .fade), (.milliseconds(250), .finish)
     ] : [
-      (.zero, .drawMark), (.milliseconds(220), .revealMoon),
-      (.milliseconds(400), .revealLetter(1)), (.milliseconds(70), .revealLetter(2)),
-      (.milliseconds(70), .revealLetter(3)), (.milliseconds(70), .revealLetter(4)),
-      (.milliseconds(70), .revealLetter(5)), (.milliseconds(350), .pulse),
-      (.milliseconds(550), .fade), (.milliseconds(400), .finish)
+      (.zero, .play), (.milliseconds(animationMs), .fade), (.milliseconds(400), .finish)
     ]
     for (delay, event) in steps {
       try Task.checkCancellation()

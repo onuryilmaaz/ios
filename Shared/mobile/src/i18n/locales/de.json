@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Vereinslogo in der App anzeigen",
+    "showLogoHint": "Wenn aus, erscheint das Logo nicht auf dem Startbildschirm, in Widgets und auf geteilten Karten.",
     "title": "Mein Verein",
     "settingsSub": "Mitgliedschaften und Darstellung",
     "signIn": "Melde dich an, um deinem Verein beizutreten.",

@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Mostra il logo dell'associazione nell'app",
+    "showLogoHint": "Se disattivato, il logo non appare nella home, nei widget e nelle schede condivise.",
     "title": "La mia associazione",
     "settingsSub": "Iscrizioni e aspetto",
     "signIn": "Accedi per unirti alla tua associazione.",

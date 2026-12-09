@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Afficher le logo de l'association dans l'app",
+    "showLogoHint": "Désactivé, le logo n'apparaît ni sur l'accueil, ni dans les widgets, ni sur les cartes partagées.",
     "title": "Mon association",
     "settingsSub": "Adhésions et apparence",
     "signIn": "Connectez-vous pour rejoindre votre association.",

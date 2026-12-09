@@ -429,16 +429,17 @@ struct OrgLogoBadge: View {
   static func inline(theme: SalahTheme) -> OrgLogoBadge { OrgLogoBadge(theme: theme, spot: .inline) }
 
   var body: some View {
-    if let image = OrgLogoShared.load() {
+    if OrgLogoShared.isVisible(), let image = OrgLogoShared.load() {
+      let dark = OrgLogoShared.tone() == .dark
       Image(uiImage: image)
         .resizable()
         .scaledToFit()
         // Kabın içinde ~%92: 26 pt kap, 24 pt logo (logolar kendi kenar boşluğuyla gelir).
         .padding(1)
         .frame(width: Self.size, height: Self.size)
-        .background(Color.white, in: Circle())
+        .background(dark ? WidgetAppColor.palette.neutral(9) : Color.white, in: Circle())
         .clipShape(Circle())
-        .overlay(Circle().stroke(theme.hairline, lineWidth: 0.5))
+        .overlay { if !dark { Circle().stroke(theme.hairline, lineWidth: 0.5) } }
         .padding(.top, spot.top)
         .padding(.trailing, spot.trailing)
         .accessibilityHidden(true)

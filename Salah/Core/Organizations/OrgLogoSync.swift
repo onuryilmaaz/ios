@@ -30,7 +30,7 @@ enum OrgLogoSync {
     guard !DebugLaunch.isIsolated else { return }
     OrgBannerSync.sync(list, enabled: enabled)
     let target = target(list, enabled: enabled)
-    switch action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgLogoShared.exists()) {
+    switch action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgLogoShared.exists() && OrgLogoShared.loadMeta() != nil) {
     case .keep:
       return
     case .remove:
@@ -55,6 +55,7 @@ enum OrgLogoSync {
     else { return }
     do {
       try OrgLogoShared.write(png, in: container)
+      if let meta = OrgImageMeta.analyze(data) { OrgLogoShared.writeMeta(meta, in: container) }
     } catch {
       return
     }

@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Mostrar el logotipo de la asociación en la app",
+    "showLogoHint": "Si está desactivado, el logotipo no aparece en la pantalla de inicio, los widgets ni las tarjetas compartidas.",
     "title": "Mi asociación",
     "settingsSub": "Membresías y apariencia",
     "signIn": "Inicia sesión para unirte a tu asociación.",

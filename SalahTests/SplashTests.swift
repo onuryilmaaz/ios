@@ -13,15 +13,12 @@ struct SplashTests {
     }
     #expect(events.suffix(2) == [.fade, .finish])
     #expect(events.filter { $0 == .finish }.count == 1)
-    #expect(elapsed == (reduceMotion ? .milliseconds(700) : .milliseconds(2200)))
+    #expect(elapsed == (reduceMotion ? .milliseconds(700) : .milliseconds(SplashSequence.animationMs + 400)))
     if reduceMotion {
-      // Hareketi Azalt: döndürme, yaylanma ve halka animasyonu yok; marka hemen görünür.
+      // Hareketi Azalt: animasyon oynamaz; son kare (logo) hemen görünür.
       #expect(events == [.showBrand, .fade, .finish])
     } else {
-      #expect(events.compactMap { event -> Int? in
-        if case .revealLetter(let index) = event { return index }
-        return nil
-      } == [1, 2, 3, 4, 5])
+      #expect(events == [.play, .fade, .finish])
     }
   }
 
@@ -50,7 +47,7 @@ struct SplashTests {
     } else {
       Issue.record("İptal edilen splash tamamlanmamalı")
     }
-    #expect(events == [reduceMotion ? .showBrand : .drawMark])
+    #expect(events == [reduceMotion ? .showBrand : .play])
   }
 
   @Test func interruptedWaitDoesNotDismissNextScreen() async {

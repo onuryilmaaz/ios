@@ -116,7 +116,7 @@ struct AmelMediumView: View {
             .foregroundColor(t.textTertiary)
         }
         // Logo sağ uçta durur; sayı ona çarpmasın.
-        .padding(.trailing, OrgLogoShared.exists() ? 34 : 0)
+        .padding(.trailing, OrgLogoShared.badgeShown() ? 34 : 0)
       }
       Spacer(minLength: 8)
       VStack(spacing: 8) {

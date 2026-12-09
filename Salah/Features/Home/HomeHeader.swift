@@ -72,15 +72,18 @@ struct HomeHeader: View {
   /// Aktif dernek üyeliğinde banner (varsa) ya da küçük yuvarlak logo; üyelik yoksa, bekliyorsa ya da modül kapalıysa hiçbir şey çizilmez.
   @ViewBuilder
   private func orgLogo(maxBannerWidth: CGFloat) -> some View {
-    if let membership = OrganizationStore.shared.active {
+    if OrganizationStore.shared.logoVisible, let membership = OrganizationStore.shared.active {
       Button {
         Haptics.impact(.light)
         onOrg(membership.id)
       } label: {
-        if let banner = OrgBannerShared.bannerURL(membership.org) {
-          OrgBanner(url: banner, height: 32, maxWidth: maxBannerWidth)
-        } else {
-          OrgLogo(org: membership.org, size: 32, onDark: true)
+        switch OrgFormat.headerVisual(membership.org) {
+        case .banner:
+          OrgBanner(url: OrgBannerShared.bannerURL(membership.org), height: 32, maxWidth: maxBannerWidth, tone: OrgBannerShared.tone())
+        case .wideLogo:
+          OrgBanner(url: membership.org.logoUrl.flatMap { URL(string: $0) }, height: 32, maxWidth: maxBannerWidth, tone: OrgLogoShared.tone())
+        case .logo:
+          OrgLogo(org: membership.org, size: 32, onDark: true, tone: OrgLogoShared.tone())
         }
       }
       .buttonStyle(PressableStyle())

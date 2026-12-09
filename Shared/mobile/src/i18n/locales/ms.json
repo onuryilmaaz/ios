@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Papar logo persatuan dalam aplikasi",
+    "showLogoHint": "Apabila dimatikan, logo tidak dipaparkan pada skrin utama, widget dan kad yang dikongsi.",
     "title": "Persatuan saya",
     "settingsSub": "Keahlian dan penampilan",
     "signIn": "Log masuk untuk menyertai persatuan anda.",

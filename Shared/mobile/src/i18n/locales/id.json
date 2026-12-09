@@ -2748,6 +2748,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Tampilkan logo perkumpulan di aplikasi",
+    "showLogoHint": "Saat nonaktif, logo tidak muncul di beranda, widget, dan kartu yang dibagikan.",
     "title": "Organisasi saya",
     "settingsSub": "Keanggotaan dan tampilan",
     "signIn": "Masuk untuk bergabung dengan organisasimu.",

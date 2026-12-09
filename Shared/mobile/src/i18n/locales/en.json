@@ -2584,6 +2584,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Show the association logo in the app",
+    "showLogoHint": "When off, the logo is hidden on the home screen, widgets and shared cards.",
     "title": "My association",
     "settingsSub": "Memberships and appearance",
     "signIn": "Sign in to join your association.",

@@ -2584,6 +2584,8 @@
     }
   },
   "orgs": {
+    "showLogo": "Dernek logosunu uygulamada göster",
+    "showLogoHint": "Kapalıyken ana sayfa, widget ve paylaşılan kartlarda logo görünmez.",
     "title": "Derneğim",
     "settingsSub": "Üyelikler ve görünüm",
     "signIn": "Derneğine katılmak için giriş yap.",

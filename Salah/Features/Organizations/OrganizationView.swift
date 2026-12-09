@@ -56,17 +56,19 @@ struct OrganizationView: View {
 
   private func hero(_ page: OrgModels.Page) -> some View {
     let org = page.membership.org
-    let banner = OrgBannerShared.bannerURL(org)
+    let visual = OrgFormat.headerVisual(org)
+    let wide = visual == .banner ? OrgBannerShared.bannerURL(org) : (visual == .wideLogo ? org.logoUrl.flatMap { URL(string: $0) } : nil)
+    let tone = visual == .banner ? OrgBannerShared.tone() : OrgLogoShared.tone()
     return VStack(alignment: .leading, spacing: 12) {
-      if let banner {
-        RemoteImage(url: banner, fit: true) { Color.clear }
+      if let wide {
+        RemoteImage(url: wide, fit: true) { Color.clear }
           .padding(8)
           .frame(maxWidth: .infinity).frame(height: 72)
-          .background(Color.white, in: .rect(cornerRadius: 16))
+          .background(tone.color, in: .rect(cornerRadius: 16))
           .accessibilityLabel(t("orgs.logo"))
       }
       HStack(spacing: 14) {
-      if banner == nil { OrgLogo(org: org, size: 64, onDark: true) }
+      if wide == nil { OrgLogo(org: org, size: 64, onDark: true, tone: tone) }
       VStack(alignment: .leading, spacing: 3) {
         Text(org.name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(2)
         if !OrgFormat.place(org).isEmpty {
@@ -239,6 +241,14 @@ struct OrganizationView: View {
         VStack(alignment: .leading, spacing: 3) {
           Text(t("orgs.view.title")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
           Text(t("orgs.view.sub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
+        }
+      }
+      .tint(tokens.accent)
+      Divider().overlay(tokens.line).padding(.vertical, 6)
+      Toggle(isOn: Binding(get: { OrganizationStore.shared.logoVisible }, set: { Haptics.impact(.medium); OrganizationStore.shared.setLogoVisible($0) })) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t("orgs.showLogo")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+          Text(t("orgs.showLogoHint")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
         }
       }
       .tint(tokens.accent)
