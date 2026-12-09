@@ -56,19 +56,30 @@ struct OrganizationView: View {
 
   private func hero(_ page: OrgModels.Page) -> some View {
     let org = page.membership.org
-    let visual = OrgFormat.headerVisual(org)
-    let wide = visual == .banner ? OrgBannerShared.bannerURL(org) : (visual == .wideLogo ? org.logoUrl.flatMap { URL(string: $0) } : nil)
-    let tone = visual == .banner ? OrgBannerShared.tone() : OrgLogoShared.tone()
+    // Dernek sayfası başlığı boyuttan etkilenmez; yalnız visual (none: logo yerine baş harf) ve plate.
+    let look = OrgFormat.look(org, dark: tokens.isDark)
+    let shown = OrgFormat.headerVisual(org, look: look)
+    let visual = shown ?? OrgFormat.headerVisual(org)
+    let wide = shown == nil ? nil : (visual == .banner ? OrgBannerShared.bannerURL(org) : (visual == .wideLogo ? org.logoUrl.flatMap { URL(string: $0) } : nil))
+    let tone = OrgFormat.plate(visual, look: look)
+    var plain = org
+    plain.logoUrl = nil
     return VStack(alignment: .leading, spacing: 12) {
       if let wide {
         RemoteImage(url: wide, fit: true) { Color.clear }
           .padding(8)
           .frame(maxWidth: .infinity).frame(height: 72)
-          .background(tone.color, in: .rect(cornerRadius: 16))
+          .background(tone?.color ?? .clear, in: .rect(cornerRadius: 16))
           .accessibilityLabel(t("orgs.logo"))
       }
       HStack(spacing: 14) {
-      if wide == nil { OrgLogo(org: org, size: 64, onDark: true, tone: tone) }
+      if wide == nil {
+        if shown == nil {
+          OrgLogo(org: plain, size: 64, onDark: true, tone: .light)
+        } else {
+          OrgLogo(org: org, size: 64, onDark: true, tone: tone)
+        }
+      }
       VStack(alignment: .leading, spacing: 3) {
         Text(org.name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(2)
         if !OrgFormat.place(org).isEmpty {

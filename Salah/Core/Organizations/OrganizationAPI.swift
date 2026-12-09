@@ -14,6 +14,8 @@ enum OrgModels {
     var joinMode: String
     /// Geniş banner (isteğe bağlı; eski yanıtlarda yok). Varsa logonun yerine her yerde banner kullanılır.
     var bannerUrl: String?
+    /// Görünüm ayarı (açık/koyu tema için ayrı; null olabilir, bilinmeyen değerler varsayılana düşer).
+    var display: OrgDisplay?
   }
   struct Membership: Codable, Identifiable, Hashable {
     var org: Summary

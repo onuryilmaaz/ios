@@ -13,14 +13,15 @@ struct OrgBanner: View {
   let url: URL?
   var height: CGFloat = 32
   var maxWidth: CGFloat = 96
-  var tone: OrgPlateTone = .light
+  /// nil: kap yok (görünüm ayarı `none`), görsel doğrudan çizilir.
+  var tone: OrgPlateTone? = .light
 
   var body: some View {
     RemoteImage(url: url, fit: true) { Color.clear }
       .frame(maxWidth: maxWidth - 16, maxHeight: height - 8)
       .padding(.horizontal, 8).padding(.vertical, 4)
       .frame(height: height)
-      .background(tone.color, in: .capsule)
+      .background(tone?.color ?? .clear, in: .capsule)
       .overlay { if tone == .light { Capsule().stroke(tokens.line, lineWidth: 1) } }
       .accessibilityLabel(t("orgs.logo"))
   }
@@ -34,7 +35,8 @@ struct OrgLogo: View {
   /// Koyu zümrüt kart üstünde her temada beyaz zemin.
   var onDark = false
   /// Açık logoda koyu kap (yerel kopyadan hesaplanan ton); nil ya da `light`: eski davranış.
-  var tone: OrgPlateTone = .light
+  /// nil: kap yok (görünüm ayarı `none`), logo doğrudan çizilir.
+  var tone: OrgPlateTone? = .light
 
   var body: some View {
     let url = org.logoUrl.flatMap { URL(string: $0) }
@@ -45,7 +47,7 @@ struct OrgLogo: View {
     // Aspect fit, kırpma yok: logo kabın %92'sine sığar.
     .frame(width: size * 0.92, height: size * 0.92)
     .frame(width: size, height: size)
-    .background(tone == .dark ? Forest.s900 : (onDark || tokens.isDark ? Color.white : tokens.accentSoft), in: .circle)
+    .background(tone == nil ? .clear : (tone == .dark ? Forest.s900 : (onDark || tokens.isDark ? Color.white : tokens.accentSoft)), in: .circle)
     .clipShape(.circle)
     .overlay { if tone == .light { Circle().stroke(tokens.line, lineWidth: 1) } }
     .accessibilityLabel(t("orgs.logo"))
@@ -56,6 +58,21 @@ enum OrgFormat {
   /// Başlık görseli: banner adresi varsa banner; yoksa yerel logonun oranına göre geniş logo ya da yuvarlak logo.
   static func headerVisual(_ org: OrgModels.Summary) -> OrgHeaderVisual {
     orgHeaderVisual(hasBanner: OrgBannerShared.bannerURL(org) != nil, logoAspect: OrgLogoShared.loadMeta()?.aspect)
+  }
+
+  /// Seçili temanın görünüm ayarı (`display`; yoksa varsayılan).
+  static func look(_ org: OrgModels.Summary, dark: Bool) -> OrgLook {
+    resolveOrgLook(org.display, theme: dark ? .dark : .light)
+  }
+
+  /// Görünüm ayarına göre başlık görseli; nil: `none`.
+  static func headerVisual(_ org: OrgModels.Summary, look: OrgLook) -> OrgHeaderVisual? {
+    orgHeaderVisual(look: look, hasBanner: OrgBannerShared.bannerURL(org) != nil, logoAspect: OrgLogoShared.loadMeta()?.aspect)
+  }
+
+  /// Görselin cihazda hesaplanan tonu ile görünüm ayarının `plate` seçimi; nil: kap yok.
+  static func plate(_ visual: OrgHeaderVisual, look: OrgLook) -> OrgPlateTone? {
+    orgPlate(look: look, tone: visual == .banner ? OrgBannerShared.tone() : OrgLogoShared.tone())
   }
 
   static func date(_ iso: String?, time: Bool = false) -> String {
@@ -201,47 +218,46 @@ final class QRScannerController: UIViewController, AVCaptureMetadataOutputObject
 
 /// Paylaşım kartlarının alt köşesindeki dernek imzası: küçük yuvarlak beyaz zeminli logo ve dernek adı. Aktif üyelik
 /// yoksa hiçbir şey çizilmez. Logo App Group'taki küçük PNG'den okunur (paylaşım anında ağ beklenmez); yoksa baş harf.
+/// Görünüm ayarı kartın zeminine göre seçilir: yazı rengi açıksa zemin koyudur (`dark`), değilse `light`.
 struct OrgShareSignature: View {
   var color: Color = Forest.s200
 
   var body: some View {
     if !OrganizationStore.shared.logoVisible {
       EmptyView()
-    } else if let membership = OrganizationStore.shared.active, let banner = OrgBannerShared.display(for: membership.org) {
-      // Banner varsa yalnız banner (tona göre kapsülde, logonun eski yüksekliğinde), ad yazılmaz.
-      Image(uiImage: banner).resizable().scaledToFit()
-        .frame(height: 20 - 6).padding(.horizontal, 6).padding(.vertical, 3)
-        .background(OrgBannerShared.tone().color, in: .capsule)
-        .environment(\.layoutDirection, .leftToRight)
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.top, 14)
-        .accessibilityLabel(membership.org.name)
-    } else if let membership = OrganizationStore.shared.active, OrgFormat.headerVisual(membership.org) == .wideLogo,
-      let logo = OrgLogoShared.load()
-    {
-      // Geniş logo banner gibi: kapsülde, ad yazılmaz.
-      Image(uiImage: logo).resizable().scaledToFit()
-        .frame(height: 20 - 6).padding(.horizontal, 6).padding(.vertical, 3)
-        .background(OrgLogoShared.tone().color, in: .capsule)
-        .environment(\.layoutDirection, .leftToRight)
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.top, 14)
-        .accessibilityLabel(membership.org.name)
     } else if let membership = OrganizationStore.shared.active {
-      let name = membership.org.name
-      HStack(spacing: 6) {
+      content(membership.org)
+    }
+  }
+
+  @ViewBuilder
+  private func content(_ org: OrgModels.Summary) -> some View {
+    let look = OrgFormat.look(org, dark: WallpaperSignatureStyle.luminance(of: color) > WallpaperSignatureStyle.threshold)
+    let k = look.size.signatureScale
+    let visual = OrgFormat.headerVisual(org, look: look)
+    if visual == nil {
+      EmptyView()
+    } else if visual == .banner, let banner = OrgBannerShared.display(for: org) {
+      // Banner varsa yalnız banner (tona göre kapsülde, logonun eski yüksekliğinde), ad yazılmaz.
+      capsule(banner, plate: OrgFormat.plate(.banner, look: look), scale: k, name: org.name)
+    } else if visual == .wideLogo, let logo = OrgLogoShared.load() {
+      // Geniş logo banner gibi: kapsülde, ad yazılmaz.
+      capsule(logo, plate: OrgFormat.plate(.wideLogo, look: look), scale: k, name: org.name)
+    } else {
+      let plate = OrgFormat.plate(.logo, look: look)
+      HStack(spacing: 6 * k) {
         Group {
           if let image = OrgLogoShared.load() {
-            Image(uiImage: image).resizable().scaledToFit().padding(2)
+            Image(uiImage: image).resizable().scaledToFit().padding(plate == nil ? 0 : 2 * k)
           } else {
-            Text(String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
-              .font(.system(size: 11, weight: .semibold)).foregroundStyle(Accent.s800)
+            Text(String(org.name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
+              .font(.system(size: 11 * k, weight: .semibold)).foregroundStyle(Accent.s800)
           }
         }
-        .frame(width: 20, height: 20)
-        .background(OrgLogoShared.tone().color, in: .circle)
+        .frame(width: 20 * k, height: 20 * k)
+        .background(plate?.color ?? .clear, in: .circle)
         .clipShape(.circle)
-        Text(name).font(.system(size: 11)).foregroundStyle(color).lineLimit(1)
+        Text(org.name).font(.system(size: 11 * k)).foregroundStyle(color).lineLimit(1)
       }
       // Kart üstündeki SALAH başlığı gibi yön sabit: imza sağ altta.
       .environment(\.layoutDirection, .leftToRight)
@@ -249,6 +265,16 @@ struct OrgShareSignature: View {
       .padding(.top, 14)
       .accessibilityElement(children: .combine)
     }
+  }
+
+  private func capsule(_ image: UIImage, plate: OrgPlateTone?, scale k: CGFloat, name: String) -> some View {
+    Image(uiImage: image).resizable().scaledToFit()
+      .frame(height: (20 - 6) * k).padding(.horizontal, 6 * k).padding(.vertical, 3 * k)
+      .background(plate?.color ?? .clear, in: .capsule)
+      .environment(\.layoutDirection, .leftToRight)
+      .frame(maxWidth: .infinity, alignment: .trailing)
+      .padding(.top, 14)
+      .accessibilityLabel(name)
   }
 }
 
@@ -283,6 +309,7 @@ enum WallpaperSignatureStyle {
 }
 
 /// Duvar kağıdının alt ortası: yuvarlak logo ve altında dernek adı. Aktif üyelik yoksa hiçbir şey çizilmez; logo yoksa baş harf.
+/// Görünüm ayarı zemine göre seçilir (koyu zemin = `dark`, açık zemin = `light`).
 struct WallpaperOrgSignature: View {
   let style: WallpaperSignatureStyle
   let scale: CGFloat
@@ -290,48 +317,53 @@ struct WallpaperOrgSignature: View {
   var body: some View {
     if !OrganizationStore.shared.logoVisible {
       EmptyView()
-    } else if let membership = OrganizationStore.shared.active, let banner = OrgBannerShared.display(for: membership.org) {
-      let h = WallpaperSignatureStyle.logo * scale
-      let tone = OrgBannerShared.tone()
-      Image(uiImage: banner).resizable().scaledToFit()
-        .frame(maxWidth: 180 * scale, maxHeight: h - 8 * scale)
-        .padding(.horizontal, 8 * scale).padding(.vertical, 4 * scale)
-        .background(tone.color, in: .capsule)
-        .overlay { if style.hasBorder && tone == .light { Capsule().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityLabel(membership.org.name)
-    } else if let membership = OrganizationStore.shared.active, OrgFormat.headerVisual(membership.org) == .wideLogo,
-      let logo = OrgLogoShared.load()
-    {
-      let h = WallpaperSignatureStyle.logo * scale
-      let tone = OrgLogoShared.tone()
-      Image(uiImage: logo).resizable().scaledToFit()
-        .frame(maxWidth: 180 * scale, maxHeight: h - 8 * scale)
-        .padding(.horizontal, 8 * scale).padding(.vertical, 4 * scale)
-        .background(tone.color, in: .capsule)
-        .overlay { if style.hasBorder && tone == .light { Capsule().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityLabel(membership.org.name)
     } else if let membership = OrganizationStore.shared.active {
-      let name = membership.org.name
-      let tone = OrgLogoShared.tone()
+      content(membership.org)
+    }
+  }
+
+  @ViewBuilder
+  private func content(_ org: OrgModels.Summary) -> some View {
+    let look = OrgFormat.look(org, dark: style == .onDark)
+    let scale = scale * look.size.signatureScale
+    let visual = OrgFormat.headerVisual(org, look: look)
+    if visual == nil {
+      EmptyView()
+    } else if visual == .banner, let banner = OrgBannerShared.display(for: org) {
+      capsule(banner, plate: OrgFormat.plate(.banner, look: look), scale: scale, name: org.name)
+    } else if visual == .wideLogo, let logo = OrgLogoShared.load() {
+      capsule(logo, plate: OrgFormat.plate(.wideLogo, look: look), scale: scale, name: org.name)
+    } else {
+      let name = org.name
+      let plate = OrgFormat.plate(.logo, look: look)
       let ink = style == .onDark ? Color.white : Forest.s900
       VStack(spacing: 4 * scale) {
         Group {
           if let image = OrgLogoShared.load() {
-            Image(uiImage: image).resizable().scaledToFit().padding(WallpaperSignatureStyle.logo * 0.12 * scale)
+            Image(uiImage: image).resizable().scaledToFit().padding(plate == nil ? 0 : WallpaperSignatureStyle.logo * 0.12 * scale)
           } else {
             Text(String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
               .font(.system(size: WallpaperSignatureStyle.logo * 0.36 * scale, weight: .semibold)).foregroundStyle(Accent.s700)
           }
         }
         .frame(width: WallpaperSignatureStyle.logo * scale, height: WallpaperSignatureStyle.logo * scale)
-        .background(tone.color, in: .circle)
+        .background(plate?.color ?? .clear, in: .circle)
         .clipShape(.circle)
-        .overlay { if style.hasBorder && tone == .light { Circle().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
+        .overlay { if style.hasBorder && plate == .light { Circle().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
         Text(name).font(.system(size: 11 * scale, weight: .medium)).foregroundStyle(ink.opacity(style.nameAlpha)).lineLimit(1)
       }
       .environment(\.layoutDirection, .leftToRight)
     }
+  }
+
+  private func capsule(_ image: UIImage, plate: OrgPlateTone?, scale: CGFloat, name: String) -> some View {
+    let h = WallpaperSignatureStyle.logo * scale
+    return Image(uiImage: image).resizable().scaledToFit()
+      .frame(maxWidth: 180 * scale, maxHeight: h - 8 * scale)
+      .padding(.horizontal, 8 * scale).padding(.vertical, 4 * scale)
+      .background(plate?.color ?? .clear, in: .capsule)
+      .overlay { if style.hasBorder && plate == .light { Capsule().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
+      .environment(\.layoutDirection, .leftToRight)
+      .accessibilityLabel(name)
   }
 }

@@ -280,7 +280,7 @@ struct PrayerTrackerMediumView: View {
         }
         Spacer()
         CountLabel(count: s.count, theme: t, size: 30)
-          .padding(.trailing, OrgLogoShared.badgeShown() ? 34 : 0)
+          .padding(.trailing, OrgLogoShared.badgeSize(dark: t.isDark) > 0 ? OrgLogoShared.badgeSize(dark: t.isDark) + 8 : 0)
       }
       Spacer(minLength: 8)
       HStack(spacing: 0) {

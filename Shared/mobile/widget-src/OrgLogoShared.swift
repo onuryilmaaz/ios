@@ -77,8 +77,141 @@ nonisolated enum OrgLogoShared {
     defaults?.set(on, forKey: visibleKey)
   }
 
-  /// Widget rozeti için: anahtar açık ve logo dosyası var.
-  static func badgeShown(in container: URL? = containerURL) -> Bool { isVisible() && exists(in: container) }
+  /// Widget rozeti için: anahtar açık, logo dosyası var ve widget'ın temasındaki görünüm ayarı `none` değil.
+  static func badgeShown(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
+    isVisible(defaults: defaults) && exists(in: container) && look(dark: dark, defaults: defaults).visual != .none
+  }
+
+  /// Rozetin kare kenarı (görünüm ayarının boyutundan); rozet yoksa 0.
+  static func badgeSize(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> CGFloat {
+    badgeShown(dark: dark, in: container, defaults: defaults) ? look(dark: dark, defaults: defaults).size.badge : 0
+  }
+
+  // MARK: Görünüm ayarı (panelden gelen `display`; widget da okur)
+
+  static let displayKey = "@salah_org_display_v1"
+
+  static func loadDisplay(defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> OrgDisplay? {
+    guard let data = defaults?.data(forKey: displayKey) else { return nil }
+    return try? JSONDecoder().decode(OrgDisplay.self, from: data)
+  }
+
+  /// `display` yazılır (nil: silinir). Değiştiyse true (çağıran widget'ları yeniler).
+  @discardableResult
+  static func storeDisplay(_ display: OrgDisplay?, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
+    guard let defaults else { return false }
+    let before = defaults.data(forKey: displayKey)
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = .sortedKeys
+    if let display, let data = try? encoder.encode(display) {
+      guard before != data else { return false }
+      defaults.set(data, forKey: displayKey)
+    } else {
+      guard before != nil else { return false }
+      defaults.removeObject(forKey: displayKey)
+    }
+    return true
+  }
+
+  static func look(dark: Bool, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> OrgLook {
+    resolveOrgLook(loadDisplay(defaults: defaults), theme: dark ? .dark : .light)
+  }
+}
+
+// MARK: - Görünüm ayarı
+
+/// Panelden gelen `display`: `{ light: Look, dark: Look }`. Alanlar ham metin; bilinmeyen değer ya da beklenmeyen biçim
+/// çözümlemeyi bozmaz, `resolveOrgLook` varsayılana çevirir.
+nonisolated struct OrgDisplay: Codable, Hashable {
+  struct Look: Codable, Hashable {
+    var visual: String?
+    var plate: String?
+    var size: String?
+
+    enum CodingKeys: String, CodingKey { case visual, plate, size }
+
+    init(visual: String? = nil, plate: String? = nil, size: String? = nil) {
+      self.visual = visual
+      self.plate = plate
+      self.size = size
+    }
+
+    init(from decoder: Decoder) throws {
+      guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+      visual = (try? c.decodeIfPresent(String.self, forKey: .visual)) ?? nil
+      plate = (try? c.decodeIfPresent(String.self, forKey: .plate)) ?? nil
+      size = (try? c.decodeIfPresent(String.self, forKey: .size)) ?? nil
+    }
+  }
+
+  var light: Look?
+  var dark: Look?
+
+  enum CodingKeys: String, CodingKey { case light, dark }
+
+  init(light: Look? = nil, dark: Look? = nil) {
+    self.light = light
+    self.dark = dark
+  }
+
+  init(from decoder: Decoder) throws {
+    guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+    light = (try? c.decodeIfPresent(Look.self, forKey: .light)) ?? nil
+    dark = (try? c.decodeIfPresent(Look.self, forKey: .dark)) ?? nil
+  }
+}
+
+nonisolated enum OrgLookTheme: Equatable { case light, dark }
+
+nonisolated enum OrgLookVisual: String, Equatable { case auto, logo, banner, none }
+nonisolated enum OrgLookPlate: String, Equatable { case auto, white, dark, none }
+nonisolated enum OrgLookSize: String, Equatable {
+  case s, m, l
+
+  /// Ana sayfa başlığı: kap yüksekliği.
+  var headerHeight: CGFloat { self == .s ? 26 : (self == .l ? 38 : 32) }
+  /// Ana sayfa başlığı: kapsülün en çok genişliği.
+  var headerMaxWidth: CGFloat { self == .s ? 80 : (self == .l ? 120 : 96) }
+  /// Widget rozeti kenarı.
+  var badge: CGFloat { self == .s ? 22 : (self == .l ? 30 : 26) }
+  /// Paylaşım ve duvar kağıdı imzası ölçeği.
+  var signatureScale: CGFloat { self == .s ? 0.85 : (self == .l ? 1.2 : 1) }
+}
+
+nonisolated struct OrgLook: Equatable {
+  var visual: OrgLookVisual = .auto
+  var plate: OrgLookPlate = .auto
+  var size: OrgLookSize = .m
+}
+
+/// Seçili tema için görünüm; `display` nil, alan eksik ya da değer bilinmiyorsa `{ auto, auto, m }`.
+nonisolated func resolveOrgLook(_ display: OrgDisplay?, theme: OrgLookTheme) -> OrgLook {
+  guard let raw = theme == .dark ? display?.dark : display?.light else { return OrgLook() }
+  return OrgLook(
+    visual: raw.visual.flatMap(OrgLookVisual.init(rawValue:)) ?? .auto,
+    plate: raw.plate.flatMap(OrgLookPlate.init(rawValue:)) ?? .auto,
+    size: raw.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m)
+}
+
+/// Görünüm ayarına göre başlık görseli; nil: `none`, hiçbir yerde gösterilmez.
+/// `auto`: banner > geniş logo > logo. `logo`: banner olsa da logo (geniş logoysa kapsülde). `banner`: banner, yoksa `auto`.
+nonisolated func orgHeaderVisual(look: OrgLook, hasBanner: Bool, logoAspect: Double?) -> OrgHeaderVisual? {
+  switch look.visual {
+  case .none: return nil
+  case .auto: return orgHeaderVisual(hasBanner: hasBanner, logoAspect: logoAspect)
+  case .logo: return orgHeaderVisual(hasBanner: false, logoAspect: logoAspect)
+  case .banner: return orgHeaderVisual(hasBanner: hasBanner, logoAspect: logoAspect)
+  }
+}
+
+/// Kap zemini: `white`/`dark` zorlar, `auto` hesaplanan ton; nil: kap yok (`none`).
+nonisolated func orgPlate(look: OrgLook, tone: OrgPlateTone) -> OrgPlateTone? {
+  switch look.plate {
+  case .auto: return tone
+  case .white: return .light
+  case .dark: return .dark
+  case .none: return nil
+  }
 }
 
 /// Kap zemini: `light` beyaz kap, `dark` koyu kap (slate-900 jetonu, kenarlık yok).

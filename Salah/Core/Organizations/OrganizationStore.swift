@@ -89,6 +89,7 @@ final class OrganizationStore {
       LocalStore.set(text, for: Self.cacheKey)
     }
     OrgLogoSync.sync(list, enabled: enabled)
+    if !DebugLaunch.isIsolated, OrgLogoShared.storeDisplay(active?.org.display) { WidgetCenter.shared.reloadAllTimelines() }
     AppColorStore.shared.refresh()
   }
 }

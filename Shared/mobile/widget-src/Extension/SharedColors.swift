@@ -423,23 +423,26 @@ struct OrgLogoSpot {
 struct OrgLogoBadge: View {
   let theme: SalahTheme
   var spot = OrgLogoSpot(top: 10, trailing: 16)
+  /// Boyut görünüm ayarından (22 / 26 / 30); 26 varsayılan.
   static let size: CGFloat = 26
 
   /// Başlık satırında başka öğe olan düzenlerde logo satırın içine konur (kaplama kapalı: `OrgLogoSpot.inline`).
   static func inline(theme: SalahTheme) -> OrgLogoBadge { OrgLogoBadge(theme: theme, spot: .inline) }
 
   var body: some View {
-    if OrgLogoShared.isVisible(), let image = OrgLogoShared.load() {
-      let dark = OrgLogoShared.tone() == .dark
+    if OrgLogoShared.badgeShown(dark: theme.isDark), let image = OrgLogoShared.load() {
+      let look = OrgLogoShared.look(dark: theme.isDark)
+      let side = look.size.badge
+      let plate = orgPlate(look: look, tone: OrgLogoShared.tone())
       Image(uiImage: image)
         .resizable()
         .scaledToFit()
-        // Kabın içinde ~%92: 26 pt kap, 24 pt logo (logolar kendi kenar boşluğuyla gelir).
-        .padding(1)
-        .frame(width: Self.size, height: Self.size)
-        .background(dark ? WidgetAppColor.palette.neutral(9) : Color.white, in: Circle())
+        // Kabın içinde ~%92: logolar kendi kenar boşluğuyla gelir. Kap yoksa (none) logo doğrudan çizilir.
+        .padding(plate == nil ? 0 : 1)
+        .frame(width: side, height: side)
+        .background(plate == nil ? Color.clear : (plate == .dark ? WidgetAppColor.palette.neutral(9) : Color.white), in: Circle())
         .clipShape(Circle())
-        .overlay { if !dark { Circle().stroke(theme.hairline, lineWidth: 0.5) } }
+        .overlay { if plate == .light { Circle().stroke(theme.hairline, lineWidth: 0.5) } }
         .padding(.top, spot.top)
         .padding(.trailing, spot.trailing)
         .accessibilityHidden(true)

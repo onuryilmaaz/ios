@@ -23,9 +23,9 @@ struct HomeHeader: View {
   }
 
   /// Banner kapsülünün en çok genişliği: ortadaki SALAH yazısına ve profil düğmesine çarpmayacak kadar, en çok 96.
-  static func bannerMaxWidth(headerWidth: CGFloat) -> CGFloat {
+  static func bannerMaxWidth(headerWidth: CGFloat, cap: CGFloat = 96) -> CGFloat {
     let free = headerWidth / 2 - titleHalf - gap - 35 - 10
-    return max(48, min(96, free))
+    return max(48, min(cap, free))
   }
 
   private func content(width: CGFloat) -> some View {
@@ -43,7 +43,7 @@ struct HomeHeader: View {
         Spacer()
 
         HStack(spacing: 10) {
-          orgLogo(maxBannerWidth: Self.bannerMaxWidth(headerWidth: width))
+          orgLogo(headerWidth: width)
           Button(action: onProfile) {
             ProfileAvatar()
               .frame(width: 35, height: 35)
@@ -71,19 +71,24 @@ struct HomeHeader: View {
 
   /// Aktif dernek üyeliğinde banner (varsa) ya da küçük yuvarlak logo; üyelik yoksa, bekliyorsa ya da modül kapalıysa hiçbir şey çizilmez.
   @ViewBuilder
-  private func orgLogo(maxBannerWidth: CGFloat) -> some View {
+  private func orgLogo(headerWidth: CGFloat) -> some View {
     if OrganizationStore.shared.logoVisible, let membership = OrganizationStore.shared.active {
       Button {
         Haptics.impact(.light)
         onOrg(membership.id)
       } label: {
-        switch OrgFormat.headerVisual(membership.org) {
+        let look = OrgFormat.look(membership.org, dark: tokens.isDark)
+        let height = look.size.headerHeight
+        let width = Self.bannerMaxWidth(headerWidth: headerWidth, cap: look.size.headerMaxWidth)
+        switch OrgFormat.headerVisual(membership.org, look: look) {
         case .banner:
-          OrgBanner(url: OrgBannerShared.bannerURL(membership.org), height: 32, maxWidth: maxBannerWidth, tone: OrgBannerShared.tone())
+          OrgBanner(url: OrgBannerShared.bannerURL(membership.org), height: height, maxWidth: width, tone: OrgFormat.plate(.banner, look: look))
         case .wideLogo:
-          OrgBanner(url: membership.org.logoUrl.flatMap { URL(string: $0) }, height: 32, maxWidth: maxBannerWidth, tone: OrgLogoShared.tone())
+          OrgBanner(url: membership.org.logoUrl.flatMap { URL(string: $0) }, height: height, maxWidth: width, tone: OrgFormat.plate(.wideLogo, look: look))
         case .logo:
-          OrgLogo(org: membership.org, size: 32, onDark: true, tone: OrgLogoShared.tone())
+          OrgLogo(org: membership.org, size: height, onDark: true, tone: OrgFormat.plate(.logo, look: look))
+        case nil:
+          EmptyView()
         }
       }
       .buttonStyle(PressableStyle())

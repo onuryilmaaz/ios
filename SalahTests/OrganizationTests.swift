@@ -98,6 +98,78 @@ struct OrganizationTests {
     #expect(orgHeaderVisual(hasBanner: false, logoAspect: nil) == .logo)
   }
 
+  @Test func resolveLookDefaults() {
+    let d = OrgLook()
+    #expect(d == OrgLook(visual: .auto, plate: .auto, size: .m))
+    #expect(resolveOrgLook(nil, theme: .light) == d && resolveOrgLook(nil, theme: .dark) == d)
+    // Eksik alan: yalnız o alan varsayılan; eksik tema: varsayılan.
+    let partial = OrgDisplay(light: .init(visual: "none"), dark: nil)
+    #expect(resolveOrgLook(partial, theme: .light) == OrgLook(visual: .none, plate: .auto, size: .m))
+    #expect(resolveOrgLook(partial, theme: .dark) == d)
+    // Bilinmeyen değer varsayılana düşer, geçerli olanlar korunur.
+    let odd = OrgDisplay(light: .init(visual: "hologram", plate: "dark", size: "xl"))
+    #expect(resolveOrgLook(odd, theme: .light) == OrgLook(visual: .auto, plate: .dark, size: .m))
+    // Açık ve koyu ayrı.
+    let both = OrgDisplay(light: .init(visual: "logo", plate: "white", size: "s"), dark: .init(visual: "banner", plate: "none", size: "l"))
+    #expect(resolveOrgLook(both, theme: .light) == OrgLook(visual: .logo, plate: .white, size: .s))
+    #expect(resolveOrgLook(both, theme: .dark) == OrgLook(visual: .banner, plate: .none, size: .l))
+  }
+
+  @Test func lookSizes() {
+    #expect(OrgLookSize.s.headerHeight == 26 && OrgLookSize.m.headerHeight == 32 && OrgLookSize.l.headerHeight == 38)
+    #expect(OrgLookSize.s.headerMaxWidth == 80 && OrgLookSize.m.headerMaxWidth == 96 && OrgLookSize.l.headerMaxWidth == 120)
+    #expect(OrgLookSize.s.badge == 22 && OrgLookSize.m.badge == 26 && OrgLookSize.l.badge == 30)
+    #expect(OrgLookSize.s.signatureScale == 0.85 && OrgLookSize.m.signatureScale == 1 && OrgLookSize.l.signatureScale == 1.2)
+  }
+
+  @Test func lookVisualAndPlateRules() {
+    func vis(_ v: OrgLookVisual, banner: Bool, aspect: Double?) -> OrgHeaderVisual? {
+      orgHeaderVisual(look: OrgLook(visual: v, plate: .auto, size: .m), hasBanner: banner, logoAspect: aspect)
+    }
+    #expect(vis(.auto, banner: true, aspect: 1) == .banner)
+    #expect(vis(.none, banner: true, aspect: 3) == nil)
+    #expect(vis(.logo, banner: true, aspect: 1) == .logo)
+    #expect(vis(.logo, banner: true, aspect: 2) == .wideLogo)
+    #expect(vis(.banner, banner: true, aspect: 1) == .banner)
+    #expect(vis(.banner, banner: false, aspect: 2) == .wideLogo)
+    #expect(vis(.banner, banner: false, aspect: 1) == .logo)
+    func plate(_ p: OrgLookPlate, _ tone: OrgPlateTone) -> OrgPlateTone? {
+      orgPlate(look: OrgLook(visual: .auto, plate: p, size: .m), tone: tone)
+    }
+    #expect(plate(.auto, .dark) == .dark && plate(.auto, .light) == .light)
+    #expect(plate(.white, .dark) == .light && plate(.dark, .light) == .dark)
+    #expect(plate(.none, .dark) == nil)
+  }
+
+  @Test func displayJSONDecoding() throws {
+    let decode = { (json: String) throws -> OrgModels.Summary in
+      try JSONDecoder().decode(OrgModels.Summary.self, from: Data(json.utf8))
+    }
+    let base = #""id":"o1","slug":"y","name":"Y","color":"navy","joinMode":"open""#
+    #expect(try decode("{\(base)}").display == nil)
+    #expect(try decode("{\(base),\"display\":null}").display == nil)
+    let full = try decode("{\(base),\"display\":{\"light\":{\"visual\":\"logo\",\"plate\":\"white\",\"size\":\"s\"},\"dark\":{\"visual\":\"none\"},\"extra\":1}}")
+    #expect(resolveOrgLook(full.display, theme: .light) == OrgLook(visual: .logo, plate: .white, size: .s))
+    #expect(resolveOrgLook(full.display, theme: .dark) == OrgLook(visual: .none, plate: .auto, size: .m))
+    // Beklenmeyen biçimler çözümlemeyi bozmaz.
+    for bad in [#""display":"x""#, #""display":[1]"#, #""display":{"light":"x","dark":{"size":5}}"#] {
+      let org = try decode("{\(base),\(bad)}")
+      #expect(resolveOrgLook(org.display, theme: .light) == OrgLook() && resolveOrgLook(org.display, theme: .dark) == OrgLook())
+    }
+  }
+
+  @Test func displayStoredInDefaults() throws {
+    let defaults = try #require(UserDefaults(suiteName: "org.display.test.\(UUID().uuidString)"))
+    #expect(OrgLogoShared.loadDisplay(defaults: defaults) == nil)
+    let display = OrgDisplay(light: .init(visual: "logo", plate: "none", size: "l"))
+    #expect(OrgLogoShared.storeDisplay(display, defaults: defaults))
+    #expect(!OrgLogoShared.storeDisplay(display, defaults: defaults))
+    #expect(OrgLogoShared.look(dark: false, defaults: defaults) == OrgLook(visual: .logo, plate: .none, size: .l))
+    #expect(OrgLogoShared.look(dark: true, defaults: defaults) == OrgLook())
+    #expect(OrgLogoShared.storeDisplay(nil, defaults: defaults))
+    #expect(OrgLogoShared.loadDisplay(defaults: defaults) == nil)
+  }
+
   @Test func logoVisibleKeyDefaultsToTrue() throws {
     let name = "orglogo-visible-\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: name))
