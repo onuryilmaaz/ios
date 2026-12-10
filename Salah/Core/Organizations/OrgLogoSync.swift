@@ -1,3 +1,4 @@
+import CoreImage
 import UIKit
 import WidgetKit
 
@@ -30,7 +31,7 @@ enum OrgLogoSync {
     guard !DebugLaunch.isIsolated else { return }
     OrgBannerSync.sync(list, enabled: enabled)
     let target = target(list, enabled: enabled)
-    switch action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgLogoShared.exists() && OrgLogoShared.loadMeta() != nil) {
+    switch action(target: target, stored: LocalStore.string(urlKey), fileExists: OrgLogoShared.exists() && OrgLogoShared.loadMeta() != nil && Self.watchFileExists()) {
     case .keep:
       return
     case .remove:
@@ -38,7 +39,10 @@ enum OrgLogoSync {
       let removed = OrgLogoShared.remove()
       let hadURL = LocalStore.string(urlKey) != nil
       LocalStore.remove(urlKey)
-      if removed || hadURL { WidgetCenter.shared.reloadAllTimelines() }
+      if removed || hadURL {
+        WidgetCenter.shared.reloadAllTimelines()
+        WatchBridge.shared.push()
+      }
     case .download(let url):
       guard inFlight != url.absoluteString else { return }
       inFlight = url.absoluteString
@@ -56,17 +60,60 @@ enum OrgLogoSync {
     do {
       try OrgLogoShared.write(png, in: container)
       if let meta = OrgImageMeta.analyze(data) { OrgLogoShared.writeMeta(meta, in: container) }
+      if let watch = resized(data, side: OrgLogoShared.watchPixelSize) {
+        try? FileManager.default.createDirectory(at: OrgLogoShared.watchFileURL(in: container).deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? watch.write(to: OrgLogoShared.watchFileURL(in: container), options: .atomic)
+      }
     } catch {
       return
     }
     LocalStore.set(url.absoluteString, for: urlKey)
     WidgetCenter.shared.reloadAllTimelines()
+    WatchBridge.shared.push()
+  }
+
+  private static func watchFileExists() -> Bool {
+    guard let container = OrgLogoShared.containerURL else { return false }
+    return FileManager.default.fileExists(atPath: OrgLogoShared.watchFileURL(in: container).path)
+  }
+
+  /// Saat filigranı: ham 160 px logoya `watchSquare` biçimi pişirilir (opaklık pişirilmez; saydam zemin korunur).
+  /// `original` değişmez, `gray` gri tonlama, `white`/`black` alfa korunmuş siluet, `auto` gri (+ koyu zeminde koyu logoda ters).
+  static func bakedWatchWatermark(_ png: Data, look: OrgWatermarkLook, tone: OrgPlateTone) -> Data? {
+    guard look.mode != .off else { return nil }
+    if look.mode == .original { return png }
+    guard let input = CIImage(data: png) else { return nil }
+    var output = input
+    switch look.mode {
+    case .white, .black:
+      guard let matrix = CIFilter(name: "CIColorMatrix") else { return nil }
+      let level: CGFloat = look.mode == .white ? 1 : 0
+      matrix.setValue(input, forKey: kCIInputImageKey)
+      matrix.setValue(CIVector(x: 0, y: 0, z: 0, w: 0), forKey: "inputRVector")
+      matrix.setValue(CIVector(x: 0, y: 0, z: 0, w: 0), forKey: "inputGVector")
+      matrix.setValue(CIVector(x: 0, y: 0, z: 0, w: 0), forKey: "inputBVector")
+      matrix.setValue(CIVector(x: 0, y: 0, z: 0, w: 1), forKey: "inputAVector")
+      matrix.setValue(CIVector(x: level, y: level, z: level, w: 0), forKey: "inputBiasVector")
+      guard let out = matrix.outputImage else { return nil }
+      output = out
+    default:
+      guard let filter = CIFilter(name: "CIColorControls") else { return nil }
+      filter.setValue(input, forKey: kCIInputImageKey)
+      filter.setValue(0, forKey: kCIInputSaturationKey)
+      guard let gray = filter.outputImage else { return nil }
+      output = gray
+      if look.mode == .auto, orgWatermarkInverts(darkSurface: true, tone: tone), let invert = CIFilter(name: "CIColorInvert") {
+        invert.setValue(output, forKey: kCIInputImageKey)
+        if let inverted = invert.outputImage { output = inverted }
+      }
+    }
+    return CIContext().pngRepresentation(of: output, format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
   }
 
   /// Oranı koruyarak `pixelSize` kareye sığdırır; zemin saydam kalır (beyaz zemini görünüm çizer).
-  static func resized(_ data: Data) -> Data? {
+  static func resized(_ data: Data, side pixels: Int = OrgLogoShared.pixelSize) -> Data? {
     guard let image = UIImage(data: data), image.size.width > 0, image.size.height > 0 else { return nil }
-    let side = CGFloat(OrgLogoShared.pixelSize)
+    let side = CGFloat(pixels)
     let ratio = min(side / image.size.width, side / image.size.height)
     let size = CGSize(width: image.size.width * ratio, height: image.size.height * ratio)
     let format = UIGraphicsImageRendererFormat()

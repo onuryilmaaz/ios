@@ -225,7 +225,10 @@ struct OrgJoinSheet: View {
           .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(PressableStyle())
-        if let preview { previewCard(preview) }
+        if let preview {
+          previewCard(preview)
+          OrgContactBar(contact: preview.org.contact)
+        }
         AppButton(title: t(preview == nil ? "orgs.preview" : "orgs.join"), loading: busy, disabled: !canSubmit) { submit() }
           .padding(.top, 4)
       }

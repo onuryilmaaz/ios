@@ -132,6 +132,7 @@ struct AdminDashboardView: View {
         ScrollView {
           VStack(spacing: 14) {
             if let users = stats?["users"] { summary(users) }
+            if let orgs = stats?["organizations"], let card = orgCard(orgs) { card }
             Card {
               Text("Yönetim").font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
               VStack(spacing: 7) {
@@ -167,6 +168,38 @@ struct AdminDashboardView: View {
         }
       }
     }
+  }
+
+  /// Derneklere göre kullanıcı dağılımı; alan yoksa ya da bozuksa kart çizilmez.
+  private func orgCard(_ orgs: JSONValue) -> AnyView? {
+    guard let total = orgs["total"]?.intValue, let inOrgs = orgs["usersInOrgs"]?.intValue else { return nil }
+    var rows: [(id: String, name: String, logo: String?, members: Int)] = []
+    if case .array(let items)? = orgs["items"] {
+      for item in items {
+        guard let id = item["id"]?.stringValue, let name = item["name"]?.stringValue else { continue }
+        rows.append((id, name, item["logoUrl"]?.stringValue, item["members"]?.intValue ?? 0))
+      }
+    }
+    let dark = tokens.isDark
+    return AnyView(Card {
+      Text("Derneklere göre").font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
+      HStack(spacing: 10.5) {
+        tile("people", "Dernek", total, icon: tokens.accent, value: tokens.textPrimary, bg: dark ? Forest.s900 : Forest.s50)
+        tile("person", "Derneklerdeki kullanıcı", inOrgs, icon: tokens.accent, value: tokens.textPrimary, bg: dark ? Forest.s900 : Forest.s50)
+      }
+      VStack(spacing: 0) {
+        ForEach(rows, id: \.id) { row in
+          HStack(spacing: 10.5) {
+            OrgLogo(org: OrgModels.Summary(id: row.id, slug: row.id, name: row.name, logoUrl: row.logo, color: "forest", joinMode: "open"), size: 32)
+            Text(row.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
+              .frame(maxWidth: .infinity, alignment: .leading)
+            Text("\(row.members)").font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+          }
+          .padding(.vertical, 7)
+        }
+      }
+      .padding(.top, rows.isEmpty ? 0 : 10.5)
+    })
   }
 
   private func tile(_ icon: String, _ label: String, _ n: Int, icon iconColor: Color, value: Color, bg: Color) -> some View {

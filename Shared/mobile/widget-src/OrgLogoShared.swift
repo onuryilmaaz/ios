@@ -35,6 +35,7 @@ nonisolated enum OrgLogoShared {
     let url = fileURL(in: container)
     guard FileManager.default.fileExists(atPath: url.path) else { return false }
     try? FileManager.default.removeItem(at: metaURL(in: container))
+    try? FileManager.default.removeItem(at: watchFileURL(in: container))
     return (try? FileManager.default.removeItem(at: url)) != nil
   }
 
@@ -77,14 +78,56 @@ nonisolated enum OrgLogoShared {
     defaults?.set(on, forKey: visibleKey)
   }
 
-  /// Widget rozeti için: anahtar açık, logo dosyası var ve widget'ın temasındaki görünüm ayarı `none` değil.
-  static func badgeShown(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
-    isVisible(defaults: defaults) && exists(in: container) && look(dark: dark, defaults: defaults).visual != .none
+  // MARK: Filigran (widget ve saat; kullanıcı tercihi, varsayılan açık)
+
+  static let watermarkWidgetsKey = "@salah_org_watermark_widgets"
+  static let watermarkWatchKey = "@salah_org_watermark_watch"
+  /// Saate giden gri tonlamalı logo: kenar uzunluğu (piksel) ve dosya adı.
+  static let watchPixelSize = 160
+  /// v3: biçimi pişirilmemiş, 160 px kareye sığdırılmış logo (biçim gönderirken `watchDark` ayarına göre pişirilir).
+  static let watchFileName = "org_logo_watch_v3.png"
+
+  static func watchFileURL(in container: URL) -> URL {
+    container.appendingPathComponent(directory, isDirectory: true).appendingPathComponent(watchFileName)
   }
 
-  /// Rozetin kare kenarı (görünüm ayarının boyutundan); rozet yoksa 0.
-  static func badgeSize(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> CGFloat {
-    badgeShown(dark: dark, in: container, defaults: defaults) ? look(dark: dark, defaults: defaults).size.badge : 0
+  static func isWatermarkWidgets(defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
+    flag(watermarkWidgetsKey, defaults: defaults)
+  }
+
+  static func isWatermarkWatch(defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
+    flag(watermarkWatchKey, defaults: defaults)
+  }
+
+  static func setWatermarkWidgets(_ on: Bool, defaults: UserDefaults? = UserDefaults(suiteName: suite)) {
+    defaults?.set(on, forKey: watermarkWidgetsKey)
+  }
+
+  static func setWatermarkWatch(_ on: Bool, defaults: UserDefaults? = UserDefaults(suiteName: suite)) {
+    defaults?.set(on, forKey: watermarkWatchKey)
+  }
+
+  private static func flag(_ key: String, defaults: UserDefaults?) -> Bool {
+    guard let defaults, defaults.object(forKey: key) != nil else { return true }
+    return defaults.bool(forKey: key)
+  }
+
+  /// Widget filigranı için: "logoyu göster" açık, widget anahtarı açık, logo dosyası var, temadaki görünüm `none` değil.
+  static func widgetWatermarkShown(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
+    exists(in: container)
+      && watermarkShown(logoVisible: isVisible(defaults: defaults), toggle: isWatermarkWidgets(defaults: defaults), look: look(dark: dark, defaults: defaults))
+      && resolveWatermark(loadDisplay(defaults: defaults), surface: dark ? .widgetDark : .widgetLight).mode != .off
+  }
+
+  /// Saate gidecek ham logo (160 px, biçim pişirilmemiş) ve `watchSquare` ayarı; filigran saatte kapalıysa, ayar `off` ise
+  /// ya da logo yoksa nil. Saat koyu çizilir.
+  static func watchWatermarkSource(in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> (data: Data, look: OrgWatermarkLook)? {
+    guard let container,
+      watermarkShown(logoVisible: isVisible(defaults: defaults), toggle: isWatermarkWatch(defaults: defaults), look: look(dark: true, defaults: defaults))
+    else { return nil }
+    let wm = resolveWatermark(loadDisplay(defaults: defaults), surface: .watchSquare)
+    guard wm.mode != .off, let data = try? Data(contentsOf: watchFileURL(in: container)) else { return nil }
+    return (data, wm)
   }
 
   // MARK: Görünüm ayarı (panelden gelen `display`; widget da okur)
@@ -118,6 +161,11 @@ nonisolated enum OrgLogoShared {
   }
 }
 
+/// Filigran gösterilir mi: "logoyu uygulamada göster" açık, filigran anahtarı açık ve o temada görsel `none` değil.
+nonisolated func watermarkShown(logoVisible: Bool, toggle: Bool, look: OrgLook) -> Bool {
+  logoVisible && toggle && look.visual != .none
+}
+
 // MARK: - Görünüm ayarı
 
 /// Panelden gelen `display`: `{ light: Look, dark: Look }`. Alanlar ham metin; bilinmeyen değer ya da beklenmeyen biçim
@@ -144,20 +192,103 @@ nonisolated struct OrgDisplay: Codable, Hashable {
     }
   }
 
+  /// Filigran ayarı: dört yüzey (`widgetLight`, `widgetDark`, `watchDark`, `watchLight`), her biri `{ mode, opacity, size }`.
+  struct Watermark: Codable, Hashable {
+    struct Setting: Codable, Hashable {
+      var mode: String?
+      var opacity: Double?
+      var size: String?
+
+      enum CodingKeys: String, CodingKey { case mode, opacity, size }
+
+      init(mode: String? = nil, opacity: Double? = nil, size: String? = nil) {
+        self.mode = mode
+        self.opacity = opacity
+        self.size = size
+      }
+
+      init(from decoder: Decoder) throws {
+        guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+        mode = (try? c.decodeIfPresent(String.self, forKey: .mode)) ?? nil
+        opacity = (try? c.decodeIfPresent(Double.self, forKey: .opacity)) ?? nil
+        size = (try? c.decodeIfPresent(String.self, forKey: .size)) ?? nil
+      }
+    }
+
+    var widgetLight: Setting?
+    var widgetDark: Setting?
+    var watchDark: Setting?
+    var watchLight: Setting?
+    var watchRound: Setting?
+    var watchSquare: Setting?
+
+    enum CodingKeys: String, CodingKey { case widgetLight, widgetDark, watchDark, watchLight, watchRound, watchSquare }
+
+    init(widgetLight: Setting? = nil, widgetDark: Setting? = nil, watchDark: Setting? = nil, watchLight: Setting? = nil, watchRound: Setting? = nil, watchSquare: Setting? = nil) {
+      self.widgetLight = widgetLight
+      self.widgetDark = widgetDark
+      self.watchDark = watchDark
+      self.watchLight = watchLight
+      self.watchRound = watchRound
+      self.watchSquare = watchSquare
+    }
+
+    init(from decoder: Decoder) throws {
+      guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+      widgetLight = (try? c.decodeIfPresent(Setting.self, forKey: .widgetLight)) ?? nil
+      widgetDark = (try? c.decodeIfPresent(Setting.self, forKey: .widgetDark)) ?? nil
+      watchDark = (try? c.decodeIfPresent(Setting.self, forKey: .watchDark)) ?? nil
+      watchLight = (try? c.decodeIfPresent(Setting.self, forKey: .watchLight)) ?? nil
+      watchRound = (try? c.decodeIfPresent(Setting.self, forKey: .watchRound)) ?? nil
+      watchSquare = (try? c.decodeIfPresent(Setting.self, forKey: .watchSquare)) ?? nil
+    }
+  }
+
+  /// Paylaşım kartı ve duvar kağıdı imzası: tasarım başına görünüm (`orman`, `gece`, `kagit`, `sade`).
+  struct Cards: Codable, Hashable {
+    var orman: Look?
+    var gece: Look?
+    var kagit: Look?
+    var sade: Look?
+
+    enum CodingKeys: String, CodingKey { case orman, gece, kagit, sade }
+
+    init(orman: Look? = nil, gece: Look? = nil, kagit: Look? = nil, sade: Look? = nil) {
+      self.orman = orman
+      self.gece = gece
+      self.kagit = kagit
+      self.sade = sade
+    }
+
+    init(from decoder: Decoder) throws {
+      guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+      orman = (try? c.decodeIfPresent(Look.self, forKey: .orman)) ?? nil
+      gece = (try? c.decodeIfPresent(Look.self, forKey: .gece)) ?? nil
+      kagit = (try? c.decodeIfPresent(Look.self, forKey: .kagit)) ?? nil
+      sade = (try? c.decodeIfPresent(Look.self, forKey: .sade)) ?? nil
+    }
+  }
+
   var light: Look?
   var dark: Look?
+  var watermark: Watermark?
+  var cards: Cards?
 
-  enum CodingKeys: String, CodingKey { case light, dark }
+  enum CodingKeys: String, CodingKey { case light, dark, watermark, cards }
 
-  init(light: Look? = nil, dark: Look? = nil) {
+  init(light: Look? = nil, dark: Look? = nil, watermark: Watermark? = nil, cards: Cards? = nil) {
     self.light = light
     self.dark = dark
+    self.watermark = watermark
+    self.cards = cards
   }
 
   init(from decoder: Decoder) throws {
     guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
     light = (try? c.decodeIfPresent(Look.self, forKey: .light)) ?? nil
     dark = (try? c.decodeIfPresent(Look.self, forKey: .dark)) ?? nil
+    watermark = (try? c.decodeIfPresent(Watermark.self, forKey: .watermark)) ?? nil
+    cards = (try? c.decodeIfPresent(Cards.self, forKey: .cards)) ?? nil
   }
 }
 
@@ -191,6 +322,84 @@ nonisolated func resolveOrgLook(_ display: OrgDisplay?, theme: OrgLookTheme) -> 
     visual: raw.visual.flatMap(OrgLookVisual.init(rawValue:)) ?? .auto,
     plate: raw.plate.flatMap(OrgLookPlate.init(rawValue:)) ?? .auto,
     size: raw.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m)
+}
+
+// MARK: - Filigran ayarı (panel, karar 2026-12-10)
+
+nonisolated enum OrgWatermarkSurface: Equatable { case widgetLight, widgetDark, watchDark, watchLight, watchRound, watchSquare }
+nonisolated enum OrgWatermarkMode: String, Equatable { case auto, original, gray, white, black, off }
+
+nonisolated struct OrgWatermarkLook: Equatable {
+  var mode: OrgWatermarkMode = .auto
+  var opacity: Double
+  var size: OrgLookSize = .m
+
+  /// Widget: logo kutusunun genişlik (%45-60-75) ve yükseklik (%55-70-85) oranı.
+  var widgetWidthFraction: CGFloat { size == .s ? 0.45 : (size == .l ? 0.75 : 0.60) }
+  var widgetHeightFraction: CGFloat { size == .s ? 0.55 : (size == .l ? 0.85 : 0.70) }
+  /// Saat: logo genişliği ekranın tamamına göre %50-70-90.
+  var watchWidthFraction: CGFloat { size == .s ? 0.50 : (size == .l ? 0.90 : 0.70) }
+}
+
+nonisolated let orgWatermarkOpacityRange: ClosedRange<Double> = 0.04...0.40
+
+nonisolated func orgWatermarkDefaultOpacity(_ surface: OrgWatermarkSurface) -> Double {
+  switch surface {
+  case .widgetLight: return 0.10
+  case .widgetDark: return 0.14
+  case .watchDark, .watchLight, .watchRound, .watchSquare: return 0.22
+  }
+}
+
+/// Yüzeyin filigran ayarı; `display` nil, alan eksik ya da geçersizse (bilinmeyen biçim/boyut, aralık dışı ya da sayı olmayan opaklık)
+/// varsayılan: `auto`, yüzeye göre opaklık, `m`.
+nonisolated func resolveWatermark(_ display: OrgDisplay?, surface: OrgWatermarkSurface) -> OrgWatermarkLook {
+  let wm = display?.watermark
+  let raw: OrgDisplay.Watermark.Setting?
+  switch surface {
+  case .widgetLight: raw = wm?.widgetLight
+  case .widgetDark: raw = wm?.widgetDark
+  case .watchDark: raw = wm?.watchDark
+  case .watchLight: raw = wm?.watchLight
+  // Geri uyum: yeni yüzey yoksa `watchDark`, o da yoksa varsayılan.
+  case .watchRound: raw = wm?.watchRound ?? wm?.watchDark
+  case .watchSquare: raw = wm?.watchSquare ?? wm?.watchDark
+  }
+  var opacity = orgWatermarkDefaultOpacity(surface)
+  // Backend, web ve Android ile aynı: aralık dışı değer sınıra kırpılır, iki ondalığa yuvarlanır.
+  if let value = raw?.opacity, value.isFinite {
+    opacity = (min(orgWatermarkOpacityRange.upperBound, max(orgWatermarkOpacityRange.lowerBound, value)) * 100).rounded() / 100
+  }
+  return OrgWatermarkLook(
+    mode: raw?.mode.flatMap(OrgWatermarkMode.init(rawValue:)) ?? .auto,
+    opacity: opacity,
+    size: raw?.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m)
+}
+
+nonisolated enum OrgCardDesign: String, Equatable, CaseIterable { case orman, gece, kagit, sade }
+
+/// Paylaşım kartı / duvar kağıdı imzasının görünümü. `cards.<tasarım>` varsa o; yoksa (ya da tasarım bilinmiyorsa)
+/// kart zemini koyuysa `dark`, açıksa `light` Look.
+nonisolated func resolveCardLook(_ display: OrgDisplay?, design: OrgCardDesign?, bgIsDark: Bool) -> OrgLook {
+  var raw: OrgDisplay.Look?
+  if let design, let cards = display?.cards {
+    switch design {
+    case .orman: raw = cards.orman
+    case .gece: raw = cards.gece
+    case .kagit: raw = cards.kagit
+    case .sade: raw = cards.sade
+    }
+  }
+  guard let raw else { return resolveOrgLook(display, theme: bgIsDark ? .dark : .light) }
+  return OrgLook(
+    visual: raw.visual.flatMap(OrgLookVisual.init(rawValue:)) ?? .auto,
+    plate: raw.plate.flatMap(OrgLookPlate.init(rawValue:)) ?? .auto,
+    size: raw.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m)
+}
+
+/// `auto` için ters çevirme: zemin koyu ve logo koyuysa (kap tonu light) ya da zemin açık ve logo açıksa (kap tonu dark).
+nonisolated func orgWatermarkInverts(darkSurface: Bool, tone: OrgPlateTone) -> Bool {
+  darkSurface ? tone == .light : tone == .dark
 }
 
 /// Görünüm ayarına göre başlık görseli; nil: `none`, hiçbir yerde gösterilmez.

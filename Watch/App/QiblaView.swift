@@ -77,6 +77,7 @@ final class WatchCompass: NSObject, CLLocationManagerDelegate {
 struct QiblaView: View {
   let model: WatchModel
   @State private var compass = WatchCompass()
+  @Environment(\.isLuminanceReduced) private var ambient
 
   var body: some View {
     let theme = model.theme
@@ -92,6 +93,8 @@ struct QiblaView: View {
       }
     }
     .environment(\.layoutDirection, .leftToRight)
+    // Filigran ekranın tamamına göre ortada, pusulayla dönmeden, içeriğin arkasında.
+    .watchOrgWatermark(model, ambient: ambient)
     .onAppear { compass.start() }
     .onDisappear { compass.stop() }
   }

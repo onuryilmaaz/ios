@@ -16,6 +16,8 @@ enum OrgModels {
     var bannerUrl: String?
     /// Görünüm ayarı (açık/koyu tema için ayrı; null olabilir, bilinmeyen değerler varsayılana düşer).
     var display: OrgDisplay?
+    /// İletişim bilgileri (eski yanıtlarda yok; bozuksa boş).
+    var contact: OrgContact?
   }
   struct Membership: Codable, Identifiable, Hashable {
     var org: Summary

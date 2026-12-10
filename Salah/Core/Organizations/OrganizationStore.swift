@@ -15,6 +15,9 @@ final class OrganizationStore {
   private(set) var orgView: Bool
   /// "Dernek logosunu uygulamada göster" (cihaz tercihi, App Group; widget okur). Varsayılan açık.
   private(set) var logoVisible: Bool
+  /// Filigran anahtarları (cihaz tercihi, App Group; widget okur, saate gönderilir). Varsayılan açık.
+  private(set) var watermarkWidgets: Bool
+  private(set) var watermarkWatch: Bool
 
   /// Derneğim ekranı açılınca katılma önizlemesine gidecek bağlantı (bir kez tüketilir).
   var pendingLink: OrgLogic.Link?
@@ -23,6 +26,8 @@ final class OrganizationStore {
     memberships = LocalStore.decode([OrgModels.Membership].self, Self.cacheKey) ?? []
     orgView = LocalStore.string(Self.viewKey) == "1"
     logoVisible = OrgLogoShared.isVisible()
+    watermarkWidgets = OrgLogoShared.isWatermarkWidgets()
+    watermarkWatch = OrgLogoShared.isWatermarkWatch()
   }
 
   /// Üyelik (aktif ya da bekleyen); yoksa nil.
@@ -55,6 +60,19 @@ final class OrganizationStore {
     logoVisible = on
     OrgLogoShared.setVisible(on)
     WidgetCenter.shared.reloadAllTimelines()
+    WatchBridge.shared.push()
+  }
+
+  func setWatermarkWidgets(_ on: Bool) {
+    watermarkWidgets = on
+    OrgLogoShared.setWatermarkWidgets(on)
+    WidgetCenter.shared.reloadAllTimelines()
+  }
+
+  func setWatermarkWatch(_ on: Bool) {
+    watermarkWatch = on
+    OrgLogoShared.setWatermarkWatch(on)
+    WatchBridge.shared.push()
   }
 
   /// Üyeliği yeniler; oturum ya da modül kapalıysa temizler (widget logosu da silinir).
@@ -89,7 +107,10 @@ final class OrganizationStore {
       LocalStore.set(text, for: Self.cacheKey)
     }
     OrgLogoSync.sync(list, enabled: enabled)
-    if !DebugLaunch.isIsolated, OrgLogoShared.storeDisplay(active?.org.display) { WidgetCenter.shared.reloadAllTimelines() }
+    if !DebugLaunch.isIsolated, OrgLogoShared.storeDisplay(active?.org.display) {
+      WidgetCenter.shared.reloadAllTimelines()
+      WatchBridge.shared.push()
+    }
     AppColorStore.shared.refresh()
   }
 }

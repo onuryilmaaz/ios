@@ -182,6 +182,133 @@ struct OrganizationTests {
     #expect(OrgLogoShared.isVisible(defaults: defaults))
   }
 
+  @Test func watermarkKeysDefaultToTrue() throws {
+    let name = "orglogo-watermark-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: name))
+    defer { defaults.removePersistentDomain(forName: name) }
+    #expect(OrgLogoShared.watermarkWidgetsKey == "@salah_org_watermark_widgets")
+    #expect(OrgLogoShared.watermarkWatchKey == "@salah_org_watermark_watch")
+    #expect(OrgLogoShared.isWatermarkWidgets(defaults: defaults))
+    #expect(OrgLogoShared.isWatermarkWatch(defaults: defaults))
+    OrgLogoShared.setWatermarkWidgets(false, defaults: defaults)
+    #expect(!OrgLogoShared.isWatermarkWidgets(defaults: defaults))
+    #expect(OrgLogoShared.isWatermarkWatch(defaults: defaults))
+    OrgLogoShared.setWatermarkWatch(false, defaults: defaults)
+    #expect(!OrgLogoShared.isWatermarkWatch(defaults: defaults))
+  }
+
+  @Test func resolveWatermarkWatchSurfacesAndFallback() throws {
+    // Hiçbiri yoksa varsayılan.
+    for surface in [OrgWatermarkSurface.watchRound, .watchSquare] {
+      #expect(resolveWatermark(nil, surface: surface) == OrgWatermarkLook(mode: .auto, opacity: 0.22, size: .m))
+    }
+    // Yeni yüzey yoksa watchDark.
+    let legacy = OrgDisplay(watermark: .init(watchDark: .init(mode: "gray", opacity: 0.3, size: "l")))
+    #expect(resolveWatermark(legacy, surface: .watchSquare) == OrgWatermarkLook(mode: .gray, opacity: 0.3, size: .l))
+    #expect(resolveWatermark(legacy, surface: .watchRound) == OrgWatermarkLook(mode: .gray, opacity: 0.3, size: .l))
+    // Yeni yüzey watchDark'ı geçer; ikisi birbirinden bağımsız.
+    let both = OrgDisplay(watermark: .init(watchDark: .init(mode: "gray"), watchRound: .init(mode: "white", size: "s"), watchSquare: .init(mode: "black", opacity: 0.1)))
+    #expect(resolveWatermark(both, surface: .watchRound) == OrgWatermarkLook(mode: .white, opacity: 0.22, size: .s))
+    #expect(resolveWatermark(both, surface: .watchSquare) == OrgWatermarkLook(mode: .black, opacity: 0.1, size: .m))
+    let json = try JSONDecoder().decode(OrgDisplay.self, from: Data(#"{"watermark":{"watchSquare":{"mode":"off"},"watchRound":"x"}}"#.utf8))
+    #expect(resolveWatermark(json, surface: .watchSquare).mode == .off)
+    #expect(resolveWatermark(json, surface: .watchRound).mode == .auto)
+    #expect(OrgWatermarkLook(opacity: 0.2, size: .s).watchWidthFraction == 0.5)
+    #expect(OrgWatermarkLook(opacity: 0.2, size: .m).watchWidthFraction == 0.7)
+    #expect(OrgWatermarkLook(opacity: 0.2, size: .l).watchWidthFraction == 0.9)
+  }
+
+  @Test func resolveCardLookRules() throws {
+    let display = OrgDisplay(
+      light: .init(visual: "logo", plate: "white", size: "s"), dark: .init(visual: "banner", plate: "dark", size: "l"),
+      cards: .init(orman: .init(visual: "none"), gece: .init(visual: "logo", plate: "none", size: "bogus")))
+    // Tasarım ayarı varsa o (zemin parlaklığı önemsiz); bilinmeyen alan varsayılana düşer.
+    #expect(resolveCardLook(display, design: .orman, bgIsDark: false) == OrgLook(visual: .none, plate: .auto, size: .m))
+    #expect(resolveCardLook(display, design: .gece, bgIsDark: false) == OrgLook(visual: .logo, plate: .none, size: .m))
+    // Tasarım ayarı yoksa luminance kuralı.
+    #expect(resolveCardLook(display, design: .kagit, bgIsDark: false) == OrgLook(visual: .logo, plate: .white, size: .s))
+    #expect(resolveCardLook(display, design: .sade, bgIsDark: true) == OrgLook(visual: .banner, plate: .dark, size: .l))
+    // Tasarımı olmayan yüzey.
+    #expect(resolveCardLook(display, design: nil, bgIsDark: true) == OrgLook(visual: .banner, plate: .dark, size: .l))
+    #expect(resolveCardLook(nil, design: .orman, bgIsDark: true) == OrgLook())
+    let decoded = try JSONDecoder().decode(OrgDisplay.self, from: Data(#"{"cards":{"kagit":{"visual":"banner"},"sade":"x"}}"#.utf8))
+    #expect(resolveCardLook(decoded, design: .kagit, bgIsDark: true).visual == .banner)
+    #expect(resolveCardLook(decoded, design: .sade, bgIsDark: true) == OrgLook())
+    let bad = try JSONDecoder().decode(OrgDisplay.self, from: Data(#"{"cards":[1]}"#.utf8))
+    #expect(resolveCardLook(bad, design: .orman, bgIsDark: false) == OrgLook())
+  }
+
+  @Test func watermarkShownRule() {
+    let auto = OrgLook()
+    #expect(watermarkShown(logoVisible: true, toggle: true, look: auto))
+    #expect(!watermarkShown(logoVisible: false, toggle: true, look: auto))
+    #expect(!watermarkShown(logoVisible: true, toggle: false, look: auto))
+    #expect(!watermarkShown(logoVisible: true, toggle: true, look: OrgLook(visual: .none)))
+    #expect(watermarkShown(logoVisible: true, toggle: true, look: OrgLook(visual: .banner)))
+  }
+
+  @Test func resolveWatermarkDefaultsAndSurfaces() {
+    let surfaces: [OrgWatermarkSurface] = [.widgetLight, .widgetDark, .watchDark, .watchLight]
+    let opacities = [0.10, 0.14, 0.22, 0.22]
+    for display in [nil, OrgDisplay(), OrgDisplay(watermark: .init())] {
+      for (surface, opacity) in zip(surfaces, opacities) {
+        #expect(resolveWatermark(display, surface: surface) == OrgWatermarkLook(mode: .auto, opacity: opacity, size: .m))
+      }
+    }
+    let wm = OrgDisplay.Watermark(
+      widgetLight: .init(mode: "white", opacity: 0.3, size: "l"), widgetDark: .init(mode: "off"),
+      watchDark: .init(mode: "gray", opacity: 0.04, size: "s"), watchLight: .init(mode: "original", opacity: 0.4))
+    let display = OrgDisplay(watermark: wm)
+    #expect(resolveWatermark(display, surface: .widgetLight) == OrgWatermarkLook(mode: .white, opacity: 0.3, size: .l))
+    #expect(resolveWatermark(display, surface: .widgetDark) == OrgWatermarkLook(mode: .off, opacity: 0.14, size: .m))
+    #expect(resolveWatermark(display, surface: .watchDark) == OrgWatermarkLook(mode: .gray, opacity: 0.04, size: .s))
+    #expect(resolveWatermark(display, surface: .watchLight) == OrgWatermarkLook(mode: .original, opacity: 0.4, size: .m))
+  }
+
+  @Test func resolveWatermarkInvalidValues() {
+    for bad in [Double.nan, Double.infinity] {
+      let d = OrgDisplay(watermark: .init(watchDark: .init(mode: "bogus", opacity: bad, size: "xl")))
+      #expect(resolveWatermark(d, surface: .watchDark) == OrgWatermarkLook(mode: .auto, opacity: 0.22, size: .m))
+    }
+    // Aralık dışı sınıra kırpılır.
+    for (value, expected) in [(0.0, 0.04), (0.039, 0.04), (-0.2, 0.04), (0.401, 0.40), (1, 0.40)] {
+      let d = OrgDisplay(watermark: .init(watchDark: .init(opacity: value)))
+      #expect(resolveWatermark(d, surface: .watchDark).opacity == expected)
+    }
+    let edge = OrgDisplay(watermark: .init(widgetLight: .init(opacity: 0.40), widgetDark: .init(opacity: 0.04)))
+    #expect(resolveWatermark(edge, surface: .widgetDark).opacity == 0.04)
+    #expect(resolveWatermark(edge, surface: .widgetLight).opacity == 0.40)
+  }
+
+  @Test func watermarkSizeFractionsAndInvert() {
+    #expect(OrgWatermarkLook(opacity: 0.1, size: .s).widgetWidthFraction == 0.45)
+    #expect(OrgWatermarkLook(opacity: 0.1, size: .m).widgetWidthFraction == 0.60)
+    #expect(OrgWatermarkLook(opacity: 0.1, size: .l).widgetWidthFraction == 0.75)
+    #expect(OrgWatermarkLook(opacity: 0.1, size: .s).widgetHeightFraction == 0.55)
+    #expect(OrgWatermarkLook(opacity: 0.1, size: .l).widgetHeightFraction == 0.85)
+    #expect(orgWatermarkInverts(darkSurface: true, tone: .light))
+    #expect(!orgWatermarkInverts(darkSurface: true, tone: .dark))
+    #expect(orgWatermarkInverts(darkSurface: false, tone: .dark))
+    #expect(!orgWatermarkInverts(darkSurface: false, tone: .light))
+  }
+
+  @Test func watermarkJSONDecoding() throws {
+    let decode = { (json: String) throws -> OrgDisplay in try JSONDecoder().decode(OrgDisplay.self, from: Data(json.utf8)) }
+    let full = try decode(#"{"watermark":{"widgetLight":{"mode":"black","opacity":0.12,"size":"s"},"watchDark":{"mode":"gray"},"x":1}}"#)
+    #expect(resolveWatermark(full, surface: .widgetLight) == OrgWatermarkLook(mode: .black, opacity: 0.12, size: .s))
+    #expect(resolveWatermark(full, surface: .watchDark) == OrgWatermarkLook(mode: .gray, opacity: 0.22, size: .m))
+    #expect(resolveWatermark(full, surface: .widgetDark) == OrgWatermarkLook(mode: .auto, opacity: 0.14, size: .m))
+    for bad in [#"{"watermark":null}"#, #"{"watermark":"x"}"#, #"{"watermark":[1]}"#, #"{"watermark":{"widgetLight":"x","watchDark":{"opacity":"hi","mode":5}}}"#] {
+      let d = try decode(bad)
+      #expect(resolveWatermark(d, surface: .widgetLight) == OrgWatermarkLook(mode: .auto, opacity: 0.10, size: .m))
+      #expect(resolveWatermark(d, surface: .watchDark) == OrgWatermarkLook(mode: .auto, opacity: 0.22, size: .m))
+    }
+    // Biçim korunur (kodla/çöz).
+    let defaults = try #require(UserDefaults(suiteName: "org.wm.test.\(UUID().uuidString)"))
+    #expect(OrgLogoShared.storeDisplay(full, defaults: defaults))
+    #expect(OrgLogoShared.loadDisplay(defaults: defaults) == full)
+  }
+
   @Test func imageMetaAnalyzeAndStore() throws {
     let white = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 100)).pngData { context in
       UIColor.white.setFill()
@@ -338,5 +465,36 @@ struct OrganizationTests {
     #expect(abs(WallpaperSignatureStyle.luminance(red: 1, green: 1, blue: 1) - 1) < 0.0001)
     #expect(WallpaperSignatureStyle.forLuminance(WallpaperSignatureStyle.luminance(of: CardDesign.sade.background)) == .onDark)
     #expect(WallpaperSignatureStyle.forLuminance(WallpaperSignatureStyle.luminance(of: CardDesign.kagit.background)) == .onLight)
+  }
+
+  @Test func contactItemsOrderAndUrls() {
+    let c = OrgContact(
+      address: "Atatürk Cad. 5, Gebze", phone: "+905321234567", whatsapp: "+905321234567", email: "a@b.org",
+      website: "https://yildiz.org", instagram: "yildiz", x: "yildiz", facebook: "yildiz", youtube: "yildiz", tiktok: "yildiz", telegram: "yildiz")
+    let items = OrgContactLogic.contactItems(c)
+    #expect(items.map(\.kind) == OrgContactKind.allCases)
+    #expect(items[0].url.absoluteString == "https://www.google.com/maps/search/?api=1&query=Atat%C3%BCrk%20Cad.%205%2C%20Gebze")
+    #expect(items[1].url.absoluteString == "tel:+905321234567")
+    #expect(items[2].url.absoluteString == "https://wa.me/905321234567")
+    #expect(items[3].url.absoluteString == "mailto:a@b.org")
+    #expect(items[4].url.absoluteString == "https://yildiz.org")
+    #expect(items[5].text == "@yildiz" && items[5].url.absoluteString == "https://instagram.com/yildiz")
+    #expect(items[6].url.absoluteString == "https://x.com/yildiz")
+    #expect(items[7].url.absoluteString == "https://facebook.com/yildiz")
+    #expect(items[8].url.absoluteString == "https://youtube.com/@yildiz")
+    #expect(items[9].url.absoluteString == "https://tiktok.com/@yildiz")
+    #expect(items[10].url.absoluteString == "https://t.me/yildiz")
+  }
+
+  @Test func contactEmptyAndDecode() throws {
+    #expect(OrgContactLogic.contactItems(nil).isEmpty)
+    #expect(OrgContactLogic.contactItems(OrgContact(phone: "  ", email: "")).isEmpty)
+    let base = #"{"id":"o1","slug":"yildiz","name":"Y","color":"navy","joinMode":"open","#
+    let ok = try JSONDecoder().decode(OrgModels.Summary.self, from: Data((base + #""contact":{"phone":"+905321234567","email":5}}"#).utf8))
+    #expect(ok.contact?.phone == "+905321234567" && ok.contact?.email == nil)
+    let none = try JSONDecoder().decode(OrgModels.Summary.self, from: Data((base + #""x":1}"#).utf8))
+    #expect(none.contact == nil)
+    let bad = try JSONDecoder().decode(OrgModels.Summary.self, from: Data((base + #""contact":"oops"}"#).utf8))
+    #expect(OrgContactLogic.contactItems(bad.contact).isEmpty)
   }
 }

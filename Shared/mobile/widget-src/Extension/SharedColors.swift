@@ -278,9 +278,6 @@ struct PrayerBadge: View {
 struct SystemThemed<Content: View>: View {
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.widgetFamily) private var family
-  /// Dernek logosunun konumu (widget'ın üst/sağ kenarından uzaklık; RTL'de yön kendiliğinden döner). Varsayılan: içerik
-  /// dolgusunun içinde, başlık satırının sağ ucu. Başlık satırında başka öğe olan boyutlar için ezilir.
-  var orgLogoSpot: [WidgetFamily: OrgLogoSpot] = [:]
   let content: (SalahTheme) -> Content
 
   var body: some View {
@@ -308,10 +305,6 @@ struct SystemThemed<Content: View>: View {
       // Sistem yazı boyutuyla büyür; sabit widget alanını taşırmayacak sınırda durur.
       .dynamicTypeSize(...DynamicTypeSize.xLarge)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .overlay(alignment: .topTrailing) {
-        let spot = orgLogoSpot[family] ?? .standard(family)
-        if spot.overlay { OrgLogoBadge(theme: theme, spot: spot) }
-      }
       .salahWidgetBackground(theme)
   }
 }
@@ -339,9 +332,9 @@ extension View {
   @ViewBuilder
   func salahWidgetBackground(_ theme: SalahTheme) -> some View {
     if #available(iOS 17.0, *) {
-      containerBackground(for: .widget) { theme.canvas }
+      containerBackground(for: .widget) { ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) } }
     } else {
-      background(theme.canvas)
+      background(ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) })
     }
   }
 
@@ -404,48 +397,27 @@ extension View {
 
 // MARK: - Dernek logosu
 
-/// Ana ekran widget'larının köşesinde küçük yuvarlak, beyaz zeminli dernek logosu. Logo App Group'ta
-/// (`OrgLogoShared`) yoksa hiçbir şey çizilmez, düzen değişmez. Kilit ekranı, StandBy ve Live Activity'de kullanılmaz.
-/// Logonun widget'ın üst ve sağ kenarından uzaklığı (pt).
-struct OrgLogoSpot {
-  var top: CGFloat
-  var trailing: CGFloat
-  /// false: kaplama çizmez; logo görünümün içinde `OrgLogoBadge.inline` ile yerleştirilmiştir.
-  var overlay = true
-  static let inline = OrgLogoSpot(top: 0, trailing: 0, overlay: false)
-
-  /// Varsayılan: küçük/orta 16 dolgulu, büyük 18 dolgulu widget'ın başlık satırının sağ ucu (26 pt logo, satır ortası).
-  static func standard(_ family: WidgetFamily) -> OrgLogoSpot {
-    family == .systemLarge ? OrgLogoSpot(top: 12, trailing: 18) : OrgLogoSpot(top: 10, trailing: 16)
-  }
-}
-
-struct OrgLogoBadge: View {
-  let theme: SalahTheme
-  var spot = OrgLogoSpot(top: 10, trailing: 16)
-  /// Boyut görünüm ayarından (22 / 26 / 30); 26 varsayılan.
-  static let size: CGFloat = 26
-
-  /// Başlık satırında başka öğe olan düzenlerde logo satırın içine konur (kaplama kapalı: `OrgLogoSpot.inline`).
-  static func inline(theme: SalahTheme) -> OrgLogoBadge { OrgLogoBadge(theme: theme, spot: .inline) }
+/// Widget arka planının en altındaki dernek filigranı. Yalnız systemSmall/Medium/Large; kilit ekranı (accessory) ailelerinde yok.
+struct OrgWidgetWatermark: View {
+  @Environment(\.widgetFamily) private var family
+  let dark: Bool
 
   var body: some View {
-    if OrgLogoShared.badgeShown(dark: theme.isDark), let image = OrgLogoShared.load() {
-      let look = OrgLogoShared.look(dark: theme.isDark)
-      let side = look.size.badge
-      let plate = orgPlate(look: look, tone: OrgLogoShared.tone())
-      Image(uiImage: image)
-        .resizable()
-        .scaledToFit()
-        // Kabın içinde ~%92: logolar kendi kenar boşluğuyla gelir. Kap yoksa (none) logo doğrudan çizilir.
-        .padding(plate == nil ? 0 : 1)
-        .frame(width: side, height: side)
-        .background(plate == nil ? Color.clear : (plate == .dark ? WidgetAppColor.palette.neutral(9) : Color.white), in: Circle())
-        .clipShape(Circle())
-        .overlay { if plate == .light { Circle().stroke(theme.hairline, lineWidth: 0.5) } }
-        .padding(.top, spot.top)
-        .padding(.trailing, spot.trailing)
-        .accessibilityHidden(true)
+    if family == .systemSmall || family == .systemMedium || family == .systemLarge,
+      OrgLogoShared.widgetWatermarkShown(dark: dark), let image = OrgLogoShared.load() {
+      let look = resolveWatermark(OrgLogoShared.loadDisplay(), surface: dark ? .widgetDark : .widgetLight)
+      let treatment: OrgWatermark.Treatment = {
+        switch look.mode {
+        case .original: return .none
+        case .gray: return .gray(invert: false)
+        case .white: return .silhouette(white: true)
+        case .black: return .silhouette(white: false)
+        case .auto, .off: return .gray(invert: orgWatermarkInverts(darkSurface: dark, tone: OrgLogoShared.tone()))
+        }
+      }()
+      OrgWatermark(
+        image: image, style: .center(widthFraction: look.widgetWidthFraction, heightFraction: look.widgetHeightFraction),
+        treatment: treatment, opacity: look.opacity)
     }
   }
 }

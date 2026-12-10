@@ -1,5 +1,7 @@
 import Foundation
 import Observation
+import SwiftUI
+import UIKit
 import WatchConnectivity
 import WidgetKit
 
@@ -8,6 +10,10 @@ import WidgetKit
 @Observable
 final class WatchModel {
   private(set) var state: WatchState?
+  /// Dernek filigranı (telefondan gelen gri tonlamalı logo); kapalıysa ya da üyelik yoksa nil.
+  private(set) var watermark: UIImage? = WatchStore.loadWatermark().flatMap { UIImage(data: $0) }
+  private(set) var watermarkOpacity = WatchStore.loadWatermarkOpacity()
+  private(set) var watermarkWidthFraction = WatchStore.loadWatermarkWidthFraction()
 
   /// DEBUG: `-SalahWatchNow HH:mm` ile sahte saat (gerçek saate göre fark).
   private(set) var clockOffset: TimeInterval = 0
@@ -34,6 +40,7 @@ final class WatchModel {
     state = WatchStore.loadState()
     WL.languageOverride = state?.language ?? Self.systemLanguage
     client.onState = { [weak self] data in self?.receive(data) }
+    client.onWatermark = { [weak self] data, opacity, size in self?.receiveWatermark(data, opacity: opacity, size: size) }
     client.onDhikr = { [weak self] data in self?.tasbih.receive(data) }
     client.onActivated = { [weak self] in self?.tasbih.flush() }
     tasbih.send = { [client] data in client.sendDhikr(data) }
@@ -64,6 +71,20 @@ final class WatchModel {
   /// Ekranın saati (üretimde gerçek saat; DEBUG örnek kipinde kaydırılmış olabilir).
   func shifted(_ date: Date) -> Date { date.addingTimeInterval(clockOffset) }
 
+  func receiveWatermark(_ data: Data?, opacity: Double?, size: String?) {
+    let imageChanged = data != WatchStore.loadWatermark()
+    // Eski sürüm telefondan değer gelmezse opaklık 0.22, boyut m.
+    let styleChanged = opacity != WatchStore.defaults.object(forKey: "salah_watch_org_watermark_opacity") as? Double
+      || size != WatchStore.defaults.string(forKey: "salah_watch_org_watermark_size")
+    guard imageChanged || styleChanged else { return }
+    WatchStore.saveWatermark(data)
+    if data != nil { WatchStore.saveWatermarkStyle(opacity: opacity, size: size) }
+    watermark = data.flatMap { UIImage(data: $0) }
+    watermarkOpacity = WatchStore.loadWatermarkOpacity()
+    watermarkWidthFraction = WatchStore.loadWatermarkWidthFraction()
+    WidgetCenter.shared.reloadAllTimelines()
+  }
+
   func receive(_ data: Data) {
     guard let new = WatchState.decode(data) else { return }
     // Eski paket yenisinin üstüne yazmasın.
@@ -74,5 +95,19 @@ final class WatchModel {
     WatchStore.saveState(new)
     WidgetCenter.shared.reloadAllTimelines()
     refreshNotifications()
+  }
+}
+
+extension View {
+  /// Dernek filigranı: ekranın tamamına göre ortalanır (güvenli alan dahil), içeriğin arkasında, ambient'te yok.
+  /// Genişlik ekranın `watermarkWidthFraction`'ı; sayaç/pusula/çember dairesine kırpılmaz.
+  func watchOrgWatermark(_ model: WatchModel, ambient: Bool) -> some View {
+    background {
+      if let mark = model.watermark, !ambient {
+        OrgWatermark(image: mark, style: .center(widthFraction: model.watermarkWidthFraction), treatment: .none, opacity: model.watermarkOpacity)
+          .ignoresSafeArea()
+          .allowsHitTesting(false)
+      }
+    }
   }
 }

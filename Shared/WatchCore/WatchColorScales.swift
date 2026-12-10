@@ -36,6 +36,42 @@ nonisolated enum WatchStore {
     return state
   }
 
+  private static let watermarkKey = "salah_watch_org_watermark"
+
+  /// Telefondan gelen dernek filigranı (gri tonlamalı PNG); yoksa nil. Komplikasyon da aynı gruptan okur.
+  static func loadWatermark() -> Data? { defaults.data(forKey: watermarkKey) }
+
+  /// nil: filigran kapandı ya da üyelik bitti, görsel silinir.
+  static func saveWatermark(_ data: Data?) {
+    if let data { defaults.set(data, forKey: watermarkKey) } else { defaults.removeObject(forKey: watermarkKey) }
+    if data == nil { saveWatermarkStyle(opacity: nil, size: nil) }
+  }
+
+  private static let watermarkOpacityKey = "salah_watch_org_watermark_opacity"
+  private static let watermarkSizeKey = "salah_watch_org_watermark_size"
+  static let defaultWatermarkOpacity = 0.22
+
+  /// Filigran opaklığı (telefondan; eski sürümde gelmezse 0.22).
+  static func loadWatermarkOpacity() -> Double {
+    guard defaults.object(forKey: watermarkOpacityKey) != nil else { return defaultWatermarkOpacity }
+    let value = defaults.double(forKey: watermarkOpacityKey)
+    return (0.04...0.40).contains(value) ? value : defaultWatermarkOpacity
+  }
+
+  /// Filigran boyutu: genişliğin %50 / %70 / %90'ı (`s` / `m` / `l`; eksik ya da bilinmeyen `m`).
+  static func loadWatermarkWidthFraction() -> Double {
+    switch defaults.string(forKey: watermarkSizeKey) {
+    case "s": return 0.5
+    case "l": return 0.9
+    default: return 0.7
+    }
+  }
+
+  static func saveWatermarkStyle(opacity: Double?, size: String?) {
+    if let opacity { defaults.set(opacity, forKey: watermarkOpacityKey) } else { defaults.removeObject(forKey: watermarkOpacityKey) }
+    if let size { defaults.set(size, forKey: watermarkSizeKey) } else { defaults.removeObject(forKey: watermarkSizeKey) }
+  }
+
   static func saveState(_ state: WatchState) {
     guard let data = WatchState.encode(state) else { return }
     defaults.set(data, forKey: stateKey)

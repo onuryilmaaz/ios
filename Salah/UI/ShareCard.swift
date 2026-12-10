@@ -70,6 +70,8 @@ struct ShareImageSheet<Card: View>: View {
   var cardColor: Color = Accent.s900
   /// Alt köşedeki dernek imzasının yazı rengi (açık zeminli kartta koyulaşır).
   var signatureColor: Color = Forest.s200
+  /// Kartın tasarımı (tasarım seçimi olan kartlar); imza `cards.<tasarım>` ayarını kullanır.
+  var signatureDesign: OrgCardDesign?
   @ViewBuilder var card: Card
   @State private var shareItems: ShareItems?
 
@@ -109,7 +111,7 @@ struct ShareImageSheet<Card: View>: View {
   private var framed: some View {
     VStack(spacing: 0) {
       card
-      OrgShareSignature(color: signatureColor)
+      OrgShareSignature(color: signatureColor, design: signatureDesign)
     }
       .padding(.horizontal, 21)
       .padding(.top, 24.5)

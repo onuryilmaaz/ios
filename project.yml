@@ -260,6 +260,7 @@ targets:
       - path: Shared/mobile/widget-src/DhikrShared.swift
       - path: Shared/mobile/widget-src/GoalsShared.swift
       - path: Shared/mobile/widget-src/OrgLogoShared.swift
+      - path: Shared/mobile/widget-src/OrgWatermark.swift
       - path: Shared/mobile/widget-src/SalahAlarmMetadata.swift
       # Seçilen yerin saat dilimi (uygulama App Group'a yazar; Watch ile aynı dosya).
       - path: Shared/WatchCore/PrayerZone.swift
@@ -311,6 +312,8 @@ targets:
       - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       - path: Shared/mobile/widget-src/Extension/PrayerIcons.generated.swift
       - path: Shared/mobile/widget-src/Extension/DayRingGeometry.swift
+      # Dernek filigranı (telefondan gelen gri tonlamalı logo).
+      - path: Shared/mobile/widget-src/OrgWatermark.swift
       # Tesbihat adımları ve kuralları telefonla ortak; kıble açısı ve hizalama telefonun hesabı.
       - path: Shared/mobile/widget-src/DhikrShared.swift
       - path: Salah/Core/Prayer/QiblaMath.swift
@@ -362,6 +365,7 @@ targets:
       - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       - path: Shared/mobile/widget-src/Extension/PrayerIcons.generated.swift
       - path: Shared/mobile/widget-src/Extension/DayRingGeometry.swift
+      - path: Shared/mobile/widget-src/OrgWatermark.swift
       - path: Shared/mobile/widget-src/DhikrShared.swift
     entitlements:
       path: Watch/SalahWatchWidgets.entitlements

@@ -65,6 +65,11 @@ enum OrgFormat {
     resolveOrgLook(org.display, theme: dark ? .dark : .light)
   }
 
+  /// Paylaşım kartı / duvar kağıdı imzası: `cards.<tasarım>`; tasarım yoksa ya da ayar eksikse zemin luminansına göre `dark`/`light`.
+  static func cardLook(_ org: OrgModels.Summary, design: OrgCardDesign?, bgIsDark: Bool) -> OrgLook {
+    resolveCardLook(org.display, design: design, bgIsDark: bgIsDark)
+  }
+
   /// Görünüm ayarına göre başlık görseli; nil: `none`.
   static func headerVisual(_ org: OrgModels.Summary, look: OrgLook) -> OrgHeaderVisual? {
     orgHeaderVisual(look: look, hasBanner: OrgBannerShared.bannerURL(org) != nil, logoAspect: OrgLogoShared.loadMeta()?.aspect)
@@ -221,6 +226,8 @@ final class QRScannerController: UIViewController, AVCaptureMetadataOutputObject
 /// Görünüm ayarı kartın zeminine göre seçilir: yazı rengi açıksa zemin koyudur (`dark`), değilse `light`.
 struct OrgShareSignature: View {
   var color: Color = Forest.s200
+  /// Kartın tasarımı (orman/gece/kagit/sade); tasarım seçimi olmayan kartlarda nil (luminance kuralı).
+  var design: OrgCardDesign?
 
   var body: some View {
     if !OrganizationStore.shared.logoVisible {
@@ -232,7 +239,7 @@ struct OrgShareSignature: View {
 
   @ViewBuilder
   private func content(_ org: OrgModels.Summary) -> some View {
-    let look = OrgFormat.look(org, dark: WallpaperSignatureStyle.luminance(of: color) > WallpaperSignatureStyle.threshold)
+    let look = OrgFormat.cardLook(org, design: design, bgIsDark: WallpaperSignatureStyle.luminance(of: color) > WallpaperSignatureStyle.threshold)
     let k = look.size.signatureScale
     let visual = OrgFormat.headerVisual(org, look: look)
     if visual == nil {
@@ -313,6 +320,7 @@ enum WallpaperSignatureStyle {
 struct WallpaperOrgSignature: View {
   let style: WallpaperSignatureStyle
   let scale: CGFloat
+  var design: OrgCardDesign?
 
   var body: some View {
     if !OrganizationStore.shared.logoVisible {
@@ -324,7 +332,7 @@ struct WallpaperOrgSignature: View {
 
   @ViewBuilder
   private func content(_ org: OrgModels.Summary) -> some View {
-    let look = OrgFormat.look(org, dark: style == .onDark)
+    let look = OrgFormat.cardLook(org, design: design, bgIsDark: style == .onDark)
     let scale = scale * look.size.signatureScale
     let visual = OrgFormat.headerVisual(org, look: look)
     if visual == nil {
@@ -365,5 +373,71 @@ struct WallpaperOrgSignature: View {
       .overlay { if style.hasBorder && plate == .light { Capsule().stroke(Forest.s300, lineWidth: 0.75 * scale) } }
       .environment(\.layoutDirection, .leftToRight)
       .accessibilityLabel(name)
+  }
+}
+
+/// Hızlı iletişim satırı: yatay kaydırılan yuvarlak düğmeler (yol tarifi, ara, WhatsApp, e-posta, web, sosyal) ve altında adres.
+/// Dokununca açar, uzun basınca metni kopyalar. Hiç bilgi yoksa görünmez.
+struct OrgContactBar: View {
+  @Environment(\.tokens) private var tokens
+  @Environment(\.openURL) private var openURL
+  let contact: OrgContact?
+
+  var body: some View {
+    let items = OrgContactLogic.contactItems(contact)
+    if !items.isEmpty {
+      VStack(alignment: .leading, spacing: 8) {
+        ScrollView(.horizontal) {
+          HStack(alignment: .top, spacing: 14) {
+            ForEach(items) { item in button(item) }
+          }
+          .padding(.horizontal, 4)
+        }
+        .scrollIndicators(.hidden)
+        if let address = items.first(where: { $0.kind == .address }) {
+          Text(address.text).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 4)
+            .contentShape(.rect)
+            .onTapGesture { open(address) }
+            .onLongPressGesture { copy(address) }
+            .accessibilityAddTraits(.isButton)
+        }
+      }
+    }
+  }
+
+  private func label(_ item: OrgContactItem) -> String {
+    switch item.kind {
+    case .address: t("orgs.contactDirections")
+    case .phone: t("orgs.contactCall")
+    default: t(item.kind.titleKey)
+    }
+  }
+
+  private func button(_ item: OrgContactItem) -> some View {
+    VStack(spacing: 6) {
+      Ionicon(item.kind.icon, size: 22, color: tokens.accent)
+        .frame(width: 48, height: 48).background(tokens.accentSoft, in: .circle)
+      Text(label(item)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).lineLimit(1)
+    }
+    .frame(minWidth: 56)
+    .contentShape(.rect)
+    .onTapGesture { open(item) }
+    .onLongPressGesture { copy(item) }
+    .accessibilityElement(children: .combine)
+    .accessibilityLabel(label(item))
+    .accessibilityAddTraits(.isButton)
+  }
+
+  private func open(_ item: OrgContactItem) {
+    Haptics.impact(.light)
+    openURL(item.url)
+  }
+
+  private func copy(_ item: OrgContactItem) {
+    Haptics.notify(.success)
+    UIPasteboard.general.string = item.text
+    Toast.success(t("orgs.contactCopied"))
   }
 }

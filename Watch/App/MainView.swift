@@ -23,6 +23,7 @@ struct MainView: View {
       prayerScreen
       if !ambient { shortcuts }
     }
+    .watchOrgWatermark(model, ambient: ambient)
   }
 
   /// Tesbihat ve Kıble kısayolları.

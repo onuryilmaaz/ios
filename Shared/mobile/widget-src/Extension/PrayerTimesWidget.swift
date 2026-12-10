@@ -332,8 +332,6 @@ struct PrayerTimesLargeView: View {
         HStack(alignment: .top) {
           CountdownBlock(window: w, theme: t, size: 38)
           Spacer()
-          // Logo, rozetin solunda ve rozetle aynı hizada (rozetin genişliği alarm saatine göre değişir).
-          OrgLogoBadge.inline(theme: t).frame(height: 40).padding(.trailing, 8)
           HeaderBadge(key: w.key, now: entry.date, theme: t, size: 40)
         }
         .accessibilityElement(children: .combine)
@@ -530,7 +528,7 @@ struct PrayerTimesWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: PrayerTimesProvider(theme: .dark)) { entry in
-      SystemThemed(orgLogoSpot: [.systemSmall: OrgLogoSpot(top: 17, trailing: 16), .systemMedium: OrgLogoSpot(top: 17, trailing: 169), .systemLarge: .inline]) { theme in
+      SystemThemed { theme in
         PrayerTimesWidgetEntryView(entry: PrayerTimesEntry(date: entry.date, data: entry.data, tracker: entry.tracker, theme: theme))
       }
       .widgetURL(URL(string: "salah://home"))

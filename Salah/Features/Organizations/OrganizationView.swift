@@ -20,8 +20,8 @@ struct OrganizationView: View {
       if let page {
         ScrollView {
           VStack(alignment: .leading, spacing: 14) {
-            hero(page)
-            stats(page.stats)
+            cover(page)
+            OrgContactBar(contact: page.membership.org.contact)
             announcements(page.announcements)
             events(page.events)
             hatims(page.hatims, role: page.membership.role)
@@ -54,60 +54,74 @@ struct OrganizationView: View {
 
   // MARK: Bölümler
 
-  private func hero(_ page: OrgModels.Page) -> some View {
+  private func cover(_ page: OrgModels.Page) -> some View {
     let org = page.membership.org
-    // Dernek sayfası başlığı boyuttan etkilenmez; yalnız visual (none: logo yerine baş harf) ve plate.
+    let role = page.membership.role
+    // Başlık boyuttan etkilenmez; yalnız visual (none: logo yerine baş harf) ve plate.
     let look = OrgFormat.look(org, dark: tokens.isDark)
     let shown = OrgFormat.headerVisual(org, look: look)
     let visual = shown ?? OrgFormat.headerVisual(org)
-    let wide = shown == nil ? nil : (visual == .banner ? OrgBannerShared.bannerURL(org) : (visual == .wideLogo ? org.logoUrl.flatMap { URL(string: $0) } : nil))
     let tone = OrgFormat.plate(visual, look: look)
     var plain = org
     plain.logoUrl = nil
-    return VStack(alignment: .leading, spacing: 12) {
-      if let wide {
-        RemoteImage(url: wide, fit: true) { Color.clear }
-          .padding(8)
-          .frame(maxWidth: .infinity).frame(height: 72)
-          .background(tone?.color ?? .clear, in: .rect(cornerRadius: 16))
+    let band = tokens.isDark ? Accent.s900 : Accent.s800
+    return VStack(alignment: .leading, spacing: 0) {
+      if shown != nil, visual == .banner, let url = OrgBannerShared.bannerURL(org) {
+        // Android ile aynı: banner kırpılmadan sığdırılır, kenarda boşluk, arkasında plaka rengi.
+        RemoteImage(url: url, fit: true) { Color.clear }
+          .padding(.horizontal, 16).padding(.vertical, 10)
+          .frame(maxWidth: .infinity).aspectRatio(3, contentMode: .fit)
+          .background(tone?.color ?? tokens.accentSoft)
+          .clipped()
           .accessibilityLabel(t("orgs.logo"))
-      }
-      HStack(spacing: 14) {
-      if wide == nil {
-        if shown == nil {
-          OrgLogo(org: plain, size: 64, onDark: true, tone: .light)
-        } else {
-          OrgLogo(org: org, size: 64, onDark: true, tone: tone)
+      } else {
+        ZStack {
+          band
+          if shown != nil, visual == .wideLogo, let url = org.logoUrl.flatMap({ URL(string: $0) }) {
+            RemoteImage(url: url, fit: true) { Color.clear }
+              .padding(8)
+              .frame(maxWidth: 220).frame(height: 64)
+              .background(tone?.color ?? .clear, in: .rect(cornerRadius: 16))
+              .accessibilityLabel(t("orgs.logo"))
+          } else if shown == nil {
+            OrgLogo(org: plain, size: 64, onDark: true, tone: .light)
+          } else {
+            OrgLogo(org: org, size: 64, onDark: true, tone: tone)
+          }
         }
+        .frame(maxWidth: .infinity).frame(height: 104)
       }
-      VStack(alignment: .leading, spacing: 3) {
-        Text(org.name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(2)
+      VStack(alignment: .center, spacing: 4) {
+        Text(org.name).font(.system(size: 22, weight: .bold)).foregroundStyle(tokens.textPrimary).lineLimit(3).multilineTextAlignment(.center)
         if !OrgFormat.place(org).isEmpty {
-          Text(OrgFormat.place(org)).font(.system(size: 14)).foregroundStyle(.white.opacity(0.85))
+          Text(OrgFormat.place(org)).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
         }
-        Text(t("orgs.role.\(page.membership.role)")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
+        if role != "member" {
+          Text(t("orgs.role.\(role)")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Gold.s700)
+            .padding(.horizontal, 10).frame(height: 24)
+            .background(Gold.s200, in: .capsule)
+            .padding(.top, 4)
+        }
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      }
-    }
-    .padding(17.5)
-    .background(Accent.s800, in: .rect(cornerRadius: 24))
-    .accessibilityElement(children: .combine)
-  }
-
-  private func stats(_ stats: OrgModels.Stats) -> some View {
-    Card {
+      .frame(maxWidth: .infinity, alignment: .center)
+      .padding(.horizontal, 17.5).padding(.top, 14).padding(.bottom, 14)
+      Divider().overlay(tokens.line)
       HStack(spacing: 0) {
-        stat(stats.members, "orgs.stats.members")
-        stat(stats.todayPrayers, "orgs.stats.today")
-        stat(stats.weekPrayers, "orgs.stats.week")
+        stat(page.stats.members, "orgs.stats.members")
+        stat(page.stats.todayPrayers, "orgs.stats.today")
+        stat(page.stats.weekPrayers, "orgs.stats.week")
       }
+      .padding(.vertical, 12).padding(.horizontal, 8)
     }
+    .frame(maxWidth: .infinity)
+    .background(tokens.surface)
+    .clipShape(.rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
   }
 
   private func stat(_ value: Int, _ key: String) -> some View {
     VStack(spacing: 3) {
-      Text("\(value)").font(.system(size: 22, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+      Text("\(value)").font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
       Text(t(key)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
     }
     .frame(maxWidth: .infinity)
@@ -122,12 +136,11 @@ struct OrganizationView: View {
     .padding(.bottom, 8)
   }
 
+  @ViewBuilder
   private func announcements(_ list: [OrgModels.Announcement]) -> some View {
+    if !list.isEmpty {
     Card {
       section("megaphone-outline", "orgs.announcements")
-      if list.isEmpty {
-        Text(t("orgs.noAnnouncements")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
-      }
       ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
         if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
         VStack(alignment: .leading, spacing: 3) {
@@ -139,14 +152,14 @@ struct OrganizationView: View {
         .accessibilityElement(children: .combine)
       }
     }
+    }
   }
 
+  @ViewBuilder
   private func events(_ list: [OrgModels.Event]) -> some View {
+    if !list.isEmpty {
     Card {
       section("calendar-outline", "orgs.events")
-      if list.isEmpty {
-        Text(t("orgs.noEvents")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
-      }
       ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
         if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
         VStack(alignment: .leading, spacing: 3) {
@@ -161,6 +174,7 @@ struct OrganizationView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
       }
+    }
     }
   }
 
@@ -231,23 +245,12 @@ struct OrganizationView: View {
     .buttonStyle(PressableStyle(pressedOpacity: 0.7))
   }
 
+  @ViewBuilder
   private func settings(_ page: OrgModels.Page) -> some View {
     let membership = page.membership
     let org = membership.org
-    return Card {
-      section("settings-outline", "orgs.settings")
-      Toggle(isOn: Binding(get: { membership.shareLearn }, set: { on in Haptics.impact(.medium); Task { await setShareLearn(on) } })) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.shareLearn")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-          Text(t("orgs.shareLearnSub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        }
-      }
-      .tint(tokens.accent)
-      if !(org.city ?? "").isEmpty {
-        Divider().overlay(tokens.line).padding(.vertical, 6)
-        quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
-      }
-      Divider().overlay(tokens.line).padding(.vertical, 6)
+    Card {
+      section("color-palette-outline", "orgs.settingsLook")
       Toggle(isOn: Binding(get: { OrganizationStore.shared.orgView }, set: { Haptics.impact(.medium); OrganizationStore.shared.setOrgView($0) })) {
         VStack(alignment: .leading, spacing: 3) {
           Text(t("orgs.view.title")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
@@ -263,12 +266,42 @@ struct OrganizationView: View {
         }
       }
       .tint(tokens.accent)
-      if OrgLogic.canLeave(membership.role) {
-        quiet("orgs.leave", color: tokens.danger) {
-          AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave() }
+      watermarkToggle("orgs.watermarkWidgets", isOn: OrganizationStore.shared.watermarkWidgets) { OrganizationStore.shared.setWatermarkWidgets($0) }
+      watermarkToggle("orgs.watermarkWatch", isOn: OrganizationStore.shared.watermarkWatch) { OrganizationStore.shared.setWatermarkWatch($0) }
+      Text(t("orgs.watermarkHint")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 4)
+    }
+    Card {
+      section("lock-closed-outline", "orgs.settingsPrivacy")
+      Toggle(isOn: Binding(get: { membership.shareLearn }, set: { on in Haptics.impact(.medium); Task { await setShareLearn(on) } })) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t("orgs.shareLearn")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+          Text(t("orgs.shareLearnSub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
         }
       }
+      .tint(tokens.accent)
+      if !(org.city ?? "").isEmpty {
+        Divider().overlay(tokens.line).padding(.vertical, 6)
+        quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
+      }
     }
+    if OrgLogic.canLeave(membership.role) {
+      quiet("orgs.leave", color: tokens.danger) {
+        AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave() }
+      }
+      .padding(.horizontal, 4)
+    }
+  }
+
+  /// Filigran anahtarı: "logoyu göster" kapalıyken pasif.
+  private func watermarkToggle(_ key: String, isOn: Bool, set: @escaping (Bool) -> Void) -> some View {
+    Toggle(isOn: Binding(get: { isOn }, set: { Haptics.impact(.medium); set($0) })) {
+      Text(t(key)).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+    }
+    .tint(tokens.accent)
+    .disabled(!OrganizationStore.shared.logoVisible)
+    .padding(.top, 10)
   }
 
   private func quiet(_ key: String, color: Color, action: @escaping () -> Void) -> some View {

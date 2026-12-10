@@ -14,6 +14,8 @@ final class WatchBridge: NSObject {
   private var session: WCSession?
   private var lastSent: WatchState?
   private var lastDhikr: WatchDhikrSnapshot?
+  private var lastWatermark: Data?
+  private var lastWatermarkStyle: String?
   private var pushTask: Task<Void, Never>?
 
   private override init() { super.init() }
@@ -43,14 +45,26 @@ final class WatchBridge: NSObject {
     guard let session, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
     let state = WatchStateBuilder.build()
     let dhikr = DhikrStore.shared.watchSnapshot()
-    if !force, let lastSent, lastSent.sameContent(as: state), lastDhikr == dhikr { return }
+    // Dernek filigranı: gri tonlamalı 160 px PNG; kapalıysa ya da üyelik bittiyse anahtar hiç gönderilmez (saat siler).
+    // `watchSquare` ayarının biçimi PNG'ye pişirilir; opaklık ve boyut ayrı gider, saat çizerken uygular.
+    let source = OrgLogoShared.watchWatermarkSource()
+    let watermark = source.flatMap { OrgLogoSync.bakedWatchWatermark($0.data, look: $0.look, tone: OrgLogoShared.tone()) }
+    let style = watermark == nil ? nil : source.map { "\($0.look.opacity)|\($0.look.size.rawValue)" }
+    if !force, let lastSent, lastSent.sameContent(as: state), lastDhikr == dhikr, lastWatermark == watermark, lastWatermarkStyle == style { return }
     guard let data = WatchState.encode(state) else { return }
     var context: [String: Any] = ["state": data]
     if let dhikrData = WatchDhikrSync.encode(dhikr) { context["dhikr"] = dhikrData }
+    if let watermark, let look = source?.look {
+      context["watermark"] = watermark
+      context["watermarkOpacity"] = look.opacity
+      context["watermarkSize"] = look.size.rawValue
+    }
     do {
       try session.updateApplicationContext(context)
       lastSent = state
       lastDhikr = dhikr
+      lastWatermark = watermark
+      lastWatermarkStyle = style
     } catch {
       // Eşleşme ya da oturum hazır değil: sonraki tetikleyicide yeniden denenir.
     }

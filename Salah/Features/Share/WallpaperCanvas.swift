@@ -118,7 +118,7 @@ struct WallpaperCanvas: View {
       // Alt %12 kilit ekranı kısayollarına ayrılmış; imza onun hemen üstünde, ortada. Stil zemin luminansına göre.
       VStack(spacing: 0) {
         Spacer(minLength: 0)
-        WallpaperOrgSignature(style: .forLuminance(WallpaperSignatureStyle.luminance(of: design.background)), scale: s)
+        WallpaperOrgSignature(style: .forLuminance(WallpaperSignatureStyle.luminance(of: design.background)), scale: s, design: OrgCardDesign(rawValue: design.rawValue))
           .padding(.horizontal, 38 * s)
         Color.clear.frame(height: size.height * 0.12 + WallpaperSignatureStyle.gap * s)
       }

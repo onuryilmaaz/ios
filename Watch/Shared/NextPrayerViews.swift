@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 
 /// Komplikasyon girişi: metinler giriş oluşturulurken seçili dilde hazırlanır (WidgetKit girişleri
@@ -130,6 +131,13 @@ struct NextPrayerView: View {
           .minimumScaleFactor(0.6)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .background {
+      if let data = WatchStore.loadWatermark(), let mark = UIImage(data: data) {
+        OrgWatermark(
+          image: mark, style: .center(widthFraction: WatchStore.loadWatermarkWidthFraction()), treatment: .none,
+          opacity: WatchStore.loadWatermarkOpacity())
+      }
     }
   }
 

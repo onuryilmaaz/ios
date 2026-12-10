@@ -11,7 +11,8 @@ enum AdminPreview {
       "premiumUntil": "2027-10-18T00:00:00Z"]
     let value: Any
     if path == "/admin/dashboard" {
-      value = ["users": ["total": 128, "active": 120, "inactive": 8], "sessions": ["active": 42]]
+      value = ["users": ["total": 128, "active": 120, "inactive": 8], "sessions": ["active": 42],
+        "organizations": ["total": 2, "usersInOrgs": 57, "items": [["id": "o1", "name": "Örnek Dernek", "logoUrl": NSNull(), "members": 41], ["id": "o2", "name": "Yardım Derneği", "logoUrl": NSNull(), "members": 16]]]]
     } else if path.hasPrefix("/admin/presence") {
       value = ["success": true, "data": ["total": 128, "activeDays": 30, "points": [
         ["lat": 41.0, "lon": 29.0, "country": "TR", "city": "İstanbul", "count": 42], ["lat": 52.5, "lon": 13.4, "country": "DE", "city": "Berlin", "count": 12],

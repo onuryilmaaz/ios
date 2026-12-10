@@ -5,6 +5,8 @@ import WatchConnectivity
 final class WatchConnectivityClient: NSObject, WCSessionDelegate, @unchecked Sendable {
   var onState: (@MainActor (Data) -> Void)?
   var onDhikr: (@MainActor (Data) -> Void)?
+  /// Dernek filigranı: her tam pakette gelir; nil ise silinir.
+  var onWatermark: (@MainActor (Data?, Double?, String?) -> Void)?
   /// Oturum etkinleşti (bekleyen sayımlar gönderilebilir).
   var onActivated: (@MainActor () -> Void)?
   private let session: WCSession? = WCSession.isSupported() ? WCSession.default : nil
@@ -36,5 +38,12 @@ final class WatchConnectivityClient: NSObject, WCSessionDelegate, @unchecked Sen
   private func deliver(_ context: [String: Any]) {
     if let data = context["state"] as? Data { Task { @MainActor in self.onState?(data) } }
     if let data = context["dhikr"] as? Data { Task { @MainActor in self.onDhikr?(data) } }
+    // Telefon her seferinde tam paket yollar: "watermark" yoksa filigran kapalıdır.
+    if context["state"] != nil {
+      let png = context["watermark"] as? Data
+      let opacity = context["watermarkOpacity"] as? Double
+      let size = context["watermarkSize"] as? String
+      Task { @MainActor in self.onWatermark?(png, opacity, size) }
+    }
   }
 }

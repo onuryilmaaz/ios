@@ -280,7 +280,6 @@ struct PrayerTrackerMediumView: View {
         }
         Spacer()
         CountLabel(count: s.count, theme: t, size: 30)
-          .padding(.trailing, OrgLogoShared.badgeSize(dark: t.isDark) > 0 ? OrgLogoShared.badgeSize(dark: t.isDark) + 8 : 0)
       }
       Spacer(minLength: 8)
       HStack(spacing: 0) {
@@ -428,7 +427,7 @@ struct PrayerTrackerWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: PrayerTrackerProvider(theme: .dark)) { entry in
-      SystemThemed(orgLogoSpot: [.systemMedium: OrgLogoSpot(top: 22, trailing: 16)]) { theme in
+      SystemThemed { theme in
         PrayerTrackerWidgetEntryView(
           entry: PrayerTrackerEntry(date: entry.date, tracker: entry.tracker, widget: entry.widget, theme: theme)
         )

@@ -6,6 +6,7 @@ import WatchKit
 struct TasbihView: View {
   let model: WatchModel
   @State private var confirmReset = false
+  @Environment(\.isLuminanceReduced) private var ambient
 
   var body: some View {
     let tasbih = model.tasbih
@@ -60,6 +61,7 @@ struct TasbihView: View {
     }
     .environment(\.layoutDirection, .leftToRight)
     .padding(.horizontal, 4)
+    .watchOrgWatermark(model, ambient: ambient)
     .confirmationDialog(WL.t("watch.resetConfirm"), isPresented: $confirmReset) {
       Button(WL.t("watch.reset"), role: .destructive) {
         WKInterfaceDevice.current().play(.retry)

@@ -73,6 +73,7 @@
 		2554AF0DF5674DA30BB7FCD3 /* SalahAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013F9F34E74990A7124E5055 /* SalahAlarmMetadata.swift */; };
 		25837296DC5ECB4905ED9402 /* diyanet-elifba.json in Resources */ = {isa = PBXBuildFile; fileRef = 7736201F2140CE058B622CF4 /* diyanet-elifba.json */; };
 		2596210867A3BFDA44234004 /* StatusBanners.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA99883FDCD3F89F215B49F /* StatusBanners.swift */; };
+		27170CA39338C810E9BE42F6 /* OrgWatermark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7D8EC71416898050A71950 /* OrgWatermark.swift */; };
 		2781AADCE31EE9095B32477D /* notif_ezan_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = 257E7D92BF0D847DD089D557 /* notif_ezan_ikindi.caf */; };
 		27CB8EEF6AC1C0C863031913 /* DebugSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B2B4F437243809E1B0912F /* DebugSession.swift */; };
 		28187338C0CBF6E99A984486 /* WatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0008B0C4DA325D0B3FB89C00 /* WatchTests.swift */; };
@@ -276,6 +277,7 @@
 		9232EC550C3F627E18A06CCF /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC1E0ED6B1B54C94FEB09A8 /* ShareCard.swift */; };
 		9258D60264922A1109480762 /* WatchSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95944AE1A4D9DC2E8DA7659A /* WatchSample.swift */; };
 		925E303ABEB5B0D6AC986CD1 /* LearnCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6863F0767E8D4CA8FB3E366F /* LearnCatalogTests.swift */; };
+		92ECFFE2C5B5E351C3368995 /* OrgContact.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2DE223531ACCD12E8C3AEAB /* OrgContact.swift */; };
 		93841BB01993DBC967633589 /* PrayerIcons.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C2F15890DE58488C93B75C /* PrayerIcons.generated.swift */; };
 		93A55E43414EA7EABCDD8191 /* DayRingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C493D346437B47D853EF6AC1 /* DayRingCard.swift */; };
 		94AAD47AEE3CB82FDA0190C3 /* DayRingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */; };
@@ -400,6 +402,7 @@
 		D40CD2F460A4DCB0713E5133 /* LearnSectionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0073749447E62E202EF92EDE /* LearnSectionProvider.swift */; };
 		D4BBEE15DA1242CB4AA7099D /* ForbiddenTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA7B3782CB0ECDC496A548E /* ForbiddenTimes.swift */; };
 		D50B93C00B965C62938460CB /* HijriCalendarPreview.json in Resources */ = {isa = PBXBuildFile; fileRef = 8A6E8052CFB84E297FAB7A42 /* HijriCalendarPreview.json */; };
+		D5529FC95500D821F3779B3F /* OrgWatermark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7D8EC71416898050A71950 /* OrgWatermark.swift */; };
 		D577AD5CCC3BC9EEE70C3706 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A167886099A6023671A224C9 /* WidgetBridge.swift */; };
 		D66B19ABD5994757BB7AB11D /* LearnAudioStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE56382229D29F6ADD900CA /* LearnAudioStrip.swift */; };
 		D6B4F4A6C721B9CEAB487932 /* SalahControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C3F3C5D8ABEC6AB43E4F71 /* SalahControls.swift */; };
@@ -428,6 +431,7 @@
 		E3C435CEC7F0E33F19E32B3E /* DayPrayerList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D808BC502F0F1358B83456B /* DayPrayerList.swift */; };
 		E405FA6E6558E54159B76CE9 /* DhikrSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62E91D622923CC6425524A58 /* DhikrSyncTests.swift */; };
 		E4A721D461B62AB90C68FCB9 /* PrayerWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541A53265D84F76A3641D33F /* PrayerWindowTests.swift */; };
+		E55F8219C5595D79CAB3D556 /* OrgWatermark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7D8EC71416898050A71950 /* OrgWatermark.swift */; };
 		E6A5A8FA3FE202A2261B9F51 /* TourOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D9070B005E2F5F1820A78D /* TourOverlay.swift */; };
 		E6BB4F123CD08A451E986C99 /* AssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A59A6EF543FAE1DB5801596 /* AssistantView.swift */; };
 		E6D48CF7217B43CB25A5AC54 /* DhikrShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4040564CBA4EC2CBCEB8E073 /* DhikrShared.swift */; };
@@ -592,6 +596,7 @@
 		098EC72FFC46FC147DCBC9AF /* LearnSectionList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnSectionList.swift; sourceTree = "<group>"; };
 		0C2C5DACBBE217FECB6E043B /* WatchState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchState.swift; sourceTree = "<group>"; };
 		0D0CFBA6575003A4807D4B5A /* AppColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColorTests.swift; sourceTree = "<group>"; };
+		0D7D8EC71416898050A71950 /* OrgWatermark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrgWatermark.swift; sourceTree = "<group>"; };
 		0D8CF70659F3FB12E63DBDAA /* HadithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithService.swift; sourceTree = "<group>"; };
 		0DCC727942763A8C01CAC694 /* learn-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-words.json"; sourceTree = "<group>"; };
 		0F6B8C584228EF943412E1D8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -1008,6 +1013,7 @@
 		D29B6124081F8EF1BA996273 /* FastJournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastJournalView.swift; sourceTree = "<group>"; };
 		D29C854F8ABCB30BB611F921 /* RamadanCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RamadanCards.swift; sourceTree = "<group>"; };
 		D2ACD3A5177559FE66B1C3E1 /* NotificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTests.swift; sourceTree = "<group>"; };
+		D2DE223531ACCD12E8C3AEAB /* OrgContact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrgContact.swift; sourceTree = "<group>"; };
 		D2E5782D12F0EFCBBBA3937B /* notif_ezan_ogle.caf */ = {isa = PBXFileReference; path = notif_ezan_ogle.caf; sourceTree = "<group>"; };
 		D2F7D78E50F510F4EEFD4966 /* PrayerLockMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PrayerLockMonitor.entitlements; sourceTree = "<group>"; };
 		D406F2D9E60D30E62307EA7C /* SVGPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPath.swift; sourceTree = "<group>"; };
@@ -1869,6 +1875,7 @@
 				4040564CBA4EC2CBCEB8E073 /* DhikrShared.swift */,
 				F5CAB11B5AEB2030EB09F7CE /* GoalsShared.swift */,
 				28E27354C92BAF7C6965EA1B /* OrgLogoShared.swift */,
+				0D7D8EC71416898050A71950 /* OrgWatermark.swift */,
 				013F9F34E74990A7124E5055 /* SalahAlarmMetadata.swift */,
 				9C5D0B6EEC66C6448D65AF5A /* SalahKeychain.swift */,
 				2CE5F28B0ACD63C96E3519FE /* SitePongActivityAttributes.swift */,
@@ -1988,6 +1995,7 @@
 				827077067A0923806A050935 /* OrganizationAPI.swift */,
 				1AE106A27BCF9C3EB5EFAB60 /* OrganizationStore.swift */,
 				2B7EAE6D811EB2102267E63A /* OrgBannerSync.swift */,
+				D2DE223531ACCD12E8C3AEAB /* OrgContact.swift */,
 				ED4B1DD6090A6552D1C58B7D /* OrgLogoSync.swift */,
 			);
 			path = Organizations;
@@ -2653,6 +2661,7 @@
 				94AAD47AEE3CB82FDA0190C3 /* DayRingGeometry.swift in Sources */,
 				E6D48CF7217B43CB25A5AC54 /* DhikrShared.swift in Sources */,
 				866852645985BE66F385E15E /* NextPrayerViews.swift in Sources */,
+				27170CA39338C810E9BE42F6 /* OrgWatermark.swift in Sources */,
 				59DE3057A3C5028BD1E93D3F /* PrayerIcons.generated.swift in Sources */,
 				C4C5A923D31B638F59F015E5 /* PrayerTimes.swift in Sources */,
 				010E143B1F10AB8BDBAB2706 /* PrayerWindow.swift in Sources */,
@@ -2681,6 +2690,7 @@
 				BCACC2D05ACC6A73A37EBD68 /* InspirationWidget.swift in Sources */,
 				554F5A0D61F29C0AF441AB6D /* MarkPrayerIntent.swift in Sources */,
 				B55871DE0BD4EE90BA95640C /* OrgLogoShared.swift in Sources */,
+				E55F8219C5595D79CAB3D556 /* OrgWatermark.swift in Sources */,
 				31E135B38471CE60216FBF1F /* PrayerIcons.generated.swift in Sources */,
 				735393230C309585400FC643 /* PrayerTimesWidget.swift in Sources */,
 				6838820F4BD1B592173AA478 /* PrayerTrackerWidget.swift in Sources */,
@@ -2930,6 +2940,7 @@
 				A440DC2D18F410DF1A21C999 /* OnboardingView.swift in Sources */,
 				FC345F512E5CDCA1F0E0ECB6 /* OrgBannerSync.swift in Sources */,
 				CE26A4C2C2403E93C905C478 /* OrgComponents.swift in Sources */,
+				92ECFFE2C5B5E351C3368995 /* OrgContact.swift in Sources */,
 				04A4D879A6BA80702F956825 /* OrgLogoShared.swift in Sources */,
 				EE6A4768D71D131FF68C00D0 /* OrgLogoSync.swift in Sources */,
 				AF96DF552D4C16F7C6E1AF01 /* OrgManageViews.swift in Sources */,
@@ -3078,6 +3089,7 @@
 				7FFAB9249752ED3FFAB54164 /* DhikrShared.swift in Sources */,
 				D20357666C658F10D992F5DA /* MainView.swift in Sources */,
 				EAA9B07243C773012F581B58 /* NextPrayerViews.swift in Sources */,
+				D5529FC95500D821F3779B3F /* OrgWatermark.swift in Sources */,
 				93841BB01993DBC967633589 /* PrayerIcons.generated.swift in Sources */,
 				7B93B4E4D6AB34C0F45801DF /* PrayerTimes.swift in Sources */,
 				4854116AEA844ED25431E2D4 /* PrayerWindow.swift in Sources */,

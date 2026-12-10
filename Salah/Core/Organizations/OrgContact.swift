@@ -1,0 +1,129 @@
+import Foundation
+
+/// Dernek iletişim bilgileri (`contact`). Bozuk ya da eksik veri boş sayılır. Sözleşme: DERNEK-PLAN.md "İletişim bilgileri".
+nonisolated struct OrgContact: Codable, Hashable {
+  var address: String?
+  var phone: String?
+  var whatsapp: String?
+  var email: String?
+  var website: String?
+  var instagram: String?
+  var x: String?
+  var facebook: String?
+  var youtube: String?
+  var tiktok: String?
+  var telegram: String?
+
+  enum CodingKeys: String, CodingKey {
+    case address, phone, whatsapp, email, website, instagram, x, facebook, youtube, tiktok, telegram
+  }
+
+  init(
+    address: String? = nil, phone: String? = nil, whatsapp: String? = nil, email: String? = nil, website: String? = nil,
+    instagram: String? = nil, x: String? = nil, facebook: String? = nil, youtube: String? = nil, tiktok: String? = nil,
+    telegram: String? = nil
+  ) {
+    self.address = address
+    self.phone = phone
+    self.whatsapp = whatsapp
+    self.email = email
+    self.website = website
+    self.instagram = instagram
+    self.x = x
+    self.facebook = facebook
+    self.youtube = youtube
+    self.tiktok = tiktok
+    self.telegram = telegram
+  }
+
+  init(from decoder: Decoder) throws {
+    guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+    func text(_ key: CodingKeys) -> String? { (try? c.decodeIfPresent(String.self, forKey: key)) ?? nil }
+    address = text(.address)
+    phone = text(.phone)
+    whatsapp = text(.whatsapp)
+    email = text(.email)
+    website = text(.website)
+    instagram = text(.instagram)
+    x = text(.x)
+    facebook = text(.facebook)
+    youtube = text(.youtube)
+    tiktok = text(.tiktok)
+    telegram = text(.telegram)
+  }
+}
+
+enum OrgContactKind: String, CaseIterable {
+  case address, phone, whatsapp, email, website, instagram, x, facebook, youtube, tiktok, telegram
+
+  /// Dil dosyası anahtarı (`orgs.contact*`).
+  var titleKey: String {
+    switch self {
+    case .address: "orgs.contactAddress"
+    case .phone: "orgs.contactPhone"
+    case .whatsapp: "orgs.contactWhatsapp"
+    case .email: "orgs.contactEmail"
+    case .website: "orgs.contactWebsite"
+    case .instagram: "orgs.contactInstagram"
+    case .x: "orgs.contactX"
+    case .facebook: "orgs.contactFacebook"
+    case .youtube: "orgs.contactYoutube"
+    case .tiktok: "orgs.contactTiktok"
+    case .telegram: "orgs.contactTelegram"
+    }
+  }
+
+  /// Genel sistem simgesi (Ionicons); marka logosu yok.
+  var icon: String {
+    switch self {
+    case .address: "location-outline"
+    case .phone: "call-outline"
+    case .whatsapp: "chatbubble-outline"
+    case .email: "mail-outline"
+    case .website: "globe-outline"
+    case .instagram, .x, .facebook, .youtube, .tiktok, .telegram: "at-outline"
+    }
+  }
+}
+
+struct OrgContactItem: Equatable, Identifiable {
+  var kind: OrgContactKind
+  /// Görünen metin (kopyalanan da bu).
+  var text: String
+  var url: URL
+  var id: String { kind.rawValue }
+}
+
+enum OrgContactLogic {
+  /// Adres, telefon, WhatsApp, e-posta, web sitesi, Instagram, X, Facebook, YouTube, TikTok, Telegram sırasıyla; boş alanlar atlanır.
+  static func contactItems(_ contact: OrgContact?) -> [OrgContactItem] {
+    guard let contact else { return [] }
+    var items: [OrgContactItem] = []
+    func add(_ kind: OrgContactKind, _ raw: String?, text: (String) -> String = { $0 }, url: (String) -> String?) {
+      guard let value = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty,
+        let link = url(value).flatMap({ URL(string: $0) })
+      else { return }
+      items.append(.init(kind: kind, text: text(value), url: link))
+    }
+    let social: (String) -> String = { "@" + $0 }
+    add(.address, contact.address) { "https://www.google.com/maps/search/?api=1&query=" + encode($0) }
+    add(.phone, contact.phone) { "tel:" + $0 }
+    add(.whatsapp, contact.whatsapp) { value in
+      let digits = value.filter(\.isASCII).filter(\.isNumber)
+      return digits.isEmpty ? nil : "https://wa.me/" + digits
+    }
+    add(.email, contact.email) { "mailto:" + $0 }
+    add(.website, contact.website) { $0 }
+    add(.instagram, contact.instagram, text: social) { "https://instagram.com/" + $0 }
+    add(.x, contact.x, text: social) { "https://x.com/" + $0 }
+    add(.facebook, contact.facebook, text: social) { "https://facebook.com/" + $0 }
+    add(.youtube, contact.youtube, text: social) { "https://youtube.com/@" + $0 }
+    add(.tiktok, contact.tiktok, text: social) { "https://tiktok.com/@" + $0 }
+    add(.telegram, contact.telegram, text: social) { "https://t.me/" + $0 }
+    return items
+  }
+
+  private static func encode(_ text: String) -> String {
+    text.addingPercentEncoding(withAllowedCharacters: CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")) ?? text
+  }
+}
