@@ -95,10 +95,12 @@ struct LoginView: View {
     error = nil
     defer { loading = false }
     do {
-      let res = try await AuthAPI.login(email: email.trimmingCharacters(in: .whitespaces), password: password)
+      let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+      let res = try await AuthAPI.login(email: cleanEmail, password: password)
       if res.user.emailVerified == false {
+        guard !AuthFlow.shared.path.isEmpty else { return }
         AuthFlow.shared.path.removeLast()
-        AuthFlow.shared.path.append(.otp(email: email, password: password))
+        AuthFlow.shared.path.append(.otp(email: cleanEmail, password: password))
         return
       }
       await AuthStore.shared.login(res)

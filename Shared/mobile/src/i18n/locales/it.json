@@ -379,6 +379,7 @@
     "codeRequired": "Codice e nuova email sono obbligatori",
     "codeSent": "Codice di verifica inviato",
     "confirmFailed": "Impossibile confermare l'email",
+    "emailInUse": "Questo indirizzo e-mail è già usato da un altro account",
     "intro": "Inserisci il nuovo indirizzo per cambiare la tua email. Ti invieremo un codice di verifica.",
     "newEmail": "Nuova email",
     "newRequired": "La nuova email è obbligatoria",

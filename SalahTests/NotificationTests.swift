@@ -261,6 +261,13 @@ struct NotificationPlanTests {
     #expect(friday.map(\.date) == [F.date(22, 20), F.date(23, 9)])
   }
 
+  @Test func religiousDayMorningSurvivesAfterMidnight() {
+    let day = ReligiousDay(id: "example", name: "day", date: F.date(21), hijriDate: "date")
+    let plan = NotificationPlan.build(days: F.days, preferences: F.enabled, now: F.date(21, 3), calendar: F.calendar,
+      verses: F.verses, hadiths: F.hadiths, religiousDays: [day])
+    #expect(plan.filter { $0.kind == .religiousDay }.map(\.date) == [F.date(21, 8)])
+  }
+
   @Test func religiousDayReservesSlots() {
     let day = ReligiousDay(id: "example", name: "day", date: F.date(21), hijriDate: "date")
     let plan = NotificationPlan.build(days: F.days, preferences: F.enabled, now: F.date(), calendar: F.calendar,

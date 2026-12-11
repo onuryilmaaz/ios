@@ -35,7 +35,7 @@ struct MarkPrayerIntent: AppIntent {
     // Uygulamanın kurduğu "vakit çıkmak üzere" hatırlatması (MissedPrayers.id ile aynı kimlik) silinir.
     let day = PrayerZone.calendar.dateComponents([.year, .month, .day], from: Date())
     let ymd = String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
-    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["missed.\(ymd).\(backendId)"])
+    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["salah.native.missed.\(ymd).\(backendId)"])
 
     WidgetCenter.shared.reloadAllTimelines()
 
@@ -58,8 +58,16 @@ struct MarkPrayerIntent: AppIntent {
   // MARK: - Local Optimistic Update
 
   private func applyLocalUpdate(ud: UserDefaults, backendId: String, isKaza: Bool) {
-    guard let raw = ud.data(forKey: "salah_tracker_data"),
-          var tracker = try? JSONDecoder().decode(TrackerData.self, from: raw) else { return }
+    let dayKey = prayerDayKey(imsak: WidgetData.load()?.imsak)
+    var tracker: TrackerData
+    if let raw = ud.data(forKey: "salah_tracker_data"),
+       let stored = try? JSONDecoder().decode(TrackerData.self, from: raw), stored.date == dayKey {
+      tracker = stored
+    } else {
+      // Yeni namaz günü, uygulama henüz açılmadı: önceki günü "_prev"e al, yeni gün kaydı oluştur.
+      if let raw = ud.data(forKey: "salah_tracker_data") { ud.set(raw, forKey: "salah_tracker_data_prev") }
+      tracker = TrackerData(completedPrayers: [], kazaPrayers: [], date: dayKey)
+    }
 
     let alreadyDone = tracker.completedPrayers.contains(prayerId)
       || tracker.completedPrayers.contains(backendId)
@@ -109,8 +117,8 @@ struct MarkPrayerIntent: AppIntent {
       let (_, response) = try await URLSession.shared.data(for: req)
       guard let http = response as? HTTPURLResponse else { return false }
       if http.statusCode == 401 { return nil }      // signal refresh needed
-      // 400 = already tracked → treat as success (optimistic was correct)
-      return (200...499).contains(http.statusCode)
+      // Yalnız 2xx başarı; diğerleri (400/403/408/429/5xx) kuyruğa alınır, uygulama açılınca yeniden denenir.
+      return (200...299).contains(http.statusCode)
     } catch {
       return false
     }

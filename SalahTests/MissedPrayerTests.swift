@@ -38,4 +38,11 @@ struct MissedPrayerTests {
     #expect(MissedPrayers.choose(["fajr": 20, "dhuhr": 28, "asr": 12, "maghrib": 30, "isha": 25]) == ["ikindi", "imsak"])
     #expect(MissedPrayers.choose(nil) == ["imsak", "yatsi"])
   }
+
+  @Test func requestIdentifierMatchesDeliveryPrefix() {
+    let id = MissedPrayers.requestID(ymd: "2026-10-19", prayer: "fajr")
+    #expect(id == "salah.native.missed.2026-10-19.fajr")
+    let notice = PlannedNotification(id: MissedPrayers.id(ymd: "2026-10-19", prayer: "fajr"), date: Date(), kind: .missed)
+    #expect(SystemNotificationDelivery().identifier(notice) == id)
+  }
 }

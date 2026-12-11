@@ -186,7 +186,8 @@ final class DhikrStore {
     guard merged.items != state.customItems || merged.tombstones != state.customTombstones else { return }
     state.customItems = merged.items
     state.customTombstones = merged.tombstones
-    if !state.customItems.contains(where: { $0.id == state.itemId }) { deselectIfGone(state.itemId) }
+    // Yerleşik zikir seçiliyse seçim ve sayaç korunur; yalnız silinen özel zikirde sıfırlanır.
+    if DhikrItem.find(state.itemId) == nil, !state.customItems.contains(where: { $0.id == state.itemId }) { deselectIfGone(state.itemId) }
     persist()
   }
 

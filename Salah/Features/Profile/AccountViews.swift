@@ -241,7 +241,7 @@ struct ChangeEmailView: View {
       codeSent = true
       AppAlert.success(t("common.success"), t("changeEmail.codeSent"))
     } catch {
-      AppAlert.error(t("common.error"), t("changeEmail.startFailed"))
+      AppAlert.error(t("common.error"), (error as? APIError)?.status == 409 ? t("changeEmail.emailInUse") : t("changeEmail.startFailed"))
     }
   }
 
@@ -260,7 +260,7 @@ struct ChangeEmailView: View {
       code = ""
       codeSent = false
     } catch {
-      AppAlert.error(t("common.error"), t("changeEmail.confirmFailed"))
+      AppAlert.error(t("common.error"), (error as? APIError)?.status == 409 ? t("changeEmail.emailInUse") : t("changeEmail.confirmFailed"))
     }
   }
 }

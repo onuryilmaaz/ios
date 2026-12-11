@@ -148,8 +148,7 @@ final class AlarmStore {
   }
 
   private func plan() async -> [AlarmPlan.Planned] {
-    let districtId = LocalStore.string(Locations.districtIdKey)
-    let days = districtId == nil ? [] : await PrayerTimesService.upcomingDays(districtId: districtId!)
+    let days = await PrayerTimesService.upcomingDays(districtId: Locations.selectedDistrictId)
     let planDays = days.map { d in
       AlarmPlan.Day(
         date: d.date,

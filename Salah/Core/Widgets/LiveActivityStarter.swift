@@ -11,6 +11,14 @@ struct LiveStartEntry: Equatable {
   var start: Date?
   var title: String
   var body: String
+  /// `end`'den sonra başlayan pencere: kart push gelmese de kendi geçer.
+  var follow: PrayerWindow?
+
+  var contentState: SitePongActivityAttributes.ContentState {
+    PrayerLiveActivity.state(
+      PrayerWindow(mode: mode == "upcoming" ? .upcoming : .current, prayerName: prayerName, start: start, end: end, nextPrayer: nextPrayer),
+      follow: follow)
+  }
 }
 
 /// Önümüzdeki günlerin vakit girişlerinden push-to-start çizelgesi. Saf fonksiyon (test edilebilir).
@@ -31,11 +39,11 @@ enum LiveActivityStarts {
     let limit = now.addingTimeInterval(Double(horizonDays) * 86400)
     var out: [LiveStartEntry] = []
 
-    func add(_ at: Date, _ name: String, next: String, end: Date, entered: String, upcoming: String, mode: String = "current") {
+    func add(_ at: Date, _ name: String, next: String, end: Date, entered: String, upcoming: String, mode: String = "current", follow: PrayerWindow? = nil) {
       guard at > now.addingTimeInterval(5), at <= limit else { return }
       if let covered = coveredUntil, at <= covered.addingTimeInterval(5) { return }
       let a = alert(entered, upcoming, end)
-      out.append(.init(at: at, prayerName: name, nextPrayer: next, end: end, mode: mode, start: mode == "current" ? at : nil, title: a.title, body: a.body))
+      out.append(.init(at: at, prayerName: name, nextPrayer: next, end: end, mode: mode, start: mode == "current" ? at : nil, title: a.title, body: a.body, follow: follow))
     }
 
     for (i, d) in sorted.enumerated() {
@@ -45,20 +53,35 @@ enum LiveActivityStarts {
       let imsak = timeOn(t.imsak, d.day), gunes = timeOn(t.gunes, d.day), ogle = timeOn(t.ogle, d.day)
       let ikindi = timeOn(t.ikindi, d.day), aksam = timeOn(t.aksam, d.day), yatsi = timeOn(t.yatsi, d.day)
       let nextImsak = timeOn((following?.times ?? t).imsak, d.day, dayOffset: 1)
+      let nextGunes = timeOn((following?.times ?? t).gunes, d.day, dayOffset: 1)
+      func current(_ name: String, _ start: Date, _ end: Date, _ next: String) -> PrayerWindow {
+        PrayerWindow(mode: .current, prayerName: name, start: start, end: end, nextPrayer: next)
+      }
 
       if ramadan(d.day) {
-        add(imsak, "İftar", next: "Sahur", end: aksam, entered: "Sahur", upcoming: "İftar", mode: "upcoming")
         if let following, ramadan(following.day) {
-          add(aksam, "Sahur", next: "İftar", end: nextImsak, entered: "İftar", upcoming: "Sahur", mode: "upcoming")
+          let nextAksam = timeOn(following.times.aksam, d.day, dayOffset: 1)
+          add(imsak, "İftar", next: "Sahur", end: aksam, entered: "Sahur", upcoming: "İftar", mode: "upcoming",
+              follow: PrayerWindow(mode: .upcoming, prayerName: "Sahur", start: nil, end: nextImsak, nextPrayer: "İftar"))
+          add(aksam, "Sahur", next: "İftar", end: nextImsak, entered: "İftar", upcoming: "Sahur", mode: "upcoming",
+              follow: PrayerWindow(mode: .upcoming, prayerName: "İftar", start: nil, end: nextAksam, nextPrayer: "Sahur"))
         } else {
-          add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı")
+          add(imsak, "İftar", next: "Sahur", end: aksam, entered: "Sahur", upcoming: "İftar", mode: "upcoming",
+              follow: current("Akşam", aksam, yatsi, "Yatsı"))
+          add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı",
+              follow: current("Yatsı", yatsi, nextImsak, "Sabah"))
         }
       } else {
-        add(imsak, "Sabah", next: "Güneş", end: gunes, entered: "Sabah", upcoming: "Güneş")
-        add(ogle, "Öğle", next: "İkindi", end: ikindi, entered: "Öğle", upcoming: "İkindi")
-        add(ikindi, "İkindi", next: "Akşam", end: aksam, entered: "İkindi", upcoming: "Akşam")
-        add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı")
-        add(yatsi, "Yatsı", next: "Sabah", end: nextImsak, entered: "Yatsı", upcoming: "Sabah")
+        add(imsak, "Sabah", next: "Güneş", end: gunes, entered: "Sabah", upcoming: "Güneş",
+            follow: PrayerWindow(mode: .upcoming, prayerName: "Öğle", start: nil, end: ogle, nextPrayer: "İkindi"))
+        add(ogle, "Öğle", next: "İkindi", end: ikindi, entered: "Öğle", upcoming: "İkindi",
+            follow: current("İkindi", ikindi, aksam, "Akşam"))
+        add(ikindi, "İkindi", next: "Akşam", end: aksam, entered: "İkindi", upcoming: "Akşam",
+            follow: current("Akşam", aksam, yatsi, "Yatsı"))
+        add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı",
+            follow: current("Yatsı", yatsi, nextImsak, "Sabah"))
+        add(yatsi, "Yatsı", next: "Sabah", end: nextImsak, entered: "Yatsı", upcoming: "Sabah",
+            follow: current("Sabah", nextImsak, nextGunes, "Güneş"))
       }
     }
     return Array(out.sorted { $0.at < $1.at }.prefix(maxEntries))
@@ -144,10 +167,7 @@ final class LiveActivityStarter {
     let items = starts.map { e -> JSONValue in
       .object([
         "atMs": .number(e.at.timeIntervalSince1970 * 1000),
-        "state": .object([
-          "prayerName": .string(e.prayerName), "nextPrayer": .string(e.nextPrayer), "endTimeMs": .number(e.end.timeIntervalSince1970 * 1000),
-          "mode": .string(e.mode), "startTimeMs": .number((e.start?.timeIntervalSince1970 ?? 0) * 1000),
-        ]),
+        "state": e.contentState.json,
         "alert": .object(["title": .string(e.title), "body": .string(e.body)]),
       ])
     }

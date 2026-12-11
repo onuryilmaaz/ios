@@ -379,6 +379,7 @@
     "codeRequired": "El código y el nuevo correo son obligatorios",
     "codeSent": "Código de verificación enviado",
     "confirmFailed": "No se pudo confirmar el correo",
+    "emailInUse": "Esta dirección de correo ya la usa otra cuenta",
     "intro": "Introduce tu nueva dirección para cambiar tu correo. Te enviaremos un código de verificación.",
     "newEmail": "Nuevo correo electrónico",
     "newRequired": "El nuevo correo es obligatorio",

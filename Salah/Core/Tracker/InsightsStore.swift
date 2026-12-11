@@ -82,6 +82,15 @@ final class InsightsStore {
     }
   }
 
+  /// Çıkışta önceki kullanıcının özet ve geçmiş verisi temizlenir.
+  func reset() {
+    history = nil
+    recaps = [:]
+    quran = nil
+    unavailable = false
+    LocalStore.remove(Self.cacheKey)
+  }
+
   func recap(_ period: Period) -> Recap? { recaps[period.rawValue] }
 
   func fetchAll() async {

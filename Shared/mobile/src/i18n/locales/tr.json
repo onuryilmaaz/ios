@@ -377,9 +377,10 @@
   "changeEmail": {
     "code": "Doğrulama Kodu",
     "codeRequired": "Kod ve yeni email zorunlu",
-    "codeSent": "Doğrulama kodu gönderildi",
+    "codeSent": "Doğrulama kodu yeni adresinize gönderildi",
     "confirmFailed": "E-posta onaylanamadı",
-    "intro": "E-posta adresinizi değiştirmek için yeni adresinizi girin. Size bir doğrulama kodu göndereceğiz.",
+    "emailInUse": "Bu e-posta adresi başka bir hesapta kullanılıyor",
+    "intro": "E-posta adresinizi değiştirmek için yeni adresinizi girin. Doğrulama kodunu bu yeni adrese göndereceğiz.",
     "newEmail": "Yeni E-posta",
     "newRequired": "Yeni email zorunlu",
     "placeholder": "yeni@email.com",

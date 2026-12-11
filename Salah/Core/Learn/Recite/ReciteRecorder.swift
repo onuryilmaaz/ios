@@ -34,8 +34,13 @@ final class ReciteRecorder {
     return permission == .granted
   }
 
+  private var starting = false
+
   func start() async {
-    guard phase == .idle, await requestPermission() else { return }
+    guard phase == .idle, !starting else { return }
+    starting = true
+    defer { starting = false }
+    guard await requestPermission(), phase == .idle else { return }
     LearnAudioPlayer.shared.stop()
     QuranAudioPlayer.shared.stop()
     failed = false

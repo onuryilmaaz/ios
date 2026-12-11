@@ -38,9 +38,17 @@ private struct LAModel {
   let state: LAState
   let expired: Bool
 
-  init(_ state: LAState, isStale: Bool) {
-    self.state = state
-    expired = isStale || isExpired(endTimeMs: state.endTimeMs)
+  init(_ original: LAState, isStale: Bool) {
+    let over = isStale || isExpired(endTimeMs: original.endTimeMs)
+    // Vakit bitti ama push gelmediyse: kart kendi taşıdığı sonraki pencereyi kendi sayacıyla gösterir.
+    if over, let name = original.followName, let next = original.followNext, let mode = original.followMode,
+       let endMs = original.followEndMs, endMs > Date().timeIntervalSince1970 * 1000 {
+      state = LAState(prayerName: name, nextPrayer: next, endTimeMs: endMs, mode: mode, startTimeMs: original.followStartMs ?? 0)
+      expired = false
+    } else {
+      state = original
+      expired = over
+    }
   }
 
   /// Sayaç bittiyse yeni vakit girmiştir — görünüm onu anlatır

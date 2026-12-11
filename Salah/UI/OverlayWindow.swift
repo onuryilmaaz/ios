@@ -7,9 +7,11 @@ final class OverlayWindow {
   private var window: UIWindow?
   private let level: UIWindow.Level
   private let content: () -> AnyView
+  private let passthrough: Bool
 
-  init<V: View>(level: UIWindow.Level, @ViewBuilder content: @escaping () -> V) {
+  init<V: View>(level: UIWindow.Level, passthrough: Bool = false, @ViewBuilder content: @escaping () -> V) {
     self.level = level
+    self.passthrough = passthrough
     self.content = { AnyView(content()) }
   }
 
@@ -22,7 +24,7 @@ final class OverlayWindow {
       else { return }
       let host = UIHostingController(rootView: OverlayRoot(content: content))
       host.view.backgroundColor = .clear
-      let w = UIWindow(windowScene: scene)
+      let w = passthrough ? PassthroughWindow(windowScene: scene) : UIWindow(windowScene: scene)
       w.windowLevel = level
       w.backgroundColor = .clear
       w.rootViewController = host
@@ -33,6 +35,18 @@ final class OverlayWindow {
 
   func hide() {
     window?.isHidden = true
+  }
+}
+
+/// Boş alandaki dokunuşları alttaki pencereye geçirir; yalnız içerik görünümleri dokunuşu alır.
+final class PassthroughWindow: UIWindow {
+  override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+    guard let hit = super.hitTest(point, with: event) else { return nil }
+    return PassthroughWindow.passes(hit, root: rootViewController?.view) ? nil : hit
+  }
+
+  static func passes(_ hit: UIView, root: UIView?) -> Bool {
+    hit === root
   }
 }
 

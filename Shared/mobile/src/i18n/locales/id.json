@@ -379,6 +379,7 @@
     "codeRequired": "Kode dan email baru wajib diisi",
     "codeSent": "Kode verifikasi terkirim",
     "confirmFailed": "Tidak dapat mengonfirmasi email",
+    "emailInUse": "Alamat email ini sudah digunakan oleh akun lain",
     "intro": "Masukkan alamat baru untuk mengganti email Anda. Kami akan mengirim kode verifikasi.",
     "newEmail": "Email baru",
     "newRequired": "Email baru wajib diisi",

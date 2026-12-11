@@ -32,8 +32,7 @@ final class NotificationStore {
     delivery: any NotificationDelivery = SystemNotificationDelivery(),
     now: @escaping () -> Date = { Date() },
     loadDays: @escaping () async -> [PrayerDay] = {
-      guard let district = LocalStore.string(Locations.districtIdKey) else { return [] }
-      return await PrayerTimesService.upcomingDays(districtId: district)
+      return await PrayerTimesService.upcomingDays(districtId: Locations.selectedDistrictId)
     },
     loadPools: @escaping () async -> (verses: [NotificationInspiration], hadiths: [NotificationInspiration]) = { await NotificationContentPool.load(topics: NotificationPreferences.read().inspirationTopics) },
     loadCalendar: @escaping () async -> ReligiousCalendar = { await ReligiousCalendarService.load() },
@@ -209,7 +208,7 @@ final class NotificationStore {
   private func planSignature(_ p: NotificationPreferences) -> String {
     [
       String(describing: p),
-      LocalStore.string(Locations.districtIdKey) ?? "",
+      Locations.selectedDistrictId,
       Localizer.shared.language.rawValue,
       TimeZone.current.identifier,
       PrayerZone.zone.identifier,

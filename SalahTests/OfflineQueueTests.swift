@@ -36,6 +36,16 @@ struct OfflineQueueTests {
     }
   }
 
+  @Test func clearDropsPendingItems() {
+    let f = Fixture()
+    let q = f.queue()
+    q.enqueue(method: "post", url: "/prayer/track", body: nil)
+    #expect(q.pendingCount == 1)
+    q.clear()
+    #expect(q.pendingCount == 0)
+    #expect(f.items.isEmpty)
+  }
+
   private enum Failure: Error { case didNotSuspend, unexpected }
 
   @Test func decodesAndReplaysRNPersistedQueueInOrder() async throws {

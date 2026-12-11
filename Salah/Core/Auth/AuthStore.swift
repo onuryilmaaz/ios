@@ -118,9 +118,11 @@ final class AuthStore {
 
   private func signOutLocally() {
     user = nil
-    isAuthenticated = false
+    OfflineQueue.shared.clear()
     GamificationStore.shared.reset()
     TrackerStore.shared.reset()
+    InsightsStore.shared.reset()
+    isAuthenticated = false
     RamadanStore.shared.reset()
     HatimPlanStore.shared.reset()
   }

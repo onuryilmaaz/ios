@@ -250,7 +250,7 @@ enum NotificationPlan {
     let religiousLimit = max(0, budget - plan.count - 2)
     if p.religiousDays {
       var count = 0
-      for day in religiousDays.filter({ $0.date >= now }).sorted(by: { $0.date < $1.date }).prefix(3) {
+      for day in religiousDays.filter({ $0.date >= calendar.startOfDay(for: now) }).sorted(by: { $0.date < $1.date }).prefix(3) {
         for (delta, hour, when) in [(-1, 20, "before"), (0, 8, "morning")] where count < religiousLimit {
           guard let shifted = calendar.date(byAdding: .day, value: delta, to: day.date),
             let date = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: shifted), date > cutoff
@@ -366,6 +366,9 @@ enum MissedPrayers {
 
   nonisolated static func id(ymd: String, prayer: String) -> String { "missed.\(ymd).\(prayer)" }
 
+  /// Sistemde bekleyen bildirimin kimliği (kurulumdaki `salah.native.` öneki ile).
+  nonisolated static func requestID(ymd: String, prayer: String) -> String { "salah.native.\(id(ymd: ymd, prayer: prayer))" }
+
   nonisolated static func ymd(_ date: Date, calendar: Calendar) -> String {
     let c = calendar.dateComponents([.year, .month, .day], from: date)
     return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
@@ -396,13 +399,13 @@ enum MissedPrayers {
   @MainActor
   static func current(now: Date = Date()) -> MissedReminder? {
     guard AuthStore.shared.isAuthenticated, !OzelGunStore.shared.isActive else { return nil }
-    let today = ymd(now, calendar: .current)
+    let today = ymd(now, calendar: PrayerZone.calendar)
     let done = Set((GamificationStore.shared.stats?.today_prayers ?? []).map { "\(today).\($0)" })
     return .init(prayers: choose(InsightsStore.shared.recap(.month)?.byPrayerTime), done: done)
   }
 
   /// Namaz işaretlenince bugünkü hatırlatma silinir (uygulama, widget ve Siri).
   nonisolated static func cancel(_ backendPrayer: String, now: Date = Date()) {
-    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [id(ymd: ymd(now, calendar: .current), prayer: backendPrayer)])
+    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [requestID(ymd: ymd(now, calendar: PrayerZone.calendar), prayer: backendPrayer)])
   }
 }

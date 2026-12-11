@@ -23,7 +23,7 @@ final class ToastCenter {
   }
 
   private(set) var items: [Item] = []
-  @ObservationIgnored private lazy var window = OverlayWindow(level: .statusBar) { ToastHost() }
+  @ObservationIgnored private lazy var window = OverlayWindow(level: .statusBar, passthrough: true) { ToastHost() }
 
   func show(_ kind: Toast.Kind, _ title: String, _ message: String?) {
     let item = Item(kind: kind, title: title, message: message)

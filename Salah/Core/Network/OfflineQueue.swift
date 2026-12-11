@@ -76,6 +76,9 @@ final class OfflineQueue {
     write(read().filter { $0.clientRef != clientRef })
   }
 
+  /// Çıkışta önceki kullanıcının bekleyen kayıtları sonraki hesaba gitmesin.
+  func clear() { write([]) }
+
   /// Henüz gönderilmemiş isteğin gövdesini günceller (offline kayıt düzenleme).
   @discardableResult
   func update(clientRef: String, _ transform: (JSONValue?) -> JSONValue?) -> Bool {

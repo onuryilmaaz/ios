@@ -42,13 +42,14 @@ private func buildTrackerTimeline(theme: SalahTheme) -> Timeline<PrayerTrackerEn
     var c = cal.dateComponents([.year, .month, .day], from: now)
     c.hour = parts[0]; c.minute = parts[1]; c.second = 1
     if let d = cal.date(from: c), d > now {
-      entries.append(PrayerTrackerEntry(date: d, tracker: tracker, widget: widget, theme: theme))
+      // İmsakta yeni namaz gününe geçilir: o ana ait takip verisi (dünün kayıtları taşınmaz).
+      entries.append(PrayerTrackerEntry(date: d, tracker: TrackerData.load(at: d), widget: widget, theme: theme))
     }
   }
 
   // 04:00: sunucu yeni güne geçer, imsaka kadar işaretleme kapanır.
   if let rollover = cal.date(bySettingHour: 4, minute: 0, second: 1, of: now), rollover > now {
-    entries.append(PrayerTrackerEntry(date: rollover, tracker: tracker, widget: widget, theme: theme))
+    entries.append(PrayerTrackerEntry(date: rollover, tracker: TrackerData.load(at: rollover), widget: widget, theme: theme))
   }
   entries.sort { $0.date < $1.date }
 

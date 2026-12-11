@@ -35,13 +35,14 @@ struct PrayerTimesProvider: TimelineProvider {
       var c = cal.dateComponents([.year, .month, .day], from: now)
       c.hour = parts[0]; c.minute = parts[1]; c.second = 1
       if let d = cal.date(from: c), d > now {
-        entries.append(PrayerTimesEntry(date: d, data: data, tracker: tracker, theme: theme))
+        // İmsakta yeni namaz gününe geçilir: o ana ait takip verisi.
+        entries.append(PrayerTimesEntry(date: d, data: data, tracker: TrackerData.load(at: d), theme: theme))
       }
     }
 
     // Alarm çaldıktan sonra "sıradaki alarm" güncellensin.
     for alarm in alarmDates(within: 24 * 3600, from: now) {
-      entries.append(PrayerTimesEntry(date: alarm.addingTimeInterval(1), data: data, tracker: tracker, theme: theme))
+      entries.append(PrayerTimesEntry(date: alarm.addingTimeInterval(1), data: data, tracker: TrackerData.load(at: alarm.addingTimeInterval(1)), theme: theme))
     }
     entries.sort { $0.date < $1.date }
 

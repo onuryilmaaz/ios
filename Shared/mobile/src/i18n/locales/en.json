@@ -377,9 +377,10 @@
   "changeEmail": {
     "code": "Verification code",
     "codeRequired": "Code and new email are required",
-    "codeSent": "Verification code sent",
+    "codeSent": "Verification code sent to your new address",
     "confirmFailed": "Couldn't confirm the email",
-    "intro": "Enter your new address to change your email. We'll send you a verification code.",
+    "emailInUse": "This email address is already used by another account",
+    "intro": "Enter your new address to change your email. We'll send the verification code to this new address.",
     "newEmail": "New email",
     "newRequired": "New email is required",
     "placeholder": "new@email.com",

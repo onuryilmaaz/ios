@@ -17,13 +17,17 @@ struct TourOverlay: View {
 
   var body: some View {
     let store = TourStore.shared
-    if let tour = store.tour, let step = store.current, let rect = store.anchors[step.anchor] {
+    // Öğe kaybolsa da (tembel listede ekrandan çıkıp atılan, veriyle gizlenen kart) katman boş çizilmez:
+    // tam ekran saydam pencere dokunuşları yutar ve uygulama donmuş görünür. Öğe yoksa balon ortada.
+    if let tour = store.tour, let step = store.current {
+      let rect = store.anchors[step.anchor]
       GeometryReader { proxy in
         let bounds = CGRect(origin: .zero, size: proxy.size)
         // Kaydırılan adımda öğe ekrana gelene kadar yalnız karartma.
-        let onScreen = !step.scroll || bounds.contains(rect)
+        let onScreen = rect.map { !step.scroll || bounds.contains($0) } ?? false
+        let missing = rect == nil
         // Kenara dayanan öğelerde (sekme çubuğu) çerçeve ekrandan taşmasın.
-        let hole = onScreen ? rect.insetBy(dx: -6, dy: -6).intersection(bounds.insetBy(dx: 3, dy: 3)) : .zero
+        let hole = onScreen ? (rect ?? .zero).insetBy(dx: -6, dy: -6).intersection(bounds.insetBy(dx: 3, dy: 3)) : .zero
         let radius = min(hole.height / 2, 27)
         // Balon, öğenin hangi yanında daha çok yer varsa oraya.
         let safe = TourStore.safeInsets()
@@ -76,6 +80,11 @@ struct TourOverlay: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: below ? .top : .bottom)
             .padding(.top, below ? hole.maxY + Self.gap : 0)
             .padding(.bottom, below ? 0 : bounds.height - hole.minY + Self.gap)
+          } else if missing {
+            card(tour: tour, step: step, bodyMax: max(60, bounds.height / 2 - Self.cardChrome))
+              .environment(\.layoutDirection, direction)
+              .frame(width: cardWidth)
+              .frame(maxWidth: .infinity, maxHeight: .infinity)
           }
         }
         .animation(.spring(duration: 0.4, bounce: 0.15), value: store.index)

@@ -73,9 +73,9 @@ struct TrackerData: Codable {
   /// Bugünün namaz gününe ait takip verisi. Namaz günü İmsak'ta başlar: gece
   /// yarısından İmsak'a kadar dünün kayıtları (ör. kılınan yatsı) geçerlidir.
   /// Uygulama yeni güne geçince önceki günü "_prev" anahtarında saklar.
-  static func load() -> TrackerData? {
+  static func load(at date: Date = Date()) -> TrackerData? {
     guard let ud = UserDefaults(suiteName: appGroupID) else { return nil }
-    let key = prayerDayKey(imsak: WidgetData.load()?.imsak)
+    let key = prayerDayKey(now: date, imsak: WidgetData.load(at: date)?.imsak)
     for storageKey in ["salah_tracker_data", "salah_tracker_data_prev"] {
       if let data = ud.data(forKey: storageKey),
          let obj = try? JSONDecoder().decode(TrackerData.self, from: data),

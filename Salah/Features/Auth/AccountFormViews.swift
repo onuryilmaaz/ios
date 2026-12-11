@@ -54,11 +54,12 @@ struct RegisterView: View {
     error = nil
     defer { loading = false }
     do {
-      let res = try await AuthAPI.register(email: email.trimmingCharacters(in: .whitespaces), password: password, firstName: firstName, lastName: lastName)
+      let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+      let res = try await AuthAPI.register(email: cleanEmail, password: password, firstName: firstName, lastName: lastName)
       if res.user?.emailVerified != true {
-        AuthFlow.shared.path.append(.otp(email: email, password: password))
+        AuthFlow.shared.path.append(.otp(email: cleanEmail, password: password))
       } else {
-        AuthFlow.shared.path.removeLast()
+        if !AuthFlow.shared.path.isEmpty { AuthFlow.shared.path.removeLast() }
         AuthFlow.shared.path.append(.login)
       }
     } catch {
@@ -207,8 +208,9 @@ struct ForgotPasswordView: View {
     error = nil
     defer { loading = false }
     do {
-      try await AuthAPI.forgotPassword(email: email.trimmingCharacters(in: .whitespaces))
-      AuthFlow.shared.path.append(.reset(email: email))
+      let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+      try await AuthAPI.forgotPassword(email: cleanEmail)
+      AuthFlow.shared.path.append(.reset(email: cleanEmail))
     } catch {
       self.error = t("auth.requestFailed")
     }

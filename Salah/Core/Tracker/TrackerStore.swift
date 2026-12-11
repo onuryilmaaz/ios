@@ -114,7 +114,11 @@ final class TrackerStore {
   }
 
   /// Çıkışta önceki kullanıcının günlük kayıtları temizlenir.
-  func reset() { set([], date: nil) }
+  func reset() {
+    set([], date: nil)
+    // set() yalnız oturum açıkken Amel widget'ını günceller; çıkışta da sıfırlanmalı.
+    WidgetBridge.updateAmel(types: [], total: 0, date: localDateString())
+  }
 
   private func isOffline(_ id: String) -> Bool { id.hasPrefix(Self.offlinePrefix) }
 

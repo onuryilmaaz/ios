@@ -123,7 +123,7 @@ final class GamificationStore {
       defer { isLoading = false }
       guard let res = try? await APIClient.shared.get("/gamification/stats", as: Response.self),
         // Bu sırada işaretleme yapıldıysa yanıt eskidir; mutation kendi yenilemesini yapar.
-        seq == mutationSeq, pendingMutations == 0,
+        seq == mutationSeq, pendingMutations == 0, OfflineQueue.shared.pendingCount == 0,
         res.success, let payload = res.data
       else { return }
       statsFetchedAt = Date()
@@ -147,7 +147,7 @@ final class GamificationStore {
         var data: JSONValue?
       }
       guard let res = try? await APIClient.shared.get("/gamification/stats/weekly", as: Response.self),
-        seq == mutationSeq, pendingMutations == 0, res.success, let data = res.data
+        seq == mutationSeq, pendingMutations == 0, OfflineQueue.shared.pendingCount == 0, res.success, let data = res.data
       else { return }
       weeklyFetchedAt = Date()
       weeklyStats = data
@@ -185,8 +185,9 @@ final class GamificationStore {
         var success: Bool
         var data: Payload?
       }
+      // Namaz günü (PrayerZone) istemcide belirlenir; sunucu saat dilimine bağlı kalmaz.
       let res: Response = try await APIClient.shared.post(
-        "/prayer/track", body: ["prayer_time": .string(prayerId), "is_kaza": .bool(isKaza)])
+        "/prayer/track", body: ["prayer_time": .string(prayerId), "is_kaza": .bool(isKaza), "date": .string(islamicDateString())])
       guard res.success, let payload = res.data else { return nil }
       // Yanıttaki stats today_prayers içermez; yalnız seri alanları birleştirilir.
       if var current = stats {

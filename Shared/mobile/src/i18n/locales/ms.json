@@ -379,6 +379,7 @@
     "codeRequired": "Kod dan e-mel baharu diperlukan",
     "codeSent": "Kod pengesahan dihantar",
     "confirmFailed": "Tidak dapat mengesahkan e-mel",
+    "emailInUse": "Alamat e-mel ini sudah digunakan oleh akaun lain",
     "intro": "Masukkan alamat baharu untuk menukar e-mel anda. Kami akan menghantar kod pengesahan.",
     "newEmail": "E-mel baharu",
     "newRequired": "E-mel baharu diperlukan",

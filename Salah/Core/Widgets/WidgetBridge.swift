@@ -1,9 +1,7 @@
 import ActivityKit
 import Foundation
 import WidgetKit
-#if DEBUG
 import UIKit
-#endif
 
 /// Widget'lar ve Live Activity için App Group verisi. Anahtarlar ve JSON biçimi RN köprüsüyle
 /// (widget-src/SalahLiveActivityModule.swift) birebir aynı; widget kaynakları değişmeden okur.
@@ -180,6 +178,8 @@ enum WidgetBridge {
 @MainActor
 enum PrayerLiveActivity {
   private static var lastKey = ""
+  /// Başlatması süren pencere anahtarı (aynı pencere için çift başlatmayı önler).
+  private static var startingKey = ""
   /// Uygulamanın kendi başlattığı ya da üstlendiği kartlar.
   private static var knownIDs: Set<String> = []
   /// Açık kartın güncelleme takviminin kapsadığı son an; push ile başlatma bundan önceki girişleri atlar.
@@ -191,43 +191,71 @@ enum PrayerLiveActivity {
     let ramadan = RamadanSchedule.liveTimeline(today: times, now: now)
     let w = ramadan?.first?.window ?? PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let key = "\(w.mode.rawValue)|\(w.prayerName)|\(Int(w.end.timeIntervalSince1970))"
-    guard key != lastKey else { return }
-    lastKey = key
+    guard key != lastKey, key != startingKey else { return }
     // Push ile başlayan (ya da önceki açılıştan kalan) kart aynı pencereyi gösteriyorsa yeniden başlatılmaz.
-    if Activity<SitePongActivityAttributes>.activities.contains(where: { matches($0.content.state, w) }) { return }
-    let timeline = ramadan ?? PrayerWindow.timeline(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
-    Task { await start(w, timeline: timeline) }
+    if Activity<SitePongActivityAttributes>.activities.contains(where: { matches($0.content.state, w) }) {
+      lastKey = key
+      return
+    }
+    // Arka planda kart başlatılamaz; mevcut kart korunur ve anahtar yazılmaz (öne gelince yeniden denenir).
+    guard UIApplication.shared.applicationState != .background else { return }
+    let tomorrow = PrayerTimesService.tomorrowTimes(now: now)
+    let timeline = ramadan ?? PrayerWindow.timeline(times, completed: completed, now: now, tomorrow: tomorrow)
+    let fallback: (PrayerWindow) -> PrayerWindow = { followWindow(after: $0, times: times, completed: completed, now: now, tomorrow: tomorrow) }
+    startingKey = key
+    Task {
+      if await start(w, timeline: timeline, fallback: fallback) { lastKey = key }
+      startingKey = ""
+    }
   }
 
   private static func matches(_ s: SitePongActivityAttributes.ContentState, _ w: PrayerWindow) -> Bool {
     s.mode == w.mode.rawValue && s.prayerName == w.prayerName && abs(s.endTimeMs - w.end.timeIntervalSince1970 * 1000) < 1000
   }
 
-  static func state(_ w: PrayerWindow) -> SitePongActivityAttributes.ContentState {
+  /// Pencere + (varsa) ondan sonraki pencere: kart push gelmese de sonrakine kendi geçer.
+  static func state(_ w: PrayerWindow, follow f: PrayerWindow? = nil) -> SitePongActivityAttributes.ContentState {
     .init(prayerName: w.prayerName, nextPrayer: w.nextPrayer, endTimeMs: w.end.timeIntervalSince1970 * 1000,
-          mode: w.mode.rawValue, startTimeMs: (w.start?.timeIntervalSince1970 ?? 0) * 1000)
+          mode: w.mode.rawValue, startTimeMs: (w.start?.timeIntervalSince1970 ?? 0) * 1000,
+          followName: f?.prayerName, followNext: f?.nextPrayer, followEndMs: f.map { $0.end.timeIntervalSince1970 * 1000 },
+          followMode: f?.mode.rawValue, followStartMs: f?.start.map { $0.timeIntervalSince1970 * 1000 })
   }
 
-  private static func start(_ w: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)]) async {
-    for activity in Activity<SitePongActivityAttributes>.activities {
-      await activity.end(nil, dismissalPolicy: .immediate)
-    }
+  /// `w` bittiği anda (+1 sn) başlayan pencere. Gece yarısını aşan geçişte (Yatsı -> ertesi Sabah) yarının vakitleri kullanılır.
+  nonisolated static func followWindow(after w: PrayerWindow, times: PrayerTimes, completed: [String], now: Date, tomorrow: PrayerTimes?) -> PrayerWindow {
+    let t = w.end.addingTimeInterval(1)
+    let imsakToday = timeOn(times.imsak, now)
+    let dayEnd = now < imsakToday ? imsakToday : timeOn((tomorrow ?? times).imsak, now, dayOffset: 1)
+    let sameDay = PrayerZone.calendar.isDate(t, inSameDayAs: now)
+    return PrayerWindow.compute(sameDay ? times : (tomorrow ?? times), completed: t < dayEnd ? completed : [], now: t, tomorrow: tomorrow)
+  }
+
+  /// Çizelgede `initial`'dan sonra gelen pencere; yoksa `fallback` hesaplar.
+  private static func follow(afterInitial initial: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)], fallback: (PrayerWindow) -> PrayerWindow) -> PrayerWindow {
+    timeline.first { $0.at >= initial.end.addingTimeInterval(-5) }?.window ?? fallback(initial)
+  }
+
+  /// Kart gerçekten başladıysa true. Yeni kart istenmeden eskisi kapatılmaz (istek başarısız olursa mevcut kart kalır).
+  private static func start(_ w: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)], fallback: (PrayerWindow) -> PrayerWindow) async -> Bool {
+    let old = Activity<SitePongActivityAttributes>.activities
     // staleDate = vakit bitişi: sistem bu ana kadar sayacı işletir.
-    let content = ActivityContent(state: state(w), staleDate: w.end)
+    let content = ActivityContent(state: state(w, follow: follow(afterInitial: w, timeline: timeline, fallback: fallback)), staleDate: w.end)
     let activity: Activity<SitePongActivityAttributes>
     do {
       // Push token'lı: sunucu vakit geçişlerinde kartı APNs ile günceller (uygulama kapalıyken de).
       activity = try Activity.request(attributes: SitePongActivityAttributes(), content: content, pushType: .token)
     } catch {
-      guard let fallback = try? Activity.request(attributes: SitePongActivityAttributes(), content: content, pushType: nil) else { return }
+      guard let fallback = try? Activity.request(attributes: SitePongActivityAttributes(), content: content, pushType: nil) else { return false }
       activity = fallback
     }
+    for previous in old { await previous.end(nil, dismissalPolicy: .immediate) }
     knownIDs.insert(activity.id)
     coveredUntil = nil
     var pushing = false
-    if let token = await firstPushToken(activity) { pushing = await schedulePushes(token, initial: w, timeline: timeline) }
+    if let token = await firstPushToken(activity) { pushing = await schedulePushes(token, initial: w, timeline: timeline, fallback: fallback) }
     if !pushing { await armAutoEnd(id: activity.id) }
     await LiveActivityStarter.shared.send()
+    return true
   }
 
   /// Push ile (uygulama kapalıyken) başlayan kartı üstlenir: diğer kartları kapatır, bu pencerenin
@@ -250,9 +278,11 @@ enum PrayerLiveActivity {
     let now = Date()
     guard let today = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first?.times else { return }
     let completed = GamificationStore.shared.stats?.today_prayers ?? []
-    let timeline = RamadanSchedule.liveTimeline(today: today, now: now)?.filter { $0.at > now } ?? PrayerWindow.timeline(today, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
+    let tomorrow = PrayerTimesService.tomorrowTimes(now: now)
+    let timeline = RamadanSchedule.liveTimeline(today: today, now: now)?.filter { $0.at > now } ?? PrayerWindow.timeline(today, completed: completed, now: now, tomorrow: tomorrow)
+    let fallback: (PrayerWindow) -> PrayerWindow = { followWindow(after: $0, times: today, completed: completed, now: now, tomorrow: tomorrow) }
     var pushing = false
-    if let token = await firstPushToken(card, timeout: 8) { pushing = await schedulePushes(token, initial: w, timeline: timeline) }
+    if let token = await firstPushToken(card, timeout: 8) { pushing = await schedulePushes(token, initial: w, timeline: timeline, fallback: fallback) }
     if !pushing { await armAutoEnd(id: card.id) }
     await LiveActivityStarter.shared.send()
   }
@@ -288,17 +318,15 @@ enum PrayerLiveActivity {
   }
 
   /// Sunucu push gönderebiliyorsa true (uç yok / APNs ayarsız / hata: false).
-  private static func schedulePushes(_ token: String, initial: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)]) async -> Bool {
+  private static func schedulePushes(_ token: String, initial: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)], fallback: (PrayerWindow) -> PrayerWindow) async -> Bool {
     struct Response: Decodable { let pushEnabled: Bool? }
     var previous = initial
-    let updates = timeline.map { item -> JSONValue in
-      let s = state(item.window)
+    let updates = timeline.enumerated().map { index, item -> JSONValue in
+      let next = index + 1 < timeline.count ? timeline[index + 1].window : fallback(item.window)
+      let s = state(item.window, follow: next)
       var obj: [String: JSONValue] = [
         "atMs": .number(item.at.timeIntervalSince1970 * 1000),
-        "state": .object([
-          "prayerName": .string(s.prayerName), "nextPrayer": .string(s.nextPrayer), "endTimeMs": .number(s.endTimeMs),
-          "mode": .string(s.mode), "startTimeMs": .number(s.startTimeMs),
-        ]),
+        "state": s.json,
       ]
       // Push ile başlatma kayıtlıysa vakit uyarısını "start" push'u verir (kart kapansa da gelir);
       // burada da verilirse uyarı iki kez gelir.
@@ -379,12 +407,29 @@ enum PrayerLiveActivity {
     guard let activity = Activity<SitePongActivityAttributes>.activities.first(where: { $0.id == id }) else { return }
     let c = activity.content.state
     guard c.endTimeMs > 0 else { return }
-    let dismissAt = Date(timeIntervalSince1970: c.endTimeMs / 1000).addingTimeInterval(60)
+    let dismissAt = Date(timeIntervalSince1970: max(c.endTimeMs, c.followEndMs ?? 0) / 1000).addingTimeInterval(60)
     // Durum kopyalanır (aktiviteyle aynı bölgede kalmasın).
     let s = SitePongActivityAttributes.ContentState(
-      prayerName: c.prayerName, nextPrayer: c.nextPrayer, endTimeMs: c.endTimeMs, mode: c.mode, startTimeMs: c.startTimeMs)
+      prayerName: c.prayerName, nextPrayer: c.nextPrayer, endTimeMs: c.endTimeMs, mode: c.mode, startTimeMs: c.startTimeMs,
+      followName: c.followName, followNext: c.followNext, followEndMs: c.followEndMs, followMode: c.followMode, followStartMs: c.followStartMs)
     for fresh in Activity<SitePongActivityAttributes>.activities where fresh.id == id {
       await fresh.end(ActivityContent(state: s, staleDate: nil), dismissalPolicy: .after(dismissAt))
     }
+  }
+}
+
+extension SitePongActivityAttributes.ContentState {
+  /// Sunucuya giden durum; "sonraki pencere" alanları yalnız doluysa yazılır.
+  var json: JSONValue {
+    var o: [String: JSONValue] = [
+      "prayerName": .string(prayerName), "nextPrayer": .string(nextPrayer), "endTimeMs": .number(endTimeMs),
+      "mode": .string(mode), "startTimeMs": .number(startTimeMs),
+    ]
+    if let followName { o["followName"] = .string(followName) }
+    if let followNext { o["followNext"] = .string(followNext) }
+    if let followEndMs { o["followEndMs"] = .number(followEndMs) }
+    if let followMode { o["followMode"] = .string(followMode) }
+    if let followStartMs { o["followStartMs"] = .number(followStartMs) }
+    return .object(o)
   }
 }
