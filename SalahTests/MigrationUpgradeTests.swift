@@ -46,7 +46,7 @@ struct MigrationUpgradeTests {
     fixture.defaults.removeObject(forKey: "rn.auth_user")
     #expect(fixture.migrate())
     #expect(fixture.defaults.string(forKey: "rn.auth_user") == nil)
-    #expect(FileManager.default.fileExists(atPath: fixture.storage.fileURL(for: "@salah_offline_queue").path))
+    #expect(!FileManager.default.fileExists(atPath: fixture.directory.path))
   }
 
   @Test func brokenManifestIsRetriedAfterRepair() throws {

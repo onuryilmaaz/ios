@@ -64,6 +64,17 @@ struct LegacyAsyncStorage {
     return Contents(entries: out, complete: complete)
   }
 
+  /// Taşıma bitince eski klasörü siler; silinemezse en azından yedekten çıkarır.
+  func removeOrExcludeFromBackup() {
+    let fm = FileManager.default
+    guard fm.fileExists(atPath: directory.path) else { return }
+    if (try? fm.removeItem(at: directory)) != nil { return }
+    var url = directory
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try? url.setResourceValues(values)
+  }
+
   func fileURL(for key: String) -> URL {
     let digest = Insecure.MD5.hash(data: Data(key.utf8))
     let name = digest.map { String(format: "%02x", $0) }.joined()
@@ -71,7 +82,7 @@ struct LegacyAsyncStorage {
   }
 }
 
-/// RN → native ilk açılış taşıması. Bir kez çalışır; eski dosyalar silinmez.
+/// RN → native ilk açılış taşıması. Bir kez çalışır; bitince eski dosyalar silinir.
 enum LegacyMigration {
   private static let doneKey = "native.legacyMigratedAt"
 
@@ -91,6 +102,7 @@ enum LegacyMigration {
       defaults.removeObject(forKey: importedKey)
     }
     defaults.set(Date().timeIntervalSince1970, forKey: doneKey)
+    legacy?.removeOrExcludeFromBackup()
     return true
   }
 }
