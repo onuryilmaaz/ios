@@ -22,9 +22,12 @@ struct HomeHeader: View {
     .background(color ?? tokens.hero)
   }
 
-  /// Banner kapsülünün en çok genişliği: ortadaki SALAH yazısına ve profil düğmesine çarpmayacak kadar, en çok 96.
+  /// Birleşik kapsülün sabit payı: iç boşluk 3 + 3, logo ile avatar arası 6, avatar 30.
+  private static let capsuleExtra: CGFloat = 42
+
+  /// Banner plakasının en çok genişliği: ortadaki SALAH yazısına ve birleşik kapsülün avatar payına çarpmayacak kadar, en çok 96.
   static func bannerMaxWidth(headerWidth: CGFloat, cap: CGFloat = 96) -> CGFloat {
-    let free = headerWidth / 2 - titleHalf - gap - 35 - 10
+    let free = headerWidth / 2 - titleHalf - gap - capsuleExtra
     return max(48, min(cap, free))
   }
 
@@ -42,18 +45,17 @@ struct HomeHeader: View {
 
         Spacer()
 
-        HStack(spacing: 10) {
-          orgLogo(headerWidth: width)
-          Button(action: onProfile) {
-            ProfileAvatar()
-              .frame(width: 35, height: 35)
-              .background(.white.opacity(0.1), in: .circle)
-              .clipShape(.circle)
-              .overlay(Circle().stroke(.white.opacity(0.25), lineWidth: 1))
+        if hasOrgLogo {
+          // Dernek logosu ve profil tek kapsülde; iki ayrı dokunma alanı.
+          HStack(spacing: 6) {
+            orgLogo(headerWidth: width)
+            profileButton(size: 30, framed: false)
           }
-          .buttonStyle(PressableStyle())
-          .accessibilityLabel(t("common.profile"))
-          .tourAnchor("home.profile")
+          .padding(3)
+          .background(.white.opacity(0.1), in: .capsule)
+          .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
+        } else {
+          profileButton(size: 35, framed: true)
         }
       }
 
@@ -69,6 +71,24 @@ struct HomeHeader: View {
     .frame(height: 56)
   }
 
+  private var hasOrgLogo: Bool {
+    guard OrganizationStore.shared.logoVisible, let membership = OrganizationStore.shared.active else { return false }
+    return OrgFormat.headerVisual(membership.org, look: OrgFormat.look(membership.org, dark: tokens.isDark)) != nil
+  }
+
+  private func profileButton(size: CGFloat, framed: Bool) -> some View {
+    Button(action: onProfile) {
+      ProfileAvatar()
+        .frame(width: size, height: size)
+        .background(framed ? .white.opacity(0.1) : .clear, in: .circle)
+        .clipShape(.circle)
+        .overlay { if framed { Circle().stroke(.white.opacity(0.25), lineWidth: 1) } }
+    }
+    .buttonStyle(PressableStyle())
+    .accessibilityLabel(t("common.profile"))
+    .tourAnchor("home.profile")
+  }
+
   /// Aktif dernek üyeliğinde banner (varsa) ya da küçük yuvarlak logo; üyelik yoksa, bekliyorsa ya da modül kapalıysa hiçbir şey çizilmez.
   @ViewBuilder
   private func orgLogo(headerWidth: CGFloat) -> some View {
@@ -78,7 +98,7 @@ struct HomeHeader: View {
         onOrg(membership.id)
       } label: {
         let look = OrgFormat.look(membership.org, dark: tokens.isDark)
-        let height = look.size.headerHeight
+        let height = min(look.size.headerHeight, 30)
         let width = Self.bannerMaxWidth(headerWidth: headerWidth, cap: look.size.headerMaxWidth)
         switch OrgFormat.headerVisual(membership.org, look: look) {
         case .banner:

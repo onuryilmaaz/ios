@@ -19,12 +19,13 @@ struct OrganizationView: View {
       StandardHeader(title: page?.membership.org.name ?? t("orgs.title"))
       if let page {
         ScrollView {
-          VStack(alignment: .leading, spacing: 14) {
+          VStack(alignment: .leading, spacing: 16) {
             cover(page)
-            OrgContactBar(contact: page.membership.org.contact)
+            OrgContactCard(contact: page.membership.org.contact)
             announcements(page.announcements)
             events(page.events)
-            hatims(page.hatims, role: page.membership.role)
+            // Dernek hatimleri şimdilik gizli (karar 2026-12-12); geri açmak için bu satırı etkinleştir.
+            // hatims(page.hatims, role: page.membership.role)
             management(page)
             settings(page)
           }
@@ -96,36 +97,21 @@ struct OrganizationView: View {
         if !OrgFormat.place(org).isEmpty {
           Text(OrgFormat.place(org)).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
         }
+        Text("\(t("orgs.stats.members")): \(page.stats.members)").font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
         if role != "member" {
-          Text(t("orgs.role.\(role)")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Gold.s700)
+          Text(t("orgs.role.\(role)")).font(.system(size: 12, weight: .semibold)).foregroundStyle(tokens.isDark ? Gold.s300 : Gold.s700)
             .padding(.horizontal, 10).frame(height: 24)
-            .background(Gold.s200, in: .capsule)
+            .background(tokens.isDark ? Gold.s500.opacity(0.2) : Gold.s100, in: .capsule)
             .padding(.top, 4)
         }
       }
       .frame(maxWidth: .infinity, alignment: .center)
       .padding(.horizontal, 17.5).padding(.top, 14).padding(.bottom, 14)
-      Divider().overlay(tokens.line)
-      HStack(spacing: 0) {
-        stat(page.stats.members, "orgs.stats.members")
-        stat(page.stats.todayPrayers, "orgs.stats.today")
-        stat(page.stats.weekPrayers, "orgs.stats.week")
-      }
-      .padding(.vertical, 12).padding(.horizontal, 8)
     }
     .frame(maxWidth: .infinity)
     .background(tokens.surface)
     .clipShape(.rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-  }
-
-  private func stat(_ value: Int, _ key: String) -> some View {
-    VStack(spacing: 3) {
-      Text("\(value)").font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
-      Text(t(key)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
-    }
-    .frame(maxWidth: .infinity)
-    .accessibilityElement(children: .combine)
   }
 
   private func section(_ icon: String, _ key: String) -> some View {
@@ -195,9 +181,9 @@ struct OrganizationView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if AppControlStore.shared.isOn("hatim_groups") {
               Button { joinHatim(item) } label: {
-                Text(t("orgs.hatimJoin")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                Text(t("orgs.hatimJoin")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.onAccent)
                   .padding(.horizontal, 16).frame(height: 44)
-                  .background(tokens.isDark ? Accent.s500 : Accent.s600, in: .capsule)
+                  .background(tokens.accent, in: .capsule)
               }
               .buttonStyle(PressableStyle())
               .disabled(joiningHatim == item.id)
@@ -205,8 +191,21 @@ struct OrganizationView: View {
           }
         }
         if canStart {
-          AppButton(title: t("orgs.hatimStart"), variant: .outline, loading: startingHatim) { startHatim() }
-            .padding(.top, list.isEmpty ? 0 : 12)
+          Button { startHatim() } label: {
+            HStack(spacing: 6) {
+              if startingHatim {
+                ProgressView().tint(tokens.onAccent)
+              } else {
+                Ionicon("add", size: 18, color: tokens.onAccent)
+              }
+              Text(t("orgs.hatimStart")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.onAccent).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(tokens.accent, in: .capsule)
+          }
+          .buttonStyle(PressableStyle(pressedOpacity: 0.8))
+          .disabled(startingHatim)
+          .padding(.top, list.isEmpty ? 0 : 12)
         }
       }
     }
@@ -273,7 +272,7 @@ struct OrganizationView: View {
         .padding(.top, 4)
     }
     Card {
-      section("lock-closed-outline", "orgs.settingsPrivacy")
+      section("shield-checkmark-outline", "orgs.settingsPrivacy")
       Toggle(isOn: Binding(get: { membership.shareLearn }, set: { on in Haptics.impact(.medium); Task { await setShareLearn(on) } })) {
         VStack(alignment: .leading, spacing: 3) {
           Text(t("orgs.shareLearn")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
@@ -285,6 +284,9 @@ struct OrganizationView: View {
         Divider().overlay(tokens.line).padding(.vertical, 6)
         quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
       }
+      Text(t("orgs.privacy")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 10)
     }
     if OrgLogic.canLeave(membership.role) {
       quiet("orgs.leave", color: tokens.danger) {

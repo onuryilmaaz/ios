@@ -14,6 +14,7 @@ import copy
 import json
 import math
 import os
+import random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "splash", "salah_splash_source.json")
@@ -35,7 +36,7 @@ SRC_GREEN = (0.122, 0.451, 0.337)   # #1F7356
 SRC_RINGS = (0.64, 0.8, 0.73)       # #A3CCBA
 SRC_WHITE = (1.0, 1.0, 1.0)
 
-DROP_LAYERS = {"Glow", "BG"}
+DROP_LAYERS = {"Glow", "BG", "Logo rings"}  # son karede logo çerçevesiz (halkalar yok)
 
 # Kaynak 60 fps, 285 kare (4,75 sn): soğuk açılış için uzun. Kareler aynı kalır, oynatma hızı
 # 1,3 kat (78 fps, ~3,65 sn). Değişirse SplashSequence.animationMs (iOS ve Android) de değişir.
@@ -44,9 +45,10 @@ FPS = 78
 # Cami kaynakta ekranı kenardan kenara dolduruyordu. Cami sahnesini taşıyan "Zoom" boş katmanı
 # başlangıçta küçültülür ve cami ekranın ortasına alınır; yakınlaşmanın son değeri (hilalin logoya
 # oturduğu yer ve boyut) değişmez. Çizgiler küçülmeyle incelmesin diye biraz kalınlaştırılır.
-MOSQUE_SCALE = 0.66
-MOSQUE_CENTER_Y = 960       # caminin dikey ortası (kompozisyon 1080x1920)
-MOSQUE_MID_Y = (563.6 + 1380) / 2  # kaynakta minare ucu ile zemin çizgisinin ortası
+MOSQUE_SCALE = 0.58
+MOSQUE_CENTER_Y = 960       # cami + yansımanın dikey ortası (kompozisyon 1080x1920)
+# kaynakta minare ucu ile yansımanın alt ucunun ortası (yansıma 563.6..1380 arasının %62'si kadar)
+MOSQUE_MID_Y = (563.6 + 1380 + 0.62 * 400) / 2
 ZOOM_ANCHOR_Y = 695.6
 STROKE_BOOST = 1.3
 
@@ -58,13 +60,26 @@ LIGHT_FADE = 10           # bir pencerenin yanma süresi
 LIGHT_OPACITY = 50        # dolgu opaklığı (%)
 LIGHT_ORIGIN = (540, 1224)  # ışık ana kapıdan yayılır
 
-# Logo halkaları: dönerek belirmek yerine tepeden saat yönünde pergelle çizilir gibi açılır
-# (caminin çizgi diliyle aynı). Halkalar dolgu olduğundan çizgi kırpma değil, büyüyen dilim maskesi.
+# Logo halkaları: dönmeden, hafifçe büyüyerek sade biçimde belirir.
 RING_START = 204
-RING_END = 258
-RING_CENTER = (512, 512)  # logo katmanı uzayında
-RING_MASK_R = 720         # halkalardan (~414) büyük: dilim kirişleri halkaya değmez
-RING_MASK_POINTS = 24
+RING_FADE_END = 240
+RING_SCALE_END = 248
+
+# Gece ve yansıma: cami bir havuzun kıyısında, altında soluk ters yansıması ve su çizgileri; üstündeki
+# gökte altın yıldızlar tek tek belirip hafifçe yanıp söner. Hepsi cami katmanlarıyla birlikte söner.
+GROUND_Y = 1380           # zemin çizgisi (yansıma ekseni)
+REFL_SCALE_Y = -62        # yansıma dikeyde basık
+REFL_OPACITY = 0.22
+REFL_LAYERS = ["Finial", "Windows", "Window lights", "Doors", "Dome", "Inner minarets", "Semi domes",
+               "Outer minarets", "Walls"]
+RIPPLES = [(1418, 250, 830), (1452, 330, 750), (1486, 410, 670), (1520, 470, 610)]  # (y, sol, sağ)
+STAR_COUNT = 16
+STAR_SEED = 7
+STAR_START = 30
+STAR_STEP = 5
+
+EIO = (0.45, 0, 0.25, 1)
+EOUT = (0.15, 0.6, 0.2, 1)
 
 
 def key(c):
@@ -153,37 +168,112 @@ def add_window_lights(layers):
   layers.insert(idx + 1, light)
 
 
-def wedge(theta):
-  cx, cy = RING_CENTER
-  pts = [[cx, cy]]
-  for k in range(RING_MASK_POINTS):
-    a = math.radians(-90 + theta * k / (RING_MASK_POINTS - 1))
-    pts.append([round(cx + RING_MASK_R * math.cos(a), 2), round(cy + RING_MASK_R * math.sin(a), 2)])
-  zero = [[0, 0]] * len(pts)
-  return [{"i": zero, "o": zero, "v": pts, "c": True}]
+def st(v):
+  return {"a": 0, "k": v}
 
 
-def draw_rings(layers):
-  rings = next(l for l in layers if l["nm"] == "Logo rings")
+def anim(keys):
+  out = []
+  for n, (t, v, e) in enumerate(keys):
+    v = v if isinstance(v, list) else [v]
+    k = {"t": t, "s": v}
+    if n < len(keys) - 1:
+      k["o"] = {"x": [e[0]] * len(v), "y": [e[1]] * len(v)}
+      k["i"] = {"x": [e[2]] * len(v), "y": [e[3]] * len(v)}
+    out.append(k)
+  return {"a": 1, "k": out}
+
+
+def gold(o):
+  return [round(v, 4) for v in GOLD] + [1], o
+
+
+def group(items, p=(0, 0), s=None, o=None):
+  t = {"ty": "tr", "p": st(list(p)), "a": st([0, 0]), "s": s or st([100, 100]), "r": st(0), "o": o or st(100)}
+  return {"ty": "gr", "it": items + [t]}
+
+
+def line(a, b):
+  return {"ty": "sh", "ks": st({"v": [list(a), list(b)], "i": [[0, 0]] * 2, "o": [[0, 0]] * 2, "c": False})}
+
+
+def next_ind(layers):
+  return max(l["ind"] for l in layers) + 1
+
+
+def shape_layer(layers, nm, shapes, parent):
+  return {"ddd": 0, "ind": next_ind(layers), "ty": 4, "nm": nm, "sr": 1,
+          "ks": {"o": mosque_fade(layers), "r": st(0), "p": st([0, 0, 0]), "a": st([0, 0, 0]),
+                 "s": st([100, 100, 100])},
+          "ao": 0, "ip": 0, "op": 285, "st": 0, "bm": 0, "parent": parent, "shapes": shapes}
+
+
+def fade_rings(layers):
+  rings = next((l for l in layers if l["nm"] == "Logo rings"), None)
+  if rings is None:
+    return
   ks = rings["ks"]
-  ks["r"] = {"a": 0, "k": 0}
-  ks["s"] = {"a": 0, "k": [93.75, 93.75, 100]}
-  ks["o"] = {"a": 1, "k": [
-    {"t": RING_START, "s": [0], "o": {"x": [0.4], "y": [0]}, "i": {"x": [0.2], "y": [1]}},
-    {"t": RING_START + 6, "s": [100]},
-  ]}
-  frames = list(range(RING_START, RING_END, 2)) + [RING_END]
-  keys = []
-  for t in frames:
-    u = (t - RING_START) / (RING_END - RING_START)
-    e = u * u * (3 - 2 * u)  # yumuşak başla, yumuşak bitir
-    keys.append({"t": t, "s": wedge(360.5 * e), "o": {"x": 0, "y": 0}, "i": {"x": 1, "y": 1}})
-  keys[-1] = {"t": RING_END, "s": wedge(360.5)}
-  rings["hasMask"] = True
-  rings["masksProperties"] = [{
-    "inv": False, "mode": "a", "nm": "sweep",
-    "pt": {"a": 1, "k": keys}, "o": {"a": 0, "k": 100}, "x": {"a": 0, "k": 0},
-  }]
+  ks["r"] = st(0)
+  ks["o"] = anim([(RING_START, 0, EOUT), (RING_FADE_END, 100, EOUT)])
+  ks["s"] = anim([(RING_START, [88, 88, 100], EOUT), (RING_SCALE_END, [93.75, 93.75, 100], EOUT)])
+
+
+def add_reflection(layers):
+  zoom = next(l for l in layers if l["nm"] == "Zoom")["ind"]
+  null = {"ddd": 0, "ind": next_ind(layers), "ty": 3, "nm": "Reflection", "sr": 1, "parent": zoom,
+          "ks": {"o": st(0), "r": st(0), "p": st([0, GROUND_Y, 0]), "a": st([0, GROUND_Y, 0]),
+                 "s": st([100, REFL_SCALE_Y, 100])},
+          "ao": 0, "ip": 0, "op": 285, "st": 0, "bm": 0}
+  copies = []
+  ind = null["ind"]
+  for nm in REFL_LAYERS:
+    c = copy.deepcopy(next(l for l in layers if l["nm"] == nm))
+    ind += 1
+    c["ind"] = ind
+    c["nm"] = nm + " refl"
+    c["parent"] = null["ind"]
+    for k in c["ks"]["o"]["k"]:
+      k["s"] = [v * REFL_OPACITY for v in k["s"]]
+    copies.append(c)
+  ripples = []
+  for n, (y, x0, x1) in enumerate(RIPPLES):
+    t0 = 30 + n * 6
+    c, o = gold(45 - n * 8)
+    ripples.append(group([line((540, y), (x0, y)), line((540, y), (x1, y)),
+                          {"ty": "st", "c": st(c), "o": st(o), "w": st(4), "lc": 2, "lj": 2},
+                          {"ty": "tm", "s": st(0), "e": anim([(t0, 0, EIO), (t0 + 30, 100, EIO)]), "o": st(0), "m": 1}]))
+  water = shape_layer(layers, "Water", ripples, zoom)
+  water["ind"] = ind + 1
+  i = next(n for n, l in enumerate(layers) if l["nm"] == "Ground") + 1
+  layers[i:i] = [water] + copies + [null]
+
+
+def add_stars(layers):
+  zoom = next(l for l in layers if l["nm"] == "Zoom")["ind"]
+  rnd = random.Random(STAR_SEED)
+  spots = []
+  while len(spots) < STAR_COUNT:
+    x, y = rnd.uniform(70, 1010), rnd.uniform(250, 640)
+    # Minare ve kubbe çizgilerinden uzak dur.
+    if any(abs(x - mx) < 40 for mx in (98, 322, 758, 982)) or (380 < x < 700 and y > 600):
+      continue
+    if any(math.hypot(x - a, y - b) < 110 for a, b in spots):
+      continue
+    spots.append((x, y))
+  groups = []
+  for n, (x, y) in enumerate(spots):
+    t = STAR_START + n * STAR_STEP
+    big = n % 4 == 0
+    shape = ({"ty": "sr", "sy": 1, "pt": st(4), "p": st([0, 0]), "r": st(0), "ir": st(3), "is": st(0),
+              "or": st(16), "os": st(0)} if big else {"ty": "el", "p": st([0, 0]), "s": st([9, 9])})
+    c, o = gold(90 if big else 70)
+    tw = rnd.randint(0, 20)
+    groups.append(group([shape, {"ty": "fl", "c": st(c), "o": st(o), "r": 1}], p=(x, y),
+                        s=anim([(t, [0, 0], EOUT), (t + 10, [120, 120], EIO), (t + 16, [100, 100], EIO)]),
+                        o=anim([(t, 0, EOUT), (t + 8, 100, EIO), (t + 40 + tw, 45, EIO), (t + 70 + tw, 100, EIO),
+                                (t + 100 + tw, 55, EIO)])))
+  i = next(n for n, l in enumerate(layers) if l["nm"] == "Finial")
+  layers.insert(i, shape_layer(layers, "Stars", groups, zoom))
 
 
 def main():
@@ -195,7 +285,9 @@ def main():
   recolor(d["layers"])
   shrink_mosque(d["layers"])
   add_window_lights(d["layers"])
-  draw_rings(d["layers"])
+  fade_rings(d["layers"])
+  add_reflection(d["layers"])
+  add_stars(d["layers"])
   os.makedirs(os.path.dirname(OUT), exist_ok=True)
   with open(OUT, "w", encoding="utf-8") as f:
     json.dump(d, f, separators=(",", ":"), ensure_ascii=False)

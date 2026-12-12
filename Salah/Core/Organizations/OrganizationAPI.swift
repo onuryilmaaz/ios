@@ -51,8 +51,8 @@ enum OrgModels {
   }
   struct Stats: Codable, Hashable {
     var members: Int
-    var todayPrayers: Int
-    var weekPrayers: Int
+    var todayPrayers: Int?
+    var weekPrayers: Int?
   }
   struct Page: Codable, Hashable {
     var membership: Membership

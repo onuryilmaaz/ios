@@ -89,8 +89,23 @@ enum OrgFormat {
     return formatter.string(from: date)
   }
 
+  /// "İlçe, İl" (Android ile aynı sıra); tamamı büyük harfse uygulama diline göre baş harfler büyütülür.
   static func place(_ org: OrgModels.Summary) -> String {
-    [org.city, org.district].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+    [org.district, org.city].compactMap { $0 }.filter { !$0.isEmpty }.map(titleCased).joined(separator: ", ")
+  }
+
+  /// Tamamı büyük harfli metni kelime başları büyük yazar (tr için I/İ kuralı dahil); karışık harfli metne dokunmaz.
+  static func titleCased(_ text: String) -> String {
+    let locale = Localizer.shared.locale
+    guard text == text.uppercased(with: locale), text != text.lowercased(with: locale) else { return text }
+    var result = ""
+    var start = true
+    for ch in text {
+      let s = String(ch)
+      result += start ? s.uppercased(with: locale) : s.lowercased(with: locale)
+      start = ch == " " || ch == "-" || ch == "'" || ch == "("
+    }
+    return result
   }
 
   static func name(_ raw: String?) -> String { raw?.isEmpty == false ? raw! : "?" }
@@ -427,6 +442,72 @@ struct OrgContactBar: View {
     .onLongPressGesture { copy(item) }
     .accessibilityElement(children: .combine)
     .accessibilityLabel(label(item))
+    .accessibilityAddTraits(.isButton)
+  }
+
+  private func open(_ item: OrgContactItem) {
+    Haptics.impact(.light)
+    openURL(item.url)
+  }
+
+  private func copy(_ item: OrgContactItem) {
+    Haptics.notify(.success)
+    UIPasteboard.general.string = item.text
+    Toast.success(t("orgs.contactCopied"))
+  }
+}
+
+/// Dernek sayfasındaki "İletişim" kartı: adres (yol tarifi düğmesiyle) ve varsa telefon, WhatsApp, e-posta, web, sosyal ağlar satırları.
+/// Satıra dokununca açar, uzun basınca metni kopyalar. Hiç bilgi yoksa görünmez.
+struct OrgContactCard: View {
+  @Environment(\.tokens) private var tokens
+  @Environment(\.openURL) private var openURL
+  let contact: OrgContact?
+
+  var body: some View {
+    let items = OrgContactLogic.contactItems(contact)
+    if !items.isEmpty {
+      Card {
+        HStack(spacing: 8) {
+          Ionicon("call-outline", size: 18, color: tokens.accent)
+          Text(t("orgs.contactTitle")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        }
+        .padding(.bottom, 8)
+        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+          if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
+          row(item)
+        }
+      }
+    }
+  }
+
+  private func row(_ item: OrgContactItem) -> some View {
+    HStack(alignment: .top, spacing: 12) {
+      Ionicon(item.kind.icon, size: 18, color: tokens.accent)
+        .frame(width: 34, height: 34).background(tokens.accentSoft, in: .circle)
+      VStack(alignment: .leading, spacing: 3) {
+        Text(t(item.kind.titleKey)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+        Text(item.text).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+          .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+        if item.kind == .address {
+          Button { open(item) } label: {
+            HStack(spacing: 6) {
+              Ionicon("navigate-outline", size: 14, color: tokens.accent)
+              Text(t("orgs.contactDirections")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.accent)
+            }
+            .padding(.horizontal, 12).frame(height: 32)
+            .background(tokens.accentSoft, in: .capsule)
+          }
+          .buttonStyle(PressableStyle())
+          .padding(.top, 5)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .contentShape(.rect)
+    .onTapGesture { open(item) }
+    .onLongPressGesture { copy(item) }
+    .accessibilityElement(children: .combine)
     .accessibilityAddTraits(.isButton)
   }
 
