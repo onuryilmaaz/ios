@@ -10,9 +10,10 @@ struct QuranArabicText: View {
   var color: Color
   var accent: Color
   var size: Double
+  var centered = false
   var body: some View {
     Self.styled(text: text, segments: segments, color: color, accent: accent, size: size)
-      .lineSpacing(size).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+      .lineSpacing(size).multilineTextAlignment(centered ? .center : .leading).frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
       .environment(\.layoutDirection, .rightToLeft)
   }
   static func styled(text: String, segments: [TajweedSegment]?, color: Color, accent: Color, size: Double) -> Text {

@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, página {{page}}",
     "theme": "Tema de lectura",
     "themes": {
-      "auto": "Automático",
       "light": "Claro",
-      "night": "Noche",
       "sepia": "Sepia"
     },
     "title": "Mushaf",
@@ -1086,10 +1084,30 @@
     "search": "Buscar suras",
     "surahA11y": "{{id}}. {{name}}, {{count}} aleyas",
     "surahWithName": "Sura {{name}}",
-    "title": "Suras",
+    "title": "Corán",
     "verseCount": "{{count}} aleyas"
   },
   "quranSettings": {
+    "title": "Ajustes",
+    "keepScreenOn": "Mantener la pantalla encendida",
+    "keepScreenOnHint": "La pantalla no se apaga al leer ni en el Mushaf.",
+    "translationAlign": "Alineación de la traducción",
+    "arabicAlign": "Alineación del árabe",
+    "alignStart": "Inicio",
+    "alignEnd": "Derecha",
+    "alignCenter": "Centrado",
+    "translationSize": "Tamaño del texto de la traducción",
+    "arabicSize": "Tamaño del texto árabe",
+    "previewFallback": "En el nombre de Dios, el Compasivo, el Misericordioso.",
+    "reading": "Lectura",
+    "layoutVerses": "Aleya por aleya",
+    "layoutFlow": "Continuo",
+    "reciter": "Recitador",
+    "previewReciter": "Vista previa {{name}}",
+    "ornament": "Ornamento",
+    "ornamentHatayi": "Hatayi",
+    "ornamentSade": "Trazo sencillo",
+    "audioCredit": "Grabaciones de audio: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Grande",
     "fontMd": "Mediana",
     "fontSm": "Pequeña",
@@ -3003,5 +3021,110 @@
     "reject": "Rechazar",
     "rejectConfirm": "¿Rechazar la solicitud de {{name}}?",
     "noPending": "Sin solicitudes pendientes"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Yuz {{juz}} · Página {{page}}",
+    "mealLine": "{{surah}} · Yuz {{juz}} · Aleya {{verse}}",
+    "continue": "Continuar",
+    "start": "Empezar",
+    "mealRead": "Leer con traducción",
+    "surahs": "Suras",
+    "juzs": "Yuz",
+    "quickGo": "Ir rápido",
+    "hatim": "Jatma",
+    "pages": "Páginas",
+    "favorites": "Suras frecuentes",
+    "editFavorites": "Editar suras frecuentes",
+    "removeFavorite": "Quitar de la lista",
+    "add": "Añadir",
+    "addTitle": "Añadir una sura",
+    "goTo": "Ir a {{name}}, aleya {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Sura",
+    "juz": "Yuz",
+    "page": "Página",
+    "go": "Ir rápido",
+    "surahMeta": "Yuz {{juz}} · n.º {{order}} · {{count}} aleyas",
+    "surahMetaShort": "Yuz {{juz}} · {{count}} aleyas",
+    "lastRead": "Última lectura · aleya {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "Número de página",
+    "pageNone": "No se encontró la página",
+    "pageTitle": "Página {{n}}",
+    "pageMeta": "{{name}} · Yuz {{juz}} · Aleyas {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Yuz {{juz}}",
+    "goHint": "Elige sura, página y aleya para ir directo.",
+    "prevVerse": "Aleya anterior",
+    "nextVerse": "Aleya siguiente",
+    "verseTitle": "Aleya {{n}}",
+    "previewFailed": "No se pudo cargar la aleya.",
+    "openMeal": "Abrir en lectura",
+    "openMushaf": "Abrir en Mushaf",
+    "listen": "Escuchar"
+  },
+  "quranDetail": {
+    "pickSurah": "Elegir sura",
+    "settings": "Ajustes de lectura",
+    "translation": "Traducción",
+    "arabic": "Árabe",
+    "listen": "Escuchar",
+    "bookmark": "Marcar la aleya",
+    "unbookmark": "Quitar la marca",
+    "note": "Añadir nota"
+  },
+  "quranBookmarks": {
+    "title": "Marcadores",
+    "sort": "Ordenar",
+    "sortNewest": "Más recientes primero",
+    "sortMushaf": "Orden del Mushaf",
+    "empty": "Aún no hay aleyas marcadas",
+    "emptyHint": "Toca el icono de marcador en la tarjeta de la aleya al leer.",
+    "rowTitle": "{{name}} · aleya {{verse}}",
+    "mushafMark": "Marca del Mushaf · página {{page}}, línea {{line}}",
+    "remove": "Quitar la marca",
+    "removeMessage": "¿Quitar {{name}}, aleya {{verse}} de tus marcadores?"
+  },
+  "quranNotes": {
+    "title": "Notas",
+    "empty": "Aún no hay notas",
+    "emptyHint": "Toca el icono de nota en la tarjeta de la aleya para añadir una nota.",
+    "editorTitle": "{{name}}, aleya {{verse}}",
+    "placeholder": "Escribe tu nota",
+    "delete": "Eliminar nota",
+    "deleteMessage": "¿Eliminar esta nota?"
+  },
+  "liveTest": {
+    "title": "Prueba de actividad en vivo",
+    "sub": "Prueba Dynamic Island y la pantalla de bloqueo",
+    "start": "Iniciar",
+    "endAll": "Terminar todas",
+    "endedAll": "Todas las actividades terminaron.",
+    "minimalNote": "Con dos actividades abiertas la isla pasa a la vista mínima; inicia varias juntas para probarlo.",
+    "prayNote": "El botón «Recé» de la tarjeta de la hora de oración registra una oración real.",
+    "disabled": "Las actividades en vivo están desactivadas. Actívalas para Salah en Ajustes.",
+    "failed": "No se pudo iniciar la actividad: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Cuenta atrás de la oración",
+        "desc": "Cuenta atrás hasta el final de la hora con barra de progreso."
+      },
+      "iftar": {
+        "title": "Ramadán: cuenta atrás del iftar",
+        "desc": "Unos 45 minutos antes del iftar; una barra que se llena durante el día."
+      },
+      "sahur": {
+        "title": "Ramadán: suhur",
+        "desc": "Unos 30 minutos antes del imsak; un anillo que se llena."
+      },
+      "moment": {
+        "title": "Hora de oración: Recé / Posponer",
+        "desc": "Una tarjeta con botones en el momento del adhan."
+      },
+      "dhikr": {
+        "title": "Contador de dhikr",
+        "desc": "Anillo de 33 cuentas; el botón Contar avanza el mismo contador que el widget."
+      }
+    }
   }
 }

@@ -12,16 +12,15 @@ struct QuranReadingPalette {
 
   init(theme: QuranReadingTheme, tokens: Tokens) {
     switch theme {
-    case .system:
-      canvas = tokens.canvas; surface = tokens.isDark ? Forest.s950 : .white; line = tokens.line
-      primary = tokens.textPrimary; secondary = tokens.isDark ? Forest.s300 : Forest.s600
-      arabic = tokens.isDark ? .white : Forest.s900; accent = tokens.accent
+    case .light:
+      // Kur'an okuma telefon koyu moddayken de açık kalır.
+      let tokens = Tokens(isDark: false)
+      canvas = tokens.canvas; surface = .white; line = tokens.line
+      primary = tokens.textPrimary; secondary = Forest.s600
+      arabic = Forest.s900; accent = tokens.accent
     case .sepia:
       canvas = Color(hex: 0xf8efdb); surface = Color(hex: 0xfbf5e3); line = Color(hex: 0xe8dcb6)
       primary = Color(hex: 0x3b2a17); secondary = Color(hex: 0x6b5634); arabic = Color(hex: 0x2c1d0a); accent = Color(hex: 0xa06c2a)
-    case .night:
-      canvas = Color(hex: 0x0b0d12); surface = Color(hex: 0x11141c); line = Color(hex: 0x1d2230)
-      primary = Color(hex: 0xe8d9b3); secondary = Color(hex: 0xa6916b); arabic = Color(hex: 0xf3e1b6); accent = Color(hex: 0xf59e0b)
     }
   }
 }
@@ -35,18 +34,14 @@ struct MushafPalette {
   var header: Color
   var border: Color
   var mark: Color
-  var isDark: Bool
+  /// Mushaf her zaman açık kağıt; koyu varyant kalktı.
+  let isDark = false
 
-  init(theme: MushafTheme, appIsDark: Bool) {
-    isDark = theme == .night || (theme == .auto && appIsDark)
+  init(theme: MushafTheme) {
     if theme == .sepia {
       canvas = Color(hex: 0xf2e8d5); ink = Color(hex: 0x3a2e20); muted = Color(hex: 0x8a7a62)
       gold = Color(hex: 0xa0721e); accent = Color(hex: 0x5f6b2c); header = Color(hex: 0xeadcc0)
       border = Color(hex: 0xc9a464); mark = Color(hex: 0xe6d3a8)
-    } else if isDark {
-      canvas = theme == .auto ? Forest.s950 : Color(hex: 0x0b110e); ink = Color(hex: theme == .auto ? 0xf5f7f5 : 0xc7d0ca); muted = Color(hex: 0x6a766f)
-      gold = Color(hex: theme == .auto ? 0xdca843 : 0xc9a04f); accent = theme == .auto ? Accent.s400 : Color(hex: 0x4fa383)
-      header = Color(hex: 0x1a1a10); border = Color(hex: 0x7c581c); mark = Color(hex: 0x2a2414)
     } else {
       // Basılı Mushaf kağıdı: krem zemin, koyu mürekkep, tezhip altını.
       canvas = Color(hex: 0xfaf5e8); ink = Color(hex: 0x1c1813); muted = Color(hex: 0x8b7f6c)

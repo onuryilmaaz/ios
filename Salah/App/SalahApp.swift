@@ -155,5 +155,9 @@ private struct AppRoot: View {
         AppColorStore.shared.start()
       }
       .onChange(of: theme.isDark) { StatusBarStyle.apply() }
+      // Açılış animasyonu sürerken ana sayfa turu başlamaz (altta mount olan ekranın çapaları hazır olsa bile).
+      .onChange(of: splash, initial: true) { _, shown in
+        if shown { TourStore.shared.block("splash") } else { TourStore.shared.unblock("splash") }
+      }
   }
 }

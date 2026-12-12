@@ -123,6 +123,7 @@ struct TourOverlay: View {
       // Kaydırma ~1,2 sn içinde öğeyi getirmediyse bekleme biter, balon ortada gösterilir.
       .task(id: store.index) {
         gaveUp = false
+        bodyHeight = 0
         try? await Task.sleep(for: .milliseconds(1200))
         gaveUp = true
       }
@@ -145,6 +146,7 @@ struct TourOverlay: View {
           .font(.system(size: 13, weight: .medium))
           .foregroundStyle(.white.opacity(0.55))
           .tabularNumbers()
+          .environment(\.layoutDirection, .leftToRight)
       }
       // Sığıyorsa olduğu gibi (içerik kadar yüksek); sığmıyorsa gövde kaydırılır, düğmeler sabit kalır.
       let index = store.index

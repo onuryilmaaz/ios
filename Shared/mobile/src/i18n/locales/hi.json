@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, पन्ना {{page}}",
     "theme": "पढ़ने की थीम",
     "themes": {
-      "auto": "स्वचालित",
       "light": "लाइट",
-      "night": "नाइट",
       "sepia": "सेपिया"
     },
     "title": "मुसहफ़",
@@ -1086,10 +1084,30 @@
     "search": "सूरह खोजें",
     "surahA11y": "{{id}}. {{name}}, {{count}} आयतें",
     "surahWithName": "सूरह {{name}}",
-    "title": "सूरह",
+    "title": "क़ुरआन",
     "verseCount": "{{count}} आयतें"
   },
   "quranSettings": {
+    "title": "सेटिंग",
+    "keepScreenOn": "स्क्रीन चालू रखें",
+    "keepScreenOnHint": "पढ़ते समय और मुसहफ़ में स्क्रीन बंद नहीं होगी।",
+    "translationAlign": "अनुवाद का संरेखण",
+    "arabicAlign": "अरबी का संरेखण",
+    "alignStart": "शुरू में",
+    "alignEnd": "दाएं",
+    "alignCenter": "बीच में",
+    "translationSize": "अनुवाद के अक्षर का आकार",
+    "arabicSize": "अरबी पाठ का आकार",
+    "previewFallback": "अल्लाह के नाम से जो बड़ा कृपालु, अत्यंत दयावान है।",
+    "reading": "पढ़ना",
+    "layoutVerses": "आयत दर आयत",
+    "layoutFlow": "प्रवाह",
+    "reciter": "क़ारी",
+    "previewReciter": "{{name}} पूर्वावलोकन",
+    "ornament": "सजावट",
+    "ornamentHatayi": "हताई",
+    "ornamentSade": "सादी कलम",
+    "audioCredit": "ऑडियो रिकॉर्डिंग: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "बड़ा",
     "fontMd": "मध्यम",
     "fontSm": "छोटा",
@@ -3003,5 +3021,110 @@
     "reject": "अस्वीकार करें",
     "rejectConfirm": "{{name}} का अनुरोध अस्वीकार करें?",
     "noPending": "कोई लंबित अनुरोध नहीं"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · पारा {{juz}} · पृष्ठ {{page}}",
+    "mealLine": "{{surah}} · पारा {{juz}} · आयत {{verse}}",
+    "continue": "जारी रखें",
+    "start": "शुरू करें",
+    "mealRead": "अनुवाद के साथ पढ़ें",
+    "surahs": "सूरह",
+    "juzs": "पारा",
+    "quickGo": "तुरंत जाएं",
+    "hatim": "खत्म",
+    "pages": "पृष्ठ",
+    "favorites": "अक्सर पढ़ी जाने वाली सूरह",
+    "editFavorites": "सूची संपादित करें",
+    "removeFavorite": "सूची से हटाएं",
+    "add": "जोड़ें",
+    "addTitle": "सूरह जोड़ें",
+    "goTo": "{{name}}, आयत {{verse}} पर जाएं"
+  },
+  "quranBrowse": {
+    "surah": "सूरह",
+    "juz": "पारा",
+    "page": "पृष्ठ",
+    "go": "तुरंत",
+    "surahMeta": "पारा {{juz}} · क्रम {{order}} · {{count}} आयतें",
+    "surahMetaShort": "पारा {{juz}} · {{count}} आयतें",
+    "lastRead": "आखिरी बार पढ़ा · आयत {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "पृष्ठ संख्या",
+    "pageNone": "पृष्ठ नहीं मिला",
+    "pageTitle": "पृष्ठ {{n}}",
+    "pageMeta": "{{name}} · पारा {{juz}} · आयतें {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · पारा {{juz}}",
+    "goHint": "सूरह, पृष्ठ और आयत चुनकर सीधे वहां जाएं।",
+    "prevVerse": "पिछली आयत",
+    "nextVerse": "अगली आयत",
+    "verseTitle": "आयत {{n}}",
+    "previewFailed": "आयत लोड नहीं हो सकी।",
+    "openMeal": "अनुवाद में खोलें",
+    "openMushaf": "मुसहफ़ में खोलें",
+    "listen": "सुनें"
+  },
+  "quranDetail": {
+    "pickSurah": "सूरह चुनें",
+    "settings": "पढ़ने की सेटिंग",
+    "translation": "अनुवाद",
+    "arabic": "अरबी",
+    "listen": "सुनें",
+    "bookmark": "आयत चिह्नित करें",
+    "unbookmark": "निशान हटाएं",
+    "note": "नोट जोड़ें"
+  },
+  "quranBookmarks": {
+    "title": "निशान",
+    "sort": "क्रमबद्ध करें",
+    "sortNewest": "नए पहले",
+    "sortMushaf": "मुसहफ़ क्रम",
+    "empty": "अभी कोई आयत चिह्नित नहीं है",
+    "emptyHint": "पढ़ते समय आयत कार्ड पर निशान आइकन दबाएं।",
+    "rowTitle": "{{name}} · आयत {{verse}}",
+    "mushafMark": "मुसहफ़ निशान · पृष्ठ {{page}}, पंक्ति {{line}}",
+    "remove": "निशान हटाएं",
+    "removeMessage": "{{name}}, आयत {{verse}} को निशानों से हटाएं?"
+  },
+  "quranNotes": {
+    "title": "नोट",
+    "empty": "अभी कोई नोट नहीं है",
+    "emptyHint": "आयत कार्ड पर नोट आइकन दबाकर नोट जोड़ें।",
+    "editorTitle": "{{name}}, आयत {{verse}}",
+    "placeholder": "अपना नोट लिखें",
+    "delete": "नोट हटाएं",
+    "deleteMessage": "यह नोट हटाएं?"
+  },
+  "liveTest": {
+    "title": "लाइव एक्टिविटी परीक्षण",
+    "sub": "डायनामिक आइलैंड और लॉक स्क्रीन डिज़ाइन आज़माएं",
+    "start": "शुरू करें",
+    "endAll": "सब समाप्त करें",
+    "endedAll": "सभी गतिविधियां समाप्त हुईं।",
+    "minimalNote": "दो गतिविधियां एक साथ खुली हों तो आइलैंड छोटे रूप में बदल जाता है; आज़माने के लिए कई साथ शुरू करें।",
+    "prayNote": "नमाज़ के समय वाले कार्ड का “पढ़ ली” बटन असली नमाज़ दर्ज करता है।",
+    "disabled": "लाइव एक्टिविटी बंद है। सेटिंग में Salah के लिए चालू करें।",
+    "failed": "गतिविधि शुरू नहीं हो सकी: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "नमाज़ का काउंटडाउन",
+        "desc": "प्रगति बार के साथ नमाज़ का समय खत्म होने तक काउंटडाउन।"
+      },
+      "iftar": {
+        "title": "रमज़ान: इफ़्तार काउंटडाउन",
+        "desc": "इफ़्तार से लगभग 45 मिनट पहले; दिन भर भरने वाला बार।"
+      },
+      "sahur": {
+        "title": "रमज़ान: सहरी",
+        "desc": "इमसाक से लगभग 30 मिनट पहले; भरता हुआ रिंग।"
+      },
+      "moment": {
+        "title": "नमाज़ का समय: पढ़ ली / टालें",
+        "desc": "अज़ान के समय बटन वाला कार्ड।"
+      },
+      "dhikr": {
+        "title": "ज़िक्र काउंटर",
+        "desc": "33 दानों का रिंग; गिनें बटन विजेट वाला ही काउंटर बढ़ाता है।"
+      }
+    }
   }
 }

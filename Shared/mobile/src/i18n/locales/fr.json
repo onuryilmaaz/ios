@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, page {{page}}",
     "theme": "Thème de lecture",
     "themes": {
-      "auto": "Automatique",
       "light": "Clair",
-      "night": "Nuit",
       "sepia": "Sépia"
     },
     "title": "Mushaf",
@@ -1086,10 +1084,30 @@
     "search": "Rechercher des sourates",
     "surahA11y": "{{id}}. {{name}}, {{count}} versets",
     "surahWithName": "Sourate {{name}}",
-    "title": "Sourates",
+    "title": "Coran",
     "verseCount": "{{count}} versets"
   },
   "quranSettings": {
+    "title": "Réglages",
+    "keepScreenOn": "Garder l'écran allumé",
+    "keepScreenOnHint": "L'écran ne s'éteint pas pendant la lecture ni dans le Mushaf.",
+    "translationAlign": "Alignement de la traduction",
+    "arabicAlign": "Alignement de l'arabe",
+    "alignStart": "Début",
+    "alignEnd": "Droite",
+    "alignCenter": "Centré",
+    "translationSize": "Taille du texte de la traduction",
+    "arabicSize": "Taille du texte arabe",
+    "previewFallback": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+    "reading": "Lecture",
+    "layoutVerses": "Verset par verset",
+    "layoutFlow": "Continu",
+    "reciter": "Récitateur",
+    "previewReciter": "Aperçu {{name}}",
+    "ornament": "Ornement",
+    "ornamentHatayi": "Hatayi",
+    "ornamentSade": "Trait simple",
+    "audioCredit": "Enregistrements audio : Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Grande",
     "fontMd": "Moyenne",
     "fontSm": "Petite",
@@ -3003,5 +3021,110 @@
     "reject": "Refuser",
     "rejectConfirm": "Refuser la demande de {{name}} ?",
     "noPending": "Aucune demande en attente"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Juz {{juz}} · Page {{page}}",
+    "mealLine": "{{surah}} · Juz {{juz}} · Verset {{verse}}",
+    "continue": "Continuer",
+    "start": "Commencer",
+    "mealRead": "Lire avec traduction",
+    "surahs": "Sourates",
+    "juzs": "Juz",
+    "quickGo": "Accès rapide",
+    "hatim": "Khatm",
+    "pages": "Pages",
+    "favorites": "Sourates fréquentes",
+    "editFavorites": "Modifier les sourates",
+    "removeFavorite": "Retirer de la liste",
+    "add": "Ajouter",
+    "addTitle": "Ajouter une sourate",
+    "goTo": "Aller à {{name}}, verset {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Sourate",
+    "juz": "Juz",
+    "page": "Page",
+    "go": "Accès rapide",
+    "surahMeta": "Juz {{juz}} · n° {{order}} · {{count}} versets",
+    "surahMetaShort": "Juz {{juz}} · {{count}} versets",
+    "lastRead": "Dernière lecture · verset {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "Numéro de page",
+    "pageNone": "Aucune page trouvée",
+    "pageTitle": "Page {{n}}",
+    "pageMeta": "{{name}} · Juz {{juz}} · Versets {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Juz {{juz}}",
+    "goHint": "Choisissez sourate, page et verset pour y aller directement.",
+    "prevVerse": "Verset précédent",
+    "nextVerse": "Verset suivant",
+    "verseTitle": "Verset {{n}}",
+    "previewFailed": "Impossible de charger le verset.",
+    "openMeal": "Ouvrir en lecture",
+    "openMushaf": "Ouvrir au Mushaf",
+    "listen": "Écouter"
+  },
+  "quranDetail": {
+    "pickSurah": "Choisir la sourate",
+    "settings": "Réglages de lecture",
+    "translation": "Traduction",
+    "arabic": "Arabe",
+    "listen": "Écouter",
+    "bookmark": "Marquer le verset",
+    "unbookmark": "Retirer le marque-page",
+    "note": "Ajouter une note"
+  },
+  "quranBookmarks": {
+    "title": "Marque-pages",
+    "sort": "Trier",
+    "sortNewest": "Plus récents d'abord",
+    "sortMushaf": "Ordre du Mushaf",
+    "empty": "Aucun verset marqué pour l'instant",
+    "emptyHint": "Touchez l'icône de marque-page sur la carte du verset pendant la lecture.",
+    "rowTitle": "{{name}} · verset {{verse}}",
+    "mushafMark": "Marque du Mushaf · page {{page}}, ligne {{line}}",
+    "remove": "Retirer le marque-page",
+    "removeMessage": "Retirer {{name}}, verset {{verse}} de vos marque-pages ?"
+  },
+  "quranNotes": {
+    "title": "Notes",
+    "empty": "Pas encore de notes",
+    "emptyHint": "Touchez l'icône de note sur la carte du verset pour ajouter une note.",
+    "editorTitle": "{{name}}, verset {{verse}}",
+    "placeholder": "Écrivez votre note",
+    "delete": "Supprimer la note",
+    "deleteMessage": "Supprimer cette note ?"
+  },
+  "liveTest": {
+    "title": "Test d'activité en direct",
+    "sub": "Essayer Dynamic Island et l'écran verrouillé",
+    "start": "Démarrer",
+    "endAll": "Tout terminer",
+    "endedAll": "Toutes les activités sont terminées.",
+    "minimalNote": "Quand deux activités sont ouvertes, l'île passe en vue minimale ; lancez-en plusieurs pour l'essayer.",
+    "prayNote": "Le bouton « Prié » de la carte d'heure de prière enregistre une vraie prière.",
+    "disabled": "Les activités en direct sont désactivées. Activez-les pour Salah dans les Réglages.",
+    "failed": "Impossible de démarrer l'activité : {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Compte à rebours de la prière",
+        "desc": "Compte à rebours jusqu'à la fin de l'heure avec barre de progression."
+      },
+      "iftar": {
+        "title": "Ramadan : compte à rebours de l'iftar",
+        "desc": "Environ 45 minutes avant l'iftar ; une barre qui se remplit pendant la journée."
+      },
+      "sahur": {
+        "title": "Ramadan : souhour",
+        "desc": "Environ 30 minutes avant l'imsak ; un anneau qui se remplit."
+      },
+      "moment": {
+        "title": "Heure de prière : Prié / Reporter",
+        "desc": "Une carte avec boutons au moment de l'adhan."
+      },
+      "dhikr": {
+        "title": "Compteur de dhikr",
+        "desc": "Anneau de 33 grains ; le bouton Compter fait avancer le même compteur que le widget."
+      }
+    }
   }
 }

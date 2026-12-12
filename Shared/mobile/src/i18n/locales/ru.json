@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, страница {{page}}",
     "theme": "Тема чтения",
     "themes": {
-      "auto": "Автоматически",
       "light": "Светлая",
-      "night": "Ночная",
       "sepia": "Сепия"
     },
     "title": "Мусхаф",
@@ -1086,10 +1084,30 @@
     "search": "Поиск сур",
     "surahA11y": "{{id}}. {{name}}, аятов: {{count}}",
     "surahWithName": "Сура {{name}}",
-    "title": "Суры",
+    "title": "Коран",
     "verseCount": "Аятов: {{count}}"
   },
   "quranSettings": {
+    "title": "Настройки",
+    "keepScreenOn": "Не выключать экран",
+    "keepScreenOnHint": "Экран не гаснет при чтении и в Мусхафе.",
+    "translationAlign": "Выравнивание перевода",
+    "arabicAlign": "Выравнивание арабского",
+    "alignStart": "По началу",
+    "alignEnd": "Справа",
+    "alignCenter": "По центру",
+    "translationSize": "Размер текста перевода",
+    "arabicSize": "Размер арабского текста",
+    "previewFallback": "Во имя Аллаха, Милостивого, Милосердного.",
+    "reading": "Чтение",
+    "layoutVerses": "По аятам",
+    "layoutFlow": "Сплошной",
+    "reciter": "Чтец",
+    "previewReciter": "Прослушать: {{name}}",
+    "ornament": "Орнамент",
+    "ornamentHatayi": "Хатаи",
+    "ornamentSade": "Простое перо",
+    "audioCredit": "Аудиозаписи: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Крупный",
     "fontMd": "Средний",
     "fontSm": "Мелкий",
@@ -3003,5 +3021,110 @@
     "reject": "Отклонить",
     "rejectConfirm": "Отклонить заявку {{name}}?",
     "noPending": "Нет ожидающих заявок"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Джуз {{juz}} · Стр. {{page}}",
+    "mealLine": "{{surah}} · Джуз {{juz}} · Аят {{verse}}",
+    "continue": "Продолжить",
+    "start": "Начать",
+    "mealRead": "Читать с переводом",
+    "surahs": "Суры",
+    "juzs": "Джуз",
+    "quickGo": "Быстрый переход",
+    "hatim": "Хатм",
+    "pages": "Страницы",
+    "favorites": "Часто читаемые суры",
+    "editFavorites": "Изменить список",
+    "removeFavorite": "Убрать из списка",
+    "add": "Добавить",
+    "addTitle": "Добавить суру",
+    "goTo": "Перейти: {{name}}, аят {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Сура",
+    "juz": "Джуз",
+    "page": "Страница",
+    "go": "Быстро",
+    "surahMeta": "Джуз {{juz}} · № {{order}} · Аятов: {{count}}",
+    "surahMetaShort": "Джуз {{juz}} · Аятов: {{count}}",
+    "lastRead": "Последнее чтение · аят {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "Номер страницы",
+    "pageNone": "Страница не найдена",
+    "pageTitle": "Страница {{n}}",
+    "pageMeta": "{{name}} · Джуз {{juz}} · Аяты {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Джуз {{juz}}",
+    "goHint": "Выберите суру, страницу и аят, чтобы перейти сразу.",
+    "prevVerse": "Предыдущий аят",
+    "nextVerse": "Следующий аят",
+    "verseTitle": "Аят {{n}}",
+    "previewFailed": "Не удалось загрузить аят.",
+    "openMeal": "Открыть с переводом",
+    "openMushaf": "Открыть в Мусхафе",
+    "listen": "Слушать"
+  },
+  "quranDetail": {
+    "pickSurah": "Выбрать суру",
+    "settings": "Настройки чтения",
+    "translation": "Перевод",
+    "arabic": "Арабский",
+    "listen": "Слушать",
+    "bookmark": "Добавить закладку",
+    "unbookmark": "Убрать закладку",
+    "note": "Добавить заметку"
+  },
+  "quranBookmarks": {
+    "title": "Закладки",
+    "sort": "Сортировка",
+    "sortNewest": "Сначала новые",
+    "sortMushaf": "Порядок Мусхафа",
+    "empty": "Закладок пока нет",
+    "emptyHint": "Нажмите значок закладки на карточке аята.",
+    "rowTitle": "{{name}} · аят {{verse}}",
+    "mushafMark": "Закладка Мусхафа · страница {{page}}, строка {{line}}",
+    "remove": "Убрать закладку",
+    "removeMessage": "Убрать {{name}}, аят {{verse}} из закладок?"
+  },
+  "quranNotes": {
+    "title": "Заметки",
+    "empty": "Заметок пока нет",
+    "emptyHint": "Нажмите значок заметки на карточке аята, чтобы добавить заметку.",
+    "editorTitle": "{{name}}, аят {{verse}}",
+    "placeholder": "Напишите заметку",
+    "delete": "Удалить заметку",
+    "deleteMessage": "Удалить эту заметку?"
+  },
+  "liveTest": {
+    "title": "Тест Live Activity",
+    "sub": "Попробуйте Dynamic Island и экран блокировки",
+    "start": "Запустить",
+    "endAll": "Завершить все",
+    "endedAll": "Все активности завершены.",
+    "minimalNote": "Когда открыто две активности, остров переходит в минимальный вид; запустите несколько сразу, чтобы проверить.",
+    "prayNote": "Кнопка «Совершил» на карточке времени молитвы отмечает настоящую молитву.",
+    "disabled": "Live Activity выключены. Включите их для Salah в Настройках.",
+    "failed": "Не удалось запустить активность: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Обратный отсчёт до конца молитвы",
+        "desc": "Обратный отсчёт до конца времени молитвы с индикатором."
+      },
+      "iftar": {
+        "title": "Рамадан: отсчёт до ифтара",
+        "desc": "Около 45 минут до ифтара; полоса, заполняющаяся в течение дня."
+      },
+      "sahur": {
+        "title": "Рамадан: сухур",
+        "desc": "Около 30 минут до имсака; заполняющееся кольцо."
+      },
+      "moment": {
+        "title": "Время молитвы: Совершил / Отложить",
+        "desc": "Карточка с кнопками в момент азана."
+      },
+      "dhikr": {
+        "title": "Счётчик зикра",
+        "desc": "Кольцо из 33 бусин; кнопка «Счёт» увеличивает тот же счётчик, что и виджет."
+      }
+    }
   }
 }

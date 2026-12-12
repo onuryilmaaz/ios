@@ -38,24 +38,55 @@ final class SurahDetailModel {
 }
 
 struct SurahDetailView: View {
-  @Environment(\.tokens) private var tokens
+  @Environment(\.tokens) private var appTokens
+  /// Kur'an okuma telefon koyu moddayken de açık kağıt görünümünde kalır.
+  private var tokens: Tokens { Tokens(isDark: false) }
+  @Environment(\.dismiss) private var dismiss
+  @Bindable private var audio = QuranAudioPlayer.shared
   let surahID: Int
   var focusVerse: Int?
+  @State private var currentID: Int
+  @State private var focus: Int?
   @State private var model = SurahDetailModel()
   @State private var search = ""
   @State private var searching = false
   @State private var detail: Verse?
   @State private var share: Verse?
   @State private var initialFocus = false
+  @State private var pickerOpen = false
+  @State private var settingsOpen = false
+  @State private var noteTarget: QuranVerseRef?
+  @State private var visible = Set<Int>()
+
+  init(surahID: Int, focusVerse: Int? = nil) {
+    self.surahID = surahID
+    self.focusVerse = focusVerse
+    _currentID = State(initialValue: surahID)
+    _focus = State(initialValue: focusVerse)
+  }
 
   private var name: String { model.surah.map { surahName($0) } ?? t("quran.detail") }
   private var displayed: [Verse] { QuranSearch.verses(model.verses, query: search) }
+  private var topVisible: Int { visible.min() ?? focus ?? 1 }
 
   var body: some View {
+    content
+      .environment(\.tokens, tokens).environment(\.colorScheme, .light).statusBar(.dark)
+  }
+
+  @ViewBuilder private var content: some View {
     let settings = QuranReadingStore.shared.settings
     let palette = QuranReadingPalette(theme: settings.readingTheme, tokens: tokens)
     VStack(spacing: 0) {
-      StandardHeader(title: model.surah.map { surahName($0, withSuffix: true) } ?? t("quran.detail"))
+      header
+      if searching {
+        HStack(spacing: 7) {
+          QuranSearchField(text: $search, placeholder: t("surah.searchPlaceholder"), clearLabel: t("quran.clearSearch"))
+          Button { Haptics.impact(.light); search = ""; searching = false } label: {
+            Ionicon("close-circle", size: 20, color: tokens.inkSubtle)
+          }.buttonStyle(PressableStyle()).accessibilityLabel(t("surah.closeSearch"))
+        }.padding(.horizontal, 14).padding(.bottom, 8)
+      }
       if model.loading {
         VStack(spacing: 14) {
           ProgressView().tint(palette.accent)
@@ -64,43 +95,44 @@ struct SurahDetailView: View {
       } else if model.verses.isEmpty {
         VStack {
           QuranEmptyView(icon: "cloud-offline-outline", title: t("surah.loadFailed"))
-          AppButton(title: t("common.retry"), variant: .secondary) { Task { await model.load(surahID) } }.padding(16)
+          AppButton(title: t("common.retry"), variant: .secondary) { Task { await model.load(currentID) } }.padding(16)
         }.frame(maxHeight: .infinity)
       } else {
         ScrollViewReader { proxy in
           ScrollView {
             LazyVStack(spacing: 0) {
-              QuranAudioControls(surahName: name).padding(.horizontal, 14).padding(.bottom, 14)
-              options(settings).padding(.horizontal, 14).padding(.bottom, 14)
+              cartouche(settings).padding(.horizontal, 14).padding(.bottom, 14)
               if searching && !search.isEmpty {
                 Text(t("surah.searchResults", ["count": displayed.count])).font(.system(size: 12, weight: .medium))
                   .foregroundStyle(tokens.inkSubtle).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(.bottom, 8)
               }
               if displayed.isEmpty { QuranEmptyView(icon: "search-outline", title: t("surah.noMatch")) }
-              if settings.tajweed { TajweedLegendView().padding(.horizontal, 14).padding(.bottom, 14) }
-              if settings.layoutMode == .verses {
+              if settings.tajweed && settings.showArabic { TajweedLegendView().padding(.horizontal, 14).padding(.bottom, 14) }
+              if flowing(settings) {
+                flowingText(settings, palette: palette).padding(.horizontal, 14).padding(.bottom, 21)
+              } else {
                 ForEach(displayed) { verse in
                   verseCard(verse, settings: settings, palette: palette).id(verse.id).padding(.horizontal, 14).padding(.bottom, 21)
+                    .onAppear { visible.insert(verse.verse_number) }
+                    .onDisappear { visible.remove(verse.verse_number) }
                 }
-              } else {
-                flowingText(settings, palette: palette).padding(.horizontal, 14).padding(.bottom, 21)
               }
-            }.padding(.top, 16).padding(.bottom, 24)
+            }.padding(.top, 8).padding(.bottom, 16)
           }
-          .scrollIndicators(.hidden)
-          .onChange(of: QuranAudioPlayer.shared.activeIndex) { _, index in
+          .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+          .onChange(of: audio.activeIndex) { _, index in
             guard model.verses.indices.contains(index) else { return }
             let verse = model.verses[index]
-            if settings.layoutMode == .verses && displayed.contains(where: { $0.id == verse.id }) {
+            if !flowing(settings) && displayed.contains(where: { $0.id == verse.id }) {
               withAnimation { proxy.scrollTo(verse.id, anchor: UnitPoint(x: 0.5, y: 0.15)) }
             }
-            QuranReadingStore.shared.setLastRead(surahId: surahID, name: name, verse: verse.verse_number)
+            QuranReadingStore.shared.setLastRead(surahId: currentID, name: name, verse: verse.verse_number)
           }
           .task {
             guard !initialFocus else { return }
             initialFocus = true
-            let number = focusVerse ?? 1
-            QuranReadingStore.shared.setLastRead(surahId: surahID, name: name, verse: number)
+            let number = focus ?? 1
+            QuranReadingStore.shared.setLastRead(surahId: currentID, name: name, verse: number)
             if let verse = model.verses.first(where: { $0.verse_number == number }), number > 1 {
               try? await Task.sleep(for: .milliseconds(250))
               proxy.scrollTo(verse.id, anchor: .top)
@@ -111,92 +143,200 @@ struct SurahDetailView: View {
         }
       }
     }
+    .safeAreaInset(edge: .bottom, spacing: 0) { if !model.loading && !model.verses.isEmpty { bottomBar(settings).padding(.horizontal, 14).padding(.bottom, 6) } }
     .background(palette.canvas).toolbar(.hidden, for: .navigationBar)
-    .task(id: "\(surahID)-\(Localizer.shared.language.rawValue)") { await model.load(surahID) }
-    .task(id: settings.tajweed) { if settings.tajweed { await model.loadTajweed(surahID) } }
-    .task(id: "\(settings.wordByWord)-\(Localizer.shared.language.rawValue)") { if wordMode(settings) { await model.loadWords(surahID) } }
-    .sheet(item: $detail) { verse in VerseDetailView(surahID: surahID, name: name, verse: verse).environment(\.tokens, tokens) }
+    .task(id: "\(currentID)-\(Localizer.shared.language.rawValue)") { await model.load(currentID) }
+    .task(id: "\(currentID)-\(settings.tajweed)") { if settings.tajweed { await model.loadTajweed(currentID) } }
+    .task(id: "\(currentID)-\(settings.wordByWord)-\(Localizer.shared.language.rawValue)") { if wordMode(settings) { await model.loadWords(currentID) } }
+    .sheet(item: $detail) { verse in VerseDetailView(surahID: currentID, name: name, verse: verse).environment(\.tokens, tokens) }
     .fullScreenCover(item: $share) { verse in VerseShareView(verse: verse, surahName: name).environment(\.tokens, tokens) }
+    .sheet(isPresented: $pickerOpen) {
+      SurahPickerSheet(title: t("quranDetail.pickSurah")) { id in switchSurah(id) }.environment(\.tokens, tokens)
+    }
+    .sheet(item: $noteTarget) { ref in QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: name).environment(\.tokens, tokens) }
+    .navigationDestination(isPresented: $settingsOpen) { QuranSettingsView() }
+    .quranKeepsScreenOn()
     .onAppear {
-      if DebugLaunch.quran == "flow" { QuranReadingStore.shared.updateSettings { $0.layoutMode = .mushaf } }
+      if DebugLaunch.quran == "flow" { QuranReadingStore.shared.updateSettings { $0.layoutMode = .mushaf; $0.showTranslation = false } }
     }
-  }
-
-  @ViewBuilder
-  private func options(_ settings: QuranReadingSettings) -> some View {
-    if searching {
-      HStack(spacing: 7) {
-        QuranSearchField(text: $search, placeholder: t("surah.searchPlaceholder"), clearLabel: t("quran.clearSearch"))
-        Button { Haptics.impact(.light); search = ""; searching = false } label: {
-          Ionicon("close-circle", size: 20, color: tokens.inkSubtle)
-        }.buttonStyle(PressableStyle()).accessibilityLabel(t("surah.closeSearch"))
+    .onDisappear {
+      if !model.verses.isEmpty, !searching, let first = visible.min() {
+        QuranReadingStore.shared.setLastRead(surahId: currentID, name: name, verse: first)
       }
-    } else {
-      ScrollView(.horizontal) {
-        HStack(spacing: 7) {
-          option("search", t("surah.searchVerse")) { searching = true }
-          option("text", t(settings.fontSize.labelKey), label: t("surah.fontSize")) {
-            let values = QuranFontSize.allCases
-            QuranReadingStore.shared.updateSettings { $0.fontSize = values[(values.firstIndex(of: $0.fontSize)! + 1) % values.count] }
-          }
-          option(settings.layoutMode == .mushaf ? "book" : "list", t(settings.layoutMode == .mushaf ? "surah.modeMushaf" : "surah.modeVerse"), label: t("surah.layoutMode")) {
-            QuranReadingStore.shared.updateSettings { $0.layoutMode = $0.layoutMode == .verses ? .mushaf : .verses }
-          }
-          option("color-palette-outline", t("surah.tajweed"), label: t("surah.tajweedToggle"), selected: settings.tajweed) {
-            QuranReadingStore.shared.updateSettings { $0.tajweed.toggle() }
-          }
-          if Localizer.shared.language != .ar && settings.layoutMode == .verses {
-            option("language-outline", t("surah.wordByWord"), label: t("surah.wordByWordToggle"), selected: settings.wordByWord) {
-              QuranReadingStore.shared.updateSettings { $0.wordByWord.toggle() }
-            }
-          }
-          option(settings.readingTheme == .night ? "moon" : "contrast-outline", t(settings.readingTheme.labelKey), label: t("surah.readingTheme")) {
-            let values = QuranReadingTheme.allCases
-            QuranReadingStore.shared.updateSettings { $0.readingTheme = values[(values.firstIndex(of: $0.readingTheme)! + 1) % values.count] }
-          }
-        }
-      }.scrollIndicators(.hidden)
     }
   }
 
-  private func option(_ icon: String, _ text: String, label: String? = nil, selected: Bool = false, action: @escaping () -> Void) -> some View {
-    Button { Haptics.impact(.light); action() } label: {
-      HStack(spacing: 5.25) {
-        Ionicon(icon, size: 14, color: selected ? tokens.accent : tokens.inkMuted)
-        Text(text).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(selected ? tokens.accent : tokens.textSecondary)
-      }.padding(.horizontal, 10.5).padding(.vertical, 7).background(selected ? tokens.accentSoft : tokens.surface, in: .capsule)
-        .overlay(Capsule().stroke(selected ? tokens.accent : tokens.line, lineWidth: 1))
-    }.buttonStyle(PressableStyle()).accessibilityLabel(label ?? text)
+  /// Akış kipi yalnız Arapça açık, meal kapalıyken.
+  private func flowing(_ settings: QuranReadingSettings) -> Bool {
+    settings.layoutMode == .mushaf && settings.showArabic && !settings.showTranslation
   }
+
+  private func switchSurah(_ id: Int) {
+    guard id != currentID else { return }
+    audio.stop()
+    visible = []
+    search = ""
+    searching = false
+    initialFocus = false
+    focus = nil
+    currentID = id
+  }
+
+  // MARK: Başlık
+
+  private var header: some View {
+    HStack(spacing: 7) {
+      roundButton(dirIcon("chevron-back"), label: t("common.back")) { dismiss() }
+      Spacer(minLength: 4)
+      Button { Haptics.impact(.light); pickerOpen = true } label: {
+        HStack(spacing: 5) {
+          Text(model.surah.map { surahName($0, withSuffix: true) } ?? t("quran.detail")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+            .lineLimit(1).minimumScaleFactor(0.7)
+          Ionicon("chevron-down", size: 14, color: tokens.inkMuted)
+        }
+      }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranDetail.pickSurah")).accessibilityAddTraits(.isHeader)
+      Spacer(minLength: 4)
+      roundButton("search", label: t("surah.searchVerse")) { searching.toggle(); if !searching { search = "" } }
+      roundButton("settings-outline", label: t("quranDetail.settings")) { settingsOpen = true }
+    }.padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 10.5)
+  }
+
+  private func roundButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.light); action() } label: {
+      Ionicon(icon, size: 18, color: tokens.ink).frame(width: 35, height: 35)
+        .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+    }.buttonStyle(PressableStyle()).accessibilityLabel(label)
+  }
+
+  private func cartouche(_ settings: QuranReadingSettings) -> some View {
+    let palette = MushafPalette(theme: settings.readingTheme == .sepia ? .sepia : .light)
+    return VStack(spacing: 6) {
+      SurahCartouche(name: model.surah?.name_arabic ?? " ", font: 26, palette: palette)
+      Text(model.surah.map { surahName($0, withSuffix: true) + " · " + t("quran.verseCount", ["count": $0.verse_count]) } ?? "")
+        .font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+    }
+  }
+
+  // MARK: Alt çubuk
+
+  private func bottomBar(_ settings: QuranReadingSettings) -> some View {
+    VStack(spacing: 6) {
+      if audio.state != .idle || audio.failed { playerRow }
+      HStack(spacing: 4) {
+        barButton("book-outline", t("mushaf.title")) {
+          nav(QuranIndex.shared.page(of: currentID, topVisible))
+        }
+        barToggle(t("quranDetail.translation"), on: settings.showTranslation) {
+          guard !(settings.showTranslation && !settings.showArabic) else { return }
+          QuranReadingStore.shared.updateSettings { $0.showTranslation.toggle() }
+        }
+        barToggle(t("quranDetail.arabic"), on: settings.showArabic) {
+          guard !(settings.showArabic && !settings.showTranslation) else { return }
+          QuranReadingStore.shared.updateSettings { $0.showArabic.toggle() }
+        }
+        barButton(audio.state == .playing ? "pause" : "play", t(audio.state == .playing ? "surah.pause" : "quranDetail.listen"), accent: true) { listen() }
+      }.padding(5).background(tokens.surface, in: .capsule).overlay(Capsule().stroke(tokens.line, lineWidth: 1))
+    }
+  }
+
+  private func nav(_ page: Int) { Haptics.impact(.light); QuranNavigation.shared.openMushaf(page) }
+
+  private func listen() {
+    Haptics.impact(.medium)
+    if audio.state == .idle {
+      let start = QuranReadingStore.shared.lastRead.flatMap { $0.surahId == currentID ? $0.verseNumber : nil } ?? topVisible
+      audio.play(index: model.verses.firstIndex { $0.verse_number == start } ?? 0)
+    } else { audio.toggle() }
+  }
+
+  private func barButton(_ icon: String, _ title: String, accent: Bool = false, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      HStack(spacing: 5) {
+        if audio.state == .loading && accent { ProgressView().tint(.white).scaleEffect(0.7) }
+        else { Ionicon(icon, size: 15, color: accent ? .white : tokens.accent) }
+        Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? .white : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+      }.padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 40)
+        .background(accent ? (tokens.isDark ? Accent.s500 : Accent.s600) : .clear, in: .capsule)
+    }.buttonStyle(PressableStyle())
+  }
+
+  private func barToggle(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.medium); action() } label: {
+      HStack(spacing: 5) {
+        Ionicon(on ? "checkmark-circle" : "ellipse-outline", size: 16, color: on ? tokens.accent : tokens.inkSubtle)
+        Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(on ? tokens.textPrimary : tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.7)
+      }.padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 40)
+    }.buttonStyle(PressableStyle()).accessibilityAddTraits(on ? .isSelected : [])
+  }
+
+  private var playerRow: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) {
+        Text(audio.activeIndex >= 0 && audio.verses.indices.contains(audio.activeIndex) ? t("surah.nthVerse", ["n": audio.verses[audio.activeIndex].verse_number]) : t("quran.verseCount", ["count": audio.verses.count]))
+          .font(.system(size: 12, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(audio.duration > 0 ? "\(time(audio.position)) / \(time(audio.duration))" : "").font(.system(size: 12)).foregroundStyle(tokens.inkSubtle).tabularNumbers()
+        Spacer()
+        QuranDownloadButton(surah: currentID, surahName: name, reciter: audio.reciter)
+      }
+      GeometryReader { geometry in
+        ZStack(alignment: .leading) {
+          Capsule().fill(tokens.fill)
+          Capsule().fill(tokens.accent).frame(width: geometry.size.width * (audio.duration > 0 ? min(1, audio.position / audio.duration) : 0))
+        }.frame(height: 4).frame(maxHeight: .infinity)
+          .contentShape(.rect).gesture(DragGesture(minimumDistance: 0).onChanged { event in
+            audio.seek(min(1, max(0, event.location.x / max(1, geometry.size.width))) * audio.duration)
+          })
+      }.frame(height: 16).environment(\.layoutDirection, .leftToRight)
+      if audio.failed { Text(t("surah.audioFailed")).font(.system(size: 12)).foregroundStyle(tokens.danger) }
+    }.padding(.horizontal, 14).padding(.vertical, 10).background(tokens.surface, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+  }
+  private func time(_ seconds: Double) -> String { let s = max(0, Int(seconds)); return "\(s / 60):\(String(format: "%02d", s % 60))" }
+
+  // MARK: Ayet kartı
 
   private func verseCard(_ verse: Verse, settings: QuranReadingSettings, palette p: QuranReadingPalette) -> some View {
-    let active = QuranAudioPlayer.shared.verses.indices.contains(QuranAudioPlayer.shared.activeIndex)
-      && QuranAudioPlayer.shared.verses[QuranAudioPlayer.shared.activeIndex].id == verse.id
-    let scale = settings.fontSize.scale
+    let active = audio.verses.indices.contains(audio.activeIndex) && audio.verses[audio.activeIndex].id == verse.id
+    let arabicScale = settings.arabicScale
+    let meal = settings.translationScale
+    let marked = QuranBookmarkStore.shared.contains(currentID, verse.verse_number)
+    let noted = QuranNoteStore.shared.has(currentID, verse.verse_number)
+    let center = settings.translationAlign == .center
     return VStack(spacing: 0) {
-      HStack {
+      HStack(spacing: 14) {
         Text("\(verse.verse_number)").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.white)
           .frame(width: 21, height: 21).background(p.accent, in: .circle)
         Spacer()
-        Button { Haptics.impact(.light); detail = verse } label: { Ionicon("book-outline", size: 18, color: p.secondary) }
-          .buttonStyle(PressableStyle()).accessibilityLabel(t("surah.tafsir"))
-        Button { Haptics.impact(.light); share = verse } label: { Ionicon("share-outline", size: 18, color: p.secondary) }
-          .buttonStyle(PressableStyle()).accessibilityLabel(t("surah.shareVerse")).padding(.leading, 14)
+        cardIcon("book-outline", color: p.secondary, label: t("surah.tafsir")) { detail = verse }
+        cardIcon("share-outline", color: p.secondary, label: t("surah.shareVerse")) { share = verse }
+        cardIcon(marked ? "bookmark" : "bookmark-outline", color: marked ? p.accent : p.secondary, label: t(marked ? "quranDetail.unbookmark" : "quranDetail.bookmark"), medium: true) {
+          QuranBookmarkStore.shared.toggle(currentID, verse.verse_number)
+        }
+        cardIcon(noted ? "create" : "create-outline", color: noted ? p.accent : p.secondary, label: t("quranDetail.note")) {
+          noteTarget = .init(surah: currentID, verse: verse.verse_number)
+        }
       }.padding(.horizontal, 24).padding(.vertical, 12).background(active ? p.accent.opacity(0.1) : p.canvas)
       Rectangle().fill(p.line).frame(height: 1)
       VStack(alignment: .leading, spacing: 3.5) {
-        if let text = verse.transcription, !text.isEmpty {
-          Text(text).font(.system(size: 24 * scale)).lineSpacing(26 * scale).foregroundStyle(p.primary)
+        if settings.showArabic {
+          if let text = verse.transcription, !text.isEmpty {
+            Text(text).font(.system(size: 24 * arabicScale)).lineSpacing(26 * arabicScale).foregroundStyle(p.primary)
+          }
+          if wordMode(settings), let words = model.words[verse.verse_number], !words.isEmpty {
+            wordGrid(words, scale: arabicScale, palette: p).padding(.vertical, 4)
+          } else {
+            QuranArabicText(text: verse.verse_simplified, segments: settings.tajweed ? model.tajweed[verse.verse_number] : nil, color: p.arabic, accent: p.accent,
+                            size: 22 * arabicScale, centered: settings.arabicAlign == .center).padding(.vertical, 4)
+          }
         }
-        if wordMode(settings), let words = model.words[verse.verse_number], !words.isEmpty {
-          wordGrid(words, scale: scale, palette: p).padding(.vertical, 4)
-        } else {
-          QuranArabicText(text: verse.verse_simplified, segments: settings.tajweed ? model.tajweed[verse.verse_number] : nil, color: p.arabic, accent: p.accent, size: 22 * scale)
-            .padding(.vertical, 4)
+        if settings.showArabic && settings.showTranslation { Rectangle().fill(p.line).frame(height: 1).padding(.vertical, 7) }
+        if settings.showTranslation {
+          let text = settings.showArabic ? "\"\(verse.translation.text)\"" : "\(verse.verse_number). \(verse.translation.text)"
+          Text(text).font(settings.showArabic ? .system(size: 16 * meal, weight: .medium).italic() : .system(size: 16 * meal)).lineSpacing(12 * meal)
+            .foregroundStyle(active ? p.accent : (settings.showArabic ? p.secondary : p.primary))
+            .multilineTextAlignment(center ? .center : .leading).frame(maxWidth: .infinity, alignment: center ? .center : .leading)
+            .padding(.vertical, settings.showArabic ? 0 : 6)
         }
-        Rectangle().fill(p.line).frame(height: 1).padding(.vertical, 7)
-        Text("\"\(verse.translation.text)\"").font(.system(size: 16 * scale, weight: .medium).italic()).lineSpacing(12 * scale)
-          .foregroundStyle(active ? p.accent : p.secondary)
       }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.vertical, 4)
     }
     .background(active ? p.accent.opacity(0.06) : p.surface, in: .rect(cornerRadius: 14))
@@ -204,10 +344,15 @@ struct SurahDetailView: View {
     .overlay(RoundedRectangle(cornerRadius: 14).stroke(active ? p.accent : p.line, lineWidth: 1))
     .contentShape(.rect).onTapGesture {
       Haptics.impact(.light)
-      if let index = model.verses.firstIndex(where: { $0.id == verse.id }) { QuranAudioPlayer.shared.play(index: index) }
+      if let index = model.verses.firstIndex(where: { $0.id == verse.id }) { audio.play(index: index) }
     }
     .accessibilityElement(children: .contain)
     .accessibilityLabel(t("surah.listenVerse", ["n": verse.verse_number]))
+  }
+
+  private func cardIcon(_ icon: String, color: Color, label: String, medium: Bool = false, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(medium ? .medium : .light); action() } label: { Ionicon(icon, size: 18, color: color) }
+      .buttonStyle(PressableStyle()).accessibilityLabel(label)
   }
 
   private func wordMode(_ settings: QuranReadingSettings) -> Bool {
@@ -234,66 +379,27 @@ struct SurahDetailView: View {
   }
 
   private func flowingText(_ settings: QuranReadingSettings, palette: QuranReadingPalette) -> some View {
-    VStack(spacing: 12) {
-      if search.isEmpty && surahID != 1 && surahID != 9 {
-        QuranArabicText(text: QuranScripture.basmala, color: palette.accent, accent: palette.accent, size: 20 * settings.fontSize.scale)
+    let ornament = QuranReadingStore.shared.mushafOrnament
+    let mushafTheme: MushafTheme = settings.readingTheme == .sepia ? .sepia : .light
+    let mushaf = MushafPalette(theme: mushafTheme)
+    let stopSize = 22 * settings.arabicScale
+    return VStack(spacing: 12) {
+      if search.isEmpty && currentID != 1 && currentID != 9 {
+        QuranArabicText(text: QuranScripture.basmala, color: palette.accent, accent: palette.accent, size: 20 * settings.arabicScale)
       }
       displayed.reduce(Text("")) { result, verse in
-        result + QuranArabicText.styled(text: verse.verse_simplified, segments: settings.tajweed ? model.tajweed[verse.verse_number] : nil,
-          color: palette.arabic, accent: palette.accent, size: 26 * settings.fontSize.scale)
-        + Text(" ﴿\(verse.verse_number)﴾ ").font(.system(size: 14 * settings.fontSize.scale)).foregroundColor(palette.accent)
-      }.lineSpacing(30 * settings.fontSize.scale).frame(maxWidth: .infinity, alignment: .leading)
+        let stop: Text
+        if let image = MushafVerseStop.image(number: verse.verse_number, size: stopSize, palette: mushaf, ornament: ornament, theme: mushafTheme) {
+          stop = Text(" ") + Text(Image(uiImage: image)).baselineOffset(-stopSize * 0.2) + Text(" ")
+        } else {
+          stop = Text(" ﴿\(verse.verse_number)﴾ ").font(.system(size: 14 * settings.arabicScale)).foregroundColor(palette.accent)
+        }
+        return result + QuranArabicText.styled(text: verse.verse_simplified, segments: settings.tajweed ? model.tajweed[verse.verse_number] : nil,
+          color: palette.arabic, accent: palette.accent, size: 26 * settings.arabicScale) + stop
+      }.lineSpacing(30 * settings.arabicScale).frame(maxWidth: .infinity, alignment: .leading)
         .environment(\.layoutDirection, .rightToLeft)
     }.padding(.horizontal, 24).padding(.vertical, 30)
-      .background(palette.surface, in: .rect(cornerRadius: 14))
-      .overlay(MushafDecorativeFrame(color: palette.accent))
+      .background(palette.surface)
+      .overlay(MushafFrame(palette: mushaf, band: ornament.frameBand, ornament: ornament))
   }
-}
-
-struct QuranAudioControls: View {
-  @Environment(\.tokens) private var tokens
-  @Bindable private var audio = QuranAudioPlayer.shared
-  /// İndirme onayında gösterilen sure adı.
-  var surahName = ""
-  var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      HStack(spacing: 14) {
-        Button { Haptics.impact(.light); audio.toggle() } label: {
-          Group {
-            if audio.state == .loading { ProgressView().tint(.white) }
-            else { Ionicon(audio.state == .playing ? "pause" : "play", size: 22, color: .white) }
-          }.frame(width: 42, height: 42).background(tokens.isDark ? Accent.s500 : Accent.s600, in: .circle)
-        }.buttonStyle(PressableStyle()).accessibilityLabel(t(audio.state == .playing ? "surah.pause" : "surah.play"))
-        VStack(alignment: .leading, spacing: 7) {
-          HStack(spacing: 5.25) {
-            ForEach(QuranReciters.all, id: \.id) { reciter in
-              Button { Haptics.impact(.light); audio.chooseReciter(reciter.id) } label: {
-                Text(reciter.name).font(.system(size: 12, weight: .bold)).foregroundStyle(audio.reciter == reciter.id ? tokens.accent : tokens.textSecondary)
-                  .padding(.horizontal, 8.75).padding(.vertical, 3.5).background(audio.reciter == reciter.id ? tokens.accentSoft : tokens.fill, in: .rect(cornerRadius: 7))
-                  .overlay(RoundedRectangle(cornerRadius: 7).stroke(audio.reciter == reciter.id ? tokens.accent : tokens.line, lineWidth: 1))
-              }.buttonStyle(PressableStyle())
-            }
-            Spacer(minLength: 0)
-            if let surah = audio.verses.first?.surah_id {
-              QuranDownloadButton(surah: surah, surahName: surahName, reciter: audio.reciter)
-            }
-          }
-          GeometryReader { geometry in
-            ZStack(alignment: .leading) {
-              Capsule().fill(tokens.fill)
-              Capsule().fill(Accent.s500).frame(width: geometry.size.width * (audio.duration > 0 ? min(1, audio.position / audio.duration) : 0))
-            }.frame(height: 5.25).frame(maxHeight: .infinity)
-              .contentShape(.rect).gesture(DragGesture(minimumDistance: 0).onChanged { event in
-                audio.seek(min(1, max(0, event.location.x / max(1, geometry.size.width))) * audio.duration)
-              })
-          }.frame(height: 18).environment(\.layoutDirection, .leftToRight)
-          Text(audio.activeIndex >= 0 ? t("surah.nthVerse", ["n": audio.verses[audio.activeIndex].verse_number]) + (audio.duration > 0 ? " · \(time(audio.position)) / \(time(audio.duration))" : "") : t("quran.verseCount", ["count": audio.verses.count]))
-            .font(.system(size: 12)).foregroundStyle(tokens.inkSubtle)
-        }
-      }
-      if audio.failed { Text(t("surah.audioFailed")).font(.system(size: 13)).foregroundStyle(tokens.danger) }
-    }.padding(14).background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-  }
-  private func time(_ seconds: Double) -> String { let s = max(0, Int(seconds)); return "\(s / 60):\(String(format: "%02d", s % 60))" }
 }

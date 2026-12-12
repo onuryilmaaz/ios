@@ -1,10 +1,5 @@
 import SwiftUI
 
-enum QuranReciters {
-  static let all: [(id: String, name: String)] = [("ar.alafasy", "Alafasy"), ("ar.abdullahbasfar", "Basfar")]
-  static func name(_ id: String) -> String { all.first { $0.id == id }?.name ?? id }
-}
-
 /// Sure ekranındaki ses indirme düğmesi: indir, ilerleme (dokununca durur), indirildi (dokununca silme onayı).
 struct QuranDownloadButton: View {
   @Environment(\.tokens) private var tokens

@@ -81,7 +81,7 @@ struct TrackerView: View {
       await tours.startIfNeeded(tour) {
         let anchors = TourStore.shared.anchors
         let idle = formType == nil && selectedDay == nil && !yearSummary
-        if tour.id == "trackerNew2" { return idle && (insights.unavailable || anchors["tracker.heatmap"] != nil || anchors["tracker.hatim"] != nil) }
+        if tour.id == "trackerNew2" { return idle && !insights.unavailable && (anchors["tracker.heatmap"] != nil || anchors["tracker.hatim"] != nil) }
         return idle && anchors["tracker.activities"] != nil && (insights.unavailable || anchors["tracker.insights"] != nil)
       }
     }

@@ -425,6 +425,9 @@ struct IftarMomentHost: View {
           try? await Task.sleep(for: .seconds(60))
         }
       }
+      .onChange(of: window != nil) { _, shown in
+        if shown { TourStore.shared.block("iftar") } else { TourStore.shared.unblock("iftar") }
+      }
       .fullScreenCover(isPresented: Binding(get: { window != nil }, set: { if !$0 { window = nil } })) {
         if let window { IftarMomentView(window: window, today: today) { self.window = nil } }
       }

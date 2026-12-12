@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, halaman {{page}}",
     "theme": "Tema baca",
     "themes": {
-      "auto": "Otomatis",
       "light": "Terang",
-      "night": "Malam",
       "sepia": "Sepia"
     },
     "title": "Mushaf",
@@ -1086,10 +1084,30 @@
     "search": "Cari surah",
     "surahA11y": "{{id}}. {{name}}, {{count}} ayat",
     "surahWithName": "Surah {{name}}",
-    "title": "Surah",
+    "title": "Al-Qur'an",
     "verseCount": "{{count}} ayat"
   },
   "quranSettings": {
+    "title": "Pengaturan",
+    "keepScreenOn": "Biarkan layar menyala",
+    "keepScreenOnHint": "Layar tidak redup saat membaca dan di Mushaf.",
+    "translationAlign": "Perataan terjemahan",
+    "arabicAlign": "Perataan teks Arab",
+    "alignStart": "Awal",
+    "alignEnd": "Kanan",
+    "alignCenter": "Tengah",
+    "translationSize": "Ukuran teks terjemahan",
+    "arabicSize": "Ukuran teks Arab",
+    "previewFallback": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
+    "reading": "Membaca",
+    "layoutVerses": "Ayat per ayat",
+    "layoutFlow": "Mengalir",
+    "reciter": "Qari",
+    "previewReciter": "Pratinjau {{name}}",
+    "ornament": "Hiasan",
+    "ornamentHatayi": "Hatayi",
+    "ornamentSade": "Pena sederhana",
+    "audioCredit": "Rekaman audio: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Besar",
     "fontMd": "Sedang",
     "fontSm": "Kecil",
@@ -3003,5 +3021,110 @@
     "reject": "Tolak",
     "rejectConfirm": "Tolak permintaan dari {{name}}?",
     "noPending": "Tidak ada permintaan menunggu"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Juz {{juz}} · Halaman {{page}}",
+    "mealLine": "{{surah}} · Juz {{juz}} · Ayat {{verse}}",
+    "continue": "Lanjutkan",
+    "start": "Mulai",
+    "mealRead": "Baca dengan terjemahan",
+    "surahs": "Surah",
+    "juzs": "Juz",
+    "quickGo": "Buka cepat",
+    "hatim": "Khatam",
+    "pages": "Halaman",
+    "favorites": "Surah yang sering dibaca",
+    "editFavorites": "Ubah surah favorit",
+    "removeFavorite": "Hapus dari daftar",
+    "add": "Tambah",
+    "addTitle": "Tambah surah",
+    "goTo": "Buka {{name}}, ayat {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Surah",
+    "juz": "Juz",
+    "page": "Halaman",
+    "go": "Cepat",
+    "surahMeta": "Juz {{juz}} · No. {{order}} · {{count}} ayat",
+    "surahMetaShort": "Juz {{juz}} · {{count}} ayat",
+    "lastRead": "Terakhir dibaca · ayat {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "Nomor halaman",
+    "pageNone": "Halaman tidak ditemukan",
+    "pageTitle": "Halaman {{n}}",
+    "pageMeta": "{{name}} · Juz {{juz}} · Ayat {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Juz {{juz}}",
+    "goHint": "Pilih surah, halaman, dan ayat untuk langsung menuju ke sana.",
+    "prevVerse": "Ayat sebelumnya",
+    "nextVerse": "Ayat berikutnya",
+    "verseTitle": "Ayat {{n}}",
+    "previewFailed": "Ayat tidak dapat dimuat.",
+    "openMeal": "Buka di bacaan",
+    "openMushaf": "Buka di Mushaf",
+    "listen": "Dengar"
+  },
+  "quranDetail": {
+    "pickSurah": "Pilih surah",
+    "settings": "Pengaturan membaca",
+    "translation": "Terjemahan",
+    "arabic": "Arab",
+    "listen": "Dengar",
+    "bookmark": "Tandai ayat",
+    "unbookmark": "Hapus tanda",
+    "note": "Tambah catatan"
+  },
+  "quranBookmarks": {
+    "title": "Penanda",
+    "sort": "Urutkan",
+    "sortNewest": "Terbaru dulu",
+    "sortMushaf": "Urutan Mushaf",
+    "empty": "Belum ada ayat yang ditandai",
+    "emptyHint": "Ketuk ikon penanda pada kartu ayat saat membaca.",
+    "rowTitle": "{{name}} · ayat {{verse}}",
+    "mushafMark": "Penanda Mushaf · halaman {{page}}, baris {{line}}",
+    "remove": "Hapus penanda",
+    "removeMessage": "Hapus {{name}}, ayat {{verse}} dari penanda?"
+  },
+  "quranNotes": {
+    "title": "Catatan",
+    "empty": "Belum ada catatan",
+    "emptyHint": "Ketuk ikon catatan pada kartu ayat untuk menambah catatan.",
+    "editorTitle": "{{name}}, ayat {{verse}}",
+    "placeholder": "Tulis catatanmu",
+    "delete": "Hapus catatan",
+    "deleteMessage": "Hapus catatan ini?"
+  },
+  "liveTest": {
+    "title": "Uji Live Activity",
+    "sub": "Coba desain Dynamic Island dan layar kunci",
+    "start": "Mulai",
+    "endAll": "Akhiri semua",
+    "endedAll": "Semua aktivitas diakhiri.",
+    "minimalNote": "Saat dua aktivitas terbuka bersamaan, pulau beralih ke tampilan minimal; mulai beberapa sekaligus untuk mencobanya.",
+    "prayNote": "Tombol Sudah salat pada kartu waktu salat mencatat salat sungguhan.",
+    "disabled": "Live Activity mati. Aktifkan Live Activity untuk Salah di Pengaturan.",
+    "failed": "Aktivitas tidak dapat dimulai: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Hitung mundur waktu salat",
+        "desc": "Hitung mundur hingga akhir waktu salat dengan bilah kemajuan."
+      },
+      "iftar": {
+        "title": "Ramadan: hitung mundur iftar",
+        "desc": "Sekitar 45 menit sebelum iftar; bilah yang terisi sepanjang hari."
+      },
+      "sahur": {
+        "title": "Ramadan: sahur",
+        "desc": "Sekitar 30 menit sebelum imsak; cincin yang terisi."
+      },
+      "moment": {
+        "title": "Waktu salat: Sudah / Tunda",
+        "desc": "Kartu dengan tombol saat azan."
+      },
+      "dhikr": {
+        "title": "Penghitung zikir",
+        "desc": "Cincin 33 butir; tombol Hitung menambah penghitung yang sama dengan widget."
+      }
+    }
   }
 }

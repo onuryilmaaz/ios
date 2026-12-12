@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, পৃষ্ঠা {{page}}",
     "theme": "পড়ার থিম",
     "themes": {
-      "auto": "স্বয়ংক্রিয়",
       "light": "হালকা",
-      "night": "রাত",
       "sepia": "সেপিয়া"
     },
     "title": "মুসহাফ",
@@ -1086,10 +1084,30 @@
     "search": "সূরা খুঁজুন",
     "surahA11y": "{{id}}। {{name}}, {{count}} আয়াত",
     "surahWithName": "সূরা {{name}}",
-    "title": "সূরাসমূহ",
+    "title": "কুরআন",
     "verseCount": "{{count}} আয়াত"
   },
   "quranSettings": {
+    "title": "সেটিংস",
+    "keepScreenOn": "স্ক্রিন চালু রাখুন",
+    "keepScreenOnHint": "পড়ার সময় ও মুসহাফে স্ক্রিন বন্ধ হবে না।",
+    "translationAlign": "অনুবাদের সারিবদ্ধতা",
+    "arabicAlign": "আরবির সারিবদ্ধতা",
+    "alignStart": "শুরুতে",
+    "alignEnd": "ডানে",
+    "alignCenter": "মাঝখানে",
+    "translationSize": "অনুবাদের লেখার আকার",
+    "arabicSize": "আরবি লেখার আকার",
+    "previewFallback": "পরম করুণাময় অতি দয়ালু আল্লাহর নামে।",
+    "reading": "পড়া",
+    "layoutVerses": "আয়াত ধরে ধরে",
+    "layoutFlow": "প্রবাহ",
+    "reciter": "ক্বারী",
+    "previewReciter": "{{name}} প্রিভিউ",
+    "ornament": "অলংকরণ",
+    "ornamentHatayi": "হাতাই",
+    "ornamentSade": "সাদামাটা কলম",
+    "audioCredit": "অডিও রেকর্ডিং: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "বড়",
     "fontMd": "মাঝারি",
     "fontSm": "ছোট",
@@ -3003,5 +3021,110 @@
     "reject": "প্রত্যাখ্যান",
     "rejectConfirm": "{{name}}-এর অনুরোধ প্রত্যাখ্যান করবেন?",
     "noPending": "কোনো অপেক্ষমাণ অনুরোধ নেই"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · পারা {{juz}} · পৃষ্ঠা {{page}}",
+    "mealLine": "{{surah}} · পারা {{juz}} · আয়াত {{verse}}",
+    "continue": "চালিয়ে যান",
+    "start": "শুরু করুন",
+    "mealRead": "অনুবাদসহ পড়ুন",
+    "surahs": "সূরা",
+    "juzs": "পারা",
+    "quickGo": "দ্রুত যান",
+    "hatim": "খতম",
+    "pages": "পৃষ্ঠা",
+    "favorites": "প্রায়ই পড়া সূরা",
+    "editFavorites": "সূরার তালিকা সম্পাদনা",
+    "removeFavorite": "তালিকা থেকে সরান",
+    "add": "যোগ করুন",
+    "addTitle": "সূরা যোগ করুন",
+    "goTo": "{{name}}, আয়াত {{verse}}-এ যান"
+  },
+  "quranBrowse": {
+    "surah": "সূরা",
+    "juz": "পারা",
+    "page": "পৃষ্ঠা",
+    "go": "দ্রুত",
+    "surahMeta": "পারা {{juz}} · ক্রম {{order}} · {{count}} আয়াত",
+    "surahMetaShort": "পারা {{juz}} · {{count}} আয়াত",
+    "lastRead": "সর্বশেষ পড়া · আয়াত {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "পৃষ্ঠা নম্বর",
+    "pageNone": "পৃষ্ঠা পাওয়া যায়নি",
+    "pageTitle": "পৃষ্ঠা {{n}}",
+    "pageMeta": "{{name}} · পারা {{juz}} · আয়াত {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · পারা {{juz}}",
+    "goHint": "সূরা, পৃষ্ঠা ও আয়াত বেছে সরাসরি সেখানে যান।",
+    "prevVerse": "আগের আয়াত",
+    "nextVerse": "পরের আয়াত",
+    "verseTitle": "আয়াত {{n}}",
+    "previewFailed": "আয়াত লোড করা যায়নি।",
+    "openMeal": "অনুবাদে খুলুন",
+    "openMushaf": "মুসহাফে খুলুন",
+    "listen": "শুনুন"
+  },
+  "quranDetail": {
+    "pickSurah": "সূরা বাছুন",
+    "settings": "পড়ার সেটিংস",
+    "translation": "অনুবাদ",
+    "arabic": "আরবি",
+    "listen": "শুনুন",
+    "bookmark": "আয়াত চিহ্নিত করুন",
+    "unbookmark": "চিহ্ন সরান",
+    "note": "নোট যোগ করুন"
+  },
+  "quranBookmarks": {
+    "title": "চিহ্নসমূহ",
+    "sort": "সাজান",
+    "sortNewest": "নতুন আগে",
+    "sortMushaf": "মুসহাফের ক্রম",
+    "empty": "এখনও কোনো আয়াত চিহ্নিত নেই",
+    "emptyHint": "পড়ার সময় আয়াত কার্ডের চিহ্ন আইকনে চাপুন।",
+    "rowTitle": "{{name}} · আয়াত {{verse}}",
+    "mushafMark": "মুসহাফ চিহ্ন · পৃষ্ঠা {{page}}, লাইন {{line}}",
+    "remove": "চিহ্ন সরান",
+    "removeMessage": "{{name}}, আয়াত {{verse}} চিহ্ন থেকে সরাবেন?"
+  },
+  "quranNotes": {
+    "title": "নোট",
+    "empty": "এখনও কোনো নোট নেই",
+    "emptyHint": "আয়াত কার্ডের নোট আইকনে চেপে নোট যোগ করুন।",
+    "editorTitle": "{{name}}, আয়াত {{verse}}",
+    "placeholder": "আপনার নোট লিখুন",
+    "delete": "নোট মুছুন",
+    "deleteMessage": "এই নোট মুছবেন?"
+  },
+  "liveTest": {
+    "title": "লাইভ অ্যাক্টিভিটি পরীক্ষা",
+    "sub": "ডায়নামিক আইল্যান্ড ও লক স্ক্রিন ডিজাইন দেখুন",
+    "start": "শুরু",
+    "endAll": "সব শেষ করুন",
+    "endedAll": "সব অ্যাক্টিভিটি শেষ হয়েছে।",
+    "minimalNote": "দুটি অ্যাক্টিভিটি একসাথে খোলা থাকলে আইল্যান্ড ছোট ভিউতে যায়; পরীক্ষা করতে কয়েকটি একসাথে শুরু করুন।",
+    "prayNote": "ওয়াক্ত কার্ডের “পড়েছি” বোতাম আসল নামাজ রেকর্ড করে।",
+    "disabled": "লাইভ অ্যাক্টিভিটি বন্ধ। সেটিংসে Salah-এর জন্য চালু করুন।",
+    "failed": "অ্যাক্টিভিটি শুরু করা যায়নি: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "ওয়াক্তের কাউন্টডাউন",
+        "desc": "প্রগ্রেস বারসহ ওয়াক্ত শেষ পর্যন্ত কাউন্টডাউন।"
+      },
+      "iftar": {
+        "title": "রমজান: ইফতারের কাউন্টডাউন",
+        "desc": "ইফতারের প্রায় ৪৫ মিনিট আগে; সারাদিন ভরতে থাকা বার।"
+      },
+      "sahur": {
+        "title": "রমজান: সাহরি",
+        "desc": "ইমসাকের প্রায় ৩০ মিনিট আগে; ভরতে থাকা রিং।"
+      },
+      "moment": {
+        "title": "ওয়াক্ত: পড়েছি / স্থগিত",
+        "desc": "আজানের সময় বোতামসহ কার্ড।"
+      },
+      "dhikr": {
+        "title": "জিকির কাউন্টার",
+        "desc": "৩৩ দানার রিং; গণনা বোতাম উইজেটের একই কাউন্টার বাড়ায়।"
+      }
+    }
   }
 }

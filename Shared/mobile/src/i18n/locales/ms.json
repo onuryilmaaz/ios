@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, halaman {{page}}",
     "theme": "Tema bacaan",
     "themes": {
-      "auto": "Automatik",
       "light": "Cerah",
-      "night": "Malam",
       "sepia": "Sepia"
     },
     "title": "Mushaf",
@@ -1086,10 +1084,30 @@
     "search": "Cari surah",
     "surahA11y": "{{id}}. {{name}}, {{count}} ayat",
     "surahWithName": "Surah {{name}}",
-    "title": "Surah",
+    "title": "Al-Quran",
     "verseCount": "{{count}} ayat"
   },
   "quranSettings": {
+    "title": "Tetapan",
+    "keepScreenOn": "Biarkan skrin menyala",
+    "keepScreenOnHint": "Skrin tidak malap semasa membaca dan di Mushaf.",
+    "translationAlign": "Penjajaran terjemahan",
+    "arabicAlign": "Penjajaran teks Arab",
+    "alignStart": "Awal",
+    "alignEnd": "Kanan",
+    "alignCenter": "Tengah",
+    "translationSize": "Saiz teks terjemahan",
+    "arabicSize": "Saiz teks Arab",
+    "previewFallback": "Dengan nama Allah Yang Maha Pengasih, lagi Maha Penyayang.",
+    "reading": "Bacaan",
+    "layoutVerses": "Ayat demi ayat",
+    "layoutFlow": "Mengalir",
+    "reciter": "Qari",
+    "previewReciter": "Pratonton {{name}}",
+    "ornament": "Hiasan",
+    "ornamentHatayi": "Hatayi",
+    "ornamentSade": "Pena ringkas",
+    "audioCredit": "Rakaman audio: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Besar",
     "fontMd": "Sederhana",
     "fontSm": "Kecil",
@@ -3003,5 +3021,110 @@
     "reject": "Tolak",
     "rejectConfirm": "Tolak permintaan daripada {{name}}?",
     "noPending": "Tiada permintaan menunggu"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Juzuk {{juz}} · Halaman {{page}}",
+    "mealLine": "{{surah}} · Juzuk {{juz}} · Ayat {{verse}}",
+    "continue": "Teruskan",
+    "start": "Mula",
+    "mealRead": "Baca dengan terjemahan",
+    "surahs": "Surah",
+    "juzs": "Juzuk",
+    "quickGo": "Pergi pantas",
+    "hatim": "Khatam",
+    "pages": "Halaman",
+    "favorites": "Surah kerap dibaca",
+    "editFavorites": "Ubah surah kerap dibaca",
+    "removeFavorite": "Alih keluar dari senarai",
+    "add": "Tambah",
+    "addTitle": "Tambah surah",
+    "goTo": "Pergi ke {{name}}, ayat {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Surah",
+    "juz": "Juzuk",
+    "page": "Halaman",
+    "go": "Pantas",
+    "surahMeta": "Juzuk {{juz}} · No. {{order}} · {{count}} ayat",
+    "surahMetaShort": "Juzuk {{juz}} · {{count}} ayat",
+    "lastRead": "Terakhir dibaca · ayat {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "Nombor halaman",
+    "pageNone": "Halaman tidak dijumpai",
+    "pageTitle": "Halaman {{n}}",
+    "pageMeta": "{{name}} · Juzuk {{juz}} · Ayat {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Juzuk {{juz}}",
+    "goHint": "Pilih surah, halaman dan ayat untuk terus ke sana.",
+    "prevVerse": "Ayat sebelumnya",
+    "nextVerse": "Ayat seterusnya",
+    "verseTitle": "Ayat {{n}}",
+    "previewFailed": "Ayat tidak dapat dimuatkan.",
+    "openMeal": "Buka di bacaan",
+    "openMushaf": "Buka di Mushaf",
+    "listen": "Dengar"
+  },
+  "quranDetail": {
+    "pickSurah": "Pilih surah",
+    "settings": "Tetapan bacaan",
+    "translation": "Terjemahan",
+    "arabic": "Arab",
+    "listen": "Dengar",
+    "bookmark": "Tanda ayat",
+    "unbookmark": "Alih keluar tanda",
+    "note": "Tambah nota"
+  },
+  "quranBookmarks": {
+    "title": "Penanda",
+    "sort": "Isih",
+    "sortNewest": "Terbaharu dahulu",
+    "sortMushaf": "Susunan Mushaf",
+    "empty": "Belum ada ayat yang ditanda",
+    "emptyHint": "Ketik ikon penanda pada kad ayat semasa membaca.",
+    "rowTitle": "{{name}} · ayat {{verse}}",
+    "mushafMark": "Penanda Mushaf · halaman {{page}}, baris {{line}}",
+    "remove": "Alih keluar penanda",
+    "removeMessage": "Alih keluar {{name}}, ayat {{verse}} daripada penanda?"
+  },
+  "quranNotes": {
+    "title": "Nota",
+    "empty": "Belum ada nota",
+    "emptyHint": "Ketik ikon nota pada kad ayat untuk menambah nota.",
+    "editorTitle": "{{name}}, ayat {{verse}}",
+    "placeholder": "Tulis nota anda",
+    "delete": "Padam nota",
+    "deleteMessage": "Padam nota ini?"
+  },
+  "liveTest": {
+    "title": "Ujian Live Activity",
+    "sub": "Cuba reka bentuk Dynamic Island dan skrin kunci",
+    "start": "Mula",
+    "endAll": "Tamatkan semua",
+    "endedAll": "Semua aktiviti ditamatkan.",
+    "minimalNote": "Apabila dua aktiviti dibuka serentak, pulau bertukar ke paparan minimum; mulakan beberapa serentak untuk mencubanya.",
+    "prayNote": "Butang Sudah solat pada kad waktu solat merekod solat sebenar.",
+    "disabled": "Live Activity dimatikan. Hidupkannya untuk Salah dalam Tetapan.",
+    "failed": "Aktiviti tidak dapat dimulakan: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Kira detik waktu solat",
+        "desc": "Kira detik hingga akhir waktu solat dengan bar kemajuan."
+      },
+      "iftar": {
+        "title": "Ramadan: kira detik iftar",
+        "desc": "Kira-kira 45 minit sebelum iftar; bar yang terisi sepanjang hari."
+      },
+      "sahur": {
+        "title": "Ramadan: sahur",
+        "desc": "Kira-kira 30 minit sebelum imsak; cincin yang terisi."
+      },
+      "moment": {
+        "title": "Waktu solat: Sudah / Tangguh",
+        "desc": "Kad dengan butang semasa azan."
+      },
+      "dhikr": {
+        "title": "Pembilang zikir",
+        "desc": "Cincin 33 biji; butang Kira menambah pembilang yang sama dengan widget."
+      }
+    }
   }
 }

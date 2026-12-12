@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}} หน้า {{page}}",
     "theme": "ธีมการอ่าน",
     "themes": {
-      "auto": "อัตโนมัติ",
       "light": "สว่าง",
-      "night": "กลางคืน",
       "sepia": "ซีเปีย"
     },
     "title": "มุศฮัฟ",
@@ -1086,10 +1084,30 @@
     "search": "ค้นหาซูเราะห์",
     "surahA11y": "{{id}}. {{name}} {{count}} อายะห์",
     "surahWithName": "ซูเราะห์{{name}}",
-    "title": "ซูเราะห์",
+    "title": "อัลกุรอาน",
     "verseCount": "{{count}} อายะห์"
   },
   "quranSettings": {
+    "title": "การตั้งค่า",
+    "keepScreenOn": "เปิดหน้าจอค้างไว้",
+    "keepScreenOnHint": "หน้าจอจะไม่ดับขณะอ่านและในมุศฮัฟ",
+    "translationAlign": "การจัดแนวคำแปล",
+    "arabicAlign": "การจัดแนวข้อความอาหรับ",
+    "alignStart": "ชิดต้น",
+    "alignEnd": "ชิดขวา",
+    "alignCenter": "กึ่งกลาง",
+    "translationSize": "ขนาดตัวอักษรคำแปล",
+    "arabicSize": "ขนาดตัวอักษรอาหรับ",
+    "previewFallback": "ด้วยพระนามของอัลลอฮ์ ผู้ทรงกรุณาปรานี ผู้ทรงเมตตาเสมอ",
+    "reading": "การอ่าน",
+    "layoutVerses": "ทีละอายะห์",
+    "layoutFlow": "ต่อเนื่อง",
+    "reciter": "ผู้อ่าน",
+    "previewReciter": "ฟังตัวอย่าง {{name}}",
+    "ornament": "ลวดลายประดับ",
+    "ornamentHatayi": "ฮาทายี",
+    "ornamentSade": "ปากกาเรียบ",
+    "audioCredit": "เสียงอ่าน: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "ใหญ่",
     "fontMd": "กลาง",
     "fontSm": "เล็ก",
@@ -3003,5 +3021,110 @@
     "reject": "ปฏิเสธ",
     "rejectConfirm": "ปฏิเสธคำขอของ {{name}} หรือไม่",
     "noPending": "ไม่มีคำขอที่รออยู่"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · ญุซ์ {{juz}} · หน้า {{page}}",
+    "mealLine": "{{surah}} · ญุซ์ {{juz}} · อายะห์ที่ {{verse}}",
+    "continue": "อ่านต่อ",
+    "start": "เริ่ม",
+    "mealRead": "อ่านพร้อมคำแปล",
+    "surahs": "ซูเราะฮ์",
+    "juzs": "ญุซ์",
+    "quickGo": "ไปเร็ว",
+    "hatim": "คอตัม",
+    "pages": "หน้า",
+    "favorites": "ซูเราะฮ์ที่อ่านบ่อย",
+    "editFavorites": "แก้ไขรายการ",
+    "removeFavorite": "นำออกจากรายการ",
+    "add": "เพิ่ม",
+    "addTitle": "เพิ่มซูเราะฮ์",
+    "goTo": "ไปที่ {{name}} อายะห์ที่ {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "ซูเราะฮ์",
+    "juz": "ญุซ์",
+    "page": "หน้า",
+    "go": "ไปเร็ว",
+    "surahMeta": "ญุซ์ {{juz}} · ลำดับ {{order}} · {{count}} อายะห์",
+    "surahMetaShort": "ญุซ์ {{juz}} · {{count}} อายะห์",
+    "lastRead": "อ่านล่าสุด · อายะห์ที่ {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "หมายเลขหน้า",
+    "pageNone": "ไม่พบหน้า",
+    "pageTitle": "หน้า {{n}}",
+    "pageMeta": "{{name}} · ญุซ์ {{juz}} · อายะห์ {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · ญุซ์ {{juz}}",
+    "goHint": "เลือกซูเราะฮ์ หน้า และอายะห์เพื่อไปยังจุดนั้นทันที",
+    "prevVerse": "อายะห์ก่อนหน้า",
+    "nextVerse": "อายะห์ถัดไป",
+    "verseTitle": "อายะห์ที่ {{n}}",
+    "previewFailed": "โหลดอายะห์ไม่ได้",
+    "openMeal": "เปิดแบบมีคำแปล",
+    "openMushaf": "เปิดในมุศฮัฟ",
+    "listen": "ฟัง"
+  },
+  "quranDetail": {
+    "pickSurah": "เลือกซูเราะฮ์",
+    "settings": "การตั้งค่าการอ่าน",
+    "translation": "คำแปล",
+    "arabic": "อาหรับ",
+    "listen": "ฟัง",
+    "bookmark": "บุ๊กมาร์กอายะห์",
+    "unbookmark": "ลบบุ๊กมาร์ก",
+    "note": "เพิ่มบันทึก"
+  },
+  "quranBookmarks": {
+    "title": "บุ๊กมาร์ก",
+    "sort": "เรียงลำดับ",
+    "sortNewest": "ใหม่สุดก่อน",
+    "sortMushaf": "ตามลำดับมุศฮัฟ",
+    "empty": "ยังไม่มีอายะห์ที่บุ๊กมาร์ก",
+    "emptyHint": "แตะไอคอนบุ๊กมาร์กที่การ์ดอายะห์ขณะอ่าน",
+    "rowTitle": "{{name}} · อายะห์ที่ {{verse}}",
+    "mushafMark": "บุ๊กมาร์กมุศฮัฟ · หน้า {{page}} บรรทัด {{line}}",
+    "remove": "ลบบุ๊กมาร์ก",
+    "removeMessage": "ลบ {{name}} อายะห์ที่ {{verse}} ออกจากบุ๊กมาร์กหรือไม่"
+  },
+  "quranNotes": {
+    "title": "บันทึก",
+    "empty": "ยังไม่มีบันทึก",
+    "emptyHint": "แตะไอคอนบันทึกที่การ์ดอายะห์เพื่อเพิ่มบันทึก",
+    "editorTitle": "{{name}} อายะห์ที่ {{verse}}",
+    "placeholder": "เขียนบันทึกของคุณ",
+    "delete": "ลบบันทึก",
+    "deleteMessage": "ลบบันทึกนี้หรือไม่"
+  },
+  "liveTest": {
+    "title": "ทดสอบ Live Activity",
+    "sub": "ลองดีไซน์ Dynamic Island และหน้าจอล็อก",
+    "start": "เริ่ม",
+    "endAll": "จบทั้งหมด",
+    "endedAll": "จบกิจกรรมทั้งหมดแล้ว",
+    "minimalNote": "เมื่อเปิดสองกิจกรรมพร้อมกัน ไอส์แลนด์จะเปลี่ยนเป็นมุมมองย่อ ลองเริ่มหลายกิจกรรมพร้อมกัน",
+    "prayNote": "ปุ่มละหมาดแล้วบนการ์ดเวลาละหมาดจะบันทึกการละหมาดจริง",
+    "disabled": "Live Activity ปิดอยู่ เปิดให้ Salah ในการตั้งค่า",
+    "failed": "เริ่มกิจกรรมไม่ได้: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "นับถอยหลังเวลาละหมาด",
+        "desc": "นับถอยหลังถึงสิ้นเวลาละหมาดพร้อมแถบความคืบหน้า"
+      },
+      "iftar": {
+        "title": "รอมฎอน: นับถอยหลังอิฟตาร",
+        "desc": "ประมาณ 45 นาทีก่อนอิฟตาร แถบที่เต็มขึ้นตลอดวัน"
+      },
+      "sahur": {
+        "title": "รอมฎอน: สะหูร",
+        "desc": "ประมาณ 30 นาทีก่อนอิมซาก วงแหวนที่เต็มขึ้น"
+      },
+      "moment": {
+        "title": "เวลาละหมาด: ละหมาดแล้ว / เลื่อน",
+        "desc": "การ์ดพร้อมปุ่มเมื่อถึงเวลาอะซาน"
+      },
+      "dhikr": {
+        "title": "ตัวนับซิกร",
+        "desc": "วงแหวน 33 เม็ด ปุ่มนับเพิ่มตัวนับเดียวกับวิดเจ็ต"
+      }
+    }
   }
 }

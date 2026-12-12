@@ -1,8 +1,15 @@
 import SwiftUI
 
+enum QuranBrowseTab: Int, Hashable, CaseIterable { case surah, juz, page, go }
+
 enum QuranRoute: Hashable {
   case surah(Int, Int?)
   case hifz
+  case browse(QuranBrowseTab)
+  case settings
+  case notes
+  case bookmarks
+  case hatim
 }
 @Observable
 final class QuranNavigation {
@@ -10,8 +17,10 @@ final class QuranNavigation {
   struct Page: Identifiable { var id: Int }
   var path: [QuranRoute] = []
   var mushaf: Page?
+  func openMushaf(_ page: Int) { mushaf = .init(id: min(QuranIndex.pageCount, max(1, page))) }
 }
 
+/// Kur'an sekmesinin kökü: kaldığın yer kartları, gezgin kutuları, sık okunan sureler.
 struct SurahBrowserView: View {
   @Environment(\.tokens) private var tokens
   @Bindable private var nav = QuranNavigation.shared
@@ -19,17 +28,19 @@ struct SurahBrowserView: View {
   @State private var loading = true
   @State private var query = ""
   @State private var debugOpened = false
-  @State private var downloadsOpen = false
+  @State private var editing = false
+  @State private var picking = false
+
+  private var store: QuranReadingStore { .shared }
+  private var index: QuranIndex { .shared }
 
   var body: some View {
     NavigationStack(path: $nav.path) {
       VStack(spacing: 0) {
         StandardHeader(title: t("quran.title"), showBackButton: false) {
           HStack(spacing: 7) {
-            Button { Haptics.impact(.light); downloadsOpen = true } label: {
-              Ionicon("cloud-download-outline", size: 18, color: tokens.inkMuted).frame(width: 35, height: 35)
-                .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
-            }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranOffline.open")).tourAnchor("quran.downloads")
+            roundButton("bookmark-outline", label: t("quranBookmarks.title")) { nav.path.append(.bookmarks) }.tourAnchor("quran.marks")
+            roundButton("document-text-outline", label: t("quranNotes.title")) { nav.path.append(.notes) }
             ProfileButton()
           }
         }
@@ -37,51 +48,11 @@ struct SurahBrowserView: View {
           .tourAnchor("quran.search")
           .padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 7)
         ScrollViewReader { proxy in
-        ScrollView {
-          LazyVStack(spacing: 0) {
-            if query.isEmpty && !loading { continueCards }
-            if loading {
-              ForEach(0..<10) { _ in
-                HStack(spacing: 14) {
-                  RoundedRectangle(cornerRadius: 4).fill(tokens.fill).frame(width: 20, height: 14)
-                  VStack(alignment: .leading, spacing: 7) {
-                    RoundedRectangle(cornerRadius: 4).fill(tokens.fill).frame(width: 140, height: 14)
-                    RoundedRectangle(cornerRadius: 4).fill(tokens.fill).frame(width: 65, height: 12)
-                  }
-                  Spacer()
-                  RoundedRectangle(cornerRadius: 4).fill(tokens.fill).frame(width: 56, height: 20)
-                }.padding(.vertical, 14)
-              }
-            } else {
-              let filtered = QuranSearch.surahs(surahs, query: query)
-              if filtered.isEmpty {
-                QuranEmptyView(icon: "search-outline", title: t("quran.notFound"), message: t("quran.notFoundHint"))
-                if surahs.isEmpty { AppButton(title: t("common.retry"), variant: .secondary) { Task { await load() } } }
-              }
-              ForEach(filtered) { surah in
-                Button { open(surah.id) } label: {
-                  HStack(spacing: 0) {
-                    Text("\(surah.id)").font(.system(size: 15)).monospacedDigit().foregroundStyle(tokens.inkSubtle).frame(width: 31.5, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 1.75) {
-                      Text(surahName(surah)).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.textPrimary)
-                      Text(t("quran.verseCount", ["count": surah.verse_count])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
-                    }.frame(maxWidth: .infinity, alignment: .leading)
-                    if QuranDownloads.shared.hasAudio(surah: surah.id) {
-                      Ionicon("cloud-done-outline", size: 15, color: tokens.accent).padding(.trailing, 7)
-                        .accessibilityLabel(t("quranOffline.downloaded"))
-                    }
-                    Text(surah.name_arabic ?? "").font(.system(size: 17.5)).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700).padding(.trailing, 10.5)
-                    Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
-                  }.padding(.vertical, 12.25).contentShape(.rect)
-                }
-                .buttonStyle(PressableStyle(pressedOpacity: 0.6))
-                .accessibilityLabel(t("quran.surahA11y", ["id": surah.id, "name": surahName(surah), "count": surah.verse_count]))
-                .tourAnchor(surah.id == filtered.first?.id ? "quran.list" : nil)
-                Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 31.5)
-              }
-            }
-          }.padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 24)
-        }.scrollIndicators(.hidden).tourScroll(proxy, top: nil)
+          ScrollView {
+            VStack(spacing: 14) {
+              if !query.isEmpty { searchResults } else if loading { skeleton } else { content }
+            }.padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 24)
+          }.scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively).tourScroll(proxy, top: nil)
         }
       }
       .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
@@ -89,19 +60,27 @@ struct SurahBrowserView: View {
         switch route {
         case .surah(let id, let focus): SurahDetailView(surahID: id, focusVerse: focus)
         case .hifz: HifzView()
+        case .browse(let tab): QuranBrowseView(initialTab: tab)
+        case .settings: QuranSettingsView()
+        case .notes: QuranNotesView()
+        case .bookmarks: QuranBookmarksView()
+        case .hatim: HatimPlanView()
         }
       }
       .task { await load(); openDebug() }
-      .sheet(isPresented: $downloadsOpen) {
-        QuranDownloadsView().environment(\.tokens, tokens).presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
+      .sheet(isPresented: $picking) {
+        SurahPickerSheet(title: t("quranHome.addTitle")) { id in
+          if !store.favoriteSurahs.contains(id) && store.favoriteSurahs.count < QuranReadingStore.favoriteLimit {
+            store.setFavorites(store.favoriteSurahs + [id])
+          }
+        }.environment(\.tokens, tokens)
       }
       // Sekmeye girişliyken ilk girişte bir kez.
       .task(id: TourStore.shared.replayNonce) {
         guard AuthStore.shared.isAuthenticated else { return }
         let tour: Tour = TourStore.shared.isDone("quran") ? .quranNew : .quran
         await TourStore.shared.startIfNeeded(tour) {
-          // Liste satırı tembel (küçük ekranda çapası hiç oluşmayabilir): hazır olmak için üstteki sabit öğeler yeter.
-          !loading && !downloadsOpen && nav.path.isEmpty && nav.mushaf == nil && TourStore.shared.anchors["quran.search"] != nil
+          !loading && !picking && query.isEmpty && nav.path.isEmpty && nav.mushaf == nil && TourStore.shared.anchors["quran.search"] != nil
         }
       }
     }
@@ -113,56 +92,235 @@ struct SurahBrowserView: View {
     }
   }
 
+  private func roundButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.light); action() } label: {
+      Ionicon(icon, size: 18, color: tokens.inkMuted).frame(width: 35, height: 35)
+        .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+    }.buttonStyle(PressableStyle()).accessibilityLabel(label)
+  }
+
+  // MARK: İçerik
+
+  @ViewBuilder
+  private var content: some View {
+    continueCards
+    boxes
+    if AppControlStore.shared.isOn("hifz") {
+      HifzEntryCard { nav.path.append(.hifz) }.tourAnchor("quran.hifz")
+    }
+    favorites
+  }
+
+  private var skeleton: some View {
+    VStack(spacing: 14) {
+      HStack(spacing: 10.5) {
+        RoundedRectangle(cornerRadius: 24).fill(tokens.fill).frame(height: 196)
+        RoundedRectangle(cornerRadius: 24).fill(tokens.fill).frame(height: 196)
+      }
+      HStack(spacing: 10.5) {
+        ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 21).fill(tokens.fill).frame(height: 82) }
+      }
+    }
+  }
+
+  private func surah(_ id: Int) -> Surah? { surahs.first { $0.id == id } }
+
   private var continueCards: some View {
-    let store = QuranReadingStore.shared
-    return VStack(spacing: 10.5) {
-      Button {
-        Haptics.impact(.light)
-        nav.mushaf = .init(id: store.mushafMark?.page ?? store.mushafPage ?? 1)
-      } label: {
-        HStack(spacing: 10.5) {
-          Ionicon("book", size: 21, color: tokens.gold).frame(width: 42, height: 42)
-            .background(tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50, in: .circle)
-          VStack(alignment: .leading, spacing: 1.75) {
-            Text(t("mushaf.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-            Text(mushafSubtitle).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+    HStack(spacing: 10.5) {
+      mushafCard
+      mealCard
+    }
+  }
+
+  private var mushafCard: some View {
+    let page = store.mushafMark?.page ?? store.mushafPage ?? 1
+    let started = store.mushafMark != nil || store.mushafPage != nil
+    let start = index.pageStart(page)
+    let name = surah(start.surah).map { surahName($0) } ?? ""
+    let background = tokens.isDark ? Accent.s900 : Accent.s800
+    return Button { Haptics.impact(.light); nav.openMushaf(page) } label: {
+      VStack(alignment: .leading, spacing: 0) {
+        Text(t("mushaf.title")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Gold.s300)
+        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.65).padding(.top, 5)
+        progressBar(Double(page) / Double(QuranIndex.pageCount), fill: Gold.s300, track: .white.opacity(0.2)).padding(.top, 9)
+        Text(t("quranHome.mushafLine", ["surah": name, "juz": index.juz(ofPage: page), "page": page]))
+          .font(.system(size: 12)).foregroundStyle(.white.opacity(0.78)).lineLimit(2).multilineTextAlignment(.leading).padding(.top, 8)
+        Spacer(minLength: 10)
+        capsuleLabel(t(started ? "quranHome.continue" : "quranHome.start"), fill: Gold.s300, text: Forest.s900)
+      }
+      .padding(14).frame(maxWidth: .infinity, minHeight: 196, alignment: .topLeading)
+      .background(background, in: .rect(cornerRadius: 24))
+    }.buttonStyle(PressableStyle()).tourAnchor("quran.mushaf")
+  }
+
+  private var mealCard: some View {
+    let last = store.lastRead
+    let id = last?.surahId ?? 1
+    let verse = last?.verseNumber ?? 1
+    let info = surah(id)
+    let name = info.map { surahName($0) } ?? last?.surahName ?? ""
+    let count = max(1, info?.verse_count ?? QuranIndex.verseCounts[id - 1])
+    let background = tokens.isDark ? Gold.s700.opacity(0.42) : Gold.s100
+    return Button { Haptics.impact(.light); open(id, verse: verse) } label: {
+      VStack(alignment: .leading, spacing: 0) {
+        Text(t("quranHome.mealRead")).font(.system(size: 12, weight: .semibold)).foregroundStyle(tokens.isDark ? Gold.s300 : Gold.s700)
+        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.65).padding(.top, 5)
+        progressBar(Double(verse) / Double(count), fill: tokens.isDark ? Gold.s300 : Gold.s500, track: tokens.textPrimary.opacity(0.12)).padding(.top, 9)
+        Text(t("quranHome.mealLine", ["surah": name, "juz": index.juz(of: id, verse), "verse": verse]))
+          .font(.system(size: 12)).foregroundStyle(tokens.textSecondary).lineLimit(2).multilineTextAlignment(.leading).padding(.top, 8)
+        Spacer(minLength: 10)
+        capsuleLabel(t(last == nil ? "quranHome.start" : "quranHome.continue"), fill: tokens.isDark ? Accent.s500 : Accent.s600, text: .white)
+      }
+      .padding(14).frame(maxWidth: .infinity, minHeight: 196, alignment: .topLeading)
+      .background(background, in: .rect(cornerRadius: 24))
+    }.buttonStyle(PressableStyle()).tourAnchor("quran.continue")
+  }
+
+  private func progressBar(_ value: Double, fill: Color, track: Color) -> some View {
+    GeometryReader { g in
+      ZStack(alignment: .leading) {
+        Capsule().fill(track)
+        Capsule().fill(fill).frame(width: g.size.width * min(1, max(0.02, value)))
+      }
+    }.frame(height: 4).environment(\.layoutDirection, Localizer.shared.layoutDirection)
+  }
+
+  private func capsuleLabel(_ title: String, fill: Color, text: Color) -> some View {
+    Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(text).lineLimit(1).minimumScaleFactor(0.8)
+      .frame(maxWidth: .infinity).frame(height: 34).background(fill, in: .capsule)
+  }
+
+  private var boxes: some View {
+    HStack(spacing: 10.5) {
+      box("list-outline", t("quranHome.surahs")) { Haptics.impact(.light); nav.path.append(.browse(.surah)) }.tourAnchor("quran.list")
+      box("grid-outline", t("quranHome.juzs")) { Haptics.impact(.light); nav.path.append(.browse(.juz)) }
+      box("flash-outline", t("quranHome.quickGo")) { Haptics.impact(.light); nav.path.append(.browse(.go)) }
+      if AppControlStore.shared.isOn("hatim_plan") {
+        box("flag-outline", t("quranHome.hatim")) { Haptics.impact(.light); nav.path.append(.hatim) }
+      } else {
+        box("albums-outline", t("quranHome.pages")) { Haptics.impact(.light); nav.path.append(.browse(.page)) }
+      }
+    }
+  }
+
+  private func box(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      VStack(spacing: 8) {
+        Ionicon(icon, size: 24, color: tokens.accent)
+        Text(title).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+      }.frame(maxWidth: .infinity, minHeight: 82).padding(.horizontal, 4)
+        .background(tokens.surface, in: .rect(cornerRadius: 21))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    }.buttonStyle(PressableStyle())
+  }
+
+  // MARK: Sık okunan sureler
+
+  private var favorites: some View {
+    let list = store.favoriteSurahs
+    return VStack(alignment: .leading, spacing: 10.5) {
+      HStack {
+        Text(t("quranHome.favorites")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Spacer()
+        Button { Haptics.impact(.light); editing.toggle() } label: {
+          Ionicon(editing ? "checkmark" : "options-outline", size: 18, color: editing ? tokens.accent : tokens.inkMuted).frame(width: 35, height: 35)
+            .background(editing ? tokens.accentSoft : tokens.surface, in: .circle).overlay(Circle().stroke(editing ? tokens.accent : tokens.line, lineWidth: 1))
+        }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranHome.editFavorites"))
+      }
+      LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible())], spacing: 10.5) {
+        ForEach(0..<QuranReadingStore.favoriteLimit, id: \.self) { slot in
+          if slot < list.count { favoriteBox(list[slot]) } else { addBox }
+        }
+      }
+    }
+  }
+
+  private func favoriteBox(_ id: Int) -> some View {
+    let info = surah(id)
+    return ZStack(alignment: .topTrailing) {
+      Button { Haptics.impact(.light); open(id) } label: {
+        HStack(spacing: 8) {
+          VStack(alignment: .leading, spacing: 2) {
+            Text(info.map { surahName($0) } ?? "\(id)").font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.75)
+            Text(t("quran.verseCount", ["count": info?.verse_count ?? QuranIndex.verseCounts[id - 1]])).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
           }.frame(maxWidth: .infinity, alignment: .leading)
-          Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
-        }.padding(17.5).background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-      }.buttonStyle(PressableStyle()).tourAnchor("quran.mushaf")
-      if AppControlStore.shared.isOn("hifz") {
-        HifzEntryCard { nav.path.append(.hifz) }.tourAnchor("quran.hifz")
+          Text(info?.name_arabic ?? "").font(.system(size: 16)).foregroundStyle(tokens.accent).lineLimit(1)
+        }.padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 62)
+          .background(tokens.surface, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      }.buttonStyle(PressableStyle()).disabled(editing)
+      if editing {
+        Button {
+          Haptics.impact(.light)
+          store.setFavorites(store.favoriteSurahs.filter { $0 != id })
+        } label: {
+          Ionicon("close", size: 12, color: .white).frame(width: 22, height: 22).background(tokens.danger, in: .circle)
+        }.buttonStyle(PressableStyle()).offset(x: 5, y: -5).accessibilityLabel(t("quranHome.removeFavorite"))
       }
-      if let last = store.lastRead {
-        Button { open(last.surahId, verse: last.verseNumber) } label: {
+    }
+  }
+
+  private var addBox: some View {
+    Button { Haptics.impact(.light); picking = true } label: {
+      HStack(spacing: 6) {
+        Ionicon("add", size: 18, color: tokens.inkMuted)
+        Text(t("quranHome.add")).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.textSecondary)
+      }.frame(maxWidth: .infinity, minHeight: 62)
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+        .contentShape(.rect)
+    }.buttonStyle(PressableStyle()).disabled(editing).opacity(editing ? 0.4 : 1)
+  }
+
+  // MARK: Arama
+
+  @ViewBuilder
+  private var searchResults: some View {
+    let filtered = QuranSearch.surahs(surahs, query: query)
+    let ref = QuranSearch.reference(query)
+    VStack(spacing: 0) {
+      if let ref, let info = surah(ref.surah) {
+        Button { open(ref.surah, verse: ref.verse) } label: {
           HStack(spacing: 10.5) {
-            Ionicon("book-outline", size: 21, color: .white).frame(width: 42, height: 42).background(.white.opacity(0.15), in: .circle)
-            VStack(alignment: .leading, spacing: 1.75) {
-              Text(t("quran.continue")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
-              Text(t("quran.continueVerse", ["name": surahs.first(where: { $0.id == last.surahId }).map { surahName($0) } ?? last.surahName, "verse": last.verseNumber]))
-                .font(.system(size: 17, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
-            }.frame(maxWidth: .infinity, alignment: .leading)
-            Ionicon(dirIcon("chevron-forward"), size: 18, color: .white.opacity(0.7))
-          }.padding(17.5).background(tokens.isDark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
-        }.buttonStyle(PressableStyle()).tourAnchor("quran.continue")
+            Ionicon("arrow-forward-circle-outline", size: 22, color: tokens.accent)
+            Text(t("quranHome.goTo", ["name": surahName(info), "verse": ref.verse])).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent)
+              .frame(maxWidth: .infinity, alignment: .leading)
+            Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
+          }.padding(.horizontal, 14).padding(.vertical, 13).contentShape(.rect)
+        }.buttonStyle(PressableStyle(pressedOpacity: 0.6))
+        if !filtered.isEmpty { Rectangle().fill(tokens.line).frame(height: 1) }
       }
-    }.padding(.bottom, 14)
+      ForEach(Array(filtered.enumerated()), id: \.element.id) { i, s in
+        if i > 0 { Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 58) }
+        QuranSurahRow(surah: s, index: index) { open(s.id) }
+      }
+    }.background(tokens.surface, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .opacity(filtered.isEmpty && ref == nil ? 0 : 1)
+    if filtered.isEmpty && ref == nil {
+      QuranEmptyView(icon: "search-outline", title: t("quran.notFound"), message: t("quran.notFoundHint"))
+      if surahs.isEmpty { AppButton(title: t("common.retry"), variant: .secondary) { Task { await load() } } }
+    }
   }
-  private var mushafSubtitle: String {
-    let store = QuranReadingStore.shared
-    if let mark = store.mushafMark { return t("mushaf.markedAt", ["page": mark.page, "line": mark.line + 1]) }
-    if let page = store.mushafPage { return t("mushaf.continuePage", ["page": page]) }
-    return t("mushaf.subtitle")
-  }
+
   private func open(_ id: Int, verse: Int? = nil) { Haptics.impact(.light); nav.path.append(.surah(id, verse)) }
   private func load() async { loading = true; surahs = await QuranService.surahs(); loading = false }
   private func openDebug() {
     guard !debugOpened, let mode = DebugLaunch.quran else { return }
     debugOpened = true
+    #if DEBUG
+    QuranDebugSeed.apply(mode)
+    #endif
     if ["detail", "flow", "verse", "share"].contains(mode) { nav.path = [.surah(1, nil)] }
     if mode == "mushaf" || mode == "mushafLive" || mode == "fold" { nav.mushaf = .init(id: DebugLaunch.mushafPage ?? 1) }
     if mode == "hifz" { nav.path = [.hifz] }
+    switch mode {
+    case "browse-surah": nav.path = [.browse(.surah)]
+    case "browse-juz": nav.path = [.browse(.juz)]
+    case "browse-page": nav.path = [.browse(.page)]
+    case "browse-go": nav.path = [.browse(.go)]
+    case "settings": nav.path = [.settings]
+    case "notes": nav.path = [.notes]
+    case "bookmarks": nav.path = [.bookmarks]
+    default: break
+    }
   }
 }
 

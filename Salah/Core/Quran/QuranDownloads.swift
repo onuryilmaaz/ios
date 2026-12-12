@@ -143,7 +143,7 @@ final class QuranDownloads {
 
     // Sıradaki dosyalar: (uzak adres, hedef).
     var queue = pending.compactMap { verse -> (URL, URL)? in
-      QuranAudioSequence.url(globalVerseID: verse.id, reciter: reciter).map { ($0, folder.appendingPathComponent("\(verse.id).mp3")) }
+      QuranAudioSequence.url(surah: verse.surah_id, verse: verse.verse_number, globalVerseID: verse.id, reciter: reciter).map { ($0, folder.appendingPathComponent("\(verse.id).mp3")) }
     }[...]
     guard queue.count == pending.count else { return false }
     var failed = false

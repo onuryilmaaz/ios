@@ -79,9 +79,13 @@ struct HomeView: View {
       IftarMomentHost(
         today: model.today,
         blocked: !homeVisible || !nav.path.isEmpty || AuthFlow.shared.isPresented || TourStore.shared.tour != nil || celebrationStreak != nil
+          || TourStore.shared.isBlocked(ignoring: ["iftar", "celebration"])
       )
     }
     .onAppear { homeVisible = true }
+    .onChange(of: celebrationStreak != nil, initial: true) { _, shown in
+      if shown { TourStore.shared.block("celebration") } else { TourStore.shared.unblock("celebration") }
+    }
     .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { tintClock = $0 }
     .onDisappear { homeVisible = false }
     // Başlık her iki temada da koyu zümrüt: durum çubuğu yazıları açık.
@@ -89,7 +93,7 @@ struct HomeView: View {
     .task { await refresh() }
     // İlk açılışta (güncelleme alanlar dahil) bir kez ana sayfa turu; misafirken gördüyse girişten sonra
     // yalnız girişle gelen kartların kısa turu.
-    .task(id: HomeTourTrigger(nonce: TourStore.shared.replayNonce, signedIn: auth.isAuthenticated, idle: TourStore.shared.tour == nil)) {
+    .task(id: HomeTourTrigger(nonce: TourStore.shared.replayNonce, signedIn: auth.isAuthenticated, idle: TourStore.shared.tour == nil, atHome: homeVisible && nav.path.isEmpty)) {
       let store = TourStore.shared
       let signedIn = auth.isAuthenticated
       // Yeni kartlar turu: hiçbiri görünmüyorsa (kullanıcı hepsini gizlemiş) beklemeden görüldü sayılır.
@@ -295,6 +299,7 @@ struct HomeView: View {
     let nonce: Int
     let signedIn: Bool
     let idle: Bool
+    let atHome: Bool
   }
 
   private struct Celebration: Identifiable {

@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}، صفحہ {{page}}",
     "theme": "مطالعے کی تھیم",
     "themes": {
-      "auto": "خودکار",
       "light": "روشن",
-      "night": "رات",
       "sepia": "سیپیا"
     },
     "title": "مصحف",
@@ -1086,10 +1084,30 @@
     "search": "سورتیں تلاش کریں",
     "surahA11y": "{{id}}۔ {{name}}، {{count}} آیات",
     "surahWithName": "سورۃ {{name}}",
-    "title": "سورتیں",
+    "title": "قرآن",
     "verseCount": "{{count}} آیات"
   },
   "quranSettings": {
+    "title": "ترتیبات",
+    "keepScreenOn": "اسکرین روشن رکھیں",
+    "keepScreenOnHint": "مطالعے اور مصحف میں اسکرین مدھم نہیں ہوگی۔",
+    "translationAlign": "ترجمے کی ترتیب",
+    "arabicAlign": "عربی کی ترتیب",
+    "alignStart": "شروع میں",
+    "alignEnd": "دائیں",
+    "alignCenter": "درمیان",
+    "translationSize": "ترجمے کے متن کا سائز",
+    "arabicSize": "عربی متن کا سائز",
+    "previewFallback": "اللہ کے نام سے جو نہایت مہربان، بہت رحم والا ہے۔",
+    "reading": "مطالعہ",
+    "layoutVerses": "آیت بہ آیت",
+    "layoutFlow": "مسلسل",
+    "reciter": "قاری",
+    "previewReciter": "{{name}} پیش نظارہ",
+    "ornament": "آرائش",
+    "ornamentHatayi": "ہتائی",
+    "ornamentSade": "سادہ قلم",
+    "audioCredit": "آڈیو ریکارڈنگز: Quran.com، EveryAyah، Islamic Network",
     "fontLg": "بڑا",
     "fontMd": "درمیانہ",
     "fontSm": "چھوٹا",
@@ -3003,5 +3021,110 @@
     "reject": "مسترد کریں",
     "rejectConfirm": "{{name}} کی درخواست مسترد کریں؟",
     "noPending": "کوئی زیر التوا درخواست نہیں"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · پارہ {{juz}} · صفحہ {{page}}",
+    "mealLine": "{{surah}} · پارہ {{juz}} · آیت {{verse}}",
+    "continue": "جاری رکھیں",
+    "start": "شروع کریں",
+    "mealRead": "ترجمے کے ساتھ پڑھیں",
+    "surahs": "سورتیں",
+    "juzs": "پارے",
+    "quickGo": "فوری رسائی",
+    "hatim": "ختم",
+    "pages": "صفحات",
+    "favorites": "اکثر پڑھی جانے والی سورتیں",
+    "editFavorites": "فہرست میں ترمیم کریں",
+    "removeFavorite": "فہرست سے ہٹائیں",
+    "add": "شامل کریں",
+    "addTitle": "سورت شامل کریں",
+    "goTo": "{{name}} آیت {{verse}} پر جائیں"
+  },
+  "quranBrowse": {
+    "surah": "سورت",
+    "juz": "پارہ",
+    "page": "صفحہ",
+    "go": "فوری",
+    "surahMeta": "پارہ {{juz}} · ترتیب {{order}} · {{count}} آیات",
+    "surahMetaShort": "پارہ {{juz}} · {{count}} آیات",
+    "lastRead": "آخری مطالعہ · آیت {{verse}}",
+    "juzNumber": "{{n}}",
+    "pageSearch": "صفحہ نمبر",
+    "pageNone": "صفحہ نہیں ملا",
+    "pageTitle": "صفحہ {{n}}",
+    "pageMeta": "{{name}} · پارہ {{juz}} · آیات {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · پارہ {{juz}}",
+    "goHint": "سورت، صفحہ اور آیت چن کر سیدھا وہاں جائیں۔",
+    "prevVerse": "پچھلی آیت",
+    "nextVerse": "اگلی آیت",
+    "verseTitle": "آیت {{n}}",
+    "previewFailed": "آیت لوڈ نہیں ہو سکی۔",
+    "openMeal": "ترجمے میں کھولیں",
+    "openMushaf": "مصحف میں کھولیں",
+    "listen": "سنیں"
+  },
+  "quranDetail": {
+    "pickSurah": "سورت منتخب کریں",
+    "settings": "مطالعہ کی ترتیبات",
+    "translation": "ترجمہ",
+    "arabic": "عربی",
+    "listen": "سنیں",
+    "bookmark": "آیت پر نشان لگائیں",
+    "unbookmark": "نشان ہٹائیں",
+    "note": "نوٹ شامل کریں"
+  },
+  "quranBookmarks": {
+    "title": "نشانات",
+    "sort": "ترتیب",
+    "sortNewest": "نئے پہلے",
+    "sortMushaf": "مصحف کی ترتیب",
+    "empty": "ابھی کوئی آیت نشان زدہ نہیں",
+    "emptyHint": "پڑھتے ہوئے آیت کارڈ پر نشان کے آئیکن کو دبائیں۔",
+    "rowTitle": "{{name}} · آیت {{verse}}",
+    "mushafMark": "مصحف کا نشان · صفحہ {{page}}، سطر {{line}}",
+    "remove": "نشان ہٹائیں",
+    "removeMessage": "{{name}} آیت {{verse}} نشانات سے ہٹائیں؟"
+  },
+  "quranNotes": {
+    "title": "نوٹس",
+    "empty": "ابھی کوئی نوٹ نہیں",
+    "emptyHint": "آیت کارڈ پر نوٹ کے آئیکن کو دبا کر نوٹ شامل کریں۔",
+    "editorTitle": "{{name}} آیت {{verse}}",
+    "placeholder": "اپنا نوٹ لکھیں",
+    "delete": "نوٹ حذف کریں",
+    "deleteMessage": "یہ نوٹ حذف کریں؟"
+  },
+  "liveTest": {
+    "title": "لائیو ایکٹیویٹی ٹیسٹ",
+    "sub": "ڈائنامک آئی لینڈ اور لاک اسکرین ڈیزائن آزمائیں",
+    "start": "شروع کریں",
+    "endAll": "سب ختم کریں",
+    "endedAll": "تمام سرگرمیاں ختم ہو گئیں۔",
+    "minimalNote": "دو سرگرمیاں ایک ساتھ کھلی ہوں تو آئی لینڈ چھوٹے منظر میں چلا جاتا ہے؛ آزمانے کے لیے کئی ایک ساتھ شروع کریں۔",
+    "prayNote": "نماز کے وقت والے کارڈ کا “پڑھ لی” بٹن اصل نماز درج کرتا ہے۔",
+    "disabled": "لائیو ایکٹیویٹیز بند ہیں۔ ترتیبات میں Salah کے لیے آن کریں۔",
+    "failed": "سرگرمی شروع نہیں ہو سکی: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "نماز کا کاؤنٹ ڈاؤن",
+        "desc": "پروگریس بار کے ساتھ نماز کا وقت ختم ہونے تک کاؤنٹ ڈاؤن۔"
+      },
+      "iftar": {
+        "title": "رمضان: افطار کاؤنٹ ڈاؤن",
+        "desc": "افطار سے تقریباً 45 منٹ پہلے؛ دن بھر بھرتی بار۔"
+      },
+      "sahur": {
+        "title": "رمضان: سحری",
+        "desc": "امساک سے تقریباً 30 منٹ پہلے؛ بھرتا ہوا رنگ۔"
+      },
+      "moment": {
+        "title": "نماز کا وقت: پڑھ لی / مؤخر",
+        "desc": "اذان کے وقت بٹن والا کارڈ۔"
+      },
+      "dhikr": {
+        "title": "ذکر کاؤنٹر",
+        "desc": "33 دانوں کا رنگ؛ گنیں بٹن ویجیٹ والا ہی کاؤنٹر بڑھاتا ہے۔"
+      }
+    }
   }
 }

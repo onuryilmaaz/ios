@@ -53,7 +53,7 @@ struct ProfileView: View {
     .task(id: TourStore.shared.replayNonce) {
       guard AuthStore.shared.isAuthenticated else { return }
       await TourStore.shared.startIfNeeded(.profile) {
-        TourStore.shared.anchors["profile.badges"] != nil && HomeNavigation.shared.path.last == .profile && !editing && !photoPickerShown
+        TourStore.shared.anchors["profile.badges"] != nil && HomeNavigation.shared.path.last == .profile && !editing && !photoPickerShown && !uploading
       }
     }
     .onChange(of: photoItem) { _, item in

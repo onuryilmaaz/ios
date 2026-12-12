@@ -72,14 +72,21 @@ struct QuranReadingTests {
     #expect(store.lastRead?.verseNumber == 12 && store.lastRead?.updatedAt == 1792000000000)
     #expect(store.mushafPage == 77 && store.mushafMark == .init(page: 77, line: 3))
     #expect(store.mushafTheme == .sepia && store.settings.fontSize == .xl && store.settings.tajweed)
-    #expect(store.settings.readingTheme == .night && store.settings.layoutMode == .mushaf)
+    #expect(store.settings.readingTheme == .light && store.settings.layoutMode == .mushaf)
+  }
+  @Test func legacyDarkThemesFallBackToLight() {
+    let entries = ["QURAN_MUSHAF_THEME": "night", "QURAN_SETTINGS_V2": #"{"readingTheme":"system"}"#]
+    let store = QuranReadingStore(get: { entries[$0] }, write: { _, _ in })
+    #expect(store.mushafTheme == .light && store.settings.readingTheme == .light)
+    let auto = QuranReadingStore(get: { $0 == "QURAN_MUSHAF_THEME" ? "auto" : nil }, write: { _, _ in })
+    #expect(auto.mushafTheme == .light)
   }
   @Test func corruptFieldsFallBackIndependently() {
     let entries = ["QURAN_MUSHAF_PAGE": "9999", "QURAN_MUSHAF_MARK": #"{"page":1,"line":99}"#,
       "QURAN_MUSHAF_THEME": "unknown", "QURAN_SETTINGS_V2": #"{"fontSize":"bad","tajweed":true}"#]
     let store = QuranReadingStore(get: { entries[$0] }, write: { _, _ in })
-    #expect(store.mushafPage == nil && store.mushafMark == nil && store.mushafTheme == .auto)
-    #expect(store.settings.fontSize == .md && store.settings.readingTheme == .system && store.settings.tajweed)
+    #expect(store.mushafPage == nil && store.mushafMark == nil && store.mushafTheme == .light)
+    #expect(store.settings.fontSize == .md && store.settings.readingTheme == .light && store.settings.tajweed)
   }
   @Test func writesCompatibleJSONAndTogglesSingleMark() throws {
     var saved: [String: String] = [:]
@@ -116,8 +123,8 @@ struct QuranSearchAndAudioTests {
     #expect(QuranSearch.verses([v], query: "30").isEmpty)
   }
   @Test func audioUsesGlobalVerseIdAndCompletionRules() {
-    #expect(QuranAudioSequence.url(globalVerseID: 8, reciter: "ar.alafasy")?.absoluteString.hasSuffix("/ar.alafasy/8.mp3") == true)
-    #expect(QuranAudioSequence.url(globalVerseID: 0, reciter: "ar.alafasy") == nil)
+    #expect(QuranAudioSequence.url(surah: 1, verse: 8, globalVerseID: 8, reciter: "ar.alafasy")?.absoluteString.hasSuffix("/ar.alafasy/8.mp3") == true)
+    #expect(QuranAudioSequence.url(surah: 1, verse: 1, globalVerseID: 0, reciter: "ar.alafasy") == nil)
     #expect(QuranAudioSequence.next(index: 0, count: 7, repeatMode: .off) == 1)
     #expect(QuranAudioSequence.next(index: 6, count: 7, repeatMode: .off) == nil)
     #expect(QuranAudioSequence.next(index: 6, count: 7, repeatMode: .surah) == 0)
@@ -182,5 +189,37 @@ struct QuranServerEndpointTests {
     QuranEndpoints.dropLegacyKeys()
     #expect(LocalStore.string("@salah_meaning_de_2") == "y")
     LocalStore.remove("@salah_meaning_de_2", QuranEndpoints.surahCacheKey(2, lang: "tr"))
+  }
+
+  @Test func reciterURLsFor2_255() {
+    let expected: [String: String] = [
+      "ea.ajamy": "https://everyayah.com/data/ahmed_ibn_ali_al_ajamy_128kbps/002255.mp3",
+      "qf.shuraym": "https://verses.quran.com/Shuraym/mp3/002255.mp3",
+      "qf.shatri": "https://verses.quran.com/Shatri/mp3/002255.mp3",
+      "qf.basit.mujawwad": "https://verses.quran.com/AbdulBaset/Mujawwad/mp3/002255.mp3",
+      "qf.basit.murattal": "https://verses.quran.com/AbdulBaset/Murattal/mp3/002255.mp3",
+      "qf.rifai": "https://verses.quran.com/Rifai/mp3/002255.mp3",
+      "ea.husary": "https://everyayah.com/data/Husary_128kbps/002255.mp3",
+      "ar.alafasy": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/262.mp3",
+      "ar.abdullahbasfar": "https://cdn.islamic.network/quran/audio/128/ar.abdullahbasfar/262.mp3",
+    ]
+    #expect(QuranReciters.all.map(\.id) == ["ea.ajamy", "qf.shuraym", "qf.shatri", "qf.basit.mujawwad", "qf.basit.murattal", "qf.rifai", "ea.husary", "ar.alafasy", "ar.abdullahbasfar"])
+    for (id, url) in expected {
+      #expect(QuranAudioSequence.url(surah: 2, verse: 255, globalVerseID: 262, reciter: id)?.absoluteString == url, "\(id)")
+    }
+  }
+  @Test func unknownStoredReciterFallsBackToDefault() {
+    let store = QuranReadingStore(get: { $0 == "QURAN_RECITER" ? "ar.minshawi" : nil }, write: { _, _ in })
+    #expect(store.reciter == "ar.alafasy")
+    #expect(QuranAudioSequence.url(surah: 1, verse: 1, globalVerseID: 1, reciter: "ar.minshawi") == nil)
+  }
+  @Test func ornamentDecodesUnknownAsHatayi() throws {
+    #expect(try JSONDecoder().decode(MushafOrnament.self, from: Data(#""sadeKalem""#.utf8)) == .sadeKalem)
+    #expect(try JSONDecoder().decode(MushafOrnament.self, from: Data(#""yildiz""#.utf8)) == .hatayi)
+    #expect(MushafOrnament(stored: nil) == .hatayi)
+    let store = QuranReadingStore(get: { $0 == "QURAN_MUSHAF_ORNAMENT" ? "sadeKalem" : nil }, write: { _, _ in })
+    #expect(store.mushafOrnament == .sadeKalem)
+    let old = QuranReadingStore(get: { $0 == "QURAN_MUSHAF_ORNAMENT" ? "eski" : nil }, write: { _, _ in })
+    #expect(old.mushafOrnament == .hatayi)
   }
 }

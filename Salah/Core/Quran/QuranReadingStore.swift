@@ -4,20 +4,47 @@ enum QuranFontSize: String, Codable, CaseIterable { case sm, md, lg, xl
   var scale: Double { switch self { case .sm: 0.85; case .md: 1; case .lg: 1.18; case .xl: 1.38 } }
   var labelKey: String { "quranSettings.font\(rawValue.capitalized)" }
 }
-enum QuranReadingTheme: String, Codable, CaseIterable { case system, sepia, night
-  var labelKey: String { "mushaf.themes.\(self == .system ? "auto" : rawValue)" }
+/// Kur'an okuma hep açık kağıt görünümünde: Açık ya da Sepya. Eski `system`/`night` kayıtları açığa düşer.
+enum QuranReadingTheme: String, Codable, CaseIterable { case light, sepia
+  var labelKey: String { "mushaf.themes.\(rawValue)" }
+  init(from decoder: Decoder) throws {
+    self = (try? decoder.singleValueContainer().decode(String.self)) == "sepia" ? .sepia : .light
+  }
 }
 enum QuranLayout: String, Codable { case verses, mushaf }
-enum MushafTheme: String, Codable, CaseIterable { case auto, light, sepia, night }
+/// Eski `auto`/`night` kayıtları açığa düşer (`QuranReadingStore` okurken).
+enum MushafTheme: String, Codable, CaseIterable { case light, sepia }
 /// Mushaf yazısı: bilgisayar yazısı (KFGQPC, ek indirme yok), Medine mushafı hattı (QCF V2, sayfa başına yazı tipi)
 /// ya da aynı hattın renkli tecvidli sürümü (QCF V4 COLRv1).
 nonisolated enum MushafScript: String, Codable, CaseIterable { case text, madani, tajweed
   var labelKey: String { "mushaf.script.\(rawValue)" }
 }
 
+/// Mushaf süslemesi: Hatayi (rumi köşebent, palmet) ya da Sade kalem (kıl çizgi, köşe gülü). Bilinmeyen/eski değer hatayi.
+nonisolated enum MushafOrnament: String, Codable, CaseIterable {
+  case hatayi, sadeKalem
+  var labelKey: String { self == .hatayi ? "quranSettings.ornamentHatayi" : "quranSettings.ornamentSade" }
+  init(stored: String?) { self = stored.flatMap(Self.init(rawValue:)) ?? .hatayi }
+  init(from decoder: Decoder) throws {
+    self.init(stored: try? decoder.singleValueContainer().decode(String.self))
+  }
+}
+
+enum QuranTextAlign: String, Codable { case start, center }
+enum QuranArabicAlign: String, Codable { case end, center }
+
 struct QuranReadingSettings: Codable, Equatable {
+  static let scaleRange: ClosedRange<Double> = 0.8...1.6
+  /// Eski dört kademeli boyut: yalnız eski kayıtları okumak için; yerine iki ölçek geçti.
   var fontSize: QuranFontSize = .md
-  var readingTheme: QuranReadingTheme = .system
+  var translationScale = 1.0
+  var arabicScale = 1.0
+  var translationAlign: QuranTextAlign = .start
+  var arabicAlign: QuranArabicAlign = .end
+  var showTranslation = true
+  var showArabic = true
+  var keepScreenOn = false
+  var readingTheme: QuranReadingTheme = .light
   var layoutMode: QuranLayout = .verses
   var tajweed = false
   /// Sure okuma ekranında her kelimenin altında anlamı.
@@ -27,11 +54,21 @@ struct QuranReadingSettings: Codable, Equatable {
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     fontSize = (try? c.decode(QuranFontSize.self, forKey: .fontSize)) ?? .md
-    readingTheme = (try? c.decode(QuranReadingTheme.self, forKey: .readingTheme)) ?? .system
+    let legacy = fontSize.scale
+    translationScale = Self.clamp((try? c.decode(Double.self, forKey: .translationScale)) ?? legacy)
+    arabicScale = Self.clamp((try? c.decode(Double.self, forKey: .arabicScale)) ?? legacy)
+    translationAlign = (try? c.decode(QuranTextAlign.self, forKey: .translationAlign)) ?? .start
+    arabicAlign = (try? c.decode(QuranArabicAlign.self, forKey: .arabicAlign)) ?? .end
+    showTranslation = (try? c.decode(Bool.self, forKey: .showTranslation)) ?? true
+    showArabic = (try? c.decode(Bool.self, forKey: .showArabic)) ?? true
+    if !showTranslation && !showArabic { showTranslation = true }
+    keepScreenOn = (try? c.decode(Bool.self, forKey: .keepScreenOn)) ?? false
+    readingTheme = (try? c.decode(QuranReadingTheme.self, forKey: .readingTheme)) ?? .light
     layoutMode = (try? c.decode(QuranLayout.self, forKey: .layoutMode)) ?? .verses
     tajweed = (try? c.decode(Bool.self, forKey: .tajweed)) ?? false
     wordByWord = (try? c.decode(Bool.self, forKey: .wordByWord)) ?? false
   }
+  static func clamp(_ value: Double) -> Double { min(scaleRange.upperBound, max(scaleRange.lowerBound, value)) }
 }
 
 @Observable
@@ -48,13 +85,18 @@ final class QuranReadingStore {
   private(set) var lastRead: LastRead?
   private(set) var mushafPage: Int?
   private(set) var mushafMark: Mark?
-  private(set) var mushafTheme: MushafTheme = .auto
+  private(set) var mushafTheme: MushafTheme = .light
   private(set) var mushafScript: MushafScript = .text
+  private(set) var mushafOrnament: MushafOrnament = .hatayi
   /// Mushafta kelimeye dokununca anlam kartı.
   private(set) var mushafWords = true
   /// Mushafta okunan sayfalar Kur'an kaydına (hatim ilerlemesine) kendiliğinden eklensin.
   private(set) var mushafAutoLog = true
   private(set) var settings: QuranReadingSettings = .init()
+  /// Seçili okuyan (`QURAN_RECITER`).
+  private(set) var reciter = QuranReciters.defaultID
+  /// "Sık okunan sureler" (`QURAN_FAVORITE_SURAHS`); anahtar hiç yoksa varsayılan üçlü.
+  private(set) var favoriteSurahs: [Int] = QuranReadingStore.defaultFavorites
   @ObservationIgnored private let write: (String, String?) -> Void
 
   init(get: (String) -> String? = { LocalStore.string($0) },
@@ -70,11 +112,29 @@ final class QuranReadingStore {
     mushafPage = get("QURAN_MUSHAF_PAGE").flatMap(Int.init).flatMap { (1...604).contains($0) ? $0 : nil }
     mushafMark = decode(Mark.self, "QURAN_MUSHAF_MARK")
     if let mark = mushafMark, !(1...604).contains(mark.page) || !(0..<15).contains(mark.line) { mushafMark = nil }
-    mushafTheme = get("QURAN_MUSHAF_THEME").flatMap(MushafTheme.init(rawValue:)) ?? .auto
+    mushafTheme = get("QURAN_MUSHAF_THEME") == "sepia" ? .sepia : .light
     mushafScript = get("QURAN_MUSHAF_SCRIPT").flatMap(MushafScript.init(rawValue:)) ?? .text
+    mushafOrnament = MushafOrnament(stored: get("QURAN_MUSHAF_ORNAMENT"))
     mushafWords = get("QURAN_MUSHAF_WORDS") != "0"
     mushafAutoLog = get("QURAN_MUSHAF_AUTOLOG") != "0"
     settings = decode(QuranReadingSettings.self, "QURAN_SETTINGS_V2") ?? .init()
+    reciter = get("QURAN_RECITER").flatMap { QuranReciters.isAllowed($0) ? $0 : nil } ?? QuranReciters.defaultID
+    if let list = decode([Int].self, "QURAN_FAVORITE_SURAHS") {
+      var seen = Set<Int>()
+      favoriteSurahs = list.filter { (1...114).contains($0) && seen.insert($0).inserted }.prefix(Self.favoriteLimit).map { $0 }
+    }
+  }
+
+  static let defaultFavorites = [36, 56, 67]
+  static let favoriteLimit = 6
+  func setReciter(_ id: String) {
+    guard QuranReciters.isAllowed(id) else { return }
+    reciter = id
+    write("QURAN_RECITER", id)
+  }
+  func setFavorites(_ list: [Int]) {
+    favoriteSurahs = Array(list.prefix(Self.favoriteLimit))
+    save(favoriteSurahs, key: "QURAN_FAVORITE_SURAHS")
   }
 
   func setLastRead(surahId: Int, name: String, verse: Int, now: Date = Date()) {
@@ -95,6 +155,7 @@ final class QuranReadingStore {
   }
   func setTheme(_ theme: MushafTheme) { mushafTheme = theme; write("QURAN_MUSHAF_THEME", theme.rawValue) }
   func setScript(_ script: MushafScript) { mushafScript = script; write("QURAN_MUSHAF_SCRIPT", script.rawValue) }
+  func setOrnament(_ ornament: MushafOrnament) { mushafOrnament = ornament; write("QURAN_MUSHAF_ORNAMENT", ornament.rawValue) }
   func setMushafWords(_ on: Bool) { mushafWords = on; write("QURAN_MUSHAF_WORDS", on ? "1" : "0") }
   func setMushafAutoLog(_ on: Bool) { mushafAutoLog = on; write("QURAN_MUSHAF_AUTOLOG", on ? "1" : "0") }
   func updateSettings(_ change: (inout QuranReadingSettings) -> Void) {
@@ -133,8 +194,8 @@ enum QuranAudioSequence {
     if index + 1 < count { return index + 1 }
     return repeatMode == .surah ? 0 : nil
   }
-  static func url(globalVerseID: Int, reciter: String) -> URL? {
-    guard (1...6236).contains(globalVerseID), ["ar.alafasy", "ar.abdullahbasfar"].contains(reciter) else { return nil }
-    return URL(string: "https://cdn.islamic.network/quran/audio/128/\(reciter)/\(globalVerseID).mp3")
+  static func url(surah: Int, verse: Int, globalVerseID: Int, reciter: String) -> URL? {
+    guard (1...6236).contains(globalVerseID), (1...114).contains(surah), verse >= 1, let info = QuranReciters.reciter(reciter) else { return nil }
+    return info.url(surah: surah, verse: verse, globalVerseID: globalVerseID)
   }
 }

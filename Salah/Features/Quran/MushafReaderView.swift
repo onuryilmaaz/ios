@@ -15,7 +15,9 @@ enum ReadingOrientation {
 }
 
 struct MushafReaderView: View {
-  @Environment(\.tokens) private var tokens
+  @Environment(\.tokens) private var appTokens
+  /// Mushaf telefon koyu moddayken de açık kağıt görünümünde kalır.
+  private var tokens: Tokens { Tokens(isDark: false) }
   @Environment(\.dismiss) private var dismiss
   @Environment(\.scenePhase) private var scenePhase
   let initialPage: Int
@@ -62,9 +64,13 @@ struct MushafReaderView: View {
       Task { _ = try? await MushafFonts.font(script, page: n, dark: dark) }
     }
   }
-  private var palette: MushafPalette { .init(theme: QuranReadingStore.shared.mushafTheme, appIsDark: tokens.isDark) }
+  private var palette: MushafPalette { .init(theme: QuranReadingStore.shared.mushafTheme) }
 
   var body: some View {
+    reader.environment(\.tokens, tokens).environment(\.colorScheme, .light)
+  }
+
+  private var reader: some View {
     GeometryReader { geometry in
       ZStack(alignment: .top) {
         palette.canvas.ignoresSafeArea()
@@ -121,7 +127,7 @@ struct MushafReaderView: View {
         }
       }
       // Tur bu tam ekran pencerenin içinde çizilir (RootView'un katmanı bunun altında kalır).
-      .overlay { TourOverlay() }
+      .overlay { if TourStore.shared.tour?.inline == true { TourOverlay() } }
       .statusBarHidden(!chrome)
       .statusBar(palette.isDark ? .light : .dark)
     }
@@ -146,6 +152,7 @@ struct MushafReaderView: View {
       book = value.book
       logView()
     }
+    .quranKeepsScreenOn()
     .onAppear {
       guard !initialized else { return }
       initialized = true
@@ -207,7 +214,7 @@ struct MushafReaderView: View {
       let listening = MushafListening.shared
       if listening.active, listening.page != value { Task { await listening.start(page: value, surahs: surahs) } }
     }
-    .sheet(isPresented: $themes) { themePicker.presentationDetents([.height(470)]).presentationDragIndicator(.visible) }
+    .sheet(isPresented: $themes) { themePicker.presentationDetents([.height(560)]).presentationDragIndicator(.visible) }
     .sheet(item: $word) { selected in
       MushafWordCard(selection: selected, script: QuranReadingStore.shared.mushafScript) {
         word = nil
@@ -261,10 +268,9 @@ struct MushafReaderView: View {
           Button { Haptics.impact(.light); QuranReadingStore.shared.setTheme(theme) } label: {
             VStack(spacing: 7) {
               Group {
-                if theme == .auto { Ionicon("phone-portrait-outline", size: 18, color: Forest.s500) }
-                else { Text("بِسۡمِ").font(.custom(QuranFont.name, size: 18)).foregroundStyle(MushafPalette(theme: theme, appIsDark: false).ink) }
+                Text("بِسۡمِ").font(.custom(QuranFont.name, size: 18)).foregroundStyle(MushafPalette(theme: theme).ink)
               }.frame(maxWidth: .infinity).frame(height: 49)
-                .background(MushafPalette(theme: theme, appIsDark: false).canvas, in: .rect(cornerRadius: 14))
+                .background(MushafPalette(theme: theme).canvas, in: .rect(cornerRadius: 14))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? tokens.accent : tokens.line, lineWidth: 2))
               Text(t("mushaf.themes.\(theme.rawValue)")).font(.system(size: 13, weight: selected ? .semibold : .regular)).foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary)
             }
@@ -277,6 +283,19 @@ struct MushafReaderView: View {
           let selected = QuranReadingStore.shared.mushafScript == script
           Button { Haptics.impact(.light); QuranReadingStore.shared.setScript(script) } label: {
             Text(t(script.labelKey)).font(.system(size: 13, weight: selected ? .semibold : .regular))
+              .foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+              .frame(maxWidth: .infinity).frame(height: 38.5)
+              .background(tokens.canvas, in: .capsule)
+              .overlay(Capsule().stroke(selected ? tokens.accent : tokens.line, lineWidth: selected ? 2 : 1))
+          }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
+        }
+      }
+      Text(t("quranSettings.ornament")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      HStack(spacing: 7) {
+        ForEach(MushafOrnament.allCases, id: \.self) { ornament in
+          let selected = QuranReadingStore.shared.mushafOrnament == ornament
+          Button { Haptics.impact(.light); QuranReadingStore.shared.setOrnament(ornament) } label: {
+            Text(t(ornament.labelKey)).font(.system(size: 13, weight: selected ? .semibold : .regular))
               .foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
               .frame(maxWidth: .infinity).frame(height: 38.5)
               .background(tokens.canvas, in: .capsule)
@@ -427,18 +446,21 @@ private struct MushafPageView: View {
   private var script: MushafScript { QuranReadingStore.shared.mushafScript }
 
   /// Basılı sayfa düzeni: dış boşluk, kenar işareti sütunu, tezhip bandı ve banttan metne boşluk.
-  private static let margin: CGFloat = 12, band: CGFloat = 10, gap: CGFloat = 5
+  private static let margin: CGFloat = 12
+  private var ornament: MushafOrnament { QuranReadingStore.shared.mushafOrnament }
+  private var band: CGFloat { ornament.frameBand }
+  private var gap: CGFloat { ornament.frameGap }
   private var outer: CGFloat { 8 + max(insets.leading, insets.trailing) }
   /// Metin bloğunun genişliği.
-  private var textWidth: CGFloat { size.width - 2 * (outer + Self.margin + Self.band + Self.gap) }
+  private var textWidth: CGFloat { size.width - 2 * (outer + Self.margin + band + gap) }
 
   var body: some View {
     let landscape = size.width > size.height
     let contentW = textWidth
-    let available = max(240, size.height - insets.top - insets.bottom - 72 - 2 * (Self.band + Self.gap))
+    let available = max(240, size.height - insets.top - insets.bottom - 72 - 2 * (band + gap))
     let font = landscape ? contentW / 18.6 : min(contentW / 18.6, available / 30)
     let lineH = landscape ? font * 2 : available / 15
-    let bodyHeight = max(size.height, insets.top + insets.bottom + 72 + 2 * (Self.band + Self.gap) + lineH * 15)
+    let bodyHeight = max(size.height, insets.top + insets.bottom + 72 + 2 * (band + gap) + lineH * 15)
     ZoomingQuranPage(width: size.width, height: bodyHeight, background: UIColor(palette.canvas)) {
       VStack(spacing: 0) {
         HStack {
@@ -450,8 +472,8 @@ private struct MushafPageView: View {
         HStack(spacing: 0) {
           marginColumn(lineH: lineH, side: .left)
           textBlock(font: font, lineH: lineH)
-            .padding(Self.band + Self.gap)
-            .background(MushafFrame(palette: palette, band: Self.band))
+            .padding(band + gap)
+            .background(MushafFrame(palette: palette, band: band, ornament: ornament))
           marginColumn(lineH: lineH, side: .right)
         }
         .environment(\.layoutDirection, .leftToRight)
@@ -524,7 +546,7 @@ private struct MushafPageView: View {
       }
     }
     .frame(width: Self.margin)
-    .padding(.vertical, Self.band + Self.gap)
+    .padding(.vertical, band + gap)
   }
 
   private func lineView(_ line: MushafLine, index: Int, pageData: MushafPage, font: Double) -> some View {

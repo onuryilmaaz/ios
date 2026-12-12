@@ -96,23 +96,21 @@ struct Tour: Sendable {
   ])
 
   static let quran = Tour(id: "quran", steps: [
-    downloadsStep,
     .init(anchor: "quran.search", icon: "search-outline"),
     .init(anchor: "quran.mushaf", icon: "book-outline"),
-    hifzStep,
-    .init(anchor: "quran.continue", icon: "bookmark-outline", scroll: true),
+    .init(anchor: "quran.continue", icon: "bookmark-outline"),
     .init(anchor: "quran.list", icon: "list-outline"),
+    hifzStep,
   ], covers: ["quranNew"])
 
-  private static let hifzStep = Step(anchor: "quran.hifz", icon: "school-outline")
-  private static let downloadsStep = Step(anchor: "quran.downloads", icon: "cloud-download-outline")
+  private static let hifzStep = Step(anchor: "quran.hifz", icon: "school-outline", scroll: true)
 
-  /// Kur'an turunu önceki sürümde görmüş kullanıcıya: ezber ve indirme.
-  static let quranNew = Tour(id: "quranNew", steps: [downloadsStep, hifzStep])
+  /// Kur'an turunu önceki sürümde görmüş kullanıcıya: ezber (indirmeler okuma ayarlarına taşındı).
+  static let quranNew = Tour(id: "quranNew", steps: [hifzStep])
 
   static let tracker = Tour(id: "tracker", steps: [
     .init(anchor: "tracker.hero", icon: "today-outline"),
-    .init(anchor: "tracker.activities", icon: "add-circle-outline"),
+    .init(anchor: "tracker.activities", icon: "add-circle-outline", scroll: true),
     yearStep,
     .init(anchor: "tracker.insights", icon: "stats-chart-outline", scroll: true),
     heatmapStep, hatimStep,
@@ -269,6 +267,7 @@ final class TourStore {
 
   /// Tur daha önce görülmediyse ekran yerleşince başlatır. Başka bir pencere (giriş, uyarı)
   /// açıksa ya da kullanıcı ekrandan ayrıldıysa bu sefer açılmaz, bir sonraki gelişte denenir.
+  /// Tam ekran yüzey (açılış animasyonu, bakım, yıl özeti...) açıkken beklenir; kapanınca ekran kararlı olana kadar kısa süre sonra başlar.
   func startIfNeeded(_ tour: Tour, when ready: @escaping () -> Bool) async {
     #if DEBUG
     let forced = UserDefaults.standard.bool(forKey: "SalahDebugTour")
@@ -279,22 +278,39 @@ final class TourStore {
     // Öğeler yerleşsin, açılış geçişleri bitsin; veriyle gelen öğeler (konum) için en fazla ~15 sn beklenir.
     try? await Task.sleep(for: .milliseconds(900))
     var attempts = 0
-    while !(ready() && AlertCenter.shared.current == nil && Self.canPresent(tour)) {
-      attempts += 1
-      guard attempts < 60, !Task.isCancelled else { return }
-      try? await Task.sleep(for: .milliseconds(250))
+    var blockedTicks = 0
+    var sawBlocker = false
+    func allowed() -> Bool { ready() && AlertCenter.shared.current == nil && Self.canPresent(tour) }
+    while true {
+      // Engelleyici yüzey varken bekleme süresi sayılmaz (en çok ~2 dk).
+      while !allowed() {
+        if Self.isBlockedGlobally(blockers: blockers) {
+          sawBlocker = true
+          blockedTicks += 1
+          guard blockedTicks < 480 else { return }
+        } else {
+          attempts += 1
+          guard attempts < 60 else { return }
+        }
+        guard !Task.isCancelled else { return }
+        try? await Task.sleep(for: .milliseconds(250))
+      }
+      // Yüzey yeni kapandıysa ekran (geçiş, yerleşim) kararlı olana kadar biraz daha beklenir.
+      if sawBlocker { try? await Task.sleep(for: .milliseconds(600)); sawBlocker = false }
+      // Çapalar kararlı olana kadar (250 ms aralıkla 2 ardışık aynı ölçüm, en çok 3 sn) beklenir.
+      var last = tour.steps.map { anchors[$0.anchor]?.integral }
+      var stable = 0
+      for _ in 0..<12 where stable < 2 {
+        try? await Task.sleep(for: .milliseconds(250))
+        let now = tour.steps.map { anchors[$0.anchor]?.integral }
+        stable = now == last ? stable + 1 : 0
+        last = now
+      }
+      guard !Task.isCancelled else { return }
+      // Bekleme sırasında "Tümünü atla" basılmış ya da başka bir pencere / yüzey açılmış olabilir: yeniden denetle.
+      guard self.tour == nil, !isDone(tour.id) else { return }
+      if allowed() { break }
     }
-    // Çapa kümesi kararlı olana kadar (250 ms aralıkla 2 ardışık aynı ölçüm, en çok 3 sn) beklenir.
-    var lastKeys = Set(anchors.keys)
-    var stable = 0
-    for _ in 0..<12 where stable < 2 {
-      try? await Task.sleep(for: .milliseconds(250))
-      let keys = Set(anchors.keys)
-      stable = keys == lastKeys ? stable + 1 : 0
-      lastKeys = keys
-    }
-    // Bekleme sırasında "Tümünü atla" basılmış olabilir.
-    guard !Task.isCancelled, self.tour == nil, ready(), !isDone(tour.id) else { return }
     start(tour)
     #if DEBUG
     // -SalahDebugTourStep N: doğrulama için N. adımdan (0'dan) açar.
@@ -305,12 +321,57 @@ final class TourStore {
     #endif
   }
 
+  // MARK: Tur engelleyen yüzeyler
+
+  /// Turun üstüne ya da altına binmemesi gereken tam ekran yüzeyler ("splash", "yearStory", "iftar", "celebration"...).
+  /// Yüzey kendini `block`/`unblock` ile bildirir; tek kaynak burası.
+  private(set) var blockers: Set<String> = []
+
+  /// Yüzey göründü. Tur sürüyorsa done yazılmadan iptal edilir; yüzey kapanınca ekran bir sonraki denemede turu yeniden başlatır.
+  func block(_ id: String) {
+    blockers.insert(id)
+    cancel()
+  }
+
+  func unblock(_ id: String) { blockers.remove(id) }
+
+  /// Dışarıdan izlenen yüzeyler (bakım, zorunlu güncelleme, ezan katmanı, giriş akışı).
+  static var externalBlocked: Bool {
+    AppControlStore.shared.showsMaintenance || UpdateGate.shared.requiredStoreURL != nil
+      || AdhanPlayer.shared.activePrayer != nil || AuthFlow.shared.isPresented
+  }
+
+  /// Saf mantık: kayıtlı yüzey ya da dış engel var mı.
+  static func isBlockedGlobally(blockers: Set<String>, external: Bool = TourStore.externalBlocked) -> Bool {
+    !blockers.isEmpty || external
+  }
+
+  /// Herhangi bir engelleyici yüzey var mı (`ignoring`: çağıranın kendi kaydı sayılmaz).
+  func isBlocked(ignoring: Set<String> = []) -> Bool {
+    Self.isBlockedGlobally(blockers: blockers.subtracting(ignoring))
+  }
+
+  /// Turu görüldü yazmadan kapatır (ekran değişti, engelleyici yüzey açıldı); ekran sonraki gelişte yeniden dener.
+  func cancel() {
+    guard tour != nil else { return }
+    tour = nil
+    steps = []
+    index = 0
+  }
+
   /// Tur katmanı RootView'un tam ekran penceresi: üstte başka bir pencere (sheet, tam ekran, kapanmakta olan tur)
   /// açıkken sunulamaz ve tur "aktif ama görünmez" kalırdı. Mushaf gibi kendi penceresinde çizilen turlar için gerekmez.
   static func canPresent(_ tour: Tour) -> Bool {
-    if tour.inline { return true }
-    guard let root = keyWindow()?.rootViewController else { return true }
-    return root.presentedViewController == nil
+    let state = UIApplication.shared.applicationState
+    return canPresent(
+      inline: tour.inline, blockers: shared.blockers, external: externalBlocked, appActive: state == .active,
+      modalOpen: keyWindow()?.rootViewController?.presentedViewController != nil)
+  }
+
+  /// Saf mantık (birim testi için): engelleyici yüzey, sistem izin penceresi (uygulama aktif değil) ya da üstte sunulu pencere yoksa true.
+  static func canPresent(inline: Bool, blockers: Set<String>, external: Bool, appActive: Bool, modalOpen: Bool) -> Bool {
+    if isBlockedGlobally(blockers: blockers, external: external) || !appActive { return false }
+    return inline || !modalOpen
   }
 
   /// Başlarken görünür adımlar: çapası olmayanlar ve (kaydırılmayan adımda) ekrana sığmayanlar elenir;
@@ -337,7 +398,7 @@ final class TourStore {
   }
 
   func start(_ tour: Tour) {
-    if let tabBar = Self.tabBarFrame() { anchors[Tour.tabBarAnchor] = tabBar }
+    anchors[Tour.tabBarAnchor] = Self.tabBarFrame()
     steps = Self.visibleSteps(tour.steps, anchors: anchors, screen: Self.windowBounds())
     guard !steps.isEmpty else { return }
     index = 0

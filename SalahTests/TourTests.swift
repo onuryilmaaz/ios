@@ -41,6 +41,30 @@ import Testing
     for id in Tour.allIds { #expect(LocalStore.string(TourStore.doneKey(id)) != "true", "\(id) silinmedi") }
   }
 
+  /// Engelleyici yüzey (açılış animasyonu, bakım, yıl özeti...) varken tur sunulamaz; kalkınca sunulur.
+  @Test func blockerPreventsPresentation() {
+    #expect(TourStore.canPresent(inline: false, blockers: [], external: false, appActive: true, modalOpen: false))
+    #expect(!TourStore.canPresent(inline: false, blockers: ["splash"], external: false, appActive: true, modalOpen: false))
+    #expect(!TourStore.canPresent(inline: true, blockers: ["yearStory"], external: false, appActive: true, modalOpen: false))
+    #expect(!TourStore.canPresent(inline: false, blockers: [], external: true, appActive: true, modalOpen: false))
+    #expect(!TourStore.canPresent(inline: false, blockers: [], external: false, appActive: false, modalOpen: false))
+    #expect(!TourStore.canPresent(inline: false, blockers: [], external: false, appActive: true, modalOpen: true))
+    #expect(TourStore.canPresent(inline: true, blockers: [], external: false, appActive: true, modalOpen: true))
+  }
+
+  @Test func blockUnblockAndCancel() {
+    let store = TourStore.shared
+    store.block("splash")
+    #expect(store.blockers.contains("splash"))
+    #expect(store.isBlocked())
+    #expect(!store.isBlocked(ignoring: ["splash"]) || TourStore.externalBlocked)
+    store.unblock("splash")
+    #expect(!store.blockers.contains("splash"))
+    // Etkin tur yokken iptal zararsız; done yazılmaz.
+    store.cancel()
+    #expect(store.tour == nil)
+  }
+
   @Test func everyStepHasTextInTrEnAr() throws {
     let locales = try ["tr", "en", "ar"].map { try ($0, Self.locale($0)) }
     for tour in Tour.all {

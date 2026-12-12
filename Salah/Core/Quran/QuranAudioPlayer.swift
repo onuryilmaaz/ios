@@ -10,7 +10,7 @@ final class QuranAudioPlayer {
   private(set) var position: Double = 0
   private(set) var duration: Double = 0
   private(set) var failed = false
-  private(set) var reciter = "ar.alafasy"
+  private(set) var reciter = QuranReadingStore.shared.reciter
   private(set) var verses: [Verse] = []
   var repeatMode = QuranRepeatMode.off
   /// Dizi kendiliğinden bitince (durdurulunca değil) çağrılır; mushaf sonraki sayfaya geçer.
@@ -27,9 +27,10 @@ final class QuranAudioPlayer {
     onFinish = nil
   }
   func chooseReciter(_ id: String) {
-    guard ["ar.alafasy", "ar.abdullahbasfar"].contains(id), reciter != id else { return }
+    guard QuranReciters.isAllowed(id), reciter != id else { return }
     stop()
     reciter = id
+    QuranReadingStore.shared.setReciter(id)
   }
   func toggle() {
     switch state {
@@ -40,7 +41,7 @@ final class QuranAudioPlayer {
     }
   }
   func play(index: Int) {
-    guard verses.indices.contains(index), let remote = QuranAudioSequence.url(globalVerseID: verses[index].id, reciter: reciter) else { stop(); return }
+    guard verses.indices.contains(index), let remote = QuranAudioSequence.url(surah: verses[index].surah_id, verse: verses[index].verse_number, globalVerseID: verses[index].id, reciter: reciter) else { stop(); return }
     // İndirilmişse çevrimdışı çalar.
     let url = QuranDownloads.localFile(surah: verses[index].surah_id, globalVerseID: verses[index].id, reciter: reciter) ?? remote
     stop()

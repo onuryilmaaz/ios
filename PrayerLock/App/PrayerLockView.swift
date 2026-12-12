@@ -72,7 +72,7 @@ struct PrayerLockView: View {
     }
     .onAppear { store.foreground() }
     // İlk girişte: ne yapar ve nasıl açılır. Açılınca (ilk kez): uygulama seçimi, kip, süre, vakitler.
-    .task { await TourStore.shared.startIfNeeded(.prayerLock) { TourStore.shared.anchors["prayerLock.enable"] != nil } }
+    .task(id: TourStore.shared.replayNonce) { await TourStore.shared.startIfNeeded(.prayerLock) { TourStore.shared.anchors["prayerLock.enable"] != nil } }
     .task(id: store.settings.enabled && TourStore.shared.tour == nil) {
       guard store.settings.enabled, TourStore.shared.isDone(Tour.prayerLock.id) else { return }
       await TourStore.shared.startIfNeeded(.prayerLockSetup) { TourStore.shared.anchors["prayerLock.apps"] != nil && !picking }

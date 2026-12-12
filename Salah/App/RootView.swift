@@ -42,15 +42,18 @@ struct RootView: View {
         .environment(\.layoutDirection, Localizer.shared.layoutDirection)
         .environment(\.locale, Localizer.shared.locale)
     }
+    .modifier(TourGate(yearStoryShown: yearStory != nil))
     .task(id: YearStoryTrigger(active: scenePhase == .active, signedIn: AuthStore.shared.isAuthenticated)) {
       guard scenePhase == .active, yearStory == nil, let year = await YearSummaryStore.shared.pendingStory() else { return }
       // Başka bir pencere (tur, giriş, uyarı, ezber oturumu gibi tam ekranlar) kapanınca açılır; en fazla ~20 sn beklenir.
-      for _ in 0..<40 {
+      // Açılış animasyonu, bakım, güncelleme ve ezan katmanı da beklenir (TourStore.isBlocked).
+      @MainActor func free() -> Bool { TourStore.shared.tour == nil && !TourStore.shared.isBlocked(ignoring: ["yearStory"]) && AlertCenter.shared.current == nil }
+      for _ in 0..<80 {
         if Task.isCancelled { return }
-        if TourStore.shared.tour == nil, !AuthFlow.shared.isPresented, AlertCenter.shared.current == nil { break }
+        if free() { break }
         try? await Task.sleep(for: .milliseconds(500))
       }
-      guard !Task.isCancelled, TourStore.shared.tour == nil, !AuthFlow.shared.isPresented, AlertCenter.shared.current == nil else { return }
+      guard !Task.isCancelled, free() else { return }
       YearSummaryStore.shared.markStoryShown(year)
       yearStory = year
     }
@@ -102,10 +105,12 @@ struct RootView: View {
       open(url)
     }
     // Ana sayfaya dönüş: ayarlardan ilçe değiştiyse gerçek konumla karşılaştırılır (30 dk sınırı seçimle sıfırlanır).
+    .onChange(of: HomeNavigation.shared.path) { TourStore.shared.cancel() }
     .onChange(of: HomeNavigation.shared.path.isEmpty) { _, atRoot in
       if atRoot, tab == .home { Task { await LocationWatch.check() } }
     }
     .onChange(of: tab) { _, next in
+      TourStore.shared.cancel()
       if next == .home, HomeNavigation.shared.path.isEmpty { Task { await LocationWatch.check() } }
       if next == .learn { Task { await LearnSync.shared.sync(.open) } }
     }
@@ -114,10 +119,12 @@ struct RootView: View {
       if !on, tab == .learn { tab = .home }
     }
     .onChange(of: NotificationNavigation.shared.homeRequest) {
+      TourStore.shared.cancel()
       tab = .home
     }
     .onChange(of: AuthStore.shared.user) { OzelGunStore.shared.syncAccount() }
     .onChange(of: AuthStore.shared.isAuthenticated) { _, authed in
+      TourStore.shared.cancel()
       // Oturum kapanınca giriş isteyen sekmede kalınmaz.
       if !authed, tab.requiresAuthentication { tab = .home }
       if !authed { QuranAudioPlayer.shared.stop() }
@@ -161,6 +168,8 @@ struct RootView: View {
 
   private func open(_ url: URL) {
     guard let target = AppLinks.target(for: url) else { return }
+    // Derin bağlantı ekranı değiştirir: sürmekte olan tur çapasını kaybeder.
+    TourStore.shared.cancel()
     switch target {
     case .home(let route):
       tab = .home
@@ -612,4 +621,19 @@ enum DebugLaunch {
 private struct YearStoryTrigger: Equatable {
   let active: Bool
   let signedIn: Bool
+}
+
+/// Turu engelleyen yüzeyleri TourStore'a bildirir (yıl özeti) ve dış yüzeyler (bakım, güncelleme, ezan) açılınca sürmekte olan turu iptal eder.
+private struct TourGate: ViewModifier {
+  let yearStoryShown: Bool
+
+  func body(content: Content) -> some View {
+    content
+      .onChange(of: yearStoryShown, initial: true) { _, shown in
+        if shown { TourStore.shared.block("yearStory") } else { TourStore.shared.unblock("yearStory") }
+      }
+      .onChange(of: TourStore.externalBlocked) { _, blocked in
+        if blocked { TourStore.shared.cancel() }
+      }
+  }
 }

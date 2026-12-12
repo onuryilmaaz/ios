@@ -793,9 +793,7 @@
     "surahPickA11y": "{{name}}, Seite {{page}}",
     "theme": "Lesedesign",
     "themes": {
-      "auto": "Automatisch",
       "light": "Hell",
-      "night": "Nacht",
       "sepia": "Sepia"
     },
     "title": "Mushaf",
@@ -1086,10 +1084,30 @@
     "search": "Suren suchen",
     "surahA11y": "{{id}}. {{name}}, {{count}} Verse",
     "surahWithName": "Sure {{name}}",
-    "title": "Suren",
+    "title": "Koran",
     "verseCount": "{{count}} Verse"
   },
   "quranSettings": {
+    "title": "Einstellungen",
+    "keepScreenOn": "Bildschirm anlassen",
+    "keepScreenOnHint": "Der Bildschirm dunkelt beim Lesen und im Mushaf nicht ab.",
+    "translationAlign": "Ausrichtung der Übersetzung",
+    "arabicAlign": "Ausrichtung des Arabischen",
+    "alignStart": "Anfang",
+    "alignEnd": "Rechts",
+    "alignCenter": "Zentriert",
+    "translationSize": "Schriftgröße der Übersetzung",
+    "arabicSize": "Schriftgröße des Arabischen",
+    "previewFallback": "Im Namen Gottes, des Allerbarmers, des Barmherzigen.",
+    "reading": "Lesen",
+    "layoutVerses": "Vers für Vers",
+    "layoutFlow": "Fließtext",
+    "reciter": "Rezitator",
+    "previewReciter": "Vorschau {{name}}",
+    "ornament": "Verzierung",
+    "ornamentHatayi": "Hatayi",
+    "ornamentSade": "Schlichter Strich",
+    "audioCredit": "Audioaufnahmen: Quran.com, EveryAyah, Islamic Network",
     "fontLg": "Groß",
     "fontMd": "Mittel",
     "fontSm": "Klein",
@@ -3003,5 +3021,110 @@
     "reject": "Ablehnen",
     "rejectConfirm": "Anfrage von {{name}} ablehnen?",
     "noPending": "Keine ausstehenden Anfragen"
+  },
+  "quranHome": {
+    "mushafLine": "{{surah}} · Dschuz {{juz}} · Seite {{page}}",
+    "mealLine": "{{surah}} · Dschuz {{juz}} · Vers {{verse}}",
+    "continue": "Fortsetzen",
+    "start": "Beginnen",
+    "mealRead": "Mit Übersetzung lesen",
+    "surahs": "Suren",
+    "juzs": "Dschuz",
+    "quickGo": "Schnellzugriff",
+    "hatim": "Khatm",
+    "pages": "Seiten",
+    "favorites": "Häufig gelesene Suren",
+    "editFavorites": "Häufige Suren bearbeiten",
+    "removeFavorite": "Aus Liste entfernen",
+    "add": "Hinzufügen",
+    "addTitle": "Sure hinzufügen",
+    "goTo": "Zu {{name}}, Vers {{verse}}"
+  },
+  "quranBrowse": {
+    "surah": "Sure",
+    "juz": "Dschuz",
+    "page": "Seite",
+    "go": "Schnell",
+    "surahMeta": "Dschuz {{juz}} · Nr. {{order}} · {{count}} Verse",
+    "surahMetaShort": "Dschuz {{juz}} · {{count}} Verse",
+    "lastRead": "Zuletzt gelesen · Vers {{verse}}",
+    "juzNumber": "{{n}}.",
+    "pageSearch": "Seitenzahl",
+    "pageNone": "Keine Seite gefunden",
+    "pageTitle": "Seite {{n}}",
+    "pageMeta": "{{name}} · Dschuz {{juz}} · Verse {{from}}–{{to}}",
+    "pageMetaMulti": "{{from}} – {{to}} · Dschuz {{juz}}",
+    "goHint": "Wähle Sure, Seite und Vers und springe direkt dorthin.",
+    "prevVerse": "Vorheriger Vers",
+    "nextVerse": "Nächster Vers",
+    "verseTitle": "Vers {{n}}",
+    "previewFailed": "Vers konnte nicht geladen werden.",
+    "openMeal": "Mit Übersetzung",
+    "openMushaf": "Im Mushaf",
+    "listen": "Hören"
+  },
+  "quranDetail": {
+    "pickSurah": "Sure wählen",
+    "settings": "Leseeinstellungen",
+    "translation": "Übersetzung",
+    "arabic": "Arabisch",
+    "listen": "Hören",
+    "bookmark": "Vers markieren",
+    "unbookmark": "Markierung entfernen",
+    "note": "Notiz hinzufügen"
+  },
+  "quranBookmarks": {
+    "title": "Lesezeichen",
+    "sort": "Sortieren",
+    "sortNewest": "Neueste zuerst",
+    "sortMushaf": "Mushaf-Reihenfolge",
+    "empty": "Noch keine markierten Verse",
+    "emptyHint": "Tippe beim Lesen auf das Lesezeichen-Symbol der Verskarte.",
+    "rowTitle": "{{name}} · Vers {{verse}}",
+    "mushafMark": "Mushaf-Markierung · Seite {{page}}, Zeile {{line}}",
+    "remove": "Markierung entfernen",
+    "removeMessage": "{{name}}, Vers {{verse}} aus den Lesezeichen entfernen?"
+  },
+  "quranNotes": {
+    "title": "Notizen",
+    "empty": "Noch keine Notizen",
+    "emptyHint": "Tippe beim Lesen auf das Notiz-Symbol der Verskarte, um eine Notiz hinzuzufügen.",
+    "editorTitle": "{{name}}, Vers {{verse}}",
+    "placeholder": "Notiz schreiben",
+    "delete": "Notiz löschen",
+    "deleteMessage": "Diese Notiz löschen?"
+  },
+  "liveTest": {
+    "title": "Live-Aktivität testen",
+    "sub": "Dynamic Island und Sperrbildschirm ausprobieren",
+    "start": "Starten",
+    "endAll": "Alle beenden",
+    "endedAll": "Alle Aktivitäten beendet.",
+    "minimalNote": "Sind zwei Aktivitäten gleichzeitig offen, wechselt die Insel in die Minimalansicht; starte mehrere zusammen, um sie zu testen.",
+    "prayNote": "Die Schaltfläche „Gebetet“ auf der Gebetszeit-Karte trägt ein echtes Gebet ein.",
+    "disabled": "Live-Aktivitäten sind aus. Aktiviere sie in den Einstellungen für Salah.",
+    "failed": "Aktivität konnte nicht gestartet werden: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Gebetszeit-Countdown",
+        "desc": "Countdown bis zum Ende der Gebetszeit mit Fortschrittsbalken."
+      },
+      "iftar": {
+        "title": "Ramadan: Iftar-Zähler",
+        "desc": "Etwa 45 Minuten vor dem Iftar; ein Balken, der sich über den Tag füllt."
+      },
+      "sahur": {
+        "title": "Ramadan: Suhur",
+        "desc": "Etwa 30 Minuten vor dem Imsak; ein sich füllender Ring."
+      },
+      "moment": {
+        "title": "Gebetszeit: Gebetet / Später",
+        "desc": "Eine Karte mit Schaltflächen zum Zeitpunkt des Adhan."
+      },
+      "dhikr": {
+        "title": "Dhikr-Zähler",
+        "desc": "Ring mit 33 Perlen; die Zählen-Taste erhöht denselben Zähler wie das Widget."
+      }
+    }
   }
 }
