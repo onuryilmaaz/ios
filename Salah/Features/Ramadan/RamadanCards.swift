@@ -136,22 +136,23 @@ enum RamadanSchedule {
     return .init(nights: RamadanPlan.lastNights(real, calendar: calendar), kadir: RamadanPlan.kadirDate(real, calendar: calendar))
   }
 
-  /// Ramazan'da Dinamik Ada çizelgesi; mod kapalı ya da gün dışındaysa nil.
-  static func liveTimeline(today: PrayerTimes, now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> [(at: Date, window: PrayerWindow)]? {
+  /// Ramazan'da Dinamik Ada çizelgesi (ilk öğe şu anki pencere); mod kapalı ya da gün dışındaysa nil.
+  /// İmsak-ikindi normal vakitler, ikindide İftar sayacı, akşamda normal Akşam, yatsıda Sahur sayacı.
+  static func liveTimeline(today: PrayerTimes, completed: [String] = [], now: Date = Date(), calendar: Calendar = PrayerZone.calendar) -> [(at: Date, window: PrayerWindow)]? {
     guard RamadanMode.shared.isOn(now: now, calendar: calendar) else { return nil }
     let w = window(ReligiousCalendarService.cached(), now: now, calendar: calendar)
     let days = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId)
-    let steps = RamadanPlan.countdownSteps(w, now: now, calendar: calendar) { day in
+    var steps = RamadanLiveTimeline.build(w, completed: completed, now: now, calendar: calendar) { day in
       calendar.isDate(day, inSameDayAs: now) ? today : days.first { $0.localDay == day }?.times
     }
     guard !steps.isEmpty else { return nil }
-    return steps.map { step in
-      var iftar = step.kind == .iftar
-      #if DEBUG
-      if let forced = UserDefaults.standard.string(forKey: "SalahDebugLive") { iftar = forced == "iftar" }
-      #endif
-      return (step.at, PrayerWindow(mode: .upcoming, prayerName: iftar ? "İftar" : "Sahur", start: nil, end: step.target, nextPrayer: iftar ? "Sahur" : "İftar"))
+    #if DEBUG
+    if let forced = UserDefaults.standard.string(forKey: "SalahDebugLive") {
+      let iftar = forced == "iftar"
+      steps[0].window = PrayerWindow(mode: .upcoming, prayerName: iftar ? "İftar" : "Sahur", start: nil, end: steps[0].window.end, nextPrayer: iftar ? "Akşam" : "Sabah")
     }
+    #endif
+    return steps
   }
 
   static func phase(_ window: RamadanWindow, now: Date = Date(), today: PrayerTimes?, calendar: Calendar = PrayerZone.calendar) -> RamadanPhase {
@@ -159,5 +160,52 @@ enum RamadanSchedule {
     let next = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
     let tomorrow = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first { $0.localDay == next }?.times
     return RamadanPlan.phase(window, now: now, today: today, tomorrow: tomorrow ?? today, calendar: calendar)
+  }
+}
+
+/// Ramazan günü Dinamik Ada penceresi (saf hesap): normal vakit penceresini ikindi girişinde İftar,
+/// yatsı girişinde (ertesi gün de Ramazan ise) Sahur sayacına çevirir.
+nonisolated enum RamadanLiveTimeline {
+  static func iftar(until end: Date) -> PrayerWindow { PrayerWindow(mode: .upcoming, prayerName: "İftar", start: nil, end: end, nextPrayer: "Akşam") }
+  static func sahur(until end: Date) -> PrayerWindow { PrayerWindow(mode: .upcoming, prayerName: "Sahur", start: nil, end: end, nextPrayer: "Sabah") }
+
+  /// `w`, `begin` anında başlayan normal pencere.
+  static func convert(_ w: PrayerWindow, begin: Date, window: RamadanWindow, calendar: Calendar, times: (Date) -> PrayerTimes?) -> PrayerWindow {
+    func inRamadan(_ d: Date) -> Bool { d >= window.start && d <= window.last }
+    let endDay = calendar.startOfDay(for: w.end)
+    guard inRamadan(endDay), let t = times(endDay) else { return w }
+    if abs(w.end.timeIntervalSince(timeOn(t.aksam, endDay))) < 1, begin >= timeOn(t.ikindi, endDay).addingTimeInterval(-1) {
+      return iftar(until: w.end)
+    }
+    if abs(w.end.timeIntervalSince(timeOn(t.imsak, endDay))) < 1, let prev = calendar.date(byAdding: .day, value: -1, to: endDay), inRamadan(prev),
+       begin >= timeOn((times(prev) ?? t).yatsi, prev).addingTimeInterval(-1) {
+      return sahur(until: w.end)
+    }
+    return w
+  }
+
+  /// Şimdiki pencere ve sonraki geçişler (`horizon` içinde). `times` gün başlangıcından vakitleri verir.
+  static func build(_ window: RamadanWindow, completed: [String], now: Date, calendar: Calendar, horizon: TimeInterval = 40 * 3600, times: (Date) -> PrayerTimes?) -> [(at: Date, window: PrayerWindow)] {
+    let today = calendar.startOfDay(for: now)
+    guard let todayTimes = times(today) else { return [] }
+    let tomorrow = calendar.date(byAdding: .day, value: 1, to: today).flatMap(times)
+    let imsakToday = timeOn(todayTimes.imsak, now)
+    let dayEnd = now < imsakToday ? imsakToday : timeOn((tomorrow ?? todayTimes).imsak, now, dayOffset: 1)
+    func normal(_ at: Date) -> PrayerWindow {
+      let day = calendar.startOfDay(for: at)
+      let dayTimes = times(day) ?? todayTimes
+      let next = calendar.date(byAdding: .day, value: 1, to: day).flatMap(times)
+      return PrayerWindow.compute(dayTimes, completed: at < dayEnd ? completed : [], now: at, tomorrow: next)
+    }
+    var w = normal(now)
+    var out: [(at: Date, window: PrayerWindow)] = [(now, convert(w, begin: now, window: window, calendar: calendar, times: times))]
+    let limit = now.addingTimeInterval(horizon)
+    for _ in 0..<14 where w.end <= limit {
+      let next = normal(w.end.addingTimeInterval(1))
+      guard next.end > w.end else { break }
+      out.append((w.end, convert(next, begin: w.end, window: window, calendar: calendar, times: times)))
+      w = next
+    }
+    return out
   }
 }

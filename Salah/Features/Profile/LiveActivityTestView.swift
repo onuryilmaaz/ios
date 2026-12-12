@@ -103,8 +103,7 @@ struct LiveActivityTestView: View {
         try await startMoment(SalahMomentAttributes.kindPrayer, s, stale: now.addingTimeInterval(3600))
       case .dhikr:
         let saved = DhikrShared.load() ?? DhikrShared.State()
-        let s = MomentActivities.dhikrState(saved)
-        try await startMoment(SalahMomentAttributes.kindDhikr, s, stale: nil)
+        await MomentActivities.syncDhikr(saved, start: true, force: true)
       }
       Haptics.notify(.success)
     } catch {

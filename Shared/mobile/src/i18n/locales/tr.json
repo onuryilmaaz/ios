@@ -2054,6 +2054,7 @@
   },
   "dhikr": {
     "title": "Zikirmatik",
+    "liveToggle": "Adada göster",
     "mode": {
       "tesbihat": "Tesbihat",
       "free": "Zikir"

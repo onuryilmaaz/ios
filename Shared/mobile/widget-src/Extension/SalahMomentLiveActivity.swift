@@ -143,6 +143,7 @@ private struct BeadRing: View {
 private struct DhikrMomentView: View {
   let state: SalahMomentAttributes.ContentState
   var ringSize: CGFloat = 112
+  var stale = false
 
   var body: some View {
     HStack(spacing: 16) {
@@ -157,15 +158,26 @@ private struct DhikrMomentView: View {
             .font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundColor(.white.opacity(0.65))
             .contentTransition(.numericText())
         }
-        Button(intent: MomentDhikrIntent()) {
-          Text(WL.t("moment.say"))
-            .font(.system(size: 16, weight: .semibold)).foregroundColor(MomentColor.onGold)
-            .frame(maxWidth: .infinity).frame(height: 40)
-            .background(MomentColor.gold, in: Capsule())
+        if state.phase == "done" {
+          HStack(spacing: 8) {
+            Image(systemName: "checkmark").font(.system(size: 14, weight: .bold))
+            Text(WL.t("moment.complete")).font(.system(size: 15, weight: .semibold)).lineLimit(1)
+          }
+          .foregroundColor(MomentColor.soft)
+          .frame(maxWidth: .infinity).frame(height: 40)
+          .background(MomentColor.badge, in: Capsule())
+        } else {
+          Button(intent: MomentDhikrIntent()) {
+            Text(WL.t("moment.say"))
+              .font(.system(size: 16, weight: .semibold)).foregroundColor(MomentColor.onGold)
+              .frame(maxWidth: .infinity).frame(height: 40)
+              .background(MomentColor.gold, in: Capsule())
+          }
+          .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
       }
     }
+    .opacity(stale ? 0.45 : 1)
   }
 }
 
@@ -177,7 +189,7 @@ struct SalahMomentLiveActivity: Widget {
     ActivityConfiguration(for: SalahMomentAttributes.self) { context in
       Group {
         switch context.attributes.kind {
-        case SalahMomentAttributes.kindDhikr: DhikrMomentView(state: context.state)
+        case SalahMomentAttributes.kindDhikr: DhikrMomentView(state: context.state, stale: context.isStale)
         default: PrayerMomentView(state: context.state)
         }
       }
@@ -190,11 +202,12 @@ struct SalahMomentLiveActivity: Widget {
     } dynamicIsland: { context in
       let kind = context.attributes.kind
       let s = context.state
+      let stale = context.isStale
       return DynamicIsland {
         DynamicIslandExpandedRegion(.bottom) {
           Group {
             switch kind {
-            case SalahMomentAttributes.kindDhikr: DhikrMomentView(state: s, ringSize: 96)
+            case SalahMomentAttributes.kindDhikr: DhikrMomentView(state: s, ringSize: 96, stale: stale)
             default: PrayerMomentView(state: s, compactBadge: 40)
             }
           }

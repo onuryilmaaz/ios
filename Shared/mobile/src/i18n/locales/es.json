@@ -2185,6 +2185,7 @@
   },
   "dhikr": {
     "title": "Contador de dhikr",
+    "liveToggle": "Mostrar en la Dynamic Island",
     "mode": {
       "tesbihat": "Tasbih",
       "free": "Dhikr"

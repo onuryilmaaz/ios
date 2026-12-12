@@ -40,15 +40,19 @@ struct LiveActivityStartsTests {
     #expect(list.first?.prayerName == "Yatsı")
   }
 
-  @Test func ramadanDaysUseIftarAndSahur() {
+  @Test func ramadanDaysUseNormalThenIftarThenAksamThenSahur() {
     let list = LiveActivityStarts.build(days: days, now: at(1, 0, 30), ramadan: { _ in true }, alert: alert)
-    #expect(list.map(\.prayerName).prefix(3) == ["İftar", "Sahur", "İftar"])
-    #expect(list[0].mode == "upcoming")
-    #expect(list[0].title == "Sahur")
-    #expect(list[1].title == "İftar")
-    #expect(list[1].end == at(2, 5, 25))
-    // Son gün: yarın yok, akşam normal girişe döner.
-    #expect(list.last?.prayerName == "Akşam")
+    #expect(list.map(\.prayerName).prefix(5) == ["Sabah", "Öğle", "İftar", "Akşam", "Sahur"])
+    let iftar = list[2]
+    #expect(iftar.at == at(1, 16, 13) && iftar.mode == "upcoming" && iftar.end == at(1, 18, 51))
+    #expect(iftar.title == "İkindi" && iftar.body == "İftar@18:51")
+    #expect(list[3].mode == "current" && list[3].end == at(1, 20, 10))
+    let sahur = list[4]
+    #expect(sahur.at == at(1, 20, 10) && sahur.mode == "upcoming" && sahur.end == at(2, 5, 25))
+    #expect(sahur.title == "Yatsı" && sahur.body == "Sahur@05:25")
+    // Son gün: ertesi gün Ramazan değil, yatsı normal kalır.
+    #expect(list.last?.prayerName == "Yatsı")
+    #expect(list.filter { $0.prayerName == "Sahur" }.count == 2)
   }
 
   @Test func capsAtLimit() {
@@ -82,14 +86,34 @@ struct LiveActivityStartsTests {
     #expect(s.followName == "Sabah" && s.followEndMs == at(2, 6, 49).timeIntervalSince1970 * 1000)
   }
 
-  @Test func ramadanFollowsIftarAndSahur() {
+  @Test func ramadanFollowsChainInOrder() {
     let list = LiveActivityStarts.build(days: days, now: at(1, 0, 30), ramadan: { _ in true }, alert: alert)
-    #expect(list[0].follow?.prayerName == "Sahur")
-    #expect(list[0].follow?.end == at(2, 5, 25))
-    #expect(list[1].prayerName == "Sahur")
-    #expect(list[1].follow?.prayerName == "İftar")
-    #expect(list[1].follow?.end == at(2, 18, 51))
-    #expect(list[1].follow?.mode == .upcoming)
+    // Öğle -> İftar sayacı
+    #expect(list[1].follow?.prayerName == "İftar" && list[1].follow?.mode == .upcoming && list[1].follow?.end == at(1, 18, 51))
+    // İftar -> normal Akşam
+    #expect(list[2].follow?.prayerName == "Akşam" && list[2].follow?.start == at(1, 18, 51))
+    // Akşam -> Sahur sayacı
+    #expect(list[3].follow?.prayerName == "Sahur" && list[3].follow?.end == at(2, 5, 25))
+    // Sahur -> ertesi gün Sabah
+    #expect(list[4].follow?.prayerName == "Sabah" && list[4].follow?.start == at(2, 5, 25))
+  }
+
+  @Test func ramadanLiveTimelineSwitchesAtIkindiAndYatsi() {
+    let window = RamadanWindow(hijriYear: 1448, start: day(1), last: day(3), days: 3)
+    let tl = RamadanLiveTimeline.build(window, completed: [], now: at(1, 13, 0), calendar: cal) { _ in times }
+    #expect(tl[0].window.prayerName == "Öğle")
+    #expect(tl[1].at == at(1, 16, 13) && tl[1].window.prayerName == "İftar" && tl[1].window.end == at(1, 18, 51))
+    #expect(tl[2].window.prayerName == "Akşam" && tl[2].window.mode == .current)
+    #expect(tl[3].at == at(1, 20, 10) && tl[3].window.prayerName == "Sahur" && tl[3].window.end == at(2, 5, 25))
+    #expect(tl[4].window.prayerName == "Sabah")
+  }
+
+  @Test func ramadanLiveTimelineLastDayKeepsYatsi() {
+    let window = RamadanWindow(hijriYear: 1448, start: day(1), last: day(1), days: 1)
+    let tl = RamadanLiveTimeline.build(window, completed: [], now: at(1, 17, 0), calendar: cal) { _ in times }
+    #expect(tl[0].window.prayerName == "İftar")
+    #expect(tl.contains { $0.window.prayerName == "Yatsı" })
+    #expect(!tl.contains { $0.window.prayerName == "Sahur" })
   }
 
   @Test func contentStateJsonOmitsNilFollow() {

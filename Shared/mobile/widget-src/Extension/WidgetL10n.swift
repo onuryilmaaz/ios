@@ -106,6 +106,7 @@ enum WL {
     "moment.say": ["Say", "Count", "عُدّ"],
     "moment.round": ["%@. tur", "Round %@", "الجولة %@"],
     "moment.total": ["Toplam %@", "Total %@", "المجموع %@"],
+    "moment.complete": ["Tamamlandı", "Completed", "اكتمل"],
     "window.prayed": ["kılındı", "prayed", "صُلّيت", "gebetet", "accomplie", "sudah salat", "ادا کی", "совершён", "realizada", "eseguita", "sudah solat", "আদায়", "अदा की", "ละหมาดแล้ว"],
 
     "tracker.eyebrow": ["Namaz", "Prayer", "الصلاة", "Gebet", "Prière", "Salat", "نماز", "Намаз", "Oración", "Preghiera", "Solat", "নামাজ", "नमाज़", "ละหมาด"],

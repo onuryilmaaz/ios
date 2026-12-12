@@ -7,7 +7,7 @@ nonisolated public struct SalahMomentAttributes: ActivityAttributes {
   public static let kindPrayer = "prayer"
   public static let kindDhikr = "dhikr"
 
-  nonisolated public struct ContentState: Codable, Hashable {
+  nonisolated public struct ContentState: Codable, Hashable, Sendable {
     // Vakit girdi
     /// "pending" (Kıldım / Ertele), "done", "snooze".
     public var phase: String = "pending"

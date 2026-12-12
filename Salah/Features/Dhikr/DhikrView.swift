@@ -34,6 +34,7 @@ struct DhikrView: View {
             DhikrCounter(count: store.current.count, target: store.current.target).tourAnchor("dhikr.counter")
           }
           controls(store).tourAnchor("dhikr.controls")
+          liveToggle(store)
         }
         .padding(16).padding(.bottom, 84)
       }
@@ -214,6 +215,19 @@ struct DhikrView: View {
         AppAlert.confirm(t("dhikr.resetTitle"), t("dhikr.resetMessage"), confirmText: t("dhikr.reset"), destructive: true) { store.reset() }
       }
     }
+  }
+
+  private func liveToggle(_ store: DhikrStore) -> some View {
+    Toggle(isOn: Binding(get: { store.liveEnabled }, set: { value in
+      Haptics.impact(.medium)
+      store.setLiveEnabled(value)
+    })) {
+      Text(t("dhikr.liveToggle")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary)
+    }
+    .tint(tokens.accent)
+    .padding(.horizontal, 17.5).padding(.vertical, 12)
+    .background(tokens.surface, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
   }
 
   private func circleButton(_ icon: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {

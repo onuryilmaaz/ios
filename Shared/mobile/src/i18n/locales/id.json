@@ -2185,6 +2185,7 @@
   },
   "dhikr": {
     "title": "Penghitung zikir",
+    "liveToggle": "Tampilkan di Dynamic Island",
     "mode": {
       "tesbihat": "Tasbih",
       "free": "Zikir"

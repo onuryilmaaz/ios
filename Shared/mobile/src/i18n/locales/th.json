@@ -2185,6 +2185,7 @@
   },
   "dhikr": {
     "title": "ตัวนับซิกร์",
+    "liveToggle": "แสดงใน Dynamic Island",
     "mode": {
       "tesbihat": "ตัสบีห์",
       "free": "ซิกร์"

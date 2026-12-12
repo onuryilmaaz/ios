@@ -65,9 +65,39 @@ final class DhikrStore {
     }
   }
 
-  /// Widget'tan sayılanlar için (öne gelişte).
+  /// Widget'tan sayılanlar için (öne gelişte). 15 dakikadır bayat kalan zikir kartı da burada kapanır.
   func reload() {
     if let fresh = DhikrShared.load(), fresh != state { state = fresh }
+    Task { await MomentActivities.endDhikrIfIdle() }
+  }
+
+  // MARK: - Canlı Etkinlik (Dinamik Ada)
+
+  private enum Live { case none, update, start, end }
+  private var liveTask: Task<Void, Never>?
+  /// "Adada göster" ayarı (App Group'ta; Say düğmesi de okur).
+  private(set) var liveEnabled = MomentActivities.dhikrLiveEnabled
+
+  func setLiveEnabled(_ on: Bool) {
+    liveEnabled = on
+    MomentActivities.setDhikrLiveEnabled(on)
+    if !on { runLive(.end) }
+  }
+
+  /// Sıralı çalışır: art arda dokunuşlarda güncellemeler karışmaz.
+  private func runLive(_ mode: Live) {
+    guard mode != .none else { return }
+    let snapshot = state
+    let previous = liveTask
+    liveTask = Task {
+      await previous?.value
+      switch mode {
+      case .end: await MomentActivities.endDhikr()
+      case .update: await MomentActivities.syncDhikr(snapshot, start: false)
+      case .start: await MomentActivities.syncDhikr(snapshot, start: true)
+      case .none: break
+      }
+    }
   }
 
   var mode: Mode { Mode(rawValue: state.mode) ?? .tesbihat }
@@ -199,7 +229,7 @@ final class DhikrStore {
     let (next, event) = DhikrShared.tap(state)
     state = next
     if event == .finished && mode == .tesbihat { UsageStore.shared.record("dhikr.tesbihat") }
-    persist()
+    persist(live: .start)
     return event
   }
 
@@ -228,7 +258,7 @@ final class DhikrStore {
       state.tesbihatStamp = DhikrShared.stampNow()
     case .free: state.count = 0
     }
-    persist()
+    persist(live: .end)
   }
 
   /// Widget'ı yeniler (ekrandan çıkarken ve arka plana geçerken; her dokunuşta değil).
@@ -236,9 +266,10 @@ final class DhikrStore {
     WidgetCenter.shared.reloadTimelines(ofKind: Self.widgetKind)
   }
 
-  private func persist() {
+  private func persist(live: Live = .update) {
     DhikrShared.save(state)
     WatchBridge.shared.push()
+    runLive(live)
   }
 
   // MARK: - Apple Watch

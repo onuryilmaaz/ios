@@ -187,8 +187,8 @@ enum PrayerLiveActivity {
 
   static func sync(times: PrayerTimes, completed: [String], now: Date = Date()) {
     guard !DebugLaunch.isIsolated, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-    // Ramazan modunda Dinamik Ada iftar ve sahura sayar; görünüm aynı.
-    let ramadan = RamadanSchedule.liveTimeline(today: times, now: now)
+    // Ramazan modunda ikindide iftara, yatsıda sahura sayar; öbür vakitler normal.
+    let ramadan = RamadanSchedule.liveTimeline(today: times, completed: completed, now: now)
     let w = ramadan?.first?.window ?? PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let key = "\(w.mode.rawValue)|\(w.prayerName)|\(Int(w.end.timeIntervalSince1970))"
     guard key != lastKey, key != startingKey else { return }
@@ -279,7 +279,7 @@ enum PrayerLiveActivity {
     guard let today = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first?.times else { return }
     let completed = GamificationStore.shared.stats?.today_prayers ?? []
     let tomorrow = PrayerTimesService.tomorrowTimes(now: now)
-    let timeline = RamadanSchedule.liveTimeline(today: today, now: now)?.filter { $0.at > now } ?? PrayerWindow.timeline(today, completed: completed, now: now, tomorrow: tomorrow)
+    let timeline = RamadanSchedule.liveTimeline(today: today, completed: completed, now: now)?.filter { $0.at > now } ?? PrayerWindow.timeline(today, completed: completed, now: now, tomorrow: tomorrow)
     let fallback: (PrayerWindow) -> PrayerWindow = { followWindow(after: $0, times: today, completed: completed, now: now, tomorrow: tomorrow) }
     var pushing = false
     if let token = await firstPushToken(card, timeout: 8) { pushing = await schedulePushes(token, initial: w, timeline: timeline, fallback: fallback) }
@@ -383,6 +383,9 @@ enum PrayerLiveActivity {
       entered = next.prayerName
     } else if prev.mode == .upcoming, abs(prev.end.timeIntervalSince(at)) < 5 {
       entered = prev.prayerName
+    } else if next.mode == .upcoming, next.prayerName == "İftar" || next.prayerName == "Sahur", abs(prev.end.timeIntervalSince(at)) < 5 {
+      // İkindi / yatsı girişi: başlık giren vakit, gövde iftara / sahura kalan.
+      entered = prev.nextPrayer
     } else {
       return nil
     }

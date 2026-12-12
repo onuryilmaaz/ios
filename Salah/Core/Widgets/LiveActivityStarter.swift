@@ -26,7 +26,7 @@ enum LiveActivityStarts {
   static let maxEntries = 48
 
   /// - days: tarih sırasıyla gün başlangıcı + vakitler (önbellek).
-  /// - ramadan: o günde Ramazan kipi açık mı (açıksa yalnız sahur/iftar girişleri, Dinamik Ada geri sayımıyla aynı).
+  /// - ramadan: o günde Ramazan kipi açık mı (açıksa ikindide İftar, yatsıda Sahur sayacı).
   /// - coveredUntil: açık kartın güncelleme takviminin son anı; bundan önceki girişler zaten kartı güncelliyor.
   /// - alert: (girilen vakit, sıradaki ad, pencere sonu) -> uyarı metni.
   static func build(
@@ -58,30 +58,28 @@ enum LiveActivityStarts {
         PrayerWindow(mode: .current, prayerName: name, start: start, end: end, nextPrayer: next)
       }
 
-      if ramadan(d.day) {
-        if let following, ramadan(following.day) {
-          let nextAksam = timeOn(following.times.aksam, d.day, dayOffset: 1)
-          add(imsak, "İftar", next: "Sahur", end: aksam, entered: "Sahur", upcoming: "İftar", mode: "upcoming",
-              follow: PrayerWindow(mode: .upcoming, prayerName: "Sahur", start: nil, end: nextImsak, nextPrayer: "İftar"))
-          add(aksam, "Sahur", next: "İftar", end: nextImsak, entered: "İftar", upcoming: "Sahur", mode: "upcoming",
-              follow: PrayerWindow(mode: .upcoming, prayerName: "İftar", start: nil, end: nextAksam, nextPrayer: "Sahur"))
-        } else {
-          add(imsak, "İftar", next: "Sahur", end: aksam, entered: "Sahur", upcoming: "İftar", mode: "upcoming",
-              follow: current("Akşam", aksam, yatsi, "Yatsı"))
-          add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı",
-              follow: current("Yatsı", yatsi, nextImsak, "Sabah"))
-        }
+      let ram = ramadan(d.day)
+      // Ramazan: ikindi girişinde İftar sayacı; yatsı girişinde (ertesi gün de Ramazan ise) Sahur sayacı.
+      let sahurNext = ram && following.map { ramadan($0.day) } == true
+      let iftarWindow = PrayerWindow(mode: .upcoming, prayerName: "İftar", start: nil, end: aksam, nextPrayer: "Akşam")
+      let sabahNext = current("Sabah", nextImsak, nextGunes, "Güneş")
+      add(imsak, "Sabah", next: "Güneş", end: gunes, entered: "Sabah", upcoming: "Güneş",
+          follow: PrayerWindow(mode: .upcoming, prayerName: "Öğle", start: nil, end: ogle, nextPrayer: "İkindi"))
+      add(ogle, "Öğle", next: "İkindi", end: ikindi, entered: "Öğle", upcoming: "İkindi",
+          follow: ram ? iftarWindow : current("İkindi", ikindi, aksam, "Akşam"))
+      if ram {
+        add(ikindi, "İftar", next: "Akşam", end: aksam, entered: "İkindi", upcoming: "İftar", mode: "upcoming",
+            follow: current("Akşam", aksam, yatsi, "Yatsı"))
       } else {
-        add(imsak, "Sabah", next: "Güneş", end: gunes, entered: "Sabah", upcoming: "Güneş",
-            follow: PrayerWindow(mode: .upcoming, prayerName: "Öğle", start: nil, end: ogle, nextPrayer: "İkindi"))
-        add(ogle, "Öğle", next: "İkindi", end: ikindi, entered: "Öğle", upcoming: "İkindi",
-            follow: current("İkindi", ikindi, aksam, "Akşam"))
         add(ikindi, "İkindi", next: "Akşam", end: aksam, entered: "İkindi", upcoming: "Akşam",
             follow: current("Akşam", aksam, yatsi, "Yatsı"))
-        add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı",
-            follow: current("Yatsı", yatsi, nextImsak, "Sabah"))
-        add(yatsi, "Yatsı", next: "Sabah", end: nextImsak, entered: "Yatsı", upcoming: "Sabah",
-            follow: current("Sabah", nextImsak, nextGunes, "Güneş"))
+      }
+      add(aksam, "Akşam", next: "Yatsı", end: yatsi, entered: "Akşam", upcoming: "Yatsı",
+          follow: sahurNext ? PrayerWindow(mode: .upcoming, prayerName: "Sahur", start: nil, end: nextImsak, nextPrayer: "Sabah") : current("Yatsı", yatsi, nextImsak, "Sabah"))
+      if sahurNext {
+        add(yatsi, "Sahur", next: "Sabah", end: nextImsak, entered: "Yatsı", upcoming: "Sahur", mode: "upcoming", follow: sabahNext)
+      } else {
+        add(yatsi, "Yatsı", next: "Sabah", end: nextImsak, entered: "Yatsı", upcoming: "Sabah", follow: sabahNext)
       }
     }
     return Array(out.sorted { $0.at < $1.at }.prefix(maxEntries))

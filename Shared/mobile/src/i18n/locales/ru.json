@@ -2185,6 +2185,7 @@
   },
   "dhikr": {
     "title": "Счётчик зикра",
+    "liveToggle": "Показывать в Dynamic Island",
     "mode": {
       "tesbihat": "Тасбих",
       "free": "Зикр"

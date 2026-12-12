@@ -35,7 +35,7 @@ enum MomentActivities {
     }
   }
 
-  /// Zikirmatik durumunun (DhikrShared) Canlı Etkinlik karşılığı.
+  /// Zikirmatik durumunun (DhikrShared) Canlı Etkinlik karşılığı. Hedefe ulaşıldıysa `phase` "done".
   static func dhikrState(_ s: DhikrShared.State, now: Date = Date()) -> State {
     let c = s.current
     var out = State()
@@ -45,7 +45,73 @@ enum MomentActivities {
     out.count = done ? out.target : (c.count > 0 && c.count % out.target == 0 ? out.target : c.count % out.target)
     out.round = s.mode == "free" ? (c.count > 0 ? (c.count - 1) / out.target + 1 : 1) : s.tesbihat.step + 1
     out.total = s.todayCount(now)
+    out.phase = dhikrComplete(s) ? "done" : "pending"
     return out
+  }
+
+  /// Tesbihatta tamamlandı; serbest zikirde hedefe (0 = hedefsiz değilse) ulaşıldı.
+  static func dhikrComplete(_ s: DhikrShared.State) -> Bool {
+    s.mode == "free" ? DhikrShared.reachedTarget(count: s.count, target: s.target) : s.tesbihat.done
+  }
+
+  // MARK: Zikir kartı (uygulama ve Say düğmesi aynı yolu kullanır)
+
+  /// Son dokunuştan sonra kartın bayatlama / bitme süresi.
+  static let dhikrIdle: TimeInterval = 15 * 60
+  /// "Adada göster" ayarı (App Group; varsayılan açık).
+  static let dhikrLiveKey = "salah_dhikr_live_enabled"
+
+  static var dhikrLiveEnabled: Bool {
+    (UserDefaults(suiteName: appGroupID)?.object(forKey: dhikrLiveKey) as? Bool) ?? true
+  }
+
+  static func setDhikrLiveEnabled(_ on: Bool) {
+    UserDefaults(suiteName: appGroupID)?.set(on, forKey: dhikrLiveKey)
+  }
+
+  static func endDhikr() async {
+    for a in Activity<SalahMomentAttributes>.activities where a.attributes.kind == SalahMomentAttributes.kindDhikr {
+      await a.end(nil, dismissalPolicy: .immediate)
+    }
+  }
+
+  /// 15 dakikadır dokunulmamış zikir kartını kapatır.
+  static func endDhikrIfIdle(now: Date = Date()) async {
+    for a in Activity<SalahMomentAttributes>.activities where a.attributes.kind == SalahMomentAttributes.kindDhikr {
+      if let stale = a.content.staleDate, stale <= now { await a.end(nil, dismissalPolicy: .immediate) }
+    }
+  }
+
+  /// Zikir kartını sayaçla eşler: kart açıksa günceller (her güncellemede bayatlama +15 dk), hedefe ulaşılınca
+  /// "Tamamlandı" gösterip ~5 sn sonra kapatır, ayar kapalıysa kapatır. `start` ise kart yoksa açar.
+  /// `force` ayarı yok sayar (test ekranı).
+  static func syncDhikr(_ s: DhikrShared.State, start: Bool, force: Bool = false, now: Date = Date()) async {
+    let kind = SalahMomentAttributes.kindDhikr
+    guard force || dhikrLiveEnabled else { await endDhikr(); return }
+    let st = dhikrState(s, now: now)
+    let done = st.phase == "done"
+    let stale = now.addingTimeInterval(dhikrIdle)
+    var found = false
+    for a in Activity<SalahMomentAttributes>.activities where a.attributes.kind == kind {
+      // Aynı anda tek zikir kartı.
+      if found { await a.end(nil, dismissalPolicy: .immediate); continue }
+      found = true
+      if let old = a.content.staleDate, old <= now {
+        await a.end(nil, dismissalPolicy: .immediate)
+        found = false
+        continue
+      }
+      if done {
+        await a.end(ActivityContent(state: st, staleDate: nil), dismissalPolicy: .after(now.addingTimeInterval(5)))
+      } else {
+        await a.update(ActivityContent(state: st, staleDate: stale))
+      }
+    }
+    guard !found, start, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+    guard let a = try? Activity.request(
+      attributes: SalahMomentAttributes(kind: kind), content: ActivityContent(state: st, staleDate: stale), pushType: nil)
+    else { return }
+    if done { await a.end(ActivityContent(state: st, staleDate: nil), dismissalPolicy: .after(now.addingTimeInterval(5))) }
   }
 
   /// Namazı işaretler (kaza kuralı dahil).
@@ -120,8 +186,7 @@ struct MomentDhikrIntent: LiveActivityIntent {
     let state = DhikrShared.load() ?? DhikrShared.State()
     let next = DhikrShared.tap(state).0
     DhikrShared.save(next)
-    let fresh = MomentActivities.dhikrState(next)
-    await MomentActivities.update(SalahMomentAttributes.kindDhikr) { $0 = fresh }
+    await MomentActivities.syncDhikr(next, start: false)
     WidgetCenter.shared.reloadTimelines(ofKind: "SalahDhikrWidget")
     return .result()
   }

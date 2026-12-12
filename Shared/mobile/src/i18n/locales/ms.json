@@ -2185,6 +2185,7 @@
   },
   "dhikr": {
     "title": "Pengira zikir",
+    "liveToggle": "Papar di Dynamic Island",
     "mode": {
       "tesbihat": "Tasbih",
       "free": "Zikir"
