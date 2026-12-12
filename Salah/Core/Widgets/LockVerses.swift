@@ -17,6 +17,13 @@ enum LockVerses {
     return pool(from: data)
   }()
 
+  /// Havuzun imzası: havuz değişince saklı günler (bugün dahil) yeniden üretilir.
+  static func signature(_ refs: [TopicRef]) -> String {
+    var h: UInt64 = 0xcbf2_9ce4_8422_2325
+    for byte in refs.map({ "\($0.s):\($0.a):\($0.to)" }).joined(separator: ",").utf8 { h = (h ^ UInt64(byte)) &* 0x100_0000_01b3 }
+    return "\(refs.count)-" + String(h, radix: 16)
+  }
+
   /// O güne özgü kararlı sıra.
   static func order(_ refs: [TopicRef], date: String) -> [TopicRef] {
     TopicPicker.shuffled(refs, seed: "lock|" + date)

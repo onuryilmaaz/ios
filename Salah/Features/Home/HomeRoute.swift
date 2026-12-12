@@ -16,6 +16,10 @@ enum HomeRoute: Hashable {
   case hutbe
   case profile
   case settings
+  case settingsLocation
+  case settingsPrayerNotifications
+  case settingsReminders
+  case settingsAppearance
   case changePassword
   case changeEmail
   case account
@@ -126,6 +130,10 @@ enum HomeRoute: Hashable {
     case .alarms: AlarmsView()
     case .profile: ProfileView()
     case .settings: SettingsView()
+    case .settingsLocation: SettingsView(page: .location)
+    case .settingsPrayerNotifications: SettingsView(page: .prayer)
+    case .settingsReminders: SettingsView(page: .reminders)
+    case .settingsAppearance: SettingsView(page: .appearance)
     case .changePassword: ChangePasswordView()
     case .changeEmail: ChangeEmailView()
     case .account: AccountView()

@@ -1,7 +1,12 @@
 import SwiftUI
 
-/// Uygulama ayarları. RN: screens/user/SettingsScreen.tsx
+/// Uygulama ayarları: ana menü ve alt sayfalar (konum, namaz bildirimleri, hatırlatmalar, görünüm).
+/// RN: screens/user/SettingsScreen.tsx
 struct SettingsView: View {
+  enum Page { case home, location, prayer, reminders, appearance }
+
+  var page: Page = .home
+
   @Environment(\.tokens) var tokens
   @State var requestingNotifications = false
   @State private var detecting = false
@@ -10,86 +15,29 @@ struct SettingsView: View {
   @State private var shareURL: URL?
   @State private var choosingLanguage = false
 
-  var body: some View {
-    let l10n = Localizer.shared
-    let _ = LocationChanges.shared.nonce
-    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
-    let districtName = Locations.district(Locations.selectedDistrictId)?.name
+  private var title: String {
+    switch page {
+    case .home: t("settings.title")
+    case .location: t("settings.location.section")
+    case .prayer: t("settings.pages.prayer")
+    case .reminders: t("settings.pages.reminders")
+    case .appearance: t("settings.groups.appearance")
+    }
+  }
 
+  var body: some View {
+    let _ = LocationChanges.shared.nonce
     VStack(spacing: 0) {
-      StandardHeader(title: t("settings.title"))
+      StandardHeader(title: title)
       ScrollViewReader { proxy in
        ScrollView {
         VStack(alignment: .leading, spacing: 0) {
-          SectionLabel(t("settings.location.section")).padding(.leading, 10.5)
-          group {
-            row(
-              "location-outline", t("settings.location.prayerLocation"),
-              sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
-              chevron: true
-            ) {
-              HomeNavigation.shared.path.append(.location)
-            }
-            row("navigate-outline", t("settings.location.auto"), sub: t(detecting ? "settings.location.detecting" : "settings.location.autoSub"), trailing: detecting ? "sync-outline" : nil, chevron: !detecting, last: true) {
-              guard !detecting else { return }
-              Task { await autoDetect() }
-            }
-          }
-
-          if OzelGunStore.shared.gender == "kadin" || OzelGunStore.shared.isActive {
-            SectionLabel(t("settings.personal.section")).padding(.leading, 10.5)
-            group {
-              row("heart-outline", t("settings.personal.ozelGun"), sub: t(OzelGunStore.shared.isActive ? "settings.personal.ozelGunActive" : "settings.personal.ozelGunSub"), chevron: true, last: true) {
-                HomeNavigation.shared.path.append(.ozelGun)
-              }
-            }
-          }
-
-
-          notificationSections
-
-          SectionLabel(t("settings.data.section")).padding(.leading, 10.5)
-          group {
-            row("cloud-download-outline", t(exporting ? "settings.data.preparing" : "settings.data.export"), sub: t("settings.data.exportSub"), trailing: exporting ? "hourglass-outline" : "share-outline", last: true) {
-              guard !exporting else { return }
-              Task { await export() }
-            }
-          }
-
-          if OrganizationStore.shared.enabled {
-            group {
-              row(
-                "business-outline", t("orgs.title"),
-                sub: OrganizationStore.shared.current?.org.name ?? t("orgs.settingsSub"), chevron: true, last: true
-              ) {
-                HomeNavigation.shared.path.append(.organizations)
-              }
-            }
-          }
-
-          AppColorPicker().id("appColor")
-
-          AppIconPicker().id("appIcon")
-
-          SectionLabel(t("settings.app.section")).padding(.leading, 10.5)
-          group {
-            let current = l10n.language.nativeName
-            row(
-              "language-outline", t("settings.language.title"),
-              sub: l10n.preference == .system ? "\(t("settings.language.system")) (\(current))" : current,
-              chevron: true
-            ) { chooseLanguage() }
-            row("color-palette-outline", t("settings.widgetTheme.title"), sub: t("settings.widgetTheme.\(WidgetThemeStore.shared.theme.rawValue)"), chevron: true) {
-              chooseWidgetTheme()
-            }
-            row("map-outline", t("tour.replay"), sub: t("tour.replaySub"), chevron: true) {
-              TourStore.shared.replayAll()
-              HomeNavigation.shared.path.removeAll()
-            }
-            row("shield-checkmark-outline", t("settings.app.privacy"), sub: t("settings.app.privacySub"), chevron: true) { legal = .privacy }
-            row("document-text-outline", t("settings.app.terms"), sub: t("settings.app.termsSub"), chevron: true) { legal = .terms }
-            row("information-circle-outline", t("settings.app.version"), sub: Self.versionText)
-            row("heart-outline", t("settings.app.developer"), sub: t("settings.app.developerSub"), last: true)
+          switch page {
+          case .home: homeSections
+          case .location: locationSections
+          case .prayer: prayerNotificationSections
+          case .reminders: reminderSections
+          case .appearance: appearanceSections
           }
         }
         .padding(16)
@@ -106,7 +54,7 @@ struct SettingsView: View {
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
-    .task(id: AuthStore.shared.user) { if DebugLaunch.ozelGun == nil { await OzelGunStore.shared.fetch() } }
+    .task(id: AuthStore.shared.user) { if page == .home, DebugLaunch.ozelGun == nil { await OzelGunStore.shared.fetch() } }
     .sheet(item: $legal) { doc in
       LegalSheet(initial: doc).environment(\.tokens, tokens)
     }
@@ -115,6 +63,122 @@ struct SettingsView: View {
     }
     .sheet(item: $shareURL) { url in
       ShareSheet(items: [url]).presentationDetents([.medium, .large])
+    }
+  }
+
+  // MARK: - Ana menü
+
+  @ViewBuilder
+  private var homeSections: some View {
+    let l10n = Localizer.shared
+    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
+    let districtName = Locations.district(Locations.selectedDistrictId)?.name
+    let showOzelGun = OzelGunStore.shared.gender == "kadin" || OzelGunStore.shared.isActive
+    let showOrgs = OrganizationStore.shared.enabled
+    let alarmsOn = AlarmStore.shared.supported && AppControlStore.shared.isOn("alarms")
+
+    SectionLabel(t("settings.groups.general")).padding(.leading, 10.5)
+    group {
+      row(
+        "location-outline", t("settings.location.section"),
+        sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
+        chevron: true, last: false
+      ) {
+        HomeNavigation.shared.path.append(.settingsLocation)
+      }
+      let current = l10n.language.nativeName
+      row(
+        "language-outline", t("settings.language.title"),
+        sub: l10n.preference == .system ? "\(t("settings.language.system")) (\(current))" : current,
+        chevron: true, last: !showOzelGun && !showOrgs
+      ) { chooseLanguage() }
+      if showOzelGun {
+        row("heart-outline", t("settings.personal.ozelGun"), sub: t(OzelGunStore.shared.isActive ? "settings.personal.ozelGunActive" : "settings.personal.ozelGunSub"), chevron: true, last: !showOrgs) {
+          HomeNavigation.shared.path.append(.ozelGun)
+        }
+      }
+      if showOrgs {
+        row(
+          "business-outline", t("orgs.title"),
+          sub: OrganizationStore.shared.current?.org.name ?? t("orgs.settingsSub"), chevron: true, last: true
+        ) {
+          HomeNavigation.shared.path.append(.organizations)
+        }
+      }
+    }
+
+    SectionLabel(t("settings.groups.notifications")).padding(.leading, 10.5)
+    group {
+      row("notifications-outline", t("settings.pages.prayer"), sub: t("settings.pages.prayerSub"), chevron: true) {
+        HomeNavigation.shared.path.append(.settingsPrayerNotifications)
+      }
+      row("calendar-outline", t("settings.pages.reminders"), sub: t("settings.pages.remindersSub"), chevron: true, last: !alarmsOn) {
+        HomeNavigation.shared.path.append(.settingsReminders)
+      }
+      if alarmsOn {
+        row("alarm-outline", t("settings.alarms.label"), sub: t("settings.alarms.sub"), chevron: true, last: true) {
+          HomeNavigation.shared.path.append(.alarms)
+        }
+      }
+    }
+
+    SectionLabel(t("settings.groups.appearance")).padding(.leading, 10.5)
+    group {
+      row("color-palette-outline", t("settings.groups.appearance"), sub: t("appColor.\(AppColorStore.shared.choice.rawValue)"), chevron: true, last: true) {
+        HomeNavigation.shared.path.append(.settingsAppearance)
+      }
+    }
+
+    SectionLabel(t("settings.groups.data")).padding(.leading, 10.5)
+    group {
+      row("cloud-download-outline", t(exporting ? "settings.data.preparing" : "settings.data.export"), sub: t("settings.data.exportSub"), trailing: exporting ? "hourglass-outline" : "share-outline", last: true) {
+        guard !exporting else { return }
+        Task { await export() }
+      }
+    }
+
+    SectionLabel(t("settings.groups.about")).padding(.leading, 10.5)
+    group {
+      row("map-outline", t("tour.replay"), sub: t("tour.replaySub"), chevron: true) {
+        TourStore.shared.replayAll()
+        HomeNavigation.shared.path.removeAll()
+      }
+      row("shield-checkmark-outline", t("settings.app.privacy"), sub: t("settings.app.privacySub"), chevron: true) { legal = .privacy }
+      row("document-text-outline", t("settings.app.terms"), sub: t("settings.app.termsSub"), chevron: true) { legal = .terms }
+      row("information-circle-outline", t("settings.app.version"), sub: Self.versionText)
+      row("heart-outline", t("settings.app.developer"), sub: t("settings.app.developerSub"), last: true)
+    }
+  }
+
+  // MARK: - Alt sayfalar
+
+  @ViewBuilder
+  private var locationSections: some View {
+    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
+    let districtName = Locations.district(Locations.selectedDistrictId)?.name
+    group {
+      row(
+        "location-outline", t("settings.location.prayerLocation"),
+        sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
+        chevron: true
+      ) {
+        HomeNavigation.shared.path.append(.location)
+      }
+      row("navigate-outline", t("settings.location.auto"), sub: t(detecting ? "settings.location.detecting" : "settings.location.autoSub"), trailing: detecting ? "sync-outline" : nil, chevron: !detecting, last: true) {
+        guard !detecting else { return }
+        Task { await autoDetect() }
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var appearanceSections: some View {
+    AppColorPicker().id("appColor")
+    AppIconPicker().id("appIcon")
+    group {
+      row("color-palette-outline", t("settings.widgetTheme.title"), sub: t("settings.widgetTheme.\(WidgetThemeStore.shared.theme.rawValue)"), chevron: true, last: true) {
+        chooseWidgetTheme()
+      }
     }
   }
 

@@ -153,6 +153,8 @@ enum WidgetSync {
   }
   private struct StoredLock: Codable {
     var lang: String
+    /// Havuz imzası (`LockVerses.signature`); eski kayıtta yok, o zaman günler yeniden üretilir.
+    var pool: String?
     var days: [StoredLockDay]
   }
 
@@ -163,11 +165,12 @@ enum WidgetSync {
     let lang = Localizer.shared.language.rawValue
     let today = localDateString()
     let tomorrow = localDateString(Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date())
+    let pool = LockVerses.signature(LockVerses.refs)
     let stored = LocalStore.decode(StoredLock.self, lockKey)
     var days: [StoredLockDay] = []
     for date in [today, tomorrow] {
       // Eski önbellekte (ref alanı yok) gün yeniden üretilir.
-      if let have = stored, have.lang == lang, let day = have.days.first(where: { $0.date == date }),
+      if let have = stored, have.lang == lang, have.pool == pool, let day = have.days.first(where: { $0.date == date }),
         day.items.allSatisfy({ !($0.ref ?? "").isEmpty })
       {
         days.append(day)
@@ -186,8 +189,8 @@ enum WidgetSync {
     guard !days.isEmpty else { return }
     // Ref'siz eski günler yeniden üretildiyse de kaydedilir; yoksa her açılışta yeniden çekilir.
     let refsChanged = stored?.days.contains { day in days.contains { $0.date == day.date } && day.items.contains { ($0.ref ?? "").isEmpty } } ?? false
-    if stored?.lang != lang || stored?.days.map(\.date) != days.map(\.date) || refsChanged {
-      LocalStore.encode(StoredLock(lang: lang, days: days), for: lockKey)
+    if stored?.lang != lang || stored?.pool != pool || stored?.days.map(\.date) != days.map(\.date) || refsChanged {
+      LocalStore.encode(StoredLock(lang: lang, pool: pool, days: days), for: lockKey)
     }
     WidgetBridge.updateLockVerses(days.map { day in
       ["date": day.date, "items": day.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic, "ref": $0.ref ?? ""] }]

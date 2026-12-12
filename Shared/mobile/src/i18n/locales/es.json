@@ -1117,6 +1117,19 @@
     "uc_aylar": "Inicio de los tres meses sagrados"
   },
   "settings": {
+    "groups": {
+      "general": "General",
+      "notifications": "Notificaciones",
+      "appearance": "Apariencia",
+      "data": "Datos",
+      "about": "Acerca de"
+    },
+    "pages": {
+      "prayer": "Notificaciones de oración",
+      "prayerSub": "Avisos de oración, adhan, silencio y prueba",
+      "reminders": "Recordatorios",
+      "remindersSub": "Versículos, hadices, noches sagradas, viernes, dhikr y ayuno"
+    },
     "adhan": {
       "foregroundHint": "Desactivado por defecto. En las oraciones elegidas, la notificación reproduce unos segundos del adhan.",
       "section": "Sonido del adhan",

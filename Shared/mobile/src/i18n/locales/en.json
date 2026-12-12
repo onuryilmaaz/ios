@@ -1102,6 +1102,19 @@
     "uc_aylar": "Start of the three holy months"
   },
   "settings": {
+    "groups": {
+      "general": "General",
+      "notifications": "Notifications",
+      "appearance": "Appearance",
+      "data": "Data",
+      "about": "About"
+    },
+    "pages": {
+      "prayer": "Prayer notifications",
+      "prayerSub": "Prayer alerts, adhan, mute and test",
+      "reminders": "Reminders",
+      "remindersSub": "Verses, hadith, holy nights, Friday, dhikr and fasting"
+    },
     "adhan": {
       "foregroundHint": "Off by default. On selected prayers, the notification plays a few seconds of the adhan.",
       "section": "Adhan sound",

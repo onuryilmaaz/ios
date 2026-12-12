@@ -1,27 +1,11 @@
 import SwiftUI
 
 extension SettingsView {
+  /// Namaz bildirimleri alt sayfası: vakit bildirimi, ezan, sessiz mod ve test.
   @ViewBuilder
-  var notificationSections: some View {
+  var prayerNotificationSections: some View {
     let store = NotificationStore.shared
     let prefs = store.preferences
-    SectionLabel(t("settings.mute.title")).padding(.leading, 10.5)
-    group {
-      TimelineView(.periodic(from: .now, by: 60)) { context in
-        if let until = prefs.muteUntil, until > context.date {
-          row("notifications-off-outline", t("settings.mute.activeLabel", ["time": muteRemaining(until, now: context.date)]),
-              sub: t("settings.mute.resumesAt", ["date": until.formatted(.dateTime.year().month(.abbreviated).day().hour().minute().locale(Localizer.shared.locale))]))
-          row("close-circle-outline", t("settings.mute.turnOff"), sub: t("settings.mute.turnOffSub"), chevron: true, last: true) {
-            store.unmute()
-            Toast.success(t("mute.enabled"), t("mute.enabledMessage"))
-          }
-        } else {
-          row("moon-outline", t("settings.mute.mute"), sub: t("settings.mute.muteSub"), chevron: true, last: true) { chooseMute() }
-        }
-      }
-    }
-    .id("mute")
-
     SectionLabel(t("settings.notifications.section")).padding(.leading, 10.5)
     group {
       row("notifications-outline", t("settings.notifications.prayer"), sub: t("settings.notifications.prayerSub"), last: !prefs.enabled,
@@ -50,6 +34,41 @@ extension SettingsView {
           prayerChips(adhan: false)
         }
         .padding(.horizontal, 14).padding(.vertical, 10.5)
+      }
+    }
+    .id("notifications")
+
+    SectionLabel(t("settings.adhan.section")).padding(.leading, 10.5)
+    group {
+      row("volume-high-outline", t("settings.adhan.title"), sub: t("settings.adhan.foregroundHint"))
+      VStack(alignment: .leading, spacing: 7) {
+        optionLabel("settings.adhan.which")
+        prayerChips(adhan: true)
+      }.padding(.horizontal, 14).padding(.vertical, 10.5)
+      if AuthStore.shared.user?.roles?.contains("admin") == true {
+        row("flask-outline", t("settings.adhan.test"), sub: t("settings.adhan.testSub"), chevron: true, last: true) { testAdhan() }
+      }
+    }
+    .id("adhan")
+    SectionLabel(t("settings.mute.title")).padding(.leading, 10.5)
+    group {
+      TimelineView(.periodic(from: .now, by: 60)) { context in
+        if let until = prefs.muteUntil, until > context.date {
+          row("notifications-off-outline", t("settings.mute.activeLabel", ["time": muteRemaining(until, now: context.date)]),
+              sub: t("settings.mute.resumesAt", ["date": until.formatted(.dateTime.year().month(.abbreviated).day().hour().minute().locale(Localizer.shared.locale))]))
+          row("close-circle-outline", t("settings.mute.turnOff"), sub: t("settings.mute.turnOffSub"), chevron: true, last: true) {
+            store.unmute()
+            Toast.success(t("mute.enabled"), t("mute.enabledMessage"))
+          }
+        } else {
+          row("moon-outline", t("settings.mute.mute"), sub: t("settings.mute.muteSub"), chevron: true, last: true) { chooseMute() }
+        }
+      }
+    }
+    .id("mute")
+
+    if prefs.enabled {
+      group {
         row("flask-outline", t("settings.notifications.test"), sub: t("settings.notifications.testSub"), chevron: true, last: true) {
           Task {
             let sent = await store.sendTest()
@@ -64,8 +83,13 @@ extension SettingsView {
         }
       }
     }
-    .id("notifications")
+  }
 
+  /// Hatırlatmalar alt sayfası: ayet ve hadis, kandil ve cuma, zikirler, Kur'an Öğren, nafile oruç.
+  @ViewBuilder
+  var reminderSections: some View {
+    let store = NotificationStore.shared
+    let prefs = store.preferences
     SectionLabel(t("settings.inspiration.section")).padding(.leading, 10.5)
     group {
       row("book-outline", t("settings.inspiration.section"), sub: t("settings.inspiration.sub"), last: !prefs.inspiration,
@@ -97,6 +121,20 @@ extension SettingsView {
         }.padding(.horizontal, 14).padding(.vertical, 10.5)
       }
     }
+    SectionLabel(t("settings.holidays.section")).padding(.leading, 10.5)
+    group {
+      row("moon-outline", t("settings.holidays.title"), sub: t("settings.holidays.sub"), toggle: preferenceBinding(\.religiousDays))
+      row("book-outline", t("settings.holidays.friday"), sub: t("settings.holidays.fridaySub"), toggle: preferenceBinding(\.friday))
+      if AuthStore.shared.isAuthenticated {
+        row("alarm-outline", t("settings.notifications.missed"), sub: t("settings.notifications.missedSub"), toggle: preferenceBinding(\.missed))
+      }
+      row("megaphone-outline", t("settings.notifications.announcements"), sub: t("settings.notifications.announcementsSub"), last: true,
+          toggle: Binding(get: { PushStore.shared.enabled }, set: { value in
+            Haptics.impact(.medium)
+            PushStore.shared.setEnabled(value)
+          }))
+    }
+    .id("announcements")
     if AppControlStore.shared.isOn("ezkar") {
       SectionLabel(t("ezkar.settingsSection")).padding(.leading, 10.5)
       group {
@@ -141,32 +179,6 @@ extension SettingsView {
       }
     }
     .id("nafile")
-    SectionLabel(t("settings.holidays.section")).padding(.leading, 10.5)
-    group {
-      row("moon-outline", t("settings.holidays.title"), sub: t("settings.holidays.sub"), toggle: preferenceBinding(\.religiousDays))
-      row("book-outline", t("settings.holidays.friday"), sub: t("settings.holidays.fridaySub"), toggle: preferenceBinding(\.friday))
-      if AuthStore.shared.isAuthenticated {
-        row("alarm-outline", t("settings.notifications.missed"), sub: t("settings.notifications.missedSub"), toggle: preferenceBinding(\.missed))
-      }
-      row("megaphone-outline", t("settings.notifications.announcements"), sub: t("settings.notifications.announcementsSub"), last: true,
-          toggle: Binding(get: { PushStore.shared.enabled }, set: { value in
-            Haptics.impact(.medium)
-            PushStore.shared.setEnabled(value)
-          }))
-    }
-    .id("announcements")
-    SectionLabel(t("settings.adhan.section")).padding(.leading, 10.5)
-    group {
-      row("volume-high-outline", t("settings.adhan.title"), sub: t("settings.adhan.foregroundHint"))
-      VStack(alignment: .leading, spacing: 7) {
-        optionLabel("settings.adhan.which")
-        prayerChips(adhan: true)
-      }.padding(.horizontal, 14).padding(.vertical, 10.5)
-      if AuthStore.shared.user?.roles?.contains("admin") == true {
-        row("flask-outline", t("settings.adhan.test"), sub: t("settings.adhan.testSub"), chevron: true, last: true) { testAdhan() }
-      }
-    }
-    .id("adhan")
   }
 
   private func optionLabel(_ key: String) -> some View {

@@ -1102,6 +1102,19 @@
     "uc_aylar": "Üç Ayların Başlangıcı"
   },
   "settings": {
+    "groups": {
+      "general": "Genel",
+      "notifications": "Bildirimler",
+      "appearance": "Görünüm",
+      "data": "Veriler",
+      "about": "Hakkında"
+    },
+    "pages": {
+      "prayer": "Namaz bildirimleri",
+      "prayerSub": "Vakit bildirimi, ezan, sessiz mod ve test",
+      "reminders": "Hatırlatmalar",
+      "remindersSub": "Ayet, hadis, kandil, cuma, zikir ve oruç"
+    },
     "adhan": {
       "foregroundHint": "Varsayılan olarak kapalı. Seçtiğin vakitlerde bildirim birkaç saniyelik ezan sesiyle gelir",
       "section": "Ezan Sesi",

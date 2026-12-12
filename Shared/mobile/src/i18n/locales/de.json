@@ -1117,6 +1117,19 @@
     "uc_aylar": "Beginn der drei heiligen Monate"
   },
   "settings": {
+    "groups": {
+      "general": "Allgemein",
+      "notifications": "Benachrichtigungen",
+      "appearance": "Darstellung",
+      "data": "Daten",
+      "about": "Info"
+    },
+    "pages": {
+      "prayer": "Gebetsbenachrichtigungen",
+      "prayerSub": "Gebetszeiten, Adhan, Stummschaltung und Test",
+      "reminders": "Erinnerungen",
+      "remindersSub": "Verse, Hadithe, heilige Nächte, Freitag, Dhikr und Fasten"
+    },
     "adhan": {
       "foregroundHint": "Standardmäßig aus. Bei gewählten Gebeten spielt die Benachrichtigung einige Sekunden des Adhan.",
       "section": "Adhan-Ton",

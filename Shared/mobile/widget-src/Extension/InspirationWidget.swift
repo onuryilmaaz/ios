@@ -248,40 +248,40 @@ struct InspirationAccessoryRectangularView: View {
     return "[\(r)]"
   }
 
-  /// (Arapça, meal) punto basamakları, büyükten küçüğe.
-  private static let sizes: [(CGFloat, CGFloat)] = [(22, 16), (20, 15), (18, 14), (16, 13), (14, 12)]
+  /// (Arapça, meal) punto basamakları, büyükten küçüğe. Havuz (`lockVerses.json`) yalnız en küçük basamakta tam sığan ayetleri içerir.
+  private static let sizes: [(CGFloat, CGFloat)] = [(22, 16), (20, 15), (18, 14), (16, 13), (15, 12), (14, 11), (13, 11), (12, 10)]
 
+  /// Meal ve sonunda küçük sure adı tek metin: ayrı satır yer kaplamaz.
+  private func meaningText(_ size: CGFloat) -> Text {
+    let body = Text(meaning).font(.system(size: size, weight: .medium))
+    guard let ref else { return body }
+    return body + Text("  " + ref).font(.system(size: max(9, size - 1), weight: .semibold).monospacedDigit()).foregroundColor(.secondary)
+  }
+
+  /// `last`: son çare; meal kesilmez, sığana kadar küçülür.
   private func block(_ arabicSize: CGFloat, _ meaningSize: CGFloat, last: Bool = false) -> some View {
     VStack(spacing: 2) {
       if !arabic.isEmpty {
         Text(arabic)
           .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: arabicSize))
           .multilineTextAlignment(.trailing)
-          .lineLimit(last ? 2 : 2)
-          .minimumScaleFactor(last ? 0.6 : 1)
+          .lineLimit(2)
+          .minimumScaleFactor(last ? 0.8 : 1)
           .frame(maxWidth: .infinity, alignment: .trailing)
           .environment(\.layoutDirection, .rightToLeft)
       }
-      Text(meaning)
-        .font(.system(size: meaningSize, weight: .medium))
+      meaningText(meaningSize)
         .multilineTextAlignment(.leading)
-        .lineLimit(last ? 3 : nil)
-        .minimumScaleFactor(last ? 0.6 : 1)
+        .minimumScaleFactor(last ? 0.7 : 1)
         .frame(maxWidth: .infinity, alignment: .leading)
-      if let ref {
-        Text(ref)
-          .font(.system(size: max(10, meaningSize - 4), weight: .semibold).monospacedDigit())
-          .opacity(0.7)
-          .frame(maxWidth: .infinity, alignment: .leading)
-      }
     }
     .fixedSize(horizontal: false, vertical: !last)
   }
 
   var body: some View {
-    // Kilit ekranı slotu sabit boyutlu: sığan en büyük punto seçilir.
+    // Kilit ekranı slotu sabit boyutlu: Arapça + mealin tam sığan en büyük puntosu seçilir; meal kesilmez.
     ViewThatFits(in: .vertical) {
-      ForEach(Array(Self.sizes.dropLast().enumerated()), id: \.offset) { _, s in block(s.0, s.1) }
+      ForEach(Array(Self.sizes.enumerated()), id: \.offset) { _, s in block(s.0, s.1) }
       block(Self.sizes[Self.sizes.count - 1].0, Self.sizes[Self.sizes.count - 1].1, last: true)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -325,7 +325,24 @@ struct InspirationWidgetEntryView: View {
   @Environment(\.widgetFamily) var family
   let entry: InspirationEntry
 
+  /// Kilit ekranında dokununca o ayet Kur'an'da açılır (`salah://sure/<s>/<a>`); diğerleri ana sayfa.
+  private var link: URL? {
+    let lock: Bool
+    if #available(iOS 16.0, *) { lock = [.accessoryRectangular, .accessoryInline].contains(family) } else { lock = false }
+    if lock, let r = entry.verse?.ref {
+      let parts = r.split(separator: ":")
+      if parts.count == 2, let s = Int(parts[0]), let a = parts[1].split(separator: "-").first.flatMap({ Int($0) }) {
+        return URL(string: "salah://sure/\(s)/\(a)")
+      }
+    }
+    return URL(string: "salah://home")
+  }
+
   var body: some View {
+    content.widgetURL(link)
+  }
+
+  @ViewBuilder private var content: some View {
     switch family {
     case .systemSmall:
       InspirationSmallView(entry: entry)
@@ -355,7 +372,6 @@ struct InspirationWidget: Widget {
           entry: InspirationEntry(date: entry.date, data: entry.data, verse: entry.verse, theme: theme))
           .galleryPlaceholderReadable()
       }
-      .widgetURL(URL(string: "salah://home"))
     }
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("insp.name"))

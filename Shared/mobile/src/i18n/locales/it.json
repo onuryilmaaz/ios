@@ -1117,6 +1117,19 @@
     "uc_aylar": "Inizio dei tre mesi sacri"
   },
   "settings": {
+    "groups": {
+      "general": "Generale",
+      "notifications": "Notifiche",
+      "appearance": "Aspetto",
+      "data": "Dati",
+      "about": "Informazioni"
+    },
+    "pages": {
+      "prayer": "Notifiche di preghiera",
+      "prayerSub": "Avvisi di preghiera, adhan, silenzioso e prova",
+      "reminders": "Promemoria",
+      "remindersSub": "Versetti, hadith, notti sante, venerdì, dhikr e digiuno"
+    },
     "adhan": {
       "foregroundHint": "Disattivato per impostazione predefinita. Per le preghiere selezionate, la notifica riproduce alcuni secondi di adhan.",
       "section": "Suono dell'Adhan",

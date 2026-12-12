@@ -1117,6 +1117,19 @@
     "uc_aylar": "Permulaan tiga bulan mulia"
   },
   "settings": {
+    "groups": {
+      "general": "Umum",
+      "notifications": "Pemberitahuan",
+      "appearance": "Penampilan",
+      "data": "Data",
+      "about": "Perihal"
+    },
+    "pages": {
+      "prayer": "Pemberitahuan solat",
+      "prayerSub": "Amaran solat, azan, senyap dan ujian",
+      "reminders": "Peringatan",
+      "remindersSub": "Ayat, hadis, malam mulia, Jumaat, zikir dan puasa"
+    },
     "adhan": {
       "foregroundHint": "Dimatikan secara lalai. Bagi waktu solat yang dipilih, pemberitahuan memainkan azan selama beberapa saat.",
       "section": "Bunyi azan",
