@@ -47,6 +47,7 @@ enum HomeRoute: Hashable {
   case yearSummary
   case organizations
   case organization(String)
+  case orgAppearance(String)
   case organizationInvites(OrgModels.Summary)
   case organizationPending(OrgModels.Summary)
   case organizationLearners(OrgModels.Summary)
@@ -71,7 +72,7 @@ enum HomeRoute: Hashable {
     case .dhikr: "dhikr"
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
-    case .organizations, .organization, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
+    case .organizations, .organization, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
     case .topics, .topic, .topicsSaved: "topics"
@@ -153,6 +154,7 @@ enum HomeRoute: Hashable {
     case .yearSummary: YearSummaryView()
     case .organizations: OrganizationsView()
     case .organization(let id): OrganizationView(id: id)
+    case .orgAppearance(let id): OrgAppearanceView(id: id)
     case .organizationInvites(let org): OrgInvitesView(org: org)
     case .organizationPending(let org): OrgPendingView(org: org)
     case .organizationLearners(let org): OrgLearnersView(org: org)

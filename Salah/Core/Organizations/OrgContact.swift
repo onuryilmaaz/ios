@@ -73,15 +73,28 @@ enum OrgContactKind: String, CaseIterable {
     }
   }
 
-  /// Genel sistem simgesi (Ionicons); marka logosu yok.
+  /// Ionicons simgesi (marka logoları dahil). Telegram logosu pakette yok: en yakın genel simge.
   var icon: String {
     switch self {
     case .address: "location-outline"
     case .phone: "call-outline"
-    case .whatsapp: "chatbubble-outline"
+    case .whatsapp: "logo-whatsapp"
     case .email: "mail-outline"
     case .website: "globe-outline"
-    case .instagram, .x, .facebook, .youtube, .tiktok, .telegram: "at-outline"
+    case .instagram: "logo-instagram"
+    case .x: "logo-x"
+    case .facebook: "logo-facebook"
+    case .youtube: "logo-youtube"
+    case .tiktok: "logo-tiktok"
+    case .telegram: "paper-plane-outline"
+    }
+  }
+
+  /// Sosyal ağ mı (alttaki yuvarlak düğme dizisi).
+  var isSocial: Bool {
+    switch self {
+    case .instagram, .x, .facebook, .youtube, .tiktok, .telegram: true
+    default: false
     }
   }
 }

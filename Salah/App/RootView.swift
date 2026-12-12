@@ -489,12 +489,13 @@ enum DebugLaunch {
     return route.map { [$0] }
   }
 
-  ///   -SalahDebugRoute settings|profile|account|location|orgs|org:<id> → Ana sayfa yığınında ekranı açar
+  ///   -SalahDebugRoute settings|profile|account|location|orgs|org:<id>|orglook → Ana sayfa yığınında ekranı açar
   static var route: HomeRoute? {
     #if DEBUG
       switch UserDefaults.standard.string(forKey: "SalahDebugRoute") {
       case "settings": return .settings
       case "orgs": return .organizations
+      case "orglook": return .orgAppearance(OrganizationStore.shared.active?.org.id ?? "")
       case let r? where r.hasPrefix("org:"): return .organization(String(r.dropFirst(4)))
       case "imsakiye": return .imsakiye
       case "hatim": return .hatimPlan

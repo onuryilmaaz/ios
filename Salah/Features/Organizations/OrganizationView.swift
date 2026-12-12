@@ -26,6 +26,7 @@ struct OrganizationView: View {
             events(page.events)
             // Dernek hatimleri şimdilik gizli (karar 2026-12-12); geri açmak için bu satırı etkinleştir.
             // hatims(page.hatims, role: page.membership.role)
+            appearanceLink
             management(page)
             settings(page)
           }
@@ -112,6 +113,22 @@ struct OrganizationView: View {
     .background(tokens.surface)
     .clipShape(.rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+  }
+
+  /// Görünüm ayarları ayrı ekranda: tek satırlık kart-düğme.
+  private var appearanceLink: some View {
+    Button { Haptics.impact(.light); HomeNavigation.shared.path.append(.orgAppearance(id)) } label: {
+      HStack(spacing: 10) {
+        Ionicon("color-palette-outline", size: 18, color: tokens.accent).frame(width: 34, height: 34).background(tokens.accentSoft, in: .circle)
+        Text(t("orgs.settingsLook")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+        Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
+      }
+      .padding(.horizontal, 17.5).frame(maxWidth: .infinity, minHeight: 64)
+      .background(tokens.surface, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle(pressedOpacity: 0.7))
   }
 
   private func section(_ icon: String, _ key: String) -> some View {
@@ -248,62 +265,12 @@ struct OrganizationView: View {
   private func settings(_ page: OrgModels.Page) -> some View {
     let membership = page.membership
     let org = membership.org
-    Card {
-      section("color-palette-outline", "orgs.settingsLook")
-      Toggle(isOn: Binding(get: { OrganizationStore.shared.orgView }, set: { Haptics.impact(.medium); OrganizationStore.shared.setOrgView($0) })) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.view.title")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-          Text(t("orgs.view.sub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        }
-      }
-      .tint(tokens.accent)
-      Divider().overlay(tokens.line).padding(.vertical, 6)
-      Toggle(isOn: Binding(get: { OrganizationStore.shared.logoVisible }, set: { Haptics.impact(.medium); OrganizationStore.shared.setLogoVisible($0) })) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.showLogo")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-          Text(t("orgs.showLogoHint")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        }
-      }
-      .tint(tokens.accent)
-      watermarkToggle("orgs.watermarkWidgets", isOn: OrganizationStore.shared.watermarkWidgets) { OrganizationStore.shared.setWatermarkWidgets($0) }
-      watermarkToggle("orgs.watermarkWatch", isOn: OrganizationStore.shared.watermarkWatch) { OrganizationStore.shared.setWatermarkWatch($0) }
-      Text(t("orgs.watermarkHint")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 4)
-    }
-    Card {
-      section("shield-checkmark-outline", "orgs.settingsPrivacy")
-      Toggle(isOn: Binding(get: { membership.shareLearn }, set: { on in Haptics.impact(.medium); Task { await setShareLearn(on) } })) {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.shareLearn")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-          Text(t("orgs.shareLearnSub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        }
-      }
-      .tint(tokens.accent)
-      if !(org.city ?? "").isEmpty {
-        Divider().overlay(tokens.line).padding(.vertical, 6)
-        quiet("orgs.setLocation", color: tokens.accent) { setLocation(org) }
-      }
-      Text(t("orgs.privacy")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 10)
-    }
     if OrgLogic.canLeave(membership.role) {
       quiet("orgs.leave", color: tokens.danger) {
         AppAlert.confirm(t("orgs.leave"), t("orgs.leaveConfirm", ["name": org.name]), destructive: true) { await leave() }
       }
       .padding(.horizontal, 4)
     }
-  }
-
-  /// Filigran anahtarı: "logoyu göster" kapalıyken pasif.
-  private func watermarkToggle(_ key: String, isOn: Bool, set: @escaping (Bool) -> Void) -> some View {
-    Toggle(isOn: Binding(get: { isOn }, set: { Haptics.impact(.medium); set($0) })) {
-      Text(t(key)).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-    }
-    .tint(tokens.accent)
-    .disabled(!OrganizationStore.shared.logoVisible)
-    .padding(.top, 10)
   }
 
   private func quiet(_ key: String, color: Color, action: @escaping () -> Void) -> some View {
@@ -329,17 +296,6 @@ struct OrganizationView: View {
     }
   }
 
-  private func setShareLearn(_ on: Bool) async {
-    do {
-      let membership = try await OrganizationAPI.setShareLearn(id, on)
-      page?.membership = membership
-      OrganizationStore.shared.update(membership)
-    } catch {
-      Haptics.notify(.error)
-      Toast.error(t("common.error"), OrganizationAPI.errorText(error))
-    }
-  }
-
   private func leave() async {
     do {
       try await OrganizationAPI.leave(id)
@@ -349,19 +305,6 @@ struct OrganizationView: View {
     } catch {
       Haptics.notify(.error)
       Toast.error(t("common.error"), OrganizationAPI.errorText(error))
-    }
-  }
-
-  private func setLocation(_ org: OrgModels.Summary) {
-    guard let place = OrgLogic.location(city: org.city, district: org.district) else {
-      Toast.warning(t("orgs.locationNotFound"))
-      return
-    }
-    let name = Locations.displayName(Locations.district(place.districtId)?.name ?? org.city ?? "")
-    AppAlert.confirm(t("orgs.setLocation"), t("orgs.setLocationConfirm", ["place": name])) {
-      Locations.select(stateId: place.stateId, districtId: place.districtId, source: "manual")
-      Haptics.notify(.success)
-      Toast.success(t("orgs.locationSet"))
     }
   }
 

@@ -306,6 +306,7 @@
 		9F578BA23F520D26D4553ACF /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
 		9F9B7D9EAA486D62C4DD889C /* DailyReadingSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C18F6A213B410AE74E24F1B7 /* DailyReadingSync.swift */; };
 		9FAB6761DB299AB07874A079 /* SalahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCDC01270443ADA8787FCBF /* SalahApp.swift */; };
+		A1F31DC3EABDCF3A92772276 /* OrgAppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5AAF9F69494A8914A2FDA6 /* OrgAppearanceView.swift */; };
 		A25356B07B69E0383409F7FB /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31432C081AD6E1EDD14B6148 /* WatchBridge.swift */; };
 		A2CB14AE7E355D52347B74F2 /* SceneAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2028B67341DBA3E7426C304 /* SceneAnimation.swift */; };
 		A2DFFB554A2041DC1C450A1B /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C34D1C386A70AE5BB19958A /* LocalStore.swift */; };
@@ -600,6 +601,7 @@
 		0D7D8EC71416898050A71950 /* OrgWatermark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrgWatermark.swift; sourceTree = "<group>"; };
 		0D8CF70659F3FB12E63DBDAA /* HadithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithService.swift; sourceTree = "<group>"; };
 		0DCC727942763A8C01CAC694 /* learn-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-words.json"; sourceTree = "<group>"; };
+		0F5AAF9F69494A8914A2FDA6 /* OrgAppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrgAppearanceView.swift; sourceTree = "<group>"; };
 		0F6B8C584228EF943412E1D8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0F80AD6FA3FAEFB2C32F07A6 /* PresenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresenceStore.swift; sourceTree = "<group>"; };
 		1076DA819BC3496E0F85C8C4 /* locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = locales; path = Shared/mobile/src/i18n/locales; sourceTree = SOURCE_ROOT; };
@@ -2054,6 +2056,7 @@
 			children = (
 				47908F12DE0C36C825D9AA8D /* OrganizationsView.swift */,
 				51589B4151305BC61F639ED7 /* OrganizationView.swift */,
+				0F5AAF9F69494A8914A2FDA6 /* OrgAppearanceView.swift */,
 				C7CEC33DA0AF93563EEF8956 /* OrgComponents.swift */,
 				A795157CF9DCC399048ECC5C /* OrgManageViews.swift */,
 			);
@@ -2942,6 +2945,7 @@
 				3936FDC06A59E1061997584C /* NotificationViews.swift in Sources */,
 				EFDC4CA7651CB250B4BBAFE1 /* OfflineQueue.swift in Sources */,
 				A440DC2D18F410DF1A21C999 /* OnboardingView.swift in Sources */,
+				A1F31DC3EABDCF3A92772276 /* OrgAppearanceView.swift in Sources */,
 				FC345F512E5CDCA1F0E0ECB6 /* OrgBannerSync.swift in Sources */,
 				CE26A4C2C2403E93C905C478 /* OrgComponents.swift in Sources */,
 				92ECFFE2C5B5E351C3368995 /* OrgContact.swift in Sources */,

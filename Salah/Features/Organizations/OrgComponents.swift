@@ -457,8 +457,8 @@ struct OrgContactBar: View {
   }
 }
 
-/// Dernek sayfasındaki "İletişim" kartı: adres (yol tarifi düğmesiyle) ve varsa telefon, WhatsApp, e-posta, web, sosyal ağlar satırları.
-/// Satıra dokununca açar, uzun basınca metni kopyalar. Hiç bilgi yoksa görünmez.
+/// Dernek sayfasındaki "İletişim" kartı: üstte adres bloğu ve "Yol tarifi" / "Ara" kapsül düğmeleri, altında telefon, WhatsApp, e-posta, web satırları
+/// ve sosyal ağların yuvarlak simge düğmeleri. Dokununca açar, uzun basınca metni kopyalar. Hiç bilgi yoksa görünmez.
 struct OrgContactCard: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.openURL) private var openURL
@@ -467,48 +467,103 @@ struct OrgContactCard: View {
   var body: some View {
     let items = OrgContactLogic.contactItems(contact)
     if !items.isEmpty {
+      let address = items.first { $0.kind == .address }
+      let phone = items.first { $0.kind == .phone }
+      let rows = items.filter { [.phone, .whatsapp, .email, .website].contains($0.kind) }
+      let socials = items.filter { $0.kind.isSocial }
       Card {
         HStack(spacing: 8) {
           Ionicon("call-outline", size: 18, color: tokens.accent)
           Text(t("orgs.contactTitle")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
         }
-        .padding(.bottom, 8)
-        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-          if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
+        .padding(.bottom, 12)
+        if let address {
+          addressBlock(address, phone: phone)
+          if !rows.isEmpty || !socials.isEmpty { Divider().overlay(tokens.line).padding(.vertical, 12) }
+        }
+        ForEach(Array(rows.enumerated()), id: \.element.id) { index, item in
+          if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 6) }
           row(item)
+        }
+        if !socials.isEmpty {
+          if !rows.isEmpty { Divider().overlay(tokens.line).padding(.vertical, 12) }
+          FlowLayout(spacing: 10) {
+            ForEach(socials) { item in socialButton(item) }
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
         }
       }
     }
   }
 
+  private func iconBox(_ name: String) -> some View {
+    Ionicon(name, size: 18, color: tokens.accent)
+      .frame(width: 34, height: 34).background(tokens.accentSoft, in: .circle)
+  }
+
+  private func addressBlock(_ item: OrgContactItem, phone: OrgContactItem?) -> some View {
+    VStack(alignment: .leading, spacing: 12) {
+      HStack(alignment: .top, spacing: 12) {
+        iconBox(item.kind.icon)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(t(item.kind.titleKey)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+          Text(item.text).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+            .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .contentShape(.rect)
+      .onTapGesture { open(item) }
+      .onLongPressGesture { copy(item) }
+      .accessibilityElement(children: .combine)
+      .accessibilityAddTraits(.isButton)
+      HStack(spacing: 10) {
+        capsule("navigate-outline", t("orgs.contactDirections")) { open(item) }
+        if let phone { capsule("call-outline", t("orgs.contactCall")) { open(phone) } }
+      }
+    }
+  }
+
+  private func capsule(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      HStack(spacing: 6) {
+        Ionicon(icon, size: 16, color: tokens.accent)
+        Text(title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.accent).lineLimit(1)
+      }
+      .frame(maxWidth: .infinity, minHeight: 44)
+      .background(tokens.accentSoft, in: .capsule)
+    }
+    .buttonStyle(PressableStyle())
+  }
+
   private func row(_ item: OrgContactItem) -> some View {
-    HStack(alignment: .top, spacing: 12) {
-      Ionicon(item.kind.icon, size: 18, color: tokens.accent)
-        .frame(width: 34, height: 34).background(tokens.accentSoft, in: .circle)
-      VStack(alignment: .leading, spacing: 3) {
+    HStack(spacing: 12) {
+      iconBox(item.kind.icon)
+      VStack(alignment: .leading, spacing: 2) {
         Text(t(item.kind.titleKey)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
         Text(item.text).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
           .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
-        if item.kind == .address {
-          Button { open(item) } label: {
-            HStack(spacing: 6) {
-              Ionicon("navigate-outline", size: 14, color: tokens.accent)
-              Text(t("orgs.contactDirections")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.accent)
-            }
-            .padding(.horizontal, 12).frame(height: 32)
-            .background(tokens.accentSoft, in: .capsule)
-          }
-          .buttonStyle(PressableStyle())
-          .padding(.top, 5)
-        }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
+      Ionicon(item.kind == .whatsapp || item.kind == .website ? "open-outline" : dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
     }
+    .frame(minHeight: 44)
     .contentShape(.rect)
     .onTapGesture { open(item) }
     .onLongPressGesture { copy(item) }
     .accessibilityElement(children: .combine)
     .accessibilityAddTraits(.isButton)
+  }
+
+  private func socialButton(_ item: OrgContactItem) -> some View {
+    Button { open(item) } label: {
+      Ionicon(item.kind.icon, size: 20, color: tokens.accent)
+        .frame(width: 44, height: 44).background(tokens.accentSoft, in: .circle)
+        .contentShape(.circle)
+    }
+    .buttonStyle(PressableStyle())
+    .onLongPressGesture { copy(item) }
+    .accessibilityLabel(t(item.kind.titleKey))
   }
 
   private func open(_ item: OrgContactItem) {
