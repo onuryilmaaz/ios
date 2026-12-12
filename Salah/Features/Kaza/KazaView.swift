@@ -9,6 +9,7 @@ struct KazaView: View {
     let store = KazaStore.shared
     VStack(spacing: 0) {
       StandardHeader(title: t("kaza.title"))
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
           ScreenScene(scene: "tools").padding(.bottom, -4)
@@ -26,6 +27,8 @@ struct KazaView: View {
       }
       .scrollIndicators(.hidden)
       .refreshable { await store.fetch() }
+      .tourScroll(proxy, top: nil)
+      }
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)

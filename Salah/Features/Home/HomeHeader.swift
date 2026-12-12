@@ -54,6 +54,7 @@ struct HomeHeader: View {
           .padding(3)
           .background(.white.opacity(0.1), in: .capsule)
           .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
+          .tourAnchor("home.orgLogo")
         } else {
           profileButton(size: 35, framed: true)
         }

@@ -287,6 +287,9 @@ enum PrayerLiveActivity {
     await LiveActivityStarter.shared.send()
   }
 
+  /// Yerel (Debug test ekranından başlatılan) kartı tanınmış sayar: `adoptPushStarted` onu push ile başlamış sanıp sunucu takvimine yazmaz.
+  static func registerLocal(_ id: String) { knownIDs.insert(id) }
+
   /// Açık kart sayısı (push ile başlatma gereksiz ise atlansın diye değil, Canlı Etkinlik kapanışını izlemek için).
   static var hasCard: Bool { !Activity<SitePongActivityAttributes>.activities.isEmpty }
 

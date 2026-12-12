@@ -1370,6 +1370,14 @@
       "custom": {
         "body": "Toca para editar, mantén pulsado para eliminar.",
         "title": "Alarma personalizada"
+      },
+      "next": {
+        "body": "Aquí está la más cercana de tus alarmas programadas.",
+        "title": "Próxima alarma"
+      },
+      "prayers": {
+        "body": "Para cada oración, programa una o varias alarmas antes o después del adhan.",
+        "title": "Alarmas de oración"
       }
     },
     "assistant": {
@@ -1388,6 +1396,16 @@
       "suggestions": {
         "body": "¿No sabes qué preguntar? Empieza con una de estas sugerencias.",
         "title": "Preguntas sugeridas"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Recorre el mes hiyri con las flechas. Hoy aparece resaltado y los días especiales llevan un punto dorado.",
+        "title": "Mes hiyri"
+      },
+      "upcoming": {
+        "body": "Mira cuántos días faltan para las noches sagradas, las fiestas y otros días importantes.",
+        "title": "Próximos días especiales"
       }
     },
     "dhikr": {
@@ -1415,6 +1433,16 @@
         "title": "Repaso de hoy"
       }
     },
+    "history": {
+      "days": {
+        "body": "Toca un día para marcar o corregir las oraciones que hiciste ese día. Tu racha se actualiza sola.",
+        "title": "Días pasados"
+      },
+      "kaza": {
+        "body": "Ve desde aquí a la pantalla de Qada para ver tu deuda y actualizar sus contadores.",
+        "title": "Tu deuda de qada"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Gestiona las alarmas programadas automáticamente según los horarios de oración.",
@@ -1424,13 +1452,25 @@
         "body": "Crea un círculo con amigos o familia y mantened vuestra racha juntos.",
         "title": "Círculos de racha"
       },
+      "dayRing": {
+        "body": "Los horarios de oración y los tiempos desaconsejados del día en un solo círculo. Mira de un vistazo en qué punto del día estás.",
+        "title": "Círculo del día"
+      },
       "dhikr": {
         "body": "Cuenta el tasbih tras la oración o cualquier dhikr que elijas.",
         "title": "Contador de dhikr"
       },
+      "discover": {
+        "body": "Aquí están los dhikr, la lectura del día, los temas, los relatos, los fondos de pantalla y las tarjetas de felicitación. Desliza hacia un lado para verlos todos.",
+        "title": "Descubre"
+      },
       "hero": {
-        "body": "Aquí verás el tiempo restante hasta la próxima oración y todos los horarios de hoy.",
+        "body": "Aquí están el tiempo que falta para la próxima oración y los horarios de hoy. En Ramadán se convierte en la cuenta atrás del iftar y el suhur.",
         "title": "Próxima oración"
+      },
+      "inspiration": {
+        "body": "Un versículo o un hadiz cada día. Para recibirlo como notificación, mira la página Recordatorios en Ajustes.",
+        "title": "Inspiración del día"
       },
       "kaza": {
         "body": "Calcula las oraciones que te faltan y ve cómo baja el contador al recuperarlas.",
@@ -1444,12 +1484,16 @@
         "body": "Los horarios de oración se calculan para esta zona. Toca para cambiarla.",
         "title": "Tu ubicación"
       },
+      "orgLogo": {
+        "body": "Aquí está el logotipo de la asociación a la que perteneces. Tócalo para abrir la página de tu asociación. El botón de perfil también está dentro de esta cápsula.",
+        "title": "Tu asociación"
+      },
       "profile": {
-        "body": "Tu cuenta, notificaciones, idioma y ajustes de tema están aquí.",
-        "title": "Perfil y ajustes"
+        "body": "Aquí están tu cuenta, tus insignias y los Ajustes. La ubicación, el idioma, las notificaciones y la apariencia están dentro de Ajustes. Si no has iniciado sesión, este botón abre la pantalla de acceso.",
+        "title": "Perfil"
       },
       "qibla": {
-        "body": "Usa la brújula para encontrar la dirección de la Qibla desde donde estés.",
+        "body": "Encuentra la dirección de la qibla con la brújula o con la cámara. También puedes elegir el tema de la brújula.",
         "title": "Qibla"
       },
       "quickActions": {
@@ -1461,8 +1505,8 @@
         "title": "Tu racha de oraciones"
       },
       "tabs": {
-        "body": "Usa las pestañas inferiores para leer el Corán, registrar tu adoración y hacer preguntas.",
-        "title": "Más secciones"
+        "body": "Usa las pestañas inferiores para ir al Corán, al aprendizaje del Corán, al registro de adoración y a tus preguntas.",
+        "title": "Otras secciones"
       },
       "times": {
         "body": "Toca un horario de oración para programar rápidamente una alarma.",
@@ -1510,7 +1554,49 @@
       }
     },
     "next": "Siguiente",
+    "org": {
+      "announcements": {
+        "body": "Aquí están los anuncios y eventos que publica tu asociación.",
+        "title": "Anuncios y eventos"
+      },
+      "appearance": {
+        "body": "Cambia el color de la app al de tu asociación y activa o desactiva el logotipo y las marcas de agua.",
+        "title": "Apariencia"
+      },
+      "contact": {
+        "body": "La dirección, el teléfono y las redes sociales de tu asociación. Toca para llamar, obtener indicaciones o copiar.",
+        "title": "Contacto"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "Las insignias que ganes se reúnen aquí.",
+        "title": "Tus insignias"
+      },
+      "menu": {
+        "body": "Aquí están los ajustes de la app, la contraseña, el correo y las acciones de la cuenta.",
+        "title": "Ajustes y cuenta"
+      },
+      "theme": {
+        "body": "Cambia entre el tema claro y el oscuro con un toque.",
+        "title": "Tema claro y oscuro"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Abre la cámara y sostén el teléfono en vertical; la dirección de la qibla se marca sobre la imagen. Con el mismo botón vuelves a la brújula.",
+        "title": "Vista de cámara"
+      },
+      "dial": {
+        "body": "Sostén el teléfono plano y gíralo hasta que la flecha llegue a la marca de la Kaaba. La pantalla te avisa cuando estás alineado.",
+        "title": "Dirección de la qibla"
+      },
+      "themes": {
+        "body": "Elige uno de los cinco temas. Tu elección se recuerda.",
+        "title": "Tema de la brújula"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Vuelve con un toque a la última aleya que leíste.",
@@ -1539,18 +1625,45 @@
     },
     "replay": "Repetir recorridos de la app",
     "replaySub": "Muestra de nuevo las introducciones de pantalla",
+    "settings": {
+      "about": {
+        "body": "Puedes reiniciar estas presentaciones aquí cuando quieras.",
+        "title": "Ver la visita de nuevo"
+      },
+      "appearance": {
+        "body": "Elige el color de la app, el icono de la app y el tema del widget. En Ramadán el color cambia solo según la hora del día.",
+        "title": "Apariencia"
+      },
+      "general": {
+        "body": "Elige aquí tu ubicación de oración, el idioma de la app y tu asociación (si tienes una).",
+        "title": "Ubicación, idioma y asociación"
+      },
+      "notifications": {
+        "body": "Las notificaciones de oración y adhan, los recordatorios de versículos, hadices, viernes y ayuno, y las alarmas tienen cada uno su página.",
+        "title": "Notificaciones y alarmas"
+      }
+    },
     "skip": "Saltar recorrido",
+    "skipAll": "Omitir todo",
     "tracker": {
       "activities": {
         "body": "Registra aquí lectura del Corán y libros, oraciones voluntarias, ayunos, caridad, dua y memorización.",
         "title": "Añadir adoración"
+      },
+      "hatim": {
+        "body": "Aquí ves cuánto de tu Khatm está completo según las páginas que has leído.",
+        "title": "Tu progreso del Khatm"
+      },
+      "heatmap": {
+        "body": "Cada cuadro es un día. Toca un día para ver y editar sus registros.",
+        "title": "Mapa de adoración"
       },
       "hero": {
         "body": "Aquí se muestran los registros de hoy y cuántos tipos de adoración realizaste.",
         "title": "Resumen de hoy"
       },
       "insights": {
-        "body": "Aquí están tu resumen del periodo, el mapa de adoración y el progreso del Khatm.",
+        "body": "Aquí está tu resumen de adoración del periodo que elijas.",
         "title": "Estadísticas"
       },
       "year": {

@@ -14,7 +14,8 @@ struct PrayerHistoryView: View {
   var body: some View {
     VStack(spacing: 0) {
       StandardHeader(title: t("history.title"))
-      dateStrip
+      dateStrip.tourAnchor("history.days")
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 16) {
           header
@@ -26,16 +27,24 @@ struct PrayerHistoryView: View {
               .padding(.bottom, 7)
             DayPrayerList(day: selected, done: $done)
           }
-          if KazaStore.shared.available { kazaLink }
+          if KazaStore.shared.available { kazaLink.tourAnchor("history.kaza") }
           info.padding(.bottom, 84)
         }
         .padding(16)
         .padding(.bottom, 24)
       }
       .scrollIndicators(.hidden)
+      .tourScroll(proxy, top: nil)
+      }
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
+    // İlk açılışta bir kez (kaza kartı yoksa o adım düşer).
+    .task(id: TourStore.shared.replayNonce) {
+      await TourStore.shared.startIfNeeded(.history) {
+        TourStore.shared.anchors["history.days"] != nil && HomeNavigation.shared.path.last == .history
+      }
+    }
   }
 
   private var dateStrip: some View {

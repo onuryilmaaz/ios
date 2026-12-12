@@ -20,12 +20,13 @@ struct ProfileView: View {
     let user = AuthStore.shared.user
     VStack(spacing: 0) {
       StandardHeader(title: t("profile.title"))
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 0) {
           header(user)
             .padding(.bottom, 21)
 
-          BadgeShowcase().padding(.horizontal, 14).padding(.bottom, 14)
+          BadgeShowcase().tourAnchor("profile.badges").padding(.horizontal, 14).padding(.bottom, 14)
 
           personalInfo(user).padding(.horizontal, 14).padding(.bottom, 14)
 
@@ -33,19 +34,28 @@ struct ProfileView: View {
             adminCard.padding(.horizontal, 14).padding(.bottom, 14)
           }
 
-          themeRow.padding(.horizontal, 14).padding(.bottom, 14)
+          themeRow.tourAnchor("profile.theme").padding(.horizontal, 14).padding(.bottom, 14)
 
-          settingsMenu.padding(.horizontal, 14).padding(.bottom, 56)
+          settingsMenu.tourAnchor("profile.menu").padding(.horizontal, 14).padding(.bottom, 56)
         }
       }
       .scrollIndicators(.hidden)
       .scrollDismissesKeyboard(.interactively)
       .refreshable { await load() }
+      .tourScroll(proxy, top: nil)
+      }
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
     .overlay { if uploading { UploadOverlay(message: t("profile.uploading")) } }
     .task { await load() }
+    // İlk açılışta bir kez (giriş isteyen ekran).
+    .task(id: TourStore.shared.replayNonce) {
+      guard AuthStore.shared.isAuthenticated else { return }
+      await TourStore.shared.startIfNeeded(.profile) {
+        TourStore.shared.anchors["profile.badges"] != nil && HomeNavigation.shared.path.last == .profile && !editing && !photoPickerShown
+      }
+    }
     .onChange(of: photoItem) { _, item in
       guard let item else { return }
       Task { await upload(item) }

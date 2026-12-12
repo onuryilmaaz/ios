@@ -36,6 +36,7 @@ struct SurahBrowserView: View {
         QuranSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"))
           .tourAnchor("quran.search")
           .padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 7)
+        ScrollViewReader { proxy in
         ScrollView {
           LazyVStack(spacing: 0) {
             if query.isEmpty && !loading { continueCards }
@@ -80,7 +81,8 @@ struct SurahBrowserView: View {
               }
             }
           }.padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 24)
-        }.scrollIndicators(.hidden)
+        }.scrollIndicators(.hidden).tourScroll(proxy, top: nil)
+        }
       }
       .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
       .navigationDestination(for: QuranRoute.self) { route in
@@ -98,7 +100,8 @@ struct SurahBrowserView: View {
         guard AuthStore.shared.isAuthenticated else { return }
         let tour: Tour = TourStore.shared.isDone("quran") ? .quranNew : .quran
         await TourStore.shared.startIfNeeded(tour) {
-          !loading && nav.path.isEmpty && nav.mushaf == nil && TourStore.shared.anchors["quran.list"] != nil
+          // Liste satırı tembel (küçük ekranda çapası hiç oluşmayabilir): hazır olmak için üstteki sabit öğeler yeter.
+          !loading && !downloadsOpen && nav.path.isEmpty && nav.mushaf == nil && TourStore.shared.anchors["quran.search"] != nil
         }
       }
     }

@@ -32,24 +32,31 @@ struct Tour: Sendable {
   /// Ana sayfa; girişliyse seri ve kısayol adımları da eklenir. Yeni kartlar (zikirmatik, kaza, düzen) da içindedir;
   /// eski turu görmüş kullanıcıya bunlar `homeNew` olarak ayrıca gösterilir.
   static func home(signedIn: Bool) -> Tour {
-    let base: [Step] = [
-      .init(anchor: "home.location", icon: "location"),
+    // Sıra ekrandaki sıraya göre; kaydırılan adımlar başlarken öğenin konumuna göre de dizilir (kullanıcı düzenini değiştirmiş olabilir).
+    let head: [Step] = [
       .init(anchor: "home.hero", icon: "time-outline"),
-      .init(anchor: "home.times", icon: "timer-outline"),
-      .init(anchor: "home.tracker", icon: "checkmark-done-outline"),
+      .init(anchor: "home.location", icon: "location"),
       .init(anchor: "home.alarms", icon: "alarm-outline"),
-      prayerLockStep, dhikrStep, kazaStep,
+      .init(anchor: "home.times", icon: "timer-outline"),
+      .init(anchor: "home.tracker", icon: "checkmark-done-outline", scroll: true),
+      prayerLockStep,
     ]
+    let middle: [Step] = [dhikrStep, discoverStep, inspirationStep, dayRingStep, kazaStep, layoutStep]
     let tail: [Step] = [
-      layoutStep,
       .init(anchor: "home.qibla", icon: "compass-outline"),
+      orgLogoStep,
       .init(anchor: "home.profile", icon: "person-circle-outline"),
       .init(anchor: tabBarAnchor, icon: "apps-outline", key: "home.tabs"),
     ]
     return signedIn
-      ? Tour(id: "home", steps: base + homeAccount.steps + tail, covers: [homeAccount.id, homeNew.id, homePrayerLock.id])
-      : Tour(id: "home", steps: base + tail, covers: [homeNew.id, homePrayerLock.id])
+      ? Tour(id: "home", steps: head + homeAccount.steps + middle + tail, covers: [homeAccount.id, homeNew.id, homeNew2.id, homePrayerLock.id])
+      : Tour(id: "home", steps: head + middle + tail, covers: [homeNew.id, homeNew2.id, homePrayerLock.id])
   }
+
+  private static let discoverStep = Step(anchor: "home.discover", icon: "compass-outline", scroll: true)
+  private static let inspirationStep = Step(anchor: "home.inspiration", icon: "bulb-outline", scroll: true)
+  private static let dayRingStep = Step(anchor: "home.dayRing", icon: "sync-circle-outline", scroll: true)
+  private static let orgLogoStep = Step(anchor: "home.orgLogo", icon: "business-outline")
 
   private static let dhikrStep = Step(anchor: "home.dhikr", icon: "finger-print-outline", scroll: true)
   private static let prayerLockStep = Step(anchor: "home.prayerLock", icon: "lock-closed-outline", scroll: true)
@@ -66,6 +73,9 @@ struct Tour: Sendable {
 
   /// Ana sayfa turunu önceki sürümde görmüş kullanıcıya yeni kartlar.
   static let homeNew = Tour(id: "homeNew", steps: [dhikrStep, kazaStep, circlesStep, layoutStep])
+
+  /// Ana sayfa turunu önceki sürümlerde görmüş kullanıcıya: Keşfet, günün ilhamı, gün çemberi, dernek logosu.
+  static let homeNew2 = Tour(id: "homeNew2", steps: [discoverStep, inspirationStep, dayRingStep, orgLogoStep])
 
   /// Önceki ana sayfa turlarını görmüş kullanıcıya: vakit kilidi kartı (yalnız iOS).
   static let homePrayerLock = Tour(id: "homePrayerLock", steps: [prayerLockStep])
@@ -86,11 +96,11 @@ struct Tour: Sendable {
   ])
 
   static let quran = Tour(id: "quran", steps: [
+    downloadsStep,
     .init(anchor: "quran.search", icon: "search-outline"),
     .init(anchor: "quran.mushaf", icon: "book-outline"),
     hifzStep,
-    .init(anchor: "quran.continue", icon: "bookmark-outline"),
-    downloadsStep,
+    .init(anchor: "quran.continue", icon: "bookmark-outline", scroll: true),
     .init(anchor: "quran.list", icon: "list-outline"),
   ], covers: ["quranNew"])
 
@@ -98,19 +108,26 @@ struct Tour: Sendable {
   private static let downloadsStep = Step(anchor: "quran.downloads", icon: "cloud-download-outline")
 
   /// Kur'an turunu önceki sürümde görmüş kullanıcıya: ezber ve indirme.
-  static let quranNew = Tour(id: "quranNew", steps: [hifzStep, downloadsStep])
+  static let quranNew = Tour(id: "quranNew", steps: [downloadsStep, hifzStep])
 
   static let tracker = Tour(id: "tracker", steps: [
     .init(anchor: "tracker.hero", icon: "today-outline"),
     .init(anchor: "tracker.activities", icon: "add-circle-outline"),
     yearStep,
     .init(anchor: "tracker.insights", icon: "stats-chart-outline", scroll: true),
-  ], covers: ["trackerNew"])
+    heatmapStep, hatimStep,
+  ], covers: ["trackerNew", "trackerNew2"])
+
+  private static let heatmapStep = Step(anchor: "tracker.heatmap", icon: "grid-outline", scroll: true)
+  private static let hatimStep = Step(anchor: "tracker.hatim", icon: "book-outline", scroll: true)
 
   private static let yearStep = Step(anchor: "tracker.year", icon: "calendar-outline", scroll: true)
 
   /// İbadet turunu önceki sürümde görmüş kullanıcıya: yıl özeti.
   static let trackerNew = Tour(id: "trackerNew", steps: [yearStep])
+
+  /// İbadet turunu önceki sürümlerde görmüş kullanıcıya: ibadet haritası ve hatim ilerlemesi.
+  static let trackerNew2 = Tour(id: "trackerNew2", steps: [heatmapStep, hatimStep])
 
   static let assistant = Tour(id: "assistant", steps: [
     .init(anchor: "assistant.intro", icon: "sparkles-outline"),
@@ -136,19 +153,19 @@ struct Tour: Sendable {
   static let dhikr = Tour(id: "dhikr", steps: [
     .init(anchor: "dhikr.mode", icon: "repeat-outline"),
     .init(anchor: "dhikr.counter", icon: "finger-print-outline"),
-    .init(anchor: "dhikr.controls", icon: "refresh-outline"),
+    .init(anchor: "dhikr.controls", icon: "refresh-outline", scroll: true),
   ])
 
   /// Kaza borcu ilk açıldığında.
   static let kaza = Tour(id: "kaza", steps: [
     .init(anchor: "kaza.counters", icon: "hourglass-outline"),
-    .init(anchor: "kaza.calculate", icon: "calculator-outline"),
+    .init(anchor: "kaza.calculate", icon: "calculator-outline", scroll: true),
   ])
 
   /// Ezber ilk açıldığında.
   static let hifz = Tour(id: "hifz", steps: [
     .init(anchor: "hifz.hero", icon: "school-outline"),
-    .init(anchor: "hifz.add", icon: "add-circle-outline"),
+    .init(anchor: "hifz.add", icon: "add-circle-outline", scroll: true),
   ])
 
   /// Sor'da ilk cevap gelince: basılı tutup kopyalama.
@@ -161,8 +178,64 @@ struct Tour: Sendable {
     .init(anchor: "alarms.custom", icon: "alarm-outline", scroll: true),
   ])
 
-  static let allIds = ["home", "homeAccount", "homeNew", "quran", "quranNew", "tracker", "trackerNew", "assistant", "mushaf", "mushafNew",
-    "assistantChat", "alarms", "dhikr", "kaza", "hifz", "homePrayerLock", "prayerLock", "prayerLockSetup"]
+  /// Ayarlar ana menüsü ilk açıldığında.
+  static let settings = Tour(id: "settings", steps: [
+    .init(anchor: "settings.general", icon: "location-outline", scroll: true),
+    .init(anchor: "settings.notifications", icon: "notifications-outline", scroll: true),
+    .init(anchor: "settings.appearance", icon: "color-palette-outline", scroll: true),
+    .init(anchor: "settings.about", icon: "map-outline", scroll: true),
+  ])
+
+  /// Kıble ekranı ilk açıldığında: kadran, kamera, pusula teması.
+  static let qibla = Tour(id: "qibla", steps: [
+    .init(anchor: "qibla.dial", icon: "compass-outline"),
+    .init(anchor: "qibla.camera", icon: "camera-outline"),
+    .init(anchor: "qibla.themes", icon: "color-palette-outline", scroll: true),
+  ])
+
+  /// Profil ilk açıldığında: rozetler, tema, ayarlar.
+  static let profile = Tour(id: "profile", steps: [
+    .init(anchor: "profile.badges", icon: "ribbon-outline"),
+    .init(anchor: "profile.theme", icon: "contrast-outline", scroll: true),
+    .init(anchor: "profile.menu", icon: "settings-outline", scroll: true),
+  ])
+
+  /// Dernek sayfası ilk açıldığında (hatimler gizli, anlatılmaz).
+  static let org = Tour(id: "org", steps: [
+    .init(anchor: "org.contact", icon: "call-outline", scroll: true),
+    .init(anchor: "org.announcements", icon: "megaphone-outline", scroll: true),
+    .init(anchor: "org.appearance", icon: "color-palette-outline", scroll: true),
+  ])
+
+  /// Alarmlar ilk açıldığında (izin verilmişse): sıradaki alarm ve vakit alarmları.
+  static let alarmsIntro = Tour(id: "alarmsIntro", steps: [
+    .init(anchor: "alarms.next", icon: "alarm"),
+    .init(anchor: "alarms.prayers", icon: "time-outline", scroll: true),
+  ])
+
+  /// Hicri takvim ilk açıldığında.
+  static let calendar = Tour(id: "calendar", steps: [
+    .init(anchor: "calendar.grid", icon: "moon-outline"),
+    .init(anchor: "calendar.upcoming", icon: "calendar-outline", scroll: true),
+  ])
+
+  /// Namaz geçmişi düzenleme ilk açıldığında.
+  static let history = Tour(id: "history", steps: [
+    .init(anchor: "history.days", icon: "calendar-outline"),
+    .init(anchor: "history.kaza", icon: "hourglass-outline", scroll: true),
+  ])
+
+  /// "Tekrar izle" ile sıfırlanan tüm tur kimlikleri; yeni tur eklenince buraya da eklenmeli (birim testi denetler).
+  static let allIds = ["home", "homeAccount", "homeNew", "homeNew2", "quran", "quranNew", "tracker", "trackerNew", "trackerNew2", "assistant",
+    "mushaf", "mushafNew", "assistantChat", "alarms", "alarmsIntro", "dhikr", "kaza", "hifz", "homePrayerLock", "prayerLock", "prayerLockSetup",
+    "settings", "qibla", "profile", "org", "calendar", "history"]
+
+  /// Tüm tur tanımları (ana sayfa iki varyantıyla); birim testi için.
+  static var all: [Tour] {
+    [home(signedIn: false), home(signedIn: true), homeAccount, homeNew, homeNew2, homePrayerLock, prayerLock, prayerLockSetup, quran, quranNew,
+     tracker, trackerNew, trackerNew2, assistant, assistantChat, mushaf, mushafNew, dhikr, kaza, hifz, alarms, alarmsIntro, settings, qibla,
+     profile, org, calendar, history]
+  }
   static let tabBarAnchor = "tabBar"
 }
 
@@ -206,12 +279,22 @@ final class TourStore {
     // Öğeler yerleşsin, açılış geçişleri bitsin; veriyle gelen öğeler (konum) için en fazla ~15 sn beklenir.
     try? await Task.sleep(for: .milliseconds(900))
     var attempts = 0
-    while !(ready() && AlertCenter.shared.current == nil) {
+    while !(ready() && AlertCenter.shared.current == nil && Self.canPresent(tour)) {
       attempts += 1
       guard attempts < 60, !Task.isCancelled else { return }
       try? await Task.sleep(for: .milliseconds(250))
     }
-    guard !Task.isCancelled, self.tour == nil else { return }
+    // Çapa kümesi kararlı olana kadar (250 ms aralıkla 2 ardışık aynı ölçüm, en çok 3 sn) beklenir.
+    var lastKeys = Set(anchors.keys)
+    var stable = 0
+    for _ in 0..<12 where stable < 2 {
+      try? await Task.sleep(for: .milliseconds(250))
+      let keys = Set(anchors.keys)
+      stable = keys == lastKeys ? stable + 1 : 0
+      lastKeys = keys
+    }
+    // Bekleme sırasında "Tümünü atla" basılmış olabilir.
+    guard !Task.isCancelled, self.tour == nil, ready(), !isDone(tour.id) else { return }
     start(tour)
     #if DEBUG
     // -SalahDebugTourStep N: doğrulama için N. adımdan (0'dan) açar.
@@ -222,13 +305,40 @@ final class TourStore {
     #endif
   }
 
-  func start(_ tour: Tour) {
-    if let tabBar = Self.tabBarFrame() { anchors[Tour.tabBarAnchor] = tabBar }
-    let screen = Self.windowBounds()
-    steps = tour.steps.filter { step in
+  /// Tur katmanı RootView'un tam ekran penceresi: üstte başka bir pencere (sheet, tam ekran, kapanmakta olan tur)
+  /// açıkken sunulamaz ve tur "aktif ama görünmez" kalırdı. Mushaf gibi kendi penceresinde çizilen turlar için gerekmez.
+  static func canPresent(_ tour: Tour) -> Bool {
+    if tour.inline { return true }
+    guard let root = keyWindow()?.rootViewController else { return true }
+    return root.presentedViewController == nil
+  }
+
+  /// Başlarken görünür adımlar: çapası olmayanlar ve (kaydırılmayan adımda) ekrana sığmayanlar elenir;
+  /// ardışık kaydırılan adımlar öğenin ekrandaki konumuna göre (yukarıdan aşağı) dizilir, kaydırma gidip gelmez.
+  static func visibleSteps(_ steps: [Tour.Step], anchors: [String: CGRect], screen: CGRect) -> [Tour.Step] {
+    let kept = steps.filter { step in
       guard let rect = anchors[step.anchor], !rect.isEmpty else { return false }
       return step.scroll || screen.contains(rect)
     }
+    var result: [Tour.Step] = []
+    var run: [Tour.Step] = []
+    func flush() {
+      result += run.enumerated().sorted { a, b in
+        let ay = anchors[a.element.anchor]?.minY ?? 0, by = anchors[b.element.anchor]?.minY ?? 0
+        return ay == by ? a.offset < b.offset : ay < by
+      }.map(\.element)
+      run = []
+    }
+    for step in kept {
+      if step.scroll { run.append(step) } else { flush(); result.append(step) }
+    }
+    flush()
+    return result
+  }
+
+  func start(_ tour: Tour) {
+    if let tabBar = Self.tabBarFrame() { anchors[Tour.tabBarAnchor] = tabBar }
+    steps = Self.visibleSteps(tour.steps, anchors: anchors, screen: Self.windowBounds())
     guard !steps.isEmpty else { return }
     index = 0
     self.tour = tour
@@ -247,6 +357,19 @@ final class TourStore {
   func skip() {
     Haptics.impact(.medium)
     finish()
+  }
+
+  /// "Tümünü atla": tüm turlar (açık olan dahil) görüldü sayılır ve tur kapanır; hiçbir yerde kendiliğinden tur açılmaz.
+  /// Ayarlar'dan "tekrar izle" geri alır.
+  func skipAll() {
+    Haptics.impact(.medium)
+    Self.markAllDone()
+    finish()
+  }
+
+  /// Tüm turların görüldü bayrağını yazar (saf mantık; birim testi için ayrı).
+  static func markAllDone() {
+    for id in Tour.allIds { LocalStore.set("true", for: doneKey(id)) }
   }
 
   /// Artınca turu başlatan ekran yeniden dener (Ayarlar'dan "tekrar izle").

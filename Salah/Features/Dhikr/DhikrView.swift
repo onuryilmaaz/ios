@@ -21,6 +21,7 @@ struct DhikrView: View {
     let store = DhikrStore.shared
     VStack(spacing: 0) {
       StandardHeader(title: t("dhikr.title"))
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 16) {
           modePicker(store).tourAnchor("dhikr.mode")
@@ -37,6 +38,8 @@ struct DhikrView: View {
         .padding(16).padding(.bottom, 84)
       }
       .scrollIndicators(.hidden)
+      .tourScroll(proxy, top: nil)
+      }
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
@@ -55,7 +58,7 @@ struct DhikrView: View {
         .environment(\.tokens, tokens).presentationDetents([.height(320)]).presentationDragIndicator(.visible)
     }
     .task(id: TourStore.shared.replayNonce) {
-      await TourStore.shared.startIfNeeded(.dhikr) { TourStore.shared.anchors["dhikr.mode"] != nil }
+      await TourStore.shared.startIfNeeded(.dhikr) { !showTarget && editor == nil && TourStore.shared.anchors["dhikr.mode"] != nil }
     }
   }
 

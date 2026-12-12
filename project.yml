@@ -59,6 +59,10 @@ targets:
       - path: Shared/mobile/widget-src/SalahAlarmMetadata.swift
       # Live Activity içerik tipi; widget uzantısı aynı dosyayı derler.
       - path: Shared/mobile/widget-src/SitePongActivityAttributes.swift
+      - path: Shared/mobile/widget-src/SalahMomentAttributes.swift
+      # Canlı Etkinlik düğmeleri uygulamanın sürecinde çalışır; widget uzantısı aynı dosyayı derler (SALAH_WIDGET).
+      - path: Shared/mobile/widget-src/SalahMomentIntents.swift
+      - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       # RN kaynaklarının bu depoya alınmış kopyaları
       - path: Shared/mobile/src/i18n/locales
         buildPhase: resources
@@ -255,6 +259,8 @@ targets:
       - path: Shared/mobile/widget-src/Extension
         excludes: [Info.plist, "*.entitlements"]
       - path: Shared/mobile/widget-src/SitePongActivityAttributes.swift
+      - path: Shared/mobile/widget-src/SalahMomentAttributes.swift
+      - path: Shared/mobile/widget-src/SalahMomentIntents.swift
       - path: Shared/mobile/widget-src/SalahKeychain.swift
       - path: Shared/mobile/widget-src/CustomPalette.swift
       - path: Shared/mobile/widget-src/DhikrShared.swift
@@ -294,6 +300,7 @@ targets:
         # RN'deki gibi Swift 5 kipinde, varsayılan izolasyonsuz derlenir.
         SWIFT_VERSION: "5.0"
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SALAH_WIDGET"
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: com.onur6541.salah.dev.SitePongLiveActivityWidget

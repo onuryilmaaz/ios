@@ -60,18 +60,57 @@ private struct LAModel {
   var key: String { prayerKeyFromName(name) }
   /// Ramazan sayacı: iftara Mihrap Bordosu, sahura Gece Laciverti. Ada'nın zemini sistem gereği siyah
   /// kaldığı için orada ikisini vurgu rengi ayırır.
-  private var isIftar: Bool { state.prayerName == "İftar" }
-  private var isSahur: Bool { state.prayerName == "Sahur" }
-  var ramadanAccent: Color? {
-    isIftar ? Color(red: 0.914, green: 0.753, blue: 0.478) : isSahur ? Color(red: 0.725, green: 0.796, blue: 0.937) : nil
+  var isIftar: Bool { state.prayerName == "İftar" }
+  var isSahur: Bool { state.prayerName == "Sahur" }
+  /// Ramazan paleti (iftar bordo, sahur lacivert); yoksa uygulama rengi.
+  var palette: WidgetAppColor { isIftar ? .burgundy : isSahur ? .navy : WidgetAppColor.palette }
+  var ramadanAccent: Color? { isIftar || isSahur ? palette.accent(2) : nil }
+  /// Kilit ekranı/afiş zemini: uygulama renginin (Ramazan'da iftar/sahur paletinin) koyu tonu. Ada zemini sistem gereği siyah.
+  var background: Color { palette.accent(9) }
+  /// Rozet dolgusu (accent-8) ve açık vurgu (sayaç saniyesi, çubuk: accent-2).
+  var badgeFill: Color { palette.accent(8) }
+  var soft: Color { palette.accent(2) }
+  var tint: Color { prayerAccent(key, .dark) }
+  var icon: String {
+    if expired && !entered { return "checkmark" }
+    if isIftar { return "moon.fill" }
+    if isSahur { return "moon.stars.fill" }
+    return prayerIcon(key)
   }
-  var background: Color {
-    isIftar ? Color(red: 0.247, green: 0.078, blue: 0.125) : isSahur ? Color(red: 0.063, green: 0.125, blue: 0.247) : bannerBackground
-  }
-  var tint: Color { ramadanAccent ?? prayerAccent(key, .dark) }
-  var icon: String { expired && !entered ? "checkmark" : prayerIcon(key) }
   var endDate: Date { Date(timeIntervalSince1970: state.endTimeMs / 1000) }
   var endTime: String { hhmm(state.endTimeMs) }
+
+  /// İftar çubuğunun başı (imsak): kartta verilmişse o, yoksa bugünün imsak saati, o da yoksa 13 saat önce.
+  var imsakMs: Double {
+    if state.startTimeMs > 0, state.startTimeMs < state.endTimeMs { return state.startTimeMs }
+    if let t = WidgetData.load()?.imsak {
+      let p = t.split(separator: ":").compactMap { Int($0) }
+      if p.count >= 2, var d = PrayerZone.calendar.date(bySettingHour: p[0], minute: p[1], second: 0, of: endDate) {
+        if d >= endDate { d = d.addingTimeInterval(-86400) }
+        return d.timeIntervalSince1970 * 1000
+      }
+    }
+    return state.endTimeMs - 13 * 3600_000
+  }
+  var imsakText: String { hhmm(imsakMs) }
+  /// Sahurda halka son 2 saatte imsaka doğru dolar.
+  var sahurStart: Date { Date(timeIntervalSince1970: max(state.startTimeMs, state.endTimeMs - 7200_000) / 1000) }
+  /// İftar çubuğu için imsaktan geçen oran (0...1); canlı çubuk kurulamazsa statik yedek.
+  var dayFraction: Double {
+    let now = Date().timeIntervalSince1970 * 1000
+    return min(1, max(0, (now - imsakMs) / max(1, state.endTimeMs - imsakMs)))
+  }
+  var imsakDate: Date { Date(timeIntervalSince1970: imsakMs / 1000) }
+  /// Bugünkü güneş vakti (WidgetData'da varsa), "hh:mm".
+  var sunriseText: String? {
+    guard let g = WidgetData.load()?.gunes, g.split(separator: ":").count >= 2 else { return nil }
+    return g
+  }
+  /// Sahur kartının alt satırı: "Sahur bitişi 05:12 · Güneş 06:41" (güneş yoksa yalnız sahur bitişi).
+  var sahurLine: String {
+    if let g = sunriseText { return WL.t("moment.sahurSun", endTime, g) }
+    return WL.t("moment.sahurEnd", endTime)
+  }
   var progress: Double? { entered ? 1 : prayerProgress(state) }
 
   /// Sayacın üstündeki tek cümle (uygulama ve widget'larla aynı):
@@ -89,8 +128,21 @@ private struct LAModel {
 
 // MARK: - Pieces
 
-/// Uygulamadaki ana sayfa üst alanıyla aynı koyu zümrüt.
-private var bannerBackground: Color { SalahTheme.hero.canvas }
+/// Rozet: yuvarlak dolgu üzerinde altın simge (Ramazan'da ay).
+private struct MomentBadge: View {
+  let model: LAModel
+  var size: CGFloat = 44
+
+  var body: some View {
+    ZStack {
+      Circle().fill(model.badgeFill)
+      Image(systemName: model.icon)
+        .font(.system(size: size * 0.46, weight: .semibold))
+        .foregroundColor(Color.gold(.dark))
+    }
+    .frame(width: size, height: size)
+  }
+}
 
 /// Vaktin içindeyken canlı ilerleme çubuğu (sistem kendi yürütür; ayrı güncelleme gerekmez).
 private struct LiveBar: View {
@@ -107,7 +159,7 @@ private struct LiveBar: View {
         EmptyView()
       }
       .progressViewStyle(.linear)
-      .tint(model.tint)
+      .tint(model.soft)
     }
   }
 }
@@ -119,7 +171,7 @@ private struct TrailingTime: View {
   let timeSize: CGFloat
 
   var body: some View {
-    if !model.expired {
+    if !model.expired, !model.isSahur {
       VStack(alignment: .trailing, spacing: 1) {
         Text(model.trailingLabel)
           .font(.system(size: labelSize, weight: .medium))
@@ -151,6 +203,33 @@ private struct Ring: View {
   }
 }
 
+/// Sistemin yürüttüğü canlı halka (süre aralığı üzerinde dolar); aralık yoksa o anki orandan statik halka.
+private struct LiveRing<Center: View>: View {
+  let from: Date?
+  let to: Date
+  let fallback: Double
+  let tint: Color
+  var lineWidth: CGFloat = 2.5
+  @ViewBuilder let center: () -> Center
+
+  var body: some View {
+    if let from, from < to, to > Date() {
+      ProgressView(timerInterval: from...to, countsDown: false) {
+        EmptyView()
+      } currentValueLabel: {
+        center()
+      }
+      .progressViewStyle(.circular)
+      .tint(tint)
+    } else {
+      ZStack {
+        Ring(progress: fallback, tint: tint, lineWidth: lineWidth)
+        center()
+      }
+    }
+  }
+}
+
 private struct Countdown: View {
   let model: LAModel
   let size: CGFloat
@@ -170,6 +249,83 @@ private struct Countdown: View {
   }
 }
 
+/// İftar günü: imsaktan iftara tek parça, sistemin yürüttüğü ince çubuk (bordo accent-2 dolgu, beyaz %14 iz).
+private struct DayBar: View {
+  let model: LAModel
+
+  var body: some View {
+    let to = model.endDate
+    ZStack {
+      Capsule().fill(Color.white.opacity(0.14)).frame(height: 5)
+      if model.imsakDate < to, to > Date() {
+        ProgressView(timerInterval: model.imsakDate...to, countsDown: false) {
+          EmptyView()
+        } currentValueLabel: {
+          EmptyView()
+        }
+        .progressViewStyle(.linear)
+        .tint(model.soft)
+      } else {
+        GeometryReader { geo in
+          Capsule().fill(model.soft).frame(width: geo.size.width * model.dayFraction, height: 5)
+        }
+        .frame(height: 5)
+      }
+    }
+  }
+}
+
+/// Genişletilmiş gövde: kilit ekranı ve ada aynı içeriği kullanır (başlık satırı dışarıda).
+private struct MomentBody: View {
+  let model: LAModel
+  let size: CGFloat
+
+  var body: some View {
+    let m = model
+    if m.expired {
+      Countdown(model: m, size: size)
+    } else if m.isSahur {
+      HStack(spacing: 16) {
+        LiveRing(from: m.sahurStart, to: m.endDate, fallback: 0, tint: m.soft, lineWidth: 6) {
+          Image(systemName: "moon.fill").font(.system(size: 22, weight: .semibold)).foregroundColor(Color.gold(.dark))
+        }
+        .frame(width: 60, height: 60)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(WL.t("moment.untilImsak"))
+            .font(.system(size: 12, weight: .medium)).foregroundColor(.white.opacity(0.6))
+          Countdown(model: m, size: size)
+          Text(m.sahurLine)
+            .font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundColor(.white.opacity(0.6))
+            .lineLimit(1).minimumScaleFactor(0.8)
+        }
+        Spacer(minLength: 0)
+      }
+    } else if m.isIftar {
+      VStack(alignment: .leading, spacing: 8) {
+        Text(m.headline)
+          .font(.system(size: 12, weight: .medium)).foregroundColor(.white.opacity(0.6)).lineLimit(1)
+        Countdown(model: m, size: size)
+        DayBar(model: m)
+        HStack {
+          Text(WL.t("moment.imsakAt", m.imsakText))
+          Spacer(minLength: 0)
+          Text(WL.t("moment.iftarAt", m.endTime))
+        }
+        .font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundColor(.white.opacity(0.6))
+      }
+    } else {
+      VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 0) {
+          Text(m.headline)
+            .font(.system(size: 12, weight: .medium)).foregroundColor(.white.opacity(0.6)).lineLimit(1)
+          Countdown(model: m, size: size)
+        }
+        LiveBar(model: m)
+      }
+    }
+  }
+}
+
 // MARK: - Lock Screen Banner
 
 struct SalahLockScreenView: View {
@@ -178,27 +334,24 @@ struct SalahLockScreenView: View {
 
   var body: some View {
     let m = LAModel(state, isStale: isStale)
-    VStack(alignment: .leading, spacing: 10) {
-      HStack(alignment: .center, spacing: 12) {
-        PrayerBadge(key: m.key, theme: .dark, size: 44, accent: m.ramadanAccent)
-
-        VStack(alignment: .leading, spacing: 2) {
-          Text(m.expired ? m.displayName : m.headline)
-            .font(.system(size: 13, weight: .medium))
-            .foregroundColor(.white.opacity(0.72))
+    VStack(alignment: .leading, spacing: 12) {
+      if m.isSahur && !m.expired {
+        // Sahur: halka solda, sayaç sağda; başlık satırı gerekmez.
+        MomentBody(model: m, size: 38)
+      } else {
+        HStack(alignment: .center, spacing: 10) {
+          MomentBadge(model: m, size: 40)
+          Text(m.displayName)
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundColor(.white)
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
-          Countdown(model: m, size: 36)
+          Spacer(minLength: 8)
+          TrailingTime(model: m, labelSize: 12, timeSize: 18)
         }
-
-        Spacer(minLength: 8)
-
-        TrailingTime(model: m, labelSize: 12, timeSize: 18)
+        MomentBody(model: m, size: 38)
       }
-
-      LiveBar(model: m)
     }
-    .padding(.horizontal, 16)
+    .padding(.horizontal, 18)
     .padding(.vertical, 14)
     .frame(maxWidth: .infinity)
   }
@@ -219,7 +372,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) {
           HStack(spacing: 8) {
-            PrayerBadge(key: m.key, theme: .dark, size: 30, accent: m.ramadanAccent)
+            MomentBadge(model: m, size: 30)
             Text(m.displayName)
               .font(.system(size: 16, weight: .semibold))
               .foregroundColor(.white)
@@ -244,39 +397,34 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
         }
 
         DynamicIslandExpandedRegion(.bottom) {
-          VStack(alignment: .leading, spacing: 6) {
-            VStack(alignment: .leading, spacing: 0) {
-              if !m.expired {
-                Text(m.headline)
-                  .font(.system(size: 12, weight: .medium))
-                  .foregroundColor(.white.opacity(0.6))
-                  .lineLimit(1)
-              }
-              Countdown(model: m, size: 34)
-            }
-            if !m.expired, let p = m.progress {
-              ProgressCapsule(progress: p, tint: m.tint, track: Color.white.opacity(0.14), height: 3)
-            }
-          }
-          .padding(.horizontal, 6)
-          .padding(.bottom, 4)
+          MomentBody(model: m, size: 34)
+            .padding(.horizontal, 6)
+            .padding(.bottom, 4)
         }
 
       } compactLeading: {
-        Image(systemName: m.icon)
+        Image(systemName: m.isSahur && !m.expired ? "moon.fill" : m.icon)
           .font(.system(size: 13, weight: .semibold))
-          .foregroundColor(m.tint)
+          .foregroundColor(m.isSahur && !m.expired ? m.soft : m.tint)
 
       } compactTrailing: {
-        // Ada dar kalsın diye sayaç yerine ince ilerleme halkası; kalan süre
-        // genişletilmiş görünümde ve kilit ekranında.
-        Ring(progress: m.progress ?? 0, tint: m.tint, lineWidth: 2.2)
-          .frame(width: 17, height: 17)
-          .padding(.trailing, 2)
+        if m.expired {
+          Image(systemName: m.icon)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundColor(m.soft)
+        } else {
+          Text(timerInterval: Date()...max(Date(), m.endDate), pauseTime: nil, countsDown: true)
+            .font(.system(size: 13, weight: .semibold)).monospacedDigit()
+            .foregroundColor(m.soft)
+            .multilineTextAlignment(.trailing)
+            .frame(width: 46, alignment: .trailing)
+        }
 
       } minimal: {
-        ZStack {
-          Ring(progress: m.progress ?? 0, tint: m.tint, lineWidth: 2)
+        LiveRing(
+          from: m.isSahur ? m.sahurStart : (m.state.startTimeMs > 0 ? Date(timeIntervalSince1970: m.state.startTimeMs / 1000) : nil),
+          to: m.endDate, fallback: m.progress ?? 0, tint: m.tint, lineWidth: 2
+        ) {
           Image(systemName: m.icon)
             .font(.system(size: 9, weight: .bold))
             .foregroundColor(m.tint)

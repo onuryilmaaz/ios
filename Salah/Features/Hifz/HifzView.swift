@@ -36,7 +36,8 @@ struct HifzView: View {
   private var overview: some View {
     let store = HifzStore.shared
     let due = store.due()
-    return ScrollView {
+    return ScrollViewReader { proxy in
+    ScrollView {
       VStack(alignment: .leading, spacing: 16) {
         // Liste boşken boş durum sahnesi gösterilir; ikisi birden olmasın.
         if !store.cards.isEmpty { ScreenScene(scene: "quran").padding(.bottom, -4) }
@@ -88,6 +89,8 @@ struct HifzView: View {
       .padding(16).padding(.bottom, 84)
     }
     .scrollIndicators(.hidden)
+    .tourScroll(proxy, top: nil)
+    }
   }
 
   private func row(surah: Int, list: [HifzPlan.Card], due: Int) -> some View {

@@ -8,12 +8,16 @@ struct TourOverlay: View {
   @State private var visible = false
   @State private var breathe = false
   @State private var bodyHeight: CGFloat = 0
+  /// Kaydırılan adımda öğe belirli süre ekrana gelmediyse karartma yerine balon ortada gösterilir (takılma olmasın).
+  @State private var gaveUp = false
 
   private static let gap: CGFloat = 16
   private static let caret: CGFloat = 9
   private static let maxCardWidth: CGFloat = 420
   /// Gövde metni dışındaki sabit kısım (başlık, ilerleme, düğmeler, boşluklar).
   private static let cardChrome: CGFloat = 190
+  /// Gövde dışındaki gerçek sabit yükseklik (yerleşim kararı için).
+  private static let cardFixed: CGFloat = 172
 
   var body: some View {
     let store = TourStore.shared
@@ -23,17 +27,25 @@ struct TourOverlay: View {
       let rect = store.anchors[step.anchor]
       GeometryReader { proxy in
         let bounds = CGRect(origin: .zero, size: proxy.size)
-        // Kaydırılan adımda öğe ekrana gelene kadar yalnız karartma.
-        let onScreen = rect.map { !step.scroll || bounds.contains($0) } ?? false
-        let missing = rect == nil
+        let safe = TourStore.safeInsets()
+        // Kaydırılan adımda öğe ekrana gelene kadar yalnız karartma; ekrandan uzun öğede (uzun cevap balonu) üstü görünmesi yeter.
+        let fits = rect.map { bounds.contains($0) } ?? false
+        let tall = rect.map { $0.height > bounds.height - safe.top - safe.bottom - Self.cardChrome } ?? false
+        let topVisible = rect.map { $0.minY >= safe.top - 4 && $0.minY < bounds.height - safe.bottom - 140 } ?? false
+        let onScreen = rect.map { _ in !step.scroll || fits || (tall && topVisible) } ?? false
+        // Öğe yok ya da kaydırma hiç tutmadı (zaman aşımı): karartma + ortada balon.
+        let missing = rect == nil || (!onScreen && gaveUp)
         // Kenara dayanan öğelerde (sekme çubuğu) çerçeve ekrandan taşmasın.
         let hole = onScreen ? (rect ?? .zero).insetBy(dx: -6, dy: -6).intersection(bounds.insetBy(dx: 3, dy: 3)) : .zero
         let radius = min(hole.height / 2, 27)
-        // Balon, öğenin hangi yanında daha çok yer varsa oraya.
-        let safe = TourStore.safeInsets()
-        let below = bounds.maxY - safe.bottom - hole.maxY >= hole.minY - safe.top
-        // Balonun sığabileceği yükseklik; gövde metni taşarsa kaydırılır.
-        let availableHeight = below ? bounds.height - safe.bottom - hole.maxY - Self.gap - 12 : hole.minY - Self.gap - safe.top - 12
+        // Balon, öğenin hangi yanında daha çok yer varsa oraya; iki yan da içerik yüksekliğine yetmiyorsa geniş yanın kenarına, öğenin üstüne biner.
+        let spaceBelow = bounds.maxY - safe.bottom - hole.maxY - Self.gap - 12
+        let spaceAbove = hole.minY - safe.top - Self.gap - 12
+        let below = spaceBelow >= spaceAbove
+        let availableHeight = below ? spaceBelow : spaceAbove
+        let need = bodyHeight > 0 ? Self.cardFixed + bodyHeight : 260
+        let overlap = max(spaceBelow, spaceAbove) < need
+        let overlapAtBottom = below
         let cardWidth = min(bounds.width - 32, Self.maxCardWidth)
         let cardMinX = (bounds.width - cardWidth) / 2
         // Ok balonun köşelerine taşmadan öğenin ortasına bakar.
@@ -63,6 +75,7 @@ struct TourOverlay: View {
             .position(x: hole.midX, y: hole.midY)
             .allowsHitTesting(false)
 
+          if !overlap {
           Path { path in
             let edge = below ? hole.maxY + Self.gap + 1 : hole.minY - Self.gap - 1
             let tip = below ? edge - Self.caret - 1 : edge + Self.caret + 1
@@ -73,13 +86,23 @@ struct TourOverlay: View {
           }
           .fill(tokens.hero)
           .allowsHitTesting(false)
+          }
 
-          card(tour: tour, step: step, bodyMax: max(60, availableHeight - Self.cardChrome))
-            .environment(\.layoutDirection, direction)
-            .frame(width: cardWidth)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: below ? .top : .bottom)
-            .padding(.top, below ? hole.maxY + Self.gap : 0)
-            .padding(.bottom, below ? 0 : bounds.height - hole.minY + Self.gap)
+          if overlap {
+            card(tour: tour, step: step, bodyMax: max(60, bounds.height - safe.top - safe.bottom - 24 - Self.cardChrome))
+              .environment(\.layoutDirection, direction)
+              .frame(width: cardWidth)
+              .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: overlapAtBottom ? .bottom : .top)
+              .padding(.top, safe.top + 12)
+              .padding(.bottom, safe.bottom + 12)
+          } else {
+            card(tour: tour, step: step, bodyMax: max(60, availableHeight - Self.cardChrome))
+              .environment(\.layoutDirection, direction)
+              .frame(width: cardWidth)
+              .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: below ? .top : .bottom)
+              .padding(.top, below ? hole.maxY + Self.gap : 0)
+              .padding(.bottom, below ? 0 : bounds.height - hole.minY + Self.gap)
+          }
           } else if missing {
             card(tour: tour, step: step, bodyMax: max(60, bounds.height / 2 - Self.cardChrome))
               .environment(\.layoutDirection, direction)
@@ -97,6 +120,12 @@ struct TourOverlay: View {
         withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { breathe = true }
       }
       .accessibilityAddTraits(.isModal)
+      // Kaydırma ~1,2 sn içinde öğeyi getirmediyse bekleme biter, balon ortada gösterilir.
+      .task(id: store.index) {
+        gaveUp = false
+        try? await Task.sleep(for: .milliseconds(1200))
+        gaveUp = true
+      }
     }
   }
 
@@ -117,19 +146,25 @@ struct TourOverlay: View {
           .foregroundStyle(.white.opacity(0.55))
           .tabularNumbers()
       }
-      // Sığıyorsa olduğu gibi; sığmıyorsa (uzun metin, büyük yazı, küçük ekran) gövde kaydırılır, düğmeler sabit kalır.
-      let body = Text(t("tour.\(step.text).body"))
+      // Sığıyorsa olduğu gibi (içerik kadar yüksek); sığmıyorsa gövde kaydırılır, düğmeler sabit kalır.
+      let index = store.index
+      let text = Text(t("tour.\(step.text).body"))
         .font(.system(size: 15))
         .foregroundStyle(.white.opacity(0.78))
         .lineSpacing(2)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-      // Metnin gerçek yüksekliği ölçülür; balon metin kadar, en çok bodyMax kadar uzar.
-      ScrollView(.vertical, showsIndicators: true) {
-        body.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bodyHeight = $0 }
+      // Görünmez kopya içerik yüksekliğini (en çok bodyMax) belirler; gerçek metin üstüne kaydırılabilir biner.
+      let measured = text.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if index == TourStore.shared.index { bodyHeight = $0 } }
+      Group {
+        if bodyHeight > bodyMax {
+          ScrollView(.vertical, showsIndicators: true) { measured }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: bodyMax)
+        } else {
+          measured
+        }
       }
-      .scrollBounceBehavior(.basedOnSize)
-      .frame(height: bodyHeight > 0 ? min(bodyHeight, bodyMax) : nil)
       .padding(.top, 12)
 
       HStack(spacing: 4) {
@@ -142,33 +177,55 @@ struct TourOverlay: View {
       .padding(.top, 18)
       .accessibilityHidden(true)
 
-      HStack {
-        if !isLast {
-          Button(t("tour.skip")) { store.skip() }
-            .font(.system(size: 15, weight: .medium))
-            .foregroundStyle(.white.opacity(0.6))
-            .buttonStyle(PressableStyle(pressedOpacity: 0.6))
+      let skipButton = Button(t("tour.skip")) { store.skip() }
+        .font(.system(size: 15, weight: .medium))
+        .foregroundStyle(.white.opacity(0.6))
+        .lineLimit(1)
+        .fixedSize()
+        .buttonStyle(PressableStyle(pressedOpacity: 0.6))
+      let skipAllButton = Button(t("tour.skipAll")) { store.skipAll() }
+        .font(.system(size: 13, weight: .medium))
+        .foregroundStyle(.white.opacity(0.6))
+        .lineLimit(1)
+        .fixedSize()
+        .buttonStyle(PressableStyle(pressedOpacity: 0.6))
+      let nextButton = Button {
+        store.next()
+      } label: {
+        HStack(spacing: 6) {
+          Text(t(isLast ? "tour.done" : "tour.next"))
+            .font(.system(size: 15, weight: .semibold))
+          Ionicon(isLast ? "checkmark" : dirIcon("arrow-forward"), size: 16, color: Accent.s950)
         }
-        Spacer(minLength: 12)
-        Button {
-          store.next()
-        } label: {
-          HStack(spacing: 6) {
-            Text(t(isLast ? "tour.done" : "tour.next"))
-              .font(.system(size: 15, weight: .semibold))
-            Ionicon(isLast ? "checkmark" : dirIcon("arrow-forward"), size: 16, color: Accent.s950)
+        .foregroundStyle(Accent.s950)
+        .padding(.leading, 20)
+        .padding(.trailing, 16)
+        .padding(.vertical, 11)
+        .background(Gold.s300, in: .capsule)
+      }
+      .buttonStyle(PressableStyle())
+      // İlk adımda "Tümünü atla" da var; dar ekranda iki metin alt alta.
+      let showSkipAll = store.index == 0
+      ViewThatFits(in: .horizontal) {
+        HStack(spacing: 16) {
+          if !isLast { skipButton }
+          if showSkipAll { skipAllButton }
+          Spacer(minLength: 12)
+          nextButton
+        }
+        HStack(alignment: .center, spacing: 12) {
+          VStack(alignment: .leading, spacing: 6) {
+            if !isLast { skipButton }
+            if showSkipAll { skipAllButton }
           }
-          .foregroundStyle(Accent.s950)
-          .padding(.leading, 20)
-          .padding(.trailing, 16)
-          .padding(.vertical, 11)
-          .background(Gold.s300, in: .capsule)
+          Spacer(minLength: 12)
+          nextButton
         }
-        .buttonStyle(PressableStyle())
       }
       .padding(.top, 16)
     }
     .padding(18)
+    .fixedSize(horizontal: false, vertical: true)
     .frame(maxWidth: .infinity, alignment: .leading)
     .background(tokens.hero, in: .rect(cornerRadius: 24))
     .overlay(RoundedRectangle(cornerRadius: 24).stroke(.white.opacity(0.08), lineWidth: 1))

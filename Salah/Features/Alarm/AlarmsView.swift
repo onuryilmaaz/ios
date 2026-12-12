@@ -36,9 +36,17 @@ struct AlarmsView: View {
       checked = true
     }
     // İlk özel alarm olunca bir kez: dokun düzenle, basılı tut sil.
-    .task(id: AlarmTourTrigger(nonce: TourStore.shared.replayNonce, hasCustom: !store.settings.custom.isEmpty)) {
+    // İlk açılışta (izin verilmişse) önce kısa tanıtım; sonra ilk özel alarm olunca düzenleme ipucu.
+    .task(id: AlarmTourTrigger(nonce: TourStore.shared.replayNonce, hasCustom: !store.settings.custom.isEmpty, authorized: checked && store.supported && store.auth == .authorized, idle: TourStore.shared.tour == nil)) {
+      let tours = TourStore.shared
+      if checked, store.supported, store.auth == .authorized, !tours.isDone(Tour.alarmsIntro.id) {
+        await tours.startIfNeeded(.alarmsIntro) {
+          draft == nil && TourStore.shared.anchors["alarms.next"] != nil
+        }
+        return
+      }
       guard !store.settings.custom.isEmpty else { return }
-      await TourStore.shared.startIfNeeded(.alarms) {
+      await tours.startIfNeeded(.alarms) {
         draft == nil && TourStore.shared.anchors["alarms.custom"] != nil
       }
     }
@@ -71,6 +79,8 @@ struct AlarmsView: View {
   private struct AlarmTourTrigger: Equatable {
     let nonce: Int
     let hasCustom: Bool
+    let authorized: Bool
+    let idle: Bool
   }
 
   private func content(_ store: AlarmStore) -> some View {
@@ -97,6 +107,7 @@ struct AlarmsView: View {
           }
           .padding(17.5)
           .background(dark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+          .tourAnchor("alarms.next")
         } else {
           Card {
             SceneAnimation(scene: "notifications").frame(width: 140, height: 140).frame(maxWidth: .infinity)
@@ -126,6 +137,7 @@ struct AlarmsView: View {
             }
           }
         }
+        .tourAnchor("alarms.prayers")
 
         section(t("alarm.section.night")) {
           ToggleRow(icon: "moon-outline", label: t("alarm.tahajjud.label"), sublabel: t("alarm.tahajjud.sub"), value: s.tahajjud.enabled) { enabled in

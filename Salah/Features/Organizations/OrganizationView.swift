@@ -18,15 +18,16 @@ struct OrganizationView: View {
     VStack(spacing: 0) {
       StandardHeader(title: page?.membership.org.name ?? t("orgs.title"))
       if let page {
+        ScrollViewReader { proxy in
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
-            OrgContactCard(contact: page.membership.org.contact)
-            announcements(page.announcements)
+            OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
+            announcements(page.announcements).tourAnchor("org.announcements")
             events(page.events)
             // Dernek hatimleri şimdilik gizli (karar 2026-12-12); geri açmak için bu satırı etkinleştir.
             // hatims(page.hatims, role: page.membership.role)
-            appearanceLink
+            appearanceLink.tourAnchor("org.appearance")
             management(page)
             settings(page)
           }
@@ -34,6 +35,8 @@ struct OrganizationView: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { await load() }
+        .tourScroll(proxy, top: nil)
+        }
       } else if failed {
         Spacer()
         VStack(spacing: 16) {
@@ -48,6 +51,13 @@ struct OrganizationView: View {
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
     .task(id: attempt) { await load() }
+    // Dernek sayfası ilk açıldığında bir kez (tek üyelikte Derneğim rotası da doğrudan bu sayfadır).
+    .task(id: TourStore.shared.replayNonce) {
+      await TourStore.shared.startIfNeeded(.org) {
+        let last = HomeNavigation.shared.path.last
+        return TourStore.shared.anchors["org.appearance"] != nil && (last == .organization(id) || (embedded && last == .organizations))
+      }
+    }
     .onAppear {
       if appeared { attempt += 1 }
       appeared = true

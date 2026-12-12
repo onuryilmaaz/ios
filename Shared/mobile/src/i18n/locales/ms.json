@@ -1370,6 +1370,14 @@
       "custom": {
         "body": "Ketik untuk edit, tekan lama untuk padam.",
         "title": "Penggera tersuai"
+      },
+      "next": {
+        "body": "Penggera terdekat daripada yang anda tetapkan ada di sini.",
+        "title": "Penggera seterusnya"
+      },
+      "prayers": {
+        "body": "Bagi setiap waktu solat, tetapkan satu atau lebih penggera sebelum atau selepas azan.",
+        "title": "Penggera waktu solat"
       }
     },
     "assistant": {
@@ -1388,6 +1396,16 @@
       "suggestions": {
         "body": "Tidak pasti apa yang ingin ditanya? Mulakan dengan salah satu cadangan ini.",
         "title": "Cadangan soalan"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Layari bulan Hijrah dengan anak panah. Hari ini diserlahkan dan hari istimewa ditandakan dengan titik emas.",
+        "title": "Bulan Hijrah"
+      },
+      "upcoming": {
+        "body": "Lihat berapa hari lagi sebelum malam-malam mulia, hari raya dan hari penting lain.",
+        "title": "Hari istimewa akan datang"
       }
     },
     "dhikr": {
@@ -1415,6 +1433,16 @@
         "title": "Ulang kaji hari ini"
       }
     },
+    "history": {
+      "days": {
+        "body": "Ketik satu hari untuk menanda atau membetulkan solat yang anda kerjakan pada hari itu. Rentetan anda dikemas kini sendiri.",
+        "title": "Hari-hari lalu"
+      },
+      "kaza": {
+        "body": "Pergi ke skrin Qada dari sini untuk melihat hutang anda dan mengemas kini kaunternya.",
+        "title": "Hutang qada anda"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Urus penggera yang ditetapkan secara automatik mengikut waktu solat.",
@@ -1424,13 +1452,25 @@
         "body": "Mulakan kumpulan bersama rakan atau keluarga dan kekalkan rentetan bersama-sama.",
         "title": "Kumpulan rentetan"
       },
+      "dayRing": {
+        "body": "Waktu solat dan waktu makruh dalam sehari dalam satu bulatan. Lihat kedudukan anda dalam hari itu sekali pandang.",
+        "title": "Bulatan hari"
+      },
       "dhikr": {
         "body": "Kira tasbih selepas solat atau mana-mana zikir pilihan anda.",
         "title": "Pengira zikir"
       },
+      "discover": {
+        "body": "Zikir, bacaan hari ini, topik, kisah, kertas dinding dan kad ucapan ada di sini. Leret ke tepi untuk melihat semuanya.",
+        "title": "Terokai"
+      },
       "hero": {
-        "body": "Baki masa ke waktu solat seterusnya dan semua waktu solat hari ini ada di sini.",
-        "title": "Solat seterusnya"
+        "body": "Masa yang tinggal sebelum solat seterusnya dan waktu solat hari ini ada di sini. Pada bulan Ramadan ia menjadi kiraan detik berbuka dan sahur.",
+        "title": "Waktu solat seterusnya"
+      },
+      "inspiration": {
+        "body": "Satu ayat atau hadis setiap hari. Untuk menerimanya sebagai pemberitahuan, lihat halaman Peringatan dalam Tetapan.",
+        "title": "Inspirasi hari ini"
       },
       "kaza": {
         "body": "Kira solat yang tertinggal dan lihat jumlahnya berkurangan setiap kali anda mengqadanya.",
@@ -1444,12 +1484,16 @@
         "body": "Waktu solat dikira untuk kawasan ini. Ketik untuk menukarnya.",
         "title": "Lokasi anda"
       },
+      "orgLogo": {
+        "body": "Logo persatuan yang anda sertai ada di sini. Ketik untuk membuka halaman persatuan anda. Butang profil juga berada dalam kapsul ini.",
+        "title": "Persatuan anda"
+      },
       "profile": {
-        "body": "Tetapan akaun, pemberitahuan, bahasa dan tema anda berada di sini.",
-        "title": "Profil dan tetapan"
+        "body": "Akaun, lencana dan Tetapan anda ada di sini. Lokasi, bahasa, pemberitahuan dan penampilan berada dalam Tetapan. Jika belum log masuk, butang ini membuka skrin log masuk.",
+        "title": "Profil"
       },
       "qibla": {
-        "body": "Gunakan kompas untuk mencari arah kiblat dari lokasi anda.",
+        "body": "Cari arah kiblat dengan kompas atau kamera. Anda juga boleh memilih tema kompas.",
         "title": "Kiblat"
       },
       "quickActions": {
@@ -1461,7 +1505,7 @@
         "title": "Rentetan solat anda"
       },
       "tabs": {
-        "body": "Gunakan tab di bawah untuk membaca Al-Quran, menjejak ibadah dan bertanya soalan.",
+        "body": "Gunakan tab di bawah untuk ke Al-Quran, belajar Al-Quran, penjejakan ibadah dan soalan anda.",
         "title": "Bahagian lain"
       },
       "times": {
@@ -1510,7 +1554,49 @@
       }
     },
     "next": "Seterusnya",
+    "org": {
+      "announcements": {
+        "body": "Pengumuman dan acara yang dikongsi persatuan anda ada di sini.",
+        "title": "Pengumuman dan acara"
+      },
+      "appearance": {
+        "body": "Tukar warna aplikasi kepada warna persatuan anda, dan hidupkan atau matikan logo dan tera air.",
+        "title": "Penampilan"
+      },
+      "contact": {
+        "body": "Alamat, telefon dan akaun media sosial persatuan anda. Ketik untuk menelefon, mendapatkan arah atau menyalin.",
+        "title": "Hubungi"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "Lencana yang anda peroleh dikumpulkan di sini.",
+        "title": "Lencana anda"
+      },
+      "menu": {
+        "body": "Tetapan aplikasi, kata laluan, e-mel dan tindakan akaun ada di sini.",
+        "title": "Tetapan dan akaun"
+      },
+      "theme": {
+        "body": "Tukar antara tema cerah dan gelap dengan satu ketikan.",
+        "title": "Tema cerah dan gelap"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Buka kamera dan pegang telefon tegak; arah kiblat ditandakan di atas imej. Dengan butang yang sama anda kembali ke kompas.",
+        "title": "Paparan kamera"
+      },
+      "dial": {
+        "body": "Pegang telefon mendatar dan putar sehingga anak panah sampai ke tanda Kaabah. Skrin memberitahu apabila anda sudah selari.",
+        "title": "Arah kiblat"
+      },
+      "themes": {
+        "body": "Pilih satu daripada lima tema. Pilihan anda diingati.",
+        "title": "Tema kompas"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Kembali ke ayat terakhir yang anda baca dengan satu ketikan.",
@@ -1539,18 +1625,45 @@
     },
     "replay": "Main semula panduan aplikasi",
     "replaySub": "Memaparkan pengenalan skrin sekali lagi",
+    "settings": {
+      "about": {
+        "body": "Anda boleh memulakan semula pengenalan ini dari sini bila-bila masa.",
+        "title": "Tonton lawatan semula"
+      },
+      "appearance": {
+        "body": "Pilih warna aplikasi, ikon aplikasi dan tema widget. Pada bulan Ramadan warna berubah sendiri mengikut waktu.",
+        "title": "Penampilan"
+      },
+      "general": {
+        "body": "Pilih lokasi waktu solat, bahasa aplikasi dan persatuan anda (jika ada) di sini.",
+        "title": "Lokasi, bahasa dan persatuan"
+      },
+      "notifications": {
+        "body": "Pemberitahuan solat dan azan, peringatan ayat, hadis, Jumaat dan puasa, serta penggera masing-masing ada halaman sendiri.",
+        "title": "Pemberitahuan dan penggera"
+      }
+    },
     "skip": "Langkau panduan",
+    "skipAll": "Langkau semua",
     "tracker": {
       "activities": {
         "body": "Rekod bacaan Al-Quran dan buku, solat sunat, puasa, sedekah, doa serta hafazan di sini.",
         "title": "Tambah ibadah"
+      },
+      "hatim": {
+        "body": "Di sini anda lihat sejauh mana khatam anda berdasarkan halaman yang telah dibaca.",
+        "title": "Kemajuan khatam anda"
+      },
+      "heatmap": {
+        "body": "Setiap petak ialah satu hari. Ketik satu hari untuk melihat dan mengedit rekodnya.",
+        "title": "Peta ibadah"
       },
       "hero": {
         "body": "Rekod hari ini dan jumlah jenis ibadah yang anda lakukan dipaparkan di sini.",
         "title": "Ringkasan hari ini"
       },
       "insights": {
-        "body": "Ringkasan tempoh, peta ibadah dan kemajuan khatam anda berada di sini.",
+        "body": "Ringkasan ibadah anda bagi tempoh yang dipilih ada di sini.",
         "title": "Statistik"
       },
       "year": {

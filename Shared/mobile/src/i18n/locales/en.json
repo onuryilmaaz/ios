@@ -712,6 +712,39 @@
       "streak": "Day streak"
     }
   },
+  "liveTest": {
+    "title": "Live Activity test",
+    "sub": "Try the Dynamic Island and lock screen designs",
+    "start": "Start",
+    "endAll": "End all",
+    "endedAll": "All activities ended.",
+    "minimalNote": "When two activities are open at once the island switches to the minimal view; start a few together to try it.",
+    "prayNote": "The Prayed button on the prayer-time card records a real prayer.",
+    "disabled": "Live Activities are off. Turn on Live Activities for Salah in Settings.",
+    "failed": "Could not start the activity: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Prayer countdown",
+        "desc": "Countdown to the end of the prayer time with a progress bar."
+      },
+      "iftar": {
+        "title": "Ramadan: iftar countdown",
+        "desc": "About 45 minutes before iftar; a bar that fills through the day."
+      },
+      "sahur": {
+        "title": "Ramadan: suhoor",
+        "desc": "About 30 minutes before imsak; a filling ring."
+      },
+      "moment": {
+        "title": "Prayer time: Prayed / Snooze",
+        "desc": "A card with buttons at the moment of the adhan."
+      },
+      "dhikr": {
+        "title": "Dhikr counter",
+        "desc": "33-bead ring; the Count button advances the same counter as the widget."
+      }
+    }
+  },
   "liveAlert": {
     "title": "{{prayer}} time has started",
     "body": "Next: {{next}} at {{time}}"
@@ -1355,6 +1388,14 @@
       "custom": {
         "body": "Tap to edit, press and hold to delete.",
         "title": "Custom alarm"
+      },
+      "next": {
+        "body": "The nearest of your set alarms is here.",
+        "title": "Next alarm"
+      },
+      "prayers": {
+        "body": "For each prayer, set one or more alarms before or after the adhan.",
+        "title": "Prayer alarms"
       }
     },
     "assistant": {
@@ -1373,6 +1414,16 @@
       "suggestions": {
         "body": "Not sure what to ask? Start with one of these suggestions.",
         "title": "Suggested questions"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Browse the Hijri month with the arrows. Today is highlighted and special days are marked with a gold dot.",
+        "title": "Hijri month"
+      },
+      "upcoming": {
+        "body": "See how many days are left until the holy nights, Eids and other important days.",
+        "title": "Upcoming special days"
       }
     },
     "dhikr": {
@@ -1400,6 +1451,16 @@
         "title": "Today's review"
       }
     },
+    "history": {
+      "days": {
+        "body": "Tap a day to mark or correct the prayers you performed that day. Your streak updates on its own.",
+        "title": "Past days"
+      },
+      "kaza": {
+        "body": "Go to the Qada screen from here to see your debt and update its counters.",
+        "title": "Your qada debt"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Manage alarms that are set automatically from prayer times.",
@@ -1409,13 +1470,25 @@
         "body": "Start a circle with friends or family and keep your streak together.",
         "title": "Streak circles"
       },
+      "dayRing": {
+        "body": "The day's prayer times and disliked times in one ring. See where you are in the day at a glance.",
+        "title": "Day ring"
+      },
       "dhikr": {
         "body": "Count the post prayer tasbih or any dhikr you choose.",
         "title": "Dhikr counter"
       },
+      "discover": {
+        "body": "Dhikr, daily reading, topics, stories, wallpapers and greeting cards are here. Swipe sideways to see them all.",
+        "title": "Discover"
+      },
       "hero": {
-        "body": "Time left until the next prayer and all of today's prayer times are here.",
+        "body": "The time left until the next prayer and today's prayer times are here. In Ramadan it turns into the iftar and suhoor countdown.",
         "title": "Next prayer"
+      },
+      "inspiration": {
+        "body": "A verse or hadith every day. To get it as a notification, see the Reminders page in Settings.",
+        "title": "Daily inspiration"
       },
       "kaza": {
         "body": "Work out the prayers you missed and watch the count go down as you make them up.",
@@ -1429,12 +1502,16 @@
         "body": "Prayer times are calculated for this district. Tap to change it.",
         "title": "Your location"
       },
+      "orgLogo": {
+        "body": "The logo of the association you belong to is here. Tap it to open your association page. The profile button is inside this capsule too.",
+        "title": "Your association"
+      },
       "profile": {
-        "body": "Your account, notifications, language and theme settings are here.",
-        "title": "Profile and settings"
+        "body": "Your account, badges and Settings are here. Location, language, notification and appearance options are inside Settings. If you are not signed in, this button opens the sign-in screen.",
+        "title": "Profile"
       },
       "qibla": {
-        "body": "Use the compass to find the qibla direction from where you are.",
+        "body": "Find the qibla direction with the compass or the camera. You can also pick the compass theme.",
         "title": "Qibla"
       },
       "quickActions": {
@@ -1446,7 +1523,7 @@
         "title": "Your prayer streak"
       },
       "tabs": {
-        "body": "Use the tabs below to read the Qur'an, track your worship and ask questions.",
+        "body": "Use the tabs below to jump to the Qur'an, learning the Qur'an, worship tracking and your questions.",
         "title": "More sections"
       },
       "times": {
@@ -1495,7 +1572,49 @@
       }
     },
     "next": "Next",
+    "org": {
+      "announcements": {
+        "body": "The announcements and events your association shares are here.",
+        "title": "Announcements and events"
+      },
+      "appearance": {
+        "body": "Switch the app color to your association's color, and turn the logo and watermarks on or off.",
+        "title": "Appearance"
+      },
+      "contact": {
+        "body": "Your association's address, phone and social media accounts. Tap to call, get directions or copy.",
+        "title": "Contact"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "The badges you earn are collected here.",
+        "title": "Your badges"
+      },
+      "menu": {
+        "body": "App settings, password, email and account actions are here.",
+        "title": "Settings and account"
+      },
+      "theme": {
+        "body": "Switch between the light and dark theme with one tap.",
+        "title": "Light and dark theme"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Open the camera and hold the phone upright; the qibla direction is marked over the image. The same button takes you back to the compass.",
+        "title": "Camera view"
+      },
+      "dial": {
+        "body": "Hold the phone flat and turn until the arrow meets the Kaaba mark. The screen tells you when you are aligned.",
+        "title": "Qibla direction"
+      },
+      "themes": {
+        "body": "Pick one of five themes. Your choice is remembered.",
+        "title": "Compass theme"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Jump back to the last verse you read with one tap.",
@@ -1524,18 +1643,45 @@
     },
     "replay": "Replay app tours",
     "replaySub": "Shows the screen introductions again",
+    "settings": {
+      "about": {
+        "body": "You can restart these introductions here whenever you like.",
+        "title": "Watch the tour again"
+      },
+      "appearance": {
+        "body": "Choose the app color, the app icon and the widget theme. In Ramadan the color changes with the time of day on its own.",
+        "title": "Appearance"
+      },
+      "general": {
+        "body": "Choose your prayer location, the app language and your association (if any) here.",
+        "title": "Location, language and association"
+      },
+      "notifications": {
+        "body": "Prayer and adhan notifications, verse, hadith, Friday and fasting reminders, and alarms each have their own page.",
+        "title": "Notifications and alarms"
+      }
+    },
     "skip": "Skip tour",
+    "skipAll": "Skip all",
     "tracker": {
       "activities": {
         "body": "Log Qur'an and book reading, voluntary prayers, fasting, charity, dua and memorization here.",
         "title": "Add worship"
+      },
+      "hatim": {
+        "body": "How much of your khatm is complete, based on the pages you have read.",
+        "title": "Your khatm progress"
+      },
+      "heatmap": {
+        "body": "Each square is a day. Tap a day to see and edit its records.",
+        "title": "Worship map"
       },
       "hero": {
         "body": "Today's entries and how many kinds of worship you did are shown here.",
         "title": "Today's summary"
       },
       "insights": {
-        "body": "Your period recap, worship map and khatm progress are here.",
+        "body": "Your worship summary for the period you choose is here.",
         "title": "Statistics"
       },
       "year": {

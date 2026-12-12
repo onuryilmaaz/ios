@@ -44,6 +44,7 @@ struct SettingsView: View {
         .padding(.bottom, 24)
       }
       .scrollIndicators(.hidden)
+      .tourScroll(proxy, top: nil)
        .task {
          if let target = DebugLaunch.notifications {
            try? await Task.sleep(for: .milliseconds(200))
@@ -54,6 +55,14 @@ struct SettingsView: View {
     }
     .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
+    // Ana menü ilk açıldığında bir kez (giriş isteyen ekran; alt sayfalar açıkken başlamaz).
+    .task(id: TourStore.shared.replayNonce) {
+      guard page == .home, AuthStore.shared.isAuthenticated else { return }
+      await TourStore.shared.startIfNeeded(.settings) {
+        TourStore.shared.anchors["settings.general"] != nil && HomeNavigation.shared.path.last == .settings
+          && legal == nil && !choosingLanguage && shareURL == nil
+      }
+    }
     .task(id: AuthStore.shared.user) { if page == .home, DebugLaunch.ozelGun == nil { await OzelGunStore.shared.fetch() } }
     .sheet(item: $legal) { doc in
       LegalSheet(initial: doc).environment(\.tokens, tokens)
@@ -78,7 +87,7 @@ struct SettingsView: View {
     let alarmsOn = AlarmStore.shared.supported && AppControlStore.shared.isOn("alarms")
 
     SectionLabel(t("settings.groups.general")).padding(.leading, 10.5)
-    group {
+    group(anchor: "settings.general") {
       row(
         "location-outline", t("settings.location.section"),
         sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
@@ -108,7 +117,7 @@ struct SettingsView: View {
     }
 
     SectionLabel(t("settings.groups.notifications")).padding(.leading, 10.5)
-    group {
+    group(anchor: "settings.notifications") {
       row("notifications-outline", t("settings.pages.prayer"), sub: t("settings.pages.prayerSub"), chevron: true) {
         HomeNavigation.shared.path.append(.settingsPrayerNotifications)
       }
@@ -123,7 +132,7 @@ struct SettingsView: View {
     }
 
     SectionLabel(t("settings.groups.appearance")).padding(.leading, 10.5)
-    group {
+    group(anchor: "settings.appearance") {
       row("color-palette-outline", t("settings.groups.appearance"), sub: t("appColor.\(AppColorStore.shared.choice.rawValue)"), chevron: true, last: true) {
         HomeNavigation.shared.path.append(.settingsAppearance)
       }
@@ -143,9 +152,15 @@ struct SettingsView: View {
         TourStore.shared.replayAll()
         HomeNavigation.shared.path.removeAll()
       }
+      .tourAnchor("settings.about")
       row("shield-checkmark-outline", t("settings.app.privacy"), sub: t("settings.app.privacySub"), chevron: true) { legal = .privacy }
       row("document-text-outline", t("settings.app.terms"), sub: t("settings.app.termsSub"), chevron: true) { legal = .terms }
       row("information-circle-outline", t("settings.app.version"), sub: Self.versionText)
+      if AuthStore.shared.user?.roles?.contains("admin") == true {
+        row("flask-outline", t("liveTest.title"), sub: t("liveTest.sub"), chevron: true) {
+          HomeNavigation.shared.path.append(.liveActivityTest)
+        }
+      }
       row("heart-outline", t("settings.app.developer"), sub: t("settings.app.developerSub"), last: true)
     }
   }
@@ -191,11 +206,12 @@ struct SettingsView: View {
 
   // MARK: - Satırlar
 
-  func group<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+  func group<Content: View>(anchor: String? = nil, @ViewBuilder _ content: () -> Content) -> some View {
     VStack(spacing: 0) { content() }
       .background(tokens.surface, in: .rect(cornerRadius: 21))
       .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
       .clipShape(.rect(cornerRadius: 21))
+      .tourAnchor(anchor)
       .padding(.bottom, 21)
   }
 

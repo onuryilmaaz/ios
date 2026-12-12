@@ -35,6 +35,9 @@ struct SitePongLiveActivityWidgetBundle: WidgetBundle {
     // Live Activity
     SitePongLiveActivityWidgetLiveActivity()
 
+    // Yerel Canlı Etkinlikler: vakit girdi (Kıldım / Ertele), zikirmatik, hatim
+    SalahMomentLiveActivity()
+
     // Kontrol Merkezi ve Eylem düğmesi (iOS 18+): Kıldım, Zikirmatik
     if #available(iOS 18.0, *) {
       MarkPrayerControl()

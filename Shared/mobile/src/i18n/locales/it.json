@@ -1370,6 +1370,14 @@
       "custom": {
         "body": "Tocca per modificare, tieni premuto per eliminare.",
         "title": "Sveglia personalizzata"
+      },
+      "next": {
+        "body": "Qui c'è la più vicina tra le sveglie impostate.",
+        "title": "Prossima sveglia"
+      },
+      "prayers": {
+        "body": "Per ogni preghiera, imposta una o più sveglie prima o dopo l'adhan.",
+        "title": "Sveglie di preghiera"
       }
     },
     "assistant": {
@@ -1388,6 +1396,16 @@
       "suggestions": {
         "body": "Non sai cosa chiedere? Inizia da uno di questi suggerimenti.",
         "title": "Domande suggerite"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Scorri il mese hijri con le frecce. Oggi è evidenziato e i giorni speciali hanno un punto dorato.",
+        "title": "Mese hijri"
+      },
+      "upcoming": {
+        "body": "Guarda quanti giorni mancano alle notti sante, alle feste e agli altri giorni importanti.",
+        "title": "Prossimi giorni speciali"
       }
     },
     "dhikr": {
@@ -1415,6 +1433,16 @@
         "title": "Ripasso di oggi"
       }
     },
+    "history": {
+      "days": {
+        "body": "Tocca un giorno per segnare o correggere le preghiere compiute in quel giorno. La tua serie si aggiorna da sola.",
+        "title": "Giorni passati"
+      },
+      "kaza": {
+        "body": "Vai da qui alla schermata Qada per vedere il tuo debito e aggiornare i contatori.",
+        "title": "Il tuo debito di qada"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Gestisci le sveglie impostate automaticamente sugli orari di preghiera.",
@@ -1424,13 +1452,25 @@
         "body": "Crea un cerchio con amici o familiari e mantenete la serie insieme.",
         "title": "Cerchi di serie"
       },
+      "dayRing": {
+        "body": "Gli orari di preghiera e i momenti sconsigliati della giornata in un unico cerchio. Vedi a colpo d'occhio a che punto sei della giornata.",
+        "title": "Cerchio del giorno"
+      },
       "dhikr": {
         "body": "Conta il tasbih dopo la preghiera o qualsiasi dhikr desideri.",
         "title": "Contatore dhikr"
       },
+      "discover": {
+        "body": "Qui trovi dhikr, lettura del giorno, temi, racconti, sfondi e biglietti d'auguri. Scorri di lato per vederli tutti.",
+        "title": "Scopri"
+      },
       "hero": {
-        "body": "Qui trovi il tempo mancante alla prossima preghiera e tutti gli orari di oggi.",
+        "body": "Qui trovi il tempo che manca alla prossima preghiera e gli orari di oggi. Nel Ramadan diventa il conto alla rovescia di iftar e suhur.",
         "title": "Prossima preghiera"
+      },
+      "inspiration": {
+        "body": "Ogni giorno un versetto o un hadith. Per riceverlo come notifica, guarda la pagina Promemoria nelle Impostazioni.",
+        "title": "Ispirazione del giorno"
       },
       "kaza": {
         "body": "Calcola le preghiere perse e vedi il conteggio scendere man mano che le recuperi.",
@@ -1444,12 +1484,16 @@
         "body": "Gli orari di preghiera sono calcolati per questa zona. Tocca per cambiarla.",
         "title": "La tua posizione"
       },
+      "orgLogo": {
+        "body": "Qui c'è il logo dell'associazione a cui appartieni. Toccalo per aprire la pagina della tua associazione. Anche il pulsante del profilo è dentro questa capsula.",
+        "title": "La tua associazione"
+      },
       "profile": {
-        "body": "Qui trovi account, notifiche, lingua e impostazioni del tema.",
-        "title": "Profilo e impostazioni"
+        "body": "Qui ci sono il tuo account, i badge e le Impostazioni. Posizione, lingua, notifiche e aspetto sono dentro le Impostazioni. Se non hai effettuato l'accesso, questo pulsante apre la schermata di accesso.",
+        "title": "Profilo"
       },
       "qibla": {
-        "body": "Usa la bussola per trovare la direzione della qibla da dove ti trovi.",
+        "body": "Trova la direzione della qibla con la bussola o con la fotocamera. Puoi anche scegliere il tema della bussola.",
         "title": "Qibla"
       },
       "quickActions": {
@@ -1461,7 +1505,7 @@
         "title": "La tua serie di preghiere"
       },
       "tabs": {
-        "body": "Usa le schede in basso per leggere il Corano, tracciare le adorazioni e fare domande.",
+        "body": "Usa le schede in basso per passare al Corano, all'apprendimento del Corano, al tracciamento delle adorazioni e alle tue domande.",
         "title": "Altre sezioni"
       },
       "times": {
@@ -1510,7 +1554,49 @@
       }
     },
     "next": "Avanti",
+    "org": {
+      "announcements": {
+        "body": "Qui trovi gli annunci e gli eventi pubblicati dalla tua associazione.",
+        "title": "Annunci ed eventi"
+      },
+      "appearance": {
+        "body": "Porta il colore dell'app su quello della tua associazione e attiva o disattiva il logo e le filigrane.",
+        "title": "Aspetto"
+      },
+      "contact": {
+        "body": "Indirizzo, telefono e account social della tua associazione. Tocca per chiamare, ottenere le indicazioni o copiare.",
+        "title": "Contatti"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "I badge che ottieni si raccolgono qui.",
+        "title": "I tuoi badge"
+      },
+      "menu": {
+        "body": "Qui trovi le impostazioni dell'app, la password, l'e-mail e le azioni dell'account.",
+        "title": "Impostazioni e account"
+      },
+      "theme": {
+        "body": "Passa dal tema chiaro a quello scuro con un tocco.",
+        "title": "Tema chiaro e scuro"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Apri la fotocamera e tieni il telefono in verticale: la direzione della qibla è segnata sopra l'immagine. Con lo stesso pulsante torni alla bussola.",
+        "title": "Vista fotocamera"
+      },
+      "dial": {
+        "body": "Tieni il telefono in piano e ruotalo finché la freccia raggiunge il segno della Kaaba. Lo schermo ti avvisa quando sei allineato.",
+        "title": "Direzione della qibla"
+      },
+      "themes": {
+        "body": "Scegli uno dei cinque temi. La tua scelta viene ricordata.",
+        "title": "Tema della bussola"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Torna con un tocco all'ultimo versetto che hai letto.",
@@ -1539,18 +1625,45 @@
     },
     "replay": "Rivedi le guide dell'app",
     "replaySub": "Mostra di nuovo le introduzioni delle schermate",
+    "settings": {
+      "about": {
+        "body": "Puoi riavviare queste presentazioni da qui quando vuoi.",
+        "title": "Rivedi il tour"
+      },
+      "appearance": {
+        "body": "Scegli il colore dell'app, l'icona dell'app e il tema del widget. Nel Ramadan il colore cambia da solo secondo l'ora del giorno.",
+        "title": "Aspetto"
+      },
+      "general": {
+        "body": "Scegli qui la posizione per la preghiera, la lingua dell'app e la tua associazione (se ne hai una).",
+        "title": "Posizione, lingua e associazione"
+      },
+      "notifications": {
+        "body": "Le notifiche di preghiera e adhan, i promemoria di versetti, hadith, venerdì e digiuno e le sveglie hanno ciascuno la propria pagina.",
+        "title": "Notifiche e sveglie"
+      }
+    },
     "skip": "Salta guida",
+    "skipAll": "Salta tutto",
     "tracker": {
       "activities": {
         "body": "Registra qui lettura del Corano e di libri, preghiere volontarie, digiuno, carità, dua e memorizzazione.",
         "title": "Aggiungi adorazione"
+      },
+      "hatim": {
+        "body": "Qui vedi quanto del tuo khatm è completato, in base alle pagine che hai letto.",
+        "title": "Progresso del tuo khatm"
+      },
+      "heatmap": {
+        "body": "Ogni quadrato è un giorno. Tocca un giorno per vedere e modificare le sue registrazioni.",
+        "title": "Mappa delle adorazioni"
       },
       "hero": {
         "body": "Qui sono mostrate le registrazioni di oggi e quanti tipi di adorazione hai compiuto.",
         "title": "Riepilogo di oggi"
       },
       "insights": {
-        "body": "Qui trovi il riepilogo del periodo, la mappa delle adorazioni e i progressi del khatm.",
+        "body": "Qui trovi il riepilogo delle adorazioni per il periodo scelto.",
         "title": "Statistiche"
       },
       "year": {

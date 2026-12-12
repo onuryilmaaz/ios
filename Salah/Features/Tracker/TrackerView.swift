@@ -25,9 +25,9 @@ struct TrackerView: View {
             ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
               if i > 0 { RowDivider(leading: 68) }
               ActivityRow(type: type, logs: store.todayLogs) { open(type) }
-                .tourAnchor(i == 0 ? "tracker.activities" : nil)
             }
           }
+          .tourAnchor("tracker.activities")
 
           if !store.todayLogs.isEmpty {
             SectionLabel(t("tracker.todayEntries")).padding(.top, 21)
@@ -49,7 +49,8 @@ struct TrackerView: View {
                 Haptics.impact(.light)
                 selectedDay = DaySelection(day: day)
               }
-              HatimCard()
+              .tourAnchor("tracker.heatmap")
+              HatimCard().tourAnchor("tracker.hatim")
             }
           }
         }
@@ -75,10 +76,13 @@ struct TrackerView: View {
     // Sekmeye girişliyken ilk girişte bir kez (istatistikler gelsin diye kısa bekler).
     .task(id: TourStore.shared.replayNonce) {
       guard AuthStore.shared.isAuthenticated else { return }
-      let tour: Tour = TourStore.shared.isDone("tracker") ? .trackerNew : .tracker
-      await TourStore.shared.startIfNeeded(tour) {
-        formType == nil && TourStore.shared.anchors["tracker.activities"] != nil
-          && (insights.unavailable || TourStore.shared.anchors["tracker.insights"] != nil)
+      let tours = TourStore.shared
+      let tour: Tour = !tours.isDone("tracker") ? .tracker : !tours.isDone("trackerNew") ? .trackerNew : .trackerNew2
+      await tours.startIfNeeded(tour) {
+        let anchors = TourStore.shared.anchors
+        let idle = formType == nil && selectedDay == nil && !yearSummary
+        if tour.id == "trackerNew2" { return idle && (insights.unavailable || anchors["tracker.heatmap"] != nil || anchors["tracker.hatim"] != nil) }
+        return idle && anchors["tracker.activities"] != nil && (insights.unavailable || anchors["tracker.insights"] != nil)
       }
     }
     // İbadet widget'ı / derin bağlantıyla gelen tür: ilgili kayıt formu açılır.

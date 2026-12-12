@@ -175,16 +175,22 @@ struct MushafReaderView: View {
       MushafService.prefetch(page)
       if DebugLaunch.quran == nil {
         try? await Task.sleep(for: .milliseconds(2500))
-        // Tur sürerken üst çubuk (sure seçimi) açık kalır.
-        if !Task.isCancelled, TourStore.shared.tour == nil { withAnimation { chrome = false } }
+        // Tur sürerken ya da henüz görülmediyse (sayfa yazı tipi yavaş inebilir) üst çubuk açık kalır;
+        // tur başlamazsa ya da biterse aşağıdaki görev kapatır.
+        let tours = TourStore.shared
+        let tourPending = !tours.isDone("mushaf") || !tours.isDone("mushafNew")
+        if !Task.isCancelled, tours.tour == nil, !tourPending { withAnimation { chrome = false } }
       }
     }
     // İlk açılışta bir kez: sayfa hareketleri ve sure seçimi.
     .task(id: TourStore.shared.replayNonce) {
       let tour: Tour = TourStore.shared.isDone("mushaf") ? .mushafNew : .mushaf
+      let pending = !TourStore.shared.isDone(tour.id)
       await TourStore.shared.startIfNeeded(tour) {
         chrome && detail == nil && word == nil && !picker && !themes && TourStore.shared.anchors["mushaf.page"] != nil
       }
+      // Tur başlamadıysa (görülmüş ya da hiç hazır olmadı) çubuk her zamanki gibi kapanır.
+      if pending, DebugLaunch.quran == nil, TourStore.shared.tour == nil, chrome { withAnimation { chrome = false } }
     }
     .onChange(of: TourStore.shared.tour == nil) { _, ended in
       if ended, chrome { withAnimation { chrome = false } }

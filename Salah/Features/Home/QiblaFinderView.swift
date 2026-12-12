@@ -30,6 +30,13 @@ struct QiblaFinderView: View {
     .onChange(of: scenePhase) { _, phase in
       if phase == .active && visible { store.start() } else { store.stop() }
     }
+    // İlk açılışta bir kez, konum ve pusula hazır olup kadran çizilince (izin/konum hatasında başlamaz).
+    .task(id: TourStore.shared.replayNonce) {
+      await TourStore.shared.startIfNeeded(.qibla) {
+        guard case .ready = store.state, !camera else { return false }
+        return TourStore.shared.anchors["qibla.dial"] != nil && HomeNavigation.shared.path.last == .qibla
+      }
+    }
   }
 
   @ViewBuilder private var content: some View {
@@ -89,6 +96,7 @@ struct QiblaFinderView: View {
       }
       .buttonStyle(PressableStyle())
       .accessibilityLabel(t(camera ? "qibla.compass" : "qibla.camera"))
+      .tourAnchor("qibla.camera")
     }
     .padding(.horizontal, 14)
     .padding(.top, 4)
@@ -102,6 +110,7 @@ struct QiblaFinderView: View {
       if geometry.size.width >= ReadableLayout.splitMinWidth && geometry.size.width > geometry.size.height {
         HStack(spacing: 28) {
           QiblaDial(size: min(geometry.size.height * 0.86, 400), theme: theme, heading: store.heading, alignment: alignment)
+            .tourAnchor("qibla.dial")
           VStack(spacing: 21) {
             VStack(spacing: 2) {
               Text(t("qibla.angle")).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
@@ -114,6 +123,7 @@ struct QiblaFinderView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
       } else {
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 0) {
           VStack(spacing: 2) {
@@ -122,11 +132,13 @@ struct QiblaFinderView: View {
           }.padding(.top, 8)
           Spacer(minLength: 14)
           QiblaDial(size: size, theme: theme, heading: store.heading, alignment: alignment)
+            .tourAnchor("qibla.dial")
           Spacer(minLength: 14)
           direction(alignment).padding(.horizontal, 21)
           picker.padding(.top, 14).padding(.bottom, 16)
         }.frame(maxWidth: .infinity, minHeight: geometry.size.height)
-      }.scrollIndicators(.hidden)
+      }.scrollIndicators(.hidden).tourScroll(proxy, top: nil)
+      }
       }
     }
   }
@@ -153,6 +165,7 @@ struct QiblaFinderView: View {
       }
       Text(t("qibla.themeLabel", ["name": t(theme.nameKey)])).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
     }
+    .tourAnchor("qibla.themes")
   }
 
   private func swatch(_ option: QiblaTheme) -> some View {

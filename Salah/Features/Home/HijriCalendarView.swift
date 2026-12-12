@@ -11,20 +11,28 @@ struct HijriCalendarView: View {
     let events = grid.events(store.religiousDays)
     VStack(spacing: 0) {
       StandardHeader(title: t("calendar.title"))
+      ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 16) {
           todayBadge
-          monthCard(grid, events: events)
+          monthCard(grid, events: events).tourAnchor("calendar.grid")
           if !events.isEmpty { monthEvents(events) }
-          upcoming
+          upcoming.tourAnchor("calendar.upcoming")
         }.padding(16).padding(.bottom, 24)
-      }.scrollIndicators(.hidden)
+      }.scrollIndicators(.hidden).tourScroll(proxy, top: nil)
+      }
     }
     .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
     .onAppear {
       if DebugLaunch.calendar == nil { store.updateClock(); store.goToday() }
     }
     .task(id: scenePhase) { if scenePhase == .active { await store.refresh() } }
+    // İlk açılışta bir kez.
+    .task(id: TourStore.shared.replayNonce) {
+      await TourStore.shared.startIfNeeded(.calendar) {
+        TourStore.shared.anchors["calendar.grid"] != nil && HomeNavigation.shared.path.last == .calendar
+      }
+    }
     .task {
       while !Task.isCancelled {
         do { try await Task.sleep(for: .seconds(60)) } catch { return }

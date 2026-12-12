@@ -712,6 +712,39 @@
       "streak": "Günlük seri"
     }
   },
+  "liveTest": {
+    "title": "Canlı Etkinlik testi",
+    "sub": "Dinamik Ada ve kilit ekranı tasarımlarını dene",
+    "start": "Başlat",
+    "endAll": "Hepsini bitir",
+    "endedAll": "Tüm etkinlikler bitirildi.",
+    "minimalNote": "İki etkinlik aynı anda açıkken ada küçük (minimal) görünüme geçer; birkaçını birlikte başlatıp dene.",
+    "prayNote": "Vakit girdi kartındaki Kıldım düğmesi gerçek namaz işaretlemesi yapar.",
+    "disabled": "Canlı Etkinlikler kapalı. Ayarlar'dan Salah için Canlı Etkinlikleri aç.",
+    "failed": "Etkinlik başlatılamadı: {{error}}",
+    "items": {
+      "prayer": {
+        "title": "Vakit geri sayımı",
+        "desc": "Vakit çıkışına geri sayım ve ilerleme çubuğu."
+      },
+      "iftar": {
+        "title": "Ramazan: iftar sayacı",
+        "desc": "İftara yaklaşık 45 dakika kala; gün 12 dilim."
+      },
+      "sahur": {
+        "title": "Ramazan: sahur",
+        "desc": "İmsağa yaklaşık 30 dakika kala; dolan halka."
+      },
+      "moment": {
+        "title": "Vakit girdi: Kıldım / Ertele",
+        "desc": "Ezan anında düğmeli kart."
+      },
+      "dhikr": {
+        "title": "Zikirmatik",
+        "desc": "33 taneli halka; Say düğmesi widget ile aynı sayacı artırır."
+      }
+    }
+  },
   "liveAlert": {
     "title": "{{prayer}} vakti girdi",
     "body": "Sıradaki: {{next}} {{time}}"
@@ -1355,6 +1388,14 @@
       "custom": {
         "body": "Düzenlemek için dokun, silmek için basılı tut.",
         "title": "Özel alarm"
+      },
+      "next": {
+        "body": "Kurulu alarmlardan en yakın olanı burada.",
+        "title": "Sıradaki alarm"
+      },
+      "prayers": {
+        "body": "Her vakit için ezandan önce ya da sonra bir ya da birkaç alarm kur.",
+        "title": "Vakit alarmları"
       }
     },
     "assistant": {
@@ -1373,6 +1414,16 @@
       "suggestions": {
         "body": "Ne soracağını bilmiyorsan bu önerilerden biriyle başla.",
         "title": "Hazır sorular"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Hicri ayı okla gez. Bugün vurgulu, özel günler altın noktayla işaretli.",
+        "title": "Hicri ay"
+      },
+      "upcoming": {
+        "body": "Kandil, bayram ve önemli günlere kaç gün kaldığını buradan gör.",
+        "title": "Yaklaşan özel günler"
       }
     },
     "dhikr": {
@@ -1400,6 +1451,16 @@
         "title": "Bugünkü tekrar"
       }
     },
+    "history": {
+      "days": {
+        "body": "Bir güne dokun, o gün kıldığın namazları işaretle ya da düzelt. Serin kendiliğinden güncellenir.",
+        "title": "Geçmiş günler"
+      },
+      "kaza": {
+        "body": "Kaza borcunu görmek ve sayaçlarını güncellemek için buradan Kaza ekranına geç.",
+        "title": "Kaza borcun"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Namaz vakitlerine göre kendiliğinden kurulan alarmları buradan yönet.",
@@ -1409,13 +1470,25 @@
         "body": "Arkadaşların ya da ailenle bir grup kur, serinizi birlikte sürdürün.",
         "title": "Birlikte seri"
       },
+      "dayRing": {
+        "body": "Günün vakitleri ve kerahat vakitleri tek çemberde. Günün neresinde olduğunu bir bakışta gör.",
+        "title": "Gün çemberi"
+      },
       "dhikr": {
         "body": "Namaz sonrası tesbihatı ya da istediğin zikri buradan say.",
         "title": "Zikirmatik"
       },
+      "discover": {
+        "body": "Zikirler, günün okuması, konular, kıssalar, duvar kağıtları ve tebrik kartları burada. Yana kaydırarak hepsine bak.",
+        "title": "Keşfet"
+      },
       "hero": {
-        "body": "Bir sonraki namaza kalan süre ve günün tüm vakitleri burada.",
+        "body": "Bir sonraki vakte kalan süre ve günün vakitleri burada. Ramazan'da iftar ve sahur sayacına döner.",
         "title": "Sıradaki vakit"
+      },
+      "inspiration": {
+        "body": "Her gün bir ayet ya da hadis. Bildirim olarak almak için Ayarlar'daki Hatırlatmalar sayfasına bak.",
+        "title": "Günün ilhamı"
       },
       "kaza": {
         "body": "Kılmadığın namazları hesapla, kıldıkça sayacın düşsün.",
@@ -1429,12 +1502,16 @@
         "body": "Namaz vakitleri bu ilçeye göre hesaplanır. Değiştirmek için dokun.",
         "title": "Konumun"
       },
+      "orgLogo": {
+        "body": "Üye olduğun derneğin logosu burada. Dokununca dernek sayfan açılır. Profil düğmesi de bu kapsülün içinde.",
+        "title": "Derneğin"
+      },
       "profile": {
-        "body": "Hesabın, bildirimler, dil ve tema ayarları burada.",
-        "title": "Profil ve ayarlar"
+        "body": "Hesabın, rozetlerin ve Ayarlar burada. Konum, dil, bildirim ve görünüm ayarları Ayarlar'ın içinde. Giriş yapmadıysan bu düğme giriş ekranını açar.",
+        "title": "Profil"
       },
       "qibla": {
-        "body": "Pusulayla bulunduğun yerden kıble yönünü bul.",
+        "body": "Pusulayla ya da kamerayla kıble yönünü bul. Pusula temasını da seçebilirsin.",
         "title": "Kıble"
       },
       "quickActions": {
@@ -1446,7 +1523,7 @@
         "title": "Namaz serin"
       },
       "tabs": {
-        "body": "Kur'an okumak, ibadetlerini takip etmek ve soru sormak için alttaki sekmeleri kullan.",
+        "body": "Alttaki sekmelerle Kur'an'a, Kur'an öğrenmeye, ibadet takibine ve sorularına geç.",
         "title": "Diğer bölümler"
       },
       "times": {
@@ -1495,7 +1572,49 @@
       }
     },
     "next": "İleri",
+    "org": {
+      "announcements": {
+        "body": "Derneğinin paylaştığı duyuru ve etkinlikler burada.",
+        "title": "Duyurular ve etkinlikler"
+      },
+      "appearance": {
+        "body": "Uygulama rengini derneğinin rengine geçir, logoyu ve filigranları açıp kapat.",
+        "title": "Görünüm"
+      },
+      "contact": {
+        "body": "Derneğinin adresi, telefonu ve sosyal medya hesapları. Dokunarak ara, yol tarifi al ya da kopyala.",
+        "title": "İletişim"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "Kazandığın rozetler burada toplanır.",
+        "title": "Rozetlerin"
+      },
+      "menu": {
+        "body": "Uygulama ayarları, şifre, e-posta ve hesap işlemleri burada.",
+        "title": "Ayarlar ve hesap"
+      },
+      "theme": {
+        "body": "Tek dokunuşla açık ya da koyu temaya geç.",
+        "title": "Açık ve koyu tema"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Kamerayı açıp telefonu dik tut, kıble yönü görüntünün üstünde işaretlenir. Aynı düğmeyle pusulaya dönersin.",
+        "title": "Kamera görünümü"
+      },
+      "dial": {
+        "body": "Telefonu düz tut, oku Kâbe işaretine gelene kadar çevir. Hizalanınca ekran sana haber verir.",
+        "title": "Kıble yönü"
+      },
+      "themes": {
+        "body": "Beş temadan birini seç. Seçimin hatırlanır.",
+        "title": "Pusula teması"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Son okuduğun ayete buradan tek dokunuşla dön.",
@@ -1524,18 +1643,45 @@
     },
     "replay": "Uygulama turlarını tekrar izle",
     "replaySub": "Sayfaların tanıtımlarını yeniden gösterir",
+    "settings": {
+      "about": {
+        "body": "Bu tanıtımları istediğin zaman buradan yeniden başlatabilirsin.",
+        "title": "Turu tekrar izle"
+      },
+      "appearance": {
+        "body": "Uygulama rengini, uygulama simgesini ve widget temasını seç. Ramazan'da renk günün saatine göre kendiliğinden değişir.",
+        "title": "Görünüm"
+      },
+      "general": {
+        "body": "Namaz vakti konumunu, uygulama dilini ve (varsa) derneğini buradan seç.",
+        "title": "Konum, dil ve dernek"
+      },
+      "notifications": {
+        "body": "Vakit ve ezan bildirimleri, ayet, hadis, cuma ve oruç hatırlatmaları ile alarmlar ayrı sayfalarda.",
+        "title": "Bildirimler ve alarmlar"
+      }
+    },
     "skip": "Turu geç",
+    "skipAll": "Tümünü atla",
     "tracker": {
       "activities": {
         "body": "Kur'an, kitap, nafile, oruç, sadaka, dua ve hafızlık kayıtlarını buradan ekle.",
         "title": "İbadet ekle"
+      },
+      "hatim": {
+        "body": "Okuduğun sayfalara göre hatmin ne kadar tamamlandığı burada.",
+        "title": "Hatim ilerlemen"
+      },
+      "heatmap": {
+        "body": "Her kare bir gün. Bir güne dokununca o günün kayıtlarını görür ve düzenlersin.",
+        "title": "İbadet haritası"
       },
       "hero": {
         "body": "Bugün eklediğin kayıtlar ve kaç farklı ibadet yaptığın burada.",
         "title": "Bugünün özeti"
       },
       "insights": {
-        "body": "Dönem özetin, ibadet haritan ve hatim ilerlemen burada.",
+        "body": "Seçtiğin döneme ait ibadet özetin burada.",
         "title": "İstatistikler"
       },
       "year": {

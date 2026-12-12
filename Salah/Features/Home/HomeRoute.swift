@@ -20,6 +20,7 @@ enum HomeRoute: Hashable {
   case settingsPrayerNotifications
   case settingsReminders
   case settingsAppearance
+  case liveActivityTest
   case changePassword
   case changeEmail
   case account
@@ -134,6 +135,7 @@ enum HomeRoute: Hashable {
     case .settingsPrayerNotifications: SettingsView(page: .prayer)
     case .settingsReminders: SettingsView(page: .reminders)
     case .settingsAppearance: SettingsView(page: .appearance)
+    case .liveActivityTest: LiveActivityTestView()
     case .changePassword: ChangePasswordView()
     case .changeEmail: ChangeEmailView()
     case .account: AccountView()

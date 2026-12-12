@@ -92,21 +92,26 @@ struct HomeView: View {
     .task(id: HomeTourTrigger(nonce: TourStore.shared.replayNonce, signedIn: auth.isAuthenticated, idle: TourStore.shared.tour == nil)) {
       let store = TourStore.shared
       let signedIn = auth.isAuthenticated
+      // Yeni kartlar turu: hiçbiri görünmüyorsa (kullanıcı hepsini gizlemiş) beklemeden görüldü sayılır.
+      if !store.isDone(Tour.homeNew2.id), !homeNew2Applicable { LocalStore.set("true", for: TourStore.doneKey(Tour.homeNew2.id)) }
       let tour: Tour? =
         !store.isDone("home") ? .home(signedIn: signedIn)
         : signedIn && !store.isDone(Tour.homeAccount.id) ? .homeAccount
         : !store.isDone(Tour.homeNew.id) ? .homeNew
+        : !store.isDone(Tour.homeNew2.id) ? .homeNew2
         : HomeLayoutStore.shared.isVisible(.prayerLock) && !store.isDone(Tour.homePrayerLock.id) ? .homePrayerLock : nil
       guard let tour else { return }
       await store.startIfNeeded(tour) {
         let anchors = TourStore.shared.anchors
+        // Konum seçilmemişse konum hapı hiç çizilmez: o adım düşer, tur yine başlar.
         let screenReady =
           switch tour.id {
-          case "home": anchors["home.hero"] != nil && anchors["home.location"] != nil
+          case "home": anchors["home.hero"] != nil
           case "homeAccount": anchors["home.streak"] != nil || anchors["home.quickActions"] != nil
+          case "homeNew2": ["home.discover", "home.inspiration", "home.dayRing", "home.orgLogo"].contains { anchors[$0] != nil }
           default: anchors["home.layout"] != nil
           }
-        return screenReady && nav.path.isEmpty && !AuthFlow.shared.isPresented && celebrationStreak == nil
+        return screenReady && homeVisible && nav.path.isEmpty && nav.mushaf == nil && !AuthFlow.shared.isPresented && celebrationStreak == nil
       }
     }
     .onChange(of: scenePhase) { _, phase in
@@ -248,9 +253,9 @@ struct HomeView: View {
     case .quickActions:
       if isAuthenticated { QuickActionsCard { push($0) }.tourAnchor("home.quickActions") }
     case .discover:
-      HomeDiscoverCard { push($0) }
+      HomeDiscoverCard { push($0) }.tourAnchor("home.discover")
     case .dailyInspiration:
-      DailyInspirationCard()
+      DailyInspirationCard().tourAnchor("home.inspiration")
     case .dayRing:
       if let times = model.today?.times { DayRingCard(times: times).tourAnchor("home.dayRing") }
     case .alarms:
@@ -273,6 +278,13 @@ struct HomeView: View {
     let window = RamadanSchedule.window(ReligiousCalendarService.cached())
     if case .active = RamadanSchedule.phase(window, today: model.today?.times) { return RamadanTint.current(model.today?.times, now: tintClock).hero }
     return tokens.hero
+  }
+
+  /// Ana sayfada yeni kartlardan (Keşfet, günün ilhamı, gün çemberi, dernek logosu) en az biri görünür mü.
+  private var homeNew2Applicable: Bool {
+    let layout = HomeLayoutStore.shared
+    let org = OrganizationStore.shared.logoVisible && OrganizationStore.shared.active != nil
+    return layout.isVisible(.discover) || layout.isVisible(.dailyInspiration) || layout.isVisible(.dayRing) || org
   }
 
   private func push(_ route: HomeRoute) {

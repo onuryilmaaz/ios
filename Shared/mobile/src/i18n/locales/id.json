@@ -1370,6 +1370,14 @@
       "custom": {
         "body": "Ketuk untuk mengubah, tekan lama untuk menghapus.",
         "title": "Alarm kustom"
+      },
+      "next": {
+        "body": "Alarm terdekat dari yang Anda atur ada di sini.",
+        "title": "Alarm berikutnya"
+      },
+      "prayers": {
+        "body": "Untuk setiap waktu salat, atur satu atau beberapa alarm sebelum atau sesudah azan.",
+        "title": "Alarm waktu salat"
       }
     },
     "assistant": {
@@ -1388,6 +1396,16 @@
       "suggestions": {
         "body": "Bingung mau bertanya apa? Mulai dengan salah satu saran ini.",
         "title": "Saran pertanyaan"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Telusuri bulan Hijriah dengan tanda panah. Hari ini disorot dan hari istimewa diberi titik emas.",
+        "title": "Bulan Hijriah"
+      },
+      "upcoming": {
+        "body": "Lihat berapa hari lagi menuju malam-malam mulia, hari raya, dan hari penting lainnya.",
+        "title": "Hari istimewa mendatang"
       }
     },
     "dhikr": {
@@ -1415,6 +1433,16 @@
         "title": "Murajaah hari ini"
       }
     },
+    "history": {
+      "days": {
+        "body": "Ketuk satu hari untuk menandai atau memperbaiki salat yang Anda kerjakan hari itu. Rangkaian Anda diperbarui sendiri.",
+        "title": "Hari-hari lalu"
+      },
+      "kaza": {
+        "body": "Buka layar Qada dari sini untuk melihat utang Anda dan memperbarui penghitungnya.",
+        "title": "Utang qada Anda"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Kelola alarm yang diatur otomatis dari waktu salat.",
@@ -1424,13 +1452,25 @@
         "body": "Buat lingkaran bersama teman atau keluarga dan jaga rangkaian bersama.",
         "title": "Lingkaran rangkaian"
       },
+      "dayRing": {
+        "body": "Waktu salat dan waktu terlarang dalam sehari dalam satu lingkaran. Lihat posisi Anda dalam sehari sekilas.",
+        "title": "Lingkaran hari"
+      },
       "dhikr": {
         "body": "Hitung tasbih setelah salat atau zikir pilihan Anda.",
         "title": "Penghitung zikir"
       },
+      "discover": {
+        "body": "Zikir, bacaan hari ini, topik, kisah, wallpaper, dan kartu ucapan ada di sini. Geser ke samping untuk melihat semuanya.",
+        "title": "Jelajahi"
+      },
       "hero": {
-        "body": "Sisa waktu menuju salat berikutnya dan semua waktu salat hari ini ada di sini.",
-        "title": "Salat berikutnya"
+        "body": "Sisa waktu menuju salat berikutnya dan waktu salat hari ini ada di sini. Di bulan Ramadan berubah menjadi hitung mundur berbuka dan sahur.",
+        "title": "Waktu salat berikutnya"
+      },
+      "inspiration": {
+        "body": "Satu ayat atau hadis setiap hari. Untuk menerimanya sebagai notifikasi, buka halaman Pengingat di Pengaturan.",
+        "title": "Inspirasi hari ini"
       },
       "kaza": {
         "body": "Hitung salat yang terlewat dan lihat jumlahnya berkurang saat Anda mengqadanya.",
@@ -1444,12 +1484,16 @@
         "body": "Waktu salat dihitung untuk distrik ini. Ketuk untuk menggantinya.",
         "title": "Lokasi Anda"
       },
+      "orgLogo": {
+        "body": "Logo organisasi tempat Anda bergabung ada di sini. Ketuk untuk membuka halaman organisasi Anda. Tombol profil juga ada di dalam kapsul ini.",
+        "title": "Organisasi Anda"
+      },
       "profile": {
-        "body": "Pengaturan akun, notifikasi, bahasa, dan tema Anda ada di sini.",
-        "title": "Profil dan pengaturan"
+        "body": "Akun, lencana, dan Pengaturan Anda ada di sini. Lokasi, bahasa, notifikasi, dan tampilan ada di dalam Pengaturan. Jika belum masuk, tombol ini membuka layar masuk.",
+        "title": "Profil"
       },
       "qibla": {
-        "body": "Gunakan kompas untuk menemukan arah kiblat dari tempat Anda.",
+        "body": "Temukan arah kiblat dengan kompas atau kamera. Anda juga bisa memilih tema kompas.",
         "title": "Kiblat"
       },
       "quickActions": {
@@ -1461,8 +1505,8 @@
         "title": "Rangkaian salat Anda"
       },
       "tabs": {
-        "body": "Gunakan tab di bawah untuk membaca Al-Qur'an, mencatat ibadah, dan bertanya.",
-        "title": "Bagian lainnya"
+        "body": "Gunakan tab di bawah untuk menuju Al-Qur'an, belajar Al-Qur'an, pencatatan ibadah, dan pertanyaan Anda.",
+        "title": "Bagian lain"
       },
       "times": {
         "body": "Ketuk waktu salat untuk mengatur alarmnya dengan cepat.",
@@ -1510,7 +1554,49 @@
       }
     },
     "next": "Berikutnya",
+    "org": {
+      "announcements": {
+        "body": "Pengumuman dan acara yang dibagikan organisasi Anda ada di sini.",
+        "title": "Pengumuman dan acara"
+      },
+      "appearance": {
+        "body": "Ubah warna aplikasi menjadi warna organisasi Anda, dan aktifkan atau matikan logo dan watermark.",
+        "title": "Tampilan"
+      },
+      "contact": {
+        "body": "Alamat, telepon, dan akun media sosial organisasi Anda. Ketuk untuk menelepon, mendapat petunjuk arah, atau menyalin.",
+        "title": "Kontak"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "Lencana yang Anda raih terkumpul di sini.",
+        "title": "Lencana Anda"
+      },
+      "menu": {
+        "body": "Pengaturan aplikasi, kata sandi, email, dan tindakan akun ada di sini.",
+        "title": "Pengaturan dan akun"
+      },
+      "theme": {
+        "body": "Beralih antara tema terang dan gelap dengan satu ketukan.",
+        "title": "Tema terang dan gelap"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Buka kamera dan pegang ponsel tegak; arah kiblat ditandai di atas gambar. Dengan tombol yang sama Anda kembali ke kompas.",
+        "title": "Tampilan kamera"
+      },
+      "dial": {
+        "body": "Pegang ponsel mendatar dan putar hingga panah mengarah ke tanda Kakbah. Layar memberi tahu saat sudah sejajar.",
+        "title": "Arah kiblat"
+      },
+      "themes": {
+        "body": "Pilih satu dari lima tema. Pilihan Anda diingat.",
+        "title": "Tema kompas"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Kembali ke ayat terakhir yang Anda baca dengan sekali ketuk.",
@@ -1539,18 +1625,45 @@
     },
     "replay": "Putar ulang tur aplikasi",
     "replaySub": "Menampilkan lagi pengenalan layar",
+    "settings": {
+      "about": {
+        "body": "Anda bisa memulai ulang pengenalan ini dari sini kapan saja.",
+        "title": "Tonton tur lagi"
+      },
+      "appearance": {
+        "body": "Pilih warna aplikasi, ikon aplikasi, dan tema widget. Di bulan Ramadan warna berubah sendiri sesuai waktu.",
+        "title": "Tampilan"
+      },
+      "general": {
+        "body": "Pilih lokasi waktu salat, bahasa aplikasi, dan organisasi Anda (jika ada) di sini.",
+        "title": "Lokasi, bahasa, dan organisasi"
+      },
+      "notifications": {
+        "body": "Notifikasi salat dan azan, pengingat ayat, hadis, Jumat, dan puasa, serta alarm masing-masing punya halaman sendiri.",
+        "title": "Notifikasi dan alarm"
+      }
+    },
     "skip": "Lewati tur",
+    "skipAll": "Lewati semua",
     "tracker": {
       "activities": {
         "body": "Catat bacaan Al-Qur'an dan buku, salat sunah, puasa, sedekah, doa, dan hafalan di sini.",
         "title": "Tambah ibadah"
+      },
+      "hatim": {
+        "body": "Di sini terlihat seberapa jauh khatam Anda berdasarkan halaman yang sudah dibaca.",
+        "title": "Kemajuan khatam Anda"
+      },
+      "heatmap": {
+        "body": "Setiap kotak adalah satu hari. Ketuk satu hari untuk melihat dan mengubah catatannya.",
+        "title": "Peta ibadah"
       },
       "hero": {
         "body": "Catatan hari ini dan jumlah jenis ibadah yang Anda lakukan ditampilkan di sini.",
         "title": "Ringkasan hari ini"
       },
       "insights": {
-        "body": "Ringkasan periode, peta ibadah, dan kemajuan khatam Anda ada di sini.",
+        "body": "Ringkasan ibadah Anda untuk periode yang dipilih ada di sini.",
         "title": "Statistik"
       },
       "year": {

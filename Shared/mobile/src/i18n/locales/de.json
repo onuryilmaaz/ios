@@ -1370,6 +1370,14 @@
       "custom": {
         "body": "Zum Bearbeiten tippen, zum Löschen gedrückt halten.",
         "title": "Eigener Wecker"
+      },
+      "next": {
+        "body": "Der nächste deiner eingestellten Wecker steht hier.",
+        "title": "Nächster Wecker"
+      },
+      "prayers": {
+        "body": "Stelle für jedes Gebet einen oder mehrere Wecker vor oder nach dem Adhan ein.",
+        "title": "Gebetswecker"
       }
     },
     "assistant": {
@@ -1388,6 +1396,16 @@
       "suggestions": {
         "body": "Nicht sicher, was du fragen sollst? Beginne mit einem dieser Vorschläge.",
         "title": "Vorgeschlagene Fragen"
+      }
+    },
+    "calendar": {
+      "grid": {
+        "body": "Blättere mit den Pfeilen durch den Hidschri-Monat. Heute ist hervorgehoben, besondere Tage tragen einen goldenen Punkt.",
+        "title": "Hidschri-Monat"
+      },
+      "upcoming": {
+        "body": "Sieh, wie viele Tage es noch bis zu den heiligen Nächten, Festen und anderen wichtigen Tagen sind.",
+        "title": "Kommende besondere Tage"
       }
     },
     "dhikr": {
@@ -1415,6 +1433,16 @@
         "title": "Heutige Wiederholung"
       }
     },
+    "history": {
+      "days": {
+        "body": "Tippe auf einen Tag, um die an diesem Tag verrichteten Gebete zu markieren oder zu korrigieren. Deine Serie aktualisiert sich von selbst.",
+        "title": "Vergangene Tage"
+      },
+      "kaza": {
+        "body": "Gehe von hier zum Qada-Bildschirm, um deine Schuld zu sehen und die Zähler zu aktualisieren.",
+        "title": "Deine Qada-Schuld"
+      }
+    },
     "home": {
       "alarms": {
         "body": "Verwalte Wecker, die automatisch nach den Gebetszeiten gestellt werden.",
@@ -1424,13 +1452,25 @@
         "body": "Gründe eine Gruppe mit Freunden oder Familie und haltet eure Serie gemeinsam.",
         "title": "Gemeinsame Serie"
       },
+      "dayRing": {
+        "body": "Die Gebetszeiten und die unerwünschten Zeiten des Tages in einem Ring. Sieh auf einen Blick, wo du im Tag stehst.",
+        "title": "Tagesring"
+      },
       "dhikr": {
         "body": "Zähle hier das Tasbih nach dem Gebet oder einen Dhikr deiner Wahl.",
         "title": "Dhikr-Zähler"
       },
+      "discover": {
+        "body": "Dhikr, Tageslesung, Themen, Geschichten, Hintergrundbilder und Grußkarten findest du hier. Wische zur Seite, um alles zu sehen.",
+        "title": "Entdecken"
+      },
       "hero": {
-        "body": "Die Zeit bis zum nächsten Gebet und alle heutigen Gebetszeiten findest du hier.",
+        "body": "Die Zeit bis zum nächsten Gebet und die heutigen Gebetszeiten findest du hier. Im Ramadan wird daraus der Iftar- und Suhur-Countdown.",
         "title": "Nächstes Gebet"
+      },
+      "inspiration": {
+        "body": "Jeden Tag ein Vers oder Hadith. Als Benachrichtigung bekommst du ihn über die Seite Erinnerungen in den Einstellungen.",
+        "title": "Inspiration des Tages"
       },
       "kaza": {
         "body": "Berechne deine versäumten Gebete; der Zähler sinkt, während du sie nachholst.",
@@ -1444,12 +1484,16 @@
         "body": "Die Gebetszeiten werden für diesen Bezirk berechnet. Zum Ändern tippen.",
         "title": "Dein Standort"
       },
+      "orgLogo": {
+        "body": "Das Logo deines Vereins findest du hier. Tippe darauf, um deine Vereinsseite zu öffnen. Die Profiltaste liegt ebenfalls in dieser Kapsel.",
+        "title": "Dein Verein"
+      },
       "profile": {
-        "body": "Dein Konto, Benachrichtigungen, Sprache und Design findest du hier.",
-        "title": "Profil und Einstellungen"
+        "body": "Dein Konto, deine Abzeichen und die Einstellungen findest du hier. Ort, Sprache, Benachrichtigungen und Darstellung liegen in den Einstellungen. Wenn du nicht angemeldet bist, öffnet diese Taste die Anmeldung.",
+        "title": "Profil"
       },
       "qibla": {
-        "body": "Finde mit dem Kompass die Qibla-Richtung von deinem Standort aus.",
+        "body": "Finde die Qibla-Richtung mit dem Kompass oder der Kamera. Das Kompass-Design kannst du auch wählen.",
         "title": "Qibla"
       },
       "quickActions": {
@@ -1461,7 +1505,7 @@
         "title": "Deine Gebetsserie"
       },
       "tabs": {
-        "body": "Nutze die Tabs unten, um den Koran zu lesen, deine Ibadat festzuhalten und Fragen zu stellen.",
+        "body": "Nutze die Tabs unten, um zum Koran, zum Koranlernen, zur Ibadat-Erfassung und zu deinen Fragen zu wechseln.",
         "title": "Weitere Bereiche"
       },
       "times": {
@@ -1510,7 +1554,49 @@
       }
     },
     "next": "Weiter",
+    "org": {
+      "announcements": {
+        "body": "Die Ankündigungen und Veranstaltungen deines Vereins findest du hier.",
+        "title": "Ankündigungen und Veranstaltungen"
+      },
+      "appearance": {
+        "body": "Stelle die App-Farbe auf die Farbe deines Vereins um und schalte Logo und Wasserzeichen ein oder aus.",
+        "title": "Darstellung"
+      },
+      "contact": {
+        "body": "Adresse, Telefon und Social-Media-Konten deines Vereins. Tippe, um anzurufen, eine Route zu erhalten oder zu kopieren.",
+        "title": "Kontakt"
+      }
+    },
+    "profile": {
+      "badges": {
+        "body": "Die Abzeichen, die du verdienst, werden hier gesammelt.",
+        "title": "Deine Abzeichen"
+      },
+      "menu": {
+        "body": "App-Einstellungen, Passwort, E-Mail und Kontoaktionen findest du hier.",
+        "title": "Einstellungen und Konto"
+      },
+      "theme": {
+        "body": "Wechsle mit einem Tipp zwischen hellem und dunklem Design.",
+        "title": "Helles und dunkles Design"
+      }
+    },
     "progress": "{{current}} / {{total}}",
+    "qibla": {
+      "camera": {
+        "body": "Öffne die Kamera und halte das Handy aufrecht; die Qibla-Richtung wird über dem Bild markiert. Mit derselben Taste kehrst du zum Kompass zurück.",
+        "title": "Kameraansicht"
+      },
+      "dial": {
+        "body": "Halte das Handy flach und drehe es, bis der Pfeil auf die Kaaba-Markierung zeigt. Der Bildschirm meldet, wenn du ausgerichtet bist.",
+        "title": "Qibla-Richtung"
+      },
+      "themes": {
+        "body": "Wähle eines von fünf Designs. Deine Auswahl wird gespeichert.",
+        "title": "Kompass-Design"
+      }
+    },
     "quran": {
       "continue": {
         "body": "Spring mit einem Tippen zum zuletzt gelesenen Vers zurück.",
@@ -1539,18 +1625,45 @@
     },
     "replay": "App-Touren erneut zeigen",
     "replaySub": "Zeigt die Einführungen der Bildschirme erneut",
+    "settings": {
+      "about": {
+        "body": "Du kannst diese Einführungen hier jederzeit neu starten.",
+        "title": "Tour erneut ansehen"
+      },
+      "appearance": {
+        "body": "Wähle App-Farbe, App-Symbol und Widget-Design. Im Ramadan wechselt die Farbe automatisch mit der Tageszeit.",
+        "title": "Darstellung"
+      },
+      "general": {
+        "body": "Wähle hier deinen Gebetsort, die App-Sprache und (falls vorhanden) deinen Verein.",
+        "title": "Ort, Sprache und Verein"
+      },
+      "notifications": {
+        "body": "Gebets- und Adhan-Benachrichtigungen, Erinnerungen für Verse, Hadithe, Freitag und Fasten sowie Wecker haben eigene Seiten.",
+        "title": "Benachrichtigungen und Wecker"
+      }
+    },
     "skip": "Tour überspringen",
+    "skipAll": "Alle überspringen",
     "tracker": {
       "activities": {
         "body": "Trage hier Koran- und Buchlesen, freiwillige Gebete, Fasten, Spenden, Dua und Auswendiglernen ein.",
         "title": "Ibadat hinzufügen"
+      },
+      "hatim": {
+        "body": "Hier siehst du, wie weit dein Khatm anhand der gelesenen Seiten fortgeschritten ist.",
+        "title": "Dein Khatm-Fortschritt"
+      },
+      "heatmap": {
+        "body": "Jedes Kästchen ist ein Tag. Tippe auf einen Tag, um seine Einträge zu sehen und zu bearbeiten.",
+        "title": "Ibadat-Karte"
       },
       "hero": {
         "body": "Die heutigen Einträge und wie viele Arten von Ibadat du verrichtet hast, siehst du hier.",
         "title": "Heutige Übersicht"
       },
       "insights": {
-        "body": "Deine Zusammenfassung, Ibadat-Karte und dein Khatm-Fortschritt sind hier.",
+        "body": "Deine Ibadat-Zusammenfassung für den gewählten Zeitraum findest du hier.",
         "title": "Statistiken"
       },
       "year": {
