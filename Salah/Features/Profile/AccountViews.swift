@@ -35,20 +35,20 @@ struct AccountView: View {
       .scrollIndicators(.hidden)
       .refreshable { await AuthStore.shared.refreshUser() }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
   private func sectionHeader(icon: String, title: String, subtitle: String, danger: Bool) -> some View {
     let dark = tokens.isDark
     return HStack(spacing: 10.5) {
-      Ionicon(icon, size: 24, color: danger ? Color(hex: 0xdc2626) : (dark ? Accent.s500 : Accent.s600))
+      Ionicon(icon, size: 24, color: danger ? Color(hex: 0xdc2626) : (tokens.accentFill))
         .frame(width: 42, height: 42)
-        .background(danger ? (dark ? Color(hex: 0xef4444).opacity(0.2) : Color(hex: 0xfee2e2)) : (dark ? Accent.s500.opacity(0.1) : Accent.s50), in: .circle)
+        .background(danger ? (dark ? Color(hex: 0xef4444).opacity(0.2) : Color(hex: 0xfee2e2)) : (tokens.accentTint), in: .circle)
       VStack(alignment: .leading, spacing: 0) {
         Text(title)
           .font(.system(size: 15.75, weight: .semibold))
-          .foregroundStyle(danger ? (dark ? Color(hex: 0xf87171) : Color(hex: 0xb91c1c)) : (dark ? .white : Forest.s900))
+          .foregroundStyle(danger ? (dark ? Color(hex: 0xf87171) : Color(hex: 0xb91c1c)) : (tokens.inkStrong))
         Text(subtitle)
           .font(.system(size: 12.25))
           .foregroundStyle(danger ? (dark ? Color(hex: 0xf87171).opacity(0.8) : Color(hex: 0xdc2626)) : (dark ? Forest.s300 : Forest.s500))
@@ -170,7 +170,7 @@ struct ChangePasswordView: View {
       }
       .scrollDismissesKeyboard(.interactively)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -213,7 +213,7 @@ struct ChangeEmailView: View {
             RowDivider(leading: 0).padding(.vertical, 10.5)
             Text(t("changeEmail.code"))
               .font(.system(size: 12.25, weight: .medium))
-              .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+              .foregroundStyle(tokens.inkBody)
               .padding(.bottom, 10.5)
             OtpInput(value: $code).padding(.bottom, 14)
             AppButton(title: t("changeEmail.update"), loading: loading, disabled: code.count != 6) { Task { await confirm() } }
@@ -225,7 +225,7 @@ struct ChangeEmailView: View {
       }
       .scrollDismissesKeyboard(.interactively)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -279,13 +279,13 @@ private struct TitleRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 7) {
-        Ionicon(icon, size: 20, color: tokens.isDark ? Accent.s500 : Accent.s600)
-        Text(title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.isDark ? .white : Forest.s900)
+        Ionicon(icon, size: 20, color: tokens.accentFill)
+        Text(title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.inkStrong)
       }
       .padding(.bottom, 14)
       Text(intro)
         .font(.system(size: 12.25))
-        .foregroundStyle(tokens.isDark ? Forest.s400 : Forest.s600)
+        .foregroundStyle(tokens.inkMuted)
         .padding(.bottom, 21)
     }
   }

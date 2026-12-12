@@ -65,6 +65,15 @@ struct MushafReaderView: View {
     }
   }
   private var palette: MushafPalette { .init(theme: QuranReadingStore.shared.mushafTheme) }
+  /// Sayfanın çevresi (üst çubuk, ipucu, menüler): Sepya seçiliyse eski sepya görünümü, değilse Tezhip (açık/koyu uygulama temasıyla).
+  private var sepia: Bool { QuranReadingStore.shared.mushafTheme == .sepia }
+  private var ct: Tokens { sepia ? Tokens(isDark: false) : appTokens }
+  private var surround: Tokens? { sepia ? nil : appTokens }
+  /// Çevre zemini: Tezhip'te desenli zemin, Sepya'da düz.
+  private var chromeBackground: some View {
+    Group { if sepia { ct.canvas.ignoresSafeArea() } else { Color.clear.learnBackground().environment(\.tokens, ct) } }
+  }
+  private var sheetScheme: ColorScheme { sepia || !appTokens.isDark ? .light : .dark }
 
   var body: some View {
     reader.environment(\.tokens, tokens).environment(\.colorScheme, .light)
@@ -94,11 +103,11 @@ struct MushafReaderView: View {
             CircleIconButton(icon: "close", size: 35, iconSize: 20, accessibilityLabel: t("common.close")) { Haptics.impact(.light); dismiss() }
             VStack(spacing: 2) {
               Text(currentSurah.map { surahName($0, withSuffix: true) } ?? t("mushaf.title"))
-                .font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-              Text(book ? t("mushaf.spread", ["first": spread[0], "second": spread[1], "total": 604]) : t("mushaf.page", ["page": page, "total": 604])).font(.system(size: 12)).monospacedDigit().foregroundStyle(tokens.textSecondary)
+                .font(.system(size: 16, weight: .semibold)).foregroundStyle(ct.textPrimary).lineLimit(1)
+              Text(book ? t("mushaf.spread", ["first": spread[0], "second": spread[1], "total": 604]) : t("mushaf.page", ["page": page, "total": 604])).font(.system(size: 12)).monospacedDigit().foregroundStyle(ct.textSecondary)
             }.frame(maxWidth: .infinity)
             if let mark = QuranReadingStore.shared.mushafMark, !spread.contains(mark.page) {
-              CircleIconButton(icon: "bookmark", size: 35, iconSize: 17, color: tokens.gold, accessibilityLabel: t("mushaf.goToMark", ["page": mark.page])) {
+              CircleIconButton(icon: "bookmark", size: 35, iconSize: 17, color: ct.gold, accessibilityLabel: t("mushaf.goToMark", ["page": mark.page])) {
                 Haptics.impact(.light); page = mark.page
               }
             }
@@ -114,15 +123,17 @@ struct MushafReaderView: View {
             CircleIconButton(icon: "list", size: 35, iconSize: 19, accessibilityLabel: t("mushaf.chooseSurah")) { Haptics.impact(.light); picker = true }
               .tourAnchor("mushaf.surahs")
           }.padding(.horizontal, 14).padding(.top, geometry.safeAreaInsets.top + 6).padding(.bottom, 10.5)
-            .background(tokens.canvas).overlay(alignment: .bottom) { RowDivider(leading: 0) }.ignoresSafeArea(edges: .top)
+            .environment(\.tokens, ct)
+            .background { chromeBackground }.overlay(alignment: .bottom) { Rectangle().fill(ct.line).frame(height: 1) }.ignoresSafeArea(edges: .top)
         }
         if MushafListening.shared.active {
           listeningBar.frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, max(geometry.safeAreaInsets.bottom, 14) + 8)
         } else if chrome {
           HStack(spacing: 5.25) {
-            Ionicon("information-circle-outline", size: 13, color: .white)
-            Text(t(QuranReadingStore.shared.mushafWords && MushafService.showsMeanings ? "mushaf.hintWords" : "mushaf.hint")).font(.system(size: 12, weight: .medium)).foregroundStyle(.white)
-          }.padding(.horizontal, 12.25).padding(.vertical, 7).background(Forest.s900.opacity(0.85), in: .capsule)
+            Ionicon("information-circle-outline", size: 13, color: sepia ? .white : ct.accent)
+            Text(t(QuranReadingStore.shared.mushafWords && MushafService.showsMeanings ? "mushaf.hintWords" : "mushaf.hint")).font(.system(size: 12, weight: .medium)).foregroundStyle(sepia ? .white : ct.ink)
+          }.padding(.horizontal, 12.25).padding(.vertical, 7).background(sepia ? Forest.s900.opacity(0.85) : ct.surface, in: .capsule)
+            .overlay { if !sepia { Capsule().stroke(ct.line, lineWidth: 1) } }
             .frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, 44).allowsHitTesting(false)
         }
       }
@@ -214,19 +225,19 @@ struct MushafReaderView: View {
       let listening = MushafListening.shared
       if listening.active, listening.page != value { Task { await listening.start(page: value, surahs: surahs) } }
     }
-    .sheet(isPresented: $themes) { themePicker.presentationDetents([.height(560)]).presentationDragIndicator(.visible) }
+    .sheet(isPresented: $themes) { themePicker.environment(\.tokens, ct).environment(\.colorScheme, sheetScheme).presentationDetents([.height(560)]).presentationDragIndicator(.visible) }
     .sheet(item: $word) { selected in
       MushafWordCard(selection: selected, script: QuranReadingStore.shared.mushafScript) {
         word = nil
         // Bir pencere kapanırken diğeri açılamaz; kapanış bitince ayet açılır.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { openVerse(selected.word.verse, text: "") }
       }
-      .environment(\.tokens, tokens).presentationDetents([.height(330)]).presentationDragIndicator(.visible)
+      .environment(\.tokens, ct).environment(\.colorScheme, sheetScheme).presentationDetents([.height(330)]).presentationDragIndicator(.visible)
       .onDisappear { MushafWordAudio.shared.stop() }
     }
-    .sheet(isPresented: $picker) { surahPicker }
+    .sheet(isPresented: $picker) { surahPicker.environment(\.tokens, ct).environment(\.colorScheme, sheetScheme) }
     .sheet(item: $detail) { verse in
-      VerseDetailView(surahID: verse.surah_id, name: surahs.first(where: { $0.id == verse.surah_id }).map { surahName($0) } ?? "", verse: verse).environment(\.tokens, tokens)
+      VerseDetailView(surahID: verse.surah_id, name: surahs.first(where: { $0.id == verse.surah_id }).map { surahName($0) } ?? "", verse: verse).environment(\.tokens, ct).environment(\.colorScheme, sheetScheme)
     }
   }
 
@@ -247,7 +258,7 @@ struct MushafReaderView: View {
   private func mushafPage(_ number: Int, size: CGSize, insets: EdgeInsets, spine: Bool) -> AnyView {
     AnyView(
       MushafPageView(page: number, isCurrent: number == page, size: size, insets: insets, surahs: surahs,
-        palette: palette, selectedVerse: detail.map { "\($0.surah_id):\($0.verse_number)" } ?? MushafListening.shared.currentVerse,
+        palette: palette, surround: surround, selectedVerse: detail.map { "\($0.surah_id):\($0.verse_number)" } ?? MushafListening.shared.currentVerse,
         onTap: { withAnimation(.easeInOut(duration: 0.18)) { chrome.toggle() } }, onVerse: { key, text in openVerse(key, text: text) },
         onWord: { selected in Haptics.impact(.light); word = selected })
         .environment(\.layoutDirection, Localizer.shared.layoutDirection)
@@ -261,7 +272,7 @@ struct MushafReaderView: View {
 
   private var themePicker: some View {
     VStack(alignment: .leading, spacing: 17.5) {
-      Text(t("mushaf.theme")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      Text(t("mushaf.theme")).font(.system(size: 17, weight: .semibold)).foregroundStyle(ct.textPrimary)
       HStack(spacing: 7) {
         ForEach(MushafTheme.allCases, id: \.self) { theme in
           let selected = QuranReadingStore.shared.mushafTheme == theme
@@ -271,90 +282,91 @@ struct MushafReaderView: View {
                 Text("بِسۡمِ").font(.custom(QuranFont.name, size: 18)).foregroundStyle(MushafPalette(theme: theme).ink)
               }.frame(maxWidth: .infinity).frame(height: 49)
                 .background(MushafPalette(theme: theme).canvas, in: .rect(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? tokens.accent : tokens.line, lineWidth: 2))
-              Text(t("mushaf.themes.\(theme.rawValue)")).font(.system(size: 13, weight: selected ? .semibold : .regular)).foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary)
+                .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? ct.accent : ct.line, lineWidth: 2))
+              Text(t("mushaf.themes.\(theme.rawValue)")).font(.system(size: 13, weight: selected ? .semibold : .regular)).foregroundStyle(selected ? ct.textPrimary : ct.textSecondary)
             }
           }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
         }
       }
-      Text(t("mushaf.scriptTitle")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      Text(t("mushaf.scriptTitle")).font(.system(size: 17, weight: .semibold)).foregroundStyle(ct.textPrimary)
       HStack(spacing: 7) {
         ForEach(MushafScript.allCases, id: \.self) { script in
           let selected = QuranReadingStore.shared.mushafScript == script
           Button { Haptics.impact(.light); QuranReadingStore.shared.setScript(script) } label: {
             Text(t(script.labelKey)).font(.system(size: 13, weight: selected ? .semibold : .regular))
-              .foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+              .foregroundStyle(selected ? ct.textPrimary : ct.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
               .frame(maxWidth: .infinity).frame(height: 38.5)
-              .background(tokens.canvas, in: .capsule)
-              .overlay(Capsule().stroke(selected ? tokens.accent : tokens.line, lineWidth: selected ? 2 : 1))
+              .background(ct.surface, in: .capsule)
+              .overlay(Capsule().stroke(selected ? ct.accent : ct.line, lineWidth: selected ? 2 : 1))
           }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
         }
       }
-      Text(t("quranSettings.ornament")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      Text(t("quranSettings.ornament")).font(.system(size: 17, weight: .semibold)).foregroundStyle(ct.textPrimary)
       HStack(spacing: 7) {
         ForEach(MushafOrnament.allCases, id: \.self) { ornament in
           let selected = QuranReadingStore.shared.mushafOrnament == ornament
           Button { Haptics.impact(.light); QuranReadingStore.shared.setOrnament(ornament) } label: {
             Text(t(ornament.labelKey)).font(.system(size: 13, weight: selected ? .semibold : .regular))
-              .foregroundStyle(selected ? tokens.textPrimary : tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+              .foregroundStyle(selected ? ct.textPrimary : ct.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
               .frame(maxWidth: .infinity).frame(height: 38.5)
-              .background(tokens.canvas, in: .capsule)
-              .overlay(Capsule().stroke(selected ? tokens.accent : tokens.line, lineWidth: selected ? 2 : 1))
+              .background(ct.surface, in: .capsule)
+              .overlay(Capsule().stroke(selected ? ct.accent : ct.line, lineWidth: selected ? 2 : 1))
           }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
         }
       }
       if QuranReadingStore.shared.mushafScript != .text {
-        Text(t("mushaf.scriptNote")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).fixedSize(horizontal: false, vertical: true)
+        Text(t("mushaf.scriptNote")).font(.system(size: 12)).foregroundStyle(ct.textSecondary).fixedSize(horizontal: false, vertical: true)
       }
       if MushafService.showsMeanings {
         Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafWords }, set: { Haptics.impact(.medium); QuranReadingStore.shared.setMushafWords($0) })) {
           VStack(alignment: .leading, spacing: 2) {
-            Text(t("mushaf.wordsToggle")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-            Text(t("mushaf.wordsHint")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+            Text(t("mushaf.wordsToggle")).font(.system(size: 15)).foregroundStyle(ct.textPrimary)
+            Text(t("mushaf.wordsHint")).font(.system(size: 12)).foregroundStyle(ct.textSecondary)
           }
-        }.tint(tokens.accent)
+        }.tint(ct.accent)
       }
       if AuthStore.shared.isAuthenticated {
         Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafAutoLog }, set: { Haptics.impact(.medium); QuranReadingStore.shared.setMushafAutoLog($0) })) {
           VStack(alignment: .leading, spacing: 2) {
-            Text(t("mushaf.autoLog")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-            Text(t("mushaf.autoLogHint")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+            Text(t("mushaf.autoLog")).font(.system(size: 15)).foregroundStyle(ct.textPrimary)
+            Text(t("mushaf.autoLogHint")).font(.system(size: 12)).foregroundStyle(ct.textSecondary)
           }
-        }.tint(tokens.accent)
+        }.tint(ct.accent)
       }
       Spacer(minLength: 0)
-    }.padding(17.5).background(tokens.surface)
+    }.padding(17.5).background { chromeBackground }
   }
 
   /// Dinleme çubuğu: duraklat/sürdür, okunan ayet, kapat.
   private var listeningBar: some View {
     let listening = MushafListening.shared
+    let barInk: Color = sepia ? .white : ct.learn.heroInk
     let verse = listening.currentVerse?.split(separator: ":").map(String.init)
     return HStack(spacing: 10.5) {
       Button { listening.toggle() } label: {
-        Ionicon(listening.isPlaying ? "pause" : "play", size: 18, color: .white).frame(width: 38.5, height: 38.5).background(.white.opacity(0.15), in: .circle)
+        Ionicon(listening.isPlaying ? "pause" : "play", size: 18, color: barInk).frame(width: 38.5, height: 38.5).background(barInk.opacity(0.15), in: .circle)
       }.buttonStyle(PressableStyle()).accessibilityLabel(t(listening.isPlaying ? "mushaf.pause" : "mushaf.resume"))
       VStack(alignment: .leading, spacing: 1.75) {
-        Text(t("mushaf.listening")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.75))
+        Text(t("mushaf.listening")).font(.system(size: 12)).foregroundStyle(barInk.opacity(0.75))
         Text(verse.map { t("mushaf.wordVerse", ["surah": $0.first ?? "", "verse": $0.last ?? ""]) } ?? " ")
-          .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).monospacedDigit()
+          .font(.system(size: 15, weight: .semibold)).foregroundStyle(barInk).monospacedDigit()
       }
       Spacer(minLength: 0)
       Button { Haptics.impact(.light); listening.stop() } label: {
-        Ionicon("close", size: 18, color: .white).frame(width: 38.5, height: 38.5).background(.white.opacity(0.15), in: .circle)
+        Ionicon("close", size: 18, color: barInk).frame(width: 38.5, height: 38.5).background(barInk.opacity(0.15), in: .circle)
       }.buttonStyle(PressableStyle()).accessibilityLabel(t("mushaf.stopListening"))
     }
     .padding(.horizontal, 10.5).padding(.vertical, 8.75)
-    .background(Forest.s900.opacity(0.92), in: .capsule)
+    .background(sepia ? Forest.s900.opacity(0.92) : ct.learn.quranHero, in: .capsule)
     .padding(.horizontal, 16)
   }
 
   private var surahPicker: some View {
     VStack(spacing: 0) {
       HStack {
-        Text(t("mushaf.chooseSurah")).font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary)
+        Text(t("mushaf.chooseSurah")).font(.system(size: 20, weight: .bold)).foregroundStyle(ct.textPrimary)
         Spacer()
-        Button { Haptics.impact(.light); picker = false } label: { Text(t("common.close")).foregroundStyle(tokens.accent) }
+        Button { Haptics.impact(.light); picker = false } label: { Text(t("common.close")).foregroundStyle(ct.accent) }
       }.padding(17.5)
       ScrollView {
         LazyVStack(spacing: 0) {
@@ -363,16 +375,16 @@ struct MushafReaderView: View {
               Haptics.impact(.light); page = min(604, max(1, surah.page_number ?? 1)); picker = false
             } label: {
               HStack {
-                Text("\(surah.id)").frame(width: 31.5, alignment: .leading).foregroundStyle(tokens.inkSubtle)
-                Text(surahName(surah)).foregroundStyle(currentSurah?.id == surah.id ? tokens.accent : tokens.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
-                Text(t("mushaf.pageShort", ["page": surah.page_number ?? 1])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+                Text("\(surah.id)").frame(width: 31.5, alignment: .leading).foregroundStyle(ct.inkSubtle)
+                Text(surahName(surah)).foregroundStyle(currentSurah?.id == surah.id ? ct.accent : ct.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+                Text(t("mushaf.pageShort", ["page": surah.page_number ?? 1])).font(.system(size: 13)).foregroundStyle(ct.textSecondary)
               }.font(.system(size: 14)).padding(.vertical, 12.25).contentShape(.rect)
             }.buttonStyle(PressableStyle())
             RowDivider(leading: 36)
           }
         }.padding(.horizontal, 16).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
-    }.background(tokens.canvas)
+    }.background { chromeBackground }
   }
 
   private func openVerse(_ key: String, text: String) {
@@ -419,6 +431,8 @@ private struct MushafPageView: View {
   let insets: EdgeInsets
   let surahs: [Surah]
   let palette: MushafPalette
+  /// Tezhip çevre (Sepya dışında): sayfa dışındaki şerit ve boşluk bu zeminde, basılı kâğıt yalnız metin alanında.
+  var surround: Tokens?
   let selectedVerse: String?
   let onTap: () -> Void
   let onVerse: (String, String) -> Void
@@ -447,6 +461,12 @@ private struct MushafPageView: View {
 
   /// Basılı sayfa düzeni: dış boşluk, kenar işareti sütunu, tezhip bandı ve banttan metne boşluk.
   private static let margin: CGFloat = 12
+  private var stripInk: Color { surround?.inkMuted ?? palette.muted }
+  /// Basılı kâğıt: Tezhip çevrede yalnız metin ve kenar işareti alanının arkasında.
+  private var paper: some View {
+    RoundedRectangle(cornerRadius: 8).fill(palette.canvas).overlay { Color.clear.paperTexture(palette).clipShape(.rect(cornerRadius: 8)) }
+      .overlay(RoundedRectangle(cornerRadius: 8).stroke(surround?.line ?? .clear, lineWidth: 1))
+  }
   private var ornament: MushafOrnament { QuranReadingStore.shared.mushafOrnament }
   private var band: CGFloat { ornament.frameBand }
   private var gap: CGFloat { ornament.frameGap }
@@ -461,13 +481,13 @@ private struct MushafPageView: View {
     let font = landscape ? contentW / 18.6 : min(contentW / 18.6, available / 30)
     let lineH = landscape ? font * 2 : available / 15
     let bodyHeight = max(size.height, insets.top + insets.bottom + 72 + 2 * (band + gap) + lineH * 15)
-    ZoomingQuranPage(width: size.width, height: bodyHeight, background: UIColor(palette.canvas)) {
+    ZoomingQuranPage(width: size.width, height: bodyHeight, background: UIColor(surround?.canvas ?? palette.canvas)) {
       VStack(spacing: 0) {
         HStack {
           Text(data.map { t("mushaf.juz", ["juz": $0.juz]) } ?? " ")
           Spacer()
           Text(data.flatMap { d in surahs.first { $0.id == d.surahId } }.map { surahName($0, withSuffix: true) } ?? " ")
-        }.font(.system(size: 12)).foregroundStyle(palette.muted).frame(height: 28)
+        }.font(.system(size: 12)).foregroundStyle(stripInk).frame(height: 28)
           .padding(.horizontal, Self.margin)
         HStack(spacing: 0) {
           marginColumn(lineH: lineH, side: .left)
@@ -477,10 +497,12 @@ private struct MushafPageView: View {
           marginColumn(lineH: lineH, side: .right)
         }
         .environment(\.layoutDirection, .leftToRight)
-        Text("\(page)").font(.system(size: 12)).monospacedDigit().foregroundStyle(palette.muted).frame(height: 28)
+        .background { if surround != nil { paper.padding(-6) } }
+        Text("\(page)").font(.system(size: 12)).monospacedDigit().foregroundStyle(stripInk).frame(height: 28)
       }
       .padding(.horizontal, outer).padding(.top, insets.top + 8).padding(.bottom, insets.bottom + 8)
-      .frame(width: size.width, height: bodyHeight).paperTexture(palette).background(palette.canvas)
+      .frame(width: size.width, height: bodyHeight)
+      .background { if let surround { Color.clear.learnBackground().environment(\.tokens, surround) } else { Color.clear.paperTexture(palette).background(palette.canvas) } }
       .contentShape(.rect).onTapGesture { onTap() }
       .environment(\.tokens, tokens)
     }

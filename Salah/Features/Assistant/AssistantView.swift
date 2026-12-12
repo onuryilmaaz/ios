@@ -81,7 +81,7 @@ struct AssistantView: View {
               confirmText: t("assistant.clearConfirmButton"), cancelText: t("common.cancel"), destructive: true
             ) { model.clear() }
           } label: {
-            Ionicon("trash-outline", size: 18, color: dark ? Forest.s400 : Forest.s500)
+            Ionicon("trash-outline", size: 18, color: tokens.textSecondary)
               .frame(width: 31.5, height: 31.5)
               .background(tokens.fill, in: .circle)
           }
@@ -120,7 +120,7 @@ struct AssistantView: View {
 
       composer
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     // İlk cevap gelince bir kez: basılı tutup kopyalama.
     .task(id: model.messages.count) {
@@ -161,7 +161,7 @@ struct AssistantView: View {
       }
       .padding(17.5)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(dark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+      .background(tokens.heroBand, in: .rect(cornerRadius: 21))
       .tourAnchor("assistant.intro")
 
       LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible(), spacing: 10.5)], spacing: 10.5) {
@@ -172,12 +172,12 @@ struct AssistantView: View {
             VStack(alignment: .leading, spacing: 0) {
               Ionicon(s.icon, size: 17, color: tokens.accent)
                 .frame(width: 31.5, height: 31.5)
-                .background(dark ? Accent.s900 : Accent.s50, in: .circle)
+                .background(tokens.accentSoft, in: .circle)
               Spacer(minLength: 0)
               Text(t(s.key))
                 .font(.system(size: 14, weight: .medium))
                 .lineSpacing(2)
-                .foregroundStyle(dark ? Forest.s100 : Forest.s800)
+                .foregroundStyle(tokens.pick(Forest.s100, Forest.s800, styled: tokens.ink))
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
             }
@@ -208,14 +208,14 @@ struct AssistantView: View {
           .foregroundStyle(.white)
           .padding(.horizontal, 14)
           .padding(.vertical, 10.5)
-          .background(dark ? Accent.s800 : Accent.s700, in: UnevenRoundedRectangle(topLeadingRadius: 21, bottomLeadingRadius: 21, bottomTrailingRadius: 7, topTrailingRadius: 21))
+          .background(tokens.pick(Accent.s800, Accent.s700, styled: tokens.accentSoft), in: UnevenRoundedRectangle(topLeadingRadius: 21, bottomLeadingRadius: 21, bottomTrailingRadius: 7, topTrailingRadius: 21))
           .onLongPressGesture { copy(m.text) }
       }
       .frame(maxWidth: .infinity, alignment: .trailing)
     } else {
       HStack(alignment: .bottom, spacing: 7) {
         avatar
-        MarkdownText(text: m.text, size: 15, color: dark ? Forest.s100 : Forest.s800, lineSpacing: 5)
+        MarkdownText(text: m.text, size: 15, color: tokens.pick(Forest.s100, Forest.s800, styled: tokens.ink), lineSpacing: 5)
           .padding(.horizontal, 14)
           .padding(.vertical, 10.5)
           .background(tokens.surface, in: UnevenRoundedRectangle(topLeadingRadius: 21, bottomLeadingRadius: 7, bottomTrailingRadius: 21, topTrailingRadius: 21))
@@ -228,9 +228,9 @@ struct AssistantView: View {
   }
 
   private var avatar: some View {
-    Ionicon("sparkles", size: 18, color: tokens.isDark ? Accent.s400 : Accent.s600)
+    Ionicon("sparkles", size: 18, color: tokens.accent)
       .frame(width: 31.5, height: 31.5)
-      .background(tokens.isDark ? Accent.s400.opacity(0.2) : Accent.s100, in: .rect(cornerRadius: 14))
+      .background(tokens.pick(Accent.s400.opacity(0.2), Accent.s100, styled: tokens.accentSoft), in: .rect(cornerRadius: 14))
   }
 
   private var typing: some View {
@@ -251,9 +251,9 @@ struct AssistantView: View {
     let dark = tokens.isDark
     let canSend = !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !model.loading
     return HStack(alignment: .bottom, spacing: 7) {
-      TextField("", text: $input, prompt: Text(t("assistant.placeholder")).foregroundStyle(Forest.s400), axis: .vertical)
+      TextField("", text: $input, prompt: Text(t("assistant.placeholder")).foregroundStyle(tokens.inkPlaceholder), axis: .vertical)
         .font(.system(size: 15))
-        .foregroundStyle(dark ? .white : Forest.s900)
+        .foregroundStyle(tokens.inkStrong)
         .tint(tokens.accent)
         .lineLimit(1...5)
         .focused($focused)
@@ -265,9 +265,9 @@ struct AssistantView: View {
           Haptics.impact(.light)
           focused = false
         } label: {
-          Ionicon("chevron-down", size: 20, color: dark ? Forest.s300 : Forest.s500)
+          Ionicon("chevron-down", size: 20, color: tokens.pick(Forest.s300, Forest.s500, styled: tokens.inkMuted))
             .frame(width: 38.5, height: 38.5)
-            .background(dark ? Forest.s700 : Forest.s100, in: .circle)
+            .background(tokens.pick(Forest.s700, Forest.s100, styled: tokens.fill), in: .circle)
         }
         .buttonStyle(PressableStyle())
         .accessibilityLabel(t("assistant.hideKeyboard"))
@@ -278,9 +278,9 @@ struct AssistantView: View {
         input = ""
         Task { await model.send(text) }
       } label: {
-        Ionicon("arrow-up", size: 22, color: canSend ? (dark ? Forest.s950 : .white) : Forest.s400)
+        Ionicon("arrow-up", size: 22, color: canSend ? (tokens.onAccent) : tokens.inkPlaceholder)
           .frame(width: 38.5, height: 38.5)
-          .background(canSend ? (dark ? Accent.s400 : Accent.s700) : (dark ? Forest.s700 : Forest.s200), in: .circle)
+          .background(canSend ? (tokens.accentText) : (tokens.lineStrong), in: .circle)
       }
       .buttonStyle(PressableStyle(pressedOpacity: 0.85))
       .disabled(!canSend)
@@ -288,8 +288,8 @@ struct AssistantView: View {
     }
     .padding(5.25)
     .background(.ultraThinMaterial, in: .rect(cornerRadius: 21))
-    .background(dark ? Forest.s900.opacity(0.4) : Color.white.opacity(0.4), in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(dark ? Color.white.opacity(0.1) : Color.white.opacity(0.5), lineWidth: 1))
+    .background(tokens.pick(Forest.s900.opacity(0.4), Color.white.opacity(0.4), styled: tokens.fill), in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Color.white.opacity(0.5), styled: tokens.line), lineWidth: 1))
     .tourAnchor("assistant.composer")
     .padding(.horizontal, 10.5)
     .padding(.top, 7)
@@ -306,6 +306,7 @@ struct AssistantView: View {
 /// Animasyonlu "yazıyor" noktaları.
 private struct TypingDots: View {
   @State private var phase = 0.0
+  @Environment(\.tokens) private var tokens
 
   var body: some View {
     TimelineView(.animation) { context in
@@ -315,7 +316,7 @@ private struct TypingDots: View {
           // RN: 350 ms yukarı + 350 ms aşağı, noktalar 150 ms arayla.
           let v = (sin((time - Double(i) * 0.15) * .pi / 0.7) + 1) / 2
           Circle()
-            .fill(Forest.s400)
+            .fill(tokens.inkPlaceholder)
             .frame(width: 7, height: 7)
             .opacity(0.35 + v * 0.65)
             .offset(y: -4 * v)

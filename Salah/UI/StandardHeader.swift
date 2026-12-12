@@ -23,8 +23,8 @@ struct StandardHeader<Right: View>: View {
           } label: {
             Ionicon(dirIcon("chevron-back"), size: 20, color: learn ? look.ink : tokens.ink)
               .frame(width: 35, height: 35)
-              .background(learn ? look.card : tokens.surface, in: .circle)
-              .overlay(Circle().stroke(learn ? look.line : tokens.line, lineWidth: 1))
+              .background(learn ? look.quranCard : tokens.surface, in: .circle)
+              .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("common.back"))
@@ -57,7 +57,7 @@ struct StandardHeader<Right: View>: View {
     }
     .padding(.horizontal, 16)
     .frame(height: 56)
-    .background { if !learn { tokens.canvas } }
+    .background { if !learn && tokens.style == nil { tokens.canvas } }
   }
 }
 

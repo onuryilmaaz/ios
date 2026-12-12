@@ -40,7 +40,7 @@ struct YearSummaryView: View {
                 Haptics.impact(.light)
                 Task { await store.load(year) }
               } label: {
-                Text(t("common.retry")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Accent.s900)
+                Text(t("common.retry")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.onGold)
                   .padding(.horizontal, 28).padding(.vertical, 12).background(.white, in: .capsule)
               }
               .buttonStyle(PressableStyle())
@@ -569,7 +569,7 @@ struct YearSummaryEntryCard: View {
         Ionicon(dirIcon("chevron-forward"), size: 16, color: .white.opacity(0.8))
       }
       .padding(14)
-      .background(tokens.isDark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+      .background(tokens.heroBand, in: .rect(cornerRadius: 21))
     }
     .buttonStyle(PressableStyle(pressedOpacity: 0.85))
   }

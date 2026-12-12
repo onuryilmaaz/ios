@@ -51,7 +51,7 @@ struct DayDetailView: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .task(id: date) { await load() }
     .onDisappear {
       guard changed else { return }
@@ -78,7 +78,7 @@ struct DayDetailView: View {
       VStack(alignment: .leading, spacing: 3.5) {
         Text(t(isToday ? "history.today" : "history.pastDay"))
           .font(.system(size: 13, weight: .medium))
-          .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s600)
+          .foregroundStyle(tokens.accent)
         Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(Localizer.shared.locale)))
           .font(.system(size: 17, weight: .semibold))
           .foregroundStyle(tokens.textPrimary)

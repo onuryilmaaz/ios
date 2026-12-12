@@ -18,7 +18,7 @@ struct StoriesView: View {
           ForEach(StoryCatalog.all) { story in row(story) }
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    }.learnBackground().toolbar(.hidden, for: .navigationBar)
   }
 
   private func resumeRow(_ story: Story) -> some View {
@@ -32,7 +32,7 @@ struct StoriesView: View {
             .font(.system(size: 13)).foregroundStyle(.white.opacity(0.75))
         }.frame(maxWidth: .infinity, alignment: .leading)
         Ionicon(dirIcon("chevron-forward"), size: 18, color: .white.opacity(0.7))
-      }.padding(14).background(tokens.isDark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+      }.padding(14).background(tokens.heroBand, in: .rect(cornerRadius: 21))
     }.buttonStyle(PressableStyle())
   }
 
@@ -107,7 +107,7 @@ struct StoryDetailView: View {
         QuranEmptyView(icon: "albums-outline", title: t("topics.emptyTopic")).padding(.top, 24)
         Spacer()
       }
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
+    }.learnBackground().toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
       .onChange(of: index) { QuranAudioPlayer.shared.stop() }
       .onAppear {
         guard !started, let story else { return }

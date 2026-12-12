@@ -2651,11 +2651,6 @@
     "stopAll": "Arrêter l'écoute"
   },
   "learn": {
-    "look": {
-      "title": "Apparence",
-      "tezhip": "Enluminure",
-      "cini": "Faïence"
-    },
     "path": {
       "start": "Commencer",
       "retry": "Refaire",

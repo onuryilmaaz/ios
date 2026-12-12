@@ -39,7 +39,7 @@ struct QuranSettingsView: View {
   private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
     VStack(alignment: .leading, spacing: 12) { content() }
       .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-      .background(look.card, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+      .background(look.quranCard, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
   }
 
   private func heading(_ text: String) -> some View {
@@ -63,7 +63,7 @@ struct QuranSettingsView: View {
           Text(option.1).font(.system(size: 13.5, weight: on ? .semibold : .medium)).foregroundStyle(on ? look.accent : look.muted)
             .lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity).frame(height: 40)
             .background(on ? look.accentSoft : .clear, in: .rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? look.accent : look.line, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? look.accent : look.quranLine, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityAddTraits(on ? .isSelected : [])
       }
     }
@@ -129,7 +129,7 @@ struct QuranSettingsView: View {
             }
             .padding(8).frame(maxWidth: .infinity)
             .background(on ? look.accentSoft : .clear, in: .rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? look.accent : look.line, lineWidth: on ? 2 : 1))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(on ? look.accent : look.quranLine, lineWidth: on ? 2 : 1))
           }.buttonStyle(PressableStyle()).accessibilityAddTraits(on ? .isSelected : [])
         }
       }
@@ -142,7 +142,7 @@ struct QuranSettingsView: View {
       heading(t("quranSettings.reciter"))
       VStack(spacing: 0) {
         ForEach(Array(QuranReciters.all.enumerated()), id: \.element.id) { i, reciter in
-          if i > 0 { Rectangle().fill(look.line).frame(height: 1) }
+          if i > 0 { Rectangle().fill(look.quranLine).frame(height: 1) }
           let selected = audio.reciter == reciter.id
           HStack(spacing: 10) {
             Button { Haptics.impact(.light); preview.toggle(reciter.id) } label: {
@@ -162,7 +162,7 @@ struct QuranSettingsView: View {
         }
       }
       Text(t("quranSettings.audioCredit")).font(.system(size: 12)).foregroundStyle(look.muted)
-      Rectangle().fill(look.line).frame(height: 1)
+      Rectangle().fill(look.quranLine).frame(height: 1)
       Button { Haptics.impact(.light); downloadsOpen = true } label: {
         HStack(spacing: 10) {
           Ionicon("cloud-download-outline", size: 20, color: look.accent)

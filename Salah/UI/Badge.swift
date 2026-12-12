@@ -20,10 +20,10 @@ struct Badge: View {
     let dark = tokens.isDark
     let (bg, fg): (Color, Color) =
       switch variant {
-      case .primary, .success: (dark ? Accent.s900 : Accent.s50, dark ? Accent.s300 : Accent.s700)
+      case .primary, .success: (tokens.accentSoft, tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent))
       case .warning: (dark ? Amber.s500.opacity(0.15) : Amber.s50, dark ? Amber.s300 : Amber.s700)
       case .danger: (dark ? Color(hex: 0xef4444).opacity(0.15) : Color(hex: 0xfef2f2), dark ? Color(hex: 0xfca5a5) : Color(hex: 0xb91c1c))
-      case .info, .neutral: (dark ? Forest.s800 : Forest.s100, dark ? Forest.s300 : Forest.s700)
+      case .info, .neutral: (tokens.fill, tokens.inkBody)
       }
     let (h, v, font): (CGFloat, CGFloat, CGFloat) =
       switch size {

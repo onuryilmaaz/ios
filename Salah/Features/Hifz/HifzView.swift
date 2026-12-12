@@ -21,7 +21,7 @@ struct HifzView: View {
         overview
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task { surahs = await QuranService.surahs() }
     .task(id: TourStore.shared.replayNonce) {
@@ -51,7 +51,7 @@ struct HifzView: View {
               Haptics.impact(.medium)
               session = due
             } label: {
-              Text(t(due.isEmpty ? "hifz.allDone" : "hifz.start")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Accent.s900)
+              Text(t(due.isEmpty ? "hifz.allDone" : "hifz.start")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.onGold)
                 .frame(maxWidth: .infinity).padding(.vertical, 12).background(.white, in: .capsule)
             }
             .buttonStyle(PressableStyle())
@@ -61,7 +61,7 @@ struct HifzView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(17.5)
-        .background(Accent.s800, in: .rect(cornerRadius: 24))
+        .background(tokens.heroCard, in: .rect(cornerRadius: 24))
         .tourAnchor("hifz.hero")
 
         if store.cards.isEmpty {
@@ -138,7 +138,7 @@ private struct HifzReviewView: View {
           Text(t("hifz.sessionDoneHint", ["count": cards.count])).font(.system(size: 14)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(24)
-        .background(Accent.s800, in: .rect(cornerRadius: 24))
+        .background(tokens.heroCard, in: .rect(cornerRadius: 24))
         AppButton(title: t("hifz.close"), variant: .secondary) { onDone() }
         Spacer()
       }
@@ -343,7 +343,7 @@ private struct HifzAddSheet: View {
       }
     }
     .padding(16)
-    .background(tokens.canvas)
+    .learnBackground()
     .task(id: attempt) { await loadSurahs() }
   }
 
@@ -404,24 +404,26 @@ private struct HifzAddSheet: View {
 struct HifzEntryCard: View {
   @Environment(\.tokens) private var tokens
   let onOpen: () -> Void
+  var learn = false
 
   var body: some View {
+    let look = tokens.learn
     let store = HifzStore.shared
     let due = store.due().count
     Button { Haptics.impact(.light); onOpen() } label: {
       HStack(spacing: 10.5) {
-        Ionicon("school-outline", size: 21, color: tokens.accent).frame(width: 42, height: 42).background(tokens.accentSoft, in: .circle)
+        Ionicon("school-outline", size: 21, color: learn ? look.accent : tokens.accent).frame(width: 42, height: 42).background(learn ? look.accentSoft : tokens.accentSoft, in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {
-          Text(t("hifz.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          Text(t("hifz.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(learn ? look.ink : tokens.textPrimary)
           Text(store.cards.isEmpty ? t("hifz.entryEmpty") : due > 0 ? t("hifz.entryDue", ["count": due]) : t("hifz.allDone"))
-            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+            .font(.system(size: 13)).foregroundStyle(learn ? look.muted : tokens.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
+        Ionicon(dirIcon("chevron-forward"), size: 18, color: learn ? look.muted : tokens.inkSubtle)
       }
       .padding(17.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .background(learn ? look.quranCard : tokens.surface, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
   }

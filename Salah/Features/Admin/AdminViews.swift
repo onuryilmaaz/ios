@@ -126,7 +126,7 @@ struct AdminScreen<Content: View>: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 }

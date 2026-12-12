@@ -79,7 +79,7 @@ struct PrayerTrackerCard: View {
               Ionicon("snow-outline", size: 14, color: tokens.inkMuted)
               Text(t("home.tracker.ozelGunMine")).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.inkMuted)
             }.frame(maxWidth: .infinity).padding(.top, 10.5)
-              .overlay(alignment: .top) { Rectangle().fill(tokens.isDark ? Forest.s800 : Forest.s100).frame(height: 1) }
+              .overlay(alignment: .top) { Rectangle().fill(tokens.fill).frame(height: 1) }
           }.buttonStyle(PressableStyle()).padding(.top, 14).disabled(OzelGunStore.shared.isLoading || !OzelGunStore.shared.canManage)
         }
       }
@@ -94,10 +94,10 @@ struct PrayerTrackerCard: View {
   private var exemptionBanner: some View {
     HStack(spacing: 7) {
       Ionicon("snow-outline", size: 15, color: tokens.inkMuted)
-      Text(t("home.tracker.ozelGunActive")).font(.system(size: 13)).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+      Text(t("home.tracker.ozelGunActive")).font(.system(size: 13)).foregroundStyle(tokens.inkBody)
         .frame(maxWidth: .infinity, alignment: .leading)
       Button { OzelGunActions.confirm(starting: false) } label: {
-        Text(t("home.tracker.ozelGunEnd")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s700)
+        Text(t("home.tracker.ozelGunEnd")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.accentText)
       }.buttonStyle(PressableStyle()).disabled(OzelGunStore.shared.isLoading || !OzelGunStore.shared.canManage)
         .accessibilityLabel(t("home.tracker.ozelGunEndA11y"))
     }.padding(.horizontal, 10.5).padding(.vertical, 8.75).background(tokens.fill, in: .rect(cornerRadius: 10.5))
@@ -145,10 +145,10 @@ struct PrayerTrackerCard: View {
 
         Text(prayerLabel(prayer.name))
           .font(.system(size: 13, weight: isCurrent || isTracked ? .semibold : .regular))
-          .foregroundStyle(isCurrent || isTracked ? tokens.textPrimary : (tokens.isDark ? Forest.s400 : Forest.s600))
+          .foregroundStyle(isCurrent || isTracked ? tokens.textPrimary : (tokens.inkMuted))
         Text(showKazaLabel ? t("home.tracker.kaza") : time)
           .font(.system(size: 10.5))
-          .foregroundStyle(showKazaLabel ? (tokens.isDark ? Amber.s400 : Amber.s600) : (tokens.isDark ? Forest.s500 : Forest.s400))
+          .foregroundStyle(showKazaLabel ? (tokens.isDark ? Amber.s400 : Amber.s600) : (tokens.inkFaint))
           .tabularNumbers()
       }
       .frame(maxWidth: .infinity)
@@ -169,7 +169,7 @@ struct PrayerTrackerCard: View {
         .fill(tokens.isDark ? Gold.s700.opacity(0.15) : Gold.s50)
         .overlay(Circle().strokeBorder(Gold.s400, lineWidth: 2))
     } else if isExpired {
-      Circle().strokeBorder(tokens.isDark ? Forest.s600 : Forest.s300, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+      Circle().strokeBorder(tokens.pick(Forest.s600, Forest.s300, styled: tokens.line), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
     } else {
       Circle().fill(tokens.fill)
     }

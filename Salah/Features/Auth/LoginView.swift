@@ -45,12 +45,12 @@ struct LoginView: View {
 
         HStack(spacing: 10.5) {
           socialButton(.apple) {
-            Ionicon("logo-apple", size: 18, color: dark ? .white : Forest.s900)
-            Text(verbatim: "Apple").font(.system(size: 15, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
+            Ionicon("logo-apple", size: 18, color: tokens.inkStrong)
+            Text(verbatim: "Apple").font(.system(size: 15, weight: .bold)).foregroundStyle(tokens.inkStrong)
           }
           socialButton(.google) {
             GoogleIcon(size: 17)
-            Text(verbatim: "Google").font(.system(size: 15, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
+            Text(verbatim: "Google").font(.system(size: 15, weight: .bold)).foregroundStyle(tokens.inkStrong)
           }
         }
         .disabled(busy)
@@ -77,11 +77,11 @@ struct LoginView: View {
       HStack(spacing: 8.75) { content() }
         .opacity(social.loading == provider ? 0 : 1)
         .overlay {
-          if social.loading == provider { ProgressView().tint(provider == .apple ? (dark ? .white : Forest.s900) : Accent.s600) }
+          if social.loading == provider { ProgressView().tint(provider == .apple ? (tokens.inkStrong) : tokens.accentSolid) }
         }
         .frame(maxWidth: .infinity, minHeight: 42)
-        .background(dark ? Color.white.opacity(0.06) : .white, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(dark ? Color.white.opacity(0.1) : Forest.s200, lineWidth: 1))
+        .background(tokens.pick(Color.white.opacity(0.06), .white, styled: tokens.fill), in: .rect(cornerRadius: 21))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.line), lineWidth: 1))
     }
     .buttonStyle(PressableStyle(pressedOpacity: 0.85))
   }

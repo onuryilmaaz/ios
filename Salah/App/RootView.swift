@@ -19,8 +19,6 @@ struct RootView: View {
 
   var body: some View {
     tabs
-    // RN: aktif #1f7356 / koyu #2e8a6a
-    .tint(tokens.isDark ? Accent.s500 : Accent.s600)
     .overlay {
       if AppControlStore.shared.showsMaintenance, let m = AppControlStore.shared.maintenance { MaintenanceView(maintenance: m).ignoresSafeArea() }
     }
@@ -152,7 +150,13 @@ struct RootView: View {
         .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
         .tag(Tab.assistant)
     }
+    // RN: aktif #1f7356 / koyu #2e8a6a
+    .tint(tabTint)
+    .toolbarBackground(tokens.surface, for: .tabBar)
+    .toolbarBackground(.visible, for: .tabBar)
   }
+
+  private var tabTint: Color { tokens.style != nil ? tokens.accent : (tokens.isDark ? Accent.s500 : Accent.s600) }
 
   private func select(_ next: Tab) {
     guard next != tab else { return }

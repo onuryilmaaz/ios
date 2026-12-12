@@ -2526,11 +2526,6 @@
     "stopAll": "Dinlemeyi durdur"
   },
   "learn": {
-    "look": {
-      "title": "Görünüm",
-      "tezhip": "Tezhip",
-      "cini": "Çini"
-    },
     "path": {
       "start": "Başla",
       "retry": "Tekrar et",

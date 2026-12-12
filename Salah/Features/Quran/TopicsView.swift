@@ -23,7 +23,7 @@ struct TopicsView: View {
           }
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    }.learnBackground().toolbar(.hidden, for: .navigationBar)
   }
 
   private var savedRow: some View {
@@ -85,7 +85,7 @@ struct TopicDetailView: View {
           ForEach(refs) { ref in TopicVerseCard(ref: ref).id(ref.id) }
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
+    }.learnBackground().toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
   }
 }
 
@@ -150,14 +150,14 @@ struct TopicVerseCard: View {
         Text(QuranFont.text(item.arabic))
           .font(.custom(QuranFont.name, size: 24))
           .lineSpacing(12)
-          .foregroundStyle(tokens.isDark ? Forest.s100 : Forest.s900)
+          .foregroundStyle(tokens.inkHeading)
           // Ayet her arayüz dilinde sağa yaslı: RTL ortamında "leading" sağdır.
           .multilineTextAlignment(.leading)
           .frame(maxWidth: .infinity, alignment: .leading)
           .environment(\.layoutDirection, .rightToLeft)
           .padding(.bottom, 14)
       }
-      Text(item.text).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+      Text(item.text).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.inkBody)
       if links {
         Button {
           Haptics.impact(.light)

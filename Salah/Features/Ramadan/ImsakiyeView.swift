@@ -23,7 +23,7 @@ struct ImsakiyeView: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .statusBar(.light)
     .task(id: attempt) { await load(window) }

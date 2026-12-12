@@ -69,17 +69,17 @@ struct EsmaulHusnaView: View {
       StandardHeader(title: t("esma.title"))
 
       HStack(spacing: 7) {
-        Ionicon("search", size: 16, color: dark ? Forest.s400 : Forest.s500)
-        TextField("", text: $query, prompt: Text(t("esma.search")).foregroundStyle(dark ? Forest.s600 : Forest.s400))
+        Ionicon("search", size: 16, color: tokens.textSecondary)
+        TextField("", text: $query, prompt: Text(t("esma.search")).foregroundStyle(tokens.inkSubtle))
           .font(.system(size: 12.25))
-          .foregroundStyle(dark ? .white : Forest.s900)
+          .foregroundStyle(tokens.inkStrong)
           .tint(tokens.accent)
           .autocorrectionDisabled()
         if !query.isEmpty {
           Button {
             query = ""
           } label: {
-            Ionicon("close-circle", size: 16, color: dark ? Forest.s600 : Forest.s400)
+            Ionicon("close-circle", size: 16, color: tokens.inkSubtle)
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("esma.clearSearch"))
@@ -108,7 +108,7 @@ struct EsmaulHusnaView: View {
               HStack(spacing: 0) {
                 NumberMedallion(label: "\(n.id)", color: dark ? Gold.s400 : Gold.s500, accent2: dark ? Gold.s300 : Gold.s400, size: 44)
                 VStack(alignment: .leading, spacing: 1.75) {
-                  Text(n.name).font(.system(size: 14, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
+                  Text(n.name).font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.inkStrong)
                   if !n.meaning.isEmpty {
                     Text(n.meaning).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary).lineLimit(2)
                   }
@@ -119,7 +119,7 @@ struct EsmaulHusnaView: View {
                 if !isArabic {
                   Text(n.arabic)
                     .font(.custom(Self.arabicFont, size: 17.5))
-                    .foregroundStyle(dark ? .white : Forest.s900)
+                    .foregroundStyle(tokens.inkStrong)
                     .padding(.leading, 7)
                 }
               }
@@ -132,7 +132,7 @@ struct EsmaulHusnaView: View {
 
           if filtered.isEmpty {
             VStack(spacing: 10.5) {
-              Ionicon("search-outline", size: 36, color: dark ? Forest.s600 : Forest.s400)
+              Ionicon("search-outline", size: 36, color: tokens.inkSubtle)
               Text(t("esma.empty")).font(.system(size: 12.25)).foregroundStyle(tokens.textSecondary)
             }
             .frame(maxWidth: .infinity)
@@ -145,7 +145,7 @@ struct EsmaulHusnaView: View {
       .scrollIndicators(.hidden)
       .scrollDismissesKeyboard(.interactively)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .overlayModal(isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } })) {
       if let n = selected {
@@ -196,10 +196,10 @@ private struct EsmaDetail: View {
             .background(dark ? Amber.s500.opacity(0.2) : Color(hex: 0xfef3c7), in: .rect(cornerRadius: 14))
           Text(name.arabic)
             .font(.custom("GeezaPro", size: 42))
-            .foregroundStyle(dark ? .white : Forest.s900)
+            .foregroundStyle(tokens.inkStrong)
             .padding(.top, 14)
           if !isArabic {
-            Text(name.name).font(.system(size: 17.5, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900).padding(.top, 10.5)
+            Text(name.name).font(.system(size: 17.5, weight: .semibold)).foregroundStyle(tokens.inkStrong).padding(.top, 10.5)
           }
         }
         .padding(.horizontal, 21)
@@ -214,7 +214,7 @@ private struct EsmaDetail: View {
         if !name.meaning.isEmpty {
           VStack(alignment: .leading, spacing: 3.5) {
             Text(t("esma.meaning")).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.textSecondary)
-            Text(name.meaning).font(.system(size: 12.25)).lineSpacing(6).foregroundStyle(dark ? Forest.s300 : Forest.s700)
+            Text(name.meaning).font(.system(size: 12.25)).lineSpacing(6).foregroundStyle(tokens.inkBody)
           }
           .frame(maxWidth: .infinity, alignment: .leading)
           .padding(21)
@@ -223,18 +223,18 @@ private struct EsmaDetail: View {
         HStack(spacing: 0) {
           Button(action: onClose) {
             HStack(spacing: 7) {
-              Ionicon("close", size: 16, color: dark ? Forest.s400 : Forest.s500)
-              Text(t("common.close")).font(.system(size: 12.25, weight: .bold)).foregroundStyle(dark ? Forest.s300 : Forest.s600)
+              Ionicon("close", size: 16, color: tokens.textSecondary)
+              Text(t("common.close")).font(.system(size: 12.25, weight: .bold)).foregroundStyle(tokens.inkSecondary)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
           }
           .buttonStyle(PressableStyle())
-          Rectangle().fill(dark ? Forest.s800 : Forest.s100).frame(width: 1)
+          Rectangle().fill(tokens.fill).frame(width: 1)
           Button(action: onShare) {
             HStack(spacing: 7) {
-              Ionicon("share-outline", size: 16, color: dark ? Accent.s400 : Accent.s600)
-              Text(t("common.share")).font(.system(size: 12.25, weight: .bold)).foregroundStyle(dark ? Accent.s300 : Accent.s700)
+              Ionicon("share-outline", size: 16, color: tokens.accent)
+              Text(t("common.share")).font(.system(size: 12.25, weight: .bold)).foregroundStyle(tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent))
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
@@ -242,7 +242,7 @@ private struct EsmaDetail: View {
           .buttonStyle(PressableStyle())
         }
         .fixedSize(horizontal: false, vertical: true)
-        .overlay(alignment: .top) { Rectangle().fill(dark ? Forest.s800 : Forest.s100).frame(height: 1) }
+        .overlay(alignment: .top) { Rectangle().fill(tokens.fill).frame(height: 1) }
       }
       .background(tokens.surface)
       .clipShape(.rect(cornerRadius: 14))

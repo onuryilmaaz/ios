@@ -63,7 +63,7 @@ struct ZakatView: View {
       .scrollIndicators(.hidden)
       .scrollDismissesKeyboard(.interactively)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .toolbar {
       ToolbarItemGroup(placement: .keyboard) {

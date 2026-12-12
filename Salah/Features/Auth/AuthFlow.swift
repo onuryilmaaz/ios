@@ -54,7 +54,7 @@ struct AuthFlowView: View {
       } label: {
         Ionicon("close", size: 22, color: tokens.ink)
           .frame(width: 44, height: 44)
-          .background(tokens.isDark ? Forest.s900 : .white, in: .circle)
+          .background(tokens.surface, in: .circle)
           .overlay(Circle().stroke(tokens.line, lineWidth: 1))
       }
       .buttonStyle(PressableStyle())

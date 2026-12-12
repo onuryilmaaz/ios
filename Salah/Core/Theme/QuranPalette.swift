@@ -13,15 +13,23 @@ struct QuranReadingPalette {
   init(theme: QuranReadingTheme, tokens: Tokens) {
     switch theme {
     case .light:
-      // Kur'an okuma telefon koyu moddayken de açık kalır.
-      let tokens = Tokens(isDark: false)
-      canvas = tokens.canvas; surface = .white; line = tokens.line
-      primary = tokens.textPrimary; secondary = Forest.s600
-      arabic = Forest.s900; accent = tokens.accent
+      // Tezhip: krem/koyu zümrüt kart, altın kenar; uygulama temasını izler.
+      let look = LearnLook(isDark: tokens.isDark)
+      canvas = look.canvas; surface = look.quranCard; line = look.quranLine
+      primary = look.ink; secondary = look.muted
+      arabic = look.ink; accent = look.accent
     case .sepia:
       canvas = Color(hex: 0xf8efdb); surface = Color(hex: 0xfbf5e3); line = Color(hex: 0xe8dcb6)
       primary = Color(hex: 0x3b2a17); secondary = Color(hex: 0x6b5634); arabic = Color(hex: 0x2c1d0a); accent = Color(hex: 0xa06c2a)
     }
+  }
+}
+
+extension QuranReadingPalette {
+  /// Basılı kâğıt yüzeyi (akış kipi, koyu temada): Mushaf renkleri.
+  init(paper m: MushafPalette) {
+    canvas = m.canvas; surface = m.canvas; line = m.border
+    primary = m.ink; secondary = m.muted; arabic = m.ink; accent = m.accent
   }
 }
 

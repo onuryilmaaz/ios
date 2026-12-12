@@ -2651,11 +2651,6 @@
     "stopAll": "Interrompi l'ascolto"
   },
   "learn": {
-    "look": {
-      "title": "Aspetto",
-      "tezhip": "Miniatura",
-      "cini": "Maiolica"
-    },
     "path": {
       "start": "Inizia",
       "retry": "Ripeti",

@@ -34,7 +34,7 @@ struct OrgAppearanceView: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 

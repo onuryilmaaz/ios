@@ -59,7 +59,7 @@ struct LogFormView: View {
     HStack(spacing: 10.5) {
       Ionicon(type.icon, size: 19, color: tokens.accent)
         .frame(width: 35, height: 35)
-        .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+        .background(tokens.accentSoft, in: .circle)
       VStack(alignment: .leading, spacing: 0) {
         Text(type.label)
           .font(.system(size: 17, weight: .semibold))
@@ -112,7 +112,7 @@ struct LogFormView: View {
       if !notes.isEmpty {
         Text("\(notes.count)/\(Self.noteLimit)")
           .font(.system(size: 10.5))
-          .foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+          .foregroundStyle(tokens.inkFaint)
           .frame(maxWidth: .infinity, alignment: .trailing)
           .padding(.top, -7)
       }
@@ -245,8 +245,8 @@ private struct NumberStepper: View {
         .keyboardType(.numberPad)
         .monospacedDigit()
         .frame(height: 42)
-        .background(tokens.isDark ? Forest.s900 : .white, in: .rect(cornerRadius: 10.5))
-        .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.isDark ? Forest.s700 : Forest.s200, lineWidth: 1))
+        .background(tokens.surface, in: .rect(cornerRadius: 10.5))
+        .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.lineStrong, lineWidth: 1))
       button("add", t("common.increase")) { value = String(current + step) }
     }
   }

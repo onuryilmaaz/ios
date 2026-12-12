@@ -43,7 +43,7 @@ struct DhikrCustomEditorSheet: View {
         } label: {
           Text(t("common.save")).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.vertical, 13)
-            .background(tokens.isDark ? Accent.s500 : Accent.s600, in: .capsule)
+            .background(tokens.accentFill, in: .capsule)
         }
         .buttonStyle(PressableStyle())
         .disabled(!valid).opacity(valid ? 1 : 0.4)
@@ -64,7 +64,7 @@ struct DhikrCustomEditorSheet: View {
       .padding(20)
     }
     .scrollIndicators(.hidden)
-    .background(tokens.canvas)
+    .learnBackground()
     .onAppear { if editing == nil { focused = true } }
   }
 
@@ -124,13 +124,13 @@ struct DhikrTargetSheet: View {
       } label: {
         Text(t("common.save")).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
           .frame(maxWidth: .infinity).padding(.vertical, 13)
-          .background(tokens.isDark ? Accent.s500 : Accent.s600, in: .capsule)
+          .background(tokens.accentFill, in: .capsule)
       }
       .buttonStyle(PressableStyle())
       Spacer(minLength: 0)
     }
     .padding(20)
-    .background(tokens.canvas)
+    .learnBackground()
     .onAppear { focused = true }
   }
 }

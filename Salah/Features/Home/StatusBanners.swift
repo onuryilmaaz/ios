@@ -141,7 +141,7 @@ struct CumaCard: View {
     HStack(spacing: 10.5) {
       Ionicon(state.icon, size: 20, color: tokens.accent)
         .frame(width: 35, height: 35)
-        .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+        .background(tokens.accentSoft, in: .circle)
       VStack(alignment: .leading, spacing: 1.75) {
         Text(label).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
         Text(t("cuma.\(state.rawValue).subtitle")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
@@ -155,7 +155,7 @@ struct CumaCard: View {
         } label: {
           Ionicon("share-outline", size: 16, color: tokens.accent)
             .frame(width: 31.5, height: 31.5)
-            .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+            .background(tokens.accentSoft, in: .circle)
             .contentShape(.rect.inset(by: -8))
         }
         .buttonStyle(PressableStyle())

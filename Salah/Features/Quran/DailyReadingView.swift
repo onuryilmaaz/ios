@@ -25,7 +25,7 @@ struct DailyReadingView: View {
           esmaSection
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
+    }.learnBackground().toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
       .task(id: language + date) { await loadHadith() }
   }
 
@@ -126,18 +126,18 @@ struct DailyTextCard: View {
         Text(arabicLarge ? arabic : QuranFont.text(arabic))
           .font(arabicLarge ? .system(size: 30) : .custom(QuranFont.name, size: 24))
           .lineSpacing(12)
-          .foregroundStyle(tokens.isDark ? Forest.s100 : Forest.s900)
+          .foregroundStyle(tokens.inkHeading)
           .multilineTextAlignment(.leading)
           .frame(maxWidth: .infinity, alignment: .leading)
           .environment(\.layoutDirection, .rightToLeft)
           .padding(.bottom, 14)
       }
-      Text(text).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+      Text(text).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.inkBody)
         .lineLimit(collapsible && !expanded ? 6 : nil)
       if collapsible && text.count > 260 {
         Button { Haptics.impact(.light); expanded.toggle() } label: {
           Text(t(expanded ? "home.inspiration.showLess" : "home.inspiration.readMore")).font(.system(size: 15, weight: .medium))
-            .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s700)
+            .foregroundStyle(tokens.accentText)
         }.buttonStyle(PressableStyle()).padding(.top, 7)
       }
       if !source.isEmpty { Text(source).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).padding(.top, 14) }

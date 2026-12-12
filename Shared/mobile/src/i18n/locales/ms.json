@@ -2651,11 +2651,6 @@
     "stopAll": "Hentikan pendengaran"
   },
   "learn": {
-    "look": {
-      "title": "Paparan",
-      "tezhip": "Iluminasi",
-      "cini": "Seramik"
-    },
     "path": {
       "start": "Mula",
       "retry": "Ulang",

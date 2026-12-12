@@ -74,7 +74,7 @@ struct HomeView: View {
       if ReadableLayout.isSplit(screenSize) { splitLayout(hero) } else { stackedLayout(hero) }
     }
     .onGeometryChange(for: CGSize.self) { $0.size } action: { screenSize = $0 }
-    .background(tokens.canvas)
+    .learnBackground()
     .background {
       IftarMomentHost(
         today: model.today,

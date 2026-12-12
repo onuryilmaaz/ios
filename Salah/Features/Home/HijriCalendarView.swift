@@ -22,7 +22,7 @@ struct HijriCalendarView: View {
       }.scrollIndicators(.hidden).tourScroll(proxy, top: nil)
       }
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .onAppear {
       if DebugLaunch.calendar == nil { store.updateClock(); store.goToday() }
     }
@@ -48,18 +48,18 @@ struct HijriCalendarView: View {
     HStack(spacing: 12) {
       VStack(alignment: .leading, spacing: 1.75) {
         Text(t("calendar.todayLine", ["date": HijriCalendarText.hijri(store.today)]))
-          .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s700)
+          .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(tokens.accentText)
         Text(gregorian(store.now, "dMMMMyyyy")).font(.system(size: 12))
-          .foregroundStyle(tokens.isDark ? Accent.s500.opacity(0.8) : Accent.s600.opacity(0.7))
+          .foregroundStyle(tokens.pick(Accent.s500.opacity(0.8), Accent.s600.opacity(0.7), styled: tokens.accent))
       }.padding(.horizontal, 14).padding(.vertical, 8.75)
-        .background(tokens.isDark ? Accent.s500.opacity(0.1) : Accent.s50, in: .rect(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.isDark ? Accent.s800 : Accent.s200, lineWidth: 1))
+        .background(tokens.accentTint, in: .rect(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.pick(Accent.s800, Accent.s200, styled: tokens.line), lineWidth: 1))
         .layoutPriority(1)
       Spacer(minLength: 0)
       if !store.isViewingToday {
         Button { Haptics.impact(.light); store.goToday() } label: {
           Text(t("calendar.backToToday")).font(.system(size: 10.5, weight: .bold)).multilineTextAlignment(.center)
-            .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+            .foregroundStyle(tokens.inkSecondary)
             .padding(.horizontal, 10.5).padding(.vertical, 7).background(tokens.surface, in: .rect(cornerRadius: 10.5))
             .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle())
@@ -74,7 +74,7 @@ struct HijriCalendarView: View {
         VStack(spacing: 0) {
           Text("\(HijriCalendarText.monthName(grid.month.month)) \(String(grid.month.year))")
             .font(.system(size: 15.75, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-          Text(gregorian(grid.start, "MMMMyyyy")).font(.system(size: 12)).foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+          Text(gregorian(grid.start, "MMMMyyyy")).font(.system(size: 12)).foregroundStyle(tokens.inkFaint)
         }.frame(maxWidth: .infinity)
         monthButton("chevron-forward", label: "calendar.nextMonth", delta: 1)
       }.padding(14)
@@ -83,7 +83,7 @@ struct HijriCalendarView: View {
         let names = Localizer.shared.list("common.weekdaysShort")
         ForEach(0..<7) { index in
           Text(names.indices.contains(index) ? names[index] : "")
-            .font(.system(size: 12, weight: .medium)).foregroundStyle(index == 4 ? tokens.accent : tokens.isDark ? Forest.s500 : Forest.s400)
+            .font(.system(size: 12, weight: .medium)).foregroundStyle(index == 4 ? tokens.accent : tokens.inkFaint)
             .frame(maxWidth: .infinity)
         }
       }.padding(.horizontal, 10.5).padding(.top, 10.5)
@@ -100,7 +100,7 @@ struct HijriCalendarView: View {
       }.padding(.horizontal, 10.5).padding(.top, 7).padding(.bottom, 14)
       divider
       HStack(spacing: 14) {
-        legend("calendar.legendToday", color: Accent.s600, size: 10.5)
+        legend("calendar.legendToday", color: tokens.accentSolid, size: 10.5)
         legend("calendar.legendSpecial", color: Amber.s400, size: 5.25)
         Spacer(minLength: 0)
       }.padding(.horizontal, 14).padding(.vertical, 10.5)
@@ -111,15 +111,15 @@ struct HijriCalendarView: View {
   private func monthButton(_ icon: String, label: String, delta: Int) -> some View {
     Button { Haptics.impact(.light); store.move(delta) } label: {
       Ionicon(dirIcon(icon), size: 18, color: tokens.inkMuted).frame(width: 31.5, height: 31.5)
-        .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.isDark ? Forest.s700 : Forest.s200, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.lineStrong, lineWidth: 1))
         .frame(width: 44, height: 44).contentShape(.rect)
     }.buttonStyle(PressableStyle()).accessibilityLabel(t(label))
   }
 
   private func dayCell(_ day: Int, friday: Bool, date: Date, special: ReligiousDay?) -> some View {
     let today = store.isViewingToday && day == store.today.day
-    let ink: Color = today ? .white : special != nil ? tokens.isDark ? Amber.s400 : Amber.s600 : friday ? tokens.accent : tokens.isDark ? Forest.s300 : Forest.s700
-    let background: Color = today ? tokens.isDark ? Accent.s500 : Accent.s600 : special != nil ? tokens.isDark ? Amber.s500.opacity(0.1) : Amber.s50 : .clear
+    let ink: Color = today ? .white : special != nil ? tokens.isDark ? Amber.s400 : Amber.s600 : friday ? tokens.accent : tokens.inkBody
+    let background: Color = today ? tokens.accentFill : special != nil ? tokens.isDark ? Amber.s500.opacity(0.1) : Amber.s50 : .clear
     return VStack(spacing: 1.75) {
       Text("\(day)").font(.system(size: 12.25, weight: .bold)).foregroundStyle(ink)
         .frame(width: 31.5, height: 31.5).background(background, in: .circle)
@@ -132,7 +132,7 @@ struct HijriCalendarView: View {
   private func legend(_ key: String, color: Color, size: Double) -> some View {
     HStack(spacing: 5.25) {
       Circle().fill(color).frame(width: size, height: size)
-      Text(t(key)).font(.system(size: 12, weight: .bold)).foregroundStyle(Forest.s400)
+      Text(t(key)).font(.system(size: 12, weight: .bold)).foregroundStyle(tokens.inkPlaceholder)
     }
   }
 
@@ -166,13 +166,13 @@ struct HijriCalendarView: View {
     return section("calendar.upcoming") {
       ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
         HStack(spacing: 10.5) {
-          Ionicon("star-outline", size: 18, color: tokens.isDark ? Accent.s500 : Accent.s600)
-            .frame(width: 35, height: 35).background(tokens.isDark ? Accent.s500.opacity(0.1) : Accent.s50, in: .rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.isDark ? Accent.s800 : Accent.s200, lineWidth: 1))
+          Ionicon("star-outline", size: 18, color: tokens.accentFill)
+            .frame(width: 35, height: 35).background(tokens.accentTint, in: .rect(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.pick(Accent.s800, Accent.s200, styled: tokens.line), lineWidth: 1))
           eventText(event.name, subtitle: "\(event.hijriDate) · \(gregorian(event.date, "dMMMM"))")
           VStack(alignment: .trailing, spacing: 0) {
             Text("\(daysLeft(event.date))").font(.system(size: 15.75, weight: .semibold)).monospacedDigit().foregroundStyle(tokens.accent)
-            Text(t("calendar.daysLeftShort")).font(.system(size: 12, weight: .medium)).foregroundStyle(Forest.s400)
+            Text(t("calendar.daysLeftShort")).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.inkPlaceholder)
           }
         }.padding(.horizontal, 14).padding(.vertical, 12.25)
         if index < events.count - 1 { divider }
@@ -183,7 +183,7 @@ struct HijriCalendarView: View {
   private func eventText(_ title: String, subtitle: String) -> some View {
     VStack(alignment: .leading, spacing: 1.75) {
       Text(title).font(.system(size: 12.25, weight: .bold)).foregroundStyle(tokens.textPrimary)
-      Text(subtitle).font(.system(size: 10.5)).foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+      Text(subtitle).font(.system(size: 10.5)).foregroundStyle(tokens.inkFaint)
     }.frame(maxWidth: .infinity, alignment: .leading)
   }
   private func section<Content: View>(_ key: String, @ViewBuilder content: () -> Content) -> some View {
@@ -193,7 +193,7 @@ struct HijriCalendarView: View {
         .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
     }
   }
-  private var divider: some View { Rectangle().fill(tokens.isDark ? Forest.s800 : Forest.s100).frame(height: 1) }
+  private var divider: some View { Rectangle().fill(tokens.fill).frame(height: 1) }
   private func gregorian(_ date: Date, _ template: String) -> String {
     HijriCalendarText.gregorian(date, template: template, calendar: store.calendar.calendar)
   }

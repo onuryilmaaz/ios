@@ -38,7 +38,7 @@ private struct QuranMarkRow: View {
           Text(text).font(.system(size: 14)).foregroundStyle(note == nil ? look.muted : look.ink).lineLimit(noteLines).multilineTextAlignment(.leading)
         }
       }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(look.card, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+        .background(look.quranCard, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
     }.buttonStyle(PressableStyle())
       .task(id: "\(surah):\(verse)-\(Localizer.shared.language.rawValue)") {
         guard note == nil else { return }
@@ -69,7 +69,7 @@ struct QuranBookmarksView: View {
           }
         } label: {
           Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
-            .background(look.card, in: .circle).overlay(Circle().stroke(look.line, lineWidth: 1))
+            .background(look.quranCard, in: .circle).overlay(Circle().stroke(look.quranLine, lineWidth: 1))
         }.accessibilityLabel(t("quranBookmarks.sort"))
       }
       if items.isEmpty && mark == nil {
@@ -85,7 +85,7 @@ struct QuranBookmarksView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                   Ionicon(dirIcon("chevron-forward"), size: 16, color: look.muted)
                 }.padding(14).background(look.accentSoft, in: .rect(cornerRadius: 21))
-                  .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+                  .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
               }.buttonStyle(PressableStyle())
             }
             ForEach(items) { item in
@@ -130,7 +130,7 @@ struct QuranNotesView: View {
           }
         } label: {
           Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
-            .background(look.card, in: .circle).overlay(Circle().stroke(look.line, lineWidth: 1))
+            .background(look.quranCard, in: .circle).overlay(Circle().stroke(look.quranLine, lineWidth: 1))
         }.accessibilityLabel(t("quranBookmarks.sort"))
       }
       if items.isEmpty {
@@ -150,7 +150,7 @@ struct QuranNotesView: View {
     .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task { surahs = await QuranService.surahs() }
     .sheet(item: $editing) { ref in
-      QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: title(ref.surah)).environment(\.tokens, tokens)
+      QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: title(ref.surah), learn: true).environment(\.tokens, tokens)
     }
   }
 
@@ -164,25 +164,27 @@ struct QuranNoteEditor: View {
   let surah: Int
   let verse: Int
   let surahTitle: String
+  var learn = false
   @State private var text = ""
   @FocusState private var focused: Bool
 
   var body: some View {
+    let look = tokens.learn
     let existing = QuranNoteStore.shared.has(surah, verse)
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text(t("quranNotes.editorTitle", ["name": surahTitle, "verse": verse])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(t("quranNotes.editorTitle", ["name": surahTitle, "verse": verse])).font(.system(size: 17, weight: .semibold)).foregroundStyle(learn ? look.ink : tokens.textPrimary)
         Spacer()
         Button { Haptics.impact(.light); dismiss() } label: {
-          Ionicon("close", size: 20, color: tokens.inkMuted).frame(width: 35, height: 35).background(tokens.surface, in: .circle)
-            .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          Ionicon("close", size: 20, color: learn ? look.muted : tokens.inkMuted).frame(width: 35, height: 35).background(learn ? look.quranCard : tokens.surface, in: .circle)
+            .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }
-      TextEditor(text: $text).font(.system(size: 16)).foregroundStyle(tokens.textPrimary).tint(tokens.accent).focused($focused)
+      TextEditor(text: $text).font(.system(size: 16)).foregroundStyle(learn ? look.ink : tokens.textPrimary).tint(learn ? look.accent : tokens.accent).focused($focused)
         .scrollContentBackground(.hidden).padding(10).frame(minHeight: 140)
-        .background(tokens.surface, in: .rect(cornerRadius: 16)).overlay(RoundedRectangle(cornerRadius: 16).stroke(tokens.line, lineWidth: 1))
+        .background(learn ? look.quranCard : tokens.surface, in: .rect(cornerRadius: 16)).overlay(RoundedRectangle(cornerRadius: 16).stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
         .overlay(alignment: .topLeading) {
-          if text.isEmpty { Text(t("quranNotes.placeholder")).font(.system(size: 16)).foregroundStyle(tokens.inkSubtle).padding(.horizontal, 15).padding(.vertical, 18).allowsHitTesting(false) }
+          if text.isEmpty { Text(t("quranNotes.placeholder")).font(.system(size: 16)).foregroundStyle(learn ? look.muted : tokens.inkSubtle).padding(.horizontal, 15).padding(.vertical, 18).allowsHitTesting(false) }
         }
       AppButton(title: t("common.save")) {
         Haptics.impact(.medium)
@@ -199,7 +201,7 @@ struct QuranNoteEditor: View {
         }
       }
       Spacer(minLength: 0)
-    }.padding(16).background(tokens.canvas)
+    }.padding(16).background { if learn { Color.clear.learnBackground() } else { tokens.canvas } }
       .presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
       .onAppear { text = QuranNoteStore.shared.note(surah, verse)?.text ?? ""; if text.isEmpty { focused = true } }
   }

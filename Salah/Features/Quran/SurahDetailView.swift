@@ -39,8 +39,9 @@ final class SurahDetailModel {
 
 struct SurahDetailView: View {
   @Environment(\.tokens) private var appTokens
-  /// Kur'an okuma telefon koyu moddayken de açık kağıt görünümünde kalır.
-  private var tokens: Tokens { Tokens(isDark: false) }
+  /// Tezhip (açık/koyu uygulama temasını izler); Sepya seçeneği eski açık kâğıt görünümünde kalır.
+  private var sepia: Bool { QuranReadingStore.shared.settings.readingTheme == .sepia }
+  private var tokens: Tokens { sepia ? Tokens(isDark: false) : appTokens }
   @Environment(\.dismiss) private var dismiss
   @Bindable private var audio = QuranAudioPlayer.shared
   let surahID: Int
@@ -71,7 +72,7 @@ struct SurahDetailView: View {
 
   var body: some View {
     content
-      .environment(\.tokens, tokens).environment(\.colorScheme, .light).statusBar(.dark)
+      .environment(\.tokens, tokens).environment(\.colorScheme, tokens.isDark ? .dark : .light).statusBar(tokens.isDark ? .light : .dark)
   }
 
   @ViewBuilder private var content: some View {
@@ -144,16 +145,17 @@ struct SurahDetailView: View {
       }
     }
     .safeAreaInset(edge: .bottom, spacing: 0) { if !model.loading && !model.verses.isEmpty { bottomBar(settings).padding(.horizontal, 14).padding(.bottom, 6) } }
-    .background(palette.canvas).toolbar(.hidden, for: .navigationBar)
+    .background { if sepia { palette.canvas.ignoresSafeArea() } else { Color.clear.environment(\.tokens, tokens).learnBackground() } }
+    .toolbar(.hidden, for: .navigationBar)
     .task(id: "\(currentID)-\(Localizer.shared.language.rawValue)") { await model.load(currentID) }
     .task(id: "\(currentID)-\(settings.tajweed)") { if settings.tajweed { await model.loadTajweed(currentID) } }
     .task(id: "\(currentID)-\(settings.wordByWord)-\(Localizer.shared.language.rawValue)") { if wordMode(settings) { await model.loadWords(currentID) } }
     .sheet(item: $detail) { verse in VerseDetailView(surahID: currentID, name: name, verse: verse).environment(\.tokens, tokens) }
     .fullScreenCover(item: $share) { verse in VerseShareView(verse: verse, surahName: name).environment(\.tokens, tokens) }
     .sheet(isPresented: $pickerOpen) {
-      SurahPickerSheet(title: t("quranDetail.pickSurah")) { id in switchSurah(id) }.environment(\.tokens, tokens)
+      SurahPickerSheet(title: t("quranDetail.pickSurah"), learn: !sepia) { id in switchSurah(id) }.environment(\.tokens, tokens)
     }
-    .sheet(item: $noteTarget) { ref in QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: name).environment(\.tokens, tokens) }
+    .sheet(item: $noteTarget) { ref in QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: name, learn: !sepia).environment(\.tokens, tokens) }
     .navigationDestination(isPresented: $settingsOpen) { QuranSettingsView() }
     .quranKeepsScreenOn()
     .onAppear {
@@ -252,11 +254,11 @@ struct SurahDetailView: View {
   private func barButton(_ icon: String, _ title: String, accent: Bool = false, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       HStack(spacing: 5) {
-        if audio.state == .loading && accent { ProgressView().tint(.white).scaleEffect(0.7) }
-        else { Ionicon(icon, size: 15, color: accent ? .white : tokens.accent) }
-        Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? .white : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+        if audio.state == .loading && accent { ProgressView().tint(tokens.onAccent).scaleEffect(0.7) }
+        else { Ionicon(icon, size: 15, color: accent ? tokens.onAccent : tokens.accent) }
+        Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? tokens.onAccent : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
       }.padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 40)
-        .background(accent ? (tokens.isDark ? Accent.s500 : Accent.s600) : .clear, in: .capsule)
+        .background(accent ? tokens.accentFill : .clear, in: .capsule)
     }.buttonStyle(PressableStyle())
   }
 
@@ -304,7 +306,7 @@ struct SurahDetailView: View {
     let center = settings.translationAlign == .center
     return VStack(spacing: 0) {
       HStack(spacing: 14) {
-        Text("\(verse.verse_number)").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.white)
+        Text("\(verse.verse_number)").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(tokens.onAccent)
           .frame(width: 21, height: 21).background(p.accent, in: .circle)
         Spacer()
         cardIcon("book-outline", color: p.secondary, label: t("surah.tafsir")) { detail = verse }
@@ -383,6 +385,9 @@ struct SurahDetailView: View {
     let mushafTheme: MushafTheme = settings.readingTheme == .sepia ? .sepia : .light
     let mushaf = MushafPalette(theme: mushafTheme)
     let stopSize = 22 * settings.arabicScale
+    // Basılı kâğıt: koyu temada da krem kâğıt üstünde koyu mürekkep.
+    let paper = tokens.isDark && !sepia
+    let palette = paper ? QuranReadingPalette(paper: mushaf) : palette
     return VStack(spacing: 12) {
       if search.isEmpty && currentID != 1 && currentID != 9 {
         QuranArabicText(text: QuranScripture.basmala, color: palette.accent, accent: palette.accent, size: 20 * settings.arabicScale)

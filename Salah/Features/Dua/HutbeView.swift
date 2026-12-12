@@ -28,7 +28,7 @@ struct HutbeView: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task { await loadList() }
     .onDisappear { if pdfItem == nil { audio.stop() } }
@@ -72,7 +72,7 @@ struct HutbeView: View {
           }
           .padding(17.5)
           .frame(maxWidth: .infinity, alignment: .leading)
-          .background(dark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+          .background(tokens.heroBand, in: .rect(cornerRadius: 21))
           .id("top")
 
           if HutbeService.canReadInApp(lang) && textState != .error {
@@ -89,9 +89,9 @@ struct HutbeView: View {
                   ForEach(Array(text.sections.enumerated()), id: \.offset) { _, s in
                     VStack(alignment: .leading, spacing: 7) {
                       if let heading = s.heading {
-                        Text(heading).font(.system(size: 17, weight: .semibold)).foregroundStyle(dark ? Accent.s300 : Accent.s700)
+                        Text(heading).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent))
                       }
-                      Text(s.text).font(.system(size: 16)).lineSpacing(9).foregroundStyle(dark ? Forest.s200 : Forest.s800)
+                      Text(s.text).font(.system(size: 16)).lineSpacing(9).foregroundStyle(tokens.pick(Forest.s200, Forest.s800, styled: tokens.ink))
                     }
                   }
                   if !text.footnotes.isEmpty {
@@ -117,7 +117,7 @@ struct HutbeView: View {
           } else {
             Card {
               Text(t(textState == .error ? "hutbe.textFailed" : "hutbe.pdfOnly"))
-                .font(.system(size: 15)).lineSpacing(5).foregroundStyle(dark ? Forest.s300 : Forest.s600)
+                .font(.system(size: 15)).lineSpacing(5).foregroundStyle(tokens.inkSecondary)
               if selected.pdfUrl != nil {
                 AppButton(title: t("hutbe.openPdf")) {
                   Haptics.impact(.light)
@@ -177,7 +177,7 @@ struct HutbeView: View {
           Haptics.impact(.light)
           audio.toggle()
         } label: {
-          Ionicon(audio.playing ? "pause" : "play", size: 24, color: Accent.s900)
+          Ionicon(audio.playing ? "pause" : "play", size: 24, color: tokens.onGold)
             .offset(x: audio.playing ? 0 : 1.5)
             .frame(width: 49, height: 49)
             .background(Gold.s300, in: .circle)

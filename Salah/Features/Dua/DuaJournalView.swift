@@ -39,7 +39,7 @@ struct DuaJournalView: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .sheet(item: $draft) { d in
       DuaJournalForm(initial: d, isNew: !store.entries.contains { $0.id == d.id }) { saved in
@@ -123,7 +123,7 @@ private struct DuaJournalForm: View {
             .foregroundStyle(tokens.textPrimary)
             .tint(tokens.accent)
             .padding(12.25)
-            .background(tokens.isDark ? Forest.s950 : Forest.s50, in: .rect(cornerRadius: 14))
+            .background(tokens.canvas, in: .rect(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.line, lineWidth: 1))
             .onChange(of: draft.text) { _, v in if v.count > DuaJournalStore.textLimit { draft.text = String(v.prefix(DuaJournalStore.textLimit)) } }
         }
@@ -140,7 +140,7 @@ private struct DuaJournalForm: View {
         if remind {
           HStack(spacing: 14) {
             TimeStepper(value: $reminder.hour, max: 24, step: 1, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
-            Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+            Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.inkFaint)
             TimeStepper(value: $reminder.minute, max: 60, step: 5, up: t("alarm.custom.minuteUp"), down: t("alarm.custom.minuteDown"))
           }
           .frame(maxWidth: .infinity)

@@ -31,7 +31,7 @@ struct AppButton: View {
       .background(background, in: .capsule)
       .overlay {
         if variant == .outline {
-          Capsule().stroke(tokens.isDark ? Forest.s700 : Forest.s300, lineWidth: 1)
+          Capsule().stroke(tokens.style != nil ? tokens.line : (tokens.isDark ? Forest.s700 : Forest.s300), lineWidth: 1)
         }
       }
       .opacity(isDisabled ? 0.5 : 1)
@@ -51,8 +51,8 @@ struct AppButton: View {
 
   private var textColor: Color {
     switch variant {
-    case .primary: tokens.isDark ? Forest.s950 : .white
-    case .secondary, .outline: tokens.isDark ? Forest.s100 : Forest.s900
+    case .primary: tokens.onAccent
+    case .secondary, .outline: tokens.style != nil ? tokens.ink : (tokens.inkHeading)
     case .danger: .white
     }
   }
@@ -119,7 +119,7 @@ struct InputField: View {
       }
       .padding(.horizontal, prominent ? 16 : 14)
       .frame(height: prominent ? 54 : 42)
-      .background(tokens.isDark ? Forest.s900 : .white, in: .rect(cornerRadius: prominent ? 14 : 10.5))
+      .background(tokens.surface, in: .rect(cornerRadius: prominent ? 14 : 10.5))
       .overlay(RoundedRectangle(cornerRadius: prominent ? 14 : 10.5).stroke(borderColor, lineWidth: 1))
       .contentShape(.rect)
       .onTapGesture { focused = true }
@@ -141,7 +141,8 @@ struct InputField: View {
   private var borderColor: Color {
     if error != nil { return tokens.isDark ? Color(hex: 0xf87171) : Color(hex: 0xef4444) }
     if focused { return tokens.accent }
-    return tokens.isDark ? Forest.s700 : Forest.s200
+    if tokens.style != nil { return tokens.line }
+    return tokens.lineStrong
   }
 }
 
@@ -154,7 +155,7 @@ struct FieldLabel: View {
   var body: some View {
     Text(text)
       .font(.system(size: 13, weight: .medium))
-      .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+      .foregroundStyle(tokens.style != nil ? tokens.inkMuted : (tokens.inkSecondary))
       .padding(.bottom, 5.25)
   }
 }
@@ -170,7 +171,7 @@ struct Chip: View {
     Button(action: action) {
       Text(title)
         .font(.system(size: 13, weight: .medium))
-        .foregroundStyle(selected ? (tokens.isDark ? Forest.s950 : .white) : (tokens.isDark ? Forest.s300 : Forest.s700))
+        .foregroundStyle(selected ? (tokens.onAccent) : (tokens.pick(Forest.s300, Forest.s700, styled: tokens.ink)))
         .padding(.horizontal, 12.25)
         .padding(.vertical, 7)
         .background(selected ? tokens.accent : tokens.fill, in: .capsule)
@@ -215,7 +216,7 @@ struct RowDivider: View {
 
   var body: some View {
     Rectangle()
-      .fill(tokens.isDark ? Forest.s800 : Forest.s100)
+      .fill(tokens.style != nil ? tokens.line.opacity(0.6) : (tokens.fill))
       .frame(height: 1)
       .padding(.leading, leading)
   }

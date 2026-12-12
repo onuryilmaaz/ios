@@ -68,7 +68,7 @@ struct WallpaperView: View {
         AppButton(title: t("wallpaper.save"), loading: saving, disabled: selected == nil) { Task { await save() } }
       }.padding(.horizontal, 14).padding(.vertical, 10.5)
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task { await loadSeed() }
     .task(id: topicID) { await loadVerses() }
     .onChange(of: source) { selected = nil; ensureSelection() }

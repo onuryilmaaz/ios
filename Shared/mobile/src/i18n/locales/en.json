@@ -2526,11 +2526,6 @@
     "stopAll": "Stop listening"
   },
   "learn": {
-    "look": {
-      "title": "Appearance",
-      "tezhip": "Illumination",
-      "cini": "Tilework"
-    },
     "path": {
       "start": "Start",
       "retry": "Redo",

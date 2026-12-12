@@ -37,7 +37,7 @@ struct PrayerHistoryView: View {
       .tourScroll(proxy, top: nil)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     // İlk açılışta bir kez (kaza kartı yoksa o adım düşer).
     .task(id: TourStore.shared.replayNonce) {
@@ -63,18 +63,18 @@ struct PrayerHistoryView: View {
             VStack(spacing: 1.75) {
               Text(weekdays.indices.contains(idx) ? weekdays[idx] : "")
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(isSelected ? Accent.s100 : tokens.textSecondary)
+                .foregroundStyle(isSelected ? tokens.pick(Accent.s100, Accent.s100, styled: tokens.onAccent) : tokens.textSecondary)
               Text("\(Calendar.current.component(.day, from: d))")
                 .font(.system(size: 15.75, weight: .semibold))
                 .foregroundStyle(isSelected ? .white : tokens.textPrimary)
                 .tabularNumbers()
               Circle()
-                .fill(isToday && !isSelected ? Accent.s500 : .clear)
+                .fill(isToday && !isSelected ? tokens.accentMid : .clear)
                 .frame(width: 3.5, height: 3.5)
             }
             .frame(width: 49)
             .padding(.vertical, 8.75)
-            .background(isSelected ? (tokens.isDark ? Accent.s500 : Accent.s600) : (tokens.isDark ? Forest.s900 : Forest.s100), in: .rect(cornerRadius: 14))
+            .background(isSelected ? (tokens.accentFill) : (tokens.pick(Forest.s900, Forest.s100, styled: tokens.fill)), in: .rect(cornerRadius: 14))
           }
           .buttonStyle(PressableStyle())
           .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -92,7 +92,7 @@ struct PrayerHistoryView: View {
     VStack(alignment: .leading, spacing: 0) {
       Text(t(Calendar.current.isDateInToday(selected) ? "history.today" : "history.pastDay"))
         .font(.system(size: 13, weight: .medium))
-        .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s600)
+        .foregroundStyle(tokens.accent)
       Text(selected.formatted(.dateTime.day().month(.wide).year().locale(Localizer.shared.locale)))
         .font(.system(size: 17.5, weight: .semibold))
         .foregroundStyle(tokens.textPrimary)

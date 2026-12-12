@@ -67,7 +67,7 @@ struct VerseDetailView: View {
         }.padding(17.5).padding(.bottom, 20)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .presentationDetents([.fraction(0.9), .large]).presentationDragIndicator(.visible)
     .task(id: Localizer.shared.language) { authorID = QuranService.authors.first?.id ?? "diyanet" }
     .task(id: "\(authorID)-\(wordsTab)") {

@@ -25,11 +25,11 @@ struct HomeLayoutView: View {
             Text(t("homeLayout.info"))
               .font(.system(size: 10.5))
               .lineSpacing(4)
-              .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+              .foregroundStyle(tokens.inkSecondary)
               .frame(maxWidth: .infinity, alignment: .leading)
           }
           .padding(10.5)
-          .background(tokens.isDark ? Accent.s500.opacity(0.1) : Accent.s50, in: .rect(cornerRadius: 14))
+          .background(tokens.accentTint, in: .rect(cornerRadius: 14))
           .padding(.bottom, 3.5)
 
           ForEach(Array(store.sections.enumerated()), id: \.element.key) { index, section in
@@ -41,15 +41,15 @@ struct HomeLayoutView: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
   private func row(_ section: HomeLayoutStore.Section, isFirst: Bool, isLast: Bool) -> some View {
     let store = HomeLayoutStore.shared
     let label = t(section.key.labelKey)
-    let muted = tokens.isDark ? Forest.s600 : Forest.s400
-    let arrowColor = tokens.isDark ? Forest.s300 : Forest.s600
+    let muted = tokens.inkSubtle
+    let arrowColor = tokens.inkSecondary
 
     return HStack(spacing: 10.5) {
       Ionicon(section.key.icon, size: 20, color: section.visible ? tokens.accent : muted)
@@ -59,7 +59,7 @@ struct HomeLayoutView: View {
       VStack(alignment: .leading, spacing: 0) {
         Text(label)
           .font(.system(size: 12.25, weight: .semibold))
-          .foregroundStyle(tokens.isDark ? .white : Forest.s900)
+          .foregroundStyle(tokens.inkStrong)
         Text(t(section.key.descriptionKey))
           .font(.system(size: 10.5))
           .foregroundStyle(tokens.textSecondary)

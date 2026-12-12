@@ -2651,11 +2651,6 @@
     "stopAll": "Detener la escucha"
   },
   "learn": {
-    "look": {
-      "title": "Apariencia",
-      "tezhip": "Iluminación",
-      "cini": "Azulejo"
-    },
     "path": {
       "start": "Empezar",
       "retry": "Repetir",

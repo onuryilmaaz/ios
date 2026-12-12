@@ -98,7 +98,7 @@ struct UpdateRequiredView: View {
       Spacer()
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(tokens.canvas)
+    .learnBackground()
     .contentShape(.rect)
     .accessibilityAddTraits(.isModal)
   }

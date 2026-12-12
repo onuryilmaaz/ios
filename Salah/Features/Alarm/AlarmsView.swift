@@ -29,7 +29,7 @@ struct AlarmsView: View {
         content(store)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task {
       await store.sync()
@@ -106,7 +106,7 @@ struct AlarmsView: View {
             Spacer(minLength: 0)
           }
           .padding(17.5)
-          .background(dark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+          .background(tokens.heroBand, in: .rect(cornerRadius: 21))
           .tourAnchor("alarms.next")
         } else {
           Card {
@@ -230,7 +230,7 @@ struct AlarmsView: View {
       VStack(alignment: .leading, spacing: 1.75) {
         Text(String(format: "%02d:%02d", c.hour, c.minute))
           .font(.system(size: 28, weight: .semibold))
-          .foregroundStyle(c.enabled ? tokens.textPrimary : (tokens.isDark ? Forest.s500 : Forest.s400))
+          .foregroundStyle(c.enabled ? tokens.textPrimary : (tokens.inkFaint))
           .tabularNumbers()
         Text([c.label, AlarmText.repeatText(c.days)].filter { !$0.isEmpty }.joined(separator: " · "))
           .font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
@@ -420,10 +420,10 @@ struct AlarmChip: View {
     } label: {
       Text(label)
         .font(.system(size: 13, weight: .semibold))
-        .foregroundStyle(selected ? (dark ? Accent.s300 : Accent.s700) : tokens.textSecondary)
+        .foregroundStyle(selected ? (tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent)) : tokens.textSecondary)
         .padding(.horizontal, 12.25)
         .padding(.vertical, 7)
-        .background(selected ? (dark ? Accent.s900 : Accent.s50) : (dark ? Forest.s950 : Forest.s50), in: .capsule)
+        .background(selected ? (tokens.accentSoft) : (tokens.canvas), in: .capsule)
         .overlay(Capsule().stroke(selected ? tokens.accent : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
@@ -447,7 +447,7 @@ private struct ToggleRow<Content: View>: View {
       HStack(spacing: 0) {
         Ionicon(icon, size: 17, color: tokens.accent)
           .frame(width: 31.5, height: 31.5)
-          .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+          .background(tokens.accentSoft, in: .circle)
           .padding(.trailing, 10.5)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(label).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
@@ -653,7 +653,7 @@ private struct CustomAlarmForm: View {
 
         HStack(spacing: 14) {
           TimeStepper(value: $draft.hour, max: 24, step: 1, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
-          Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+          Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.inkFaint)
           TimeStepper(value: $draft.minute, max: 60, step: 5, up: t("alarm.custom.minuteUp"), down: t("alarm.custom.minuteDown"))
         }
         .frame(maxWidth: .infinity)
@@ -823,10 +823,10 @@ struct AlarmsCard: View {
             ForEach(chips, id: \.self) { c in
               Text(c)
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(dark ? Accent.s200 : Accent.s700)
+                .foregroundStyle(tokens.pick(Accent.s200, Accent.s700, styled: tokens.accent))
                 .padding(.horizontal, 10.5)
                 .padding(.vertical, 5.25)
-                .background(dark ? Accent.s900 : Accent.s50, in: .capsule)
+                .background(tokens.accentSoft, in: .capsule)
             }
           }
           .padding(.top, 14)

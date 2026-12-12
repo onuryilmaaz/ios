@@ -22,10 +22,10 @@ struct QuickActionsCard: View {
           VStack(spacing: 7) {
             Ionicon(action.icon, size: 22, color: tokens.accent)
               .frame(width: 42, height: 42)
-              .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+              .background(tokens.accentSoft, in: .circle)
             Text(t("home.quick.short.\(action.key)"))
               .font(.system(size: 13, weight: .medium))
-              .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+              .foregroundStyle(tokens.inkBody)
               .multilineTextAlignment(.center)
               .lineLimit(2)
               .padding(.horizontal, 3.5)

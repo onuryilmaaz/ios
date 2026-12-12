@@ -15,7 +15,7 @@ struct LocationSelectionView: View {
 
   var body: some View {
     let dark = tokens.isDark
-    let teal = dark ? Accent.s500 : Accent.s600
+    let teal = tokens.accentFill
     let selectedState = stateId.flatMap { Locations.state($0) }
     let selectedDistrict = districtId.flatMap(Locations.district)
 
@@ -29,7 +29,7 @@ struct LocationSelectionView: View {
                 Ionicon(dirIcon("chevron-back"), size: 24, color: teal)
                 Text(headerTitle(selectedState))
                   .font(.system(size: 14, weight: .bold))
-                  .foregroundStyle(dark ? .white : Forest.s900)
+                  .foregroundStyle(tokens.inkStrong)
               }
             }
             .buttonStyle(PressableStyle())
@@ -37,10 +37,10 @@ struct LocationSelectionView: View {
             if step == .district, let selectedDistrict {
               Text(selectedDistrict.name)
                 .font(.system(size: 10.5, weight: .bold))
-                .foregroundStyle(dark ? Accent.s400 : Accent.s700)
+                .foregroundStyle(tokens.accentText)
                 .padding(.horizontal, 10.5)
                 .padding(.vertical, 3.5)
-                .background(dark ? Accent.s500.opacity(0.15) : Accent.s50, in: .capsule)
+                .background(tokens.pick(Accent.s500.opacity(0.15), Accent.s50, styled: tokens.accentSoft), in: .capsule)
             } else if step == .state {
               // Ülke değiştir: Türkiye dışı vakitler de buradan seçilir.
               Button {
@@ -49,14 +49,14 @@ struct LocationSelectionView: View {
                 step = .country
               } label: {
                 HStack(spacing: 3.5) {
-                  Ionicon("globe-outline", size: 14, color: dark ? Accent.s400 : Accent.s700)
+                  Ionicon("globe-outline", size: 14, color: tokens.accentText)
                   Text(Locations.country(countryId)?.displayName ?? "")
                     .font(.system(size: 10.5, weight: .bold))
-                    .foregroundStyle(dark ? Accent.s400 : Accent.s700)
+                    .foregroundStyle(tokens.accentText)
                 }
                 .padding(.horizontal, 10.5)
                 .padding(.vertical, 3.5)
-                .background(dark ? Accent.s500.opacity(0.15) : Accent.s50, in: .capsule)
+                .background(tokens.pick(Accent.s500.opacity(0.15), Accent.s50, styled: tokens.accentSoft), in: .capsule)
               }
               .buttonStyle(PressableStyle())
               .accessibilityLabel(t("location.changeCountry"))
@@ -113,7 +113,7 @@ struct LocationSelectionView: View {
       // kısa ilçe listesi eski kaydırma konumunun üstünde kalıp boş görünüyordu.
       .id(step)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -180,17 +180,17 @@ struct LocationSelectionView: View {
     let dark = tokens.isDark
     return VStack(spacing: 6) {
       SceneAnimation(scene: "location").frame(width: 140, height: 140)
-      Text(text).foregroundStyle(dark ? Forest.s300 : Forest.s500).multilineTextAlignment(.center)
+      Text(text).foregroundStyle(tokens.pick(Forest.s300, Forest.s500, styled: tokens.inkMuted)).multilineTextAlignment(.center)
     }
     .frame(maxWidth: .infinity)
     .padding(28)
-    .background(dark ? Forest.s900.opacity(0.7) : .white, in: .rect(cornerRadius: 10.5))
+    .background(tokens.fieldFill, in: .rect(cornerRadius: 10.5))
     .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.line, lineWidth: 1))
   }
 
   private func item(_ name: String, selected: Bool, showChevron: Bool, action: @escaping () -> Void) -> some View {
     let dark = tokens.isDark
-    let teal = dark ? Accent.s500 : Accent.s600
+    let teal = tokens.accentFill
     return Button {
       Haptics.impact(.light)
       action()
@@ -198,7 +198,7 @@ struct LocationSelectionView: View {
       HStack {
         Text(name)
           .font(.system(size: 14, weight: .bold))
-          .foregroundStyle(selected ? (dark ? Accent.s400 : Accent.s700) : (dark ? .white : Forest.s900))
+          .foregroundStyle(selected ? (tokens.accentText) : (tokens.inkStrong))
           .frame(maxWidth: .infinity, alignment: .leading)
         if selected {
           Ionicon("checkmark-circle", size: 24, color: teal)
@@ -207,8 +207,8 @@ struct LocationSelectionView: View {
         }
       }
       .padding(14)
-      .background(selected ? (dark ? Accent.s500.opacity(0.1) : Accent.s50) : tokens.surface, in: .rect(cornerRadius: 10.5))
-      .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(selected ? (dark ? Accent.s500 : Accent.s600) : tokens.line, lineWidth: 1))
+      .background(selected ? (tokens.accentTint) : tokens.surface, in: .rect(cornerRadius: 10.5))
+      .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(selected ? (tokens.accentFill) : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
   }

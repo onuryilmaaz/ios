@@ -53,7 +53,7 @@ struct SettingsView: View {
        }
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     // Ana menü ilk açıldığında bir kez (giriş isteyen ekran; alt sayfalar açıkken başlamaz).
     .task(id: TourStore.shared.replayNonce) {
@@ -221,12 +221,12 @@ struct SettingsView: View {
     last: Bool = false, toggle: Binding<Bool>? = nil, action: (() -> Void)? = nil
   ) -> some View {
     let dark = tokens.isDark
-    let teal = dark ? Accent.s400 : Accent.s600
-    let subColor = dark ? Forest.s500 : Forest.s400
+    let teal = tokens.accent
+    let subColor = tokens.inkFaint
     let content = HStack(spacing: 0) {
       Ionicon(icon, size: 17, color: teal)
         .frame(width: 31.5, height: 31.5)
-        .background(dark ? Accent.s900 : Accent.s50, in: .circle)
+        .background(tokens.accentSoft, in: .circle)
         .padding(.trailing, 10.5)
       VStack(alignment: .leading, spacing: 1.75) {
         Text(label).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
@@ -365,15 +365,15 @@ struct LegalSheet: View {
       HStack {
         Text(content?.heading ?? "")
           .font(.system(size: 17.5, weight: .bold))
-          .foregroundStyle(dark ? .white : Forest.s900)
+          .foregroundStyle(tokens.inkStrong)
         Spacer()
         Button {
           Haptics.impact(.light)
           dismiss()
         } label: {
-          Ionicon("close", size: 20, color: dark ? Forest.s200 : Forest.s700)
+          Ionicon("close", size: 20, color: tokens.pick(Forest.s200, Forest.s700, styled: tokens.ink))
             .frame(width: 31.5, height: 31.5)
-            .background(dark ? Forest.s800 : Forest.s200, in: .circle)
+            .background(tokens.pick(Forest.s800, Forest.s200, styled: tokens.fill), in: .circle)
         }
         .buttonStyle(PressableStyle())
         .accessibilityLabel(labels.close)
@@ -390,16 +390,16 @@ struct LegalSheet: View {
           } label: {
             Text(d == .privacy ? labels.privacy : labels.terms)
               .font(.system(size: 12.25, weight: .bold))
-              .foregroundStyle(doc == d ? .white : (dark ? Forest.s300 : Forest.s600))
+              .foregroundStyle(doc == d ? .white : (tokens.inkSecondary))
               .frame(maxWidth: .infinity)
               .padding(.vertical, 7)
-              .background(doc == d ? Accent.s600 : .clear, in: .rect(cornerRadius: 10.5))
+              .background(doc == d ? tokens.accentSolid : .clear, in: .rect(cornerRadius: 10.5))
           }
           .buttonStyle(PressableStyle(pressedOpacity: 0.8))
         }
       }
       .padding(3.5)
-      .background(dark ? Forest.s800 : Forest.s200, in: .rect(cornerRadius: 14))
+      .background(tokens.pick(Forest.s800, Forest.s200, styled: tokens.fill), in: .rect(cornerRadius: 14))
       .padding(.horizontal, 14)
       .padding(.top, 3.5)
       .padding(.bottom, 10.5)
@@ -418,13 +418,13 @@ struct LegalSheet: View {
                 .foregroundStyle(lang == l ? .white : tokens.textSecondary)
                 .padding(.horizontal, 10.5)
                 .padding(.vertical, 3.5)
-                .background(lang == l ? Accent.s600 : .clear)
+                .background(lang == l ? tokens.accentSolid : .clear)
             }
             .buttonStyle(PressableStyle(pressedOpacity: 0.8))
           }
         }
         .clipShape(.rect(cornerRadius: 7))
-        .overlay(RoundedRectangle(cornerRadius: 7).stroke(dark ? Forest.s700 : Forest.s300, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 7).stroke(tokens.pick(Forest.s700, Forest.s300, styled: tokens.line), lineWidth: 1))
       }
       .padding(.horizontal, 14)
       .padding(.bottom, 7)
@@ -433,8 +433,8 @@ struct LegalSheet: View {
         VStack(alignment: .leading, spacing: 17.5) {
           ForEach(content?.sections ?? [], id: \.title) { s in
             VStack(alignment: .leading, spacing: 5.25) {
-              Text(s.title).font(.system(size: 14, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
-              Text(s.body).font(.system(size: 12.25)).lineSpacing(6).foregroundStyle(dark ? Forest.s300 : Forest.s600)
+              Text(s.title).font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.inkStrong)
+              Text(s.body).font(.system(size: 12.25)).lineSpacing(6).foregroundStyle(tokens.inkSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
           }
@@ -447,7 +447,7 @@ struct LegalSheet: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 }
 
@@ -475,7 +475,7 @@ private struct LanguagePickerSheet: View {
       }
       .scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 
   private func option(_ flag: String?, _ title: String, sub: String?, selected: Bool, action: @escaping () -> Void) -> some View {

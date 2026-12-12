@@ -45,7 +45,7 @@ struct DayPrayerList: View {
   private var list: some View {
     VStack(spacing: 0) {
       ForEach(Array(Self.prayers.enumerated()), id: \.element.id) { i, p in
-        if i > 0 { Rectangle().fill(tokens.isDark ? Forest.s800 : Forest.s100).frame(height: 1) }
+        if i > 0 { Rectangle().fill(tokens.fill).frame(height: 1) }
         if loading {
           HStack(spacing: 10.5) {
             RoundedRectangle(cornerRadius: 14).fill(tokens.fill).frame(width: 35, height: 35)
@@ -72,7 +72,7 @@ struct DayPrayerList: View {
       HStack(spacing: 10.5) {
         Ionicon(prayerIcon(id), size: 18, color: tokens.accent)
           .frame(width: 35, height: 35)
-          .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .circle)
+          .background(tokens.accentSoft, in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(prayerLabel(label))
             .font(.system(size: 12.25, weight: .semibold))
@@ -80,7 +80,7 @@ struct DayPrayerList: View {
           if isDone {
             Text(t("history.prayed"))
               .font(.system(size: 12, weight: .bold))
-              .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s600)
+              .foregroundStyle(tokens.accent)
           } else if locked {
             Text(t("history.notYet"))
               .font(.system(size: 12, weight: .medium))
@@ -96,10 +96,10 @@ struct DayPrayerList: View {
         } else if isDone {
           Ionicon("checkmark", size: 18, color: .white)
             .frame(width: 28, height: 28)
-            .background(Accent.s500, in: .circle)
+            .background(tokens.accentMid, in: .circle)
         } else {
           Circle()
-            .strokeBorder(tokens.isDark ? Forest.s600 : Forest.s300, lineWidth: 2)
+            .strokeBorder(tokens.pick(Forest.s600, Forest.s300, styled: tokens.line), lineWidth: 2)
             .frame(width: 28, height: 28)
         }
       }

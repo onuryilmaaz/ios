@@ -42,7 +42,7 @@ struct DhikrView: View {
       .tourScroll(proxy, top: nil)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
     .onDisappear {
@@ -76,7 +76,7 @@ struct DhikrView: View {
             .font(.system(size: 14, weight: .semibold))
             .foregroundStyle(selected ? .white : tokens.textSecondary)
             .frame(maxWidth: .infinity).padding(.vertical, 10)
-            .background(selected ? (tokens.isDark ? Accent.s500 : Accent.s600) : .clear, in: .capsule)
+            .background(selected ? (tokens.accentFill) : .clear, in: .capsule)
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -190,12 +190,12 @@ struct DhikrView: View {
         Haptics.impact(.medium)
         store.reset()
       } label: {
-        Text(t("dhikr.again")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Accent.s900)
+        Text(t("dhikr.again")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.onGold)
           .padding(.horizontal, 24).padding(.vertical, 12).background(.white, in: .capsule)
       }.buttonStyle(PressableStyle())
     }
     .frame(maxWidth: .infinity).padding(24)
-    .background(Accent.s800, in: .rect(cornerRadius: 24))
+    .background(tokens.heroCard, in: .rect(cornerRadius: 24))
   }
 
   private func controls(_ store: DhikrStore) -> some View {
@@ -262,10 +262,10 @@ private struct DhikrCounter: View {
       pulse.toggle()
     } label: {
       ZStack {
-        Circle().fill(tokens.isDark ? Accent.s900 : Accent.s50)
+        Circle().fill(tokens.accentSoft)
         Circle().stroke(tokens.fill, lineWidth: 10).padding(5)
         Circle().trim(from: 0, to: progress)
-          .stroke(tokens.isDark ? Accent.s400 : Accent.s600, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+          .stroke(tokens.accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
           .rotationEffect(.degrees(-90)).padding(5)
           .animation(.easeOut(duration: 0.15), value: progress)
         VStack(spacing: 3.5) {

@@ -27,7 +27,7 @@ struct HutbePdfView: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .task(id: attempt) { await load() }
   }
 

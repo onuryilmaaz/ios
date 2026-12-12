@@ -48,7 +48,7 @@ struct OrganizationView: View {
         ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: attempt) { await load() }
     // Dernek sayfası ilk açıldığında bir kez (tek üyelikte Derneğim rotası da doğrudan bu sayfadır).
@@ -76,7 +76,7 @@ struct OrganizationView: View {
     let tone = OrgFormat.plate(visual, look: look)
     var plain = org
     plain.logoUrl = nil
-    let band = tokens.isDark ? Accent.s900 : Accent.s800
+    let band = tokens.heroBand
     return VStack(alignment: .leading, spacing: 0) {
       if shown != nil, visual == .banner, let url = OrgBannerShared.bannerURL(org) {
         // Android ile aynı: banner kırpılmadan sığdırılır, kenarda boşluk, arkasında plaka rengi.

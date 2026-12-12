@@ -43,7 +43,7 @@ struct HatimPlanView: View {
         signIn
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task {
       if InsightsStore.shared.quran == nil { await InsightsStore.shared.fetchAll() }

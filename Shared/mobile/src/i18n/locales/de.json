@@ -2651,11 +2651,6 @@
     "stopAll": "Wiedergabe beenden"
   },
   "learn": {
-    "look": {
-      "title": "Darstellung",
-      "tezhip": "Buchmalerei",
-      "cini": "Fliesen"
-    },
     "path": {
       "start": "Starten",
       "retry": "Wiederholen",

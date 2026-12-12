@@ -150,7 +150,7 @@ struct DailyInspirationCard: View {
           Text(QuranFont.text(item.arabic))
             .font(.custom(QuranFont.name, size: 24))
             .lineSpacing(12)
-            .foregroundStyle(tokens.isDark ? Forest.s100 : Forest.s900)
+            .foregroundStyle(tokens.inkHeading)
             // Ayet her arayüz dilinde sağa yaslı: RTL ortamında "leading" sağdır.
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -161,7 +161,7 @@ struct DailyInspirationCard: View {
         Text(item.text)
           .font(.system(size: 16))
           .lineSpacing(6)
-          .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+          .foregroundStyle(tokens.inkBody)
           .lineLimit(expanded ? nil : 4)
 
         if item.text.count > Self.longTextThreshold {
@@ -171,7 +171,7 @@ struct DailyInspirationCard: View {
           } label: {
             Text(t(expanded ? "home.inspiration.showLess" : "home.inspiration.readMore"))
               .font(.system(size: 15, weight: .medium))
-              .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s700)
+              .foregroundStyle(tokens.accentText)
           }
           .buttonStyle(PressableStyle())
           .padding(.top, 7)

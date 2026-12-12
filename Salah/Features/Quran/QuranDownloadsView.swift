@@ -75,8 +75,8 @@ struct QuranDownloadsView: View {
         Text(t("quranOffline.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.ink)
         Spacer()
         Button { Haptics.impact(.light); dismiss() } label: {
-          Ionicon("close", size: 20, color: look.muted).frame(width: 35, height: 35).background(look.card, in: .circle)
-            .overlay(Circle().stroke(look.line, lineWidth: 1))
+          Ionicon("close", size: 20, color: look.muted).frame(width: 35, height: 35).background(look.quranCard, in: .circle)
+            .overlay(Circle().stroke(look.quranLine, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 10)
 
@@ -121,8 +121,8 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(look.card, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+    .background(look.quranCard, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
   }
 
   private func mushafCard(_ downloads: QuranDownloads) -> some View {
@@ -168,8 +168,8 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(look.card, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+    .background(look.quranCard, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
   }
 
   private func audioCard(_ downloads: QuranDownloads) -> some View {
@@ -189,7 +189,7 @@ struct QuranDownloadsView: View {
       } else {
         VStack(spacing: 0) {
           ForEach(Array(items.enumerated()), id: \.offset) { i, item in
-            if i > 0 { Rectangle().fill(look.line).frame(height: 1) }
+            if i > 0 { Rectangle().fill(look.quranLine).frame(height: 1) }
             let name = surahs.first { $0.id == item.surah }.map { surahName($0) } ?? "\(item.surah)"
             HStack(spacing: 10.5) {
               Text("\(item.surah)").font(.system(size: 13)).monospacedDigit().foregroundStyle(look.muted).frame(width: 28, alignment: .leading)
@@ -219,8 +219,8 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(look.card, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+    .background(look.quranCard, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
   }
 }
 

@@ -27,12 +27,12 @@ struct OtpInput: View {
           let isFocused = focused && i == min(chars.count, length - 1)
           Text(has ? String(chars[i]) : "")
             .font(.system(size: 21, weight: .bold))
-            .foregroundStyle(tokens.isDark ? .white : Forest.s900)
+            .foregroundStyle(tokens.inkStrong)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(tokens.isDark ? Forest.s900.opacity(0.7) : .white, in: .rect(cornerRadius: 10.5))
+            .background(tokens.fieldFill, in: .rect(cornerRadius: 10.5))
             .overlay(
               RoundedRectangle(cornerRadius: 10.5).stroke(
-                isFocused ? Accent.s500 : has ? (tokens.isDark ? Accent.s600 : Accent.s300) : tokens.line,
+                isFocused ? Accent.s500 : has ? (tokens.pick(Accent.s600, Accent.s300, styled: tokens.accent)) : tokens.line,
                 lineWidth: 2))
         }
       }
@@ -123,14 +123,14 @@ struct AuthLayout<Content: View>: View {
             if let icon {
               Ionicon(icon, size: 34, color: Gold.s300)
                 .frame(width: 76, height: 76)
-                .background(tokens.isDark ? Accent.s900 : Accent.s800, in: .circle)
+                .background(tokens.heroBand, in: .circle)
             } else {
               AuthBrandMark()
             }
             Text(title)
               .font(.system(size: 28, weight: .semibold))
               .tracking(-0.5)
-              .foregroundStyle(tokens.isDark ? .white : Forest.s900)
+              .foregroundStyle(tokens.inkStrong)
               .multilineTextAlignment(.center)
               .padding(.top, 17.5)
             if let subtitle, !subtitle.isEmpty {
@@ -155,14 +155,14 @@ struct AuthLayout<Content: View>: View {
       .scrollDismissesKeyboard(.interactively)
       .scrollBounceBehavior(.basedOnSize)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .overlay(alignment: .topLeading) {
       if showBack {
         Button {
           Haptics.impact(.light)
           if let onBack { onBack() } else { dismiss() }
         } label: {
-          Ionicon(dirIcon("chevron-back"), size: 20, color: tokens.isDark ? Forest.s200 : Forest.s900)
+          Ionicon(dirIcon("chevron-back"), size: 20, color: tokens.pick(Forest.s200, Forest.s900, styled: tokens.ink))
             .frame(width: 35, height: 35)
             .background(tokens.surface, in: .circle)
             .overlay(Circle().stroke(tokens.line, lineWidth: 1))
@@ -231,7 +231,7 @@ struct EmailAuthLayout<Content: View>: View {
       .scrollDismissesKeyboard(.interactively)
       .scrollBounceBehavior(.basedOnSize)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .statusBar(.auto)
   }
@@ -247,7 +247,7 @@ struct AuthCard<Content: View>: View {
       .padding(17.5)
       .frame(maxWidth: .infinity)
       .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.isDark ? Color.white.opacity(0.1) : Forest.s100, lineWidth: 1))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s100, styled: tokens.line), lineWidth: 1))
   }
 }
 
@@ -261,13 +261,13 @@ struct OrDivider: View {
       line
       Text(t("auth.or"))
         .font(.system(size: 12.25, weight: .medium))
-        .foregroundStyle(muted ? (tokens.isDark ? Forest.s500 : Forest.s400) : tokens.textSecondary)
+        .foregroundStyle(muted ? (tokens.inkFaint) : tokens.textSecondary)
       line
     }
   }
 
   private var line: some View {
-    Rectangle().fill(tokens.isDark ? Color.white.opacity(0.1) : Forest.s200).frame(height: 1)
+    Rectangle().fill(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.fill)).frame(height: 1)
   }
 }
 
@@ -283,7 +283,7 @@ struct LinkText: View {
     Button(action: action) {
       Text(title)
         .font(.system(size: size, weight: weight))
-        .foregroundStyle(tokens.isDark ? Accent.s400 : Accent.s600)
+        .foregroundStyle(tokens.accent)
     }
     .buttonStyle(PressableStyle())
   }

@@ -30,7 +30,7 @@ struct KazaView: View {
       .tourScroll(proxy, top: nil)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task { await store.fetch() }
     .task(id: TourStore.shared.replayNonce) {
@@ -59,7 +59,7 @@ struct KazaView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(17.5)
-    .background(Accent.s800, in: .rect(cornerRadius: 24))
+    .background(tokens.heroCard, in: .rect(cornerRadius: 24))
   }
 
   /// Günlük kaza sayısı (bitiş tahmini için).
@@ -143,7 +143,7 @@ private struct KazaCounterRow: View {
     } label: {
       Ionicon(icon, size: 18, color: delta < 0 ? tokens.inkMuted : .white)
         .frame(width: 35, height: 35)
-        .background(delta < 0 ? tokens.fill : (tokens.isDark ? Accent.s500 : Accent.s600), in: .circle)
+        .background(delta < 0 ? tokens.fill : (tokens.accentFill), in: .circle)
     }
     .buttonStyle(PressableStyle())
     .disabled(!enabled).opacity(enabled ? 1 : 0.4)
@@ -218,7 +218,7 @@ struct KazaCalculatorView: View {
         .padding(16).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 
   private func dateRow(_ label: String, _ value: Binding<Date>, range: ClosedRange<Date>) -> some View {

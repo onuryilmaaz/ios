@@ -36,7 +36,7 @@ struct HatimGroupsView: View {
         .refreshable { await load() }
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: "\(attempt)|\(signedIn)") { await load() }
     .onAppear {
@@ -238,7 +238,7 @@ struct HatimGroupView: View {
         Spacer()
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: attempt) {
       await load()

@@ -31,7 +31,7 @@ struct StreakCirclesView: View {
         .refreshable { await load() }
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: "\(attempt)|\(signedIn)") { await load() }
     .onAppear {
@@ -254,7 +254,7 @@ struct StreakCircleView: View {
         ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: attempt) { await load() }
     .sheet(item: $share) { item in ShareSheet(items: [item.text]).presentationDetents([.medium, .large]) }
@@ -281,7 +281,7 @@ struct StreakCircleView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(17.5)
-    .background(Accent.s800, in: .rect(cornerRadius: 24))
+    .background(tokens.heroCard, in: .rect(cornerRadius: 24))
     .accessibilityElement(children: .combine)
   }
 
@@ -312,7 +312,7 @@ struct StreakCircleView: View {
           } label: {
             Text(t("circles.invite")).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
               .padding(.horizontal, 16).frame(height: 44)
-              .background(tokens.isDark ? Accent.s500 : Accent.s600, in: .capsule)
+              .background(tokens.accentFill, in: .capsule)
           }
           .buttonStyle(PressableStyle())
         }

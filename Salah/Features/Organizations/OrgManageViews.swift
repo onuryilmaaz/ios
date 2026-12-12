@@ -30,7 +30,7 @@ private struct OrgListScreen<Content: View>: View {
         ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 }
@@ -189,7 +189,7 @@ struct OrgPendingView: View {
               Haptics.impact(.medium)
               Task { await run { try await OrganizationAPI.approve(org.id, userId: member.userId) } }
             } label: {
-              Ionicon("checkmark", size: 19, color: .white).frame(width: 44, height: 44).background(tokens.isDark ? Accent.s500 : Accent.s600, in: .circle)
+              Ionicon("checkmark", size: 19, color: .white).frame(width: 44, height: 44).background(tokens.accentFill, in: .circle)
             }
             .buttonStyle(PressableStyle())
             .accessibilityLabel(t("orgs.approve"))

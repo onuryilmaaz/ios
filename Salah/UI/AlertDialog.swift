@@ -164,7 +164,7 @@ private struct AlertDialogView: View {
 
   private var icon: (name: String, circle: Color, color: Color) {
     switch item.kind {
-    case .success: ("checkmark", tokens.isDark ? Accent.s900 : Accent.s50, tokens.accent)
+    case .success: ("checkmark", tokens.accentSoft, tokens.accent)
     case .error: ("close", tokens.isDark ? Color(hex: 0xef4444).opacity(0.15) : Color(hex: 0xfef2f2), tokens.danger)
     case .warning: ("alert", tokens.isDark ? Amber.s500.opacity(0.15) : Color(hex: 0xfffbeb), tokens.isDark ? Amber.s400 : Amber.s600)
     case .confirm: ("help", tokens.fill, tokens.inkMuted)

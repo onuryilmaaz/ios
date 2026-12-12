@@ -79,7 +79,7 @@ struct OnboardingView: View {
     GeometryReader { geo in
       let width = geo.size.width
       ZStack {
-        tokens.canvas.ignoresSafeArea()
+        Color.clear.learnBackground()
 
         VStack(spacing: 0) {
           pager(width: width, height: geo.size.height)

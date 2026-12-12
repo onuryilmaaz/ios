@@ -27,14 +27,14 @@ struct OzelGunView: View {
               status(now: context.date)
               protection
               action
-              Text(t("ozelGun.screen.private")).font(.system(size: 12)).foregroundStyle(Forest.s400)
+              Text(t("ozelGun.screen.private")).font(.system(size: 12)).foregroundStyle(tokens.inkPlaceholder)
                 .multilineTextAlignment(.center).padding(.horizontal, 7).padding(.top, 3.5)
             }.padding(16).padding(.bottom, 24)
           }.scrollIndicators(.hidden).refreshable { await store.fetch() }
         }
       }
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task(id: AuthStore.shared.user) { if DebugLaunch.ozelGun == nil { await store.fetch() } }
     .task(id: scenePhase) { if scenePhase == .active && DebugLaunch.ozelGun == nil { await store.fetch() } }
     .task {
@@ -46,7 +46,7 @@ struct OzelGunView: View {
 
   private func status(now: Date) -> some View {
     let active = store.isActive
-    let color = active ? Gold.s500 : tokens.isDark ? Accent.s500 : Accent.s600
+    let color = active ? Gold.s500 : tokens.accentFill
     return HStack(spacing: 10.5) {
       Ionicon(active ? "pause-circle" : "checkmark-circle", size: 28, color: color)
         .frame(width: 49, height: 49).background(color.opacity(0.145), in: .rect(cornerRadius: 14))
@@ -61,7 +61,7 @@ struct OzelGunView: View {
         }
       }.frame(maxWidth: .infinity, alignment: .leading)
     }.padding(21)
-      .background(active ? tokens.isDark ? Gold.s400.opacity(0.1) : Gold.s50 : tokens.isDark ? Accent.s500.opacity(0.1) : Accent.s50)
+      .background(active ? tokens.isDark ? Gold.s400.opacity(0.1) : Gold.s50 : tokens.accentTint)
       .overlay(alignment: .topTrailing) { Circle().fill(color.opacity(0.08)).frame(width: 112, height: 112).offset(x: 28, y: -28).allowsHitTesting(false) }
       .clipShape(.rect(cornerRadius: 14))
       .overlay(RoundedRectangle(cornerRadius: 14).stroke(active ? tokens.isDark ? Gold.s700 : Gold.s200 : tokens.isDark ? Accent.s800 : Accent.s200, lineWidth: 1))
@@ -70,7 +70,7 @@ struct OzelGunView: View {
   private var protection: some View {
     VStack(alignment: .leading, spacing: 7) {
       HStack(spacing: 7) {
-        Ionicon("shield-checkmark-outline", size: 18, color: tokens.isDark ? Accent.s500 : Accent.s600)
+        Ionicon("shield-checkmark-outline", size: 18, color: tokens.accentFill)
         Text(t("ozelGun.screen.protection")).font(.system(size: 12.25, weight: .semibold)).foregroundStyle(tokens.textPrimary)
       }
       Text(t("ozelGun.screen.protectionText")).font(.system(size: 10.5)).lineSpacing(6).foregroundStyle(tokens.textSecondary)
@@ -88,7 +88,7 @@ struct OzelGunView: View {
           Text(t(store.isActive ? "ozelGun.screen.endToday" : "ozelGun.screen.startNew")).font(.system(size: 12.25, weight: .semibold)).foregroundStyle(.white)
         }
       }.frame(maxWidth: .infinity).padding(.horizontal, 17.5).padding(.vertical, 14)
-        .background(store.isActive ? tokens.isDark ? Gold.s600 : Gold.s400 : tokens.isDark ? Accent.s500 : Accent.s600, in: .rect(cornerRadius: 14))
+        .background(store.isActive ? tokens.isDark ? Gold.s600 : Gold.s400 : tokens.accentFill, in: .rect(cornerRadius: 14))
     }.buttonStyle(PressableStyle()).disabled(store.isLoading || !store.canManage)
   }
 

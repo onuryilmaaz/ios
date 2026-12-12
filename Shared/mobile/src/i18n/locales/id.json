@@ -2651,11 +2651,6 @@
     "stopAll": "Hentikan pemutaran"
   },
   "learn": {
-    "look": {
-      "title": "Tampilan",
-      "tezhip": "Iluminasi",
-      "cini": "Keramik"
-    },
     "path": {
       "start": "Mulai",
       "retry": "Ulangi",

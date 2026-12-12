@@ -296,7 +296,7 @@ struct LearnSectionView: View {
         Spacer()
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .background(tokens.canvas)
+      .learnBackground()
       .toolbar(.hidden, for: .navigationBar)
     }
   }
@@ -334,6 +334,6 @@ struct LearnSettingsSheet: View {
         }.padding(.top, 7)
       }.padding(16)
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 }

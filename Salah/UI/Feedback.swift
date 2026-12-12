@@ -133,16 +133,16 @@ struct UploadOverlay: View {
       Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()
       VStack(spacing: 0) {
         ZStack {
-          Circle().fill(dark ? Accent.s500.opacity(0.1) : Accent.s100.opacity(0.5))
+          Circle().fill(tokens.pick(Accent.s500.opacity(0.1), Accent.s100.opacity(0.5), styled: tokens.accentSoft))
             .frame(width: 98, height: 98)
             .scaleEffect(pulse ? 1.1 : 1)
           ZStack {
-            Circle().stroke(dark ? Forest.s800 : Forest.s100, lineWidth: 4)
-            Circle().trim(from: 0, to: 0.25).stroke(dark ? Accent.s400 : Accent.s600, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+            Circle().stroke(tokens.fill, lineWidth: 4)
+            Circle().trim(from: 0, to: 0.25).stroke(tokens.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
               .rotationEffect(.degrees(spinning ? 360 : 0))
-            Ionicon("cloud-upload", size: 24, color: dark ? Accent.s400 : Accent.s600)
+            Ionicon("cloud-upload", size: 24, color: tokens.accent)
               .frame(width: 42, height: 42)
-              .background(dark ? Accent.s500.opacity(0.2) : Accent.s50, in: .circle)
+              .background(tokens.pick(Accent.s500.opacity(0.2), Accent.s50, styled: tokens.accentSoft), in: .circle)
           }
           .frame(width: 70, height: 70)
         }
@@ -151,16 +151,16 @@ struct UploadOverlay: View {
 
         Text(message ?? t("upload.loading"))
           .font(.system(size: 15.75, weight: .bold))
-          .foregroundStyle(dark ? .white : Forest.s900)
+          .foregroundStyle(tokens.inkStrong)
           .multilineTextAlignment(.center)
         Text(t("upload.wait"))
           .font(.system(size: 12.25))
-          .foregroundStyle(dark ? Forest.s300 : Forest.s500)
+          .foregroundStyle(tokens.pick(Forest.s300, Forest.s500, styled: tokens.inkMuted))
           .padding(.top, 3.5)
 
         HStack(spacing: 7) {
           ForEach(0..<3, id: \.self) { i in
-            Circle().fill(dark ? Accent.s400 : Accent.s600)
+            Circle().fill(tokens.accent)
               .frame(width: 7, height: 7)
               .opacity(dotPhase == i ? 1 : 0.3)
           }
@@ -169,7 +169,7 @@ struct UploadOverlay: View {
       }
       .padding(.horizontal, 42)
       .padding(.vertical, 35)
-      .background(dark ? Forest.s800.opacity(0.7) : .white, in: .rect(cornerRadius: 14))
+      .background(tokens.pick(Forest.s800.opacity(0.7), .white, styled: tokens.fill), in: .rect(cornerRadius: 14))
       .overlay(RoundedRectangle(cornerRadius: 14).stroke(dark ? Color.white.opacity(0.08) : Color.black.opacity(0.06), lineWidth: 1))
     }
     .onAppear {

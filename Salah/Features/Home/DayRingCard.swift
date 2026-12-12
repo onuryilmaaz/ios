@@ -72,12 +72,12 @@ struct DayRingCard: View {
         for key in ["imsak", "gunes", "ogle", "ikindi", "aksam", "yatsi"] {
           let p = DayRing.point(at: DayRing.minutes(times[key] ?? "00:00"), center: center, radius: labelRadius)
           ctx.draw(
-            Text(prayerLabel(key)).font(.system(size: 11, weight: .semibold)).foregroundStyle(tokens.isDark ? Forest.s400 : Forest.s600),
+            Text(prayerLabel(key)).font(.system(size: 11, weight: .semibold)).foregroundStyle(tokens.inkMuted),
             at: p
           )
         }
         let dot = Path(ellipseIn: CGRect(x: marker.x - 13, y: marker.y - 13, width: 26, height: 26))
-        ctx.fill(dot, with: .color(tokens.isDark ? Forest.s900 : .white))
+        ctx.fill(dot, with: .color(tokens.surface))
         ctx.stroke(dot, with: .color(Gold.s500), lineWidth: 2)
       }
       .frame(width: size, height: size)

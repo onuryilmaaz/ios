@@ -42,7 +42,7 @@ struct OrganizationsView: View {
         }
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: "\(attempt)|\(signedIn)") { await load() }
     .onAppear { consumeLink() }

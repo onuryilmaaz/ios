@@ -90,7 +90,7 @@ struct DuaView: View {
                 HStack {
                   Text(dua.title)
                     .font(.system(size: 12.25, weight: .bold))
-                    .foregroundStyle(dark ? .white : Forest.s900)
+                    .foregroundStyle(tokens.inkStrong)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                   Ionicon(dirIcon("chevron-forward"), size: 16, color: dark ? Gold.s400.opacity(0.6) : Gold.s500)
@@ -119,14 +119,14 @@ struct DuaView: View {
                 HStack(spacing: 0) {
                   Ionicon(cat.icon, size: 22, color: tokens.accent)
                     .frame(width: 42, height: 42)
-                    .background(dark ? Accent.s900 : Accent.s50, in: .circle)
+                    .background(tokens.accentSoft, in: .circle)
                     .padding(.trailing, 14)
                   VStack(alignment: .leading, spacing: 1.75) {
-                    Text(cat.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900)
+                    Text(cat.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.inkStrong)
                     Text(t("dua.count", ["count": cat.duas.count])).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary)
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
-                  Ionicon(dirIcon("chevron-forward"), size: 20, color: dark ? .white.opacity(0.2) : Forest.s400)
+                  Ionicon(dirIcon("chevron-forward"), size: 20, color: tokens.pick(.white.opacity(0.2), Forest.s400, styled: tokens.inkMuted))
                 }
                 .padding(14)
                 .background(tokens.surface, in: .rect(cornerRadius: 21))
@@ -142,7 +142,7 @@ struct DuaView: View {
       .scrollIndicators(.hidden)
       .scrollDismissesKeyboard(.interactively)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .sheet(item: $category) { cat in
       DuaCategorySheet(category: cat, onShare: { sharing = $0 }) { dua in
@@ -196,7 +196,7 @@ private struct SheetHeader<Leading: View, Trailing: View>: View {
       Button {
         dismiss()
       } label: {
-        Ionicon("close", size: 18, color: tokens.isDark ? Forest.s400 : Forest.s600)
+        Ionicon("close", size: 18, color: tokens.inkMuted)
           .frame(width: 31.5, height: 31.5)
           .background(tokens.fill, in: .circle)
       }
@@ -221,7 +221,7 @@ private struct FavoriteButton: View {
       Haptics.impact(.light)
       DuaFavorites.shared.toggle(id)
     } label: {
-      Ionicon(on ? "heart" : "heart-outline", size: size, color: on ? Gold.s500 : (tokens.isDark ? Forest.s600 : Forest.s400))
+      Ionicon(on ? "heart" : "heart-outline", size: size, color: on ? Gold.s500 : (tokens.inkSubtle))
     }
     .buttonStyle(PressableStyle())
     .accessibilityLabel(t(on ? "dua.favRemove" : "dua.favAdd"))
@@ -241,8 +241,8 @@ private struct DuaCategorySheet: View {
         HStack(spacing: 10.5) {
           Ionicon(category.icon, size: 20, color: tokens.accent)
             .frame(width: 35, height: 35)
-            .background(dark ? Accent.s900 : Accent.s50, in: .circle)
-          Text(category.title).font(.system(size: 15.75, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900)
+            .background(tokens.accentSoft, in: .circle)
+          Text(category.title).font(.system(size: 15.75, weight: .semibold)).foregroundStyle(tokens.inkStrong)
         }
       } trailing: {
         EmptyView()
@@ -256,7 +256,7 @@ private struct DuaCategorySheet: View {
             } label: {
               VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                  Text(dua.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900)
+                  Text(dua.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.inkStrong)
                     .frame(maxWidth: .infinity, alignment: .leading)
                   HStack(spacing: 10.5) {
                     FavoriteButton(id: dua.id)
@@ -264,7 +264,7 @@ private struct DuaCategorySheet: View {
                       Haptics.impact(.light)
                       onShare(dua)
                     } label: {
-                      Ionicon("share-outline", size: 18, color: dark ? Forest.s600 : Forest.s400)
+                      Ionicon("share-outline", size: 18, color: tokens.inkSubtle)
                     }
                     .buttonStyle(PressableStyle())
                     .accessibilityLabel(t("dua.share"))
@@ -272,7 +272,7 @@ private struct DuaCategorySheet: View {
                 }
                 .padding(.horizontal, 17.5)
                 .padding(.vertical, 10.5)
-                .overlay(alignment: .bottom) { Rectangle().fill(dark ? Forest.s800 : Forest.s100).frame(height: 1) }
+                .overlay(alignment: .bottom) { Rectangle().fill(tokens.fill).frame(height: 1) }
 
                 VStack(alignment: .leading, spacing: 0) {
                   ArabicText(dua.arabic, size: 18, lineHeight: 32)
@@ -282,10 +282,10 @@ private struct DuaCategorySheet: View {
                       .padding(.bottom, 7)
                   }
                   if !dua.turkish.isEmpty {
-                    Text(dua.turkish).font(.system(size: 12.25)).lineSpacing(3).foregroundStyle(dark ? Forest.s300 : Forest.s700)
+                    Text(dua.turkish).font(.system(size: 12.25)).lineSpacing(3).foregroundStyle(tokens.inkBody)
                   }
                   if let source = dua.source {
-                    Text(t("dua.source", ["source": source])).font(.system(size: 10.5)).foregroundStyle(dark ? Forest.s500 : Forest.s400)
+                    Text(t("dua.source", ["source": source])).font(.system(size: 10.5)).foregroundStyle(tokens.inkFaint)
                       .padding(.top, 7)
                   }
                 }
@@ -293,8 +293,8 @@ private struct DuaCategorySheet: View {
                 .padding(.horizontal, 17.5)
                 .padding(.vertical, 14)
               }
-              .background(dark ? Forest.s800.opacity(0.6) : Forest.s50, in: .rect(cornerRadius: 14))
-              .overlay(RoundedRectangle(cornerRadius: 14).stroke(dark ? Forest.s800 : Forest.s100, lineWidth: 1))
+              .background(tokens.pick(Forest.s800.opacity(0.6), Forest.s50, styled: tokens.fill), in: .rect(cornerRadius: 14))
+              .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.fill, lineWidth: 1))
             }
             .buttonStyle(PressableStyle(pressedOpacity: 0.8))
           }
@@ -316,7 +316,7 @@ private struct DuaDetailSheet: View {
     let dark = tokens.isDark
     VStack(spacing: 0) {
       SheetHeader {
-        Text(dua.title).font(.system(size: 15.75, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900)
+        Text(dua.title).font(.system(size: 15.75, weight: .semibold)).foregroundStyle(tokens.inkStrong)
       } trailing: {
         HStack(spacing: 10.5) {
           FavoriteButton(id: dua.id, size: 22)
@@ -324,7 +324,7 @@ private struct DuaDetailSheet: View {
             Haptics.impact(.light)
             onShare(dua)
           } label: {
-            Ionicon("share-social-outline", size: 22, color: dark ? Forest.s600 : Forest.s400)
+            Ionicon("share-social-outline", size: 22, color: tokens.inkSubtle)
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("dua.share"))
@@ -338,14 +338,14 @@ private struct DuaDetailSheet: View {
             .padding(.horizontal, 22)
             .padding(.vertical, 28)
             .frame(maxWidth: .infinity)
-            .background(MushafDecorativeFrame(color: dark ? Accent.s400 : Accent.s600))
-            .background(dark ? Forest.s800.opacity(0.6) : Forest.s50, in: .rect(cornerRadius: 14))
+            .background(MushafDecorativeFrame(color: tokens.accent))
+            .background(tokens.pick(Forest.s800.opacity(0.6), Forest.s50, styled: tokens.fill), in: .rect(cornerRadius: 14))
             .padding(.bottom, 8)
 
           if !dua.transliteration.isEmpty {
             VStack(alignment: .leading, spacing: 3.5) {
-              Text(t("dua.transliteration")).font(.system(size: 13, weight: .medium)).foregroundStyle(Forest.s400)
-              Text(dua.transliteration).font(.system(size: 14)).italic().lineSpacing(4).foregroundStyle(dark ? Forest.s300 : Forest.s600)
+              Text(t("dua.transliteration")).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.inkPlaceholder)
+              Text(dua.transliteration).font(.system(size: 14)).italic().lineSpacing(4).foregroundStyle(tokens.inkSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
@@ -355,24 +355,24 @@ private struct DuaDetailSheet: View {
 
           if !dua.turkish.isEmpty {
             VStack(alignment: .leading, spacing: 3.5) {
-              Text(t("dua.meaning")).font(.system(size: 13, weight: .medium)).foregroundStyle(dark ? Accent.s400 : Accent.s600)
-              Text(dua.turkish).font(.system(size: 14)).lineSpacing(4).foregroundStyle(dark ? Forest.s200 : Forest.s700)
+              Text(t("dua.meaning")).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.accent)
+              Text(dua.turkish).font(.system(size: 14)).lineSpacing(4).foregroundStyle(tokens.pick(Forest.s200, Forest.s700, styled: tokens.ink))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .background(dark ? Accent.s500.opacity(0.1) : Accent.s50, in: .rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(dark ? Accent.s800 : Accent.s100, lineWidth: 1))
+            .background(tokens.accentTint, in: .rect(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.pick(Accent.s800, Accent.s100, styled: tokens.line), lineWidth: 1))
           }
 
           if let source = dua.source {
             HStack(spacing: 7) {
-              Ionicon("library-outline", size: 14, color: dark ? Forest.s600 : Forest.s400)
+              Ionicon("library-outline", size: 14, color: tokens.inkSubtle)
               Text(t("dua.source", ["source": source])).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary)
               Spacer(minLength: 0)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10.5)
-            .background(dark ? Forest.s800 : Forest.s50, in: .rect(cornerRadius: 10.5))
+            .background(tokens.pick(Forest.s800, Forest.s50, styled: tokens.fill), in: .rect(cornerRadius: 10.5))
           }
         }
         .padding(24)
@@ -401,7 +401,7 @@ struct ArabicText: View {
     Text(text)
       .font(.system(size: size, weight: .bold))
       .lineSpacing(max(0, lineHeight - size * 1.2))
-      .foregroundStyle(tokens.isDark ? .white : Forest.s900)
+      .foregroundStyle(tokens.inkStrong)
       // RTL ortamında "leading" sağdır.
       .multilineTextAlignment(.leading)
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -421,13 +421,13 @@ private struct DuaMoodFinder: View {
 
   var body: some View {
     let dark = tokens.isDark
-    let accent = dark ? Accent.s400 : Accent.s600
+    let accent = tokens.accent
     let canAsk = !text.trimmingCharacters(in: .whitespaces).isEmpty
 
     VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 7) {
         Ionicon("sparkles", size: 16, color: accent)
-        Text(t("dua.mood.title")).font(.system(size: 12.25, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s900)
+        Text(t("dua.mood.title")).font(.system(size: 12.25, weight: .semibold)).foregroundStyle(tokens.inkStrong)
       }
       .padding(.bottom, 10.5)
       Text(t("dua.mood.subtitle")).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary).padding(.bottom, 10.5)
@@ -441,9 +441,9 @@ private struct DuaMoodFinder: View {
             suggestion = (nil, DuaLibrary.duas(ids: s.duaIds))
           } label: {
             HStack(spacing: 5.25) {
-              Ionicon(s.icon, size: 13, color: active ? (dark ? Forest.s950 : .white) : accent)
+              Ionicon(s.icon, size: 13, color: active ? (tokens.onAccent) : accent)
               Text(s.label).font(.system(size: 13, weight: .medium))
-                .foregroundStyle(active ? (dark ? Forest.s950 : .white) : (dark ? Forest.s300 : Forest.s700))
+                .foregroundStyle(active ? (tokens.onAccent) : (tokens.inkBody))
             }
             .padding(.horizontal, 10.5)
             .padding(.vertical, 7)
@@ -455,9 +455,9 @@ private struct DuaMoodFinder: View {
       }
 
       HStack(spacing: 7) {
-        TextField("", text: $text, prompt: Text(t("dua.mood.placeholder")).foregroundStyle(dark ? Forest.s600 : Forest.s400))
+        TextField("", text: $text, prompt: Text(t("dua.mood.placeholder")).foregroundStyle(tokens.inkSubtle))
           .font(.system(size: 12.25))
-          .foregroundStyle(dark ? .white : Forest.s900)
+          .foregroundStyle(tokens.inkStrong)
           .tint(tokens.accent)
           .submitLabel(.search)
           .onSubmit { Task { await ask() } }
@@ -474,7 +474,7 @@ private struct DuaMoodFinder: View {
           }
           .padding(.horizontal, 10.5)
           .frame(height: 31.5)
-          .background(canAsk ? (dark ? Accent.s500 : Accent.s600) : (dark ? Forest.s700 : Forest.s200), in: .rect(cornerRadius: 10.5))
+          .background(canAsk ? (tokens.accentFill) : (tokens.lineStrong), in: .rect(cornerRadius: 10.5))
         }
         .buttonStyle(PressableStyle())
         .disabled(!canAsk || loading)
@@ -488,7 +488,7 @@ private struct DuaMoodFinder: View {
       if let suggestion {
         VStack(alignment: .leading, spacing: 7) {
           if let message = suggestion.message, !message.isEmpty {
-            MarkdownText(text: message, size: 12, color: dark ? Accent.s200 : Accent.s800, italic: true)
+            MarkdownText(text: message, size: 12, color: tokens.pick(Accent.s200, Accent.s800, styled: tokens.accent), italic: true)
           }
           ForEach(suggestion.duas) { dua in
             Button {
@@ -496,7 +496,7 @@ private struct DuaMoodFinder: View {
               onSelect(dua)
             } label: {
               HStack {
-                Text(dua.title).font(.system(size: 12.25, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
+                Text(dua.title).font(.system(size: 12.25, weight: .bold)).foregroundStyle(tokens.inkStrong)
                   .lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
                 Ionicon(dirIcon("chevron-forward"), size: 16, color: accent)
               }
@@ -512,8 +512,8 @@ private struct DuaMoodFinder: View {
       }
     }
     .padding(14)
-    .background(dark ? Accent.s500.opacity(0.1) : Accent.s50.opacity(0.6), in: .rect(cornerRadius: 14))
-    .overlay(RoundedRectangle(cornerRadius: 14).stroke(dark ? Accent.s800 : Accent.s100, lineWidth: 1))
+    .background(tokens.pick(Accent.s500.opacity(0.1), Accent.s50.opacity(0.6), styled: tokens.accentSoft), in: .rect(cornerRadius: 14))
+    .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.pick(Accent.s800, Accent.s100, styled: tokens.line), lineWidth: 1))
   }
 
   private func ask() async {

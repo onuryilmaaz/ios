@@ -42,7 +42,7 @@ struct RecapCard: View {
           Spacer()
           Text(verbatim: "%\(pct)")
             .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(tokens.isDark ? Accent.s300 : Accent.s700)
+            .foregroundStyle(tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent))
             .tabularNumbers()
         }
         .padding(.top, 3.5)
@@ -67,7 +67,7 @@ struct RecapCard: View {
                 .foregroundStyle(tokens.textSecondary)
               Text("\(n)")
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(tokens.isDark ? Forest.s200 : Forest.s700)
+                .foregroundStyle(tokens.pick(Forest.s200, Forest.s700, styled: tokens.ink))
                 .tabularNumbers()
             }
           }
@@ -88,11 +88,11 @@ struct RecapCard: View {
                 Ionicon(a.icon, size: 13, color: tokens.accent)
                 Text("\(a.label) · \(recap.activities[a.rawValue] ?? 0)")
                   .font(.system(size: 13))
-                  .foregroundStyle(tokens.isDark ? Accent.s200 : Accent.s700)
+                  .foregroundStyle(tokens.pick(Accent.s200, Accent.s700, styled: tokens.accent))
               }
               .padding(.horizontal, 10.5)
               .padding(.vertical, 5.25)
-              .background(tokens.isDark ? Accent.s900 : Accent.s50, in: .capsule)
+              .background(tokens.accentSoft, in: .capsule)
             }
           }
           .padding(.top, 14)
@@ -116,7 +116,7 @@ struct RecapCard: View {
             .foregroundStyle(period == p ? tokens.textPrimary : tokens.textSecondary)
             .padding(.horizontal, 12.25)
             .padding(.vertical, 5.25)
-            .background(period == p ? (tokens.isDark ? Forest.s700 : .white) : .clear, in: .capsule)
+            .background(period == p ? (tokens.pick(Forest.s700, .white, styled: tokens.fill)) : .clear, in: .capsule)
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(period == p ? .isSelected : [])
@@ -138,7 +138,7 @@ struct RecapCard: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(10.5)
-    .background(tokens.isDark ? Forest.s800 : Forest.s50, in: .rect(cornerRadius: 14))
+    .background(tokens.pick(Forest.s800, Forest.s50, styled: tokens.fill), in: .rect(cornerRadius: 14))
   }
 
   /// "28 Eylül - 4 Ekim"
@@ -190,7 +190,7 @@ struct HeatmapCard: View {
             ForEach(Array(weekdays.enumerated()), id: \.offset) { i, d in
               Text(d)
                 .font(.system(size: 11))
-                .foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+                .foregroundStyle(tokens.inkFaint)
                 .frame(height: cell)
                 .opacity(i % 2 == 0 ? 1 : 0)
             }
@@ -205,7 +205,7 @@ struct HeatmapCard: View {
                     if let month = col.monthStart {
                       Text(Self.monthName(month))
                         .font(.system(size: 10))
-                        .foregroundStyle(tokens.isDark ? Forest.s500 : Forest.s400)
+                        .foregroundStyle(tokens.inkFaint)
                         .fixedSize()
                         .offset(x: CGFloat(i) * (cell + gap))
                     }
@@ -294,9 +294,9 @@ struct HeatmapCard: View {
 
   private func levelColor(_ level: Int) -> Color {
     switch level {
-    case 1: tokens.isDark ? Accent.s700 : Accent.s200
-    case 2: tokens.isDark ? Accent.s500 : Accent.s400
-    case 3: tokens.isDark ? Accent.s300 : Accent.s600
+    case 1: tokens.pick(Accent.s700, Accent.s200, styled: tokens.accent)
+    case 2: tokens.pick(Accent.s500, Accent.s400, styled: tokens.accent)
+    case 3: tokens.pick(Accent.s300, Accent.s600, styled: tokens.accent)
     default: tokens.fill
     }
   }

@@ -25,7 +25,7 @@ struct GreetingsView: View {
         }.padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .navigationDestination(item: $editing) { GreetingEditorView(occasion: $0) }
     .task(id: Localizer.shared.language) {
       occasions = Self.build(await ReligiousCalendarService.load())
@@ -130,7 +130,7 @@ struct GreetingEditorView: View {
         AppButton(title: t("wallpaper.save"), loading: saving) { Task { await save(message) } }
       }.padding(.horizontal, 14).padding(.vertical, 10.5)
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .fullScreenCover(isPresented: $sharing) {
       ShareImageSheet(fallbackText: [message, dayName].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n"), cardColor: design.background, signatureColor: design.textColor.opacity(0.8), signatureDesign: OrgCardDesign(rawValue: design.rawValue)) {
         ShareCardHeader()

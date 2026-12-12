@@ -28,7 +28,7 @@ struct StreakCard: View {
                 .tabularNumbers()
               Text(t("home.streak.days"))
                 .font(.system(size: 15))
-                .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+                .foregroundStyle(tokens.inkSecondary)
             }
             Text(t("home.streak.label"))
               .font(.system(size: 13))

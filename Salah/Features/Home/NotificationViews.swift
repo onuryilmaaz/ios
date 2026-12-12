@@ -42,9 +42,9 @@ struct AdhanOverlay: View {
         Rectangle().fill(.ultraThinMaterial).environment(\.colorScheme, .dark).ignoresSafeArea()
           .onTapGesture { stop() }
         VStack(spacing: 0) {
-          Ionicon("moon", size: 32, color: Accent.s500)
-            .frame(width: 56, height: 56).background(Accent.s500.opacity(0.2), in: .circle)
-            .frame(width: 84, height: 84).background(Accent.s500.opacity(0.1), in: .circle)
+          Ionicon("moon", size: 32, color: tokens.accentMid)
+            .frame(width: 56, height: 56).background(tokens.accentMid.opacity(0.2), in: .circle)
+            .frame(width: 84, height: 84).background(tokens.accentMid.opacity(0.1), in: .circle)
             .overlay(Circle().stroke(Accent.s700, lineWidth: 2)).padding(.bottom, 21)
           Text(t("adhan.time")).font(.system(size: 13, weight: .medium)).foregroundStyle(Accent.s400).padding(.bottom, 3.5)
           Text(t("adhan.title", ["prayer": prayerLabel(prayer)])).font(.system(size: 21, weight: .semibold)).foregroundStyle(.white).padding(.bottom, 7)

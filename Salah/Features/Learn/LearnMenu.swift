@@ -66,9 +66,6 @@ struct LearnMenuSheet: View {
           row("refresh-outline", t("learn.menuRedo"), look, chevron: true) { leave { nav.path.append(.onboarding) } }
         }
         group(t("learn.menu.groupLook"), look) {
-          row("color-palette-outline", t("learn.look.title"), look)
-          looks(look)
-          divider(look)
           toggleRow("volume-high-outline", t("learn.path.sounds"), look, isOn: $prefs.soundsOn)
           divider(look)
           toggleRow("wifi", t("learn.audio.autoWifi"), look, isOn: $audio.autoWifi)
@@ -176,38 +173,6 @@ struct LearnMenuSheet: View {
   }
 
   /// Görünüm: iki örnek kart yan yana (renk örneği + ad); seçili olan gold çerçeveli ve onay işaretli, dokununca anında değişir.
-  private func looks(_ look: LearnLook) -> some View {
-    HStack(spacing: 10) {
-      sample(.tezhip, t("learn.look.tezhip"), look)
-      sample(.cini, t("learn.look.cini"), look)
-    }.padding(.horizontal, 12).padding(.bottom, 12)
-  }
-
-  private func sample(_ style: LearnLookStyle, _ name: String, _ current: LearnLook) -> some View {
-    let preview = LearnLook(style: style, isDark: tokens.isDark)
-    let on = lookStore.style == style
-    return Button {
-      guard !on else { return }
-      Haptics.impact(.light)
-      lookStore.style = style
-    } label: {
-      HStack(spacing: 8) {
-        HStack(spacing: -6) {
-          Circle().fill(preview.hero).overlay(Circle().stroke(current.gold.opacity(0.6), lineWidth: 1)).frame(width: 22, height: 22)
-          Circle().fill(preview.accent).frame(width: 22, height: 22)
-          Circle().fill(preview.gold).frame(width: 22, height: 22)
-        }
-        Text(name).font(.system(size: 15, weight: .semibold)).foregroundStyle(current.ink).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
-        if on { Ionicon("checkmark-circle", size: 18, color: current.gold) }
-      }
-      .padding(.horizontal, 10).frame(height: 48).frame(maxWidth: .infinity)
-      .background(preview.canvas, in: .rect(cornerRadius: 16))
-      .overlay(RoundedRectangle(cornerRadius: 16).stroke(on ? current.gold : current.line, lineWidth: on ? 2 : 1))
-    }
-    .buttonStyle(PressableStyle())
-    .accessibilityAddTraits(on ? .isSelected : [])
-  }
-
   // MARK: Eylemler
 
   /// Alt sayfayı kapatıp eylemi çalıştırır (onay penceresi ve gezinme sayfanın üstünde kalmasın).

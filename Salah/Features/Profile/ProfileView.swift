@@ -25,7 +25,7 @@ struct ProfileView: View {
             Haptics.impact(.light)
             editing = true
           } label: {
-            Ionicon("pencil", size: 20, color: tokens.isDark ? Accent.s400 : Accent.s600)
+            Ionicon("pencil", size: 20, color: tokens.accent)
               .frame(width: 44, height: 44)
               .contentShape(.rect)
           }
@@ -58,7 +58,7 @@ struct ProfileView: View {
       .tourScroll(proxy, top: nil)
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .overlay { if uploading { UploadOverlay(message: t("profile.uploading")) } }
     .task { await load() }
@@ -95,7 +95,7 @@ struct ProfileView: View {
 
   private func hero(_ user: AuthUser?) -> some View {
     let dark = tokens.isDark
-    let heroColor = dark ? Accent.s900 : Accent.s800
+    let heroColor = tokens.heroBand
     let stats = GamificationStore.shared.stats
     let earned = BadgeShowcase.earnedBadges(GamificationStore.shared)
     let total = BadgeShowcase.totalCount(GamificationStore.shared)
@@ -145,7 +145,7 @@ struct ProfileView: View {
           if let name = user?.username, !name.isEmpty {
             Text(verbatim: "@\(name)")
               .font(.system(size: 15, weight: .medium))
-              .foregroundStyle(Accent.s200)
+              .foregroundStyle(tokens.heroMuted)
               .lineLimit(1)
           }
           if let last = earned.last {
@@ -202,7 +202,7 @@ struct ProfileView: View {
         .foregroundStyle(color)
       Text(label)
         .font(.system(size: 12))
-        .foregroundStyle(Accent.s200)
+        .foregroundStyle(tokens.heroMuted)
         .lineLimit(1)
     }
     .frame(maxWidth: .infinity)
@@ -219,8 +219,8 @@ struct ProfileView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
-  private var iconCircleBg: Color { tokens.isDark ? Accent.s400.opacity(0.16) : Accent.s50 }
-  private var iconCircleFg: Color { tokens.isDark ? Accent.s300 : Accent.s600 }
+  private var iconCircleBg: Color { tokens.pick(Accent.s400.opacity(0.16), Accent.s50, styled: tokens.accentSoft) }
+  private var iconCircleFg: Color { tokens.pick(Accent.s300, Accent.s600, styled: tokens.accent) }
 
   private func personalInfo(_ user: AuthUser?) -> some View {
     let rows: [(String, String, String)] = [
@@ -279,12 +279,12 @@ struct ProfileView: View {
 
   private var genderPicker: some View {
     let dark = tokens.isDark
-    let active = dark ? Accent.s400 : Accent.s600
-    let inactive = dark ? Forest.s600 : Forest.s400
+    let active = tokens.accent
+    let inactive = tokens.inkSubtle
     return VStack(alignment: .leading, spacing: 7) {
       Text(t("profile.gender"))
         .font(.system(size: 12.25, weight: .medium))
-        .foregroundStyle(dark ? Forest.s300 : Forest.s700)
+        .foregroundStyle(tokens.inkBody)
       HStack(spacing: 10.5) {
         ForEach([("erkek", t("profile.male")), ("kadin", t("profile.female"))], id: \.0) { value, label in
           let selected = gender == value
@@ -300,7 +300,7 @@ struct ProfileView: View {
             .padding(.vertical, 14)
             .background(
               selected ? (dark ? Color(red: 20 / 255, green: 184 / 255, blue: 166 / 255).opacity(0.14) : Color(red: 15 / 255, green: 118 / 255, blue: 110 / 255).opacity(0.07))
-                : (dark ? Forest.s900 : Forest.s100),
+                : (tokens.pick(Forest.s900, Forest.s100, styled: tokens.inkMuted)),
               in: .rect(cornerRadius: 14)
             )
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? active : .clear, lineWidth: 1.5))
@@ -332,7 +332,7 @@ struct ProfileView: View {
           }
           .frame(maxWidth: .infinity)
           .frame(height: 44)
-          .background(selected ? (dark ? Forest.s800 : Color.white) : Color.clear, in: .rect(cornerRadius: 14))
+          .background(selected ? (tokens.pick(Forest.s800, Color.white, styled: tokens.fill)) : Color.clear, in: .rect(cornerRadius: 14))
           .contentShape(.rect(cornerRadius: 14))
         }
         .buttonStyle(.plain)
@@ -385,7 +385,7 @@ struct ProfileView: View {
           Text(sub).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon(dirIcon("chevron-forward"), size: 18, color: dark ? Forest.s500 : Forest.s400)
+        Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkFaint)
       }
       .padding(.horizontal, 16)
       .padding(.vertical, 12)
@@ -510,13 +510,13 @@ struct BadgeShowcase: View {
 
       if earned.isEmpty {
         HStack(spacing: 10.5) {
-          Ionicon("lock-closed", size: 18, color: dark ? Forest.s500 : Forest.s400)
+          Ionicon("lock-closed", size: 18, color: tokens.inkFaint)
           Text(t("badges.empty")).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary)
           Spacer(minLength: 0)
         }
         .padding(10.5)
-        .background(dark ? Forest.s800 : Forest.s50, in: .rect(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(dark ? Forest.s700 : Forest.s200, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
+        .background(tokens.pick(Forest.s800, Forest.s50, styled: tokens.fill), in: .rect(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.lineStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
         .padding(.top, 14)
       } else {
         ScrollView(.horizontal) {

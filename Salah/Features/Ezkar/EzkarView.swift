@@ -44,7 +44,7 @@ struct EzkarView: View {
             scrollTarget = nil
           }
       }
-    }.background(tokens.canvas).toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
+    }.learnBackground().toolbar(.hidden, for: .navigationBar).stopsVerseAudioOnDisappear()
       .onChange(of: session) { cards = EzkarCatalog.cards(session) }
       .onChange(of: language) { verses = [:]; cards = EzkarCatalog.cards(session) }
       .task(id: "\(session.rawValue)-\(language)") { await loadVerses() }
@@ -66,7 +66,7 @@ struct EzkarView: View {
             Ionicon(item == .morning ? "sunny-outline" : "moon-outline", size: 17, color: selected ? .white : tokens.inkMuted)
             Text(t(item.labelKey)).font(.system(size: 15, weight: .semibold)).foregroundStyle(selected ? .white : tokens.textPrimary)
           }.frame(maxWidth: .infinity).padding(.vertical, 10.5)
-            .background(selected ? (tokens.isDark ? Accent.s700 : Accent.s600) : tokens.surface, in: .rect(cornerRadius: 21))
+            .background(selected ? (tokens.pick(Accent.s700, Accent.s600, styled: tokens.accentSoft)) : tokens.surface, in: .rect(cornerRadius: 21))
             .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? .clear : tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
       }
@@ -90,7 +90,7 @@ struct EzkarView: View {
       GeometryReader { geometry in
         ZStack(alignment: .leading) {
           Capsule().fill(tokens.fill)
-          Capsule().fill(Accent.s500).frame(width: geometry.size.width * (specs.isEmpty ? 0 : Double(doneCount) / Double(specs.count)))
+          Capsule().fill(tokens.accentMid).frame(width: geometry.size.width * (specs.isEmpty ? 0 : Double(doneCount) / Double(specs.count)))
         }
       }.frame(height: 5.25).environment(\.layoutDirection, .leftToRight)
     }.padding(.horizontal, 3.5)
@@ -173,7 +173,7 @@ private struct EzkarCardView: View {
         if !arabic.isEmpty {
           Text(QuranFont.text(arabic))
             .font(.custom(QuranFont.name, size: 24)).lineSpacing(12)
-            .foregroundStyle(tokens.isDark ? Forest.s100 : Forest.s900)
+            .foregroundStyle(tokens.inkHeading)
             .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.layoutDirection, .rightToLeft).padding(.bottom, 14)
         }
@@ -181,7 +181,7 @@ private struct EzkarCardView: View {
           Text(card.transliteration).font(.system(size: 14).italic()).lineSpacing(5).foregroundStyle(tokens.textSecondary).padding(.bottom, 10.5)
         }
         if !meaning.isEmpty {
-          Text(meaning).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700)
+          Text(meaning).font(.system(size: 16)).lineSpacing(6).foregroundStyle(tokens.inkBody)
         }
         if !source.isEmpty { Text(source).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).padding(.top, 14) }
       }
@@ -204,7 +204,7 @@ private struct EzkarCardView: View {
           Text(done ? t("ezkar.done") : t("ezkar.progress", ["done": count, "total": target])).font(.system(size: 15, weight: .semibold)).monospacedDigit()
             .foregroundStyle(.white)
         }.padding(.horizontal, 17.5).frame(height: 38.5)
-          .background(done ? tokens.accent : (tokens.isDark ? Accent.s700 : Accent.s600), in: .capsule)
+          .background(done ? tokens.accent : (tokens.pick(Accent.s700, Accent.s600, styled: tokens.accentSoft)), in: .capsule)
       }.buttonStyle(PressableStyle()).disabled(done)
       if target > 1 {
         Text(t("ezkar.times", ["count": target])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

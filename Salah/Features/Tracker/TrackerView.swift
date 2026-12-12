@@ -70,7 +70,7 @@ struct TrackerView: View {
       }
       }
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .fullScreenCover(isPresented: $yearSummary) { YearSummaryView().environment(\.tokens, tokens) }
     .task { await load() }
     // Sekmeye girişliyken ilk girişte bir kez (istatistikler gelsin diye kısa bekler).
@@ -143,7 +143,7 @@ struct TrackerView: View {
       }
     }
     .padding(17.5)
-    .background(tokens.isDark ? Accent.s900 : Accent.s800, in: .rect(cornerRadius: 21))
+    .background(tokens.heroBand, in: .rect(cornerRadius: 21))
   }
 
   private func open(_ type: ActivityType) {
@@ -189,14 +189,14 @@ struct ActivityRow: View {
       HStack(spacing: 10.5) {
         Ionicon(type.icon, size: 19, color: has ? tokens.accent : tokens.inkMuted)
           .frame(width: 35, height: 35)
-          .background(has ? (tokens.isDark ? Accent.s900 : Accent.s50) : tokens.fill, in: .circle)
+          .background(has ? (tokens.accentSoft) : tokens.fill, in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(type.label)
             .font(.system(size: 14, weight: .medium))
             .foregroundStyle(tokens.textPrimary)
           Text(summary)
             .font(.system(size: 13, weight: has ? .medium : .regular))
-            .foregroundStyle(has ? (tokens.isDark ? Accent.s400 : Accent.s700) : tokens.textSecondary)
+            .foregroundStyle(has ? (tokens.accentText) : tokens.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         Ionicon("add-circle-outline", size: 24, color: tokens.accent)
@@ -230,7 +230,7 @@ struct LogRow: View {
           Text(notes)
             .font(.system(size: 13))
             .lineSpacing(2)
-            .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+            .foregroundStyle(tokens.inkSecondary)
             .lineLimit(3)
             .padding(.top, 3.5)
         }
@@ -261,17 +261,19 @@ struct ProfileButton: View {
   @Environment(\.tokens) private var tokens
   /// Varsayılan: oturum varsa Ana Sayfa yığınında profil, yoksa giriş (RN StandardHeader `showProfile`).
   var action: (() -> Void)?
+  var learn = false
 
   var body: some View {
+    let look = tokens.learn
     Button(action: {
       Haptics.impact(.light)
       if let action { action() } else { Self.openProfile() }
     }) {
-      UserAvatar(iconColor: tokens.inkMuted)
+      UserAvatar(iconColor: learn ? look.muted : tokens.inkMuted)
         .frame(width: 35, height: 35)
-        .background(tokens.surface, in: .circle)
+        .background(learn ? look.quranCard : tokens.surface, in: .circle)
         .clipShape(.circle)
-        .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+        .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
     .accessibilityLabel(t("common.profile"))

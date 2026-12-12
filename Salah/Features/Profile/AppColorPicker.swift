@@ -134,7 +134,7 @@ private struct CustomColorSheet: View {
         .padding(16).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
   }
 
   /// Seçilen rengin kahraman kartı, düğmesi ve ölçeği.

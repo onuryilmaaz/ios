@@ -358,7 +358,7 @@ struct ModuleClosedView: View {
       Spacer()
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(tokens.canvas)
+    .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
   }
 }
@@ -405,7 +405,7 @@ struct MaintenanceView: View {
       Spacer()
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(tokens.canvas)
+    .learnBackground()
     .contentShape(.rect)
     .accessibilityAddTraits(.isModal)
   }
@@ -430,7 +430,7 @@ struct AnnouncementBanners: View {
       HStack(alignment: .top, spacing: 10.5) {
         Ionicon(warning ? "alert-circle-outline" : "megaphone-outline", size: 20, color: warning ? Gold.s600 : tokens.accent)
           .frame(width: 35, height: 35)
-          .background(warning ? Gold.s100.opacity(tokens.isDark ? 0.15 : 1) : (tokens.isDark ? Accent.s900 : Accent.s50), in: .circle)
+          .background(warning ? Gold.s100.opacity(tokens.isDark ? 0.15 : 1) : (tokens.accentSoft), in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(AppControlLogic.text(item.title, language: language)).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           Text(AppControlLogic.text(item.body, language: language)).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

@@ -42,7 +42,7 @@ struct SurahBrowserView: View {
           HStack(spacing: 7) {
             roundButton("bookmark-outline", label: t("quranBookmarks.title")) { nav.path.append(.bookmarks) }.tourAnchor("quran.marks")
             roundButton("document-text-outline", label: t("quranNotes.title")) { nav.path.append(.notes) }
-            ProfileButton()
+            ProfileButton(learn: true)
           }
         }
         QuranSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: true)
@@ -70,7 +70,7 @@ struct SurahBrowserView: View {
       }
       .task { await load(); openDebug() }
       .sheet(isPresented: $picking) {
-        SurahPickerSheet(title: t("quranHome.addTitle")) { id in
+        SurahPickerSheet(title: t("quranHome.addTitle"), learn: true) { id in
           if !store.favoriteSurahs.contains(id) && store.favoriteSurahs.count < QuranReadingStore.favoriteLimit {
             store.setFavorites(store.favoriteSurahs + [id])
           }
@@ -96,7 +96,7 @@ struct SurahBrowserView: View {
   private func roundButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
     Button { Haptics.impact(.light); action() } label: {
       Ionicon(icon, size: 18, color: look.muted).frame(width: 35, height: 35)
-        .background(look.card, in: .circle).overlay(Circle().stroke(look.line, lineWidth: 1))
+        .background(look.quranCard, in: .circle).overlay(Circle().stroke(look.quranLine, lineWidth: 1))
     }.buttonStyle(PressableStyle()).accessibilityLabel(label)
   }
 
@@ -107,7 +107,7 @@ struct SurahBrowserView: View {
     continueCards
     boxes
     if AppControlStore.shared.isOn("hifz") {
-      HifzEntryCard { nav.path.append(.hifz) }.tourAnchor("quran.hifz")
+      HifzEntryCard(onOpen: { nav.path.append(.hifz) }, learn: true).tourAnchor("quran.hifz")
     }
     favorites
   }
@@ -138,7 +138,7 @@ struct SurahBrowserView: View {
     let started = store.mushafMark != nil || store.mushafPage != nil
     let start = index.pageStart(page)
     let name = surah(start.surah).map { surahName($0) } ?? ""
-    let background = look.hero
+    let background = look.quranHero
     return Button { Haptics.impact(.light); nav.openMushaf(page) } label: {
       VStack(alignment: .leading, spacing: 0) {
         Text(t("mushaf.title")).font(.system(size: 12, weight: .semibold)).foregroundStyle(look.goldLight)
@@ -147,7 +147,7 @@ struct SurahBrowserView: View {
         Text(t("quranHome.mushafLine", ["surah": name, "juz": index.juz(ofPage: page), "page": page]))
           .font(.system(size: 12)).foregroundStyle(look.heroInk.opacity(0.78)).lineLimit(2).multilineTextAlignment(.leading).padding(.top, 8)
         Spacer(minLength: 10)
-        capsuleLabel(t(started ? "quranHome.continue" : "quranHome.start"), fill: look.goldLight, text: look.hero)
+        capsuleLabel(t(started ? "quranHome.continue" : "quranHome.start"), fill: look.goldLight, text: look.quranHero)
       }
       .padding(14).frame(maxWidth: .infinity, minHeight: 196, alignment: .topLeading)
       .background(background, in: .rect(cornerRadius: 24))
@@ -161,7 +161,7 @@ struct SurahBrowserView: View {
     let info = surah(id)
     let name = info.map { surahName($0) } ?? last?.surahName ?? ""
     let count = max(1, info?.verse_count ?? QuranIndex.verseCounts[id - 1])
-    let background = look.accentSoft
+    let background = look.quranCard
     return Button { Haptics.impact(.light); open(id, verse: verse) } label: {
       VStack(alignment: .leading, spacing: 0) {
         Text(t("quranHome.mealRead")).font(.system(size: 12, weight: .semibold)).foregroundStyle(look.gold)
@@ -173,7 +173,7 @@ struct SurahBrowserView: View {
         capsuleLabel(t(last == nil ? "quranHome.start" : "quranHome.continue"), fill: look.accent, text: look.onAccent)
       }
       .padding(14).frame(maxWidth: .infinity, minHeight: 196, alignment: .topLeading)
-      .background(background, in: .rect(cornerRadius: 24))
+      .background(background, in: .rect(cornerRadius: 24)).overlay(RoundedRectangle(cornerRadius: 24).stroke(look.quranLine, lineWidth: 1))
     }.buttonStyle(PressableStyle()).tourAnchor("quran.continue")
   }
 
@@ -210,8 +210,8 @@ struct SurahBrowserView: View {
         Ionicon(icon, size: 24, color: look.accent)
         Text(title).font(.system(size: 12, weight: .medium)).foregroundStyle(look.ink).lineLimit(1).minimumScaleFactor(0.7)
       }.frame(maxWidth: .infinity, minHeight: 82).padding(.horizontal, 4)
-        .background(look.card, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+        .background(look.quranCard, in: .rect(cornerRadius: 21))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
     }.buttonStyle(PressableStyle())
   }
 
@@ -225,7 +225,7 @@ struct SurahBrowserView: View {
         Spacer()
         Button { Haptics.impact(.light); editing.toggle() } label: {
           Ionicon(editing ? "checkmark" : "options-outline", size: 18, color: editing ? look.accent : look.muted).frame(width: 35, height: 35)
-            .background(editing ? look.accentSoft : look.card, in: .circle).overlay(Circle().stroke(editing ? look.accent : look.line, lineWidth: 1))
+            .background(editing ? look.accentSoft : look.quranCard, in: .circle).overlay(Circle().stroke(editing ? look.accent : look.quranLine, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranHome.editFavorites"))
       }
       LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible())], spacing: 10.5) {
@@ -247,7 +247,7 @@ struct SurahBrowserView: View {
           }.frame(maxWidth: .infinity, alignment: .leading)
           Text(info?.name_arabic ?? "").font(.system(size: 16)).foregroundStyle(look.accent).lineLimit(1)
         }.padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 62)
-          .background(look.card, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+          .background(look.quranCard, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
       }.buttonStyle(PressableStyle()).disabled(editing)
       if editing {
         Button {
@@ -266,7 +266,7 @@ struct SurahBrowserView: View {
         Ionicon("add", size: 18, color: look.muted)
         Text(t("quranHome.add")).font(.system(size: 14, weight: .medium)).foregroundStyle(look.muted)
       }.frame(maxWidth: .infinity, minHeight: 62)
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
         .contentShape(.rect)
     }.buttonStyle(PressableStyle()).disabled(editing).opacity(editing ? 0.4 : 1)
   }
@@ -287,13 +287,13 @@ struct SurahBrowserView: View {
             Ionicon(dirIcon("chevron-forward"), size: 16, color: look.muted)
           }.padding(.horizontal, 14).padding(.vertical, 13).contentShape(.rect)
         }.buttonStyle(PressableStyle(pressedOpacity: 0.6))
-        if !filtered.isEmpty { Rectangle().fill(look.line).frame(height: 1) }
+        if !filtered.isEmpty { Rectangle().fill(look.quranLine).frame(height: 1) }
       }
       ForEach(Array(filtered.enumerated()), id: \.element.id) { i, s in
-        if i > 0 { Rectangle().fill(look.line).frame(height: 1).padding(.leading, 58) }
+        if i > 0 { Rectangle().fill(look.quranLine).frame(height: 1).padding(.leading, 58) }
         QuranSurahRow(surah: s, index: index, action: { open(s.id) }, learn: true)
       }
-    }.background(look.card, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+    }.background(look.quranCard, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
       .opacity(filtered.isEmpty && ref == nil ? 0 : 1)
     if filtered.isEmpty && ref == nil {
       QuranEmptyView(icon: "search-outline", title: t("quran.notFound"), message: t("quran.notFoundHint"), learn: true)
@@ -341,8 +341,8 @@ struct QuranSearchField: View {
         Button { Haptics.impact(.light); text = "" } label: { Ionicon("close-circle", size: 17, color: learn ? look.muted : tokens.inkSubtle) }
           .buttonStyle(PressableStyle()).accessibilityLabel(clearLabel)
       }
-    }.padding(.horizontal, 12.25).frame(height: 38.5).background(learn ? look.card : tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(learn ? look.line : tokens.line, lineWidth: 1))
+    }.padding(.horizontal, 12.25).frame(height: 38.5).background(learn ? look.quranCard : tokens.surface, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
   }
 }
 

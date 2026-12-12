@@ -18,8 +18,8 @@ struct WelcomeView: View {
       CrescentMoon(size: 64)
 
       (Text(t("auth.welcome.line1") + "\n" + t("auth.welcome.line2") + "\n")
-        .foregroundStyle(dark ? .white : Forest.s900)
-        + Text(t("auth.welcome.accent")).foregroundStyle(dark ? Accent.s400 : Accent.s700))
+        .foregroundStyle(tokens.inkStrong)
+        + Text(t("auth.welcome.accent")).foregroundStyle(tokens.accentText))
         .font(.system(size: 40, weight: .semibold))
         .tracking(-0.5)
         .lineSpacing(4)
@@ -28,7 +28,7 @@ struct WelcomeView: View {
       Text(t("auth.welcome.subtitle"))
         .font(.system(size: 17))
         .lineSpacing(6)
-        .foregroundStyle(dark ? Forest.s400 : Forest.s500)
+        .foregroundStyle(tokens.textSecondary)
         .frame(maxWidth: 300, alignment: .leading)
         .padding(.top, 17.5)
 
@@ -41,21 +41,21 @@ struct WelcomeView: View {
       VStack(spacing: 10.5) {
         socialButton(.apple) {
           HStack(spacing: 10.5) {
-            Ionicon("logo-apple", size: 20, color: dark ? Forest.s950 : .white)
-            Text(t("auth.welcome.apple")).font(.system(size: 17, weight: .bold)).foregroundStyle(dark ? Forest.s950 : .white)
+            Ionicon("logo-apple", size: 20, color: tokens.onAccent)
+            Text(t("auth.welcome.apple")).font(.system(size: 17, weight: .bold)).foregroundStyle(tokens.onAccent)
           }
           .frame(maxWidth: .infinity, minHeight: 49)
-          .background(dark ? .white : Accent.s900, in: .rect(cornerRadius: 14))
+          .background(tokens.pick(.white, Accent.s900, styled: tokens.hero), in: .rect(cornerRadius: 14))
         }
 
         socialButton(.google) {
           HStack(spacing: 10.5) {
             GoogleIcon(size: 19)
-            Text(t("auth.welcome.google")).font(.system(size: 17, weight: .bold)).foregroundStyle(dark ? .white : Forest.s900)
+            Text(t("auth.welcome.google")).font(.system(size: 17, weight: .bold)).foregroundStyle(tokens.inkStrong)
           }
           .frame(maxWidth: .infinity, minHeight: 49)
           .background(dark ? Color.white.opacity(0.06) : .white, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(dark ? Color.white.opacity(0.1) : Forest.s200, lineWidth: 1))
+          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.line), lineWidth: 1))
         }
 
         Button {
@@ -63,12 +63,12 @@ struct WelcomeView: View {
           AuthFlow.shared.path.append(.login)
         } label: {
           HStack(spacing: 10.5) {
-            Ionicon("mail-outline", size: 20, color: dark ? Forest.s400 : Forest.s600)
-            Text(t("auth.welcome.email")).font(.system(size: 17, weight: .bold)).foregroundStyle(dark ? Forest.s300 : Forest.s600)
+            Ionicon("mail-outline", size: 20, color: tokens.inkMuted)
+            Text(t("auth.welcome.email")).font(.system(size: 17, weight: .bold)).foregroundStyle(tokens.inkSecondary)
           }
           .frame(maxWidth: .infinity, minHeight: 49)
           .background(dark ? Color.clear : Color.white.opacity(0.6), in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(dark ? Color.white.opacity(0.1) : Forest.s200, lineWidth: 1))
+          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.line), lineWidth: 1))
         }
         .buttonStyle(PressableStyle(pressedOpacity: 0.85))
         .disabled(social.loading != nil)
@@ -85,7 +85,7 @@ struct WelcomeView: View {
     }
     .scrollBounceBehavior(.basedOnSize)
     }
-    .background(dark ? Forest.s950 : Forest.s50)
+    .background(tokens.canvas)
     .toolbar(.hidden, for: .navigationBar)
     .statusBar(.auto)
   }
@@ -98,7 +98,7 @@ struct WelcomeView: View {
       label()
         .overlay {
           if social.loading == provider {
-            ProgressView().tint(provider == .apple ? (tokens.isDark ? Forest.s950 : .white) : Accent.s600)
+            ProgressView().tint(provider == .apple ? (tokens.onAccent) : tokens.accentSolid)
           }
         }
     }
@@ -107,8 +107,8 @@ struct WelcomeView: View {
   }
 
   private var terms: some View {
-    let muted = tokens.isDark ? Forest.s500 : Forest.s400
-    let link = tokens.isDark ? Forest.s400 : Forest.s500
+    let muted = tokens.inkFaint
+    let link = tokens.textSecondary
     var text = AttributedString(t("auth.welcome.termsPrefix") + " ")
     var termsLink = AttributedString(t("auth.welcome.terms"))
     termsLink.link = Self.termsURL

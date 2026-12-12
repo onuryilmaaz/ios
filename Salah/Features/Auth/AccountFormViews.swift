@@ -33,7 +33,7 @@ struct RegisterView: View {
         HStack(spacing: 0) {
           Text(t("auth.register.haveAccount"))
             .font(.system(size: 14))
-            .foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600)
+            .foregroundStyle(tokens.inkSecondary)
           LinkText(title: t("auth.signIn"), size: 14) {
             AuthFlow.shared.path.removeLast()
             AuthFlow.shared.path.append(.login)
@@ -84,13 +84,13 @@ private struct SocialButtons: View {
       } label: {
         HStack(spacing: 10.5) {
           GoogleIcon(size: 18)
-          Text(t("auth.welcome.google")).font(.system(size: 14, weight: .semibold)).foregroundStyle(dark ? .white : Forest.s800)
+          Text(t("auth.welcome.google")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.pick(.white, Forest.s800, styled: tokens.inkMuted))
         }
         .opacity(model.loading == .google ? 0 : 1)
-        .overlay { if model.loading == .google { ProgressView().tint(Accent.s600) } }
+        .overlay { if model.loading == .google { ProgressView().tint(tokens.accentSolid) } }
         .frame(maxWidth: .infinity, minHeight: 42)
-        .background(dark ? Forest.s900.opacity(0.5) : .white, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(dark ? Color.white.opacity(0.1) : Forest.s200, lineWidth: 1))
+        .background(tokens.pick(Forest.s900.opacity(0.5), .white, styled: tokens.fill), in: .rect(cornerRadius: 21))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.line), lineWidth: 1))
       }
       .buttonStyle(PressableStyle(pressedOpacity: 0.8))
 
@@ -264,7 +264,7 @@ struct ResetPasswordView: View {
             error = nil
           } label: {
             HStack(spacing: 3.5) {
-              Ionicon(dirIcon("arrow-back"), size: 16, color: tokens.isDark ? Forest.s400 : Forest.s500)
+              Ionicon(dirIcon("arrow-back"), size: 16, color: tokens.textSecondary)
               Text(t("auth.reset.changeCode"))
                 .font(.system(size: 12.25, weight: .medium))
                 .foregroundStyle(tokens.textSecondary)

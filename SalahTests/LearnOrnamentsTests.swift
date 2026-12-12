@@ -38,8 +38,8 @@ struct LearnOrnamentsTests {
     #expect(abs(ltr.long.lowerBound - (100 - rtl.long.upperBound)) < 0.001)
   }
 
-  @Test func lookStoreDefaultsToTezhipAndColorsDiffer() {
-    #expect(LearnLookStyle.allCases == [.tezhip, .cini])
-    #expect(LearnLook(style: .tezhip, isDark: false).canvas != LearnLook(style: .cini, isDark: false).canvas)
+  @Test func lookIsTezhipOnly() {
+    #expect(LearnLookStyle.allCases == [.tezhip])
+    #expect(LearnLook(isDark: false).canvas != LearnLook(isDark: true).canvas)
   }
 }
