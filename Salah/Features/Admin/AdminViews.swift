@@ -14,6 +14,30 @@ struct AdminUser: Decodable, Identifiable, Equatable {
   var isPremium: Bool?
   var premiumUntil: String?
   var avatarUrl: String?
+  var organizations: [AdminUserOrg]?
+  var createdAt: String?
+}
+
+struct AdminUserOrg: Decodable, Identifiable, Equatable {
+  let id: String
+  let name: String
+  var logoUrl: String?
+  var role: String?
+  var status: String?
+  var joinedAt: String?
+
+  var pending: Bool { status == "pending" }
+  var roleLabel: String {
+    switch role {
+    case "owner": return "Sahip"
+    case "admin": return "Yönetici"
+    case "teacher": return "Hoca"
+    default: return "Üye"
+    }
+  }
+  var summary: OrgModels.Summary {
+    OrgModels.Summary(id: id, slug: id, name: name, logoUrl: logoUrl, color: "forest", joinMode: "open")
+  }
 }
 
 struct AdminRole: Decodable, Identifiable, Equatable {
@@ -66,8 +90,9 @@ enum AdminAPI {
     s.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? s
   }
 
-  static func users(page: Int, search: String) async throws -> UserList {
+  static func users(page: Int, search: String, org: String? = nil) async throws -> UserList {
     var path = "/admin/users?page=\(page)&limit=20"
+    if let org, !org.isEmpty { path += "&org=\(encode(org))" }
     if !search.isEmpty { path += "&search=\(encode(String(search.prefix(100))))" }
     return try JSONDecoder().decode(UserList.self, from: await send("GET", path))
   }
@@ -108,6 +133,135 @@ struct AdminScreen<Content: View>: View {
 
 private let red = Color(hex: 0xdc2626)
 
+// MARK: - Ortak parçalar
+
+private let cardRadius: CGFloat = 22
+private let innerRadius: CGFloat = 14
+
+private extension View {
+  func adminCard() -> some View { modifier(AdminCardStyle()) }
+}
+
+private struct AdminCardStyle: ViewModifier {
+  @Environment(\.tokens) private var tokens
+  func body(content: Content) -> some View {
+    content
+      .background(tokens.surface, in: .rect(cornerRadius: cardRadius))
+      .overlay(RoundedRectangle(cornerRadius: cardRadius).stroke(tokens.line, lineWidth: 1))
+  }
+}
+
+/// Kart dışı bölüm başlığı, isteğe bağlı sayı kapsülü.
+private struct SectionTitle: View {
+  @Environment(\.tokens) private var tokens
+  let text: String
+  var count: Int?
+
+  var body: some View {
+    HStack(spacing: 7) {
+      Text(text.uppercased(with: Locale(identifier: "tr_TR")))
+        .font(.system(size: 13, weight: .semibold)).tracking(0.3).foregroundStyle(tokens.textSecondary)
+      if let count {
+        Text("\(count)").font(.system(size: 11, weight: .semibold)).tabularNumbers()
+          .foregroundStyle(tokens.textSecondary)
+          .padding(.horizontal, 7).padding(.vertical, 2)
+          .background(tokens.fill, in: .capsule)
+      }
+    }
+    .padding(.horizontal, 4)
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+}
+
+/// Simge kabı: accent %12 zemin, accent simge.
+private struct IconCircle: View {
+  @Environment(\.tokens) private var tokens
+  let name: String
+  var size: CGFloat = 40
+
+  var body: some View {
+    Ionicon(name, size: size * 0.5, color: tokens.accent)
+      .frame(width: size, height: size)
+      .background(tokens.accent.opacity(0.12), in: .circle)
+  }
+}
+
+private struct AdminChip: View {
+  enum Style { case outline, accent, gold, danger }
+  @Environment(\.tokens) private var tokens
+  let text: String
+  var style = Style.outline
+
+  var body: some View {
+    let dark = tokens.isDark
+    let goldText = dark ? Gold.s300 : Gold.s700
+    let (fg, bg, stroke): (Color, Color, Color) =
+      switch style {
+      case .outline: (tokens.textSecondary, .clear, tokens.line)
+      case .accent: (tokens.accent, tokens.accent.opacity(0.12), .clear)
+      case .gold: (goldText, Gold.s500.opacity(0.14), .clear)
+      case .danger: (tokens.danger, tokens.danger.opacity(0.12), .clear)
+      }
+    Text(text)
+      .font(.system(size: 12, weight: .medium)).lineLimit(1)
+      .foregroundStyle(fg)
+      .padding(.horizontal, 9).padding(.vertical, 4)
+      .background(bg, in: .capsule)
+      .overlay(Capsule().stroke(stroke, lineWidth: stroke == .clear ? 0 : 1))
+  }
+}
+
+private func initials(_ user: AdminUser) -> String {
+  let f = user.firstName?.trimmingCharacters(in: .whitespaces).first
+  let l = user.lastName?.trimmingCharacters(in: .whitespaces).first
+  if f != nil || l != nil { return "\(f.map(String.init) ?? "")\(l.map(String.init) ?? "")".uppercased(with: Locale(identifier: "tr_TR")) }
+  return user.email.first.map { String($0).uppercased() } ?? "?"
+}
+
+private func fullName(_ user: AdminUser) -> String {
+  let name = [user.firstName, user.lastName].compactMap { $0 }.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+  return name.isEmpty ? "İsimsiz Kullanıcı" : name
+}
+
+/// Profil fotoğrafı ya da baş harfler; premiumda gold halka.
+private struct AdminAvatar: View {
+  @Environment(\.tokens) private var tokens
+  let user: AdminUser
+  let size: CGFloat
+  var onHero = false
+
+  var body: some View {
+    let premium = user.isPremium == true
+    ZStack {
+      if let url = user.avatarUrl, let u = URL(string: url) {
+        RemoteImage(url: u) { Color.clear }
+          .frame(width: size, height: size)
+          .clipShape(.circle)
+      } else {
+        Text(initials(user))
+          .font(.system(size: size * 0.34, weight: .semibold)).foregroundStyle(onHero ? .white : tokens.accent)
+          .frame(width: size, height: size)
+          .background(onHero ? Color.white.opacity(0.14) : tokens.accent.opacity(0.12), in: .circle)
+      }
+    }
+    .padding(premium ? 3 : 0)
+    .overlay { if premium { Circle().stroke(onHero ? Gold.s300 : Gold.s500, lineWidth: 2) } }
+    .overlay(alignment: .bottomTrailing) {
+      if premium {
+        Ionicon("star", size: size * 0.2, color: Gold.s700)
+          .frame(width: max(14, size * 0.3), height: max(14, size * 0.3))
+          .background(Gold.s300, in: .circle)
+          .overlay(Circle().stroke(onHero ? (tokens.isDark ? Accent.s900 : Accent.s800) : tokens.surface, lineWidth: 1.5))
+      }
+    }
+  }
+}
+
+private func dateText(_ s: String?, style: Date.FormatStyle = .dateTime.day().month(.wide).year()) -> String? {
+  guard let s, let d = ISO8601DateFormatter.lenient(s) else { return nil }
+  return d.formatted(style.locale(Locale(identifier: "tr_TR")))
+}
+
 // MARK: - Panel
 
 struct AdminDashboardView: View {
@@ -130,18 +284,20 @@ struct AdminDashboardView: View {
         Spacer()
       } else {
         ScrollView {
-          VStack(spacing: 14) {
-            if let users = stats?["users"] { summary(users) }
-            if let orgs = stats?["organizations"], let card = orgCard(orgs) { card }
-            Card {
-              Text("Yönetim").font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
-              VStack(spacing: 7) {
-                menu("people-outline", "Kullanıcılar", "Kullanıcıları görüntüle ve yönet", Color(hex: 0x3b82f6), .adminUsers)
-                menu("key-outline", "Roller", "Sistem rollerini yönet", Color(hex: 0xf59e0b), .adminRoles)
-                menu("flag-outline", "Grup şikâyetleri", "Şikâyet edilen grup hatimlerini incele", tokens.accent, .adminGroupReports)
-                menu("notifications-outline", "Bildirim planı", "Bu cihazda kurulu bildirimler ve ezan ayarları", tokens.gold, .adminNotifications)
-              }
+          VStack(spacing: 10) {
+            if let users = stats?["users"] { hero(users).padding(.bottom, 4) }
+            if let orgs = stats?["organizations"], let section = orgSection(orgs) { section }
+            SectionTitle(text: "Yönetim").padding(.top, 4)
+            VStack(spacing: 0) {
+              menu("people-outline", "Kullanıcılar", "Kullanıcıları görüntüle ve yönet", .adminUsers)
+              menuDivider
+              menu("key-outline", "Roller", "Sistem rollerini yönet", .adminRoles)
+              menuDivider
+              menu("flag-outline", "Grup şikâyetleri", "Şikâyet edilen grup hatimlerini incele", .adminGroupReports)
+              menuDivider
+              menu("notifications-outline", "Bildirim planı", "Bu cihazda kurulu bildirimler ve ezan ayarları", .adminNotifications)
             }
+            .adminCard()
           }
           .padding(14)
           .padding(.bottom, 84)
@@ -153,87 +309,156 @@ struct AdminDashboardView: View {
     .task { await load() }
   }
 
-  private func summary(_ users: JSONValue) -> some View {
-    let dark = tokens.isDark
-    let green = Color(hex: 0x16a34a)
-    let purple = Color(hex: 0x9333ea)
-    return Card {
-      Text("Özet İstatistikler").font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
-      LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible())], spacing: 10.5) {
-        tile("people", "Toplam Kullanıcı", users["total"]?.intValue ?? 0, icon: tokens.accent, value: tokens.textPrimary, bg: dark ? Forest.s900 : Forest.s50)
-        tile("person", "Aktif", users["active"]?.intValue ?? 0, icon: green, value: dark ? Color(hex: 0x22c55e) : Color(hex: 0x15803d), bg: dark ? Color(hex: 0x22c55e).opacity(0.1) : Color(hex: 0xf0fdf4))
-        tile("person-outline", "Pasif", users["inactive"]?.intValue ?? 0, icon: Forest.s500, value: dark ? Forest.s400 : Forest.s600, bg: dark ? Color(hex: 0x374151) : Forest.s100)
-        if let sessions = stats?["sessions"] {
-          tile("time", "Aktif Oturum", sessions["active"]?.intValue ?? 0, icon: purple, value: dark ? Color(hex: 0xc084fc) : Color(hex: 0x7e22ce), bg: dark ? Color(hex: 0xa855f7).opacity(0.1) : Color(hex: 0xfaf5ff))
+  private var menuDivider: some View {
+    Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 68)
+  }
+
+  private func hero(_ users: JSONValue) -> some View {
+    let bg = tokens.isDark ? Accent.s900 : Accent.s800
+    let total = users["total"]?.intValue ?? 0
+    let active = users["active"]?.intValue ?? 0
+    let inactive = users["inactive"]?.intValue ?? 0
+    let last24h = users["last24h"]?.intValue ?? 0
+    let sessions = stats?["sessions"]?["active"]?.intValue ?? 0
+    let barGreen = tokens.isDark ? Accent.s400 : Accent.s300
+    let fraction = (active + inactive) > 0 ? Double(active) / Double(active + inactive) : 0
+    return VStack(alignment: .leading, spacing: 16) {
+      VStack(alignment: .leading, spacing: 4) {
+        Text("Toplam kullanıcı").font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+        HStack(alignment: .lastTextBaseline, spacing: 10) {
+          Text("\(total)").font(.system(size: 36, weight: .bold)).foregroundStyle(.white).tabularNumbers()
+          if last24h > 0 {
+            Text("+\(last24h) son 24 saat").font(.system(size: 12, weight: .semibold)).foregroundStyle(Gold.s300).tabularNumbers()
+              .padding(.horizontal, 9).padding(.vertical, 4)
+              .background(.white.opacity(0.12), in: .capsule)
+          }
+        }
+      }
+      VStack(alignment: .leading, spacing: 10) {
+        GeometryReader { geo in
+          ZStack(alignment: .leading) {
+            Capsule().fill(.white.opacity(0.18))
+            Capsule().fill(barGreen).frame(width: geo.size.width * fraction)
+          }
+        }
+        .frame(height: 8)
+        HStack(spacing: 14) {
+          legend("\(active)", "aktif", dot: barGreen)
+          legend("\(inactive)", "pasif", dot: .white.opacity(0.18))
+          Spacer()
+          legend("\(sessions)", "oturum", dot: nil)
         }
       }
     }
+    .padding(18)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(bg, in: .rect(cornerRadius: cardRadius))
   }
 
-  /// Derneklere göre kullanıcı dağılımı; alan yoksa ya da bozuksa kart çizilmez.
-  private func orgCard(_ orgs: JSONValue) -> AnyView? {
+  private func legend(_ n: String, _ label: String, dot: Color?) -> some View {
+    HStack(spacing: 5) {
+      if let dot { Circle().fill(dot).frame(width: 7, height: 7) }
+      (Text(n).fontWeight(.semibold).foregroundStyle(.white) + Text(" \(label)").foregroundStyle(.white.opacity(0.75)))
+        .font(.system(size: 12)).tabularNumbers()
+    }
+  }
+
+  /// Dernekler bölümü; alan yoksa ya da bozuksa çizilmez.
+  private func orgSection(_ orgs: JSONValue) -> AnyView? {
     guard let total = orgs["total"]?.intValue, let inOrgs = orgs["usersInOrgs"]?.intValue else { return nil }
-    var rows: [(id: String, name: String, logo: String?, members: Int)] = []
+    var rows: [(id: String, name: String, logo: String?, members: Int, pending: Int)] = []
     if case .array(let items)? = orgs["items"] {
       for item in items {
         guard let id = item["id"]?.stringValue, let name = item["name"]?.stringValue else { continue }
-        rows.append((id, name, item["logoUrl"]?.stringValue, item["members"]?.intValue ?? 0))
+        rows.append((id, name, item["logoUrl"]?.stringValue, item["members"]?.intValue ?? 0, item["pending"]?.intValue ?? 0))
       }
     }
-    let dark = tokens.isDark
-    return AnyView(Card {
-      Text("Derneklere göre").font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
-      HStack(spacing: 10.5) {
-        tile("people", "Dernek", total, icon: tokens.accent, value: tokens.textPrimary, bg: dark ? Forest.s900 : Forest.s50)
-        tile("person", "Derneklerdeki kullanıcı", inOrgs, icon: tokens.accent, value: tokens.textPrimary, bg: dark ? Forest.s900 : Forest.s50)
-      }
-      VStack(spacing: 0) {
-        ForEach(rows, id: \.id) { row in
-          HStack(spacing: 10.5) {
-            OrgLogo(org: OrgModels.Summary(id: row.id, slug: row.id, name: row.name, logoUrl: row.logo, color: "forest", joinMode: "open"), size: 32)
-            Text(row.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-              .frame(maxWidth: .infinity, alignment: .leading)
-            Text("\(row.members)").font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textSecondary).tabularNumbers()
-          }
-          .padding(.vertical, 7)
+    let without = max(0, (stats?["users"]?["total"]?.intValue ?? 0) - inOrgs)
+    let maxMembers = max(1, rows.map(\.members).max() ?? 1)
+    return AnyView(
+      VStack(spacing: 10) {
+        HStack {
+          SectionTitle(text: "Dernekler", count: total)
+          Text("\(inOrgs) kullanıcı dernekte").font(.system(size: 12)).foregroundStyle(tokens.textSecondary).tabularNumbers()
         }
-      }
-      .padding(.top, rows.isEmpty ? 0 : 10.5)
-    })
+        .padding(.top, 4)
+        VStack(spacing: 0) {
+          ForEach(rows, id: \.id) { row in
+            orgRow(title: row.name, members: row.members, pending: row.pending, fraction: Double(row.members) / Double(maxMembers),
+              route: .adminUsersFiltered(org: row.id, title: row.name)) {
+              OrgLogo(org: OrgModels.Summary(id: row.id, slug: row.id, name: row.name, logoUrl: row.logo, color: "forest", joinMode: "open"), size: 40)
+            }
+            Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 68)
+          }
+          orgRow(title: "Derneği olmayanlar", members: without, pending: 0, fraction: nil,
+            route: .adminUsersFiltered(org: "none", title: "Derneği olmayanlar"), unit: "kullanıcı") {
+            IconCircle(name: "person-outline", size: 40)
+          }
+        }
+        .adminCard()
+      })
   }
 
-  private func tile(_ icon: String, _ label: String, _ n: Int, icon iconColor: Color, value: Color, bg: Color) -> some View {
-    VStack(alignment: .leading, spacing: 3.5) {
-      HStack(spacing: 7) {
-        Ionicon(icon, size: 16, color: iconColor)
-        Text(label).font(.system(size: 10.5, weight: .bold)).foregroundStyle(tokens.textSecondary)
-      }
-      Text("\(n)").font(.system(size: 17.5, weight: .semibold)).foregroundStyle(value).tabularNumbers()
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(10.5)
-    .background(bg, in: .rect(cornerRadius: 10.5))
-  }
-
-  private func menu(_ icon: String, _ title: String, _ subtitle: String, _ color: Color, _ route: HomeRoute) -> some View {
+  private func orgRow<Leading: View>(
+    title: String, members: Int, pending: Int, fraction: Double?, route: HomeRoute, unit: String = "üye",
+    @ViewBuilder leading: () -> Leading
+  ) -> some View {
     Button {
       Haptics.impact(.light)
       HomeNavigation.shared.path.append(route)
     } label: {
-      HStack(spacing: 10.5) {
-        Ionicon(icon, size: 20, color: color)
-          .frame(width: 35, height: 35)
-          .background(color.opacity(tokens.isDark ? 0.1 : 0.08), in: .circle)
-        VStack(alignment: .leading, spacing: 1.75) {
-          Text(title).font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary)
-          Text(subtitle).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary)
+      HStack(spacing: 12) {
+        leading()
+        VStack(alignment: .leading, spacing: 6) {
+          HStack(spacing: 6) {
+            Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
+            if pending > 0 {
+              Circle().fill(Gold.s500).frame(width: 6, height: 6)
+              Text("\(pending) onay").font(.system(size: 12)).foregroundStyle(tokens.isDark ? Gold.s300 : Gold.s600).lineLimit(1)
+                .fixedSize()
+            }
+          }
+          if let fraction {
+            GeometryReader { geo in
+              ZStack(alignment: .leading) {
+                Capsule().fill(tokens.line)
+                Capsule().fill(tokens.accent).frame(width: max(4, geo.size.width * fraction))
+              }
+            }
+            .frame(height: 4)
+          }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon(dirIcon("chevron-forward"), size: 20, color: tokens.inkSubtle)
+        VStack(alignment: .trailing, spacing: 1) {
+          Text("\(members)").font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+          Text(unit).font(.system(size: 11)).foregroundStyle(tokens.textSecondary)
+        }
+        Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
       }
-      .padding(14)
-      .background(tokens.isDark ? Forest.s900 : Forest.s50, in: .rect(cornerRadius: 10.5))
-      .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.isDark ? Forest.s800 : Forest.s100, lineWidth: 1))
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle())
+  }
+
+  private func menu(_ icon: String, _ title: String, _ subtitle: String, _ route: HomeRoute) -> some View {
+    Button {
+      Haptics.impact(.light)
+      HomeNavigation.shared.path.append(route)
+    } label: {
+      HStack(spacing: 12) {
+        IconCircle(name: icon, size: 36)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          Text(subtitle).font(.system(size: 12)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.leading)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .contentShape(.rect)
     }
     .buttonStyle(PressableStyle())
   }
@@ -250,32 +475,48 @@ struct AdminDashboardView: View {
   }
 }
 
+
 // MARK: - Kullanıcılar
 
 struct AdminUsersView: View {
   @Environment(\.tokens) private var tokens
-  @State private var store = AdminUsersStore()
+  @State private var store: AdminUsersStore
+  private let org: String?
+  private let title: String
+
+  init(org: String? = nil, title: String = "Kullanıcılar") {
+    self.org = org
+    self.title = title
+    _store = State(initialValue: AdminUsersStore(org: org))
+  }
 
   var body: some View {
-    AdminScreen(title: "Kullanıcılar") {
+    AdminScreen(title: title) {
       VStack(alignment: .leading, spacing: 0) {
-        InputField(placeholder: "Ad, soyad, kullanıcı adı veya e-posta ara...", text: $store.search, maxLength: 100)
+        searchField
         if store.total > 0 {
-          Text("\(store.total) kullanıcı bulundu").font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary).padding(.top, 5.25)
+          Text(org == nil ? "\(store.total) kullanıcı" : (org == "none" ? "\(store.total) kullanıcı" : "\(store.total) üye"))
+            .font(.system(size: 12)).foregroundStyle(tokens.textSecondary).tabularNumbers().padding(.top, 8).padding(.horizontal, 4)
         }
       }
-      .padding(.horizontal, 14)
+      .padding(.horizontal, 16)
       .padding(.top, 14)
 
       if store.failed { ErrorBanner(message: "Kullanıcı listesi alınamadı").padding(14) }
 
       ScrollView {
         LazyVStack(spacing: 0) {
-          ForEach(store.users) { user in
-            row(user)
-              .padding(.horizontal, 14)
-              .padding(.top, 10.5)
-              .onAppear { if user.id == store.users.last?.id { Task { await store.load(append: true) } } }
+          if !store.users.isEmpty {
+            VStack(spacing: 0) {
+              ForEach(Array(store.users.enumerated()), id: \.element.id) { index, user in
+                row(user)
+                  .onAppear { if user.id == store.users.last?.id { Task { await store.load(append: true) } } }
+                if index < store.users.count - 1 {
+                  Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 76)
+                }
+              }
+            }
+            .adminCard()
           }
           if store.loading || store.loadingMore { ProgressView().tint(tokens.accent).padding(.vertical, 14) }
           if store.users.isEmpty && !store.loading {
@@ -286,6 +527,8 @@ struct AdminUsersView: View {
             .padding(.top, 42)
           }
         }
+        .padding(.horizontal, 16)
+        .padding(.top, 14)
         .padding(.bottom, 84)
       }
       .scrollIndicators(.hidden)
@@ -300,54 +543,84 @@ struct AdminUsersView: View {
     }
   }
 
+  private var searchField: some View {
+    HStack(spacing: 10) {
+      Ionicon("search", size: 18, color: tokens.inkSubtle)
+      TextField("", text: $store.search, prompt: Text("Ad, soyad, kullanıcı adı veya e-posta ara...").foregroundStyle(tokens.inkSubtle))
+        .font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
+        .textInputAutocapitalization(.never).autocorrectionDisabled()
+        .onChange(of: store.search) { _, v in if v.count > 100 { store.search = String(v.prefix(100)) } }
+      if !store.search.isEmpty {
+        Button { store.search = "" } label: { Ionicon("close-circle", size: 18, color: tokens.inkSubtle) }
+          .buttonStyle(PressableStyle())
+          .accessibilityLabel("Aramayı temizle")
+      }
+    }
+    .padding(.horizontal, 16)
+    .frame(height: 46)
+    .background(tokens.surface, in: .capsule)
+    .overlay(Capsule().stroke(tokens.line, lineWidth: 1))
+  }
+
+  /// Süzülen dernek önce gelir.
+  private func sortedOrgs(_ list: [AdminUserOrg]?) -> [AdminUserOrg] {
+    let all = list ?? []
+    guard let org, org != "none" else { return all }
+    return all.filter { $0.id == org } + all.filter { $0.id != org }
+  }
+
   private func row(_ user: AdminUser) -> some View {
-    let dark = tokens.isDark
-    let premium = user.isPremium == true
-    let orange = dark ? Color(hex: 0xfb923c) : Color(hex: 0xea580c)
+    let roles = (user.roles ?? []).filter { $0 != "user" }
+    let orgs = sortedOrgs(user.organizations)
     return Button {
       Haptics.impact(.light)
       HomeNavigation.shared.path.append(.adminUser(user.id))
     } label: {
-      HStack(spacing: 10.5) {
-        avatar(user.avatarUrl, size: 42, tint: premium ? orange : tokens.accent)
-          .background(premium ? Color(hex: 0xf97316).opacity(dark ? 0.2 : 0.15) : (dark ? Forest.s800 : Forest.s100), in: .circle)
-        VStack(alignment: .leading, spacing: 7) {
+      HStack(alignment: .top, spacing: 12) {
+        AdminAvatar(user: user, size: 44)
+        VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 7) {
-            Text(user.firstName != nil && user.lastName != nil ? "\(user.firstName!) \(user.lastName!)" : "İsimsiz Kullanıcı")
-              .font(.system(size: 14, weight: .bold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-            if premium { Badge("PREMIUM", variant: .warning, size: .sm) }
-            if user.isActive != true { Badge("PASİF", variant: .danger, size: .sm) }
+            Text(fullName(user)).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
+            if user.isActive != true { AdminChip(text: "Pasif", style: .danger) }
           }
-          Text("\(user.username.map { "@\($0) · " } ?? "")\(user.email)")
-            .font(.system(size: 12.25)).foregroundStyle(tokens.textSecondary).lineLimit(1)
-          if let roles = user.roles, !roles.isEmpty {
-            FlowLayout(spacing: 3.5) { ForEach(roles, id: \.self) { Badge($0, size: .sm) } }
+          Text(user.username.map { "@\($0)" } ?? user.email)
+            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).lineLimit(1)
+          if !roles.isEmpty || !orgs.isEmpty {
+            FlowLayout(spacing: 6) {
+              ForEach(roles, id: \.self) { AdminChip(text: $0, style: .accent) }
+              ForEach(orgs) { o in orgChip(o) }
+            }
+            .padding(.top, 2)
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon(dirIcon("chevron-forward"), size: 20, color: tokens.inkSubtle)
+        VStack(alignment: .trailing, spacing: 8) {
+          Text(dateText(user.createdAt, style: .dateTime.day().month(.abbreviated)) ?? "")
+            .font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+          Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
+        }
       }
-      .padding(14)
-      .background(premium ? (dark ? Color(hex: 0xf97316).opacity(0.1) : Color(hex: 0xfff7ed)) : tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(
-        RoundedRectangle(cornerRadius: 21).stroke(premium ? (dark ? Color(hex: 0xf97316).opacity(0.4) : Color(hex: 0xfdba74)) : tokens.line, lineWidth: 1))
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .contentShape(.rect)
     }
     .buttonStyle(PressableStyle(pressedOpacity: 0.8))
   }
 
-}
-
-/// Profil fotoğrafı ya da kişi simgesi.
-@ViewBuilder
-private func avatar(_ url: String?, size: CGFloat, tint: Color) -> some View {
-  if let url, let u = URL(string: url) {
-    RemoteImage(url: u) { Color.clear }
-      .frame(width: size, height: size)
-      .clipShape(.circle)
-  } else {
-    Ionicon("person", size: size * 2 / 3, color: tint).frame(width: size, height: size)
+  private func orgChip(_ o: AdminUserOrg) -> some View {
+    let dark = tokens.isDark
+    return HStack(spacing: 5) {
+      OrgLogo(org: o.summary, size: 16)
+      Text(o.pending ? "\(o.name) · Onay bekliyor" : "\(o.name) · \(o.roleLabel)")
+        .font(.system(size: 12, weight: .medium)).lineLimit(1)
+        .foregroundStyle(o.pending ? (dark ? Gold.s300 : Gold.s700) : tokens.accent)
+    }
+    .padding(.leading, 4).padding(.trailing, 9).padding(.vertical, 3)
+    .background(o.pending ? Gold.s500.opacity(0.14) : tokens.accent.opacity(0.08), in: .capsule)
   }
 }
+
 
 // MARK: - Kullanıcı ayrıntısı
 
@@ -370,11 +643,16 @@ struct AdminUserDetailView: View {
         Spacer()
       } else if let user {
         ScrollView {
-          VStack(spacing: 14) {
-            profile(user)
-            premium(user)
+          VStack(spacing: 10) {
+            profile(user).padding(.bottom, 4)
+            SectionTitle(text: "Dernek üyeliği")
+            orgsCard(user)
+            SectionTitle(text: "Roller").padding(.top, 4)
             rolesCard(user)
-            sessionsCard
+            SectionTitle(text: "Premium").padding(.top, 4)
+            premium(user)
+            SectionTitle(text: "Hesap").padding(.top, 4)
+            accountCard(user)
           }
           .padding(14)
           .padding(.bottom, 84)
@@ -394,118 +672,213 @@ struct AdminUserDetailView: View {
 
   private func profile(_ user: AdminUser) -> some View {
     let inactive = user.isActive == false
-    return Card {
-      HStack {
-        avatar(user.avatarUrl, size: 56, tint: tokens.accent)
-          .background(tokens.isDark ? Accent.s500.opacity(0.1) : Accent.s50, in: .circle)
-        Spacer()
-        Badge(inactive ? "PASİF" : "AKTİF", variant: inactive ? .danger : .success)
+    let isPremium = user.isPremium == true
+    let bg = tokens.isDark ? Accent.s900 : Accent.s800
+    let shownRoles = (user.roles ?? []).filter { $0 != "user" }
+    return VStack(spacing: 6) {
+      AdminAvatar(user: user, size: 72, onHero: true).padding(.bottom, 8)
+      Text(fullName(user)).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center)
+      Text(user.email).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+      FlowLayout(spacing: 6) {
+        heroChip(inactive ? "Pasif" : "Aktif", bg: inactive ? Color(hex: 0xdc2626).opacity(0.25) : .white.opacity(0.14), fg: .white)
+        if isPremium { heroChip("Premium", bg: .white.opacity(0.12), fg: Gold.s300) }
+        ForEach(shownRoles, id: \.self) { heroChip($0, bg: .white.opacity(0.14), fg: .white) }
       }
-      .padding(.bottom, 14)
-      Text("\(user.firstName ?? "") \(user.lastName ?? "")").font(.system(size: 17.5, weight: .bold)).foregroundStyle(tokens.textPrimary)
-      Text(user.email).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).padding(.bottom, 14)
-      AppButton(title: inactive ? "Hesabı Aktifleştir" : "Hesabı Pasife Al", variant: inactive ? .primary : .danger, loading: busy) {
-        Task { await toggleStatus(user) }
+      .frame(maxWidth: .infinity)
+      .padding(.top, 6)
+      HStack(spacing: 0) {
+        heroMetric("Oturum", "\(sessions)")
+        Rectangle().fill(.white.opacity(0.2)).frame(width: 1, height: 30)
+        heroMetric("Dernek", "\((user.organizations ?? []).count)")
+        Rectangle().fill(.white.opacity(0.2)).frame(width: 1, height: 30)
+        heroMetric("Kayıt", dateText(user.createdAt, style: .dateTime.day().month(.abbreviated).year()) ?? "-")
       }
+      .padding(.top, 14)
     }
+    .padding(20)
+    .frame(maxWidth: .infinity)
+    .background(bg, in: .rect(cornerRadius: cardRadius))
+  }
+
+  private func heroChip(_ text: String, bg: Color, fg: Color) -> some View {
+    Text(text).font(.system(size: 12, weight: .medium)).lineLimit(1).foregroundStyle(fg)
+      .padding(.horizontal, 9).padding(.vertical, 4)
+      .background(bg, in: .capsule)
+  }
+
+  private func heroMetric(_ label: String, _ value: String) -> some View {
+    VStack(spacing: 2) {
+      Text(value).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).tabularNumbers().lineLimit(1).minimumScaleFactor(0.8)
+      Text(label).font(.system(size: 12)).foregroundStyle(.white.opacity(0.65))
+    }
+    .frame(maxWidth: .infinity)
   }
 
   private func premium(_ user: AdminUser) -> some View {
-    let dark = tokens.isDark
     let isPremium = user.isPremium == true
-    return VStack(alignment: .leading, spacing: 0) {
-      HStack {
-        Text("Premium").font(.system(size: 15.75, weight: .bold)).foregroundStyle(tokens.textPrimary)
+    let status: String = isPremium
+      ? (dateText(user.premiumUntil).map { "Bitiş: \($0)" } ?? "Premium üye") : "Ücretsiz"
+    return VStack(alignment: .leading, spacing: 12) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text("Premium").font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(status).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+      }
+      HStack(spacing: 8) {
+        premiumButton("+1 ay") { setPremium("monthly") }
+        premiumButton("+1 yıl") { setPremium("yearly") }
         Spacer()
-        Badge(isPremium ? "PREMIUM" : "FREE", variant: isPremium ? .warning : .neutral)
-      }
-      .padding(.bottom, 10.5)
-      if isPremium, let until = user.premiumUntil, let date = ISO8601DateFormatter.lenient(until) {
-        Text("Bitiş: \(date.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "tr_TR"))))")
-          .font(.system(size: 12.25)).foregroundStyle(dark ? Forest.s300 : Forest.s600).padding(.bottom, 10.5)
-      }
-      HStack(spacing: 10.5) {
-        AppButton(title: "1 Ay Ver", variant: .outline, loading: busy) { setPremium("monthly") }
-        AppButton(title: "1 Yıl Ver", loading: busy) { setPremium("yearly") }
-      }
-      if isPremium {
-        AppButton(title: "Premium'u Kaldır", variant: .danger, loading: busy) { setPremium("none") }.padding(.top, 10.5)
+        if isPremium {
+          Button { Haptics.impact(.light); setPremium("none") } label: {
+            Text("Kaldır").font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.danger).frame(minHeight: 36)
+          }
+          .buttonStyle(PressableStyle())
+          .disabled(busy)
+        }
       }
     }
-    .padding(17.5)
+    .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(isPremium ? (dark ? Color(hex: 0xf97316).opacity(0.1) : Color(hex: 0xfff7ed)) : tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(
-      RoundedRectangle(cornerRadius: 21).stroke(isPremium ? (dark ? Color(hex: 0xf97316).opacity(0.4) : Color(hex: 0xfdba74)) : tokens.line, lineWidth: 1))
+    .adminCard()
+  }
+
+  private func premiumButton(_ title: String, action: @escaping () -> Void) -> some View {
+    Button { Haptics.impact(.light); action() } label: {
+      Text(title).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.accent)
+        .padding(.horizontal, 16).frame(height: 36)
+        .overlay(Capsule().stroke(tokens.accent.opacity(0.5), lineWidth: 1))
+    }
+    .buttonStyle(PressableStyle())
+    .disabled(busy)
+  }
+
+
+  private func orgsCard(_ user: AdminUser) -> some View {
+    let orgs = user.organizations ?? []
+    return VStack(spacing: 0) {
+      if orgs.isEmpty {
+        Text("Hiçbir derneğe üye değil").font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+      } else {
+        ForEach(Array(orgs.enumerated()), id: \.element.id) { index, o in
+          if index > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
+          Button {
+            Haptics.impact(.light)
+            HomeNavigation.shared.path.append(.adminUsersFiltered(org: o.id, title: o.name))
+          } label: {
+            HStack(spacing: 12) {
+              OrgLogo(org: o.summary, size: 40)
+              VStack(alignment: .leading, spacing: 3) {
+                Text(o.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
+                Text(orgSubtitle(o))
+                  .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).lineLimit(1)
+              }
+              .frame(maxWidth: .infinity, alignment: .leading)
+              if o.pending { AdminChip(text: "Onay bekliyor", style: .gold) }
+              Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .contentShape(.rect)
+          }
+          .buttonStyle(PressableStyle())
+        }
+      }
+    }
+    .adminCard()
+  }
+
+  private func orgSubtitle(_ o: AdminUserOrg) -> String {
+    var parts = [o.roleLabel]
+    if let d = dateText(o.joinedAt) { parts.append("Katılma \(d)") }
+    return parts.joined(separator: " · ")
   }
 
   private func rolesCard(_ user: AdminUser) -> some View {
     let userRoles = user.roles ?? []
     let addable = roles.filter { !userRoles.contains($0.name) }
-    return Card {
-      Text("Roller").font(.system(size: 15.75, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 10.5)
+    return VStack(alignment: .leading, spacing: 12) {
       if userRoles.isEmpty {
-        Text("Hiç rol atanmamış").font(.system(size: 12.25)).foregroundStyle(Forest.s400).padding(.bottom, 14)
+        Text("Hiç rol atanmamış").font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
       } else {
         FlowLayout(spacing: 7) {
           ForEach(userRoles, id: \.self) { name in
-            HStack(spacing: 3.5) {
-              Badge(name)
+            HStack(spacing: 5) {
+              Text(name).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textPrimary)
               if let role = roles.first(where: { $0.name == name }) {
                 Button { Haptics.impact(.light); Task { await removeRole(role) } } label: {
-                  Ionicon("close", size: 12, color: red)
-                    .frame(width: 17.5, height: 17.5)
-                    .background(tokens.isDark ? red.opacity(0.1) : Color(hex: 0xfef2f2), in: .circle)
+                  Ionicon("close", size: 12, color: tokens.danger)
+                    .frame(width: 18, height: 18)
+                    .background(tokens.danger.opacity(0.12), in: .circle)
                 }
                 .buttonStyle(PressableStyle())
                 .disabled(busy)
                 .accessibilityLabel("\(name) rolünü kaldır")
               }
             }
+            .padding(.leading, 11).padding(.trailing, role(name) ? 6 : 11).padding(.vertical, 6)
+            .overlay(Capsule().stroke(tokens.line, lineWidth: 1))
           }
         }
-        .padding(.bottom, 14)
       }
-      Rectangle().fill(tokens.line).frame(height: 1)
-      Text("Rol Ekle").font(.system(size: 12.25, weight: .medium)).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s700).padding(.top, 10.5).padding(.bottom, 7)
-      FlowLayout(spacing: 7) {
-        ForEach(addable) { role in
-          Button { Haptics.impact(.light); Task { await assignRole(role) } } label: {
-            HStack(spacing: 3.5) {
-              Ionicon("add", size: 16, color: tokens.accent)
-              Text(role.name).font(.system(size: 12.25, weight: .medium)).foregroundStyle(tokens.isDark ? Accent.s500 : Accent.s700)
+      if !addable.isEmpty {
+        Rectangle().fill(tokens.line).frame(height: 1)
+        Text("Rol ekle").font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textSecondary)
+        FlowLayout(spacing: 7) {
+          ForEach(addable) { role in
+            Button { Haptics.impact(.light); Task { await assignRole(role) } } label: {
+              HStack(spacing: 4) {
+                Ionicon("add", size: 16, color: tokens.accent)
+                Text(role.name).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.accent)
+              }
+              .padding(.horizontal, 11).padding(.vertical, 6)
+              .overlay(Capsule().stroke(tokens.accent.opacity(0.5), lineWidth: 1))
             }
-            .padding(.horizontal, 10.5)
-            .padding(.vertical, 7)
-            .background(tokens.isDark ? Accent.s500.opacity(0.05) : Accent.s50, in: .rect(cornerRadius: 7))
-            .overlay(RoundedRectangle(cornerRadius: 7).stroke(tokens.isDark ? Accent.s500.opacity(0.2) : Accent.s200, lineWidth: 1))
+            .buttonStyle(PressableStyle())
+            .disabled(busy)
           }
-          .buttonStyle(PressableStyle())
-          .disabled(busy)
         }
       }
       if roles.isEmpty {
-        Text("Eklenebilecek rol bulunamadı").font(.system(size: 10.5)).foregroundStyle(Forest.s400)
+        Text("Eklenebilecek rol bulunamadı").font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
       }
     }
+    .padding(16)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .adminCard()
   }
 
-  private var sessionsCard: some View {
-    Card {
-      HStack {
-        Text("Aktif Oturumlar").font(.system(size: 15.75, weight: .bold)).foregroundStyle(tokens.textPrimary)
-        Spacer()
-        Badge("\(sessions)", variant: sessions > 0 ? .info : .neutral)
+  private func role(_ name: String) -> Bool { roles.contains { $0.name == name } }
+
+  private func accountCard(_ user: AdminUser) -> some View {
+    let inactive = user.isActive == false
+    return VStack(spacing: 0) {
+      if sessions > 0 {
+        accountRow("log-out-outline", "Tüm oturumları kapat", destructive: true) { revokeAll() }
+        Rectangle().fill(tokens.line).frame(height: 1)
       }
-      .padding(.bottom, 10.5)
-      if sessions == 0 {
-        Text("Bu kullanıcının aktif oturumu bulunmuyor").font(.system(size: 12.25)).foregroundStyle(Forest.s400)
-      } else {
-        Text("Bu kullanıcının \(sessions) aktif oturumu var. Kapatırsan tüm cihazlarda yeniden giriş yapması gerekir.")
-          .font(.system(size: 12.25)).foregroundStyle(tokens.isDark ? Forest.s300 : Forest.s600).padding(.bottom, 10.5)
-        AppButton(title: "Tüm Oturumları Kapat", variant: .danger, loading: busy) { revokeAll() }
+      accountRow(inactive ? "checkmark-circle-outline" : "ban-outline", inactive ? "Hesabı aktifleştir" : "Hesabı pasife al", destructive: !inactive) {
+        Task { await toggleStatus(user) }
       }
     }
+    .adminCard()
+  }
+
+  private func accountRow(_ icon: String, _ title: String, destructive: Bool, action: @escaping () -> Void) -> some View {
+    let color = destructive ? tokens.danger : tokens.accent
+    return Button {
+      Haptics.impact(.light)
+      action()
+    } label: {
+      HStack(spacing: 12) {
+        Ionicon(icon, size: 20, color: color)
+        Text(title).font(.system(size: 15, weight: .medium)).foregroundStyle(color)
+        Spacer()
+        if busy { ProgressView().tint(color) }
+      }
+      .padding(.horizontal, 16).padding(.vertical, 14)
+      .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle())
+    .disabled(busy)
   }
 
   // MARK: İşlemler

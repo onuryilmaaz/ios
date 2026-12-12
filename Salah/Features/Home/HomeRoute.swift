@@ -27,6 +27,7 @@ enum HomeRoute: Hashable {
   case ozelGun
   case admin
   case adminUsers
+  case adminUsersFiltered(org: String, title: String)
   case adminUser(String)
   case adminRoles
   case adminGroupReports
@@ -146,6 +147,7 @@ enum HomeRoute: Hashable {
     case .history: PrayerHistoryView()
     case .admin: AdminDashboardView()
     case .adminUsers: AdminUsersView()
+    case .adminUsersFiltered(let org, let title): AdminUsersView(org: org, title: title)
     case .adminUser(let id): AdminUserDetailView(userId: id)
     case .adminRoles: AdminRolesView()
     case .adminGroupReports: AdminGroupReportsView()

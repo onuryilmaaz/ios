@@ -17,8 +17,8 @@ final class AdminUsersStore {
   private var loadedSearch: String?
   private var term: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-  init(loader: @escaping Loader = { page, search in try await AdminAPI.users(page: page, search: search) }) {
-    self.loader = loader
+  init(org: String? = nil, loader: Loader? = nil) {
+    self.loader = loader ?? { page, search in try await AdminAPI.users(page: page, search: search, org: org) }
   }
 
   func load(append: Bool = false) async {
