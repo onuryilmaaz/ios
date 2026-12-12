@@ -1009,6 +1009,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "currentStreak": "Güncel seri",
+    "longestStreak": "En uzun seri",
+    "badgeCount": "Rozet",
+    "appearance": "Görünüm",
+    "themeLightShort": "Aydınlık",
+    "themeDarkShort": "Karanlık",
     "ozelGunHint": "Özel gün (hayız) seri dondurma özelliği aktif olacak.",
     "account": "Hesap",
     "adminPanel": "Admin Paneli",

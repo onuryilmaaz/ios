@@ -64,6 +64,7 @@ private struct ProgressRing: View {
 /// Kur'an sekmesindeki "İndirilenler": metinlerin tamamını indirme, inen sesler ve silme.
 struct QuranDownloadsView: View {
   @Environment(\.tokens) private var tokens
+  private var look: LearnLook { tokens.learn }
   @Environment(\.dismiss) private var dismiss
   @State private var surahs: [Surah] = []
 
@@ -71,11 +72,11 @@ struct QuranDownloadsView: View {
     let downloads = QuranDownloads.shared
     VStack(spacing: 0) {
       HStack {
-        Text(t("quranOffline.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(t("quranOffline.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.ink)
         Spacer()
         Button { Haptics.impact(.light); dismiss() } label: {
-          Ionicon("close", size: 20, color: tokens.inkMuted).frame(width: 35, height: 35).background(tokens.surface, in: .circle)
-            .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          Ionicon("close", size: 20, color: look.muted).frame(width: 35, height: 35).background(look.card, in: .circle)
+            .overlay(Circle().stroke(look.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 10)
 
@@ -87,7 +88,7 @@ struct QuranDownloadsView: View {
         }.padding(16).padding(.bottom, 24)
       }.scrollIndicators(.hidden)
     }
-    .background(tokens.canvas)
+    .learnBackground()
     .task {
       surahs = await QuranService.surahs()
       downloads.refreshSize()
@@ -97,20 +98,20 @@ struct QuranDownloadsView: View {
 
   private func textCard(_ downloads: QuranDownloads) -> some View {
     VStack(alignment: .leading, spacing: 10.5) {
-      Text(t("quranOffline.textTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-      Text(t("quranOffline.textHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+      Text(t("quranOffline.textTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.ink)
+      Text(t("quranOffline.textHint")).font(.system(size: 13)).foregroundStyle(look.muted)
       let count = downloads.cachedTextCount
       if let p = downloads.textProgress {
         ProgressBarLine(value: p)
         HStack {
-          Text(t("quranOffline.downloading", ["percent": Int(p * 100)])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.accent).tabularNumbers()
+          Text(t("quranOffline.downloading", ["percent": Int(p * 100)])).font(.system(size: 13, weight: .medium)).foregroundStyle(look.accent).tabularNumbers()
           Spacer()
           Button { Haptics.impact(.light); downloads.cancelText() } label: {
-            Text(t("quranOffline.cancel")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.textSecondary)
+            Text(t("quranOffline.cancel")).font(.system(size: 13, weight: .semibold)).foregroundStyle(look.muted)
           }.buttonStyle(PressableStyle())
         }
       } else {
-        Text(t("quranOffline.textCount", ["count": count])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+        Text(t("quranOffline.textCount", ["count": count])).font(.system(size: 13, weight: .medium)).foregroundStyle(look.muted).tabularNumbers()
         if count < 114 {
           AppButton(title: t("quranOffline.textDownload"), variant: .secondary) {
             Haptics.impact(.medium)
@@ -120,34 +121,34 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .background(look.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
   }
 
   private func mushafCard(_ downloads: QuranDownloads) -> some View {
     let script = QuranReadingStore.shared.mushafScript
     return VStack(alignment: .leading, spacing: 10.5) {
       HStack {
-        Text(t("quranOffline.mushafTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(t("quranOffline.mushafTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.ink)
         Spacer()
         if downloads.mushafBytes > 0 {
           Text(t("quranOffline.size", ["size": downloads.mushafBytes.formatted(.byteCount(style: .file).locale(Localizer.shared.locale))]))
-            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+            .font(.system(size: 13)).foregroundStyle(look.muted).tabularNumbers()
         }
       }
       Text(t(script == .text ? "quranOffline.mushafHintText" : "quranOffline.mushafHintScript", ["script": t(script.labelKey)]))
-        .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).fixedSize(horizontal: false, vertical: true)
+        .font(.system(size: 13)).foregroundStyle(look.muted).fixedSize(horizontal: false, vertical: true)
       if let p = downloads.mushafProgress {
         ProgressBarLine(value: p)
         HStack {
-          Text(t("quranOffline.downloading", ["percent": Int(p * 100)])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.accent).tabularNumbers()
+          Text(t("quranOffline.downloading", ["percent": Int(p * 100)])).font(.system(size: 13, weight: .medium)).foregroundStyle(look.accent).tabularNumbers()
           Spacer()
           Button { Haptics.impact(.light); downloads.cancelMushaf() } label: {
-            Text(t("quranOffline.cancel")).font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.textSecondary)
+            Text(t("quranOffline.cancel")).font(.system(size: 13, weight: .semibold)).foregroundStyle(look.muted)
           }.buttonStyle(PressableStyle())
         }
       } else {
-        Text(t("quranOffline.mushafCount", ["count": downloads.mushafReady])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+        Text(t("quranOffline.mushafCount", ["count": downloads.mushafReady])).font(.system(size: 13, weight: .medium)).foregroundStyle(look.muted).tabularNumbers()
         HStack(spacing: 10.5) {
           if downloads.mushafReady < 604 {
             AppButton(title: t("quranOffline.mushafDownload"), variant: .secondary) {
@@ -167,34 +168,34 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .background(look.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
   }
 
   private func audioCard(_ downloads: QuranDownloads) -> some View {
     VStack(alignment: .leading, spacing: 10.5) {
       HStack {
-        Text(t("quranOffline.audioTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Text(t("quranOffline.audioTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.ink)
         Spacer()
         if downloads.audioBytes > 0 {
           Text(t("quranOffline.size", ["size": downloads.audioBytes.formatted(.byteCount(style: .file).locale(Localizer.shared.locale))]))
-            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+            .font(.system(size: 13)).foregroundStyle(look.muted).tabularNumbers()
         }
       }
-      Text(t("quranOffline.audioHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+      Text(t("quranOffline.audioHint")).font(.system(size: 13)).foregroundStyle(look.muted)
       let items = downloads.items
       if items.isEmpty {
-        Text(t("quranOffline.audioEmpty")).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.inkSubtle).padding(.vertical, 7)
+        Text(t("quranOffline.audioEmpty")).font(.system(size: 13, weight: .medium)).foregroundStyle(look.muted).padding(.vertical, 7)
       } else {
         VStack(spacing: 0) {
           ForEach(Array(items.enumerated()), id: \.offset) { i, item in
-            if i > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
+            if i > 0 { Rectangle().fill(look.line).frame(height: 1) }
             let name = surahs.first { $0.id == item.surah }.map { surahName($0) } ?? "\(item.surah)"
             HStack(spacing: 10.5) {
-              Text("\(item.surah)").font(.system(size: 13)).monospacedDigit().foregroundStyle(tokens.inkSubtle).frame(width: 28, alignment: .leading)
+              Text("\(item.surah)").font(.system(size: 13)).monospacedDigit().foregroundStyle(look.muted).frame(width: 28, alignment: .leading)
               VStack(alignment: .leading, spacing: 1.75) {
-                Text(name).font(.system(size: 14, weight: .medium)).foregroundStyle(tokens.textPrimary)
-                Text(QuranReciters.name(item.reciter)).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+                Text(name).font(.system(size: 14, weight: .medium)).foregroundStyle(look.ink)
+                Text(QuranReciters.name(item.reciter)).font(.system(size: 12)).foregroundStyle(look.muted)
               }.frame(maxWidth: .infinity, alignment: .leading)
               Button {
                 Haptics.impact(.light)
@@ -218,19 +219,20 @@ struct QuranDownloadsView: View {
       }
     }
     .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .background(look.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
   }
 }
 
 private struct ProgressBarLine: View {
   @Environment(\.tokens) private var tokens
+  private var look: LearnLook { tokens.learn }
   let value: Double
   var body: some View {
     GeometryReader { g in
       ZStack(alignment: .leading) {
-        Capsule().fill(tokens.fill)
-        Capsule().fill(tokens.accent).frame(width: g.size.width * min(1, max(0, value)))
+        Capsule().fill(look.fill)
+        Capsule().fill(look.accent).frame(width: g.size.width * min(1, max(0, value)))
       }
     }.frame(height: 5.25)
   }

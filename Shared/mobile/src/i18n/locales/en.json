@@ -1009,6 +1009,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "badgeCount": "Badges",
+    "appearance": "Appearance",
+    "themeLightShort": "Light",
+    "themeDarkShort": "Dark",
     "ozelGunHint": "The streak freeze for special days (menstruation) will be enabled.",
     "account": "Account",
     "adminPanel": "Admin panel",

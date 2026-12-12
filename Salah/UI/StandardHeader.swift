@@ -8,9 +8,12 @@ struct StandardHeader<Right: View>: View {
 
   let title: String
   var showBackButton = true
+  /// Kur'an sekmesi: Öğren görünümü (zemin desenli kalır, renkler LearnLook).
+  var learn = false
   @ViewBuilder var right: Right
 
   var body: some View {
+    let look = tokens.learn
     Group {
       if showBackButton {
         HStack {
@@ -18,10 +21,10 @@ struct StandardHeader<Right: View>: View {
             Haptics.impact(.light)
             dismiss()
           } label: {
-            Ionicon(dirIcon("chevron-back"), size: 20, color: tokens.ink)
+            Ionicon(dirIcon("chevron-back"), size: 20, color: learn ? look.ink : tokens.ink)
               .frame(width: 35, height: 35)
-              .background(tokens.surface, in: .circle)
-              .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+              .background(learn ? look.card : tokens.surface, in: .circle)
+              .overlay(Circle().stroke(learn ? look.line : tokens.line, lineWidth: 1))
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("common.back"))
@@ -29,7 +32,7 @@ struct StandardHeader<Right: View>: View {
 
           Text(title)
             .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(tokens.textPrimary)
+            .foregroundStyle(learn ? look.ink : tokens.textPrimary)
             .lineLimit(1)
             .frame(maxWidth: .infinity)
             .accessibilityAddTraits(.isHeader)
@@ -44,7 +47,7 @@ struct StandardHeader<Right: View>: View {
           Text(title)
             .font(.system(size: 28, weight: .bold))
             .tracking(-0.5)
-            .foregroundStyle(tokens.textPrimary)
+            .foregroundStyle(learn ? look.ink : tokens.textPrimary)
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
@@ -54,13 +57,13 @@ struct StandardHeader<Right: View>: View {
     }
     .padding(.horizontal, 16)
     .frame(height: 56)
-    .background(tokens.canvas)
+    .background { if !learn { tokens.canvas } }
   }
 }
 
 extension StandardHeader where Right == EmptyView {
-  init(title: String, showBackButton: Bool = true) {
-    self.init(title: title, showBackButton: showBackButton) { EmptyView() }
+  init(title: String, showBackButton: Bool = true, learn: Bool = false) {
+    self.init(title: title, showBackButton: showBackButton, learn: learn) { EmptyView() }
   }
 }
 

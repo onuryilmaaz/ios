@@ -14,6 +14,7 @@ private func quranDate(_ ms: Double) -> String {
 /// Notlar ve işaretler için ortak satır: sure adı + ayet, ek metin, tarih.
 private struct QuranMarkRow: View {
   @Environment(\.tokens) private var tokens
+  private var look: LearnLook { tokens.learn }
   let surah: Int
   let verse: Int
   let surahTitle: String
@@ -29,15 +30,15 @@ private struct QuranMarkRow: View {
     Button(action: action) {
       VStack(alignment: .leading, spacing: 6) {
         HStack {
-          Text(t("quranBookmarks.rowTitle", ["name": surahTitle, "verse": verse])).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.accent).lineLimit(1)
+          Text(t("quranBookmarks.rowTitle", ["name": surahTitle, "verse": verse])).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.accent).lineLimit(1)
           Spacer()
-          Text(quranDate(date)).font(.system(size: 12)).foregroundStyle(tokens.inkSubtle).tabularNumbers()
+          Text(quranDate(date)).font(.system(size: 12)).foregroundStyle(look.muted).tabularNumbers()
         }
         if let text, !text.isEmpty {
-          Text(text).font(.system(size: 14)).foregroundStyle(note == nil ? tokens.textSecondary : tokens.textPrimary).lineLimit(noteLines).multilineTextAlignment(.leading)
+          Text(text).font(.system(size: 14)).foregroundStyle(note == nil ? look.muted : look.ink).lineLimit(noteLines).multilineTextAlignment(.leading)
         }
       }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(tokens.surface, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .background(look.card, in: .rect(cornerRadius: 21)).overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
     }.buttonStyle(PressableStyle())
       .task(id: "\(surah):\(verse)-\(Localizer.shared.language.rawValue)") {
         guard note == nil else { return }
@@ -48,6 +49,7 @@ private struct QuranMarkRow: View {
 
 struct QuranBookmarksView: View {
   @Environment(\.tokens) private var tokens
+  private var look: LearnLook { tokens.learn }
   @Bindable private var nav = QuranNavigation.shared
   @State private var surahs: [Surah] = []
   @State private var newestFirst = true
@@ -59,31 +61,31 @@ struct QuranBookmarksView: View {
       newestFirst ? $0.createdAt > $1.createdAt : ($0.surah, $0.verse) < ($1.surah, $1.verse)
     }
     VStack(spacing: 0) {
-      StandardHeader(title: t("quranBookmarks.title")) {
+      StandardHeader(title: t("quranBookmarks.title"), learn: true) {
         Menu {
           Picker("", selection: $newestFirst) {
             Text(t("quranBookmarks.sortNewest")).tag(true)
             Text(t("quranBookmarks.sortMushaf")).tag(false)
           }
         } label: {
-          Ionicon("swap-vertical-outline", size: 18, color: tokens.inkMuted).frame(width: 35, height: 35)
-            .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
+            .background(look.card, in: .circle).overlay(Circle().stroke(look.line, lineWidth: 1))
         }.accessibilityLabel(t("quranBookmarks.sort"))
       }
       if items.isEmpty && mark == nil {
-        QuranEmptyView(icon: "bookmark-outline", title: t("quranBookmarks.empty"), message: t("quranBookmarks.emptyHint")).padding(.horizontal, 32).frame(maxHeight: .infinity)
+        QuranEmptyView(icon: "bookmark-outline", title: t("quranBookmarks.empty"), message: t("quranBookmarks.emptyHint"), learn: true).padding(.horizontal, 32).frame(maxHeight: .infinity)
       } else {
         ScrollView {
           LazyVStack(spacing: 10) {
             if let mark {
               Button { Haptics.impact(.light); nav.openMushaf(mark.page) } label: {
                 HStack(spacing: 10) {
-                  Ionicon("bookmark", size: 20, color: tokens.gold)
-                  Text(t("quranBookmarks.mushafMark", ["page": mark.page, "line": mark.line + 1])).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+                  Ionicon("bookmark", size: 20, color: look.gold)
+                  Text(t("quranBookmarks.mushafMark", ["page": mark.page, "line": mark.line + 1])).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                  Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
-                }.padding(14).background(tokens.isDark ? Gold.s700.opacity(0.3) : Gold.s50, in: .rect(cornerRadius: 21))
-                  .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.isDark ? Gold.s700 : Gold.s200, lineWidth: 1))
+                  Ionicon(dirIcon("chevron-forward"), size: 16, color: look.muted)
+                }.padding(14).background(look.accentSoft, in: .rect(cornerRadius: 21))
+                  .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
               }.buttonStyle(PressableStyle())
             }
             ForEach(items) { item in
@@ -97,7 +99,7 @@ struct QuranBookmarksView: View {
         }.scrollIndicators(.hidden)
       }
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task { surahs = await QuranService.surahs() }
   }
 
@@ -110,6 +112,7 @@ struct QuranBookmarksView: View {
 
 struct QuranNotesView: View {
   @Environment(\.tokens) private var tokens
+  private var look: LearnLook { tokens.learn }
   @State private var surahs: [Surah] = []
   @State private var newestFirst = true
   @State private var editing: QuranVerseRef?
@@ -119,19 +122,19 @@ struct QuranNotesView: View {
       newestFirst ? $0.updatedAt > $1.updatedAt : ($0.surah, $0.verse) < ($1.surah, $1.verse)
     }
     VStack(spacing: 0) {
-      StandardHeader(title: t("quranNotes.title")) {
+      StandardHeader(title: t("quranNotes.title"), learn: true) {
         Menu {
           Picker("", selection: $newestFirst) {
             Text(t("quranBookmarks.sortNewest")).tag(true)
             Text(t("quranBookmarks.sortMushaf")).tag(false)
           }
         } label: {
-          Ionicon("swap-vertical-outline", size: 18, color: tokens.inkMuted).frame(width: 35, height: 35)
-            .background(tokens.surface, in: .circle).overlay(Circle().stroke(tokens.line, lineWidth: 1))
+          Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
+            .background(look.card, in: .circle).overlay(Circle().stroke(look.line, lineWidth: 1))
         }.accessibilityLabel(t("quranBookmarks.sort"))
       }
       if items.isEmpty {
-        QuranEmptyView(icon: "document-text-outline", title: t("quranNotes.empty"), message: t("quranNotes.emptyHint")).padding(.horizontal, 32).frame(maxHeight: .infinity)
+        QuranEmptyView(icon: "document-text-outline", title: t("quranNotes.empty"), message: t("quranNotes.emptyHint"), learn: true).padding(.horizontal, 32).frame(maxHeight: .infinity)
       } else {
         ScrollView {
           LazyVStack(spacing: 10) {
@@ -144,7 +147,7 @@ struct QuranNotesView: View {
         }.scrollIndicators(.hidden)
       }
     }
-    .background(tokens.canvas).toolbar(.hidden, for: .navigationBar)
+    .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task { surahs = await QuranService.surahs() }
     .sheet(item: $editing) { ref in
       QuranNoteEditor(surah: ref.surah, verse: ref.verse, surahTitle: title(ref.surah)).environment(\.tokens, tokens)

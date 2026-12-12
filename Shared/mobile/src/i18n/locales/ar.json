@@ -1009,6 +1009,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "currentStreak": "السلسلة الحالية",
+    "longestStreak": "أطول سلسلة",
+    "badgeCount": "الأوسمة",
+    "appearance": "المظهر",
+    "themeLightShort": "فاتح",
+    "themeDarkShort": "داكن",
     "ozelGunHint": "سيتم تفعيل تجميد السلسلة في أيام العذر الشرعي.",
     "account": "الحساب",
     "adminPanel": "لوحة الإدارة",
