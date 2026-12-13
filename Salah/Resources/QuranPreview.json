@@ -47,7 +47,7 @@
     },
     {
       "id": 6,
-      "name": "En’âm",
+      "name": "En'âm",
       "name_arabic": "سُوْرَةُ الْاَنْعَامِ",
       "verse_count": 165,
       "page_number": 128,
@@ -56,7 +56,7 @@
     },
     {
       "id": 7,
-      "name": "A’râf",
+      "name": "A'râf",
       "name_arabic": "سُوْرَةُ الْاَعْرَافِ",
       "verse_count": 206,
       "page_number": 151,
@@ -92,7 +92,7 @@
     },
     {
       "id": 11,
-      "name": "Hud",
+      "name": "Hûd",
       "name_arabic": "سُوْرَةُ هُوْدٍ",
       "verse_count": 123,
       "page_number": 221,
@@ -101,7 +101,7 @@
     },
     {
       "id": 12,
-      "name": "Yusuf",
+      "name": "Yûsuf",
       "name_arabic": "سُوْرَةُ يُوسُفَ",
       "verse_count": 111,
       "page_number": 235,
@@ -110,7 +110,7 @@
     },
     {
       "id": 13,
-      "name": "Ar-Ra'd",
+      "name": "Ra'd",
       "name_arabic": "سُوْرَةُ الرَّعْدِ",
       "verse_count": 43,
       "page_number": 249,
@@ -119,7 +119,7 @@
     },
     {
       "id": 14,
-      "name": "Ibrahim",
+      "name": "İbrâhîm",
       "name_arabic": "سُوْرَةُ اِبْرَاهِيْمَ",
       "verse_count": 52,
       "page_number": 255,
@@ -128,7 +128,7 @@
     },
     {
       "id": 15,
-      "name": "Al-Hijr",
+      "name": "Hicr",
       "name_arabic": "سُوْرَةُ الْحِجْرِ",
       "verse_count": 99,
       "page_number": 262,
@@ -137,7 +137,7 @@
     },
     {
       "id": 16,
-      "name": "An-Nahl",
+      "name": "Nahl",
       "name_arabic": "سُوْرَةُ النَّحْلِ",
       "verse_count": 128,
       "page_number": 267,
@@ -146,7 +146,7 @@
     },
     {
       "id": 17,
-      "name": "Al-Israa",
+      "name": "İsrâ",
       "name_arabic": "سُوْرَةُ الإِسۡرَاءِ",
       "verse_count": 111,
       "page_number": 282,
@@ -155,7 +155,7 @@
     },
     {
       "id": 18,
-      "name": "Al-Kahf",
+      "name": "Kehf",
       "name_arabic": "سُوْرَةُ الْكَهْفِ",
       "verse_count": 110,
       "page_number": 293,
@@ -164,7 +164,7 @@
     },
     {
       "id": 19,
-      "name": "Maryam",
+      "name": "Meryem",
       "name_arabic": "سُوْرَةُ مَرْيَمَ",
       "verse_count": 98,
       "page_number": 305,
@@ -173,7 +173,7 @@
     },
     {
       "id": 20,
-      "name": "Taa-Haa",
+      "name": "Tâhâ",
       "name_arabic": "سُوْرَةُ طٰهٰ",
       "verse_count": 135,
       "page_number": 312,
@@ -182,7 +182,7 @@
     },
     {
       "id": 21,
-      "name": "Al-Anbiyaa",
+      "name": "Enbiyâ",
       "name_arabic": "سُوْرَةُ الْاَنْۣبِيَآءِ",
       "verse_count": 112,
       "page_number": 322,
@@ -191,7 +191,7 @@
     },
     {
       "id": 22,
-      "name": "Al-Hajj",
+      "name": "Hac",
       "name_arabic": "سُوْرَةُ الْحَجِّ",
       "verse_count": 78,
       "page_number": 332,
@@ -200,7 +200,7 @@
     },
     {
       "id": 23,
-      "name": "Al-Muminoon",
+      "name": "Mü'minûn",
       "name_arabic": "سُوْرَةُ الْمُؤْمِنُوْنَ",
       "verse_count": 118,
       "page_number": 342,
@@ -209,7 +209,7 @@
     },
     {
       "id": 24,
-      "name": "An-Noor",
+      "name": "Nûr",
       "name_arabic": "سُوْرَةُ النُّوْرِ",
       "verse_count": 64,
       "page_number": 350,
@@ -218,7 +218,7 @@
     },
     {
       "id": 25,
-      "name": "Al-Furqaan",
+      "name": "Furkân",
       "name_arabic": "سُوْرَةُ الْفُرْقَانِ",
       "verse_count": 77,
       "page_number": 359,
@@ -227,7 +227,7 @@
     },
     {
       "id": 26,
-      "name": "Ash-Shu'araa",
+      "name": "Şuarâ",
       "name_arabic": "سُوْرَةُ الشُّعَرَآءِ",
       "verse_count": 227,
       "page_number": 367,
@@ -236,7 +236,7 @@
     },
     {
       "id": 27,
-      "name": "An-Naml",
+      "name": "Neml",
       "name_arabic": "سُوْرَةُ النَّمْلِ",
       "verse_count": 93,
       "page_number": 377,
@@ -245,7 +245,7 @@
     },
     {
       "id": 28,
-      "name": "Al-Qasas",
+      "name": "Kasas",
       "name_arabic": "سُوْرَةُ الْقَصَصِ",
       "verse_count": 88,
       "page_number": 385,
@@ -254,7 +254,7 @@
     },
     {
       "id": 29,
-      "name": "Al-Ankaboot",
+      "name": "Ankebût",
       "name_arabic": "سُوْرَةُ الْعَنْكَبُوْتِ",
       "verse_count": 69,
       "page_number": 396,
@@ -263,7 +263,7 @@
     },
     {
       "id": 30,
-      "name": "Ar-Room",
+      "name": "Rûm",
       "name_arabic": "سُوْرَةُ الرُّوْمِ",
       "verse_count": 60,
       "page_number": 404,
@@ -272,7 +272,7 @@
     },
     {
       "id": 31,
-      "name": "Luqman",
+      "name": "Lokmân",
       "name_arabic": "سُوْرَةُ لُقْمَانَ",
       "verse_count": 34,
       "page_number": 411,
@@ -281,7 +281,7 @@
     },
     {
       "id": 32,
-      "name": "As-Sajda",
+      "name": "Secde",
       "name_arabic": "سُوْرَةُ السَّجْدَةِ",
       "verse_count": 30,
       "page_number": 415,
@@ -290,7 +290,7 @@
     },
     {
       "id": 33,
-      "name": "Al-Ahzaab",
+      "name": "Ahzâb",
       "name_arabic": "سُوْرَةُ الْاَحْزَابِ",
       "verse_count": 73,
       "page_number": 418,
@@ -299,7 +299,7 @@
     },
     {
       "id": 34,
-      "name": "Saba",
+      "name": "Sebe'",
       "name_arabic": "سُوْرَةُ سَبَاٍ",
       "verse_count": 54,
       "page_number": 428,
@@ -308,7 +308,7 @@
     },
     {
       "id": 35,
-      "name": "Faatir",
+      "name": "Fâtır",
       "name_arabic": "سُوْرَةُ فَاطِرٍ",
       "verse_count": 45,
       "page_number": 434,
@@ -317,7 +317,7 @@
     },
     {
       "id": 36,
-      "name": "Yaseen",
+      "name": "Yâsîn",
       "name_arabic": "سُوْرَةُ يٰسٓ",
       "verse_count": 83,
       "page_number": 440,
@@ -326,7 +326,7 @@
     },
     {
       "id": 37,
-      "name": "As-Saaffaat",
+      "name": "Sâffât",
       "name_arabic": "سُوْرَةُ الصَّافَّاتِ",
       "verse_count": 182,
       "page_number": 446,
@@ -335,7 +335,7 @@
     },
     {
       "id": 38,
-      "name": "Saad",
+      "name": "Sâd",
       "name_arabic": "سُوْرَةُ صٓ",
       "verse_count": 88,
       "page_number": 453,
@@ -344,7 +344,7 @@
     },
     {
       "id": 39,
-      "name": "Az-Zumar",
+      "name": "Zümer",
       "name_arabic": "سُوْرَةُ الزُّمَرِ",
       "verse_count": 75,
       "page_number": 458,
@@ -353,7 +353,7 @@
     },
     {
       "id": 40,
-      "name": "Ghafir",
+      "name": "Mü'min",
       "name_arabic": "سُوْرَةُ الْمُؤْمِنِ",
       "verse_count": 85,
       "page_number": 467,
@@ -362,7 +362,7 @@
     },
     {
       "id": 41,
-      "name": "Fussilat",
+      "name": "Fussilet",
       "name_arabic": "سُوْرَةُ فُصِّلَتۡ",
       "verse_count": 54,
       "page_number": 477,
@@ -371,7 +371,7 @@
     },
     {
       "id": 42,
-      "name": "Ash-Shura",
+      "name": "Şûrâ",
       "name_arabic": "سُوْرَةُ الشُّوْرٰي",
       "verse_count": 53,
       "page_number": 483,
@@ -380,7 +380,7 @@
     },
     {
       "id": 43,
-      "name": "Az-Zukhruf",
+      "name": "Zuhruf",
       "name_arabic": "سُوْرَةُ الزُّخْرُفِ",
       "verse_count": 89,
       "page_number": 489,
@@ -389,7 +389,7 @@
     },
     {
       "id": 44,
-      "name": "Ad-Dukhaan",
+      "name": "Duhân",
       "name_arabic": "سُوْرَةُ الدُّخَانِ",
       "verse_count": 59,
       "page_number": 496,
@@ -398,7 +398,7 @@
     },
     {
       "id": 45,
-      "name": "Al-Jaathiya",
+      "name": "Câsiye",
       "name_arabic": "سُوْرَةُ الْجَاثِيَةِ",
       "verse_count": 37,
       "page_number": 499,
@@ -407,7 +407,7 @@
     },
     {
       "id": 46,
-      "name": "Al-Ahqaf",
+      "name": "Ahkâf",
       "name_arabic": "سُوْرَةُ الْاَحْقَافِ",
       "verse_count": 35,
       "page_number": 502,
@@ -416,7 +416,7 @@
     },
     {
       "id": 47,
-      "name": "Muhammad",
+      "name": "Muhammed",
       "name_arabic": "سُوْرَةُ مُحَمَّدٍ",
       "verse_count": 38,
       "page_number": 507,
@@ -425,7 +425,7 @@
     },
     {
       "id": 48,
-      "name": "Al-Fath",
+      "name": "Fetih",
       "name_arabic": "سُوْرَةُ الْفَتْحِ",
       "verse_count": 29,
       "page_number": 511,
@@ -434,7 +434,7 @@
     },
     {
       "id": 49,
-      "name": "Al-Hujuraat",
+      "name": "Hucurât",
       "name_arabic": "سُوْرَةُ الْحُجُراتِ",
       "verse_count": 18,
       "page_number": 515,
@@ -443,7 +443,7 @@
     },
     {
       "id": 50,
-      "name": "Qaaf",
+      "name": "Kâf",
       "name_arabic": "سُوْرَةُ قٓ",
       "verse_count": 45,
       "page_number": 518,
@@ -452,7 +452,7 @@
     },
     {
       "id": 51,
-      "name": "Adh-Dhaariyat",
+      "name": "Zâriyât",
       "name_arabic": "سُوْرَةُ الذَّارِياتِ",
       "verse_count": 60,
       "page_number": 520,
@@ -461,7 +461,7 @@
     },
     {
       "id": 52,
-      "name": "At-Tur",
+      "name": "Tûr",
       "name_arabic": "سُوْرَةُ الطُّوْرِ",
       "verse_count": 49,
       "page_number": 523,
@@ -470,7 +470,7 @@
     },
     {
       "id": 53,
-      "name": "An-Najm",
+      "name": "Necm",
       "name_arabic": "سُوْرَةُ النَّجْمِ",
       "verse_count": 62,
       "page_number": 526,
@@ -479,7 +479,7 @@
     },
     {
       "id": 54,
-      "name": "Al-Qamar",
+      "name": "Kamer",
       "name_arabic": "سُوْرَةُ الْقَمَرِ",
       "verse_count": 55,
       "page_number": 528,
@@ -488,7 +488,7 @@
     },
     {
       "id": 55,
-      "name": "Ar-Rahmaan",
+      "name": "Rahmân",
       "name_arabic": "سُوْرَةُ الرَّحْمٰنِ",
       "verse_count": 78,
       "page_number": 531,
@@ -497,7 +497,7 @@
     },
     {
       "id": 56,
-      "name": "Al-Waaqia",
+      "name": "Vâkıa",
       "name_arabic": "سُوْرَةُ الْوَاقِعَةِ",
       "verse_count": 96,
       "page_number": 534,
@@ -506,7 +506,7 @@
     },
     {
       "id": 57,
-      "name": "Al-Hadid",
+      "name": "Hadîd",
       "name_arabic": "سُوْرَةُ الْحَدِيْدِ",
       "verse_count": 29,
       "page_number": 537,
@@ -515,7 +515,7 @@
     },
     {
       "id": 58,
-      "name": "Al-Mujaadila",
+      "name": "Mücâdele",
       "name_arabic": "سُوْرَةُ الْمُجَادَلَةِ",
       "verse_count": 22,
       "page_number": 542,
@@ -524,7 +524,7 @@
     },
     {
       "id": 59,
-      "name": "Al-Hashr",
+      "name": "Haşr",
       "name_arabic": "سُوْرَةُ الْحَشْرِ",
       "verse_count": 24,
       "page_number": 545,
@@ -533,7 +533,7 @@
     },
     {
       "id": 60,
-      "name": "Al-Mumtahana",
+      "name": "Mümtehine",
       "name_arabic": "سُوْرَةُ الْمُمْتَحِنَةِ",
       "verse_count": 13,
       "page_number": 549,
@@ -542,7 +542,7 @@
     },
     {
       "id": 61,
-      "name": "As-Saff",
+      "name": "Saf",
       "name_arabic": "سُوْرَةُ الصَّفِّ",
       "verse_count": 14,
       "page_number": 551,
@@ -551,7 +551,7 @@
     },
     {
       "id": 62,
-      "name": "Al-Jumu'a",
+      "name": "Cuma",
       "name_arabic": "سُوْرَةُ الْجُمُعَةِ",
       "verse_count": 11,
       "page_number": 553,
@@ -560,7 +560,7 @@
     },
     {
       "id": 63,
-      "name": "Al-Munaafiqoon",
+      "name": "Münâfikûn",
       "name_arabic": "سُوْرَةُ الْمُنَافِقُوْنَ",
       "verse_count": 11,
       "page_number": 554,
@@ -569,7 +569,7 @@
     },
     {
       "id": 64,
-      "name": "At-Taghaabun",
+      "name": "Tegâbün",
       "name_arabic": "سُوْرَةُ التَّغَابُنِ",
       "verse_count": 18,
       "page_number": 556,
@@ -578,7 +578,7 @@
     },
     {
       "id": 65,
-      "name": "At-Talaaq",
+      "name": "Talâk",
       "name_arabic": "سُوْرَةُ الطَّلَاقِ",
       "verse_count": 12,
       "page_number": 558,
@@ -587,7 +587,7 @@
     },
     {
       "id": 66,
-      "name": "At-Tahrim",
+      "name": "Tahrîm",
       "name_arabic": "سُوْرَةُ التَّحْرِيْمِ",
       "verse_count": 12,
       "page_number": 560,
@@ -596,7 +596,7 @@
     },
     {
       "id": 67,
-      "name": "Al-Mulk",
+      "name": "Mülk",
       "name_arabic": "سُوْرَةُ الْمُلْكِ",
       "verse_count": 30,
       "page_number": 562,
@@ -605,7 +605,7 @@
     },
     {
       "id": 68,
-      "name": "Al-Qalam",
+      "name": "Kalem",
       "name_arabic": "سُوْرَةُ الْقَلَمِ",
       "verse_count": 52,
       "page_number": 564,
@@ -614,7 +614,7 @@
     },
     {
       "id": 69,
-      "name": "Al-Haaqqa",
+      "name": "Hâkka",
       "name_arabic": "سُوْرَةُ الْحَآقَّةِ",
       "verse_count": 52,
       "page_number": 566,
@@ -623,7 +623,7 @@
     },
     {
       "id": 70,
-      "name": "Al-Ma'aarij",
+      "name": "Meâric",
       "name_arabic": "سُوْرَةُ الْمَعَارِجِ",
       "verse_count": 44,
       "page_number": 568,
@@ -632,7 +632,7 @@
     },
     {
       "id": 71,
-      "name": "Nooh",
+      "name": "Nûh",
       "name_arabic": "سُوْرَةُ نُوْحٍ",
       "verse_count": 28,
       "page_number": 570,
@@ -641,7 +641,7 @@
     },
     {
       "id": 72,
-      "name": "Al-Jinn",
+      "name": "Cin",
       "name_arabic": "سُوْرَةُ الْجِنِّ",
       "verse_count": 28,
       "page_number": 572,
@@ -650,7 +650,7 @@
     },
     {
       "id": 73,
-      "name": "Al-Muzzammil",
+      "name": "Müzzemmil",
       "name_arabic": "سُوْرَةُ الْمُزَّمِّلِ",
       "verse_count": 20,
       "page_number": 574,
@@ -659,7 +659,7 @@
     },
     {
       "id": 74,
-      "name": "Al-Muddaththir",
+      "name": "Müddessir",
       "name_arabic": "سُوْرَةُ الْمُدَّثِّرِ",
       "verse_count": 56,
       "page_number": 575,
@@ -668,7 +668,7 @@
     },
     {
       "id": 75,
-      "name": "Al-Qiyaama",
+      "name": "Kıyâmet",
       "name_arabic": "سُوْرَةُ الْقِيَامَةِ",
       "verse_count": 40,
       "page_number": 577,
@@ -677,7 +677,7 @@
     },
     {
       "id": 76,
-      "name": "Al-Insaan",
+      "name": "İnsân",
       "name_arabic": "سُوْرَةُ الدَّهْرِ",
       "verse_count": 31,
       "page_number": 578,
@@ -686,7 +686,7 @@
     },
     {
       "id": 77,
-      "name": "Al-Mursalaat",
+      "name": "Mürselât",
       "name_arabic": "سُوْرَةُ الْمُرْسَلَاتِ",
       "verse_count": 50,
       "page_number": 580,
@@ -695,7 +695,7 @@
     },
     {
       "id": 78,
-      "name": "An-Naba",
+      "name": "Nebe",
       "name_arabic": "سُوْرَةُ النَّبَاِ",
       "verse_count": 40,
       "page_number": 582,
@@ -704,7 +704,7 @@
     },
     {
       "id": 79,
-      "name": "An-Naazi'aat",
+      "name": "Naziât",
       "name_arabic": "سُوْرَةُ النَّازِعَاتِ",
       "verse_count": 46,
       "page_number": 583,
@@ -713,7 +713,7 @@
     },
     {
       "id": 80,
-      "name": "Abasa",
+      "name": "Abese",
       "name_arabic": "سُوْرَةُ عَبَسَ",
       "verse_count": 42,
       "page_number": 585,
@@ -722,7 +722,7 @@
     },
     {
       "id": 81,
-      "name": "At-Takwir",
+      "name": "Tekvîr",
       "name_arabic": "سُوْرَةُ التَّكْوِيْرِ",
       "verse_count": 29,
       "page_number": 586,
@@ -731,7 +731,7 @@
     },
     {
       "id": 82,
-      "name": "Al-Infitaar",
+      "name": "İnfitâr",
       "name_arabic": "سُوْرَةُ الْاِنْفِطَارِ",
       "verse_count": 19,
       "page_number": 587,
@@ -740,7 +740,7 @@
     },
     {
       "id": 83,
-      "name": "Al-Mutaffifin",
+      "name": "Mutaffifîn",
       "name_arabic": "سُوْرَةُ المُطَفِّفِيْنَ",
       "verse_count": 36,
       "page_number": 587,
@@ -749,7 +749,7 @@
     },
     {
       "id": 84,
-      "name": "Al-Inshiqaaq",
+      "name": "İnşikâk",
       "name_arabic": "سُوْرَةُ الاِنْشِقَاقِ",
       "verse_count": 25,
       "page_number": 589,
@@ -758,7 +758,7 @@
     },
     {
       "id": 85,
-      "name": "Al-Burooj",
+      "name": "Burûc",
       "name_arabic": "سُوْرَةُ الْبُرُوْجِ",
       "verse_count": 22,
       "page_number": 590,
@@ -767,7 +767,7 @@
     },
     {
       "id": 86,
-      "name": "At-Taariq",
+      "name": "Târık",
       "name_arabic": "سُوْرَةُ الطَّارِقِ",
       "verse_count": 17,
       "page_number": 591,
@@ -776,7 +776,7 @@
     },
     {
       "id": 87,
-      "name": "Al-A'laa",
+      "name": "A'lâ",
       "name_arabic": "سُوْرَةُ الْاَعْلٰي",
       "verse_count": 19,
       "page_number": 591,
@@ -785,7 +785,7 @@
     },
     {
       "id": 88,
-      "name": "Al-Ghaashiya",
+      "name": "Gâşiye",
       "name_arabic": "سُوْرَةُ الْغَاشِيَةِ",
       "verse_count": 26,
       "page_number": 592,
@@ -794,7 +794,7 @@
     },
     {
       "id": 89,
-      "name": "Al-Fajr",
+      "name": "Fecr",
       "name_arabic": "سُوْرَةُ الْفَجْرِ",
       "verse_count": 30,
       "page_number": 593,
@@ -803,7 +803,7 @@
     },
     {
       "id": 90,
-      "name": "Al-Balad",
+      "name": "Beled",
       "name_arabic": "سُوْرَةُ الْبَلَدِ",
       "verse_count": 20,
       "page_number": 594,
@@ -812,7 +812,7 @@
     },
     {
       "id": 91,
-      "name": "Ash-Shams",
+      "name": "Şems",
       "name_arabic": "سُوْرَةُ الشَّمْسِ",
       "verse_count": 15,
       "page_number": 595,
@@ -821,7 +821,7 @@
     },
     {
       "id": 92,
-      "name": "Al-Lail",
+      "name": "Leyl",
       "name_arabic": "سُوْرَةُ الَّيْلِ",
       "verse_count": 21,
       "page_number": 595,
@@ -830,7 +830,7 @@
     },
     {
       "id": 93,
-      "name": "Ad-Dhuhaa",
+      "name": "Duhâ",
       "name_arabic": "سُوْرَةُ الضُّحٰي",
       "verse_count": 11,
       "page_number": 596,
@@ -839,7 +839,7 @@
     },
     {
       "id": 94,
-      "name": "Ash-Sharh",
+      "name": "İnşirâh",
       "name_arabic": "سُوْرَةُ الشَّرْحِ",
       "verse_count": 8,
       "page_number": 596,
@@ -848,7 +848,7 @@
     },
     {
       "id": 95,
-      "name": "At-Tin",
+      "name": "Tîn",
       "name_arabic": "سُوْرَةُ التِّيْنِ",
       "verse_count": 8,
       "page_number": 597,
@@ -857,7 +857,7 @@
     },
     {
       "id": 96,
-      "name": "Al-Alaq",
+      "name": "Alak",
       "name_arabic": "سُوْرَةُ الْعَلَقِ",
       "verse_count": 19,
       "page_number": 597,
@@ -866,7 +866,7 @@
     },
     {
       "id": 97,
-      "name": "Al-Qadr",
+      "name": "Kadir",
       "name_arabic": "سُوْرَةُ الْقَدْرِ",
       "verse_count": 5,
       "page_number": 598,
@@ -875,7 +875,7 @@
     },
     {
       "id": 98,
-      "name": "Al-Bayyina",
+      "name": "Beyyine",
       "name_arabic": "سُوْرَةُ الْبَيِّنَةِ",
       "verse_count": 8,
       "page_number": 598,
@@ -884,7 +884,7 @@
     },
     {
       "id": 99,
-      "name": "Az-Zalzala",
+      "name": "Zilzâl",
       "name_arabic": "سُوْرَةُ الزِّلْزَالِ",
       "verse_count": 8,
       "page_number": 599,
@@ -893,7 +893,7 @@
     },
     {
       "id": 100,
-      "name": "Al-Aadiyaat",
+      "name": "Âdiyât",
       "name_arabic": "سُوْرَةُ العٰدِيٰتِ",
       "verse_count": 11,
       "page_number": 599,
@@ -902,7 +902,7 @@
     },
     {
       "id": 101,
-      "name": "Al-Qaari'a",
+      "name": "Kâria",
       "name_arabic": "سُوْرَةُ الْقَارِعَةِ",
       "verse_count": 11,
       "page_number": 600,
@@ -911,7 +911,7 @@
     },
     {
       "id": 102,
-      "name": "At-Takaathur",
+      "name": "Tekâsür",
       "name_arabic": "سُوْرَةُ التَّكَاثُرِ",
       "verse_count": 8,
       "page_number": 600,
@@ -920,7 +920,7 @@
     },
     {
       "id": 103,
-      "name": "Al-Asr",
+      "name": "Asr",
       "name_arabic": "سُوْرَةُ الْعَصْرِ",
       "verse_count": 3,
       "page_number": 601,
@@ -929,7 +929,7 @@
     },
     {
       "id": 104,
-      "name": "Al-Humaza",
+      "name": "Hümeze",
       "name_arabic": "سُوْرَةُ الْهُمَزَةِ",
       "verse_count": 9,
       "page_number": 601,
@@ -938,7 +938,7 @@
     },
     {
       "id": 105,
-      "name": "Al-Fil",
+      "name": "Fîl",
       "name_arabic": "سُوْرَةُ الْفِيْلِ",
       "verse_count": 5,
       "page_number": 601,
@@ -947,7 +947,7 @@
     },
     {
       "id": 106,
-      "name": "Quraish",
+      "name": "Kureyş",
       "name_arabic": "سُوْرَةُ قُرَيْشٍ",
       "verse_count": 4,
       "page_number": 602,
@@ -956,7 +956,7 @@
     },
     {
       "id": 107,
-      "name": "Al-Maa'un",
+      "name": "Maûn",
       "name_arabic": "سُوْرَةُ الْمَاعُوْنِ",
       "verse_count": 7,
       "page_number": 602,
@@ -965,7 +965,7 @@
     },
     {
       "id": 108,
-      "name": "Al-Kawthar",
+      "name": "Kevser",
       "name_arabic": "سُوْرَةُ الْكَوْثَرِ",
       "verse_count": 3,
       "page_number": 602,
@@ -974,7 +974,7 @@
     },
     {
       "id": 109,
-      "name": "Al-Kaafiroon",
+      "name": "Kâfirûn",
       "name_arabic": "سُوْرَةُ الْكَافِرُوْنَ",
       "verse_count": 6,
       "page_number": 603,
@@ -983,7 +983,7 @@
     },
     {
       "id": 110,
-      "name": "An-Nasr",
+      "name": "Nasr",
       "name_arabic": "سُوْرَةُ النَّصْرِ",
       "verse_count": 3,
       "page_number": 603,
@@ -992,7 +992,7 @@
     },
     {
       "id": 111,
-      "name": "Al-Masad",
+      "name": "Tebbet",
       "name_arabic": "سُوْرَةُ المَسَدِ",
       "verse_count": 5,
       "page_number": 603,
@@ -1001,7 +1001,7 @@
     },
     {
       "id": 112,
-      "name": "Al-Ikhlaas",
+      "name": "İhlâs",
       "name_arabic": "سُوْرَةُ الْاِخْلَاصِ",
       "verse_count": 4,
       "page_number": 604,
@@ -1010,7 +1010,7 @@
     },
     {
       "id": 113,
-      "name": "Al-Falaq",
+      "name": "Felak",
       "name_arabic": "سُوْرَةُ الْفَلَقِ",
       "verse_count": 5,
       "page_number": 604,
@@ -1019,7 +1019,7 @@
     },
     {
       "id": 114,
-      "name": "An-Naas",
+      "name": "Nâs",
       "name_arabic": "سُوْرَةُ النَّاسِ",
       "verse_count": 6,
       "page_number": 604,

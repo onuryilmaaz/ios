@@ -230,6 +230,33 @@ private struct LiveRing<Center: View>: View {
   }
 }
 
+/// Kompakt ada sağ tarafı: 1 saatten uzun beklerken ezan saati (08:09; vakit halkadaki simgeden anlaşılır),
+/// son saatte canlı sayaç (45:12). Geçiş anında kartı sunucu push'u yeniler (`PrayerLiveActivity.hourMark`).
+private struct CompactTrailing: View {
+  let model: LAModel
+
+  var body: some View {
+    let now = Date()
+    let end = max(now, model.endDate)
+    Group {
+      if end.timeIntervalSince(now) > 3600 {
+        // Dar alan (yalnız ezan saati): ada genişlerse sistem kartı adada göstermeyebiliyor.
+        Text(model.endTime)
+          .foregroundColor(model.soft)
+          .fixedSize()
+      } else {
+        // Sayaç metni kendiliğinden geniş yer ister; "59:59" kadar alanla sınırlanır.
+        Text(timerInterval: now...end, pauseTime: nil, countsDown: true)
+          .foregroundColor(model.soft)
+          .multilineTextAlignment(.trailing)
+          .frame(width: 30, alignment: .trailing)
+      }
+    }
+    .font(.system(size: 11, weight: .semibold)).monospacedDigit()
+    .lineLimit(1)
+  }
+}
+
 private struct Countdown: View {
   let model: LAModel
   let size: CGFloat
@@ -403,9 +430,21 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
         }
 
       } compactLeading: {
-        Image(systemName: m.isSahur && !m.expired ? "moon.fill" : m.icon)
-          .font(.system(size: 13, weight: .semibold))
-          .foregroundColor(m.isSahur && !m.expired ? m.soft : m.tint)
+        if m.expired {
+          Image(systemName: m.icon)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundColor(m.tint)
+        } else {
+          LiveRing(
+            from: m.isSahur ? m.sahurStart : (m.state.startTimeMs > 0 ? Date(timeIntervalSince1970: m.state.startTimeMs / 1000) : nil),
+            to: m.endDate, fallback: m.progress ?? 0, tint: m.tint, lineWidth: 2
+          ) {
+            Image(systemName: m.isSahur ? "moon.fill" : m.icon)
+              .font(.system(size: 9, weight: .bold))
+              .foregroundColor(m.tint)
+          }
+          .frame(width: 18, height: 18)
+        }
 
       } compactTrailing: {
         if m.expired {
@@ -413,11 +452,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
             .font(.system(size: 12, weight: .semibold))
             .foregroundColor(m.soft)
         } else {
-          Text(timerInterval: Date()...max(Date(), m.endDate), pauseTime: nil, countsDown: true)
-            .font(.system(size: 13, weight: .semibold)).monospacedDigit()
-            .foregroundColor(m.soft)
-            .multilineTextAlignment(.trailing)
-            .frame(width: 46, alignment: .trailing)
+          CompactTrailing(model: m)
         }
 
       } minimal: {

@@ -39,8 +39,10 @@ SRC_WHITE = (1.0, 1.0, 1.0)
 DROP_LAYERS = {"Glow", "BG", "Logo rings"}  # son karede logo çerçevesiz (halkalar yok)
 
 # Kaynak 60 fps, 285 kare (4,75 sn): soğuk açılış için uzun. Kareler aynı kalır, oynatma hızı
-# 1,3 kat (78 fps, ~3,65 sn). Değişirse SplashSequence.animationMs (iOS ve Android) de değişir.
-FPS = 78
+# 100 fps; son hareket (logo yazısı) 258. karede biter, sonrası END_FRAME'de kesilir (~2,62 sn).
+# Değişirse SplashSequence.animationMs (iOS ve Android) de değişir.
+FPS = 100
+END_FRAME = 262
 
 # Cami kaynakta ekranı kenardan kenara dolduruyordu. Cami sahnesini taşıyan "Zoom" boş katmanı
 # başlangıçta küçültülür ve cami ekranın ortasına alınır; yakınlaşmanın son değeri (hilalin logoya
@@ -281,6 +283,7 @@ def main():
     d = json.load(f)
   d["nm"] = "Salah Splash"
   d["fr"] = FPS
+  d["op"] = END_FRAME
   d["layers"] = [l for l in d["layers"] if l["nm"] not in DROP_LAYERS]
   recolor(d["layers"])
   shrink_mosque(d["layers"])

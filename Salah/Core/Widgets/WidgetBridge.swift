@@ -320,6 +320,9 @@ enum PrayerLiveActivity {
     }
   }
 
+  /// Kompakt adanın sayaca geçtiği an: bitişten bu kadar önce (+30 sn pay, push erken gelse de sayaç görünsün).
+  static let hourMark: TimeInterval = 3600 - 30
+
   /// Sunucu push gönderebiliyorsa true (uç yok / APNs ayarsız / hata: false).
   private static func schedulePushes(_ token: String, initial: PrayerWindow, timeline: [(at: Date, window: PrayerWindow)], fallback: (PrayerWindow) -> PrayerWindow) async -> Bool {
     struct Response: Decodable { let pushEnabled: Bool? }
@@ -339,8 +342,21 @@ enum PrayerLiveActivity {
       previous = item.window
       return .object(obj)
     }
+    // Kompakt ada 1 saat kala ezan saatinden canlı sayaca geçer: o an kart aynı durumla yeniden çizilir.
+    var marks: [JSONValue] = []
+    let windows: [(at: Date, window: PrayerWindow)] = [(Date(), initial)] + timeline
+    for (index, item) in windows.enumerated() {
+      let at = item.window.end.addingTimeInterval(-hourMark)
+      guard at > Date().addingTimeInterval(30), at > item.at else { continue }
+      let next = index + 1 < windows.count ? windows[index + 1].window : fallback(item.window)
+      var s = state(item.window, follow: next)
+      // İçerik değişmezse sistem güncellemeyi yok sayabilir: zararsız bir alan 1 ms kaydırılır.
+      if s.startTimeMs > 0 { s.startTimeMs += 1 } else if let f = s.followStartMs { s.followStartMs = f + 1 }
+      marks.append(.object(["atMs": .number(at.timeIntervalSince1970 * 1000), "state": s.json]))
+    }
+    let all = Array((updates + marks).sorted { ($0.atMs ?? 0) < ($1.atMs ?? 0) }.prefix(16))
     coveredUntil = timeline.last?.at ?? Date()
-    let res = try? await APIClient.shared.post("/live-activity/schedule", body: ["pushToken": .string(token), "updates": .array(updates)], as: Response.self)
+    let res = try? await APIClient.shared.post("/live-activity/schedule", body: ["pushToken": .string(token), "updates": .array(all)], as: Response.self)
     return res?.pushEnabled == true
   }
 
@@ -421,6 +437,13 @@ enum PrayerLiveActivity {
     for fresh in Activity<SitePongActivityAttributes>.activities where fresh.id == id {
       await fresh.end(ActivityContent(state: s, staleDate: nil), dismissalPolicy: .after(dismissAt))
     }
+  }
+}
+
+private extension JSONValue {
+  var atMs: Double? {
+    if case .object(let o) = self, case .number(let n)? = o["atMs"] { return n }
+    return nil
   }
 }
 
