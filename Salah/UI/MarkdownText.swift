@@ -38,6 +38,7 @@ nonisolated enum Markdown {
         flush()
         out.append(.number(marker: "\(m[1]).", text: m[2]))
       } else {
+        if let last = paragraph.last, isArabic(last) != isArabic(line) { flush() }
         paragraph.append(line)
       }
     }
@@ -66,9 +67,23 @@ nonisolated enum Markdown {
     return spans.filter { !$0.text.isEmpty }
   }
 
+  /// Satırın çoğu Arapça harf mi (sağa hizalama için).
+  static func isArabic(_ text: String) -> Bool {
+    var arabic = 0, letters = 0
+    for scalar in text.unicodeScalars where scalar.properties.isAlphabetic {
+      letters += 1
+      if (0x0600...0x06FF).contains(scalar.value) || (0x0750...0x077F).contains(scalar.value) || (0xFB50...0xFDFF).contains(scalar.value) || (0xFE70...0xFEFF).contains(scalar.value) { arabic += 1 }
+    }
+    return letters > 0 && arabic * 2 > letters
+  }
+
   /// Kopyalama/paylaşım için işaretsiz düz metin.
-  static func strip(_ input: String) -> String {
-    blocks(input).map { block in
+  static func strip(_ block: Block) -> String { strip(blocks: [block]) }
+
+  static func strip(_ input: String) -> String { strip(blocks: blocks(input)) }
+
+  private static func strip(blocks: [Block]) -> String {
+    blocks.map { block in
       func plain(_ s: String) -> String { inline(s).map(\.text).joined() }
       switch block {
       case .heading(let t), .paragraph(let t): return plain(t)
@@ -96,10 +111,20 @@ struct MarkdownText: View {
   var color: Color
   var italic = false
   var lineSpacing: CGFloat = 4
+  @Environment(\.layoutDirection) private var direction
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       ForEach(Array(Markdown.blocks(text).enumerated()), id: \.offset) { _, block in
+        blockView(block)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .environment(\.layoutDirection, Markdown.isArabic(Markdown.strip(block)) ? .rightToLeft : direction)
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func blockView(_ block: Markdown.Block) -> some View {
         switch block {
         case .heading(let t):
           styled(t).fontWeight(.semibold)
@@ -118,8 +143,6 @@ struct MarkdownText: View {
           }
           .font(.system(size: size)).foregroundStyle(color)
         }
-      }
-    }
   }
 
   private func styled(_ value: String) -> Text {

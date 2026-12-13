@@ -132,8 +132,10 @@ struct MushafReaderView: View {
           HStack(spacing: 5.25) {
             Ionicon("information-circle-outline", size: 13, color: sepia ? .white : ct.accent)
             Text(t(QuranReadingStore.shared.mushafWords && MushafService.showsMeanings ? "mushaf.hintWords" : "mushaf.hint")).font(.system(size: 12, weight: .medium)).foregroundStyle(sepia ? .white : ct.ink)
-          }.padding(.horizontal, 12.25).padding(.vertical, 7).background(sepia ? Forest.s900.opacity(0.85) : ct.surface, in: .capsule)
+              .multilineTextAlignment(.center).minimumScaleFactor(0.85)
+          }.padding(.horizontal, 14).padding(.vertical, 7).background(sepia ? Forest.s900.opacity(0.85) : ct.surface, in: .capsule)
             .overlay { if !sepia { Capsule().stroke(ct.line, lineWidth: 1) } }
+            .padding(.horizontal, 21)
             .frame(maxHeight: .infinity, alignment: .bottom).padding(.bottom, 44).allowsHitTesting(false)
         }
       }
