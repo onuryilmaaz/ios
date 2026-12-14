@@ -164,7 +164,8 @@ private final class PanelBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
     guard let entry else { return }
     loading = true
     failed = false
-    main?.load(URLRequest(url: entry))
+    // Güncel giriş sayfasını yükle; eski panel sürümü tek kullanımlık bileti tanımayabilir.
+    main?.load(URLRequest(url: entry, cachePolicy: .reloadIgnoringLocalCacheData))
   }
 
   private func allowed(_ url: URL?) -> Bool {
