@@ -203,6 +203,18 @@
     "burgundy": "Burdeos"
   },
   "assistant": {
+    "report": {
+      "action": "Reportar respuesta",
+      "title": "¿Por qué reportas esta respuesta?",
+      "disclosure": "Elige un motivo para enviar esta respuesta al equipo de Salah para revisión. Tu pregunta y el resto del chat no se envían.",
+      "inappropriate": "Contenido inapropiado",
+      "inaccurate": "Información incorrecta",
+      "other": "Otro",
+      "sending": "Enviando reporte…",
+      "sent": "Reportado",
+      "thanks": "Recibimos tu reporte para revisión. Gracias.",
+      "failed": "No se pudo enviar tu reporte. Comprueba tu conexión e inténtalo de nuevo con el botón debajo de la respuesta."
+    },
     "copy": "Copiar",
     "newChat": "Nuevo chat",
     "share": "Compartir",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Apariencia",
+    "badgeCount": "Insignias",
+    "currentStreak": "Racha actual",
+    "longestStreak": "Racha más larga",
+    "themeDarkShort": "Oscuro",
+    "themeLightShort": "Claro",
     "ozelGunHint": "Se activará la congelación de racha para días especiales (menstruación).",
     "account": "Cuenta",
     "adminPanel": "Panel de administración",

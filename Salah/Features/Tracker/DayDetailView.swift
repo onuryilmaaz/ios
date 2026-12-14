@@ -111,8 +111,9 @@ struct DayDetailView: View {
       var data: [TrackerLog]?
     }
     // Eski sunucuda bu uç yok: liste boş kalır, ekleme yine çalışır.
+    let deletes = OfflineQueue.shared.pendingTrackerDeletes()
     guard let res = try? await APIClient.shared.get("/tracker/by-date/\(date)", as: Response.self), res.success else { return }
-    logs = (res.data ?? []).filter { $0.type != nil }
+    logs = TrackerStore.shared.visibleServerLogs(res.data ?? [], earlierDeletes: deletes)
   }
 
   private func delete(_ log: TrackerLog) async {

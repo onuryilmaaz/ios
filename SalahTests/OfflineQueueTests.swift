@@ -77,6 +77,30 @@ struct OfflineQueueTests {
     #expect(queue.pendingCount == 0)
   }
 
+  @Test func trackerCancellationSurvivesALostCreationResponse() async throws {
+    let ref = "offline-1700000000000-aabbcc"
+    let cancel = "/tracker/by-client-ref/\(ref)"
+    var items: [OfflineQueue.Item] = []
+    let fixture = Fixture()
+    let queue = OfflineQueue(read: { items }, write: { items = $0 }, send: { item in
+      fixture.sent.append(item)
+      if item.method == "post" {
+        await withCheckedContinuation { fixture.continuation = $0 }
+        throw URLError(.timedOut)
+      }
+    })
+    queue.enqueue(method: "post", url: "/tracker", body: ["date": .string("2026-12-14")], clientRef: ref)
+    let flush = Task { await queue.flush() }
+    try await fixture.waitForSend()
+    queue.enqueue(method: "delete", url: cancel, body: nil, clientRef: ref, replacingClientRef: true)
+    #expect(queue.pendingTrackerDeletes() == [ref])
+    fixture.resume()
+    #expect(await flush.value == 1)
+    #expect(fixture.sent.map(\.url) == ["/tracker", cancel])
+    #expect(fixture.sent.first?.requestBody?["client_ref"] == .string(ref))
+    #expect(items.isEmpty)
+  }
+
   @Test func removedWaitingEntryIsNeverReintroduced() async throws {
     let fixture = Fixture()
     let queue = fixture.queue()

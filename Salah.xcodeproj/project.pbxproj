@@ -215,6 +215,7 @@
 		6BF5C3C5368A4316704F8887 /* DayRingGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FD2B8F60CDE3C37A71F15 /* DayRingGeometry.swift */; };
 		6DE39837D22F7259D2D5CF7A /* VerseListenButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A6312FD4200E8CE2995359 /* VerseListenButton.swift */; };
 		6EBCB5FA08793DD5C95AFE9C /* notif_ezan.caf in Resources */ = {isa = PBXBuildFile; fileRef = 20837FCE0C663F7883782C28 /* notif_ezan.caf */; };
+		6F71FD18F054DB49B03C3363 /* AiReportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */; };
 		6FDF22D2F0CAF6A505E8666B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1321C431D8179FF7AC36B0A /* SettingsView.swift */; };
 		6FFFF7F4AB255FF31D8DC1C2 /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
 		70B4855988D8A93E16D99B78 /* DailyInspirationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9572439A490C31896F211CB6 /* DailyInspirationCard.swift */; };
@@ -671,6 +672,7 @@
 		26E68430EE8E20A0AEE6AC14 /* Ionicons.glyphmap.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Ionicons.glyphmap.json; sourceTree = "<group>"; };
 		2743EF87A3C0A3EDB6136EAF /* hadiths_v2.db */ = {isa = PBXFileReference; path = hadiths_v2.db; sourceTree = "<group>"; };
 		2882A7B5B1D9E061C7DC190F /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiReportButton.swift; sourceTree = "<group>"; };
 		28E27354C92BAF7C6965EA1B /* OrgLogoShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrgLogoShared.swift; sourceTree = "<group>"; };
 		2977B761A04C9EC8EBE38B9D /* LearnCourseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnCourseView.swift; sourceTree = "<group>"; };
 		2ABBC1D6D420BE94A0C2B09A /* OzelGunTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OzelGunTests.swift; sourceTree = "<group>"; };
@@ -1554,6 +1556,7 @@
 		600F9D43BC3F0AD9972CC502 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */,
 				16FBC93511EF15F7A310E87C /* AlertDialog.swift */,
 				344792F63AD9E0076411C6BD /* Badge.swift */,
 				F8B2F39640F00C371833D9D8 /* BrandMarks.swift */,
@@ -2846,6 +2849,7 @@
 				597C727FE1C811A59C45FC97 /* AdminPreview.swift in Sources */,
 				B7FA7EA9236D1B910ED4435B /* AdminUsersStore.swift in Sources */,
 				50BD843B6C5012B5D6E3C4B9 /* AdminViews.swift in Sources */,
+				6F71FD18F054DB49B03C3363 /* AiReportButton.swift in Sources */,
 				8913A60C95E402E45FCAA111 /* AlarmKitBridge.swift in Sources */,
 				BB812A36101737F11B023CDC /* AlarmPlan.swift in Sources */,
 				3267D880DDA70C96F5AADC3E /* AlarmStore.swift in Sources */,

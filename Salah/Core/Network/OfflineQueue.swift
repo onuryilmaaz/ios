@@ -12,7 +12,7 @@ final class OfflineQueue {
     read: { LocalStore.decode([Item].self, key) ?? [] },
     write: { LocalStore.encode($0, for: key) },
     send: { item in
-      try await APIClient.shared.send(item.method.uppercased(), item.url, body: item.body)
+      try await APIClient.shared.send(item.method.uppercased(), item.url, body: item.requestBody)
     },
     canFlush: { !DebugLaunch.isIsolated && AuthStore.shared.isAuthenticated }
   )
@@ -24,6 +24,14 @@ final class OfflineQueue {
     var body: JSONValue?
     var clientRef: String?
     var queuedAt: String
+
+    var requestBody: JSONValue? {
+      // Eski sürümden taşınan ibadet kayıtlarında kimlik yalnız kuyrukta bulunur.
+      guard method.lowercased() == "post", url == "/tracker",
+            let clientRef, case .object(var payload) = body else { return body }
+      if payload["client_ref"] == nil { payload["client_ref"] = .string(clientRef) }
+      return .object(payload)
+    }
   }
 
   private static let key = "@salah_offline_queue"
@@ -53,7 +61,7 @@ final class OfflineQueue {
     pendingCount = read().count
   }
 
-  func enqueue(method: String, url: String, body: JSONValue?, clientRef: String? = nil) {
+  func enqueue(method: String, url: String, body: JSONValue?, clientRef: String? = nil, replacingClientRef: Bool = false) {
     let item = Item(
       id: "q_\(Int(Date().timeIntervalSince1970 * 1000))_\(String(UUID().uuidString.prefix(6)).lowercased())",
       method: method,
@@ -62,13 +70,21 @@ final class OfflineQueue {
       clientRef: clientRef,
       queuedAt: ISO8601DateFormatter.withFractionalSeconds.string(from: Date())
     )
-    write(Array((read() + [item]).suffix(Self.maxSize)))
+    let pending = read().filter { !replacingClientRef || $0.clientRef != clientRef }
+    write(Array((pending + [item]).suffix(Self.maxSize)))
   }
 
   /// Kuyrukta HÂLÂ bekleyen kayıtların clientRef'leri: hangi iyimser (offline)
   /// kaydın gerçekten sunucuya gitmediğini bilmenin tek güvenilir yolu.
   func pendingClientRefs() -> Set<String> {
     Set(read().compactMap(\.clientRef))
+  }
+
+  func pendingTrackerDeletes() -> Set<String> {
+    Set(read().compactMap { item in
+      guard item.method.lowercased() == "delete", item.url.hasPrefix("/tracker/") else { return nil }
+      return item.url.split(separator: "/").last.map(String.init)
+    })
   }
 
   /// Sunucuya hiç gitmemiş offline kaydı iptal eder.
@@ -105,6 +121,8 @@ final class OfflineQueue {
         try await send(item)
         synced += 1
       } catch {
+        // Bu sırada iptalle değiştirilen isteği yeniden deneme.
+        if !read().contains(where: { $0.id == item.id }) { continue }
         if error.isNetworkError { break }
         // Refresh servisi 503 döndüğünde asıl istek hâlâ 401 olabilir.
         // Yetki, zaman aşımı ve hız sınırı hataları da yeniden denenmelidir.

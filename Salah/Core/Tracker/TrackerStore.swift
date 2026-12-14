@@ -3,7 +3,7 @@ import Foundation
 /// Bugünkü ibadet kayıtları. RN'deki modules/tracker/tracker.store.ts ile aynı
 /// davranış ve aynı cache (`@salah_tracker_cache`):
 /// - Çevrimdışı eklenen kayıt `offline-` önekli geçici id alır, istek kuyruğa girer
-///   (clientRef = geçici id); sunucuya gitmeden silinirse/düzenlenirse kuyruk güncellenir.
+///   (clientRef = geçici id); silme isteği kuyruktaki eklemenin yerini alır.
 /// - Sunucudan liste gelince yalnız HÂLÂ kuyrukta bekleyen offline kayıtlar korunur.
 @Observable
 final class TrackerStore {
@@ -57,11 +57,18 @@ final class TrackerStore {
     isLoading = true
     defer { isLoading = false }
     // Offline: diskteki kayıtlar korunur.
+    let deletes = OfflineQueue.shared.pendingTrackerDeletes()
     guard let res = try? await APIClient.shared.get("/tracker/today", as: Response.self), res.success else { return }
     let pending = OfflineQueue.shared.pendingClientRefs()
-    let server = (res.data ?? []).filter { $0.type != nil }
-    let stillOffline = todayLogs.filter { isOffline($0.id) && pending.contains($0.id) }
+    let server = visibleServerLogs(res.data ?? [], earlierDeletes: deletes)
+    let received = Set(server.compactMap(\.client_ref))
+    let stillOffline = todayLogs.filter { isOffline($0.id) && pending.contains($0.id) && !received.contains($0.id) }
     set(server + stillOffline, date: localDateString())
+  }
+
+  func visibleServerLogs(_ logs: [TrackerLog], earlierDeletes: Set<String> = []) -> [TrackerLog] {
+    let deletes = earlierDeletes.union(OfflineQueue.shared.pendingTrackerDeletes())
+    return logs.filter { $0.type != nil && !deletes.contains($0.id) && !deletes.contains($0.client_ref ?? "") }
   }
 
   @discardableResult
@@ -71,25 +78,28 @@ final class TrackerStore {
       var success: Bool
       var data: TrackerLog?
     }
-    var body: [String: JSONValue] = ["activity_type": .string(type.rawValue), "value": value]
+    let now = Date()
+    let today = localDateString(now)
+    let targetDate = date ?? today
+    let ref = Self.offlinePrefix + UUID().uuidString.lowercased()
+    var body: [String: JSONValue] = [
+      "activity_type": .string(type.rawValue), "value": value, "client_ref": .string(ref),
+    ]
     if let notes { body["notes"] = .string(notes) }
-    let past = date.map { $0 != localDateString() } ?? false
     if let date { body["date"] = .string(date) }
+    let past = targetDate != today
     do {
       let res: Response = try await APIClient.shared.post("/tracker", body: .object(body))
       guard res.success, let log = res.data else { return nil }
-      if !past { set(todayLogs + [log], date: logsDate) }
+      if !past { set(todayLogs.filter { $0.id != log.id } + [log], date: logsDate) }
       return log
     } catch where error.isNetworkError {
-      let now = Date()
-      let date = date ?? localDateString(now)
-      let tempId = "\(Self.offlinePrefix)\(Int(now.timeIntervalSince1970 * 1000))-\(String(UUID().uuidString.prefix(6)).lowercased())"
       let optimistic = TrackerLog(
-        id: tempId, date: date, activity_type: type.rawValue, value: value, notes: notes,
+        id: ref, date: targetDate, activity_type: type.rawValue, value: value, notes: notes,
         created_at: ISO8601DateFormatter.withFractionalSeconds.string(from: now))
-      if !past { set(todayLogs + [optimistic], date: date) }
-      body["date"] = .string(date)
-      OfflineQueue.shared.enqueue(method: "post", url: "/tracker", body: .object(body), clientRef: tempId)
+      if !past { set(todayLogs + [optimistic], date: targetDate) }
+      body["date"] = .string(targetDate)
+      OfflineQueue.shared.enqueue(method: "post", url: "/tracker", body: .object(body), clientRef: ref)
       return optimistic
     }
   }
@@ -98,9 +108,13 @@ final class TrackerStore {
     let previous = todayLogs
     set(todayLogs.filter { $0.id != id }, date: logsDate)
 
-    // Sunucuya hiç gitmemiş kayıt: kuyruktaki eklemeyi iptal etmek yeterli.
     if isOffline(id) {
-      OfflineQueue.shared.remove(clientRef: id)
+      guard AppControlStore.shared.supports("trackerOperations") else {
+        OfflineQueue.shared.remove(clientRef: id)
+        return
+      }
+      OfflineQueue.shared.enqueue(method: "delete", url: "/tracker/by-client-ref/\(id)", body: nil, clientRef: id, replacingClientRef: true)
+      await OfflineQueue.shared.flush()
       return
     }
     do {

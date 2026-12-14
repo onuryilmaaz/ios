@@ -418,6 +418,7 @@ private struct DuaMoodFinder: View {
   @State private var text = ""
   @State private var loading = false
   @State private var suggestion: (message: String?, duas: [Dua])?
+  @State private var reportID: UUID?
 
   var body: some View {
     let dark = tokens.isDark
@@ -438,6 +439,7 @@ private struct DuaMoodFinder: View {
           Button {
             Haptics.impact(.light)
             activeKey = s.key
+            reportID = nil
             suggestion = (nil, DuaLibrary.duas(ids: s.duaIds))
           } label: {
             HStack(spacing: 5.25) {
@@ -489,6 +491,7 @@ private struct DuaMoodFinder: View {
         VStack(alignment: .leading, spacing: 7) {
           if let message = suggestion.message, !message.isEmpty {
             MarkdownText(text: message, size: 12, color: tokens.pick(Accent.s200, Accent.s800, styled: tokens.accent), italic: true)
+            if let reportID { AiReportButton(reply: message).id(reportID) }
           }
           ForEach(suggestion.duas) { dua in
             Button {
@@ -522,9 +525,11 @@ private struct DuaMoodFinder: View {
     Haptics.impact(.medium)
     loading = true
     activeKey = nil
+    reportID = nil
     defer { loading = false }
     if let ai = await DuaLibrary.suggest(feeling: feeling) {
       suggestion = (ai.message, ai.duas)
+      reportID = UUID()
     } else if let situation = DuaLibrary.matchSituation(feeling) {
       suggestion = (t("dua.mood.matched", ["label": situation.label]), DuaLibrary.duas(ids: situation.duaIds))
     } else {

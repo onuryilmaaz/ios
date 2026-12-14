@@ -29,10 +29,11 @@ struct TrackerLog: Codable, Equatable, Identifiable, Sendable {
   var value: JSONValue
   var notes: String?
   var created_at: String?
+  var client_ref: String?
 
   var type: ActivityType? { ActivityType(rawValue: activity_type) }
 
-  enum CodingKeys: String, CodingKey { case id, date, activity_type, value, notes, created_at }
+  enum CodingKeys: String, CodingKey { case id, date, activity_type, value, notes, created_at, client_ref }
 
   init(id: String, date: String, activity_type: String, value: JSONValue, notes: String?, created_at: String?) {
     self.id = id
@@ -56,6 +57,7 @@ struct TrackerLog: Codable, Equatable, Identifiable, Sendable {
     value = (try? c.decode(JSONValue.self, forKey: .value)) ?? .object([:])
     notes = try? c.decodeIfPresent(String.self, forKey: .notes)
     created_at = try? c.decodeIfPresent(String.self, forKey: .created_at)
+    client_ref = try? c.decodeIfPresent(String.self, forKey: .client_ref)
   }
 
   /// Değer alanı sayı olarak (yoksa 0).

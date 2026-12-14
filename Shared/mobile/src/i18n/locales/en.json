@@ -203,6 +203,18 @@
     "burgundy": "Burgundy"
   },
   "assistant": {
+    "report": {
+      "action": "Report reply",
+      "title": "Why are you reporting this reply?",
+      "disclosure": "Choose a reason to send this reply to the Salah team for review. Your question and the rest of the chat are not sent.",
+      "inappropriate": "Inappropriate content",
+      "inaccurate": "Incorrect information",
+      "other": "Other",
+      "sending": "Reporting…",
+      "sent": "Reported",
+      "thanks": "Your report was received for review. Thank you.",
+      "failed": "Could not send your report. Check your connection and try again using the button below the reply."
+    },
     "copy": "Copy",
     "newChat": "New chat",
     "share": "Share",

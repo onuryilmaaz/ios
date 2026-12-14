@@ -203,6 +203,18 @@
     "burgundy": "Bordeaux"
   },
   "assistant": {
+    "report": {
+      "action": "Signaler la réponse",
+      "title": "Pourquoi signalez-vous cette réponse ?",
+      "disclosure": "Choisissez une raison pour envoyer cette réponse à l'équipe Salah pour examen. Votre question et le reste de la conversation ne sont pas envoyés.",
+      "inappropriate": "Contenu inapproprié",
+      "inaccurate": "Information incorrecte",
+      "other": "Autre",
+      "sending": "Signalement…",
+      "sent": "Signalé",
+      "thanks": "Votre signalement a été reçu pour examen. Merci.",
+      "failed": "Impossible d'envoyer le signalement. Vérifiez votre connexion et réessayez avec le bouton sous la réponse."
+    },
     "copy": "Copier",
     "newChat": "Nouvelle discussion",
     "share": "Partager",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Apparence",
+    "badgeCount": "Badges",
+    "currentStreak": "Série actuelle",
+    "longestStreak": "Plus longue série",
+    "themeDarkShort": "Sombre",
+    "themeLightShort": "Clair",
     "ozelGunHint": "Le gel de la série pour les jours particuliers (menstruation) sera activé.",
     "account": "Compte",
     "adminPanel": "Panneau d'administration",

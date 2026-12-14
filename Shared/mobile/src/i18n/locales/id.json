@@ -203,6 +203,18 @@
     "burgundy": "Merah marun"
   },
   "assistant": {
+    "report": {
+      "action": "Laporkan jawaban",
+      "title": "Mengapa Anda melaporkan jawaban ini?",
+      "disclosure": "Pilih alasan untuk mengirim jawaban ini ke tim Salah untuk ditinjau. Pertanyaan Anda dan sisa obrolan tidak dikirim.",
+      "inappropriate": "Konten tidak pantas",
+      "inaccurate": "Informasi salah",
+      "other": "Lainnya",
+      "sending": "Melaporkan…",
+      "sent": "Dilaporkan",
+      "thanks": "Laporan Anda diterima untuk ditinjau. Terima kasih.",
+      "failed": "Laporan tidak dapat dikirim. Periksa koneksi Anda dan coba lagi dengan tombol di bawah jawaban."
+    },
     "copy": "Salin",
     "newChat": "Obrolan baru",
     "share": "Bagikan",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Tampilan",
+    "badgeCount": "Lencana",
+    "currentStreak": "Rentetan saat ini",
+    "longestStreak": "Rentetan terpanjang",
+    "themeDarkShort": "Gelap",
+    "themeLightShort": "Terang",
     "ozelGunHint": "Pembekuan rangkaian untuk hari-hari khusus (haid) akan diaktifkan.",
     "account": "Akun",
     "adminPanel": "Panel admin",

@@ -203,6 +203,18 @@
     "burgundy": "Bordeaux"
   },
   "assistant": {
+    "report": {
+      "action": "Segnala risposta",
+      "title": "Perché segnali questa risposta?",
+      "disclosure": "Scegli un motivo per inviare questa risposta al team di Salah per la revisione. La tua domanda e il resto della chat non vengono inviati.",
+      "inappropriate": "Contenuto inappropriato",
+      "inaccurate": "Informazione errata",
+      "other": "Altro",
+      "sending": "Invio segnalazione…",
+      "sent": "Segnalata",
+      "thanks": "Segnalazione ricevuta per la revisione. Grazie.",
+      "failed": "Impossibile inviare la segnalazione. Controlla la connessione e riprova dal pulsante sotto la risposta."
+    },
     "copy": "Copia",
     "newChat": "Nuova chat",
     "share": "Condividi",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Aspetto",
+    "badgeCount": "Badge",
+    "currentStreak": "Serie attuale",
+    "longestStreak": "Serie più lunga",
+    "themeDarkShort": "Scuro",
+    "themeLightShort": "Chiaro",
     "ozelGunHint": "Verrà attivato il congelamento della serie per i giorni speciali (ciclo mestruale).",
     "account": "Account",
     "adminPanel": "Pannello admin",

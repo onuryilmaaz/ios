@@ -203,6 +203,18 @@
     "burgundy": "Bordeaux"
   },
   "assistant": {
+    "report": {
+      "action": "Antwort melden",
+      "title": "Warum meldest du diese Antwort?",
+      "disclosure": "Wähle einen Grund, um diese Antwort zur Prüfung an das Salah-Team zu senden. Deine Frage und der Rest des Chats werden nicht gesendet.",
+      "inappropriate": "Unangemessener Inhalt",
+      "inaccurate": "Falsche Information",
+      "other": "Sonstiges",
+      "sending": "Wird gemeldet…",
+      "sent": "Gemeldet",
+      "thanks": "Deine Meldung ist zur Prüfung eingegangen. Danke.",
+      "failed": "Deine Meldung konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es über die Taste unter der Antwort erneut."
+    },
     "copy": "Kopieren",
     "newChat": "Neuer Chat",
     "share": "Teilen",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Darstellung",
+    "badgeCount": "Abzeichen",
+    "currentStreak": "Aktuelle Serie",
+    "longestStreak": "Längste Serie",
+    "themeDarkShort": "Dunkel",
+    "themeLightShort": "Hell",
     "ozelGunHint": "Der Serienschutz für besondere Tage (Menstruation) wird aktiviert.",
     "account": "Konto",
     "adminPanel": "Admin-Bereich",

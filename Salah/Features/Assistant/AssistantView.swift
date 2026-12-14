@@ -10,6 +10,7 @@ final class AssistantModel {
     let role: Role
     let text: String
     var sources: [Source] = []
+    var reportable = false
   }
 
   /// Sunucunun `sources` alanı (opsiyonel; eski sunucuda yok).
@@ -67,7 +68,7 @@ final class AssistantModel {
         "/assistant/chat",
         body: ["messages": .array(history), "language": .string(Localizer.shared.serverLanguage)],
         as: Response.self)
-      messages.append(Message(role: .model, text: res.data?.reply ?? t("assistant.fallbackReply"), sources: res.data?.sources ?? []))
+      messages.append(Message(role: .model, text: res.data?.reply ?? t("assistant.fallbackReply"), sources: res.data?.sources ?? [], reportable: res.data?.reply != nil))
     } catch {
       let unavailable = (error as? APIError)?.status == 503
       messages.append(Message(role: .model, text: t(unavailable ? "assistant.unavailable" : "assistant.error")))
@@ -359,7 +360,7 @@ struct AssistantView: View {
 
   private func actions(_ m: AssistantModel.Message) -> some View {
     let look = tokens.learn
-    return HStack(spacing: 6) {
+    return FlowLayout(spacing: 6) {
       Button {
         copy(m.text)
       } label: {
@@ -370,6 +371,7 @@ struct AssistantView: View {
         actionLabel("share-outline", t("assistant.share"))
       }
       .simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
+      if m.reportable { AiReportButton(reply: m.text) }
     }
     .foregroundStyle(look.muted)
   }

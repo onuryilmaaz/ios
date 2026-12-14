@@ -203,6 +203,18 @@
     "burgundy": "Bordo"
   },
   "assistant": {
+    "report": {
+      "action": "Yanıtı bildir",
+      "title": "Yanıtı neden bildiriyorsun?",
+      "disclosure": "Bir neden seçerek bu yanıtı inceleme için Salah ekibine gönderirsin. Sorduğun soru ve sohbetin geri kalanı gönderilmez.",
+      "inappropriate": "Uygunsuz içerik",
+      "inaccurate": "Hatalı bilgi",
+      "other": "Diğer",
+      "sending": "Bildiriliyor…",
+      "sent": "Bildirildi",
+      "thanks": "Geri bildirimin inceleme için alındı. Teşekkür ederiz.",
+      "failed": "Bildirim gönderilemedi. Bağlantını kontrol edip yanıtın altındaki düğmeden tekrar dene."
+    },
     "copy": "Kopyala",
     "newChat": "Yeni sohbet",
     "share": "Paylaş",

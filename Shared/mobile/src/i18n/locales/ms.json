@@ -203,6 +203,18 @@
     "burgundy": "Merah manggis"
   },
   "assistant": {
+    "report": {
+      "action": "Laporkan jawapan",
+      "title": "Mengapakah anda melaporkan jawapan ini?",
+      "disclosure": "Pilih sebab untuk menghantar jawapan ini kepada pasukan Salah bagi tujuan semakan. Soalan anda dan perbualan lain tidak dihantar.",
+      "inappropriate": "Kandungan tidak sesuai",
+      "inaccurate": "Maklumat tidak tepat",
+      "other": "Lain-lain",
+      "sending": "Melaporkan…",
+      "sent": "Dilaporkan",
+      "thanks": "Laporan anda telah diterima untuk semakan. Terima kasih.",
+      "failed": "Tidak dapat menghantar laporan anda. Semak sambungan anda dan cuba lagi menggunakan butang di bawah jawapan."
+    },
     "copy": "Salin",
     "newChat": "Sembang baharu",
     "share": "Kongsi",
@@ -1034,6 +1046,12 @@
     "locked": "Premium"
   },
   "profile": {
+    "appearance": "Penampilan",
+    "badgeCount": "Lencana",
+    "currentStreak": "Rentetan semasa",
+    "longestStreak": "Rentetan terpanjang",
+    "themeDarkShort": "Gelap",
+    "themeLightShort": "Cerah",
     "ozelGunHint": "Pembekuan rentetan untuk hari uzur (haid) akan diaktifkan.",
     "account": "Akaun",
     "adminPanel": "Panel pentadbir",
