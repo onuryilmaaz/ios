@@ -272,6 +272,12 @@ struct AdminDashboardView: View {
 
   var body: some View {
     AdminScreen(title: "Admin Paneli") {
+      if AuthStore.shared.user?.roles?.contains("admin") == true {
+        AppButton(title: t("orgs.adminWebPanel"), variant: .outline) {
+          HomeNavigation.shared.path.append(.panelWeb(nil))
+        }
+        .padding(.horizontal, 14)
+      }
       if loading && stats == nil {
         Spacer()
         ProgressView("Dashboard yükleniyor...").tint(tokens.accent)

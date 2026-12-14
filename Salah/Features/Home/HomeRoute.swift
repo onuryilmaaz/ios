@@ -26,6 +26,7 @@ enum HomeRoute: Hashable {
   case account
   case ozelGun
   case admin
+  case panelWeb(String?)
   case adminUsers
   case adminUsersFiltered(org: String, title: String)
   case adminUser(String)
@@ -79,6 +80,7 @@ enum HomeRoute: Hashable {
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
     case .organizations, .organization, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
+    case .panelWeb(let organizationId): organizationId == nil ? nil : "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
     case .topics, .topic, .topicsSaved: "topics"
@@ -108,7 +110,7 @@ enum HomeRoute: Hashable {
   /// Kenara kadar kendi renginde çizilen ekranlar geniş ekranda sütuna alınmaz.
   private var fullBleed: Bool {
     switch self {
-    case .qibla, .yearSummary, .fastJournal: true
+    case .qibla, .yearSummary, .fastJournal, .panelWeb: true
     default: false
     }
   }
@@ -146,6 +148,7 @@ enum HomeRoute: Hashable {
     case .ozelGun: OzelGunView()
     case .history: PrayerHistoryView()
     case .admin: AdminDashboardView()
+    case .panelWeb(let organizationId): PanelWebScreen(organizationId: organizationId)
     case .adminUsers: AdminUsersView()
     case .adminUsersFiltered(let org, let title): AdminUsersView(org: org, title: title)
     case .adminUser(let id): AdminUserDetailView(userId: id)

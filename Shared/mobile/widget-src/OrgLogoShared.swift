@@ -9,6 +9,18 @@ nonisolated enum OrgLogoShared {
   static let fileName = "org_logo.png"
   /// Kenar uzunluğu (piksel); widget'ta 16-18 pt, kartta 20 pt çizilir.
   static let pixelSize = 96
+  static let widgetPixelSize = 768
+
+  static func widgetFileURL(in container: URL) -> URL {
+    fileURL(in: container).deletingLastPathComponent().appendingPathComponent("org_logo_widget.png")
+  }
+
+  static func loadWidget(in container: URL? = containerURL) -> UIImage? {
+    if let container, let data = try? Data(contentsOf: widgetFileURL(in: container)), let image = UIImage(data: data) {
+      return image
+    }
+    return load(in: container)
+  }
 
   /// Kapsayıcı içindeki dosya yolu (saf; testte geçici klasörle denenir).
   static func fileURL(in container: URL) -> URL {
@@ -33,10 +45,10 @@ nonisolated enum OrgLogoShared {
   static func remove(in container: URL? = containerURL) -> Bool {
     guard let container else { return false }
     let url = fileURL(in: container)
-    guard FileManager.default.fileExists(atPath: url.path) else { return false }
+    let widgetRemoved = (try? FileManager.default.removeItem(at: widgetFileURL(in: container))) != nil
     try? FileManager.default.removeItem(at: metaURL(in: container))
     try? FileManager.default.removeItem(at: watchFileURL(in: container))
-    return (try? FileManager.default.removeItem(at: url)) != nil
+    return (try? FileManager.default.removeItem(at: url)) != nil || widgetRemoved
   }
 
   static func exists(in container: URL? = containerURL) -> Bool {

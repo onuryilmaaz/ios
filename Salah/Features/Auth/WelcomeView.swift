@@ -7,9 +7,6 @@ struct WelcomeView: View {
   @State private var social = SocialAuthModel()
   @State private var error: String?
 
-  private static let termsURL = URL(string: "https://salah-app.com/legal/#terms")!
-  private static let privacyURL = URL(string: "https://salah-app.com/legal/#privacy")!
-
   var body: some View {
     let dark = tokens.isDark
     GeometryReader { geo in
@@ -74,7 +71,7 @@ struct WelcomeView: View {
         .disabled(social.loading != nil)
       }
 
-      terms
+      AuthTermsView()
         .padding(.top, 21)
         .padding(.horizontal, 14)
     }
@@ -106,7 +103,15 @@ struct WelcomeView: View {
     .disabled(social.loading != nil)
   }
 
-  private var terms: some View {
+}
+
+struct AuthTermsView: View {
+  @Environment(\.tokens) private var tokens
+
+  private static let termsURL = URL(string: "https://salah-app.com/legal/#terms")!
+  private static let privacyURL = URL(string: "https://salah-app.com/legal/#privacy")!
+
+  var body: some View {
     let muted = tokens.inkFaint
     let link = tokens.textSecondary
     var text = AttributedString(t("auth.welcome.termsPrefix") + " ")

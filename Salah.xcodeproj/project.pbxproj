@@ -494,6 +494,7 @@
 		F579CF7E9EB9F28678EBC8BF /* AmelWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08544C223F1CD8A69C6B4D3 /* AmelWidget.swift */; };
 		F6230C93658E89DBA4493B61 /* WatchState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2C5DACBBE217FECB6E043B /* WatchState.swift */; };
 		F911E9AB6665647466482C4A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F857A0DD8834B0A1240E1C7 /* Assets.xcassets */; };
+		F9161CF378BF430E0AF49742 /* PanelWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FA92ED404C3A6CBC9D9651 /* PanelWebView.swift */; };
 		F94D6E51A89621026C335E0A /* HifzStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CE7AD059D293AACDFC27E2 /* HifzStore.swift */; };
 		FA2AC2F1A5DD99B21DE3B6EA /* YearSummaryRevealTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90709E6B3AF9F65EFD8826E7 /* YearSummaryRevealTests.swift */; };
 		FA88F37BAA3340F13A2A20B3 /* StoreReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE23B203682DEE0C823BCC1F /* StoreReview.swift */; };
@@ -1076,6 +1077,7 @@
 		DFEEA42DBB92D49F21E9E97B /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E09E24BDC1E27314CE7F4D57 /* PrayerLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLockView.swift; sourceTree = "<group>"; };
 		E0D5B0B88F90F655E9AEF871 /* Tour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tour.swift; sourceTree = "<group>"; };
+		E0FA92ED404C3A6CBC9D9651 /* PanelWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelWebView.swift; sourceTree = "<group>"; };
 		E17966DE2CD11BBC153FC265 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E1947585BF5877011D6C3BB0 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E1FA6D9A84871248597B484E /* AccountViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountViews.swift; sourceTree = "<group>"; };
@@ -1801,6 +1803,7 @@
 			children = (
 				6AE83292F31DDD0D408C6118 /* AdminNotificationsView.swift */,
 				994A2A9589D57C2CB33116B0 /* AdminViews.swift */,
+				E0FA92ED404C3A6CBC9D9651 /* PanelWebView.swift */,
 			);
 			path = Admin;
 			sourceTree = "<group>";
@@ -3021,6 +3024,7 @@
 				FEE28772CE22EF29C493AEEA /* OzelGunStore.swift in Sources */,
 				1C1B3F4BC543F9DE28B4E533 /* OzelGunView.swift in Sources */,
 				3233DF4CD41182CC0B33F677 /* Palette.swift in Sources */,
+				F9161CF378BF430E0AF49742 /* PanelWebView.swift in Sources */,
 				5CC56BB297EED5C4BFEAF77F /* PrayerCalc.swift in Sources */,
 				0224F3E9952D62C64A50662F /* PrayerDay.swift in Sources */,
 				5B95689A1B54B304BF92AC81 /* PrayerHeroCard.swift in Sources */,

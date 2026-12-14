@@ -2822,6 +2822,12 @@
     }
   },
   "orgs": {
+    "webPanelError": "Panel yüklenemedi.",
+    "webPanelPrint": "Yazdır",
+    "webPanel": "Dernek web paneli",
+    "adminWebPanel": "Yönetici web paneli",
+    "inviteTitle": "{{name}} seni davet ediyor",
+    "requestJoin": "Üyelik isteği gönder",
     "contactTitle": "İletişim",
     "contactAddress": "Adres",
     "contactPhone": "Telefon",

@@ -2822,6 +2822,12 @@
     }
   },
   "orgs": {
+    "webPanelError": "تعذّر تحميل لوحة الإدارة.",
+    "webPanelPrint": "طباعة",
+    "webPanel": "لوحة الجمعية على الويب",
+    "adminWebPanel": "لوحة الإدارة على الويب",
+    "inviteTitle": "أنت مدعو للانضمام إلى {{name}}",
+    "requestJoin": "إرسال طلب العضوية",
     "contactTitle": "التواصل",
     "contactAddress": "العنوان",
     "contactPhone": "الهاتف",

@@ -345,7 +345,18 @@ struct OrganizationTests {
 
     try OrgLogoShared.write(png, in: container)
     #expect(OrgLogoShared.exists(in: container) && OrgLogoShared.load(in: container) != nil)
+    #expect(OrgLogoShared.loadWidget(in: container)?.size == image.size)
+    let largeSource = UIGraphicsImageRenderer(size: CGSize(width: 1200, height: 600)).pngData { context in
+      UIColor.red.setFill()
+      context.fill(CGRect(x: 0, y: 0, width: 1200, height: 600))
+    }
+    let widget = try #require(OrgLogoSync.widgetPNG(largeSource))
+    try widget.write(to: OrgLogoShared.widgetFileURL(in: container), options: .atomic)
+    let largeLogo = try #require(OrgLogoShared.loadWidget(in: container))
+    #expect(Int(largeLogo.size.width * largeLogo.scale) == OrgLogoShared.widgetPixelSize)
+    #expect(largeLogo.size.width == 2 * largeLogo.size.height)
     #expect(OrgLogoShared.remove(in: container))
+    #expect(OrgLogoShared.loadWidget(in: container) == nil)
     #expect(!OrgLogoShared.exists(in: container) && OrgLogoShared.load(in: container) == nil)
   }
 
@@ -401,6 +412,8 @@ struct OrganizationTests {
 
   @Test func parsesLinksAndCodes() {
     #expect(OrgLogic.parse("https://salah-app.com/d/yildiz?c=k7m2qpxa") == .init(slug: "yildiz", code: "K7M2QPXA"))
+    #expect(OrgLogic.parse(url: URL(string: "salah://d/yildiz?c=K7M2QPXA")!) == .init(slug: "yildiz", code: "K7M2QPXA"))
+    #expect(OrgLogic.parse(url: URL(string: "salah://example.com/d/yildiz?c=K7M2QPXA")!) == nil)
     #expect(OrgLogic.parse("https://salah-app.com/d/yildiz") == .init(slug: "yildiz", code: nil))
     #expect(OrgLogic.parse("https://www.salah-app.com/d/yildiz-2?c=BADCODE0") == .init(slug: "yildiz-2", code: nil))
     #expect(OrgLogic.parse("k7m2qpxa") == .init(slug: nil, code: "K7M2QPXA"))

@@ -10,6 +10,7 @@ struct StandardHeader<Right: View>: View {
   var showBackButton = true
   /// Kur'an sekmesi: Öğren görünümü (zemin desenli kalır, renkler LearnLook).
   var learn = false
+  var onBack: (() -> Void)? = nil
   @ViewBuilder var right: Right
 
   var body: some View {
@@ -19,7 +20,7 @@ struct StandardHeader<Right: View>: View {
         HStack {
           Button {
             Haptics.impact(.light)
-            dismiss()
+            if let onBack { onBack() } else { dismiss() }
           } label: {
             Ionicon(dirIcon("chevron-back"), size: 20, color: learn ? look.ink : tokens.ink)
               .frame(width: 35, height: 35)
@@ -62,8 +63,8 @@ struct StandardHeader<Right: View>: View {
 }
 
 extension StandardHeader where Right == EmptyView {
-  init(title: String, showBackButton: Bool = true, learn: Bool = false) {
-    self.init(title: title, showBackButton: showBackButton, learn: learn) { EmptyView() }
+  init(title: String, showBackButton: Bool = true, learn: Bool = false, onBack: (() -> Void)? = nil) {
+    self.init(title: title, showBackButton: showBackButton, learn: learn, onBack: onBack) { EmptyView() }
   }
 }
 

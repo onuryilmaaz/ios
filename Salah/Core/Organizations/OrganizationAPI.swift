@@ -62,6 +62,9 @@ enum OrgModels {
     var stats: Stats
     var pendingCount: Int?
   }
+  struct PublicInfo: Decodable {
+    var name: String
+  }
   struct Preview: Codable, Hashable {
     var org: Summary
     var inviteValid: Bool
@@ -118,10 +121,15 @@ enum OrganizationAPI {
     try await value("/organizations")
   }
 
+  static func publicInfo(slug: String) async throws -> OrgModels.PublicInfo {
+    try await value("/organizations/public/\(slug)")
+  }
+
   static func preview(code: String?, slug: String?) async throws -> OrgModels.Preview {
-    var query = ""
-    if let code, !code.isEmpty { query = "code=\(code)" } else if let slug { query = "slug=\(slug)" }
-    return try await value("/organizations/preview?\(query)")
+    var query: [String] = []
+    if let code, !code.isEmpty { query.append("code=\(code)") }
+    if let slug { query.append("slug=\(slug)") }
+    return try await value("/organizations/preview?\(query.joined(separator: "&"))")
   }
 
   static func join(code: String) async throws -> OrgModels.Membership {
@@ -247,9 +255,15 @@ enum OrgLogic {
   }
 
   static func parse(url: URL) -> Link? {
-    guard url.scheme?.lowercased() == "https", let host = url.host?.lowercased(), linkHosts.contains(host) else { return nil }
-    let parts = url.pathComponents.filter { $0 != "/" }
-    guard parts.count >= 2, parts[0].lowercased() == "d" else { return nil }
+    guard let host = url.host?.lowercased() else { return nil }
+    let path = url.pathComponents.filter { $0 != "/" }
+    let parts: [String]
+    switch url.scheme?.lowercased() {
+    case "https" where linkHosts.contains(host): parts = path
+    case "salah" where host == "d": parts = [host] + path
+    default: return nil
+    }
+    guard parts.count == 2, parts[0] == "d" else { return nil }
     let slug = parts[1].lowercased()
     guard slug.count >= 3, slug.count <= 40, slug.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return nil }
     let code = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "c" }?.value.flatMap(normalizedCode)

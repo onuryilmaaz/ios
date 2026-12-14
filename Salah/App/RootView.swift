@@ -55,12 +55,6 @@ struct RootView: View {
       YearSummaryStore.shared.markStoryShown(year)
       yearStory = year
     }
-    .fullScreenCover(isPresented: Bindable(AuthFlow.shared).isPresented) {
-      AuthFlowView()
-        .environment(\.tokens, tokens)
-        .environment(\.layoutDirection, Localizer.shared.layoutDirection)
-        .environment(\.locale, Localizer.shared.locale)
-    }
     #if DEBUG
     .fullScreenCover(isPresented: Binding(get: { debugShare != nil }, set: { if !$0 { debugShare = nil } })) {
       DebugSharePreview(kind: debugShare ?? "").environment(\.tokens, tokens)
@@ -96,7 +90,6 @@ struct RootView: View {
         open(url)
       }
     }
-    .onOpenURL { open($0) }
     .onChange(of: AppLinks.shared.request) { _, url in
       guard let url else { return }
       AppLinks.shared.request = nil

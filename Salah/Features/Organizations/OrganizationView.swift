@@ -249,6 +249,12 @@ struct OrganizationView: View {
           navRow("person-add-outline", t("orgs.invites")) { HomeNavigation.shared.path.append(.organizationInvites(org)) }
           navRow("people-outline", t("orgs.pending"), badge: page.pendingCount ?? 0) { HomeNavigation.shared.path.append(.organizationPending(org)) }
         }
+        if role == "owner", page.membership.isActive {
+          navRow("globe-outline", t("orgs.webPanel")) {
+            let organizationId = AuthStore.shared.user?.roles?.contains("admin") == true ? nil : org.id
+            HomeNavigation.shared.path.append(.panelWeb(organizationId))
+          }
+        }
         navRow("school-outline", t("orgs.learners")) { HomeNavigation.shared.path.append(.organizationLearners(org)) }
       }
     }

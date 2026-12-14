@@ -404,7 +404,7 @@ struct OrgWidgetWatermark: View {
 
   var body: some View {
     if family == .systemSmall || family == .systemMedium || family == .systemLarge,
-      OrgLogoShared.widgetWatermarkShown(dark: dark), let image = OrgLogoShared.load() {
+      OrgLogoShared.widgetWatermarkShown(dark: dark), let image = OrgLogoShared.loadWidget() {
       let look = resolveWatermark(OrgLogoShared.loadDisplay(), surface: dark ? .widgetDark : .widgetLight)
       let treatment: OrgWatermark.Treatment = {
         switch look.mode {

@@ -69,15 +69,16 @@ struct RegisterView: View {
 }
 
 /// Kayıt kartındaki "veya" + Google/Apple düğmeleri. RN: components/auth/SocialAuth.tsx
-private struct SocialButtons: View {
+struct SocialButtons: View {
   @Environment(\.tokens) private var tokens
   let model: SocialAuthModel
+  var showsDivider = true
   let onError: (String?) -> Void
 
   var body: some View {
     let dark = tokens.isDark
     VStack(spacing: 10.5) {
-      OrDivider().padding(.vertical, 7)
+      if showsDivider { OrDivider().padding(.vertical, 7) }
 
       Button {
         Task { await model.signIn(.google, onError: onError) }
@@ -108,7 +109,7 @@ private struct SocialButtons: View {
       }
       .buttonStyle(PressableStyle(pressedOpacity: 0.8))
     }
-    .padding(.top, 14)
+    .padding(.top, showsDivider ? 14 : 0)
     .disabled(model.loading != nil)
   }
 }

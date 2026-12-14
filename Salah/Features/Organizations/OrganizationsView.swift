@@ -6,6 +6,7 @@ struct OrgJoinRequest: Identifiable {
   var slug: String?
   var code: String?
   var scan = false
+  var fromLink = false
 }
 
 /// Derneğim: üyelikler, kodla katılma, QR okutma, vitrin seçimi ve Dernek görünümü.
@@ -45,8 +46,6 @@ struct OrganizationsView: View {
     .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: "\(attempt)|\(signedIn)") { await load() }
-    .onAppear { consumeLink() }
-    .onChange(of: signedIn) { consumeLink() }
     .sheet(item: $request) { item in
       OrgJoinSheet(request: item) { membership in
         request = nil
@@ -58,16 +57,6 @@ struct OrganizationsView: View {
       .presentationCornerRadius(24)
       .environment(\.tokens, tokens)
     }
-  }
-
-  private func consumeLink() {
-    guard AuthStore.shared.isAuthenticated, let link = store.pendingLink else { return }
-    store.pendingLink = nil
-    guard OrgLogic.canJoin(store.memberships) else {
-      Toast.warning(t("orgs.error.alreadyInOrg"))
-      return
-    }
-    request = OrgJoinRequest(slug: link.slug, code: link.code)
   }
 
   @ViewBuilder
@@ -149,6 +138,7 @@ struct OrganizationsView: View {
 /// Kodla ya da bağlantıyla katılma: önizleme (logo, ad, gizlilik metni) sonra Katıl.
 struct OrgJoinSheet: View {
   @Environment(\.tokens) private var tokens
+  @Environment(\.dismiss) private var dismiss
   let request: OrgJoinRequest
   let onDone: (OrgModels.Membership) -> Void
   @State private var code = ""
@@ -157,19 +147,86 @@ struct OrgJoinSheet: View {
   @State private var previewedCode: String?
   @State private var scanning = false
   @State private var busy = false
+  @State private var publicInfo: OrgModels.PublicInfo?
+  @State private var failure: String?
+  @State private var attempt = 0
+  @State private var social = SocialAuthModel()
+  @State private var authError: String?
+  private var signedIn: Bool { AuthStore.shared.isAuthenticated }
   @FocusState private var focused: Bool
 
   private var validCode: String? { OrgLogic.normalizedCode(code) }
 
   var body: some View {
     Group {
-      if scanning { scanner } else { form }
+      if request.fromLink && (!signedIn || request.code != nil) {
+        inviteForm
+      } else if scanning { scanner } else { form }
     }
     .task {
       code = request.code ?? ""
       slug = request.slug
-      if request.scan { await startScan() } else if request.code != nil || request.slug != nil { await loadPreview() }
+      if !request.fromLink {
+        if request.scan { await startScan() } else if request.code != nil || request.slug != nil { await loadPreview() }
+      }
     }
+    .task(id: "\(signedIn)|\(attempt)") {
+      guard request.fromLink, let slug = request.slug else { return }
+      failure = nil
+      do {
+        if signedIn {
+          let loaded = try await OrganizationAPI.preview(code: request.code, slug: slug)
+          guard !Task.isCancelled else { return }
+          preview = loaded
+          previewedCode = request.code
+        } else {
+          let loaded = try await OrganizationAPI.publicInfo(slug: slug)
+          guard !Task.isCancelled else { return }
+          publicInfo = loaded
+        }
+      } catch {
+        if !Task.isCancelled { failure = OrganizationAPI.errorText(error) }
+      }
+    }
+  }
+
+  private var inviteForm: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 14) {
+        let name = preview?.org.name ?? publicInfo?.name
+        Text(name.map { t("orgs.inviteTitle", ["name": $0]) } ?? t("orgs.joinTitle"))
+          .font(.title2.weight(.semibold))
+          .foregroundStyle(tokens.textPrimary)
+          .accessibilityAddTraits(.isHeader)
+        if let failure {
+          ErrorBanner(message: failure)
+          AppButton(title: t("common.retry"), variant: .outline) { attempt += 1 }
+        } else if !signedIn, publicInfo != nil {
+          Text(t("orgs.signIn")).foregroundStyle(tokens.textSecondary)
+          if let authError { ErrorBanner(message: authError) }
+          SocialButtons(model: social, showsDivider: false) { authError = $0 }
+          AppButton(title: t("auth.welcome.email"), variant: .outline, disabled: social.loading != nil) {
+            AuthFlow.shared.present(.login)
+          }
+          AuthTermsView()
+        } else if let preview, signedIn {
+          if preview.inviteValid {
+            Text(t("orgs.privacy")).foregroundStyle(tokens.textSecondary)
+            if preview.org.joinMode == "approval" { Text(t("orgs.approvalNote")).foregroundStyle(tokens.textSecondary) }
+            AppButton(title: t(preview.org.joinMode == "approval" ? "orgs.requestJoin" : "orgs.join"), loading: busy) { submit() }
+          } else {
+            ErrorBanner(message: t("orgs.error.invalidCode"))
+          }
+        } else {
+          ProgressView().tint(tokens.accent)
+        }
+        AppButton(title: t("common.close"), variant: .outline, disabled: busy || social.loading != nil) { dismiss() }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(20)
+      .padding(.top, 8)
+    }
+    .interactiveDismissDisabled(busy || social.loading != nil)
   }
 
   private var scanner: some View {
@@ -277,7 +334,7 @@ struct OrgJoinSheet: View {
     busy = true
     defer { busy = false }
     do {
-      preview = try await OrganizationAPI.preview(code: used, slug: used == nil ? slug : nil)
+      preview = try await OrganizationAPI.preview(code: used, slug: slug)
       previewedCode = used
     } catch {
       Haptics.notify(.error)
@@ -286,12 +343,13 @@ struct OrgJoinSheet: View {
   }
 
   private func submit() {
-    guard !busy, let used = validCode else { return }
+    guard !busy, let used = (request.fromLink ? request.code : nil) ?? validCode else { return }
     Haptics.impact(.medium)
-    if preview == nil {
+    if previewedCode != used {
       Task { await loadPreview() }
       return
     }
+    guard preview?.inviteValid == true else { return }
     busy = true
     Task {
       defer { busy = false }

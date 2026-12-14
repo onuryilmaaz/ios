@@ -128,6 +128,8 @@ private struct AppRoot: View {
   /// Animasyonlu açılış yalnız soğuk açılışta bir kez (testlerde ve izole önizlemede yok).
   @State private var splash = !DebugLaunch.isIsolated || DebugLaunch.splashPreview
 
+  @State private var invite: OrgJoinRequest?
+
   var body: some View {
     let theme = ThemeStore.shared
     let l10n = Localizer.shared
@@ -146,6 +148,39 @@ private struct AppRoot: View {
           .zIndex(1)
       }
     }
+      .onOpenURL { url in
+        if let link = OrgLogic.parse(url: url) {
+          OrganizationStore.shared.pendingLink = link
+        } else {
+          AppLinks.shared.request = url
+        }
+      }
+      .onChange(of: OrganizationStore.shared.pendingLink) { _, _ in presentInvite() }
+      .onChange(of: splash, initial: true) { _, _ in presentInvite() }
+      .sheet(item: $invite) { request in
+        Group {
+          if AppControlStore.shared.isOn("organizations") {
+            OrgJoinSheet(request: request) { membership in
+              OrganizationStore.shared.update(membership)
+              if OnboardingStore.shared.done {
+                AppLinks.shared.request = URL(string: "salah://organizations")
+              }
+              invite = nil
+            }
+          } else {
+            ModuleClosedView()
+          }
+        }
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(theme.tokens.surface)
+        .presentationCornerRadius(24)
+        .fullScreenCover(isPresented: Bindable(AuthFlow.shared).isPresented) { AuthFlowView() }
+      }
+      .fullScreenCover(isPresented: Binding(
+        get: { invite == nil && AuthFlow.shared.isPresented },
+        set: { if !$0 && invite == nil { AuthFlow.shared.dismiss() } }
+      )) { AuthFlowView() }
       .environment(\.tokens, theme.tokens)
       .environment(\.layoutDirection, l10n.layoutDirection)
       .environment(\.locale, l10n.locale)
@@ -159,5 +194,11 @@ private struct AppRoot: View {
       .onChange(of: splash, initial: true) { _, shown in
         if shown { TourStore.shared.block("splash") } else { TourStore.shared.unblock("splash") }
       }
+  }
+  private func presentInvite() {
+    guard !splash, let link = OrganizationStore.shared.pendingLink else { return }
+    OrganizationStore.shared.pendingLink = nil
+    TourStore.shared.cancel()
+    invite = OrgJoinRequest(slug: link.slug, code: link.code, fromLink: true)
   }
 }
