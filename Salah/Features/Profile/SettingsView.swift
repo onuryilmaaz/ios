@@ -8,6 +8,7 @@ struct SettingsView: View {
   var page: Page = .home
 
   @Environment(\.tokens) var tokens
+  @Environment(\.openURL) private var openURL
   @State var requestingNotifications = false
   @State private var detecting = false
   @State private var exporting = false
@@ -146,6 +147,18 @@ struct SettingsView: View {
       }
     }
 
+    let social = socialLinks
+    if !social.isEmpty {
+      SectionLabel(t("community.social")).padding(.leading, 10.5)
+      group {
+        ForEach(Array(social.enumerated()), id: \.element.url) { index, link in
+          row("link-outline", link.label, trailing: "open-outline", last: index == social.count - 1) {
+            openURL(link.url)
+          }
+        }
+      }
+    }
+
     SectionLabel(t("settings.groups.about")).padding(.leading, 10.5)
     group {
       row("map-outline", t("tour.replay"), sub: t("tour.replaySub"), chevron: true) {
@@ -213,6 +226,15 @@ struct SettingsView: View {
       .clipShape(.rect(cornerRadius: 21))
       .tourAnchor(anchor)
       .padding(.bottom, 21)
+  }
+
+  private var socialLinks: [(label: String, url: URL)] {
+    [("instagram", "Instagram"), ("x", "X"), ("facebook", "Facebook"),
+     ("youtube", "YouTube"), ("tiktok", "TikTok"), ("telegram", "Telegram")].compactMap { key, label in
+      guard let raw = AppControlStore.shared.snapshot.socialLinks?[key], let url = URL(string: raw),
+        url.scheme == "https", url.host != nil else { return nil }
+      return (label, url)
+    }
   }
 
   /// RN `Row`: ikon dairesi, etiket, alt etiket, sağda ikon. Dokunulabilir değilse düz satır.

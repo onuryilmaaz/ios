@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "سوشل میڈیا",
+    "openLinkError": "لنک نہیں کھل سکا۔",
+    "chains": "انجمن کے اجتماعی سلسلے",
+    "kind": {
+      "salawat": "درود کا سلسلہ",
+      "dhikr": "ذکر کا سلسلہ",
+      "dua": "دعا کا سلسلہ"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "آپ کا حصہ {{mine}} · شرکا {{people}}",
+    "amount": "شامل کرنے کی تعداد",
+    "contribute": "اپنا حصہ شامل کریں",
+    "closed": "شرکت بند ہے",
+    "done": "ہدف پورا ہو گیا",
+    "refresh": "اس سلسلے کی حالت بدل گئی ہے۔ صفحہ تازہ کریں۔"
+  },
   "account": {
     "finalConfirm": "آخری تصدیق",
     "deletedTitle": "اکاؤنٹ حذف ہو گیا",
@@ -1046,6 +1063,7 @@
     "locked": "پریمیم"
   },
   "profile": {
+    "usernameTaken": "یہ صارف نام پہلے سے استعمال ہو رہا ہے۔",
     "appearance": "ظاہری شکل",
     "badgeCount": "بیجز",
     "currentStreak": "موجودہ سلسلہ",

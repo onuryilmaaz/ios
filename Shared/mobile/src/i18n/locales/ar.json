@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "وسائل التواصل الاجتماعي",
+    "openLinkError": "تعذر فتح الرابط.",
+    "chains": "حلقات الجمعية",
+    "kind": {
+      "salawat": "حلقة الصلاة على النبي",
+      "dhikr": "حلقة الذكر",
+      "dua": "حلقة الدعاء"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "مساهمتك {{mine}} · عدد المشاركين {{people}}",
+    "amount": "العدد المراد إضافته",
+    "contribute": "أضف مساهمة",
+    "closed": "المشاركة مغلقة",
+    "done": "تحقق الهدف",
+    "refresh": "تغيرت حالة هذه الحلقة. حدّث الصفحة."
+  },
   "account": {
     "finalConfirm": "التأكيد النهائي",
     "deletedTitle": "تم حذف الحساب",
@@ -1067,6 +1084,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "اسم المستخدم هذا مستخدم بالفعل.",
     "currentStreak": "السلسلة الحالية",
     "longestStreak": "أطول سلسلة",
     "badgeCount": "الأوسمة",

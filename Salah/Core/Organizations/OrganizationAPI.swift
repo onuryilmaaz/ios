@@ -44,6 +44,7 @@ enum OrgModels {
     var kind: String
   }
   struct Hatim: Codable, Identifiable, Hashable {
+    var name: String? = nil
     var id: String
     var inviteCode: String
     var takenJuz: Int
@@ -54,11 +55,24 @@ enum OrgModels {
     var todayPrayers: Int?
     var weekPrayers: Int?
   }
+  struct Chain: Codable, Identifiable, Hashable {
+    var id: String
+    var kind: String
+    var kindLabel: String? = nil
+    var title: String
+    var description: String?
+    var goal: Int
+    var total: Int
+    var myTotal: Int
+    var participants: Int
+    var closed: Bool
+  }
   struct Page: Codable, Hashable {
     var membership: Membership
     var announcements: [Announcement]
     var events: [Event]
     var hatims: [Hatim]
+    var chains: [Chain]? = nil
     var stats: Stats
     var pendingCount: Int?
   }
@@ -176,6 +190,12 @@ enum OrganizationAPI {
 
   static func createHatim(_ id: String) async throws -> OrgModels.Hatim {
     try await value("POST", "/organizations/\(id)/hatims")
+  }
+
+  static func contribute(_ org: String, to chain: String, amount: Int, operation: UUID) async throws -> OrgModels.Chain {
+    try await value("PUT", "/organizations/\(org)/chains/\(chain)/contributions", body: [
+      "operationId": .string(operation.uuidString), "amount": .number(Double(amount)),
+    ])
   }
 
   static func learners(_ id: String) async throws -> [OrgModels.Learner] {

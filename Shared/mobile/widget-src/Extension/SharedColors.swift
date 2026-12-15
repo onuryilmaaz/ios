@@ -404,20 +404,22 @@ struct OrgWidgetWatermark: View {
 
   var body: some View {
     if family == .systemSmall || family == .systemMedium || family == .systemLarge,
-      OrgLogoShared.widgetWatermarkShown(dark: dark), let image = OrgLogoShared.loadWidget() {
-      let look = resolveWatermark(OrgLogoShared.loadDisplay(), surface: dark ? .widgetDark : .widgetLight)
+      let source = OrgLogoShared.watermarkSource(surface: dark ? .widgetDark : .widgetLight, dark: dark) {
+      let look = source.look
+      let plate = look.plateTone(for: source.tone)
+      let darkBackground = plate.map { $0 == .dark } ?? dark
       let treatment: OrgWatermark.Treatment = {
         switch look.mode {
         case .original: return .none
         case .gray: return .gray(invert: false)
         case .white: return .silhouette(white: true)
         case .black: return .silhouette(white: false)
-        case .auto, .off: return .gray(invert: orgWatermarkInverts(darkSurface: dark, tone: OrgLogoShared.tone()))
+        case .auto, .off: return .gray(invert: orgWatermarkInverts(darkSurface: darkBackground, tone: source.tone))
         }
       }()
       OrgWatermark(
-        image: image, style: .center(widthFraction: look.widgetWidthFraction, heightFraction: look.widgetHeightFraction),
-        treatment: treatment, opacity: look.opacity)
+        image: source.image, style: .center(widthFraction: look.widgetWidthFraction, heightFraction: look.widgetHeightFraction),
+        treatment: treatment, opacity: look.opacity, lightPlate: plate.map { $0 == .light })
     }
   }
 }

@@ -25,8 +25,22 @@ struct OrganizationView: View {
             OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
             announcements(page.announcements).tourAnchor("org.announcements")
             events(page.events)
-            // Dernek hatimleri şimdilik gizli (karar 2026-12-12); geri açmak için bu satırı etkinleştir.
-            // hatims(page.hatims, role: page.membership.role)
+            if AppControlStore.shared.isOn("hatim_groups") {
+              hatims(page.hatims, role: page.membership.role)
+            }
+            if let chains = page.chains, !chains.isEmpty {
+              Card {
+                section("heart-outline", "community.chains")
+                ForEach(chains) { chain in
+                  if chain.id != chains.first?.id { Divider().overlay(tokens.line).padding(.vertical, 8) }
+                  OrgChainRow(orgId: id, chain: chain) { saved in
+                    if let index = self.page?.chains?.firstIndex(where: { $0.id == saved.id }) {
+                      self.page?.chains?[index] = saved
+                    }
+                  }
+                }
+              }
+            }
             appearanceLink.tourAnchor("org.appearance")
             management(page)
             settings(page)
@@ -201,7 +215,7 @@ struct OrganizationView: View {
           if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
           HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-              Text(t("orgs.hatim")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+              Text(item.name ?? t("orgs.hatim")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
               Text(t("orgs.hatimProgress", ["taken": item.takenJuz, "done": item.completedJuz]))
                 .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
             }
@@ -355,5 +369,65 @@ struct OrganizationView: View {
         Toast.error(t("common.error"), HatimGroupAPI.errorText(error))
       }
     }
+  }
+}
+
+
+private struct OrgChainRow: View {
+  @Environment(\.tokens) private var tokens
+  let orgId: String
+  let chain: OrgModels.Chain
+  let onSaved: (OrgModels.Chain) -> Void
+  @State private var amount = ""
+  @State private var operation: UUID?
+  @State private var saving = false
+  @State private var failure: String?
+
+  private var count: Int {
+    Int(amount.compactMap { $0.wholeNumberValue }.map(String.init).joined()) ?? 0
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(chain.kindLabel ?? (chain.kind == "custom" ? chain.title : t("community.kind.\(chain.kind)"))).font(.caption).foregroundStyle(tokens.accent)
+      Text(chain.title).font(.headline).foregroundStyle(tokens.textPrimary)
+      if let description = chain.description { Text(description).font(.subheadline).foregroundStyle(tokens.textSecondary) }
+      ProgressView(value: Double(min(chain.total, chain.goal)), total: Double(chain.goal)).tint(tokens.accent)
+        .accessibilityLabel(t("community.progress", ["total": chain.total, "goal": chain.goal]))
+      Text(t("community.progress", ["total": chain.total, "goal": chain.goal])).font(.subheadline).tabularNumbers()
+      Text(t("community.contributors", ["mine": chain.myTotal, "people": chain.participants])).font(.footnote).foregroundStyle(tokens.textSecondary)
+      if let failure { Text(failure).font(.footnote).foregroundStyle(.red) }
+      if chain.closed {
+        Text(t("community.closed")).font(.footnote).foregroundStyle(tokens.textSecondary)
+      } else if chain.total >= chain.goal {
+        Text(t("community.done")).font(.footnote.weight(.semibold)).foregroundStyle(tokens.accent)
+      } else {
+        InputField(label: t("community.amount"), text: $amount, keyboard: .numberPad, maxLength: 7)
+          .disabled(saving || operation != nil)
+        AppButton(title: t(operation == nil ? "community.contribute" : "common.retry"), variant: .outline,
+                  loading: saving, disabled: !(1...1_000_000).contains(count)) {
+          let value = count
+          let current = operation ?? UUID()
+          operation = current
+          saving = true
+          failure = nil
+          Task {
+            defer { saving = false }
+            do {
+              let updated = try await OrganizationAPI.contribute(orgId, to: chain.id, amount: value, operation: current)
+              operation = nil
+              amount = ""
+              onSaved(updated)
+            } catch let api as APIError where api.status == 409 {
+              operation = nil
+              failure = t("community.refresh")
+            } catch {
+              failure = OrganizationAPI.errorText(error)
+            }
+          }
+        }
+      }
+    }
+    .foregroundStyle(tokens.textPrimary)
   }
 }

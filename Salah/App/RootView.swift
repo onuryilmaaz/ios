@@ -17,6 +17,12 @@ struct RootView: View {
   /// Yılbaşından sonra (1 Ocak 10.00) girişli kullanıcıya bir kez kendiliğinden açılan yıl özeti.
   @State private var yearStory: Int?
 
+  private var canRequestReview: Bool {
+    scenePhase == .active && tab == .home && HomeNavigation.shared.path.isEmpty &&
+      yearStory == nil && TourStore.shared.tour == nil && !TourStore.shared.isBlocked() &&
+      AlertCenter.shared.current == nil
+  }
+
   var body: some View {
     tabs
     .overlay {
@@ -41,6 +47,12 @@ struct RootView: View {
         .environment(\.locale, Localizer.shared.locale)
     }
     .modifier(TourGate(yearStoryShown: yearStory != nil))
+    .task(id: canRequestReview) {
+      guard canRequestReview else { return }
+      try? await Task.sleep(for: .seconds(5))
+      guard !Task.isCancelled, canRequestReview else { return }
+      await StoreReview.homeVisited()
+    }
     .task(id: YearStoryTrigger(active: scenePhase == .active, signedIn: AuthStore.shared.isAuthenticated)) {
       guard scenePhase == .active, yearStory == nil, let year = await YearSummaryStore.shared.pendingStory() else { return }
       // Başka bir pencere (tur, giriş, uyarı, ezber oturumu gibi tam ekranlar) kapanınca açılır; en fazla ~20 sn beklenir.

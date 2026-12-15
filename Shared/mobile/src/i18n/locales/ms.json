@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Media sosial",
+    "openLinkError": "Pautan tidak dapat dibuka.",
+    "chains": "Rangkaian ibadah komuniti",
+    "kind": {
+      "salawat": "Rangkaian selawat",
+      "dhikr": "Rangkaian zikir",
+      "dua": "Rangkaian doa"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Sumbangan anda {{mine}} · Peserta {{people}}",
+    "amount": "Bilangan untuk ditambah",
+    "contribute": "Tambah sumbangan",
+    "closed": "Penyertaan ditutup",
+    "done": "Sasaran dicapai",
+    "refresh": "Status rangkaian ini telah berubah. Muat semula halaman."
+  },
   "account": {
     "finalConfirm": "Pengesahan akhir",
     "deletedTitle": "Akaun dipadam",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Nama pengguna ini sudah digunakan.",
     "appearance": "Penampilan",
     "badgeCount": "Lencana",
     "currentStreak": "Rentetan semasa",

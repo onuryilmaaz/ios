@@ -7,6 +7,8 @@ import UIKit
 enum StoreReview {
   static let lastRequestKey = "@salah_review_last_request"
   static let hatimsSeenKey = "@salah_review_hatims_seen"
+  private static let visitKey = "@salah_review_home_days"
+  private static let minimumDays = 5
   static let minStreak = 7
   static let minInterval: TimeInterval = 120 * 24 * 60 * 60
 
@@ -18,10 +20,23 @@ enum StoreReview {
   }
 
   @MainActor
+  static func homeVisited(now: Date = Date()) async {
+    guard !DebugLaunch.isIsolated else { return }
+    let day = localDateString(now)
+    var days = LocalStore.decode([String].self, visitKey) ?? []
+    if !days.contains(day) {
+      days.append(day)
+      LocalStore.encode(Array(days.suffix(minimumDays)), for: visitKey)
+    }
+    if days.count >= minimumDays { await maybeRequest(now: now) }
+  }
+
+  @MainActor
   static func maybeRequest(streak: Int? = nil, now: Date = Date()) async {
     guard !DebugLaunch.isIsolated, shouldRequest(streak: streak, lastRaw: LocalStore.string(lastRequestKey), now: now) else { return }
     try? await Task.sleep(for: .milliseconds(600))
-    guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else { return }
+    guard !Task.isCancelled, shouldRequest(streak: streak, lastRaw: LocalStore.string(lastRequestKey), now: now),
+      let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else { return }
     LocalStore.set(String(Int(now.timeIntervalSince1970 * 1000)), for: lastRequestKey)
     AppStore.requestReview(in: scene)
   }

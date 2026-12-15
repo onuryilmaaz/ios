@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Redes sociales",
+    "openLinkError": "No se pudo abrir el enlace.",
+    "chains": "Cadenas de la asociación",
+    "kind": {
+      "salawat": "Cadena de salawat",
+      "dhikr": "Cadena de dhikr",
+      "dua": "Cadena de du’a"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Tu aporte {{mine}} · Participantes {{people}}",
+    "amount": "Cantidad que quieres añadir",
+    "contribute": "Añadir aporte",
+    "closed": "Participación cerrada",
+    "done": "Meta alcanzada",
+    "refresh": "Esta cadena ha cambiado. Actualiza la página."
+  },
   "account": {
     "finalConfirm": "Confirmación final",
     "deletedTitle": "Cuenta eliminada",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Este nombre de usuario ya está en uso.",
     "appearance": "Apariencia",
     "badgeCount": "Insignias",
     "currentStreak": "Racha actual",

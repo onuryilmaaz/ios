@@ -97,9 +97,32 @@ enum OrgLogoSync {
     }
   }
 
+  static func watchWatermarkPNG(_ source: OrgLogoShared.WatermarkSource) -> Data? {
+    let plate = source.look.plateTone(for: source.tone)
+    let dark = plate.map { $0 == .dark } ?? true
+    guard let png = source.image.pngData(),
+          let toned = bakedWatchWatermark(png, look: source.look, tone: source.tone, dark: dark)
+    else { return nil }
+    let side = CGFloat(OrgLogoShared.watchPixelSize)
+    guard let plate else { return resized(toned, side: Int(side)) }
+    guard let image = UIImage(data: toned), image.size.width > 0, image.size.height > 0 else { return nil }
+    let scale = side / max(image.size.width, image.size.height)
+    let width = image.size.width * scale, height = image.size.height * scale
+    let bounds = CGRect(x: (side - width) / 2, y: (side - height) / 2, width: width, height: height)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = false
+    return UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).pngData { _ in
+      let edge = min(width, height)
+      (plate == .light ? UIColor.white : UIColor(red: 21 / 255, green: 35 / 255, blue: 29 / 255, alpha: 1)).setFill()
+      UIBezierPath(roundedRect: bounds, cornerRadius: edge * 0.16).fill()
+      image.draw(in: bounds.insetBy(dx: edge * 0.07, dy: edge * 0.07))
+    }
+  }
+
   /// Saat filigranı: ham 160 px logoya `watchSquare` biçimi pişirilir (opaklık pişirilmez; saydam zemin korunur).
   /// `original` değişmez, `gray` gri tonlama, `white`/`black` alfa korunmuş siluet, `auto` gri (+ koyu zeminde koyu logoda ters).
-  static func bakedWatchWatermark(_ png: Data, look: OrgWatermarkLook, tone: OrgPlateTone) -> Data? {
+  private static func bakedWatchWatermark(_ png: Data, look: OrgWatermarkLook, tone: OrgPlateTone, dark: Bool) -> Data? {
     guard look.mode != .off else { return nil }
     if look.mode == .original { return png }
     guard let input = CIImage(data: png) else { return nil }
@@ -122,7 +145,7 @@ enum OrgLogoSync {
       filter.setValue(0, forKey: kCIInputSaturationKey)
       guard let gray = filter.outputImage else { return nil }
       output = gray
-      if look.mode == .auto, orgWatermarkInverts(darkSurface: true, tone: tone), let invert = CIFilter(name: "CIColorInvert") {
+      if look.mode == .auto, orgWatermarkInverts(darkSurface: dark, tone: tone), let invert = CIFilter(name: "CIColorInvert") {
         invert.setValue(output, forKey: kCIInputImageKey)
         if let inverted = invert.outputImage { output = inverted }
       }

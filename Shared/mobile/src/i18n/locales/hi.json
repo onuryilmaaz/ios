@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "सोशल मीडिया",
+    "openLinkError": "लिंक नहीं खुल सका।",
+    "chains": "समुदाय की इबादत शृंखलाएँ",
+    "kind": {
+      "salawat": "सलवात शृंखला",
+      "dhikr": "ज़िक्र शृंखला",
+      "dua": "दुआ शृंखला"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "आपका योगदान {{mine}} · प्रतिभागी {{people}}",
+    "amount": "जोड़ने की संख्या",
+    "contribute": "योगदान जोड़ें",
+    "closed": "भागीदारी बंद है",
+    "done": "लक्ष्य पूरा हुआ",
+    "refresh": "इस शृंखला की स्थिति बदल गई है। पेज रिफ़्रेश करें।"
+  },
   "account": {
     "finalConfirm": "अंतिम पुष्टि",
     "deletedTitle": "खाता हटाया गया",
@@ -1046,6 +1063,7 @@
     "locked": "प्रीमियम"
   },
   "profile": {
+    "usernameTaken": "यह उपयोगकर्ता नाम पहले से इस्तेमाल हो रहा है।",
     "appearance": "दिखावट",
     "badgeCount": "बैज",
     "currentStreak": "मौजूदा स्ट्रीक",

@@ -34,6 +34,7 @@ enum HatimGroupAPI {
     var isOwner: Bool
     var members: [Member]
     var juz: [Juz]
+    var closed: Bool? = nil
   }
   private struct ListResponse: Decodable { let data: [Summary]? }
   private struct DetailResponse: Decodable { let data: Detail? }
@@ -129,6 +130,7 @@ enum HatimGroupAPI {
     var body = ""
     if case .http(_, let data)? = error as? APIError { body = String(decoding: data, as: UTF8.self) }
     if body.contains("invalid_code") { return t("hatimGroups.invalidCode") }
+    if body.contains("group_closed") { return t("community.closed") }
     if body.contains("group_full") { return t("hatimGroups.full") }
     if body.contains("too_many_groups") { return t("hatimGroups.tooMany") }
     if body.contains("juz_taken") { return t("hatimGroups.taken") }

@@ -124,22 +124,32 @@ nonisolated enum OrgLogoShared {
     return defaults.bool(forKey: key)
   }
 
-  /// Widget filigranı için: "logoyu göster" açık, widget anahtarı açık, logo dosyası var, temadaki görünüm `none` değil.
-  static func widgetWatermarkShown(dark: Bool, in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> Bool {
-    exists(in: container)
-      && watermarkShown(logoVisible: isVisible(defaults: defaults), toggle: isWatermarkWidgets(defaults: defaults), look: look(dark: dark, defaults: defaults))
-      && resolveWatermark(loadDisplay(defaults: defaults), surface: dark ? .widgetDark : .widgetLight).mode != .off
+  struct WatermarkSource {
+    var image: UIImage
+    var tone: OrgPlateTone
+    var look: OrgWatermarkLook
   }
 
-  /// Saate gidecek ham logo (160 px, biçim pişirilmemiş) ve `watchSquare` ayarı; filigran saatte kapalıysa, ayar `off` ise
-  /// ya da logo yoksa nil. Saat koyu çizilir.
-  static func watchWatermarkSource(in container: URL? = containerURL, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> (data: Data, look: OrgWatermarkLook)? {
-    guard let container,
-      watermarkShown(logoVisible: isVisible(defaults: defaults), toggle: isWatermarkWatch(defaults: defaults), look: look(dark: true, defaults: defaults))
-    else { return nil }
-    let wm = resolveWatermark(loadDisplay(defaults: defaults), surface: .watchSquare)
-    guard wm.mode != .off, let data = try? Data(contentsOf: watchFileURL(in: container)) else { return nil }
-    return (data, wm)
+  static func watermarkSource(
+    surface: OrgWatermarkSurface,
+    dark: Bool,
+    in container: URL? = containerURL,
+    defaults: UserDefaults? = UserDefaults(suiteName: suite)
+  ) -> WatermarkSource? {
+    let widget = surface == .widgetDark || surface == .widgetLight
+    guard isVisible(defaults: defaults), widget ? isWatermarkWidgets(defaults: defaults) : isWatermarkWatch(defaults: defaults) else { return nil }
+    let display = loadDisplay(defaults: defaults)
+    let wm = resolveWatermark(display, surface: surface)
+    guard wm.mode != .off else { return nil }
+    let legacyVisual: OrgLookVisual = resolveOrgLook(display, theme: dark ? .dark : .light).visual == .none ? .none : .logo
+    let visual = wm.visual ?? legacyVisual
+    if visual == .none { return nil }
+    if visual != .logo, let banner = OrgBannerShared.load(in: container) {
+      return WatermarkSource(image: banner, tone: OrgBannerShared.tone(in: container), look: wm)
+    }
+    let watchLogo = widget ? nil : container.flatMap { try? Data(contentsOf: watchFileURL(in: $0)) }.flatMap { UIImage(data: $0) }
+    guard let logo = watchLogo ?? loadWidget(in: container) else { return nil }
+    return WatermarkSource(image: logo, tone: tone(in: container), look: wm)
   }
 
   // MARK: Görünüm ayarı (panelden gelen `display`; widget da okur)
@@ -171,6 +181,60 @@ nonisolated enum OrgLogoShared {
   static func look(dark: Bool, defaults: UserDefaults? = UserDefaults(suiteName: suite)) -> OrgLook {
     resolveOrgLook(loadDisplay(defaults: defaults), theme: dark ? .dark : .light)
   }
+}
+
+nonisolated enum OrgBannerShared {
+  static let directory = "OrgBanner"
+  static let fileName = "org_banner.png"
+  /// En/boy korunarak en çok bu genişlik (piksel).
+  static let maxWidth = 600
+
+  static func fileURL(in container: URL) -> URL {
+    container.appendingPathComponent(directory, isDirectory: true).appendingPathComponent(fileName)
+  }
+
+  static var containerURL: URL? { OrgLogoShared.containerURL }
+
+  static func metaURL(in container: URL) -> URL {
+    container.appendingPathComponent(directory, isDirectory: true).appendingPathComponent("org_banner.json")
+  }
+
+  static func hasMeta(in container: URL? = containerURL) -> Bool {
+    guard let container else { return false }
+    return FileManager.default.fileExists(atPath: metaURL(in: container).path)
+  }
+
+  /// Banner kabının tonu; bilgi yoksa beyaz.
+  static func tone(in container: URL? = containerURL) -> OrgPlateTone {
+    guard let container else { return .light }
+    return OrgImageMeta.read(from: metaURL(in: container))?.tone ?? .light
+  }
+
+  static func load(in container: URL? = containerURL) -> UIImage? {
+    guard let container, let data = try? Data(contentsOf: fileURL(in: container)) else { return nil }
+    return UIImage(data: data)
+  }
+
+  static func write(_ png: Data, in container: URL) throws {
+    let url = fileURL(in: container)
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try png.write(to: url, options: .atomic)
+  }
+
+  @discardableResult
+  static func remove(in container: URL? = containerURL) -> Bool {
+    guard let container else { return false }
+    let url = fileURL(in: container)
+    guard FileManager.default.fileExists(atPath: url.path) else { return false }
+    try? FileManager.default.removeItem(at: metaURL(in: container))
+    return (try? FileManager.default.removeItem(at: url)) != nil
+  }
+
+  static func exists(in container: URL? = containerURL) -> Bool {
+    guard let container else { return false }
+    return FileManager.default.fileExists(atPath: fileURL(in: container).path)
+  }
+
 }
 
 /// Filigran gösterilir mi: "logoyu uygulamada göster" açık, filigran anahtarı açık ve o temada görsel `none` değil.
@@ -207,13 +271,17 @@ nonisolated struct OrgDisplay: Codable, Hashable {
   /// Filigran ayarı: dört yüzey (`widgetLight`, `widgetDark`, `watchDark`, `watchLight`), her biri `{ mode, opacity, size }`.
   struct Watermark: Codable, Hashable {
     struct Setting: Codable, Hashable {
+      var visual: String?
+      var plate: String?
       var mode: String?
       var opacity: Double?
       var size: String?
 
-      enum CodingKeys: String, CodingKey { case mode, opacity, size }
+      enum CodingKeys: String, CodingKey { case visual, plate, mode, opacity, size }
 
-      init(mode: String? = nil, opacity: Double? = nil, size: String? = nil) {
+      init(mode: String? = nil, opacity: Double? = nil, size: String? = nil, visual: String? = nil, plate: String? = nil) {
+        self.visual = visual
+        self.plate = plate
         self.mode = mode
         self.opacity = opacity
         self.size = size
@@ -221,6 +289,8 @@ nonisolated struct OrgDisplay: Codable, Hashable {
 
       init(from decoder: Decoder) throws {
         guard let c = try? decoder.container(keyedBy: CodingKeys.self) else { return }
+        visual = (try? c.decodeIfPresent(String.self, forKey: .visual)) ?? nil
+        plate = (try? c.decodeIfPresent(String.self, forKey: .plate)) ?? nil
         mode = (try? c.decodeIfPresent(String.self, forKey: .mode)) ?? nil
         opacity = (try? c.decodeIfPresent(Double.self, forKey: .opacity)) ?? nil
         size = (try? c.decodeIfPresent(String.self, forKey: .size)) ?? nil
@@ -345,6 +415,12 @@ nonisolated struct OrgWatermarkLook: Equatable {
   var mode: OrgWatermarkMode = .auto
   var opacity: Double
   var size: OrgLookSize = .m
+  var visual: OrgLookVisual?
+  var plate: OrgLookPlate?
+
+  func plateTone(for imageTone: OrgPlateTone) -> OrgPlateTone? {
+    orgPlate(look: OrgLook(plate: plate ?? .none), tone: imageTone)
+  }
 
   /// Widget: logo kutusunun genişlik (%45-60-75) ve yükseklik (%55-70-85) oranı.
   var widgetWidthFraction: CGFloat { size == .s ? 0.45 : (size == .l ? 0.75 : 0.60) }
@@ -385,7 +461,9 @@ nonisolated func resolveWatermark(_ display: OrgDisplay?, surface: OrgWatermarkS
   return OrgWatermarkLook(
     mode: raw?.mode.flatMap(OrgWatermarkMode.init(rawValue:)) ?? .auto,
     opacity: opacity,
-    size: raw?.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m)
+    size: raw?.size.flatMap(OrgLookSize.init(rawValue:)) ?? .m,
+    visual: raw?.visual.flatMap(OrgLookVisual.init(rawValue:)),
+    plate: raw?.plate.flatMap(OrgLookPlate.init(rawValue:)))
 }
 
 nonisolated enum OrgCardDesign: String, Equatable, CaseIterable { case orman, gece, kagit, sade }

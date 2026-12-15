@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "โซเชียลมีเดีย",
+    "openLinkError": "เปิดลิงก์ไม่ได้",
+    "chains": "กิจกรรมร่วมกันของชุมชน",
+    "kind": {
+      "salawat": "กิจกรรมอ่านศอลาวาต",
+      "dhikr": "กิจกรรมซิกิร",
+      "dua": "กิจกรรมดุอา"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "ที่คุณทำ {{mine}} · ผู้เข้าร่วม {{people}}",
+    "amount": "จำนวนที่ต้องการเพิ่ม",
+    "contribute": "บันทึกจำนวน",
+    "closed": "ปิดรับการเข้าร่วม",
+    "done": "บรรลุเป้าหมายแล้ว",
+    "refresh": "สถานะกิจกรรมนี้เปลี่ยนแล้ว โปรดรีเฟรชหน้า"
+  },
   "account": {
     "finalConfirm": "ยืนยันขั้นสุดท้าย",
     "deletedTitle": "ลบบัญชีแล้ว",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "ชื่อผู้ใช้นี้ถูกใช้แล้ว",
     "appearance": "การแสดงผล",
     "badgeCount": "เหรียญ",
     "currentStreak": "สตรีคปัจจุบัน",

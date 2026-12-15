@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Sosyal medya",
+    "openLinkError": "Bağlantı açılamadı.",
+    "chains": "Dernek zincirleri",
+    "kind": {
+      "salawat": "Salavat zinciri",
+      "dhikr": "Zikir zinciri",
+      "dua": "Dua zinciri"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Katkın {{mine}} · {{people}} katılımcı",
+    "amount": "Eklemek istediğin sayı",
+    "contribute": "Katkı ekle",
+    "closed": "Katılım kapalı",
+    "done": "Hedef tamamlandı",
+    "refresh": "Bu zincirin durumu değişti. Sayfayı yenile."
+  },
   "account": {
     "finalConfirm": "Son Onay",
     "deletedTitle": "Hesap Silindi",
@@ -1067,6 +1084,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Bu kullanıcı adı zaten kullanılıyor.",
     "currentStreak": "Güncel seri",
     "longestStreak": "En uzun seri",
     "badgeCount": "Rozet",

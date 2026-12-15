@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "সামাজিক মাধ্যম",
+    "openLinkError": "লিঙ্কটি খোলা যায়নি।",
+    "chains": "সমিতির সম্মিলিত আমল",
+    "kind": {
+      "salawat": "দরুদ পাঠের ধারা",
+      "dhikr": "জিকিরের ধারা",
+      "dua": "দোয়ার ধারা"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "আপনার অবদান {{mine}} · অংশগ্রহণকারী {{people}}",
+    "amount": "কতবার যোগ করবেন",
+    "contribute": "অবদান যোগ করুন",
+    "closed": "অংশগ্রহণ বন্ধ",
+    "done": "লক্ষ্য পূরণ হয়েছে",
+    "refresh": "এই ধারার অবস্থা বদলেছে। পৃষ্ঠাটি রিফ্রেশ করুন।"
+  },
   "account": {
     "finalConfirm": "চূড়ান্ত নিশ্চিতকরণ",
     "deletedTitle": "অ্যাকাউন্ট মুছে ফেলা হয়েছে",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "এই ব্যবহারকারীর নামটি ইতিমধ্যে ব্যবহৃত হচ্ছে।",
     "appearance": "চেহারা",
     "badgeCount": "ব্যাজ",
     "currentStreak": "বর্তমান ধারা",

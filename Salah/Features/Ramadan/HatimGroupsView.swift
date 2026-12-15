@@ -265,10 +265,14 @@ struct HatimGroupView: View {
     return ScrollView {
       VStack(alignment: .leading, spacing: 14) {
         hero(group)
-        myCard(group)
-        if alone { invite(group, alone: true) }
-        gridCard(group)
-        if !alone { invite(group, alone: false) }
+        if group.closed == true {
+          Text(t("community.closed")).font(.subheadline).foregroundStyle(tokens.textSecondary)
+        } else {
+          myCard(group)
+          if alone { invite(group, alone: true) }
+        }
+        gridCard(group).disabled(group.closed == true)
+        if !alone, group.closed != true { invite(group, alone: false) }
         membersCard(group)
         groupActions(group)
       }
@@ -587,7 +591,7 @@ struct HatimGroupView: View {
   }
 
   private func act(_ number: Int, _ action: String) async {
-    guard !acting else { return }
+    guard !acting, group?.closed != true else { return }
     acting = true
     defer { acting = false }
     do {

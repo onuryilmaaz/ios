@@ -104,8 +104,8 @@ struct InputField: View {
         .tint(tokens.accent)
         .keyboardType(keyboard)
         .textContentType(contentType)
-        .textInputAutocapitalization(keyboard == .emailAddress || isPassword ? .never : .sentences)
-        .autocorrectionDisabled(keyboard == .emailAddress || isPassword)
+        .textInputAutocapitalization(keyboard == .emailAddress || contentType == .username || isPassword ? .never : .sentences)
+        .autocorrectionDisabled(keyboard == .emailAddress || contentType == .username || isPassword)
         .focused($focused)
         if isPassword {
           Button {

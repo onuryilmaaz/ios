@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Soziale Medien",
+    "openLinkError": "Der Link konnte nicht geöffnet werden.",
+    "chains": "Gemeinsame Gebetsketten",
+    "kind": {
+      "salawat": "Salawat-Kette",
+      "dhikr": "Dhikr-Kette",
+      "dua": "Dua-Kette"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Dein Beitrag {{mine}} · Teilnehmende {{people}}",
+    "amount": "Anzahl",
+    "contribute": "Beitrag hinzufügen",
+    "closed": "Teilnahme geschlossen",
+    "done": "Ziel erreicht",
+    "refresh": "Diese Kette wurde geändert. Aktualisiere die Seite."
+  },
   "account": {
     "finalConfirm": "Letzte Bestätigung",
     "deletedTitle": "Konto gelöscht",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Dieser Benutzername ist bereits vergeben.",
     "appearance": "Darstellung",
     "badgeCount": "Abzeichen",
     "currentStreak": "Aktuelle Serie",

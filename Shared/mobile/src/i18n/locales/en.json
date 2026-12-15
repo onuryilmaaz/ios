@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Social media",
+    "openLinkError": "Couldn’t open the link.",
+    "chains": "Community chains",
+    "kind": {
+      "salawat": "Salawat chain",
+      "dhikr": "Dhikr chain",
+      "dua": "Dua chain"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Your contribution {{mine}} · Participants {{people}}",
+    "amount": "Amount to add",
+    "contribute": "Add contribution",
+    "closed": "Participation closed",
+    "done": "Goal reached",
+    "refresh": "This chain has changed. Refresh the page."
+  },
   "account": {
     "finalConfirm": "Final confirmation",
     "deletedTitle": "Account deleted",
@@ -1067,6 +1084,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "This username is already taken.",
     "currentStreak": "Current streak",
     "longestStreak": "Longest streak",
     "badgeCount": "Badges",

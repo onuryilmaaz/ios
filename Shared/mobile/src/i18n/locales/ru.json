@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Социальные сети",
+    "openLinkError": "Не удалось открыть ссылку.",
+    "chains": "Цепочки общины",
+    "kind": {
+      "salawat": "Цепочка салаватов",
+      "dhikr": "Цепочка зикра",
+      "dua": "Цепочка дуа"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Ваш вклад {{mine}} · Участники {{people}}",
+    "amount": "Сколько добавить",
+    "contribute": "Добавить вклад",
+    "closed": "Участие закрыто",
+    "done": "Цель достигнута",
+    "refresh": "Состояние цепочки изменилось. Обновите страницу."
+  },
   "account": {
     "finalConfirm": "Окончательное подтверждение",
     "deletedTitle": "Аккаунт удалён",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Это имя пользователя уже занято.",
     "appearance": "Оформление",
     "badgeCount": "Значки",
     "currentStreak": "Текущая серия",

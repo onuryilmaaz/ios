@@ -47,8 +47,8 @@ final class WatchBridge: NSObject {
     let dhikr = DhikrStore.shared.watchSnapshot()
     // Dernek filigranı: gri tonlamalı 160 px PNG; kapalıysa ya da üyelik bittiyse anahtar hiç gönderilmez (saat siler).
     // `watchSquare` ayarının biçimi PNG'ye pişirilir; opaklık ve boyut ayrı gider, saat çizerken uygular.
-    let source = OrgLogoShared.watchWatermarkSource()
-    let watermark = source.flatMap { OrgLogoSync.bakedWatchWatermark($0.data, look: $0.look, tone: OrgLogoShared.tone()) }
+    let source = OrgLogoShared.watermarkSource(surface: .watchSquare, dark: true)
+    let watermark = source.flatMap { OrgLogoSync.watchWatermarkPNG($0) }
     let style = watermark == nil ? nil : source.map { "\($0.look.opacity)|\($0.look.size.rawValue)" }
     if !force, let lastSent, lastSent.sameContent(as: state), lastDhikr == dhikr, lastWatermark == watermark, lastWatermarkStyle == style { return }
     guard let data = WatchState.encode(state) else { return }

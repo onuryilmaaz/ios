@@ -11,6 +11,8 @@ struct ProfileView: View {
   @State private var phone = ""
   @State private var gender: String?
   @State private var saving = false
+  @State private var usernameError: String?
+  @State private var editError: String?
   @State private var uploading = false
   @State private var photoItem: PhotosPickerItem?
   @State private var photoPickerShown = false
@@ -23,6 +25,9 @@ struct ProfileView: View {
         if !editing {
           Button {
             Haptics.impact(.light)
+            fillForm(AuthStore.shared.user)
+            usernameError = nil
+            editError = nil
             editing = true
           } label: {
             Ionicon("pencil", size: 20, color: tokens.accent)
@@ -60,6 +65,11 @@ struct ProfileView: View {
     }
     .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
+    .fullScreenCover(isPresented: $editing) {
+      editScreen
+        .environment(\.tokens, tokens)
+        .environment(\.layoutDirection, Localizer.shared.layoutDirection)
+    }
     .overlay { if uploading { UploadOverlay(message: t("profile.uploading")) } }
     .task { await load() }
     // İlk açılışta bir kez (giriş isteyen ekran).
@@ -231,28 +241,9 @@ struct ProfileView: View {
       ("person-outline", t("profile.gender"), user?.gender == "erkek" ? t("profile.male") : user?.gender == "kadin" ? t("profile.female") : "-"),
     ]
     return VStack(alignment: .leading, spacing: 0) {
-      if editing {
-        VStack(alignment: .leading, spacing: 0) {
-          InputField(label: t("profile.firstName"), placeholder: t("profile.firstNamePlaceholder"), text: $firstName, contentType: .givenName)
-          InputField(label: t("profile.lastName"), placeholder: t("profile.lastNamePlaceholder"), text: $lastName, contentType: .familyName)
-          InputField(label: t("profile.username"), placeholder: t("profile.usernamePlaceholder"), text: $username, keyboard: .asciiCapable, contentType: .username)
-          InputField(label: t("profile.phone"), placeholder: "+90 555 123 45 67", text: $phone, keyboard: .phonePad, contentType: .telephoneNumber)
-          genderPicker.padding(.bottom, 14)
-          HStack(spacing: 10.5) {
-            AppButton(title: t("common.cancel"), variant: .outline) {
-              editing = false
-              fillForm(AuthStore.shared.user)
-            }
-            AppButton(title: t("common.save"), loading: saving) { Task { await save() } }
-          }
-          .padding(.top, 7)
-        }
-        .padding(16)
-      } else {
-        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-          if index > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
-          infoRow(row.0, row.1, row.2)
-        }
+      ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+        if index > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
+        infoRow(row.0, row.1, row.2)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -277,39 +268,65 @@ struct ProfileView: View {
     .frame(minHeight: 54)
   }
 
+  private var editScreen: some View {
+    VStack(spacing: 0) {
+      StandardHeader(title: t("profile.editInfo"), onBack: { if !saving { editing = false } })
+      ScrollView {
+        VStack(alignment: .leading, spacing: 16) {
+          Card {
+            InputField(label: t("profile.firstName"), placeholder: t("profile.firstNamePlaceholder"), text: $firstName, contentType: .givenName)
+            InputField(label: t("profile.lastName"), placeholder: t("profile.lastNamePlaceholder"), text: $lastName, contentType: .familyName)
+            genderPicker
+          }
+          Card {
+            InputField(label: t("profile.username"), placeholder: t("profile.usernamePlaceholder"), text: $username,
+                       keyboard: .asciiCapable, error: usernameError, contentType: .username)
+              .onChange(of: username) { _, _ in usernameError = nil }
+            InputField(label: t("profile.phone"), placeholder: "+90 555 123 45 67", text: $phone, keyboard: .phonePad, contentType: .telephoneNumber)
+            if let editError { Text(editError).font(.footnote).foregroundStyle(.red) }
+          }
+        }
+        .disabled(saving)
+        .padding(16)
+      }
+      .scrollDismissesKeyboard(.interactively)
+      .scrollIndicators(.hidden)
+      .safeAreaInset(edge: .bottom, spacing: 0) {
+        AppButton(title: t("common.save"), loading: saving) { Task { await save() } }
+          .padding(.horizontal, 16).padding(.vertical, 12)
+          .background(tokens.surface)
+      }
+    }
+    .learnBackground()
+  }
+
   private var genderPicker: some View {
-    let dark = tokens.isDark
-    let active = tokens.accent
-    let inactive = tokens.inkSubtle
-    return VStack(alignment: .leading, spacing: 7) {
-      Text(t("profile.gender"))
-        .font(.system(size: 12.25, weight: .medium))
-        .foregroundStyle(tokens.inkBody)
-      HStack(spacing: 10.5) {
-        ForEach([("erkek", t("profile.male")), ("kadin", t("profile.female"))], id: \.0) { value, label in
+    VStack(alignment: .leading, spacing: 7) {
+      FieldLabel(t("profile.gender"))
+      HStack(spacing: 8) {
+        ForEach([("erkek", "profile.male"), ("kadin", "profile.female")], id: \.0) { value, key in
           let selected = gender == value
           Button {
             Haptics.impact(.light)
             gender = selected ? nil : value
           } label: {
-            VStack(spacing: 5.25) {
-              Text(label).font(.system(size: 12.25, weight: .bold)).foregroundStyle(selected ? active : inactive)
-              if selected { Ionicon("checkmark-circle", size: 14, color: active) }
+            HStack(spacing: 6) {
+              Ionicon(selected ? "checkmark-circle" : "ellipse-outline", size: 17,
+                      color: selected ? tokens.accent : tokens.textSecondary)
+              Text(t(key)).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.textPrimary)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(
-              selected ? (dark ? Color(red: 20 / 255, green: 184 / 255, blue: 166 / 255).opacity(0.14) : Color(red: 15 / 255, green: 118 / 255, blue: 110 / 255).opacity(0.07))
-                : (tokens.pick(Forest.s900, Forest.s100, styled: tokens.inkMuted)),
-              in: .rect(cornerRadius: 14)
-            )
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? active : .clear, lineWidth: 1.5))
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(selected ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected ? tokens.accent : tokens.line, lineWidth: 1))
+            .contentShape(.rect)
           }
-          .buttonStyle(PressableStyle(pressedOpacity: 0.75))
+          .buttonStyle(PressableStyle())
+          .accessibilityAddTraits(selected ? .isSelected : [])
         }
       }
       if gender == "kadin" {
-        Text(t("profile.ozelGunHint")).font(.system(size: 12)).foregroundStyle(Gold.s400)
+        Text(t("profile.ozelGunHint")).font(.footnote).foregroundStyle(tokens.textSecondary)
       }
     }
   }
@@ -406,22 +423,26 @@ struct ProfileView: View {
   }
 
   private func load() async {
-    fillForm(AuthStore.shared.user)
     await AuthStore.shared.refreshUser()
-    if !editing { fillForm(AuthStore.shared.user) }
   }
 
   private func save() async {
+    guard !saving else { return }
     saving = true
+    editError = nil
     defer { saving = false }
     do {
-      let trimmed = phone.trimmingCharacters(in: .whitespaces)
-      try await UserAPI.updateProfile(firstName: firstName, lastName: lastName, username: username, phone: trimmed.isEmpty ? nil : trimmed, gender: gender)
+      let trimmed = phone.trimmingCharacters(in: .whitespacesAndNewlines)
+      let loginName = username.trimmingCharacters(in: .whitespacesAndNewlines)
+      let changedUsername = loginName == (AuthStore.shared.user?.username ?? "") ? nil : loginName
+      try await UserAPI.updateProfile(firstName: firstName, lastName: lastName, username: changedUsername, phone: trimmed.isEmpty ? nil : trimmed, gender: gender)
       await AuthStore.shared.refreshUser()
       editing = false
       AppAlert.success(t("common.success"), t("profile.updated"))
+    } catch let error as APIError where error.status == 409 {
+      usernameError = t("profile.usernameTaken")
     } catch {
-      AppAlert.error(t("common.error"), t("profile.updateFailed"))
+      editError = t("profile.updateFailed")
     }
   }
 

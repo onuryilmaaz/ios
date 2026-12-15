@@ -1,4 +1,21 @@
 {
+  "community": {
+    "social": "Réseaux sociaux",
+    "openLinkError": "Impossible d’ouvrir le lien.",
+    "chains": "Chaînes de l’association",
+    "kind": {
+      "salawat": "Chaîne de salawat",
+      "dhikr": "Chaîne de dhikr",
+      "dua": "Chaîne d’invocations"
+    },
+    "progress": "{{total}} / {{goal}}",
+    "contributors": "Votre contribution {{mine}} · Participants {{people}}",
+    "amount": "Nombre à ajouter",
+    "contribute": "Ajouter une contribution",
+    "closed": "Participation fermée",
+    "done": "Objectif atteint",
+    "refresh": "Cette chaîne a changé. Actualisez la page."
+  },
   "account": {
     "finalConfirm": "Confirmation finale",
     "deletedTitle": "Compte supprimé",
@@ -1046,6 +1063,7 @@
     "locked": "Premium"
   },
   "profile": {
+    "usernameTaken": "Ce nom d’utilisateur est déjà pris.",
     "appearance": "Apparence",
     "badgeCount": "Badges",
     "currentStreak": "Série actuelle",

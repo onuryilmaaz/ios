@@ -3,16 +3,13 @@ import Foundation
 /// Profil ve hesap uçları. RN: modules/user/user.api.ts
 enum UserAPI {
   /// `nil` alan gönderilmez; `.null` alanı temizler (telefon/cinsiyet silme).
-  static func updateProfile(firstName: String, lastName: String, username: String, phone: String?, gender: String?) async throws {
-    try await APIClient.shared.send(
-      "PATCH", "/user/update-profile",
-      body: [
-        "firstName": .string(firstName),
-        "lastName": .string(lastName),
-        "username": .string(username),
-        "phone": phone.map(JSONValue.string) ?? .null,
-        "gender": gender.map(JSONValue.string) ?? .null,
-      ])
+  static func updateProfile(firstName: String, lastName: String, username: String?, phone: String?, gender: String?) async throws {
+    var body: [String: JSONValue] = [
+      "firstName": .string(firstName), "lastName": .string(lastName),
+      "phone": phone.map(JSONValue.string) ?? .null, "gender": gender.map(JSONValue.string) ?? .null,
+    ]
+    if let username { body["username"] = .string(username) }
+    try await APIClient.shared.send("PATCH", "/user/update-profile", body: .object(body))
   }
 
   static func changePassword(current: String, new: String) async throws {

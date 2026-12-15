@@ -23,6 +23,7 @@ struct OrgWatermark: View {
   var style: Style = .edge
   var treatment: Treatment = .gray(invert: false)
   var opacity: Double
+  var lightPlate: Bool? = nil
   @Environment(\.layoutDirection) private var layoutDirection
 
   /// Widget'ta açık zeminde 0.10, koyu zeminde 0.14 (karar 2026-12-10: ortada, tam logo).
@@ -54,18 +55,39 @@ struct OrgWatermark: View {
 
   @ViewBuilder
   private var mark: some View {
+    if let lightPlate {
+      GeometryReader { bounds in
+        let scale = min(bounds.size.width / image.size.width, bounds.size.height / image.size.height)
+        let width = image.size.width * scale
+        let height = image.size.height * scale
+        let inset = min(width, height) * 0.07
+        pixels
+          .padding(inset)
+          .frame(width: width, height: height)
+          .background(lightPlate ? Color.white : Color(red: 21 / 255, green: 35 / 255, blue: 29 / 255),
+                      in: .rect(cornerRadius: min(width, height) * 0.16))
+          .position(x: bounds.size.width / 2, y: bounds.size.height / 2)
+      }
+      .opacity(opacity)
+    } else {
+      pixels.opacity(opacity)
+    }
+  }
+
+  @ViewBuilder
+  private var pixels: some View {
     switch treatment {
     case .none:
-      Image(uiImage: image).resizable().scaledToFit().opacity(opacity)
+      Image(uiImage: image).resizable().scaledToFit()
     case .gray(let invert):
       if invert {
-        Image(uiImage: image).resizable().scaledToFit().grayscale(1).colorInvert().opacity(opacity)
+        Image(uiImage: image).resizable().scaledToFit().grayscale(1).colorInvert()
       } else {
-        Image(uiImage: image).resizable().scaledToFit().grayscale(1).opacity(opacity)
+        Image(uiImage: image).resizable().scaledToFit().grayscale(1)
       }
     case .silhouette(let white):
       Image(uiImage: image).renderingMode(.template).resizable().scaledToFit()
-        .foregroundStyle(white ? Color.white : Color.black).opacity(opacity)
+        .foregroundStyle(white ? Color.white : Color.black)
     }
   }
 }

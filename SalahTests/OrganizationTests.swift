@@ -265,6 +265,35 @@ struct OrganizationTests {
     #expect(resolveWatermark(display, surface: .watchLight) == OrgWatermarkLook(mode: .original, opacity: 0.4, size: .m))
   }
 
+  @Test func watermarkSelectsBannerIndependentlyOfTheHeader() throws {
+    let name = "org-watermark-banner-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: name))
+    let container = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+    defer {
+      defaults.removePersistentDomain(forName: name)
+      try? FileManager.default.removeItem(at: container)
+    }
+    let banner = UIGraphicsImageRenderer(size: CGSize(width: 90, height: 30)).pngData {
+      UIColor.red.setFill()
+      $0.fill(CGRect(x: 0, y: 0, width: 90, height: 30))
+    }
+    try OrgBannerShared.write(banner, in: container)
+    let display = OrgDisplay(
+      light: .init(visual: "none"), dark: .init(visual: "none"),
+      watermark: .init(
+        widgetLight: .init(size: "l", visual: "banner", plate: "white"),
+        watchSquare: .init(size: "s", visual: "auto", plate: "dark")))
+    OrgLogoShared.storeDisplay(display, defaults: defaults)
+    let widget = try #require(OrgLogoShared.watermarkSource(surface: .widgetLight, dark: false, in: container, defaults: defaults))
+    #expect(widget.image.size.width == widget.image.size.height * 3)
+    #expect(widget.look.plateTone(for: widget.tone) == .light)
+    #expect(widget.look.size == .l)
+    let watch = try #require(OrgLogoShared.watermarkSource(surface: .watchSquare, dark: true, in: container, defaults: defaults))
+    #expect(watch.look.plateTone(for: watch.tone) == .dark)
+    #expect(watch.look.size == .s)
+    #expect(OrgLogoShared.watermarkSource(surface: .widgetDark, dark: true, in: container, defaults: defaults) == nil)
+  }
+
   @Test func resolveWatermarkInvalidValues() {
     for bad in [Double.nan, Double.infinity] {
       let d = OrgDisplay(watermark: .init(watchDark: .init(mode: "bogus", opacity: bad, size: "xl")))
