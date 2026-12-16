@@ -87,6 +87,8 @@ struct SalahApp: App {
           if !authenticated { DhikrSync.shared.reset() }
           guard authenticated else { return }
           Task { await DhikrSync.shared.sync(.open) }
+          // Misafirken cihazda biriken Öğren ilerlemesi girişte hesaba eklenir.
+          Task { await LearnSync.shared.sync(.change) }
           Task { await OfflineQueue.shared.flush() }
           Task { await WidgetSync.activate() }
         }

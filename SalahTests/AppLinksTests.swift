@@ -25,6 +25,15 @@ struct AppLinksTests {
     StreakCircleAPI.pendingCode = nil
   }
 
+  @Test func organizationNotificationsOpenExactContent() {
+    let org = "12345678-1234-4321-8123-123456789abc"
+    let item = "22345678-1234-4321-8123-123456789abc"
+    let event = OrgLogic.ActivityTarget(kind: .event, id: UUID(uuidString: item)!)
+    #expect(target("salah://organizations/\(org)/event/\(item)") == .home(.orgActivity(org, event)))
+    #expect(target("salah://organizations/\(org)/hatim/invalid") == nil)
+    #expect(target("salah://organizations/\(org)/invite/\(item)") == nil)
+  }
+
   @Test func unknownIgnored() {
     #expect(target("salah://tracker/unknown") == .tracker(nil, insights: false))
     #expect(target("salah://paywall") == nil)

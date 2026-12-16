@@ -26,8 +26,6 @@ struct YearSummary: Codable, Equatable {
   var duaMinutes: Int
   var memorizedAyets: Int
 
-  /// Kılınan vakitlerin olası vakitlere oranı (0...100).
-  var percent: Int { possiblePrayers > 0 ? min(100, Int((Double(prayers) / Double(possiblePrayers) * 100).rounded())) : 0 }
   var isEmpty: Bool { prayers == 0 && quranPages == 0 && nafile.count == 0 && fastingDays == 0 && sadaka.count == 0 && kazaPaid == 0 }
 
   /// Vakitler sabah → yatsı sırasıyla.

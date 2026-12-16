@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Alt sekmeler. RN: navigation/UserNavigator.tsx (iOS'ta native UITabBar, SF Symbols).
-/// Kur'an, İbadet ve Sor sekmeleri giriş ister; misafirde tam ekran giriş seçenekleri açılır.
+/// Kur'an ve Öğren misafire açıktır; İbadet ve Sor giriş ister, misafirde tam ekran giriş seçenekleri açılır.
 struct RootView: View {
   @Environment(\.tokens) private var tokens
 
   enum Tab: Hashable {
     case home, quran, learn, tracker, assistant
 
-    var requiresAuthentication: Bool { self != .home }
+    var requiresAuthentication: Bool { self == .tracker || self == .assistant }
   }
 
   @State private var tab: Tab = DebugLaunch.tab ?? .home
@@ -191,7 +191,7 @@ struct RootView: View {
       if tab != .tracker { select(.tracker) }
     case .hifz:
       if tab != .quran { select(.quran) }
-      if AuthStore.shared.isAuthenticated { QuranNavigation.shared.path = [.hifz] }
+      QuranNavigation.shared.path = [.hifz]
     case .surah(let id, let verse):
       if tab != .quran { select(.quran) }
       QuranNavigation.shared.path = [.surah(id, verse)]
@@ -265,7 +265,7 @@ enum DebugLaunch {
     #endif
   }
 
-  /// -SalahDebugShare streak|recap|cuma|bayram|kandil → paylaşım görselini örnek veriyle açar.
+  /// -SalahDebugShare streak|recap|cuma|yil|bayram|kandil → paylaşım görselini örnek veriyle açar.
   static var share: String? {
     #if DEBUG
       return UserDefaults.standard.string(forKey: "SalahDebugShare")
@@ -619,6 +619,8 @@ enum DebugLaunch {
           range: "12 - 18")
       case "cuma":
         GreetingShareSheet(kind: .cuma, dateText: GreetingKind.dateText(Date()))
+      case "yil":
+        YearSummaryShareSheet(year: 2026)
       default:
         let k = GreetingKind(rawValue: kind) ?? .bayram
         GreetingShareSheet(kind: k, dayName: t(k == .kandil ? "religiousDays.berat" : "religiousDays.ramazan_bayram_1"), dateText: GreetingKind.dateText(Date()))

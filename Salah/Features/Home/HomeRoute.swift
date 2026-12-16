@@ -54,6 +54,7 @@ enum HomeRoute: Hashable {
   case yearSummary
   case organizations
   case organization(String)
+  case orgActivity(String, OrgLogic.ActivityTarget)
   case orgAppearance(String)
   case organizationInvites(OrgModels.Summary)
   case organizationPending(OrgModels.Summary)
@@ -79,7 +80,7 @@ enum HomeRoute: Hashable {
     case .dhikr: "dhikr"
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
-    case .organizations, .organization, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
+    case .organizations, .organization, .orgActivity, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
     case .panelWeb(let organizationId): organizationId == nil ? nil : "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
@@ -169,6 +170,7 @@ enum HomeRoute: Hashable {
     case .yearSummary: YearSummaryView()
     case .organizations: OrganizationsView()
     case .organization(let id): OrganizationView(id: id)
+    case .orgActivity(let id, let activity): OrganizationView(id: id, activity: activity)
     case .orgAppearance(let id): OrgAppearanceView(id: id)
     case .organizationInvites(let org): OrgInvitesView(org: org)
     case .organizationPending(let org): OrgPendingView(org: org)

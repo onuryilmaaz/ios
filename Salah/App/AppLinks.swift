@@ -38,7 +38,10 @@ final class AppLinks {
     let parts = ([url.host ?? ""] + url.pathComponents.filter { $0 != "/" }).filter { !$0.isEmpty }
     switch parts.first?.lowercased() {
     case "home", "prayer": return .home(nil)
-    case "organizations": return .home(.organizations)
+    case "organizations":
+      if parts.count == 1 { return .home(.organizations) }
+      guard let (org, activity) = OrgLogic.ActivityTarget.parse(Array(parts.dropFirst())) else { return nil }
+      return .home(.orgActivity(org, activity))
     case "qibla": return .home(.qibla)
     case "alarms": return .home(.alarms)
     case "hutbe": return .home(.hutbe)

@@ -129,7 +129,10 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
         if payload.type == "ramadan_night", let url = URL(string: "salah://oruc") { UIApplication.shared.open(url) }
         if payload.type == "announcement" {
           PushStore.shared.recordOpen(payload.campaignId)
-          if AppControlLogic.isAllowedLink(payload.url), let url = URL(string: payload.url) { UIApplication.shared.open(url) }
+          if AppControlLogic.isAllowedLink(payload.url), let url = URL(string: payload.url) {
+            if url.scheme == "salah" { AppLinks.shared.request = url }
+            else { UIApplication.shared.open(url) }
+          }
         }
       }
       completionHandler()

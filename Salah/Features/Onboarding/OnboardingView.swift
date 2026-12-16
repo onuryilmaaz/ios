@@ -83,6 +83,9 @@ struct OnboardingView: View {
 
         VStack(spacing: 0) {
           pager(width: width, height: geo.size.height)
+          if current == 0 && AppControlStore.shared.isOn("organizations") {
+            OrganizationInvitePaste().padding(.horizontal, 20).padding(.bottom, 6)
+          }
           controls
         }
 

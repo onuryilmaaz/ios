@@ -76,9 +76,8 @@ struct SurahBrowserView: View {
           }
         }.environment(\.tokens, tokens)
       }
-      // Sekmeye girişliyken ilk girişte bir kez.
+      // Sekmeye ilk girişte bir kez (misafir dahil).
       .task(id: TourStore.shared.replayNonce) {
-        guard AuthStore.shared.isAuthenticated else { return }
         let tour: Tour = TourStore.shared.isDone("quran") ? .quranNew : .quran
         await TourStore.shared.startIfNeeded(tour) {
           !loading && !picking && query.isEmpty && nav.path.isEmpty && nav.mushaf == nil && TourStore.shared.anchors["quran.search"] != nil

@@ -49,6 +49,7 @@ enum OrgModels {
     var inviteCode: String
     var takenJuz: Int
     var completedJuz: Int
+    var myPendingJuz: [Int]? = nil
   }
   struct Stats: Codable, Hashable {
     var members: Int
@@ -150,8 +151,9 @@ enum OrganizationAPI {
     try await value("POST", "/organizations/join", body: ["code": .string(code)])
   }
 
-  static func page(_ id: String) async throws -> OrgModels.Page {
-    try await value("/organizations/\(id)")
+  static func page(_ id: String, eventId: UUID? = nil) async throws -> OrgModels.Page {
+    let query = eventId.map { "?eventId=\($0.uuidString.lowercased())" } ?? ""
+    return try await value("/organizations/\(id)\(query)")
   }
 
   static func setShareLearn(_ id: String, _ on: Bool) async throws -> OrgModels.Membership {
@@ -249,6 +251,21 @@ enum OrgLogic {
 
   /// Katılma: zaten üyeliği (bekleyen dahil) olan kullanıcı ikinci derneğe katılamaz.
   static func canJoin(_ list: [OrgModels.Membership]) -> Bool { list.isEmpty }
+
+  struct ActivityTarget: Hashable {
+    enum Kind: String, Hashable { case event, hatim, chain }
+    let kind: Kind
+    let id: UUID
+
+    var key: String { id.uuidString.lowercased() }
+    var eventId: UUID? { kind == .event ? id : nil }
+
+    static func parse(_ parts: [String]) -> (String, ActivityTarget)? {
+      guard parts.count == 3, let org = UUID(uuidString: parts[0]),
+            let kind = Kind(rawValue: parts[1]), let id = UUID(uuidString: parts[2]) else { return nil }
+      return (org.uuidString.lowercased(), ActivityTarget(kind: kind, id: id))
+    }
+  }
 
   struct Link: Equatable {
     var slug: String?

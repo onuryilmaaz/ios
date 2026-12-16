@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Yıl özeti: hikâye akışı. Tam ekran sayfalar sırayla gelir (dokununca ileri/geri, kendiliğinden de geçer);
-/// sayılar sayarak yükselir, halka ve çubuklar dolar. Son sayfada paylaşılabilir özet. Android YearSummaryScreen.
+/// sayılar sayarak yükselir, çubuklar dolar. Sayılar kişiye özeldir; paylaşılan kartta ayet ve dua vardır. Android YearSummaryScreen.
 struct YearSummaryView: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.dismiss) private var dismiss
@@ -58,7 +58,7 @@ struct YearSummaryView: View {
     .statusBar(.light)
     .task(id: year) { await store.load(year) }
     .fullScreenCover(isPresented: $sharing) {
-      if let summary = store.cached(year) { YearSummaryShareSheet(summary: summary) }
+      YearSummaryShareSheet(year: year)
     }
   }
 
@@ -278,24 +278,11 @@ private struct YearStoryIntro: View {
 
 private struct YearStoryPrayers: View {
   let summary: YearSummary
-  @State private var ring = 0.0
   var body: some View {
     VStack(spacing: 20) {
       StoryLabel(text: t("yearSummary.story.inYear", ["year": summary.year])).appear(0)
       CountingText(target: summary.prayers, size: 76)
       Text(t("yearSummary.prayed")).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white).appear(0.3)
-      ZStack {
-        Circle().stroke(.white.opacity(0.15), lineWidth: 12)
-        Circle().trim(from: 0, to: ring).stroke(Gold.s300, style: StrokeStyle(lineWidth: 12, lineCap: .round)).rotationEffect(.degrees(-90))
-        Text("%\(Int((ring * 100).rounded()))").font(.system(size: 26, weight: .bold)).monospacedDigit().foregroundStyle(.white)
-          .contentTransition(.numericText(value: ring))
-      }
-      .frame(width: 132, height: 132)
-      .padding(.top, 8)
-      .onAppear { withAnimation(.easeOut(duration: 1.6).delay(0.6)) { ring = Double(summary.percent) / 100 } }
-      .accessibilityLabel(t("yearSummary.percent", ["percent": summary.percent, "days": summary.days]))
-      Text(t("yearSummary.percent", ["percent": summary.percent, "days": summary.days])).font(.system(size: 15)).foregroundStyle(.white.opacity(0.8))
-        .multilineTextAlignment(.center).appear(1.2)
     }
     .padding(.horizontal, 32)
   }
@@ -371,7 +358,7 @@ private struct YearStoryBestMonth: View {
   let summary: YearSummary
   var body: some View {
     VStack(spacing: 18) {
-      Ionicon("trophy", size: 56, color: Gold.s300).appear(0)
+      Ionicon("calendar-outline", size: 56, color: Gold.s300).appear(0)
       StoryLabel(text: t("yearSummary.bestMonth")).appear(0.15)
       if let best = summary.bestMonth {
         Text(YearSummaryText.month(best.month)).font(.system(size: 52, weight: .heavy)).foregroundStyle(.white)
@@ -518,33 +505,34 @@ enum YearSummaryText {
   }
 }
 
-/// Paylaşılan görsel: yıl, kılınan vakit, seri ve öne çıkan üç sayı.
-private struct YearSummaryShareSheet: View {
-  let summary: YearSummary
+/// Paylaşılan görsel: kişisel sayı içermez (ibadetin gizliliği); yalnız yıl, Bakara 127 ve dua.
+struct YearSummaryShareSheet: View {
+  let year: Int
+  /// Bakara 127'nin dua bölümü (quran.com, imlâî yazım).
+  private static let arabic = "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ"
 
   var body: some View {
-    ShareImageSheet(fallbackText: t("yearSummary.shareText", ["year": summary.year, "count": summary.prayers])) { card }
+    ShareImageSheet(fallbackText: "\(t("yearSummary.verse"))\n\n\(t("yearSummary.verseSource"))") { card }
   }
 
   private var card: some View {
     VStack(spacing: 0) {
-      ShareCardHeader(label: t("yearSummary.shareLabel", ["year": summary.year]))
-      Text(summary.prayers.formatted(.number.locale(Localizer.shared.locale))).font(.system(size: 52, weight: .bold)).monospacedDigit().foregroundStyle(Forest.s50)
-      Text(t("yearSummary.prayed")).font(.system(size: 17, weight: .semibold)).foregroundStyle(Forest.s100)
+      ShareCardHeader(label: t("yearSummary.shareLabel", ["year": year]))
+      Text(QuranFont.text(Self.arabic))
+        .font(.custom(QuranFont.name, size: 28)).lineSpacing(4)
+        .foregroundStyle(Forest.s50).multilineTextAlignment(.center)
+        .environment(\.layoutDirection, .rightToLeft)
       GoldDivider().padding(.vertical, 17.5)
-      HStack(spacing: 10.5) {
-        stat(t("yearSummary.days", ["count": summary.longestStreak]), t("yearSummary.streak"))
-        stat(t("yearSummary.pages", ["count": summary.quranPages]), t("yearSummary.quran"))
-        stat(t("yearSummary.days", ["count": summary.perfectDays]), t("yearSummary.fullDays"))
+      // Arapçada meal ayetin kendisidir, yinelenmez.
+      if Localizer.shared.language != .ar {
+        Text(t("yearSummary.verse")).font(.system(size: 16)).lineSpacing(8)
+          .foregroundStyle(Forest.s100).multilineTextAlignment(.center).padding(.bottom, 14)
       }
+      Text(t("yearSummary.verseSource")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
+      Text(t("yearSummary.story.closing")).font(.system(size: 20, weight: .bold)).foregroundStyle(Forest.s50)
+        .multilineTextAlignment(.center).padding(.top, 24)
     }
-  }
-
-  private func stat(_ value: String, _ label: String) -> some View {
-    VStack(spacing: 3.5) {
-      Text(value).font(.system(size: 17, weight: .semibold)).monospacedDigit().foregroundStyle(Gold.s300).lineLimit(1).minimumScaleFactor(0.7)
-      Text(label).font(.system(size: 12)).foregroundStyle(Forest.s100).lineLimit(1).minimumScaleFactor(0.7)
-    }.frame(maxWidth: .infinity)
+    .frame(maxWidth: .infinity)
   }
 }
 

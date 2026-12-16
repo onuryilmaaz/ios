@@ -11,6 +11,10 @@ final class PushStore {
   private static let tokenKey = "@salah_push_token_v1"
   private static let signatureKey = "@salah_push_signature_v1"
 
+  private var syncing = false
+  private var syncPending = false
+  private var registrationPending = false
+
   private(set) var enabled: Bool = LocalStore.decode(Bool.self, PushStore.enabledKey) ?? true
 
   private static var environment: String {
@@ -28,20 +32,31 @@ final class PushStore {
   }
 
   /// Öne gelişte, oturum ve dil değişince çağrılır. Değişiklik yoksa sunucuya gitmez.
-  func sync() async {
+  func sync(registerForToken: Bool = true) async {
     guard !DebugLaunch.isIsolated else { return }
-    guard enabled else { return await removeFromServer() }
-    let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-    guard status == .authorized || status == .provisional || status == .ephemeral else { return }
-    if let token = LocalStore.string(Self.tokenKey) { await upload(token) }
-    UIApplication.shared.registerForRemoteNotifications()
+    syncPending = true
+    registrationPending = registrationPending || registerForToken
+    guard !syncing else { return }
+    syncing = true
+    defer { syncing = false }
+    while syncPending {
+      syncPending = false
+      let shouldRegister = registrationPending
+      registrationPending = false
+      let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+      guard enabled, status == .authorized || status == .provisional || status == .ephemeral else {
+        await removeFromServer()
+        continue
+      }
+      if let token = LocalStore.string(Self.tokenKey) { await upload(token) }
+      if shouldRegister { UIApplication.shared.registerForRemoteNotifications() }
+    }
   }
 
   func didRegister(deviceToken: Data) {
     let token = deviceToken.map { String(format: "%02x", $0) }.joined()
     LocalStore.set(token, for: Self.tokenKey)
-    guard enabled else { return }
-    Task { await upload(token) }
+    Task { await sync(registerForToken: false) }
   }
 
   private func upload(_ token: String) async {
@@ -63,8 +78,8 @@ final class PushStore {
   }
 
   private func removeFromServer() async {
-    guard LocalStore.string(Self.signatureKey) != "", let token = LocalStore.string(Self.tokenKey) else { return }
-    guard (try? await APIClient.shared.send("DELETE", "/push/device", body: ["token": .string(token)])) != nil else { return }
+    guard let token = LocalStore.string(Self.signatureKey)?.split(separator: "|").first else { return }
+    guard (try? await APIClient.shared.send("DELETE", "/push/device", body: ["token": .string(String(token))])) != nil else { return }
     LocalStore.set("", for: Self.signatureKey)
   }
 }

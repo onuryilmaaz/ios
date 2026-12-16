@@ -2354,12 +2354,11 @@
   "yearSummary": {
     "title": "Yıl özeti",
     "entryTitle": "{{year}} özetin",
-    "entrySub": "Yılın namaz ve ibadet karnesi",
+    "entrySub": "Namaz ve ibadetlerinle geçen yılın",
     "prayed": "vakit kıldın",
-    "percent": "{{days}} gün içinde kılınma oranı %{{percent}}",
     "perfectDays": "{{count}} gün beş vakit tam",
     "streak": "En uzun seri",
-    "bestMonth": "En iyi ay",
+    "bestMonth": "En çok kıldığın ay",
     "quran": "Kur'an",
     "teheccud": "Teheccüd",
     "nafile": "Nafile namaz",
@@ -2384,7 +2383,8 @@
     "failed": "Yıl özeti yüklenemedi. Bağlantını kontrol edip tekrar dene.",
     "share": "Paylaş",
     "shareLabel": "{{year}} yılım",
-    "shareText": "{{year}} yılında {{count}} vakit namaz kıldım. Salah ile takip ediyorum.",
+    "verse": "Rabbimiz! Yaptığımızı kabul buyur. Şüphesiz ki, Sen hem işitir hem bilirsin.",
+    "verseSource": "Bakara Suresi, 127. ayet",
     "story": {
       "introLine1": "Bir yıl daha geride kaldı.",
       "introLine2": "Namazların ve ibadetlerinle nasıl bir yıl geçirdin, birlikte bakalım.",
@@ -2840,6 +2840,13 @@
     }
   },
   "orgs": {
+    "thisWeek": "Bu hafta",
+    "weekEmpty": "Bu hafta planlanmış etkinlik veya açık çalışma yok.",
+    "weekMyJuz": "Aldığın cüzler: {{parts}}",
+    "weekOpenHatim": "Hatmi aç",
+    "activityUnavailable": "Bu içerik kapatıldı veya artık erişilebilir değil.",
+    "inviteLink": "Davet bağlantısı",
+    "inviteLinkInvalid": "Geçerli bir Salah davet bağlantısı yapıştır.",
     "webPanelError": "Panel yüklenemedi.",
     "webPanelPrint": "Yazdır",
     "webPanel": "Dernek web paneli",

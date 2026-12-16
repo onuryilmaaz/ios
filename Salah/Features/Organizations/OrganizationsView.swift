@@ -9,6 +9,37 @@ struct OrgJoinRequest: Identifiable {
   var fromLink = false
 }
 
+/// Restores a copied invitation after installing from the App Store.
+struct OrganizationInvitePaste: View {
+  @Environment(\.tokens) private var tokens
+  @State private var invalidLink = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) {
+        Text(t("orgs.inviteLink"))
+          .font(.subheadline)
+          .foregroundStyle(tokens.textSecondary)
+        PasteButton(payloadType: String.self) { values in
+          guard let link = values.lazy.compactMap(OrgLogic.parse).first(where: { $0.slug != nil }) else {
+            invalidLink = true
+            return
+          }
+          invalidLink = false
+          OrganizationStore.shared.pendingLink = link
+        }
+        .labelStyle(.titleAndIcon)
+        .tint(tokens.accent)
+      }
+      if invalidLink {
+        Text(t("orgs.inviteLinkInvalid"))
+          .font(.footnote)
+          .foregroundStyle(tokens.textSecondary)
+      }
+    }
+  }
+}
+
 /// Derneğim: üyelikler, kodla katılma, QR okutma, vitrin seçimi ve Dernek görünümü.
 struct OrganizationsView: View {
   @Environment(\.tokens) private var tokens
@@ -31,6 +62,7 @@ struct OrganizationsView: View {
             Spacer()
             Text(t("orgs.signIn")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center).padding(.horizontal, 24)
             AppButton(title: t("auth.login.submit")) { AuthFlow.shared.present() }.frame(width: 200).padding(.top, 16)
+            OrganizationInvitePaste().padding(.top, 14)
             Spacer()
           } else {
             ScrollView {
@@ -71,6 +103,7 @@ struct OrganizationsView: View {
         AppButton(title: t("orgs.joinWithCode")) { Haptics.impact(.light); request = OrgJoinRequest() }
         AppButton(title: t("orgs.scan.title"), variant: .outline) { Haptics.impact(.light); request = OrgJoinRequest(scan: true) }
       }
+      OrganizationInvitePaste()
       if failed {
         VStack(spacing: 16) {
           Text(t("orgs.error.failed")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)

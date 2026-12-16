@@ -7,6 +7,7 @@ struct OrganizationView: View {
   let id: String
   /// Derneğim ekranına gömülü: ayrılınca ekran kapanmaz, katılma seçenekleri görünür.
   var embedded = false
+  var activity: OrgLogic.ActivityTarget? = nil
   @State private var page: OrgModels.Page?
   @State private var failed = false
   @State private var attempt = 0
@@ -17,11 +18,18 @@ struct OrganizationView: View {
   var body: some View {
     VStack(spacing: 0) {
       StandardHeader(title: page?.membership.org.name ?? t("orgs.title"))
-      if let page {
+      if let page, let activity {
+        ScrollView {
+          focused(page, activity: activity)
+            .padding(14).padding(.bottom, 84)
+        }
+        .refreshable { await load() }
+      } else if let page {
         ScrollViewReader { proxy in
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
+            thisWeek(page)
             OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
             announcements(page.announcements).tourAnchor("org.announcements")
             events(page.events)
@@ -33,11 +41,7 @@ struct OrganizationView: View {
                 section("heart-outline", "community.chains")
                 ForEach(chains) { chain in
                   if chain.id != chains.first?.id { Divider().overlay(tokens.line).padding(.vertical, 8) }
-                  OrgChainRow(orgId: id, chain: chain) { saved in
-                    if let index = self.page?.chains?.firstIndex(where: { $0.id == saved.id }) {
-                      self.page?.chains?[index] = saved
-                    }
-                  }
+                  OrgChainRow(orgId: id, chain: chain, onRefresh: { await load() }, onSaved: saveChain)
                 }
               }
             }
@@ -67,6 +71,7 @@ struct OrganizationView: View {
     .task(id: attempt) { await load() }
     // Dernek sayfası ilk açıldığında bir kez (tek üyelikte Derneğim rotası da doğrudan bu sayfadır).
     .task(id: TourStore.shared.replayNonce) {
+      guard activity == nil else { return }
       await TourStore.shared.startIfNeeded(.org) {
         let last = HomeNavigation.shared.path.last
         return TourStore.shared.anchors["org.appearance"] != nil && (last == .organization(id) || (embedded && last == .organizations))
@@ -189,19 +194,117 @@ struct OrganizationView: View {
       section("calendar-outline", "orgs.events")
       ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
         if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 8) }
-        VStack(alignment: .leading, spacing: 3) {
-          Text(t("orgs.eventKind.\(item.kind)")).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.accent)
-          Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-          if let description = item.description, !description.isEmpty {
-            Text(description).font(.system(size: 14)).lineSpacing(2).foregroundStyle(tokens.textPrimary)
-          }
-          Text([OrgFormat.date(item.startsAt, time: true), item.place ?? ""].filter { !$0.isEmpty }.joined(separator: "  ·  "))
-            .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        eventDetails(item)
       }
     }
+    }
+  }
+
+  private func eventDetails(_ event: OrgModels.Event) -> some View {
+    VStack(alignment: .leading, spacing: 3) {
+      Text(t("orgs.eventKind.\(event.kind)")).font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.accent)
+      Text(event.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      if let description = event.description, !description.isEmpty {
+        Text(description).font(.system(size: 14)).lineSpacing(2).foregroundStyle(tokens.textPrimary)
+      }
+      Text([OrgFormat.date(event.startsAt, time: true), event.place ?? ""].filter { !$0.isEmpty }.joined(separator: "  ·  "))
+        .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .accessibilityElement(children: .combine)
+  }
+
+  @ViewBuilder
+  private func focused(_ page: OrgModels.Page, activity: OrgLogic.ActivityTarget) -> some View {
+    switch activity.kind {
+    case .event:
+      if let event = page.events.first(where: { $0.id == activity.key }) {
+        Card { eventDetails(event) }
+      } else { activityUnavailable }
+    case .hatim:
+      if AppControlStore.shared.isOn("hatim_groups"), let hatim = page.hatims.first(where: { $0.id == activity.key }) {
+        Card {
+          VStack(alignment: .leading, spacing: 12) {
+            section("book-outline", "orgs.hatims")
+            Text(hatim.name ?? t("orgs.hatim")).font(.headline)
+            Text(t("orgs.hatimProgress", ["taken": hatim.takenJuz, "done": hatim.completedJuz]))
+              .foregroundStyle(tokens.textSecondary)
+            AppButton(title: t((hatim.myPendingJuz ?? []).isEmpty ? "orgs.hatimJoin" : "orgs.weekOpenHatim"),
+                      loading: joiningHatim == hatim.id) { joinHatim(hatim) }
+          }
+        }
+      } else { activityUnavailable }
+    case .chain:
+      if let chain = page.chains?.first(where: { $0.id == activity.key }) {
+        Card { OrgChainRow(orgId: id, chain: chain, onRefresh: { await load() }, onSaved: saveChain) }
+      } else { activityUnavailable }
+    }
+  }
+
+  private var activityUnavailable: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text(t("orgs.activityUnavailable")).foregroundStyle(tokens.textSecondary)
+      AppButton(title: t("orgs.title"), variant: .outline) { HomeNavigation.shared.path.append(.organization(id)) }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private func thisWeek(_ page: OrgModels.Page) -> some View {
+    let now = Date()
+    let end = now.addingTimeInterval(7 * 24 * 60 * 60)
+    let event = page.events.first { item in
+      guard let starts = OrgLogic.date(item.startsAt) else { return false }
+      return starts >= now && starts < end
+    }
+    let hatims = AppControlStore.shared.isOn("hatim_groups") ? page.hatims : []
+    let assigned = hatims.filter { !($0.myPendingJuz ?? []).isEmpty }
+    let weeklyHatims = assigned.isEmpty ? Array(hatims.prefix(1)) : assigned
+    let chain = page.chains?.first { !$0.closed && $0.total < $0.goal }
+    return Card {
+      VStack(alignment: .leading, spacing: 6) {
+        section("calendar-outline", "orgs.thisWeek")
+        if event == nil && weeklyHatims.isEmpty && chain == nil {
+          Text(t("orgs.weekEmpty")).font(.subheadline).foregroundStyle(tokens.textSecondary)
+        }
+        if let event {
+          weekLink(.event, itemId: event.id, title: event.title, subtitle: OrgFormat.date(event.startsAt, time: true), icon: "calendar-outline")
+        }
+        ForEach(weeklyHatims) { hatim in
+          let parts = (hatim.myPendingJuz ?? []).map(String.init).joined(separator: ", ")
+          let subtitle = parts.isEmpty ? t("orgs.hatims") : t("orgs.weekMyJuz", ["parts": parts])
+          weekLink(.hatim, itemId: hatim.id, title: hatim.name ?? t("orgs.hatim"), subtitle: subtitle, icon: "book-outline")
+        }
+        if let chain {
+          weekLink(.chain, itemId: chain.id, title: chain.title,
+                   subtitle: t("community.progress", ["total": chain.total, "goal": chain.goal]), icon: "heart-outline")
+        }
+      }
+    }
+  }
+
+  private func weekLink(_ kind: OrgLogic.ActivityTarget.Kind, itemId: String, title: String, subtitle: String, icon: String) -> some View {
+    Button {
+      guard let item = UUID(uuidString: itemId) else { return }
+      HomeNavigation.shared.path.append(.orgActivity(id, .init(kind: kind, id: item)))
+    } label: {
+      HStack(spacing: 10) {
+        Ionicon(icon, size: 18, color: tokens.accent)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(tokens.textPrimary)
+          Text(subtitle).font(.footnote).foregroundStyle(tokens.textSecondary)
+        }
+        Spacer(minLength: 6)
+        Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.textSecondary)
+      }
+      .frame(minHeight: 48)
+      .contentShape(.rect)
+    }
+    .buttonStyle(PressableStyle())
+  }
+
+  private func saveChain(_ saved: OrgModels.Chain) {
+    if let index = page?.chains?.firstIndex(where: { $0.id == saved.id }) {
+      page?.chains?[index] = saved
     }
   }
 
@@ -314,15 +417,17 @@ struct OrganizationView: View {
 
   // MARK: İşlemler
 
-  private func load() async {
+  @discardableResult
+  private func load() async -> Bool {
     failed = false
     do {
-      let result = try await OrganizationAPI.page(id)
-      if Task.isCancelled { return }
+      let result = try await OrganizationAPI.page(id, eventId: activity?.eventId)
+      if Task.isCancelled { return false }
       page = result
+      return true
     } catch {
-      if Task.isCancelled || error is CancellationError { return }
-      if page == nil { failed = true }
+      if !Task.isCancelled && !(error is CancellationError) && page == nil { failed = true }
+      return false
     }
   }
 
@@ -377,6 +482,7 @@ private struct OrgChainRow: View {
   @Environment(\.tokens) private var tokens
   let orgId: String
   let chain: OrgModels.Chain
+  let onRefresh: () async -> Bool
   let onSaved: (OrgModels.Chain) -> Void
   @State private var amount = ""
   @State private var operation: UUID?
@@ -420,7 +526,7 @@ private struct OrgChainRow: View {
               onSaved(updated)
             } catch let api as APIError where api.status == 409 {
               operation = nil
-              failure = t("community.refresh")
+              if await onRefresh() == false { failure = t("community.refresh") }
             } catch {
               failure = OrganizationAPI.errorText(error)
             }
