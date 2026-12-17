@@ -2842,6 +2842,7 @@
   },
   "orgs": {
     "leadership": "Association leadership",
+    "about": "About us",
     "titles": {"honorary_president": "Honorary president", "president": "President", "founder": "Founder", "board_member": "Board member", "manager": "Manager"},
     "thisWeek": "This week",
     "weekEmpty": "No upcoming events or open activities this week.",

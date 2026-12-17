@@ -29,35 +29,8 @@ struct OrganizationView: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
-            thisWeek(page)
-            if let leaders = page.leadership, !leaders.isEmpty {
-              Card {
-                VStack(alignment: .leading, spacing: 10) {
-                  section("people-outline", "orgs.leadership")
-                  ForEach(leaders) { leader in
-                    VStack(alignment: .leading, spacing: 2) {
-                      Text(t("orgs.titles.\(leader.title)")).font(.footnote).foregroundStyle(tokens.accent)
-                      Text(leader.name ?? t("orgs.role.member")).font(.subheadline).foregroundStyle(tokens.textPrimary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                  }
-                }
-              }
-            }
-            OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
-            announcements(page.announcements).tourAnchor("org.announcements")
-            events(page.events)
-            if AppControlStore.shared.isOn("hatim_groups") {
-              hatims(page.hatims, role: page.membership.role)
-            }
-            if let chains = page.chains, !chains.isEmpty {
-              Card {
-                section("heart-outline", "community.chains")
-                ForEach(chains) { chain in
-                  if chain.id != chains.first?.id { Divider().overlay(tokens.line).padding(.vertical, 8) }
-                  OrgChainRow(orgId: id, chain: chain, onRefresh: { await load() }, onSaved: saveChain)
-                }
-              }
+            ForEach(page.displayedSections) { item in
+              pageSection(item, page: page)
             }
             appearanceLink.tourAnchor("org.appearance")
             management(page)
@@ -98,6 +71,77 @@ struct OrganizationView: View {
   }
 
   // MARK: Bölümler
+
+  @ViewBuilder
+  private func pageSection(_ item: OrgModels.PageSection, page: OrgModels.Page) -> some View {
+    switch item.type {
+    case "about":
+      if let body = item.body, !body.isEmpty {
+        Card {
+          section("information-circle-outline", "orgs.about")
+          Text(body).font(.subheadline).foregroundStyle(tokens.textPrimary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+      }
+    case "text":
+      if let heading = item.heading {
+        Card {
+          Text(heading).font(.headline).foregroundStyle(tokens.textPrimary)
+          if let body = item.body, !body.isEmpty {
+            Text(body).font(.subheadline).foregroundStyle(tokens.textPrimary)
+              .frame(maxWidth: .infinity, alignment: .leading)
+          }
+          if let link = item.link, let url = URL(string: link.url),
+             url.scheme?.lowercased() == "https", url.host != nil {
+            Link(link.label, destination: url)
+              .font(.subheadline.weight(.semibold))
+              .frame(minHeight: 44, alignment: .leading)
+              .foregroundStyle(tokens.accentText)
+          }
+        }
+      }
+    case "week":
+      thisWeek(page)
+    case "leadership":
+      let leaders = page.displayedLeaders
+      if !leaders.isEmpty {
+        Card {
+          VStack(alignment: .leading, spacing: 10) {
+            section("people-outline", "orgs.leadership")
+            ForEach(leaders) { leader in
+              VStack(alignment: .leading, spacing: 2) {
+                Text(leader.titleLabel ?? t("orgs.titles.\(leader.title)")).font(.footnote).foregroundStyle(tokens.accent)
+                Text(leader.name ?? t("orgs.role.member")).font(.subheadline).foregroundStyle(tokens.textPrimary)
+              }
+              .frame(maxWidth: .infinity, alignment: .leading)
+            }
+          }
+        }
+      }
+    case "contact":
+      OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
+    case "announcements":
+      announcements(page.announcements).tourAnchor("org.announcements")
+    case "events":
+      events(page.events)
+    case "hatims":
+      if AppControlStore.shared.isOn("hatim_groups") {
+        hatims(page.hatims, role: page.membership.role)
+      }
+    case "chains":
+      if let chains = page.chains, !chains.isEmpty {
+        Card {
+          section("heart-outline", "community.chains")
+          ForEach(chains) { chain in
+            if chain.id != chains.first?.id { Divider().overlay(tokens.line).padding(.vertical, 8) }
+            OrgChainRow(orgId: id, chain: chain, onRefresh: { await load() }, onSaved: saveChain)
+          }
+        }
+      }
+    default:
+      EmptyView()
+    }
+  }
 
   private func cover(_ page: OrgModels.Page) -> some View {
     let org = page.membership.org
@@ -268,16 +312,17 @@ struct OrganizationView: View {
   }
 
   private func thisWeek(_ page: OrgModels.Page) -> some View {
+    let visibleSections = Set(page.displayedSections.map(\.type))
     let now = Date()
     let end = now.addingTimeInterval(7 * 24 * 60 * 60)
-    let event = page.events.first { item in
+    let event = visibleSections.contains("events") ? page.events.first { item in
       guard let starts = OrgLogic.date(item.startsAt) else { return false }
       return starts >= now && starts < end
-    }
-    let hatims = AppControlStore.shared.isOn("hatim_groups") ? page.hatims : []
+    } : nil
+    let hatims = visibleSections.contains("hatims") && AppControlStore.shared.isOn("hatim_groups") ? page.hatims : []
     let assigned = hatims.filter { !($0.myPendingJuz ?? []).isEmpty }
     let weeklyHatims = assigned.isEmpty ? Array(hatims.prefix(1)) : assigned
-    let chain = page.chains?.first { !$0.closed && $0.total < $0.goal }
+    let chain = visibleSections.contains("chains") ? page.chains?.first { !$0.closed && $0.total < $0.goal } : nil
     return Card {
       VStack(alignment: .leading, spacing: 6) {
         section("calendar-outline", "orgs.thisWeek")

@@ -2842,6 +2842,7 @@
   },
   "orgs": {
     "leadership": "Dernek yönetimi",
+    "about": "Hakkımızda",
     "titles": {"honorary_president": "Şeref başkanı", "president": "Başkan", "founder": "Kurucu", "board_member": "Yönetim kurulu üyesi", "manager": "Yönetici"},
     "thisWeek": "Bu hafta",
     "weekEmpty": "Bu hafta planlanmış etkinlik veya açık çalışma yok.",

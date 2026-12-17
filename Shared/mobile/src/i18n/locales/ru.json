@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "Руководство объединения",
+    "about": "О нас",
     "titles": {"honorary_president": "Почётный председатель", "president": "Председатель", "founder": "Основатель", "board_member": "Член правления", "manager": "Администратор"},
     "inviteLink": "Ссылка-приглашение",
     "inviteLinkInvalid": "Вставьте действительную ссылку-приглашение Salah.",

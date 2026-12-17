@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "Direzione dell’associazione",
+    "about": "Chi siamo",
     "titles": {"honorary_president": "Presidente onorario", "president": "Presidente", "founder": "Fondatore", "board_member": "Membro del consiglio", "manager": "Responsabile"},
     "inviteLink": "Link di invito",
     "inviteLinkInvalid": "Incolla un link di invito Salah valido.",

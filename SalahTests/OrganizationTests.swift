@@ -489,6 +489,18 @@ struct OrganizationTests {
     #expect(page.events.first?.kind == "sohbet" && page.hatims.first?.takenJuz == 3)
     #expect(page.stats.members == 12 && page.pendingCount == 2)
     #expect(OrgLogic.date(page.membership.joinedAt) != nil)
+    #expect(page.displayedSections.contains { $0.type == "leadership" })
+
+    var payload = try #require(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
+    payload["leadershipDirectory"] = [["id": "external:1", "name": "Ufuk Kaya", "title": "custom", "titleLabel": "Danışman"]]
+    payload["pageSections"] = [["id": "new", "type": "text", "heading": "Gönüllülük", "enabled": true],
+                               ["id": "about", "type": "about", "body": "Örnek metin", "enabled": true]]
+    let published = try JSONDecoder().decode(OrgModels.Page.self, from: JSONSerialization.data(withJSONObject: payload))
+    #expect(published.displayedSections.map(\.id) == ["new", "about"])
+    #expect(published.displayedLeaders.first?.titleLabel == "Danışman")
+    payload["pageSections"] = [] as [String]
+    let hidden = try JSONDecoder().decode(OrgModels.Page.self, from: JSONSerialization.data(withJSONObject: payload))
+    #expect(hidden.displayedSections.isEmpty)
   }
 
   @Test func qrImageIsGenerated() {

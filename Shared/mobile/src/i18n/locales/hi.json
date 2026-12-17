@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "संस्था का नेतृत्व",
+    "about": "हमारे बारे में",
     "titles": {"honorary_president": "मानद अध्यक्ष", "president": "अध्यक्ष", "founder": "संस्थापक", "board_member": "बोर्ड सदस्य", "manager": "प्रबंधक"},
     "inviteLink": "आमंत्रण लिंक",
     "inviteLinkInvalid": "Salah का मान्य आमंत्रण लिंक पेस्ट करें।",

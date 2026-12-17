@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "انجمن کی قیادت",
+    "about": "ہمارے بارے میں",
     "titles": {"honorary_president": "اعزازی صدر", "president": "صدر", "founder": "بانی", "board_member": "رکنِ مجلسِ انتظامیہ", "manager": "منتظم"},
     "inviteLink": "دعوتی لنک",
     "inviteLinkInvalid": "Salah کا درست دعوتی لنک پیسٹ کریں۔",

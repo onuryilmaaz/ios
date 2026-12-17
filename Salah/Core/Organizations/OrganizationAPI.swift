@@ -74,6 +74,23 @@ enum OrgModels {
     var title: String
     var id: String { userId }
   }
+  struct DirectoryLeader: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String?
+    let title: String
+    var titleLabel: String? = nil
+  }
+  struct PageSection: Codable, Identifiable, Hashable {
+    struct Action: Codable, Hashable { let label: String; let url: String }
+    let id: String
+    let type: String
+    var heading: String? = nil
+    var body: String? = nil
+    var link: Action? = nil
+
+    static let defaults = ["about", "week", "leadership", "contact", "announcements", "events", "hatims", "chains"]
+      .map { Self(id: $0, type: $0) }
+  }
   struct Page: Codable, Hashable {
     var membership: Membership
     var announcements: [Announcement]
@@ -83,6 +100,13 @@ enum OrgModels {
     var stats: Stats
     var pendingCount: Int?
     var leadership: [Leader]? = nil
+    var leadershipDirectory: [DirectoryLeader]? = nil
+    var pageSections: [PageSection]? = nil
+
+    var displayedSections: [PageSection] { pageSections ?? PageSection.defaults }
+    var displayedLeaders: [DirectoryLeader] {
+      leadershipDirectory ?? (leadership ?? []).map { DirectoryLeader(id: $0.id, name: $0.name, title: $0.title) }
+    }
   }
   struct PublicInfo: Decodable {
     var name: String

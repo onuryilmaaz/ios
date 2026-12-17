@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "Kepimpinan persatuan",
+    "about": "Tentang kami",
     "titles": {"honorary_president": "Presiden kehormat", "president": "Presiden", "founder": "Pengasas", "board_member": "Ahli lembaga", "manager": "Pengurus"},
     "inviteLink": "Pautan jemputan",
     "inviteLinkInvalid": "Tampal pautan jemputan Salah yang sah.",

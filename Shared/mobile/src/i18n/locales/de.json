@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "Vereinsleitung",
+    "about": "Über uns",
     "titles": {"honorary_president": "Ehrenpräsident", "president": "Präsident", "founder": "Gründer", "board_member": "Vorstandsmitglied", "manager": "Leitung"},
     "inviteLink": "Einladungslink",
     "inviteLinkInvalid": "Füge einen gültigen Salah-Einladungslink ein.",

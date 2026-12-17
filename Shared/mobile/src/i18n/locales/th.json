@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "คณะผู้บริหารสมาคม",
+    "about": "เกี่ยวกับเรา",
     "titles": {"honorary_president": "ประธานกิตติมศักดิ์", "president": "ประธาน", "founder": "ผู้ก่อตั้ง", "board_member": "กรรมการ", "manager": "ผู้จัดการ"},
     "inviteLink": "ลิงก์คำเชิญ",
     "inviteLinkInvalid": "วางลิงก์คำเชิญ Salah ที่ถูกต้อง",

@@ -2973,6 +2973,7 @@
   },
   "orgs": {
     "leadership": "Pengurus organisasi",
+    "about": "Tentang kami",
     "titles": {"honorary_president": "Ketua kehormatan", "president": "Ketua", "founder": "Pendiri", "board_member": "Anggota dewan", "manager": "Pengelola"},
     "inviteLink": "Tautan undangan",
     "inviteLinkInvalid": "Tempel tautan undangan Salah yang valid.",

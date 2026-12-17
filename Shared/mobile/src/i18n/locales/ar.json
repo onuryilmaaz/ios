@@ -2842,6 +2842,7 @@
   },
   "orgs": {
     "leadership": "إدارة الجمعية",
+    "about": "نبذة عنا",
     "titles": {"honorary_president": "الرئيس الفخري", "president": "الرئيس", "founder": "المؤسس", "board_member": "عضو مجلس الإدارة", "manager": "المدير"},
     "thisWeek": "هذا الأسبوع",
     "weekEmpty": "لا توجد فعاليات قادمة أو أنشطة مفتوحة هذا الأسبوع.",
