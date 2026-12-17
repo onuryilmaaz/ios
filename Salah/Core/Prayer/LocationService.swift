@@ -57,7 +57,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
   }
 
-  /// Koordinat → il ve merkez ilçesi; bulunamazsa nil.
+  /// Koordinat → il ve ilçe; bulunamazsa nil.
   func resolve(_ location: CLLocation) async -> (state: Locations.State, district: Locations.District)? {
     let placemarks = try? await CLGeocoder().reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "tr_TR"))
     // Yurtdışı: Diyanet'in o ülkedeki şehir/eyalet listesinden.
@@ -72,8 +72,11 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
       let names = marks.flatMap { [$0.locality, $0.subAdministrativeArea, $0.administrativeArea] }.compactMap { $0 }
       return Locations.foreignMatch(iso: iso, names: names)
     }
-    let region = placemarks?.first?.administrativeArea ?? placemarks?.first?.locality ?? ""
-    guard let state = Locations.state(matching: region), let district = Locations.defaultDistrict(ofState: state._id) else {
+    guard let place = placemarks?.first,
+      let region = place.administrativeArea ?? place.locality,
+      let state = Locations.state(matching: region),
+      let district = Locations.turkishDistrict(ofState: state._id, matching: [place.subAdministrativeArea, place.locality].compactMap { $0 })
+    else {
       return nil
     }
     return (state, district)

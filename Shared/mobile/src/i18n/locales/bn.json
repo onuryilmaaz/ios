@@ -815,6 +815,7 @@
     "chooseCountry": "দেশ বেছে নিন",
     "chooseRegion": "অঞ্চল বেছে নিন",
     "searchCountry": "দেশ খুঁজুন",
+    "searchDistrict": "অঞ্চল বা শহর খুঁজুন",
     "noResults": "কোনো ফলাফল নেই",
     "changeCountry": "দেশ পরিবর্তন করুন"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "সংগঠনের নেতৃত্ব",
+    "titles": {"honorary_president": "সম্মানসূচক সভাপতি", "president": "সভাপতি", "founder": "প্রতিষ্ঠাতা", "board_member": "পর্ষদের সদস্য", "manager": "পরিচালক"},
     "inviteLink": "আমন্ত্রণ লিংক",
     "inviteLinkInvalid": "Salah-এর একটি বৈধ আমন্ত্রণ লিংক পেস্ট করুন।",
+    "webPanelUnsaved": "প্যানেল বন্ধ করলে সংরক্ষণ না করা পরিবর্তনগুলি হারিয়ে যাবে।",
     "webPanelError": "প্যানেলটি লোড করা যায়নি।",
     "webPanelPrint": "প্রিন্ট করুন",
     "webPanel": "সংস্থার ওয়েব প্যানেল",

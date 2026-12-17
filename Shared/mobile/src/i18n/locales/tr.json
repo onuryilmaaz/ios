@@ -177,7 +177,7 @@
       "start": "Başında"
     },
     "title": {
-      "atTime": "{{prayer}} vakti girdi",
+      "atTime": "{{prayer}} vakti başladı",
       "before": "{{prayer}} vaktine {{min}} dk kaldı",
       "after": "{{prayer}} vakti, {{min}} dk geçti",
       "tahajjud": "Teheccüd vakti",
@@ -794,7 +794,7 @@
     "endAll": "Hepsini bitir",
     "endedAll": "Tüm etkinlikler bitirildi.",
     "minimalNote": "İki etkinlik aynı anda açıkken ada küçük (minimal) görünüme geçer; birkaçını birlikte başlatıp dene.",
-    "prayNote": "Vakit girdi kartındaki Kıldım düğmesi gerçek namaz işaretlemesi yapar.",
+    "prayNote": "Namaz vakti kartındaki Kıldım düğmesi gerçek namaz işaretlemesi yapar.",
     "disabled": "Canlı Etkinlikler kapalı. Ayarlar'dan Salah için Canlı Etkinlikleri aç.",
     "failed": "Etkinlik başlatılamadı: {{error}}",
     "items": {
@@ -811,7 +811,7 @@
         "desc": "İmsağa yaklaşık 30 dakika kala; dolan halka."
       },
       "moment": {
-        "title": "Vakit girdi: Kıldım / Ertele",
+        "title": "Namaz vakti: Kıldım / Ertele",
         "desc": "Ezan anında düğmeli kart."
       },
       "dhikr": {
@@ -821,7 +821,7 @@
     }
   },
   "liveAlert": {
-    "title": "{{prayer}} vakti girdi",
+    "title": "{{prayer}} vakti başladı",
     "body": "Sıradaki: {{next}} {{time}}"
   },
   "location": {
@@ -840,6 +840,7 @@
     "chooseCountry": "Ülke Seçin",
     "chooseRegion": "Bölge Seçin",
     "searchCountry": "Ülke ara",
+    "searchDistrict": "İl, ilçe veya şehir ara",
     "noResults": "Sonuç bulunamadı",
     "changeCountry": "Ülkeyi değiştir"
   },
@@ -933,12 +934,12 @@
     "dayOfBodyNoDate": "Bugün {{name}}. Hayırlı olsun.",
     "dayOfTitle": "🕌 Bugün {{name}}",
     "hadithTitle": "✨ Nurdan Damlalar",
-    "prayerBody": "{{prayer}} namazı vakti girmiştir. Hayırlı namazlar dileriz.",
+    "prayerBody": "{{prayer}} vaktinin ayrıntılarını görmek için dokun.",
     "prayerSubtitle": "Namaz Vakti",
-    "prayerTitle": "{{prayer}} Vakti Girdi 🕌",
+    "prayerTitle": "{{prayer}} vakti başladı",
     "reminderBody": "{{prayer}} namazı için hazırlanma vakti.",
     "reminderSubtitle": "Vakit Yaklaşıyor",
-    "reminderTitle": "{{prayer}} Vaktine {{minutes}} Dakika Kaldı ⏰",
+    "reminderTitle": "{{prayer}} vaktine {{minutes}} dakika kaldı",
     "tapForMore": "devamı için dokun",
     "testBody": "Bildirimler başarıyla çalışıyor! Namaz vakitleri ve ayet/hadis bildirimleri alacaksınız.",
     "testSubtitle": "Günün İlhamı",
@@ -2840,6 +2841,8 @@
     }
   },
   "orgs": {
+    "leadership": "Dernek yönetimi",
+    "titles": {"honorary_president": "Şeref başkanı", "president": "Başkan", "founder": "Kurucu", "board_member": "Yönetim kurulu üyesi", "manager": "Yönetici"},
     "thisWeek": "Bu hafta",
     "weekEmpty": "Bu hafta planlanmış etkinlik veya açık çalışma yok.",
     "weekMyJuz": "Aldığın cüzler: {{parts}}",
@@ -2847,6 +2850,7 @@
     "activityUnavailable": "Bu içerik kapatıldı veya artık erişilebilir değil.",
     "inviteLink": "Davet bağlantısı",
     "inviteLinkInvalid": "Geçerli bir Salah davet bağlantısı yapıştır.",
+    "webPanelUnsaved": "Panelde kaydedilmemiş değişiklikler var. Kapatırsan bu değişiklikler silinir.",
     "webPanelError": "Panel yüklenemedi.",
     "webPanelPrint": "Yazdır",
     "webPanel": "Dernek web paneli",

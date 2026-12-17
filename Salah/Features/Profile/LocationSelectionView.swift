@@ -14,10 +14,10 @@ struct LocationSelectionView: View {
   private enum Step { case country, state, district }
 
   var body: some View {
-    let dark = tokens.isDark
     let teal = tokens.accentFill
     let selectedState = stateId.flatMap { Locations.state($0) }
     let selectedDistrict = districtId.flatMap(Locations.district)
+    let foldedQuery = Locations.foldKey(query)
 
     VStack(spacing: 0) {
       StandardHeader(title: t("location.title"))
@@ -79,27 +79,37 @@ struct LocationSelectionView: View {
               }
             }
           case .state:
-            ForEach(Locations.states(ofCountry: countryId), id: \._id) { state in
+            searchField
+            let states = Locations.states(ofCountry: countryId)
+            let regions = states.filter {
+              foldedQuery.isEmpty || [$0.name, $0.name_en].contains { Locations.foldKey($0).contains(foldedQuery) }
+            }
+            let cities = foldedQuery.isEmpty ? [] : states.flatMap { region in
+              Locations.districts(ofState: region._id).filter { Locations.districtMatches($0, foldedQuery: foldedQuery) }
+            }
+            if regions.isEmpty && cities.isEmpty { empty(t("location.noResults")) }
+            ForEach(regions, id: \._id) { state in
               item(state.name, selected: stateId == state._id, showChevron: true) {
                 stateId = state._id
                 districtId = nil
+                query = ""
                 step = .district
               }
             }
+            ForEach(cities, id: \._id) { district in
+              districtItem(district, region: Locations.state(district.state_id)?.name)
+            }
           case .district:
             if let stateId {
-              let districts = Locations.districts(ofState: stateId)
+              searchField
+              let districts = Locations.districts(ofState: stateId).filter {
+                foldedQuery.isEmpty || Locations.districtMatches($0, foldedQuery: foldedQuery)
+              }
               if districts.isEmpty {
-                empty(t("location.noDistricts"))
-              } else {
-                ForEach(districts, id: \._id) { district in
-                  item(district.name, selected: districtId == district._id, showChevron: false) {
-                    districtId = district._id
-                    // 'manual': kullanıcı bilerek seçti; konum takibi bunu sessizce değiştirmez.
-                    Locations.select(stateId: stateId, districtId: district._id, source: "manual")
-                    dismiss()
-                  }
-                }
+                empty(t(foldedQuery.isEmpty ? "location.noDistricts" : "location.noResults"))
+              }
+              ForEach(districts, id: \._id) { district in
+                districtItem(district)
               }
             }
           }
@@ -128,7 +138,7 @@ struct LocationSelectionView: View {
   private var searchField: some View {
     HStack(spacing: 7) {
       Ionicon("search", size: 16, color: tokens.textSecondary)
-      TextField(t("location.searchCountry"), text: $query)
+      TextField(t(step == .country ? "location.searchCountry" : "location.searchDistrict"), text: $query)
         .font(.system(size: 15))
         .foregroundStyle(tokens.textPrimary)
         .autocorrectionDisabled()
@@ -164,6 +174,7 @@ struct LocationSelectionView: View {
   }
 
   private func back() {
+    query = ""
     switch step {
     case .district:
       districtId = nil
@@ -177,7 +188,6 @@ struct LocationSelectionView: View {
   }
 
   private func empty(_ text: String) -> some View {
-    let dark = tokens.isDark
     return VStack(spacing: 6) {
       SceneAnimation(scene: "location").frame(width: 140, height: 140)
       Text(text).foregroundStyle(tokens.pick(Forest.s300, Forest.s500, styled: tokens.inkMuted)).multilineTextAlignment(.center)
@@ -188,7 +198,15 @@ struct LocationSelectionView: View {
     .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.line, lineWidth: 1))
   }
 
-  private func item(_ name: String, selected: Bool, showChevron: Bool, action: @escaping () -> Void) -> some View {
+  private func districtItem(_ district: Locations.District, region: String? = nil) -> some View {
+    item(district.name, selected: districtId == district._id, showChevron: false,
+         note: region.map(Locations.displayName)) {
+      Locations.select(stateId: district.state_id, districtId: district._id, source: "manual")
+      dismiss()
+    }
+  }
+
+  private func item(_ name: String, selected: Bool, showChevron: Bool, note: String? = nil, action: @escaping () -> Void) -> some View {
     let dark = tokens.isDark
     let teal = tokens.accentFill
     return Button {
@@ -196,10 +214,15 @@ struct LocationSelectionView: View {
       action()
     } label: {
       HStack {
-        Text(name)
-          .font(.system(size: 14, weight: .bold))
-          .foregroundStyle(selected ? (tokens.accentText) : (tokens.inkStrong))
-          .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(name)
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(selected ? tokens.accentText : tokens.inkStrong)
+          if let note {
+            Text(note).font(.footnote).foregroundStyle(tokens.textSecondary)
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         if selected {
           Ionicon("checkmark-circle", size: 24, color: teal)
         } else if showChevron {

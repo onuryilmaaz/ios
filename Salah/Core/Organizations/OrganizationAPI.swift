@@ -68,6 +68,12 @@ enum OrgModels {
     var participants: Int
     var closed: Bool
   }
+  struct Leader: Codable, Identifiable, Hashable {
+    var userId: String
+    var name: String?
+    var title: String
+    var id: String { userId }
+  }
   struct Page: Codable, Hashable {
     var membership: Membership
     var announcements: [Announcement]
@@ -76,6 +82,7 @@ enum OrgModels {
     var chains: [Chain]? = nil
     var stats: Stats
     var pendingCount: Int?
+    var leadership: [Leader]? = nil
   }
   struct PublicInfo: Decodable {
     var name: String
@@ -151,8 +158,9 @@ enum OrganizationAPI {
     try await value("POST", "/organizations/join", body: ["code": .string(code)])
   }
 
-  static func page(_ id: String, eventId: UUID? = nil) async throws -> OrgModels.Page {
-    let query = eventId.map { "?eventId=\($0.uuidString.lowercased())" } ?? ""
+  static func page(_ id: String, eventId: UUID? = nil, announcementId: UUID? = nil) async throws -> OrgModels.Page {
+    let query = eventId.map { "?eventId=\($0.uuidString.lowercased())" }
+      ?? announcementId.map { "?announcementId=\($0.uuidString.lowercased())" } ?? ""
     return try await value("/organizations/\(id)\(query)")
   }
 
@@ -253,12 +261,13 @@ enum OrgLogic {
   static func canJoin(_ list: [OrgModels.Membership]) -> Bool { list.isEmpty }
 
   struct ActivityTarget: Hashable {
-    enum Kind: String, Hashable { case event, hatim, chain }
+    enum Kind: String, Hashable { case event, hatim, chain, announcement }
     let kind: Kind
     let id: UUID
 
     var key: String { id.uuidString.lowercased() }
     var eventId: UUID? { kind == .event ? id : nil }
+    var announcementId: UUID? { kind == .announcement ? id : nil }
 
     static func parse(_ parts: [String]) -> (String, ActivityTarget)? {
       guard parts.count == 3, let org = UUID(uuidString: parts[0]),

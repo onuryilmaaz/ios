@@ -840,6 +840,7 @@
     "chooseCountry": "اختر الدولة",
     "chooseRegion": "اختر المنطقة",
     "searchCountry": "ابحث عن دولة",
+    "searchDistrict": "ابحث عن منطقة أو مدينة",
     "noResults": "لا توجد نتائج",
     "changeCountry": "تغيير الدولة"
   },
@@ -2840,6 +2841,8 @@
     }
   },
   "orgs": {
+    "leadership": "إدارة الجمعية",
+    "titles": {"honorary_president": "الرئيس الفخري", "president": "الرئيس", "founder": "المؤسس", "board_member": "عضو مجلس الإدارة", "manager": "المدير"},
     "thisWeek": "هذا الأسبوع",
     "weekEmpty": "لا توجد فعاليات قادمة أو أنشطة مفتوحة هذا الأسبوع.",
     "weekMyJuz": "الأجزاء الموكلة إليك: {{parts}}",
@@ -2847,6 +2850,7 @@
     "activityUnavailable": "هذا النشاط مغلق أو لم يعد متاحًا.",
     "inviteLink": "رابط الدعوة",
     "inviteLinkInvalid": "ألصق رابط دعوة صالحًا لتطبيق صلاة.",
+    "webPanelUnsaved": "سيؤدي إغلاق اللوحة إلى فقدان التغييرات غير المحفوظة.",
     "webPanelError": "تعذّر تحميل لوحة الإدارة.",
     "webPanelPrint": "طباعة",
     "webPanel": "لوحة الجمعية على الويب",

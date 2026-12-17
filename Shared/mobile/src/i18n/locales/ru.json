@@ -815,6 +815,7 @@
     "chooseCountry": "Выберите страну",
     "chooseRegion": "Выберите регион",
     "searchCountry": "Поиск страны",
+    "searchDistrict": "Поиск региона или города",
     "noResults": "Ничего не найдено",
     "changeCountry": "Сменить страну"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "Руководство объединения",
+    "titles": {"honorary_president": "Почётный председатель", "president": "Председатель", "founder": "Основатель", "board_member": "Член правления", "manager": "Администратор"},
     "inviteLink": "Ссылка-приглашение",
     "inviteLinkInvalid": "Вставьте действительную ссылку-приглашение Salah.",
+    "webPanelUnsaved": "При закрытии панели несохранённые изменения будут потеряны.",
     "webPanelError": "Не удалось загрузить панель.",
     "webPanelPrint": "Печать",
     "webPanel": "Веб-панель ассоциации",

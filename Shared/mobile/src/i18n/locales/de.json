@@ -815,6 +815,7 @@
     "chooseCountry": "Land wählen",
     "chooseRegion": "Region wählen",
     "searchCountry": "Land suchen",
+    "searchDistrict": "Region oder Stadt suchen",
     "noResults": "Keine Ergebnisse",
     "changeCountry": "Land ändern"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "Vereinsleitung",
+    "titles": {"honorary_president": "Ehrenpräsident", "president": "Präsident", "founder": "Gründer", "board_member": "Vorstandsmitglied", "manager": "Leitung"},
     "inviteLink": "Einladungslink",
     "inviteLinkInvalid": "Füge einen gültigen Salah-Einladungslink ein.",
+    "webPanelUnsaved": "Beim Schließen des Panels gehen ungespeicherte Änderungen verloren.",
     "webPanelError": "Das Portal konnte nicht geladen werden.",
     "webPanelPrint": "Drucken",
     "webPanel": "Webportal des Vereins",

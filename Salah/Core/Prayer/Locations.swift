@@ -20,6 +20,7 @@ enum Locations {
     let name: String
     let name_en: String
     let state_id: String
+    var prayer_time_id: String? = nil
   }
 
   struct Country: Decodable, Sendable {
@@ -58,12 +59,26 @@ enum Locations {
   }
 
   static func districts(ofState id: String) -> [District] {
-    let tr = districts.filter { $0.state_id == id }
-    return tr.isEmpty ? world.districtsByState[id] ?? [] : tr
+    guard let tr = districtsByState[id] else { return world.districtsByState[id] ?? [] }
+    let locale = Locale(identifier: "tr_TR")
+    return tr.sorted { $0.name.compare($1.name, locale: locale) == .orderedAscending }
   }
 
   static func district(_ id: String) -> District? {
     districts.first { $0._id == id } ?? world.districtsById[id]
+  }
+
+  static func prayerDistrictId(_ id: String) -> String {
+    districts.first { $0._id == id }?.prayer_time_id ?? id
+  }
+
+  private static func districtKeys(_ district: District) -> [String] {
+    let aliases = districtsByState[district.state_id] == nil ? world.aliases[district._id] ?? [] : []
+    return ([district.name, district.name_en] + aliases).map(foldKey)
+  }
+
+  static func districtMatches(_ district: District, foldedQuery: String) -> Bool {
+    districtKeys(district).contains { $0.contains(foldedQuery) }
   }
 
   /// Seçim listesi: Türkiye başta, diğerleri uygulama dilinde alfabetik.
@@ -84,7 +99,7 @@ enum Locations {
 
   /// İlin varsayılan ilçesi: il adıyla aynı olan ilçe (merkez), yoksa ilk ilçe.
   static func defaultDistrict(ofState id: String) -> District? {
-    let list = districts(ofState: id)
+    let list = districtsByState[id] ?? world.districtsByState[id] ?? []
     if let s = state(id),
       let center = list.first(where: { $0.name.uppercased() == s.name.uppercased() || $0.name_en.uppercased() == s.name_en.uppercased() })
     {
@@ -106,16 +121,27 @@ enum Locations {
     return states.first { normalize($0.name) == target || normalize($0.name_en) == target }
   }
 
+  static func turkishDistrict(ofState id: String, matching names: [String]) -> District? {
+    let candidates = districtsByState[id] ?? []
+    for key in names.map(foldKey) where !key.isEmpty {
+      if let match = candidates.first(where: { districtKeys($0).contains(key) }) { return match }
+    }
+    return defaultDistrict(ofState: id)
+  }
+
   /// Yurtdışı konum eşlemesi. `names`: ters coğrafi kodlamadan şehir, alt bölge, bölge (Türkçe yerel
   /// ayarla; Diyanet adları da Türkçe). Önce şehir adı, sonra eyalet adı (merkez şehri), ülkede tek
   /// şehir varsa o.
   static func foreignMatch(iso: String, names: [String]) -> (state: State, district: District)? {
     guard let country = world.countries.first(where: { ($0.geo ?? $0.iso) == iso }) else { return nil }
     let sts = states(ofCountry: country.id)
-    let all = sts.flatMap { districts(ofState: $0._id) }
+    let all = sts.flatMap { world.districtsByState[$0._id] ?? [] }
     let keys = names.map(foldKey).filter { !$0.isEmpty }
     for k in keys {
-      if let d = all.first(where: { foldKey($0.name) == k }), let s = state(d.state_id) { return (s, d) }
+      let matches = all.filter { districtKeys($0).contains(k) }
+      let regional = matches.filter { d in state(d.state_id).map { keys.contains(foldKey($0.name)) } == true }
+      let match = matches.count == 1 ? matches.first : regional.count == 1 ? regional.first : nil
+      if let d = match, let s = state(d.state_id) { return (s, d) }
     }
     for k in keys {
       if let s = sts.first(where: { foldKey($0.name) == k }), let d = defaultDistrict(ofState: s._id) { return (s, d) }
@@ -174,8 +200,11 @@ enum Locations {
     return load(File.self, "all-districts")?.districts ?? []
   }()
 
+  private static let districtsByState = Dictionary(grouping: districts, by: \.state_id)
+
   /// Yurtdışı listesi; yalnız Türkiye dışı bir kimlik sorulunca ya da ülke listesi açılınca okunur.
   private struct World {
+    var aliases: [String: [String]] = [:]
     var countries: [Country] = []
     var states: [State] = []
     var statesById: [String: State] = [:]
@@ -189,6 +218,7 @@ enum Locations {
     guard let file = load(File.self, "world-locations") else { return World() }
     var w = World()
     w.countries = file.countries
+    w.aliases = load([String: [String]].self, "world-location-aliases") ?? [:]
     w.states = file.states.map { State(_id: $0._id, name: $0.name, name_en: $0.name, country_id: $0.country_id) }
     w.statesById = Dictionary(w.states.map { ($0._id, $0) }, uniquingKeysWith: { a, _ in a })
     let districts = file.districts.compactMap { r in

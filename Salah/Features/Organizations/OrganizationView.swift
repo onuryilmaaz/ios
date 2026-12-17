@@ -30,6 +30,20 @@ struct OrganizationView: View {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
             thisWeek(page)
+            if let leaders = page.leadership, !leaders.isEmpty {
+              Card {
+                VStack(alignment: .leading, spacing: 10) {
+                  section("people-outline", "orgs.leadership")
+                  ForEach(leaders) { leader in
+                    VStack(alignment: .leading, spacing: 2) {
+                      Text(t("orgs.titles.\(leader.title)")).font(.footnote).foregroundStyle(tokens.accent)
+                      Text(leader.name ?? t("orgs.role.member")).font(.subheadline).foregroundStyle(tokens.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                  }
+                }
+              }
+            }
             OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
             announcements(page.announcements).tourAnchor("org.announcements")
             events(page.events)
@@ -217,6 +231,10 @@ struct OrganizationView: View {
   @ViewBuilder
   private func focused(_ page: OrgModels.Page, activity: OrgLogic.ActivityTarget) -> some View {
     switch activity.kind {
+    case .announcement:
+      if let announcement = page.announcements.first(where: { $0.id == activity.key }) {
+        announcements([announcement])
+      } else { activityUnavailable }
     case .event:
       if let event = page.events.first(where: { $0.id == activity.key }) {
         Card { eventDetails(event) }
@@ -421,7 +439,7 @@ struct OrganizationView: View {
   private func load() async -> Bool {
     failed = false
     do {
-      let result = try await OrganizationAPI.page(id, eventId: activity?.eventId)
+      let result = try await OrganizationAPI.page(id, eventId: activity?.eventId, announcementId: activity?.announcementId)
       if Task.isCancelled { return false }
       page = result
       return true

@@ -840,6 +840,7 @@
     "chooseCountry": "Choose Country",
     "chooseRegion": "Choose Region",
     "searchCountry": "Search country",
+    "searchDistrict": "Search region or city",
     "noResults": "No results",
     "changeCountry": "Change country"
   },
@@ -2840,6 +2841,8 @@
     }
   },
   "orgs": {
+    "leadership": "Association leadership",
+    "titles": {"honorary_president": "Honorary president", "president": "President", "founder": "Founder", "board_member": "Board member", "manager": "Manager"},
     "thisWeek": "This week",
     "weekEmpty": "No upcoming events or open activities this week.",
     "weekMyJuz": "Your assigned juz: {{parts}}",
@@ -2847,6 +2850,7 @@
     "activityUnavailable": "This activity is closed or no longer available.",
     "inviteLink": "Invitation link",
     "inviteLinkInvalid": "Paste a valid Salah invitation link.",
+    "webPanelUnsaved": "Closing the panel will discard unsaved changes.",
     "webPanelError": "Could not load the panel.",
     "webPanelPrint": "Print",
     "webPanel": "Association web panel",

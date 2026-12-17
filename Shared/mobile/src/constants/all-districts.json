@@ -1,7 +1,7 @@
 {
   "success": true,
   "totalStates": 81,
-  "totalDistricts": 869,
+  "totalDistricts": 1003,
   "data": {
     "500": {
       "state": {
@@ -14639,6 +14639,38 @@
   },
   "districts": [
     {
+      "_id": "100001",
+      "name": "SARIÇAM",
+      "name_en": "Sarıçam",
+      "state_id": "500",
+      "country_id": "2",
+      "prayer_time_id": "9146"
+    },
+    {
+      "_id": "100002",
+      "name": "SEYHAN",
+      "name_en": "Seyhan",
+      "state_id": "500",
+      "country_id": "2",
+      "prayer_time_id": "9146"
+    },
+    {
+      "_id": "100003",
+      "name": "YÜREĞİR",
+      "name_en": "Yüreğir",
+      "state_id": "500",
+      "country_id": "2",
+      "prayer_time_id": "9146"
+    },
+    {
+      "_id": "100004",
+      "name": "ÇUKUROVA",
+      "name_en": "Çukurova",
+      "state_id": "500",
+      "country_id": "2",
+      "prayer_time_id": "9146"
+    },
+    {
       "_id": "9146",
       "name": "ADANA",
       "name_en": "ADANA",
@@ -15519,6 +15551,78 @@
       }
     },
     {
+      "_id": "100006",
+      "name": "ALTINDAĞ",
+      "name_en": "Altindağ",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100007",
+      "name": "ETİMESGUT",
+      "name_en": "Etimesgut",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100008",
+      "name": "GÖLBAŞI",
+      "name_en": "Gölbaşı",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100009",
+      "name": "KEÇİÖREN",
+      "name_en": "Keçiören",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100010",
+      "name": "MAMAK",
+      "name_en": "Mamak",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100011",
+      "name": "PURSAKLAR",
+      "name_en": "Pursaklar",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100012",
+      "name": "SİNCAN",
+      "name_en": "Sincan",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100013",
+      "name": "YENİMAHALLE",
+      "name_en": "Yenimahalle",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
+      "_id": "100014",
+      "name": "ÇANKAYA",
+      "name_en": "Çankaya",
+      "state_id": "506",
+      "country_id": "2",
+      "prayer_time_id": "9206"
+    },
+    {
       "_id": "9206",
       "name": "ANKARA",
       "name_en": "ANKARA",
@@ -15821,6 +15925,38 @@
         "name": "ANTALYA",
         "name_en": "ANTALYA"
       }
+    },
+    {
+      "_id": "100015",
+      "name": "DÖŞEMEALTI",
+      "name_en": "Döşemealtı",
+      "state_id": "507",
+      "country_id": "2",
+      "prayer_time_id": "9225"
+    },
+    {
+      "_id": "100016",
+      "name": "KEPEZ",
+      "name_en": "Kepez",
+      "state_id": "507",
+      "country_id": "2",
+      "prayer_time_id": "9225"
+    },
+    {
+      "_id": "100017",
+      "name": "KONYAALTI",
+      "name_en": "Konyaalti",
+      "state_id": "507",
+      "country_id": "2",
+      "prayer_time_id": "9225"
+    },
+    {
+      "_id": "100018",
+      "name": "MURATPAŞA",
+      "name_en": "Muratpaşa",
+      "state_id": "507",
+      "country_id": "2",
+      "prayer_time_id": "9225"
     },
     {
       "_id": "9225",
@@ -16271,6 +16407,14 @@
       }
     },
     {
+      "_id": "100019",
+      "name": "EFELER",
+      "name_en": "Efeler",
+      "state_id": "510",
+      "country_id": "2",
+      "prayer_time_id": "9252"
+    },
+    {
       "_id": "9252",
       "name": "AYDIN",
       "name_en": "AYDIN",
@@ -16528,7 +16672,7 @@
     },
     {
       "_id": "9268",
-      "name": "YENİPAZAR (A)",
+      "name": "YENİPAZAR",
       "name_en": "YENIPAZAR (A)",
       "url": "/tr-TR/9268/yenipazar-a-icin-namaz-vakti",
       "state_id": "510",
@@ -16541,6 +16685,14 @@
         "name": "AYDIN",
         "name_en": "AYDIN"
       }
+    },
+    {
+      "_id": "100005",
+      "name": "HAMUR",
+      "name_en": "Hamur",
+      "state_id": "503",
+      "country_id": "2",
+      "prayer_time_id": "9185"
     },
     {
       "_id": "9185",
@@ -16576,7 +16728,7 @@
     },
     {
       "_id": "9187",
-      "name": "DOĞUBEYAZIT",
+      "name": "DOĞUBAYAZIT",
       "name_en": "DOGUBEYAZIT",
       "url": "/tr-TR/9187/dogubeyazit-icin-namaz-vakti",
       "state_id": "503",
@@ -16669,6 +16821,22 @@
         "name": "BALIKESİR",
         "name_en": "BALIKESİR"
       }
+    },
+    {
+      "_id": "100020",
+      "name": "ALTIEYLÜL",
+      "name_en": "Altieylül",
+      "state_id": "511",
+      "country_id": "2",
+      "prayer_time_id": "9270"
+    },
+    {
+      "_id": "100021",
+      "name": "KARESİ",
+      "name_en": "Karesi",
+      "state_id": "511",
+      "country_id": "2",
+      "prayer_time_id": "9270"
     },
     {
       "_id": "9270",
@@ -16957,6 +17125,14 @@
         "name": "BALIKESİR",
         "name_en": "BALIKESİR"
       }
+    },
+    {
+      "_id": "100022",
+      "name": "AMASRA",
+      "name_en": "Amasra",
+      "state_id": "512",
+      "country_id": "2",
+      "prayer_time_id": "9285"
     },
     {
       "_id": "9285",
@@ -17424,7 +17600,7 @@
     },
     {
       "_id": "9332",
-      "name": "KEMER (B)",
+      "name": "KEMER",
       "name_en": "KEMER (B)",
       "url": "/tr-TR/9332/kemer-b-icin-namaz-vakti",
       "state_id": "519",
@@ -17469,6 +17645,38 @@
         "name": "BURDUR",
         "name_en": "BURDUR"
       }
+    },
+    {
+      "_id": "100024",
+      "name": "GÜRSU",
+      "name_en": "Gürsu",
+      "state_id": "520",
+      "country_id": "2",
+      "prayer_time_id": "9335"
+    },
+    {
+      "_id": "100025",
+      "name": "NİLÜFER",
+      "name_en": "Nilufer",
+      "state_id": "520",
+      "country_id": "2",
+      "prayer_time_id": "9335"
+    },
+    {
+      "_id": "100026",
+      "name": "OSMANGAZİ",
+      "name_en": "Osmangazi",
+      "state_id": "520",
+      "country_id": "2",
+      "prayer_time_id": "9335"
+    },
+    {
+      "_id": "100027",
+      "name": "YILDIRIM",
+      "name_en": "Yildirim",
+      "state_id": "520",
+      "country_id": "2",
+      "prayer_time_id": "9335"
     },
     {
       "_id": "9335",
@@ -17837,6 +18045,14 @@
         "name": "BİNGÖL",
         "name_en": "BİNGÖL"
       }
+    },
+    {
+      "_id": "100023",
+      "name": "GENÇ",
+      "name_en": "Genç",
+      "state_id": "516",
+      "country_id": "2",
+      "prayer_time_id": "9303"
     },
     {
       "_id": "9303",
@@ -18223,6 +18439,22 @@
       }
     },
     {
+      "_id": "100031",
+      "name": "MERKEZEFENDİ",
+      "name_en": "Merkezefendi",
+      "state_id": "524",
+      "country_id": "2",
+      "prayer_time_id": "9392"
+    },
+    {
+      "_id": "100032",
+      "name": "PAMUKKALE",
+      "name_en": "Pamukkale",
+      "state_id": "524",
+      "country_id": "2",
+      "prayer_time_id": "9392"
+    },
+    {
       "_id": "9392",
       "name": "DENİZLİ",
       "name_en": "DENIZLI",
@@ -18541,6 +18773,38 @@
         "name": "DİYARBAKIR",
         "name_en": "DİYARBAKIR"
       }
+    },
+    {
+      "_id": "100033",
+      "name": "BAĞLAR",
+      "name_en": "Bağlar",
+      "state_id": "525",
+      "country_id": "2",
+      "prayer_time_id": "9402"
+    },
+    {
+      "_id": "100034",
+      "name": "KAYAPINAR",
+      "name_en": "Kayapınar",
+      "state_id": "525",
+      "country_id": "2",
+      "prayer_time_id": "9402"
+    },
+    {
+      "_id": "100035",
+      "name": "SUR",
+      "name_en": "Sur",
+      "state_id": "525",
+      "country_id": "2",
+      "prayer_time_id": "9402"
+    },
+    {
+      "_id": "100036",
+      "name": "YENİŞEHİR",
+      "name_en": "Yenişehir",
+      "state_id": "525",
+      "country_id": "2",
+      "prayer_time_id": "9402"
     },
     {
       "_id": "9402",
@@ -19055,6 +19319,22 @@
       }
     },
     {
+      "_id": "100037",
+      "name": "PALANDÖKEN",
+      "name_en": "Palandöken",
+      "state_id": "530",
+      "country_id": "2",
+      "prayer_time_id": "9451"
+    },
+    {
+      "_id": "100038",
+      "name": "YAKUTİYE",
+      "name_en": "Yakutiye",
+      "state_id": "530",
+      "country_id": "2",
+      "prayer_time_id": "9451"
+    },
+    {
       "_id": "9451",
       "name": "ERZURUM",
       "name_en": "ERZURUM",
@@ -19503,6 +19783,22 @@
       }
     },
     {
+      "_id": "100039",
+      "name": "ODUNPAZARI",
+      "name_en": "Odunpazari",
+      "state_id": "531",
+      "country_id": "2",
+      "prayer_time_id": "9470"
+    },
+    {
+      "_id": "100040",
+      "name": "TEPEBAŞI",
+      "name_en": "Tepebasi",
+      "state_id": "531",
+      "country_id": "2",
+      "prayer_time_id": "9470"
+    },
+    {
       "_id": "9470",
       "name": "ESKİŞEHİR",
       "name_en": "ESKISEHIR",
@@ -19677,6 +19973,22 @@
         "name": "GAZİANTEP",
         "name_en": "GAZİANTEP"
       }
+    },
+    {
+      "_id": "100041",
+      "name": "ŞAHİNBEY",
+      "name_en": "Şahinbey",
+      "state_id": "532",
+      "country_id": "2",
+      "prayer_time_id": "9479"
+    },
+    {
+      "_id": "100042",
+      "name": "ŞEHİTKAMİL",
+      "name_en": "Şehitkamil",
+      "state_id": "532",
+      "country_id": "2",
+      "prayer_time_id": "9479"
     },
     {
       "_id": "9479",
@@ -20319,6 +20631,22 @@
       }
     },
     {
+      "_id": "100043",
+      "name": "ANTAKYA",
+      "name_en": "Antakya",
+      "state_id": "536",
+      "country_id": "2",
+      "prayer_time_id": "20089"
+    },
+    {
+      "_id": "100044",
+      "name": "DEFNE",
+      "name_en": "Defne",
+      "state_id": "536",
+      "country_id": "2",
+      "prayer_time_id": "20089"
+    },
+    {
       "_id": "20089",
       "name": "HATAY",
       "name_en": "HATAY",
@@ -20448,7 +20776,7 @@
     },
     {
       "_id": "9525",
-      "name": "AKSU (I)",
+      "name": "AKSU",
       "name_en": "AKSU (I)",
       "url": "/tr-TR/9525/aksu-i-icin-namaz-vakti",
       "state_id": "538",
@@ -20815,6 +21143,22 @@
       }
     },
     {
+      "_id": "100076",
+      "name": "DULKADİROĞLU",
+      "name_en": "Dulkadiroğlu",
+      "state_id": "541",
+      "country_id": "2",
+      "prayer_time_id": "9577"
+    },
+    {
+      "_id": "100077",
+      "name": "ONİKİŞUBAT",
+      "name_en": "Onikişubat",
+      "state_id": "541",
+      "country_id": "2",
+      "prayer_time_id": "9577"
+    },
+    {
       "_id": "9577",
       "name": "KAHRAMANMARAŞ",
       "name_en": "KAHRAMANMARAŞ",
@@ -20911,6 +21255,14 @@
       }
     },
     {
+      "_id": "100078",
+      "name": "SAFRANBOLU",
+      "name_en": "Safranbolu",
+      "state_id": "542",
+      "country_id": "2",
+      "prayer_time_id": "9581"
+    },
+    {
       "_id": "9581",
       "name": "KARABÜK",
       "name_en": "KARABUK",
@@ -20928,7 +21280,7 @@
     },
     {
       "_id": "9582",
-      "name": "OVACIK (K)",
+      "name": "OVACIK",
       "name_en": "OVACIK (K)",
       "url": "/tr-TR/9582/ovacik-k-icin-namaz-vakti",
       "state_id": "542",
@@ -20944,7 +21296,7 @@
     },
     {
       "_id": "9583",
-      "name": "YENİCE (K)",
+      "name": "YENİCE",
       "name_en": "YENICE (K)",
       "url": "/tr-TR/9583/yenice-k-icin-namaz-vakti",
       "state_id": "542",
@@ -21248,7 +21600,7 @@
     },
     {
       "_id": "9601",
-      "name": "BOZKURT (K)",
+      "name": "BOZKURT",
       "name_en": "BOZKURT (K)",
       "url": "/tr-TR/9601/bozkurt-k-icin-namaz-vakti",
       "state_id": "545",
@@ -21424,7 +21776,7 @@
     },
     {
       "_id": "9611",
-      "name": "PINARBAŞI (K)",
+      "name": "PINARBAŞI",
       "name_en": "PINARBASI (K)",
       "url": "/tr-TR/9611/pinarbasi-k-icin-namaz-vakti",
       "state_id": "545",
@@ -21581,6 +21933,38 @@
         "name": "KAYSERİ",
         "name_en": "KAYSERİ"
       }
+    },
+    {
+      "_id": "100079",
+      "name": "HACILAR",
+      "name_en": "Hacılar",
+      "state_id": "546",
+      "country_id": "2",
+      "prayer_time_id": "9620"
+    },
+    {
+      "_id": "100080",
+      "name": "KOCASİNAN",
+      "name_en": "Kocasinan",
+      "state_id": "546",
+      "country_id": "2",
+      "prayer_time_id": "9620"
+    },
+    {
+      "_id": "100081",
+      "name": "MELİKGAZİ",
+      "name_en": "Melikgazi",
+      "state_id": "546",
+      "country_id": "2",
+      "prayer_time_id": "9620"
+    },
+    {
+      "_id": "100082",
+      "name": "TALAS",
+      "name_en": "Talas",
+      "state_id": "546",
+      "country_id": "2",
+      "prayer_time_id": "9620"
     },
     {
       "_id": "9620",
@@ -21791,6 +22175,22 @@
       }
     },
     {
+      "_id": "100083",
+      "name": "BAHŞILI",
+      "name_en": "Bahşılı",
+      "state_id": "548",
+      "country_id": "2",
+      "prayer_time_id": "9635"
+    },
+    {
+      "_id": "100084",
+      "name": "YAHŞİHAN",
+      "name_en": "Yahşihan",
+      "state_id": "548",
+      "country_id": "2",
+      "prayer_time_id": "9635"
+    },
+    {
       "_id": "9635",
       "name": "KIRIKKALE",
       "name_en": "KIRIKKALE",
@@ -21853,6 +22253,14 @@
         "name": "KIRKLARELİ",
         "name_en": "KIRKLARELİ"
       }
+    },
+    {
+      "_id": "100085",
+      "name": "KOFÇAZ",
+      "name_en": "Kofçaz",
+      "state_id": "549",
+      "country_id": "2",
+      "prayer_time_id": "9638"
     },
     {
       "_id": "9638",
@@ -21999,6 +22407,14 @@
       }
     },
     {
+      "_id": "100086",
+      "name": "BOZTEPE",
+      "name_en": "Boztepe",
+      "state_id": "550",
+      "country_id": "2",
+      "prayer_time_id": "9646"
+    },
+    {
       "_id": "9646",
       "name": "KIRŞEHİR",
       "name_en": "KIRSEHIR",
@@ -22029,6 +22445,14 @@
         "name": "KIRŞEHİR",
         "name_en": "KIRŞEHİR"
       }
+    },
+    {
+      "_id": "kocaeli-basiskele",
+      "name": "BAŞİSKELE",
+      "name_en": "BASISKELE",
+      "state_id": "551",
+      "country_id": "2",
+      "prayer_time_id": "9654"
     },
     {
       "_id": "9648",
@@ -22063,6 +22487,14 @@
       }
     },
     {
+      "_id": "kocaeli-derince",
+      "name": "DERİNCE",
+      "name_en": "DERINCE",
+      "state_id": "551",
+      "country_id": "2",
+      "prayer_time_id": "9654"
+    },
+    {
       "_id": "9650",
       "name": "DİLOVASI",
       "name_en": "DILOVASI",
@@ -22093,6 +22525,22 @@
         "name": "KOCAELİ",
         "name_en": "KOCAELİ"
       }
+    },
+    {
+      "_id": "kocaeli-golcuk",
+      "name": "GÖLCÜK",
+      "name_en": "GOLCUK",
+      "state_id": "551",
+      "country_id": "2",
+      "prayer_time_id": "9654"
+    },
+    {
+      "_id": "kocaeli-izmit",
+      "name": "İZMİT",
+      "name_en": "IZMIT",
+      "state_id": "551",
+      "country_id": "2",
+      "prayer_time_id": "9654"
     },
     {
       "_id": "9652",
@@ -23072,7 +23520,7 @@
     },
     {
       "_id": "9701",
-      "name": "KALE (M)",
+      "name": "KALE",
       "name_en": "KALE (M)",
       "url": "/tr-TR/9701/kale-m-icin-namaz-vakti",
       "state_id": "554",
@@ -23101,6 +23549,14 @@
         "name": "MALATYA",
         "name_en": "MALATYA"
       }
+    },
+    {
+      "_id": "100091",
+      "name": "BATTALGAZİ",
+      "name_en": "Battalgazi",
+      "state_id": "554",
+      "country_id": "2",
+      "prayer_time_id": "9703"
     },
     {
       "_id": "9703",
@@ -23311,6 +23767,22 @@
       }
     },
     {
+      "_id": "100092",
+      "name": "YUNUSEMRE",
+      "name_en": "Yunusemre",
+      "state_id": "555",
+      "country_id": "2",
+      "prayer_time_id": "9716"
+    },
+    {
+      "_id": "100093",
+      "name": "ŞEHZADELER",
+      "name_en": "Şehzadeler",
+      "state_id": "555",
+      "country_id": "2",
+      "prayer_time_id": "9716"
+    },
+    {
       "_id": "9716",
       "name": "MANİSA",
       "name_en": "MANISA",
@@ -23469,6 +23941,22 @@
         "name": "MARDİN",
         "name_en": "MARDİN"
       }
+    },
+    {
+      "_id": "100094",
+      "name": "ARTUKLU",
+      "name_en": "Artuklu",
+      "state_id": "556",
+      "country_id": "2",
+      "prayer_time_id": "9726"
+    },
+    {
+      "_id": "100095",
+      "name": "YEŞİLLİ",
+      "name_en": "Yeşilli",
+      "state_id": "556",
+      "country_id": "2",
+      "prayer_time_id": "9726"
     },
     {
       "_id": "9726",
@@ -23663,6 +24151,38 @@
       }
     },
     {
+      "_id": "100096",
+      "name": "AKDENİZ",
+      "name_en": "Akdeniz",
+      "state_id": "557",
+      "country_id": "2",
+      "prayer_time_id": "9737"
+    },
+    {
+      "_id": "100097",
+      "name": "MEZİTLİ",
+      "name_en": "Mezitli",
+      "state_id": "557",
+      "country_id": "2",
+      "prayer_time_id": "9737"
+    },
+    {
+      "_id": "100098",
+      "name": "TOROSLAR",
+      "name_en": "Toroslar",
+      "state_id": "557",
+      "country_id": "2",
+      "prayer_time_id": "9737"
+    },
+    {
+      "_id": "100099",
+      "name": "YENİŞEHİR",
+      "name_en": "Yenişehir",
+      "state_id": "557",
+      "country_id": "2",
+      "prayer_time_id": "9737"
+    },
+    {
       "_id": "9737",
       "name": "MERSİN",
       "name_en": "MERSIN",
@@ -23837,6 +24357,22 @@
         "name": "MUĞLA",
         "name_en": "MUĞLA"
       }
+    },
+    {
+      "_id": "100100",
+      "name": "KAVAKLIDERE",
+      "name_en": "Kavaklıdere",
+      "state_id": "558",
+      "country_id": "2",
+      "prayer_time_id": "9747"
+    },
+    {
+      "_id": "100101",
+      "name": "MENTEŞE",
+      "name_en": "Menteşe",
+      "state_id": "558",
+      "country_id": "2",
+      "prayer_time_id": "9747"
     },
     {
       "_id": "9747",
@@ -24077,6 +24613,22 @@
         "name": "NEVŞEHİR",
         "name_en": "NEVŞEHİR"
       }
+    },
+    {
+      "_id": "100102",
+      "name": "DERİNKUYU",
+      "name_en": "Derinkuyu",
+      "state_id": "560",
+      "country_id": "2",
+      "prayer_time_id": "9760"
+    },
+    {
+      "_id": "100103",
+      "name": "GÜLŞEHİR",
+      "name_en": "Gülşehir",
+      "state_id": "560",
+      "country_id": "2",
+      "prayer_time_id": "9760"
     },
     {
       "_id": "9760",
@@ -24431,6 +24983,38 @@
       }
     },
     {
+      "_id": "100104",
+      "name": "ALTINORDU",
+      "name_en": "Altinordu",
+      "state_id": "562",
+      "country_id": "2",
+      "prayer_time_id": "9782"
+    },
+    {
+      "_id": "100105",
+      "name": "KABADÜZ",
+      "name_en": "Kabadüz",
+      "state_id": "562",
+      "country_id": "2",
+      "prayer_time_id": "9782"
+    },
+    {
+      "_id": "100106",
+      "name": "PERŞEMBE",
+      "name_en": "Perşembe",
+      "state_id": "562",
+      "country_id": "2",
+      "prayer_time_id": "9782"
+    },
+    {
+      "_id": "100107",
+      "name": "ULUBEY",
+      "name_en": "Ulubey",
+      "state_id": "562",
+      "country_id": "2",
+      "prayer_time_id": "9782"
+    },
+    {
       "_id": "9782",
       "name": "ORDU",
       "name_en": "ORDU",
@@ -24703,6 +25287,30 @@
       }
     },
     {
+      "_id": "100108",
+      "name": "DEREPAZARI",
+      "name_en": "Derepazarı",
+      "state_id": "564",
+      "country_id": "2",
+      "prayer_time_id": "9799"
+    },
+    {
+      "_id": "100109",
+      "name": "GÜNEYSU",
+      "name_en": "Güneysu",
+      "state_id": "564",
+      "country_id": "2",
+      "prayer_time_id": "9799"
+    },
+    {
+      "_id": "100110",
+      "name": "KALKANDERE",
+      "name_en": "Kalkandere",
+      "state_id": "564",
+      "country_id": "2",
+      "prayer_time_id": "9799"
+    },
+    {
       "_id": "9799",
       "name": "RİZE",
       "name_en": "RIZE",
@@ -24831,6 +25439,70 @@
       }
     },
     {
+      "_id": "100111",
+      "name": "ADAPAZARI",
+      "name_en": "Adapazarı",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100112",
+      "name": "ARİFİYE",
+      "name_en": "Arifiye",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100113",
+      "name": "ERENLER",
+      "name_en": "Erenler",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100114",
+      "name": "FERİZLİ",
+      "name_en": "Ferizli",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100115",
+      "name": "KARAPÜRÇEK",
+      "name_en": "Karapürçek",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100116",
+      "name": "SAPANCA",
+      "name_en": "Sapanca",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100117",
+      "name": "SERDİVAN",
+      "name_en": "Serdivan",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
+      "_id": "100118",
+      "name": "SÖĞÜTLÜ",
+      "name_en": "Söğütlü",
+      "state_id": "565",
+      "country_id": "2",
+      "prayer_time_id": "9807"
+    },
+    {
       "_id": "9807",
       "name": "SAKARYA",
       "name_en": "SAKARYA",
@@ -24928,7 +25600,7 @@
     },
     {
       "_id": "9812",
-      "name": "AYVACIK (S)",
+      "name": "AYVACIK",
       "name_en": "AYVACIK (S)",
       "url": "/tr-TR/9812/ayvacik-s-icin-namaz-vakti",
       "state_id": "566",
@@ -25037,6 +25709,22 @@
         "name": "SAMSUN",
         "name_en": "SAMSUN"
       }
+    },
+    {
+      "_id": "100119",
+      "name": "CANİK",
+      "name_en": "Canik",
+      "state_id": "566",
+      "country_id": "2",
+      "prayer_time_id": "9819"
+    },
+    {
+      "_id": "100120",
+      "name": "İLKADIM",
+      "name_en": "Ilkadim",
+      "state_id": "566",
+      "country_id": "2",
+      "prayer_time_id": "9819"
     },
     {
       "_id": "9819",
@@ -25280,7 +25968,7 @@
     },
     {
       "_id": "9857",
-      "name": "ALTINYAYLA(S)",
+      "name": "ALTINYAYLA",
       "name_en": "ALTINYAYLA(S)",
       "url": "/tr-TR/9857/altinyaylas-icin-namaz-vakti",
       "state_id": "571",
@@ -25599,6 +26287,14 @@
       }
     },
     {
+      "_id": "100124",
+      "name": "TİLLO",
+      "name_en": "Tillo",
+      "state_id": "568",
+      "country_id": "2",
+      "prayer_time_id": "9839"
+    },
+    {
       "_id": "9839",
       "name": "SİİRT",
       "name_en": "SIIRT",
@@ -25712,7 +26408,7 @@
     },
     {
       "_id": "9875",
-      "name": "M.EREĞLİSİ",
+      "name": "MARMARAEREĞLİSİ",
       "name_en": "M.EREGLISI",
       "url": "/tr-TR/9875/mereglisi-icin-namaz-vakti",
       "state_id": "572",
@@ -25773,6 +26469,22 @@
         "name": "TEKİRDAĞ",
         "name_en": "TEKİRDAĞ"
       }
+    },
+    {
+      "_id": "100125",
+      "name": "MURATLI",
+      "name_en": "Muratlı",
+      "state_id": "572",
+      "country_id": "2",
+      "prayer_time_id": "9879"
+    },
+    {
+      "_id": "100126",
+      "name": "SÜLEYMANPAŞA",
+      "name_en": "Süleymanpaşa",
+      "state_id": "572",
+      "country_id": "2",
+      "prayer_time_id": "9879"
     },
     {
       "_id": "9879",
@@ -25872,7 +26584,7 @@
     },
     {
       "_id": "9884",
-      "name": "PAZAR (T)",
+      "name": "PAZAR",
       "name_en": "PAZAR (T)",
       "url": "/tr-TR/9884/pazar-t-icin-namaz-vakti",
       "state_id": "573",
@@ -26128,7 +26840,7 @@
     },
     {
       "_id": "9900",
-      "name": "KÖPRÜBAŞI (T)",
+      "name": "KÖPRÜBAŞI",
       "name_en": "KOPRUBASI (T)",
       "url": "/tr-TR/9900/koprubasi-t-icin-namaz-vakti",
       "state_id": "574",
@@ -26205,6 +26917,22 @@
         "name": "TRABZON",
         "name_en": "TRABZON"
       }
+    },
+    {
+      "_id": "100127",
+      "name": "MAÇKA",
+      "name_en": "Macka",
+      "state_id": "574",
+      "country_id": "2",
+      "prayer_time_id": "9905"
+    },
+    {
+      "_id": "100128",
+      "name": "ORTAHİSAR",
+      "name_en": "Ortahisar",
+      "state_id": "574",
+      "country_id": "2",
+      "prayer_time_id": "9905"
     },
     {
       "_id": "9905",
@@ -26349,6 +27077,14 @@
         "name": "TUNCELİ",
         "name_en": "TUNCELİ"
       }
+    },
+    {
+      "_id": "100129",
+      "name": "MAZGİRT",
+      "name_en": "Mazgirt",
+      "state_id": "575",
+      "country_id": "2",
+      "prayer_time_id": "9914"
     },
     {
       "_id": "9914",
@@ -26528,7 +27264,7 @@
     },
     {
       "_id": "9924",
-      "name": "EDREMİT (V)",
+      "name": "EDREMİT",
       "name_en": "EDREMIT (V)",
       "url": "/tr-TR/9924/edremit-v-icin-namaz-vakti",
       "state_id": "577",
@@ -26624,7 +27360,7 @@
     },
     {
       "_id": "9929",
-      "name": "SARAY (V)",
+      "name": "SARAY",
       "name_en": "SARAY (V)",
       "url": "/tr-TR/9929/saray-v-icin-namaz-vakti",
       "state_id": "577",
@@ -26637,6 +27373,22 @@
         "name": "VAN",
         "name_en": "VAN"
       }
+    },
+    {
+      "_id": "100130",
+      "name": "TUŞBA",
+      "name_en": "Tuşba",
+      "state_id": "577",
+      "country_id": "2",
+      "prayer_time_id": "9930"
+    },
+    {
+      "_id": "100131",
+      "name": "İPEKYOLU",
+      "name_en": "Ipekyolu",
+      "state_id": "577",
+      "country_id": "2",
+      "prayer_time_id": "9930"
     },
     {
       "_id": "9930",
@@ -26719,6 +27471,14 @@
       }
     },
     {
+      "_id": "100132",
+      "name": "ÇİFTLİKKÖY",
+      "name_en": "Çiftlikköy",
+      "state_id": "578",
+      "country_id": "2",
+      "prayer_time_id": "9935"
+    },
+    {
       "_id": "9935",
       "name": "YALOVA",
       "name_en": "YALOVA",
@@ -26752,7 +27512,7 @@
     },
     {
       "_id": "9937",
-      "name": "AYDINCIK (Y)",
+      "name": "AYDINCIK",
       "name_en": "AYDINCIK (Y)",
       "url": "/tr-TR/9937/aydincik-y-icin-namaz-vakti",
       "state_id": "579",
@@ -27024,7 +27784,7 @@
     },
     {
       "_id": "9954",
-      "name": "KARADENİZ EREĞLİ",
+      "name": "EREĞLİ",
       "name_en": "KARADENIZ EREGLI",
       "url": "/tr-TR/9954/karadeniz-eregli-icin-namaz-vakti",
       "state_id": "580",
@@ -27037,6 +27797,22 @@
         "name": "ZONGULDAK",
         "name_en": "ZONGULDAK"
       }
+    },
+    {
+      "_id": "100134",
+      "name": "KOZLU",
+      "name_en": "Kozlu",
+      "state_id": "580",
+      "country_id": "2",
+      "prayer_time_id": "9955"
+    },
+    {
+      "_id": "100133",
+      "name": "KİLİMLİ",
+      "name_en": "Kilimli",
+      "state_id": "580",
+      "country_id": "2",
+      "prayer_time_id": "9955"
     },
     {
       "_id": "9955",
@@ -27133,6 +27909,14 @@
         "name": "ÇANAKKALE",
         "name_en": "ÇANAKKALE"
       }
+    },
+    {
+      "_id": "100028",
+      "name": "ECEABAT",
+      "name_en": "Eceabat",
+      "state_id": "521",
+      "country_id": "2",
+      "prayer_time_id": "9352"
     },
     {
       "_id": "9352",
@@ -27261,6 +28045,22 @@
         "name": "ÇANKIRI",
         "name_en": "ÇANKIRI"
       }
+    },
+    {
+      "_id": "100029",
+      "name": "ELDİVAN",
+      "name_en": "Eldivan",
+      "state_id": "522",
+      "country_id": "2",
+      "prayer_time_id": "9359"
+    },
+    {
+      "_id": "100030",
+      "name": "KORGUN",
+      "name_en": "Korgun",
+      "state_id": "522",
+      "country_id": "2",
+      "prayer_time_id": "9359"
     },
     {
       "_id": "9359",
@@ -27743,6 +28543,174 @@
       }
     },
     {
+      "_id": "100045",
+      "name": "ADALAR",
+      "name_en": "Adalar",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100046",
+      "name": "ATAŞEHİR",
+      "name_en": "Ataşehir",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100047",
+      "name": "BAHÇELİEVLER",
+      "name_en": "Bahçelievler",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100048",
+      "name": "BAKIRKÖY",
+      "name_en": "Bakirköy",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100049",
+      "name": "BAYRAMPAŞA",
+      "name_en": "Bayrampaşa",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100050",
+      "name": "BAĞCILAR",
+      "name_en": "Bağcılar",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100051",
+      "name": "BEYKOZ",
+      "name_en": "Beykoz",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100052",
+      "name": "BEYOĞLU",
+      "name_en": "Beyoğlu",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100053",
+      "name": "BEŞİKTAŞ",
+      "name_en": "Beşiktaş",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100054",
+      "name": "ESENLER",
+      "name_en": "Esenler",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100055",
+      "name": "EYÜPSULTAN",
+      "name_en": "Eyüpsultan",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100056",
+      "name": "FATİH",
+      "name_en": "Fatih",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100057",
+      "name": "GAZİOSMANPAŞA",
+      "name_en": "Gaziosmanpaşa",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100058",
+      "name": "GÜNGÖREN",
+      "name_en": "Güngören",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100059",
+      "name": "KADIKÖY",
+      "name_en": "Kadiköy",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100060",
+      "name": "KÂĞITHANE",
+      "name_en": "Kâğithane",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100061",
+      "name": "SARIYER",
+      "name_en": "Sariyer",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100062",
+      "name": "ZEYTİNBURNU",
+      "name_en": "Zeytinburnu",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100063",
+      "name": "ÜMRANİYE",
+      "name_en": "Ümraniye",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100064",
+      "name": "ÜSKÜDAR",
+      "name_en": "Üsküdar",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
+      "_id": "100065",
+      "name": "ŞİŞLİ",
+      "name_en": "Şişli",
+      "state_id": "539",
+      "country_id": "2",
+      "prayer_time_id": "9541"
+    },
+    {
       "_id": "9541",
       "name": "İSTANBUL",
       "name_en": "ISTANBUL",
@@ -28045,6 +29013,86 @@
         "name": "İZMİR",
         "name_en": "İZMİR"
       }
+    },
+    {
+      "_id": "100066",
+      "name": "BALÇOVA",
+      "name_en": "Balçova",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100067",
+      "name": "BAYRAKLI",
+      "name_en": "Bayraklı",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100068",
+      "name": "BORNOVA",
+      "name_en": "Bornova",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100069",
+      "name": "BUCA",
+      "name_en": "Buca",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100070",
+      "name": "GAZİEMİR",
+      "name_en": "Gaziemir",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100071",
+      "name": "KARABAĞLAR",
+      "name_en": "Karabağlar",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100072",
+      "name": "KARŞIYAKA",
+      "name_en": "Cordaleo",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100073",
+      "name": "KONAK",
+      "name_en": "Konak",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100074",
+      "name": "NARLIDERE",
+      "name_en": "Narlidere",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
+    },
+    {
+      "_id": "100075",
+      "name": "ÇİĞLİ",
+      "name_en": "Çiğli",
+      "state_id": "540",
+      "country_id": "2",
+      "prayer_time_id": "9560"
     },
     {
       "_id": "9560",
@@ -28365,6 +29413,30 @@
         "name": "ŞANLIURFA",
         "name_en": "ŞANLIURFA"
       }
+    },
+    {
+      "_id": "100121",
+      "name": "EYYÜBİYE",
+      "name_en": "Eyyübiye",
+      "state_id": "567",
+      "country_id": "2",
+      "prayer_time_id": "9831"
+    },
+    {
+      "_id": "100122",
+      "name": "HALİLİYE",
+      "name_en": "Haliliye",
+      "state_id": "567",
+      "country_id": "2",
+      "prayer_time_id": "9831"
+    },
+    {
+      "_id": "100123",
+      "name": "KARAKÖPRÜ",
+      "name_en": "Karaköprü",
+      "state_id": "567",
+      "country_id": "2",
+      "prayer_time_id": "9831"
     },
     {
       "_id": "9831",

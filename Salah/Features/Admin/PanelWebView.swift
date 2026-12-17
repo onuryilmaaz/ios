@@ -31,12 +31,19 @@ private struct PanelWebContent: View {
   let organizationId: String?
   @State private var entry: URL?
   @State private var handoffFailed = false
+  @State private var confirmClose = false
   @State private var attempt = 0
 
   var body: some View {
     let title = t(organizationId != nil ? "orgs.webPanel" : "orgs.adminWebPanel")
     VStack(spacing: 0) {
-      StandardHeader(title: title, onBack: { if !browser.goBack() { dismiss() } }) {
+      StandardHeader(title: title, onBack: {
+        if !browser.goBack() {
+          browser.checkDrafts { dirty in
+            if dirty { confirmClose = true } else { dismiss() }
+          }
+        }
+      }) {
         if browser.hasPopup {
           CircleIconButton(icon: "print-outline", accessibilityLabel: t("orgs.webPanelPrint")) {
             browser.printPopup(title: title)
@@ -60,6 +67,10 @@ private struct PanelWebContent: View {
       }
     }
     .background(tokens.canvas)
+    .alert(t("orgs.webPanelUnsaved"), isPresented: $confirmClose) {
+      Button(t("common.cancel"), role: .cancel) {}
+      Button(t("common.close"), role: .destructive) { dismiss() }
+    }
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
     .task(id: attempt) {
@@ -86,7 +97,10 @@ private struct PanelWebContent: View {
     url.path = "/admin/"
     url.queryItems = [URLQueryItem(name: "login", value: mode)]
     var body: [String: JSONValue] = ["kind": .string(mode)]
-    if let organizationId { body["organizationId"] = .string(organizationId) }
+    if let organizationId {
+      url.queryItems?.append(URLQueryItem(name: "org", value: organizationId))
+      body["organizationId"] = .string(organizationId)
+    }
     do {
       let data = try await APIClient.shared.send("POST", "/auth/panel-handoff", body: .object(body))
       let ticket = try JSONDecoder().decode(Ticket.self, from: data).ticket
@@ -260,6 +274,13 @@ private final class PanelBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
     guard let view = main, view.canGoBack else { return false }
     view.goBack()
     return true
+  }
+
+  func checkDrafts(_ complete: @escaping (Bool) -> Void) {
+    guard let view = main else { complete(false); return }
+    view.evaluateJavaScript("Boolean(window.salahPanelHasDrafts?.())") { result, _ in
+      complete(result as? Bool == true)
+    }
   }
 
   private func closePopup() {

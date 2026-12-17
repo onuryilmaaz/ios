@@ -43,7 +43,9 @@ private struct LAModel {
     // Vakit bitti ama push gelmediyse: kart kendi taşıdığı sonraki pencereyi kendi sayacıyla gösterir.
     if over, let name = original.followName, let next = original.followNext, let mode = original.followMode,
        let endMs = original.followEndMs, endMs > Date().timeIntervalSince1970 * 1000 {
-      state = LAState(prayerName: name, nextPrayer: next, endTimeMs: endMs, mode: mode, startTimeMs: original.followStartMs ?? 0)
+      var nextState = LAState(prayerName: name, nextPrayer: next, endTimeMs: endMs, mode: mode, startTimeMs: original.followStartMs ?? 0)
+      nextState.compactCountdown = original.compactCountdown
+      state = nextState
       expired = false
     } else {
       state = original
@@ -239,21 +241,32 @@ private struct CompactTrailing: View {
     let now = Date()
     let end = max(now, model.endDate)
     Group {
-      if end.timeIntervalSince(now) > 3600 {
-        // Dar alan (yalnız ezan saati): ada genişlerse sistem kartı adada göstermeyebiliyor.
+      if end.timeIntervalSince(now) > 3600 && model.state.compactCountdown != true {
         Text(model.endTime)
-          .foregroundColor(model.soft)
-          .fixedSize()
       } else {
-        // Sayaç metni kendiliğinden geniş yer ister; "59:59" kadar alanla sınırlanır.
-        Text(timerInterval: now...end, pauseTime: nil, countsDown: true)
-          .foregroundColor(model.soft)
+        Text(timerInterval: now...end, countsDown: true, showsHours: end.timeIntervalSince(now) > 3600)
           .multilineTextAlignment(.trailing)
-          .frame(width: 30, alignment: .trailing)
       }
     }
-    .font(.system(size: 11, weight: .semibold)).monospacedDigit()
+    .font(.system(size: 11, weight: .semibold))
+    .monospacedDigit()
+    .foregroundColor(model.soft)
     .lineLimit(1)
+    .minimumScaleFactor(0.8)
+    // Keep room for five characters without letting the system timer fill the whole island.
+    .frame(width: 42, alignment: .trailing)
+  }
+}
+
+@available(iOS 27.0, *)
+private struct WidthAwarePrayerTimer: View {
+  @Environment(\.isDynamicIslandLimitedInWidth) private var limited
+  let model: LAModel
+
+  var body: some View {
+    if !limited {
+      CompactTrailing(model: model)
+    }
   }
 }
 
@@ -451,6 +464,8 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
           Image(systemName: m.icon)
             .font(.system(size: 12, weight: .semibold))
             .foregroundColor(m.soft)
+        } else if #available(iOS 27.0, *) {
+          WidthAwarePrayerTimer(model: m)
         } else {
           CompactTrailing(model: m)
         }

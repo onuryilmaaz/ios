@@ -177,7 +177,6 @@ enum WidgetBridge {
 /// sonraki geçişleri günceller, push yoksa vakit bitince kart kalkar.
 @MainActor
 enum PrayerLiveActivity {
-  private static var lastKey = ""
   /// Başlatması süren pencere anahtarı (aynı pencere için çift başlatmayı önler).
   private static var startingKey = ""
   /// Uygulamanın kendi başlattığı ya da üstlendiği kartlar.
@@ -191,12 +190,11 @@ enum PrayerLiveActivity {
     let ramadan = RamadanSchedule.liveTimeline(today: times, completed: completed, now: now)
     let w = ramadan?.first?.window ?? PrayerWindow.compute(times, completed: completed, now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let key = "\(w.mode.rawValue)|\(w.prayerName)|\(Int(w.end.timeIntervalSince1970))"
-    guard key != lastKey, key != startingKey else { return }
+    guard key != startingKey else { return }
     // Push ile başlayan (ya da önceki açılıştan kalan) kart aynı pencereyi gösteriyorsa yeniden başlatılmaz.
-    if Activity<SitePongActivityAttributes>.activities.contains(where: { matches($0.content.state, w) }) {
-      lastKey = key
-      return
-    }
+    if Activity<SitePongActivityAttributes>.activities.contains(where: {
+      ($0.activityState == .active || $0.activityState == .stale) && matches($0.content.state, w)
+    }) { return }
     // Arka planda kart başlatılamaz; mevcut kart korunur ve anahtar yazılmaz (öne gelince yeniden denenir).
     guard UIApplication.shared.applicationState != .background else { return }
     let tomorrow = PrayerTimesService.tomorrowTimes(now: now)
@@ -204,8 +202,8 @@ enum PrayerLiveActivity {
     let fallback: (PrayerWindow) -> PrayerWindow = { followWindow(after: $0, times: times, completed: completed, now: now, tomorrow: tomorrow) }
     startingKey = key
     Task {
-      if await start(w, timeline: timeline, fallback: fallback) { lastKey = key }
-      startingKey = ""
+      _ = await start(w, timeline: timeline, fallback: fallback)
+      if startingKey == key { startingKey = "" }
     }
   }
 
@@ -253,7 +251,7 @@ enum PrayerLiveActivity {
     coveredUntil = nil
     var pushing = false
     if let token = await firstPushToken(activity) { pushing = await schedulePushes(token, initial: w, timeline: timeline, fallback: fallback) }
-    if !pushing { await armAutoEnd(id: activity.id) }
+    if !pushing { await keepLocalCountdown(id: activity.id) }
     await LiveActivityStarter.shared.send()
     return true
   }
@@ -273,7 +271,6 @@ enum PrayerLiveActivity {
     guard c.endTimeMs > 0, let mode = PrayerWindow.Mode(rawValue: c.mode) else { return }
     let w = PrayerWindow(mode: mode, prayerName: c.prayerName, start: c.startTimeMs > 0 ? Date(timeIntervalSince1970: c.startTimeMs / 1000) : nil,
                          end: Date(timeIntervalSince1970: c.endTimeMs / 1000), nextPrayer: c.nextPrayer)
-    lastKey = "\(w.mode.rawValue)|\(w.prayerName)|\(Int(w.end.timeIntervalSince1970))"
     coveredUntil = nil
     let now = Date()
     guard let today = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first?.times else { return }
@@ -283,7 +280,7 @@ enum PrayerLiveActivity {
     let fallback: (PrayerWindow) -> PrayerWindow = { followWindow(after: $0, times: today, completed: completed, now: now, tomorrow: tomorrow) }
     var pushing = false
     if let token = await firstPushToken(card, timeout: 8) { pushing = await schedulePushes(token, initial: w, timeline: timeline, fallback: fallback) }
-    if !pushing { await armAutoEnd(id: card.id) }
+    if !pushing { await keepLocalCountdown(id: card.id) }
     await LiveActivityStarter.shared.send()
   }
 
@@ -355,9 +352,10 @@ enum PrayerLiveActivity {
       marks.append(.object(["atMs": .number(at.timeIntervalSince1970 * 1000), "state": s.json]))
     }
     let all = Array((updates + marks).sorted { ($0.atMs ?? 0) < ($1.atMs ?? 0) }.prefix(16))
-    coveredUntil = timeline.last?.at ?? Date()
     let res = try? await APIClient.shared.post("/live-activity/schedule", body: ["pushToken": .string(token), "updates": .array(all)], as: Response.self)
-    return res?.pushEnabled == true
+    guard res?.pushEnabled == true else { return false }
+    coveredUntil = timeline.last?.at ?? Date()
+    return true
   }
 
   #if DEBUG
@@ -424,19 +422,15 @@ enum PrayerLiveActivity {
     return (title, body)
   }
 
-  /// Push yoksa vakit bitince (1 dk sonra) kart kilit ekranından kalkar.
-  private static func armAutoEnd(id: String) async {
-    guard let activity = Activity<SitePongActivityAttributes>.activities.first(where: { $0.id == id }) else { return }
-    let c = activity.content.state
-    guard c.endTimeMs > 0 else { return }
-    let dismissAt = Date(timeIntervalSince1970: max(c.endTimeMs, c.followEndMs ?? 0) / 1000).addingTimeInterval(60)
-    // Durum kopyalanır (aktiviteyle aynı bölgede kalmasın).
-    let s = SitePongActivityAttributes.ContentState(
-      prayerName: c.prayerName, nextPrayer: c.nextPrayer, endTimeMs: c.endTimeMs, mode: c.mode, startTimeMs: c.startTimeMs,
-      followName: c.followName, followNext: c.followNext, followEndMs: c.followEndMs, followMode: c.followMode, followStartMs: c.followStartMs)
-    for fresh in Activity<SitePongActivityAttributes>.activities where fresh.id == id {
-      await fresh.end(ActivityContent(state: s, staleDate: nil), dismissalPolicy: .after(dismissAt))
-    }
+  /// Without push, let ActivityKit keep rendering the countdown from the supplied dates.
+  private nonisolated static func keepLocalCountdown(id: String) async {
+    guard let activity = Activity<SitePongActivityAttributes>.activities.first(where: { $0.id == id }),
+          activity.activityState == .active || activity.activityState == .stale else { return }
+    let content = activity.content
+    var state = content.state
+    guard state.compactCountdown != true else { return }
+    state.compactCountdown = true
+    await activity.update(ActivityContent(state: state, staleDate: content.staleDate, relevanceScore: content.relevanceScore))
   }
 }
 

@@ -815,6 +815,7 @@
     "chooseCountry": "Pilih Negara",
     "chooseRegion": "Pilih Wilayah",
     "searchCountry": "Cari negara",
+    "searchDistrict": "Cari wilayah atau kota",
     "noResults": "Tidak ada hasil",
     "changeCountry": "Ganti negara"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "Pengurus organisasi",
+    "titles": {"honorary_president": "Ketua kehormatan", "president": "Ketua", "founder": "Pendiri", "board_member": "Anggota dewan", "manager": "Pengelola"},
     "inviteLink": "Tautan undangan",
     "inviteLinkInvalid": "Tempel tautan undangan Salah yang valid.",
+    "webPanelUnsaved": "Menutup panel akan membuang perubahan yang belum disimpan.",
     "webPanelError": "Panel tidak dapat dimuat.",
     "webPanelPrint": "Cetak",
     "webPanel": "Panel web organisasi",

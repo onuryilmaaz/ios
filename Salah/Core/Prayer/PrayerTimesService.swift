@@ -38,7 +38,8 @@ enum PrayerTimesService {
   /// Bugün ve sonraki günler. Elde bugünün Diyanet verisi yoksa (uzun çevrimdışı, sunucuda yeni yıl yok) ilçenin
   /// koordinatıyla cihazda hesaplanan 30 gün döner (`PrayerCalc`).
   static func upcomingDays(districtId: String) async -> [PrayerDay] {
-    withFallback(await loadDays(districtId: districtId), districtId: districtId)
+    let sourceId = Locations.prayerDistrictId(districtId)
+    return withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
   }
 
   private static let coordsPrefix = "@salah_district_coords_v1_"
@@ -46,7 +47,7 @@ enum PrayerTimesService {
 
   /// İlçenin koordinatı (Diyanet vakitlerinden bulunmuş); yoksa nil.
   static func coordinates(_ districtId: String) -> PrayerCalc.Coordinates? {
-    LocalStore.decode(PrayerCalc.Coordinates.self, coordsPrefix + districtId)
+    LocalStore.decode(PrayerCalc.Coordinates.self, coordsPrefix + Locations.prayerDistrictId(districtId))
   }
 
   /// Önbellekte yeterli Diyanet günü varsa koordinat bir kez bulunup saklanır.
@@ -111,10 +112,11 @@ enum PrayerTimesService {
   /// Bu Ramazan'ın imsakiyesi: yıllık vakitlerden süzülür, ilçe ve yıl başına saklanır. Yıllık veri takvim yılını
   /// kapsadığından Ocak'tan önce gelecek Ramazan için boş dönebilir.
   static func imsakiye(districtId: String, window: RamadanWindow) async throws -> [PrayerDay] {
-    let key = "@salah_imsakiye_v1_\(districtId)_\(window.hijriYear)"
+    let sourceId = Locations.prayerDistrictId(districtId)
+    let key = "@salah_imsakiye_v1_\(sourceId)_\(window.hijriYear)"
     let keep = window.hijriYear != RamadanPlan.previewHijriYear
     if keep, let saved = LocalStore.decode([PrayerDay].self, key), saved.count >= 29 { return saved }
-    guard !DebugLaunch.isIsolated, let year = await fetch(districtId: districtId, range: "yearly") else { throw URLError(.cannotLoadFromNetwork) }
+    guard !DebugLaunch.isIsolated, let year = await fetch(districtId: sourceId, range: "yearly") else { throw URLError(.cannotLoadFromNetwork) }
     let days = RamadanPlan.imsakiye(year, window: window, calendar: .current)
     if keep, days.count >= 29 { LocalStore.encode(days, for: key) }
     return days
@@ -148,7 +150,7 @@ enum PrayerTimesService {
   // MARK: - Cache
 
   private static func readCache(_ districtId: String) -> Cache? {
-    LocalStore.decode(Cache.self, cachePrefix + districtId)
+    LocalStore.decode(Cache.self, cachePrefix + Locations.prayerDistrictId(districtId))
   }
 
   /// Yeni günleri eskilerle birleştirir (tarihe göre tekil, sıralı), dünden öncesini atar.

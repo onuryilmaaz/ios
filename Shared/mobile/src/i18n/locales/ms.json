@@ -815,6 +815,7 @@
     "chooseCountry": "Pilih Negara",
     "chooseRegion": "Pilih Kawasan",
     "searchCountry": "Cari negara",
+    "searchDistrict": "Cari wilayah atau bandar",
     "noResults": "Tiada hasil",
     "changeCountry": "Tukar negara"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "Kepimpinan persatuan",
+    "titles": {"honorary_president": "Presiden kehormat", "president": "Presiden", "founder": "Pengasas", "board_member": "Ahli lembaga", "manager": "Pengurus"},
     "inviteLink": "Pautan jemputan",
     "inviteLinkInvalid": "Tampal pautan jemputan Salah yang sah.",
+    "webPanelUnsaved": "Menutup panel akan membuang perubahan yang belum disimpan.",
     "webPanelError": "Panel tidak dapat dimuatkan.",
     "webPanelPrint": "Cetak",
     "webPanel": "Panel web persatuan",

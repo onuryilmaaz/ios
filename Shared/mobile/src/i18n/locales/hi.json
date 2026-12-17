@@ -815,6 +815,7 @@
     "chooseCountry": "देश चुनें",
     "chooseRegion": "क्षेत्र चुनें",
     "searchCountry": "देश खोजें",
+    "searchDistrict": "क्षेत्र या शहर खोजें",
     "noResults": "कोई परिणाम नहीं",
     "changeCountry": "देश बदलें"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "संस्था का नेतृत्व",
+    "titles": {"honorary_president": "मानद अध्यक्ष", "president": "अध्यक्ष", "founder": "संस्थापक", "board_member": "बोर्ड सदस्य", "manager": "प्रबंधक"},
     "inviteLink": "आमंत्रण लिंक",
     "inviteLinkInvalid": "Salah का मान्य आमंत्रण लिंक पेस्ट करें।",
+    "webPanelUnsaved": "पैनल बंद करने पर सहेजे न गए बदलाव मिट जाएंगे।",
     "webPanelError": "पैनल लोड नहीं हो सका।",
     "webPanelPrint": "प्रिंट करें",
     "webPanel": "संस्था का वेब पैनल",

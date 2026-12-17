@@ -815,6 +815,7 @@
     "chooseCountry": "เลือกประเทศ",
     "chooseRegion": "เลือกภูมิภาค",
     "searchCountry": "ค้นหาประเทศ",
+    "searchDistrict": "ค้นหาภูมิภาคหรือเมือง",
     "noResults": "ไม่พบผลลัพธ์",
     "changeCountry": "เปลี่ยนประเทศ"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "คณะผู้บริหารสมาคม",
+    "titles": {"honorary_president": "ประธานกิตติมศักดิ์", "president": "ประธาน", "founder": "ผู้ก่อตั้ง", "board_member": "กรรมการ", "manager": "ผู้จัดการ"},
     "inviteLink": "ลิงก์คำเชิญ",
     "inviteLinkInvalid": "วางลิงก์คำเชิญ Salah ที่ถูกต้อง",
+    "webPanelUnsaved": "หากปิดแผง การเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะสูญหาย",
     "webPanelError": "โหลดแผงจัดการไม่ได้",
     "webPanelPrint": "พิมพ์",
     "webPanel": "แผงจัดการสมาคมบนเว็บ",

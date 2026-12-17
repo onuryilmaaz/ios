@@ -815,6 +815,7 @@
     "chooseCountry": "Elegir país",
     "chooseRegion": "Elegir región",
     "searchCountry": "Buscar país",
+    "searchDistrict": "Buscar región o ciudad",
     "noResults": "Sin resultados",
     "changeCountry": "Cambiar país"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "Dirección de la asociación",
+    "titles": {"honorary_president": "Presidente honorario", "president": "Presidente", "founder": "Fundador", "board_member": "Miembro de la junta", "manager": "Responsable"},
     "inviteLink": "Enlace de invitación",
     "inviteLinkInvalid": "Pega un enlace de invitación de Salah válido.",
+    "webPanelUnsaved": "Si cierras el panel, se perderán los cambios sin guardar.",
     "webPanelError": "No se pudo cargar el panel.",
     "webPanelPrint": "Imprimir",
     "webPanel": "Panel web de la asociación",

@@ -815,6 +815,7 @@
     "chooseCountry": "ملک منتخب کریں",
     "chooseRegion": "علاقہ منتخب کریں",
     "searchCountry": "ملک تلاش کریں",
+    "searchDistrict": "علاقہ یا شہر تلاش کریں",
     "noResults": "کوئی نتیجہ نہیں",
     "changeCountry": "ملک بدلیں"
   },
@@ -2971,8 +2972,11 @@
     }
   },
   "orgs": {
+    "leadership": "انجمن کی قیادت",
+    "titles": {"honorary_president": "اعزازی صدر", "president": "صدر", "founder": "بانی", "board_member": "رکنِ مجلسِ انتظامیہ", "manager": "منتظم"},
     "inviteLink": "دعوتی لنک",
     "inviteLinkInvalid": "Salah کا درست دعوتی لنک پیسٹ کریں۔",
+    "webPanelUnsaved": "پینل بند کرنے سے غیر محفوظ شدہ تبدیلیاں ضائع ہو جائیں گی۔",
     "webPanelError": "پینل لوڈ نہیں ہو سکا۔",
     "webPanelPrint": "پرنٹ کریں",
     "webPanel": "انجمن کا ویب پینل",

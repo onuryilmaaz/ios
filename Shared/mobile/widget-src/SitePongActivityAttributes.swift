@@ -15,6 +15,7 @@ nonisolated public struct SitePongActivityAttributes: ActivityAttributes {
     public var followName: String?
     public var followNext: String?
     public var followEndMs: Double?
+    public var compactCountdown: Bool?
     public var followMode: String?
     public var followStartMs: Double?
 

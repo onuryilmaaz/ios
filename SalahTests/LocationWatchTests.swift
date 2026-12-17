@@ -5,6 +5,42 @@ import Testing
 /// Android LocationWatchTest ile aynı kararlar (RN services/locationWatch.service.ts).
 @MainActor
 struct LocationWatchTests {
+  @Test func kocaeliAdministrativeDistrictsUseThePublishedCenterTimetable() {
+    let names = Set(Locations.districts(ofState: "551").map(\.name))
+    #expect(names.isSuperset(of: ["BAŞİSKELE", "DERİNCE", "GÖLCÜK", "İZMİT", "GEBZE"]))
+    #expect(Locations.district("kocaeli-golcuk")?.name == "GÖLCÜK")
+    for slug in ["basiskele", "derince", "golcuk", "izmit"] {
+      #expect(Locations.prayerDistrictId("kocaeli-" + slug) == "9654")
+    }
+    #expect(Locations.prayerDistrictId("9651") == "9651")
+  }
+
+  @Test func administrativeDistrictSearchKeepsThePublishedTimetable() {
+    for (state, search, id, timetable) in [
+      ("539", "Kadikoy", "100059", "9541"),
+      ("506", "Cankaya", "100014", "9206"),
+      ("540", "Bornova", "100068", "9560"),
+      ("551", "Golcuk", "kocaeli-golcuk", "9654"),
+      ("572", "Marmaraereğlisi", "9875", "9875"),
+    ] {
+      let district = Locations.turkishDistrict(ofState: state, matching: [search])
+      #expect(district?._id == id)
+      #expect(Locations.prayerDistrictId(id) == timetable)
+      #expect(district.map { Locations.districtMatches($0, foldedQuery: Locations.foldKey(search)) } == true)
+    }
+    #expect(Locations.turkishDistrict(ofState: "551", matching: ["Unknown"])?._id == "9654")
+    #expect(Locations.turkishDistrict(ofState: "503", matching: ["Doğubeyazıt"])?._id == "9187")
+  }
+
+  @Test func internationalCityNamesShareOneTimetable() {
+    for name in ["Munich", "München", "Münih"] {
+      #expect(Locations.foreignMatch(iso: "DE", names: [name])?.district._id == "11022")
+      let district = Locations.district("11022")
+      #expect(district.map { Locations.districtMatches($0, foldedQuery: Locations.foldKey(name)) } == true)
+    }
+    #expect(Locations.foreignMatch(iso: "CY", names: ["Λευκωσία"])?.district._id == "15158")
+  }
+
   @Test func manualChangeDetection() {
     #expect(LocationWatch.isManualChange(previousDistrictId: "1", districtId: "2", source: "manual"))
     #expect(LocationWatch.isManualChange(previousDistrictId: nil, districtId: "2", source: "manual"))
