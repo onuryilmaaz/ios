@@ -61,12 +61,11 @@ struct MemberAreaBlock: View {
   }
 }
 
-/// Hızlı erişim: Duyurular, Üye kartım, Dua ve öneri, Bildirimler (+ yakındaki dernekler).
+/// Hızlı erişim: Duyurular, Üye kartım, Dua ve öneri, Bildirimler.
 struct MemberQuickLinks: View {
   @Environment(\.tokens) private var tokens
   let orgId: String
   let area: MemberArea.Area
-  var includeNearby = false
 
   var body: some View {
     ScrollView(.horizontal, showsIndicators: false) {
@@ -75,7 +74,6 @@ struct MemberQuickLinks: View {
         link("qr-code-outline", "member.card.title", .memberCard(orgId))
         link("chatbubble-ellipses-outline", "member.feedback.title", .memberFeedback(orgId))
         link("notifications-outline", "member.prefs.title", .memberPrefs(orgId))
-        if includeNearby && !area.nearby.isEmpty { link("location-outline", "member.nearby.title", .memberNearby(orgId)) }
       }
     }
   }

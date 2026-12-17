@@ -53,7 +53,7 @@ struct MemberAreaListView: View {
   var body: some View {
     MemberScreen(title: t("member.title"), onRefresh: { await store.load() }) {
       MemberStateView(store: store) { area in
-        MemberQuickLinks(orgId: orgId, area: area, includeNearby: true)
+        MemberQuickLinks(orgId: orgId, area: area)
         chips
         let items = MemberAreaLogic.filtered(area.items, filter)
         let showNotices = MemberAreaLogic.showsClassicNotices(filter) && !area.notices.isEmpty
@@ -133,6 +133,25 @@ struct MemberItemDetailView: View {
         } else {
           Text(t("member.empty")).font(.subheadline).foregroundStyle(tokens.textSecondary)
         }
+      }
+    }
+    .task { await store.load() }
+  }
+}
+
+/// Klasik etkinlik/duyuru ekranında bulunamayan kimlik için üye alanı öğesini aynı ekranda gösterir; yoksa `fallback`.
+struct MemberItemInlineView<Fallback: View>: View {
+  let orgId: String
+  let itemId: String
+  @ViewBuilder var fallback: Fallback
+  private var store: MemberAreaStore { .shared(orgId) }
+
+  var body: some View {
+    MemberStateView(store: store) { area in
+      if let item = area.item(itemId) {
+        MemberItemCard(store: store, item: item)
+      } else {
+        fallback
       }
     }
     .task { await store.load() }
@@ -376,26 +395,3 @@ struct MemberFeedbackView: View {
   }
 }
 
-/// Yakınımdaki dernekler: "ad · ilçe" (dokunulmaz).
-struct MemberNearbyView: View {
-  @Environment(\.tokens) private var tokens
-  let orgId: String
-  private var store: MemberAreaStore { .shared(orgId) }
-
-  var body: some View {
-    MemberScreen(title: t("member.nearby.title"), onRefresh: { await store.load() }) {
-      MemberStateView(store: store) { area in
-        if area.nearby.isEmpty {
-          Text(t("member.empty")).font(.subheadline).foregroundStyle(tokens.textSecondary)
-        }
-        ForEach(area.nearby) { nearby in
-          Card {
-            Text([nearby.name, nearby.district].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
-              .font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-          }
-        }
-      }
-    }
-    .task { await store.load() }
-  }
-}

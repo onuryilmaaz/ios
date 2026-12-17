@@ -65,7 +65,6 @@ enum HomeRoute: Hashable {
   case memberCard(String)
   case memberPrefs(String)
   case memberFeedback(String)
-  case memberNearby(String)
   #if PRAYER_LOCK
   case prayerLock
   #endif
@@ -88,7 +87,7 @@ enum HomeRoute: Hashable {
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
     case .organizations, .organization, .orgActivity, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners,
-      .memberArea, .memberItem, .memberNotices, .memberCard, .memberPrefs, .memberFeedback, .memberNearby: "organizations"
+      .memberArea, .memberItem, .memberNotices, .memberCard, .memberPrefs, .memberFeedback: "organizations"
     case .panelWeb(let organizationId, _, _): organizationId == nil ? nil : "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
@@ -189,7 +188,6 @@ enum HomeRoute: Hashable {
     case .memberCard(let org): MemberCardView(orgId: org)
     case .memberPrefs(let org): MemberPrefsView(orgId: org)
     case .memberFeedback(let org): MemberFeedbackView(orgId: org)
-    case .memberNearby(let org): MemberNearbyView(orgId: org)
     #if PRAYER_LOCK
     case .prayerLock: PrayerLockView()
     #endif

@@ -178,23 +178,6 @@ enum MemberArea {
     }
   }
 
-  struct Nearby: Decodable, Hashable, Identifiable {
-    var name: String
-    var slug: String
-    var city: String?
-    var district: String?
-    var id: String { slug }
-
-    enum CodingKeys: String, CodingKey { case name, slug, city, district }
-    init(from decoder: Decoder) throws {
-      let c = try decoder.container(keyedBy: CodingKeys.self)
-      name = try c.decode(String.self, forKey: .name)
-      slug = (try? c.decodeIfPresent(String.self, forKey: .slug)) ?? name
-      city = (try? c.decodeIfPresent(String.self, forKey: .city)) ?? nil
-      district = (try? c.decodeIfPresent(String.self, forKey: .district)) ?? nil
-    }
-  }
-
   struct Profile: Decodable, Hashable {
     var name: String = ""
     var organization: String = ""
@@ -233,9 +216,8 @@ enum MemberArea {
     var items: [Item] = []
     var notices: [Notice] = []
     var messages: [Message] = []
-    var nearby: [Nearby] = []
 
-    enum CodingKeys: String, CodingKey { case version, profile, sections, categories, featured, items, notices, messages, nearby }
+    enum CodingKeys: String, CodingKey { case version, profile, sections, categories, featured, items, notices, messages }
     struct Sections: Decodable {
       var events: Bool?
       var announcements: Bool?
@@ -255,7 +237,6 @@ enum MemberArea {
       items = ((opt(.items) as [Failable<Item>]?) ?? []).compactMap(\.value)
       notices = ((opt(.notices) as [Failable<Notice>]?) ?? []).compactMap(\.value)
       messages = ((opt(.messages) as [Failable<Message>]?) ?? []).compactMap(\.value)
-      nearby = ((opt(.nearby) as [Failable<Nearby>]?) ?? []).compactMap(\.value)
     }
 
     func item(_ id: String) -> Item? { items.first { $0.id == id } }

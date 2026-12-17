@@ -13,15 +13,17 @@ nonisolated struct OrgContact: Codable, Hashable {
   var youtube: String?
   var tiktok: String?
   var telegram: String?
+  /// Harita konumu: "enlem,boylam".
+  var location: String?
 
   enum CodingKeys: String, CodingKey {
-    case address, phone, whatsapp, email, website, instagram, x, facebook, youtube, tiktok, telegram
+    case address, phone, whatsapp, email, website, instagram, x, facebook, youtube, tiktok, telegram, location
   }
 
   init(
     address: String? = nil, phone: String? = nil, whatsapp: String? = nil, email: String? = nil, website: String? = nil,
     instagram: String? = nil, x: String? = nil, facebook: String? = nil, youtube: String? = nil, tiktok: String? = nil,
-    telegram: String? = nil
+    telegram: String? = nil, location: String? = nil
   ) {
     self.address = address
     self.phone = phone
@@ -34,6 +36,7 @@ nonisolated struct OrgContact: Codable, Hashable {
     self.youtube = youtube
     self.tiktok = tiktok
     self.telegram = telegram
+    self.location = location
   }
 
   init(from decoder: Decoder) throws {
@@ -50,6 +53,7 @@ nonisolated struct OrgContact: Codable, Hashable {
     youtube = text(.youtube)
     tiktok = text(.tiktok)
     telegram = text(.telegram)
+    location = text(.location)
   }
 }
 
@@ -119,7 +123,15 @@ enum OrgContactLogic {
       items.append(.init(kind: kind, text: text(value), url: link))
     }
     let social: (String) -> String = { "@" + $0 }
-    add(.address, contact.address) { "https://www.google.com/maps/search/?api=1&query=" + encode($0) }
+    if let coordinate = coordinate(contact.location) {
+      // Konum varsa yol tarifi iğneye açılır; adres yoksa da öğe eklenir.
+      let address = contact.address?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+      if let link = URL(string: "https://www.google.com/maps/search/?api=1&query=" + coordinate) {
+        items.append(.init(kind: .address, text: address.isEmpty ? t("orgs.contactDirections") : address, url: link))
+      }
+    } else {
+      add(.address, contact.address) { "https://www.google.com/maps/search/?api=1&query=" + encode($0) }
+    }
     add(.phone, contact.phone) { "tel:" + $0 }
     add(.whatsapp, contact.whatsapp) { value in
       let digits = value.filter(\.isASCII).filter(\.isNumber)
@@ -134,6 +146,16 @@ enum OrgContactLogic {
     add(.tiktok, contact.tiktok, text: social) { "https://tiktok.com/@" + $0 }
     add(.telegram, contact.telegram, text: social) { "https://t.me/" + $0 }
     return items
+  }
+
+  /// "enlem,boylam" geçerliyse (aralık içinde) "enlem,boylam" döner, değilse nil.
+  static func coordinate(_ raw: String?) -> String? {
+    guard let raw else { return nil }
+    let parts = raw.split(separator: ",", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+    guard parts.count == 2, let lat = Double(parts[0]), let lng = Double(parts[1]),
+      abs(lat) <= 90, abs(lng) <= 180
+    else { return nil }
+    return "\(parts[0]),\(parts[1])"
   }
 
   private static func encode(_ text: String) -> String {

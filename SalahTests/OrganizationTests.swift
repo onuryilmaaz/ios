@@ -546,6 +546,20 @@ struct OrganizationTests {
     #expect(items[10].url.absoluteString == "https://t.me/yildiz")
   }
 
+  @Test func contactLocationDirections() throws {
+    let both = OrgContactLogic.contactItems(OrgContact(address: "Gebze", location: "40.765432,29.940123"))
+    #expect(both.count == 1 && both[0].kind == .address && both[0].text == "Gebze")
+    #expect(both[0].url.absoluteString == "https://www.google.com/maps/search/?api=1&query=40.765432,29.940123")
+    let only = OrgContactLogic.contactItems(OrgContact(location: " 40.7 , -29.9 "))
+    #expect(only.count == 1 && only[0].kind == .address && only[0].text == t("orgs.contactDirections"))
+    #expect(only[0].url.absoluteString == "https://www.google.com/maps/search/?api=1&query=40.7,-29.9")
+    let bad = OrgContactLogic.contactItems(OrgContact(address: "Gebze", location: "95,10"))
+    #expect(bad.count == 1 && bad[0].url.absoluteString.hasSuffix("query=Gebze"))
+    #expect(OrgContactLogic.contactItems(OrgContact(location: "abc")).isEmpty)
+    let decoded = try JSONDecoder().decode(OrgContact.self, from: Data(#"{"location":"40.1,29.2","unknown":"z"}"#.utf8))
+    #expect(decoded.location == "40.1,29.2")
+  }
+
   @Test func contactEmptyAndDecode() throws {
     #expect(OrgContactLogic.contactItems(nil).isEmpty)
     #expect(OrgContactLogic.contactItems(OrgContact(phone: "  ", email: "")).isEmpty)

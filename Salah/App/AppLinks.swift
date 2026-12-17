@@ -39,7 +39,15 @@ final class AppLinks {
     switch parts.first?.lowercased() {
     case "home", "prayer": return .home(nil)
     case "organizations":
-      if parts.count == 1 { return .home(.organizations) }
+      if parts.count == 1 {
+        // Dernek panosu bildirimi: `salah://organizations?org=<uuid>&item=<uuid>` → üye alanı öğe ayrıntısı.
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        func uuid(_ name: String) -> String? {
+          query.first { $0.name == name }?.value.flatMap { UUID(uuidString: $0) }?.uuidString.lowercased()
+        }
+        if let org = uuid("org"), let item = uuid("item") { return .home(.memberItem(org, item)) }
+        return .home(.organizations)
+      }
       guard let (org, activity) = OrgLogic.ActivityTarget.parse(Array(parts.dropFirst())) else { return nil }
       return .home(.orgActivity(org, activity))
     case "qibla": return .home(.qibla)

@@ -17,6 +17,14 @@ struct AppLinksTests {
     #expect(target("com.onur6541.salah://tracker/sadaka") == .tracker(.sadaka, insights: false))
   }
 
+  @Test func organizationBoardNotificationLink() {
+    let org = "3F2504E0-4F89-41D3-9A0C-0305E82C3301", item = "6BA7B810-9DAD-11D1-80B4-00C04FD430C8"
+    #expect(target("salah://organizations?org=\(org)&item=\(item)") == .home(.memberItem(org.lowercased(), item.lowercased())))
+    #expect(target("salah://organizations?org=x&item=\(item)") == .home(.organizations))
+    #expect(target("salah://organizations?org=\(org)") == .home(.organizations))
+    #expect(target("salah://organizations") == .home(.organizations))
+  }
+
   @Test func newFeatureLinks() {
     #expect(target("salah://kaza") == .home(.kaza))
     #expect(target("salah://zikir") == .home(.dhikr))

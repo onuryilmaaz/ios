@@ -322,11 +322,11 @@ struct OrganizationView: View {
     case .announcement:
       if let announcement = page.announcements.first(where: { $0.id == activity.key }) {
         announcements([announcement])
-      } else { activityUnavailable }
+      } else { memberOrUnavailable(page, activity) }
     case .event:
       if let event = page.events.first(where: { $0.id == activity.key }) {
         Card { eventDetails(event) }
-      } else { activityUnavailable }
+      } else { memberOrUnavailable(page, activity) }
     case .hatim:
       if AppControlStore.shared.isOn("hatim_groups"), let hatim = page.hatims.first(where: { $0.id == activity.key }) {
         Card {
@@ -344,6 +344,16 @@ struct OrganizationView: View {
       if let chain = page.chains?.first(where: { $0.id == activity.key }) {
         Card { OrgChainRow(orgId: id, chain: chain, onRefresh: { await load() }, onSaved: saveChain) }
       } else { activityUnavailable }
+    }
+  }
+
+  /// Eski sunucunun `event/<id>` ve `announcement/<id>` bağlantıları: native üye alanında o kimlikli öğe varsa onu göster.
+  @ViewBuilder
+  private func memberOrUnavailable(_ page: OrgModels.Page, _ activity: OrgLogic.ActivityTarget) -> some View {
+    if MemberAreaLogic.nativeEnabled(page.communityNative) {
+      MemberItemInlineView(orgId: id, itemId: activity.key) { activityUnavailable }
+    } else {
+      activityUnavailable
     }
   }
 
