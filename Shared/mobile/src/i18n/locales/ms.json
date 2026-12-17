@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Ruang ahli",
+    "archive": "Arkib pengumuman",
     "leadership": "Kepimpinan persatuan",
     "about": "Tentang kami",
     "titles": {"honorary_president": "Presiden kehormat", "president": "Presiden", "founder": "Pengasas", "board_member": "Ahli lembaga", "manager": "Pengurus"},

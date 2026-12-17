@@ -497,10 +497,16 @@ struct OrganizationTests {
                                ["id": "about", "type": "about", "body": "Örnek metin", "enabled": true]]
     let published = try JSONDecoder().decode(OrgModels.Page.self, from: JSONSerialization.data(withJSONObject: payload))
     #expect(published.displayedSections.map(\.id) == ["new", "about"])
-    #expect(published.displayedLeaders.first?.titleLabel == "Danışman")
+    #expect(published.hasAbout && published.aboutText == "Örnek metin")
+    #expect(published.feedSections.map(\.id) == ["new"])
+    #expect(published.displayedLeaders.isEmpty)
+    var directory = published
+    directory.pageSections = [.init(id: "leadership", type: "leadership")]
+    #expect(directory.hasAbout && directory.feedSections.isEmpty)
+    #expect(directory.displayedLeaders.first?.titleLabel == "Danışman")
     payload["pageSections"] = [] as [String]
     let hidden = try JSONDecoder().decode(OrgModels.Page.self, from: JSONSerialization.data(withJSONObject: payload))
-    #expect(hidden.displayedSections.isEmpty)
+    #expect(hidden.displayedSections.isEmpty && !hidden.hasAbout)
   }
 
   @Test func qrImageIsGenerated() {

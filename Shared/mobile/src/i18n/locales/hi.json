@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "सदस्य क्षेत्र",
+    "archive": "घोषणा संग्रह",
     "leadership": "संस्था का नेतृत्व",
     "about": "हमारे बारे में",
     "titles": {"honorary_president": "मानद अध्यक्ष", "president": "अध्यक्ष", "founder": "संस्थापक", "board_member": "बोर्ड सदस्य", "manager": "प्रबंधक"},

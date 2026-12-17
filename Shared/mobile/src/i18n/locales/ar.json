@@ -2841,6 +2841,8 @@
     }
   },
   "orgs": {
+    "memberArea": "مساحة الأعضاء",
+    "archive": "أرشيف الإعلانات",
     "leadership": "إدارة الجمعية",
     "about": "نبذة عنا",
     "titles": {"honorary_president": "الرئيس الفخري", "president": "الرئيس", "founder": "المؤسس", "board_member": "عضو مجلس الإدارة", "manager": "المدير"},

@@ -101,11 +101,20 @@ enum OrgModels {
     var pendingCount: Int?
     var leadership: [Leader]? = nil
     var leadershipDirectory: [DirectoryLeader]? = nil
+    var communityEnabled: Bool? = nil
     var pageSections: [PageSection]? = nil
 
     var displayedSections: [PageSection] { pageSections ?? PageSection.defaults }
+    var feedSections: [PageSection] {
+      displayedSections.filter { $0.type != "about" && $0.type != "leadership" }
+    }
+    var aboutText: String? {
+      displayedSections.first { $0.type == "about" }?.body?.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    var hasAbout: Bool { aboutText?.isEmpty == false || !displayedLeaders.isEmpty }
     var displayedLeaders: [DirectoryLeader] {
-      leadershipDirectory ?? (leadership ?? []).map { DirectoryLeader(id: $0.id, name: $0.name, title: $0.title) }
+      guard displayedSections.contains(where: { $0.type == "leadership" }) else { return [] }
+      return leadershipDirectory ?? (leadership ?? []).map { DirectoryLeader(id: $0.id, name: $0.name, title: $0.title) }
     }
   }
   struct PublicInfo: Decodable {

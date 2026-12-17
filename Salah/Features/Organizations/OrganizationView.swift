@@ -9,6 +9,7 @@ struct OrganizationView: View {
   var embedded = false
   var activity: OrgLogic.ActivityTarget? = nil
   @State private var page: OrgModels.Page?
+  @State private var showingAbout = false
   @State private var failed = false
   @State private var attempt = 0
   @State private var appeared = false
@@ -17,7 +18,7 @@ struct OrganizationView: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      StandardHeader(title: page?.membership.org.name ?? t("orgs.title"))
+      StandardHeader(title: activity == nil ? t("orgs.title") : (page?.membership.org.name ?? t("orgs.title")))
       if let page, let activity {
         ScrollView {
           focused(page, activity: activity)
@@ -29,7 +30,12 @@ struct OrganizationView: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
-            ForEach(page.displayedSections) { item in
+            if page.communityEnabled == true {
+              AppButton(title: t("orgs.memberArea")) {
+                HomeNavigation.shared.path.append(.panelWeb(id, community: true))
+              }
+            }
+            ForEach(page.feedSections) { item in
               pageSection(item, page: page)
             }
             appearanceLink.tourAnchor("org.appearance")
@@ -75,14 +81,6 @@ struct OrganizationView: View {
   @ViewBuilder
   private func pageSection(_ item: OrgModels.PageSection, page: OrgModels.Page) -> some View {
     switch item.type {
-    case "about":
-      if let body = item.body, !body.isEmpty {
-        Card {
-          section("information-circle-outline", "orgs.about")
-          Text(body).font(.subheadline).foregroundStyle(tokens.textPrimary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-      }
     case "text":
       if let heading = item.heading {
         Card {
@@ -102,26 +100,15 @@ struct OrganizationView: View {
       }
     case "week":
       thisWeek(page)
-    case "leadership":
-      let leaders = page.displayedLeaders
-      if !leaders.isEmpty {
-        Card {
-          VStack(alignment: .leading, spacing: 10) {
-            section("people-outline", "orgs.leadership")
-            ForEach(leaders) { leader in
-              VStack(alignment: .leading, spacing: 2) {
-                Text(leader.titleLabel ?? t("orgs.titles.\(leader.title)")).font(.footnote).foregroundStyle(tokens.accent)
-                Text(leader.name ?? t("orgs.role.member")).font(.subheadline).foregroundStyle(tokens.textPrimary)
-              }
-              .frame(maxWidth: .infinity, alignment: .leading)
-            }
-          }
-        }
-      }
     case "contact":
       OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
     case "announcements":
-      announcements(page.announcements).tourAnchor("org.announcements")
+      announcements(page.communityEnabled == true ? Array(page.announcements.prefix(3)) : page.announcements).tourAnchor("org.announcements")
+      if page.communityEnabled == true && page.announcements.count > 3 {
+        AppButton(title: t("orgs.archive"), variant: .outline) {
+          HomeNavigation.shared.path.append(.panelWeb(id, community: true, archive: true))
+        }
+      }
     case "events":
       events(page.events)
     case "hatims":
@@ -195,11 +182,60 @@ struct OrganizationView: View {
       }
       .frame(maxWidth: .infinity, alignment: .center)
       .padding(.horizontal, 17.5).padding(.top, 14).padding(.bottom, 14)
+      if page.hasAbout {
+        Divider().overlay(tokens.line)
+        Button { showingAbout = true } label: {
+          HStack(spacing: 10) {
+            Ionicon("information-circle-outline", size: 19, color: tokens.accent)
+            Text(t("orgs.about")).font(.subheadline.weight(.semibold)).foregroundStyle(tokens.accentText)
+            Spacer()
+            Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
+          }
+          .padding(.horizontal, 18).frame(minHeight: 48).contentShape(.rect)
+        }
+        .buttonStyle(PressableStyle())
+        .sheet(isPresented: $showingAbout) { aboutSheet(page) }
+      }
     }
     .frame(maxWidth: .infinity)
     .background(tokens.surface)
     .clipShape(.rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+  }
+
+  private func aboutSheet(_ page: OrgModels.Page) -> some View {
+    NavigationStack {
+      ScrollView {
+        VStack(alignment: .leading, spacing: 18) {
+          Text(page.membership.org.name).font(.title2.bold()).foregroundStyle(tokens.textPrimary)
+          if let description = page.aboutText, !description.isEmpty {
+            Text(description).font(.body).lineSpacing(4).foregroundStyle(tokens.textPrimary).textSelection(.enabled)
+          }
+          let leaders = page.displayedLeaders
+          if !leaders.isEmpty {
+            Divider().overlay(tokens.line)
+            section("people-outline", "orgs.leadership").accessibilityAddTraits(.isHeader)
+            ForEach(leaders) { leader in
+              VStack(alignment: .leading, spacing: 4) {
+                Text(leader.name ?? t("orgs.role.member")).font(.body.weight(.semibold)).foregroundStyle(tokens.textPrimary)
+                Text(leader.titleLabel ?? t("orgs.titles.\(leader.title)")).font(.subheadline).foregroundStyle(tokens.accentText)
+              }
+              .accessibilityElement(children: .combine)
+            }
+          }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(20)
+      }
+      .background(tokens.surface)
+      .navigationTitle(t("orgs.about"))
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .confirmationAction) {
+          Button(t("common.close")) { showingAbout = false }
+        }
+      }
+    }
+    .presentationDragIndicator(.visible)
   }
 
   /// Görünüm ayarları ayrı ekranda: tek satırlık kart-düğme.

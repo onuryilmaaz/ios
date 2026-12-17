@@ -2841,6 +2841,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Member area",
+    "archive": "Announcement archive",
     "leadership": "Association leadership",
     "about": "About us",
     "titles": {"honorary_president": "Honorary president", "president": "President", "founder": "Founder", "board_member": "Board member", "manager": "Manager"},

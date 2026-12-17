@@ -3,15 +3,17 @@ import WebKit
 
 struct PanelWebScreen: View {
   let organizationId: String?
+  var community = false
+  var archive = false
 
   var body: some View {
     let user = AuthStore.shared.user
-    let owner = OrganizationStore.shared.memberships.contains {
-      $0.role == "owner" && $0.isActive && $0.id == organizationId
+    let allowedMember = OrganizationStore.shared.memberships.contains {
+      (community || $0.role == "owner") && $0.isActive && $0.id == organizationId
     }
     let admin = user?.roles?.contains("admin") == true
-    if let user, AuthStore.shared.isAuthenticated, (organizationId == nil ? admin : owner) {
-      PanelWebContent(account: user.id, organizationId: organizationId)
+    if let user, AuthStore.shared.isAuthenticated, (organizationId == nil ? admin : allowedMember) {
+      PanelWebContent(account: user.id, organizationId: organizationId, community: community, archive: archive)
         .id(user.id)
     } else {
       AdminScreen(title: t("orgs.adminWebPanel")) {
@@ -29,13 +31,15 @@ private struct PanelWebContent: View {
   @State private var browser = PanelBrowser()
   let account: String
   let organizationId: String?
+  var community = false
+  var archive = false
   @State private var entry: URL?
   @State private var handoffFailed = false
   @State private var confirmClose = false
   @State private var attempt = 0
 
   var body: some View {
-    let title = t(organizationId != nil ? "orgs.webPanel" : "orgs.adminWebPanel")
+    let title = community ? t("orgs.memberArea") : t(organizationId != nil ? "orgs.webPanel" : "orgs.adminWebPanel")
     VStack(spacing: 0) {
       StandardHeader(title: title, onBack: {
         if !browser.goBack() {
@@ -100,6 +104,16 @@ private struct PanelWebContent: View {
     if let organizationId {
       url.queryItems?.append(URLQueryItem(name: "org", value: organizationId))
       body["organizationId"] = .string(organizationId)
+    }
+    if community, let organizationId {
+      struct Response: Decodable { let data: Ticket }
+      let data = try await APIClient.shared.send("POST", "/organizations/\(organizationId)/community/ticket", body: .object([:]))
+      let ticket = try JSONDecoder().decode(Response.self, from: data).data.ticket
+      url.queryItems = [URLQueryItem(name: "community", value: organizationId)]
+      if archive { url.queryItems?.append(URLQueryItem(name: "tab", value: "archive")) }
+      url.fragment = "community_ticket=\(ticket)"
+      guard let result = url.url else { throw URLError(.badURL) }
+      return result
     }
     do {
       let data = try await APIClient.shared.send("POST", "/auth/panel-handoff", body: .object(body))
@@ -194,6 +208,10 @@ private final class PanelBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
   ) {
     let url = action.request.url
     let blankPopup = url?.absoluteString == "about:blank" && (view === popup || action.targetFrame == nil)
+    if action.navigationType == .linkActivated, action.sourceFrame.isMainFrame,
+       let url, url.scheme == "https", !allowed(url), allowed(view.url) {
+      UIApplication.shared.open(url)
+    }
     decisionHandler(allowed(url) || blankPopup ? .allow : .cancel)
   }
 

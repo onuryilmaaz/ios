@@ -26,7 +26,7 @@ enum HomeRoute: Hashable {
   case account
   case ozelGun
   case admin
-  case panelWeb(String?)
+  case panelWeb(String?, community: Bool = false, archive: Bool = false)
   case adminUsers
   case adminUsersFiltered(org: String, title: String)
   case adminUser(String)
@@ -81,7 +81,7 @@ enum HomeRoute: Hashable {
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
     case .organizations, .organization, .orgActivity, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
-    case .panelWeb(let organizationId): organizationId == nil ? nil : "organizations"
+    case .panelWeb(let organizationId, _, _): organizationId == nil ? nil : "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
     case .topics, .topic, .topicsSaved: "topics"
@@ -149,7 +149,7 @@ enum HomeRoute: Hashable {
     case .ozelGun: OzelGunView()
     case .history: PrayerHistoryView()
     case .admin: AdminDashboardView()
-    case .panelWeb(let organizationId): PanelWebScreen(organizationId: organizationId)
+    case .panelWeb(let organizationId, let community, let archive): PanelWebScreen(organizationId: organizationId, community: community, archive: archive)
     case .adminUsers: AdminUsersView()
     case .adminUsersFiltered(let org, let title): AdminUsersView(org: org, title: title)
     case .adminUser(let id): AdminUserDetailView(userId: id)

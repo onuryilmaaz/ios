@@ -2841,6 +2841,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Üye alanı",
+    "archive": "Duyuru arşivi",
     "leadership": "Dernek yönetimi",
     "about": "Hakkımızda",
     "titles": {"honorary_president": "Şeref başkanı", "president": "Başkan", "founder": "Kurucu", "board_member": "Yönetim kurulu üyesi", "manager": "Yönetici"},

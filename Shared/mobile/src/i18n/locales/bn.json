@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "সদস্য বিভাগ",
+    "archive": "ঘোষণার আর্কাইভ",
     "leadership": "সংগঠনের নেতৃত্ব",
     "about": "আমাদের সম্পর্কে",
     "titles": {"honorary_president": "সম্মানসূচক সভাপতি", "president": "সভাপতি", "founder": "প্রতিষ্ঠাতা", "board_member": "পর্ষদের সদস্য", "manager": "পরিচালক"},

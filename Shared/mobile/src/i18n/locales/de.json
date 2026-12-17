@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Mitgliederbereich",
+    "archive": "Mitteilungsarchiv",
     "leadership": "Vereinsleitung",
     "about": "Über uns",
     "titles": {"honorary_president": "Ehrenpräsident", "president": "Präsident", "founder": "Gründer", "board_member": "Vorstandsmitglied", "manager": "Leitung"},

@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Раздел участника",
+    "archive": "Архив объявлений",
     "leadership": "Руководство объединения",
     "about": "О нас",
     "titles": {"honorary_president": "Почётный председатель", "president": "Председатель", "founder": "Основатель", "board_member": "Член правления", "manager": "Администратор"},

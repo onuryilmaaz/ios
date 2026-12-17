@@ -2972,6 +2972,8 @@
     }
   },
   "orgs": {
+    "memberArea": "Espace membre",
+    "archive": "Archives des annonces",
     "leadership": "Direction de l’association",
     "about": "À propos",
     "titles": {"honorary_president": "Président d’honneur", "president": "Président", "founder": "Fondateur", "board_member": "Membre du conseil", "manager": "Responsable"},
