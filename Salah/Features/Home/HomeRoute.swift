@@ -59,6 +59,13 @@ enum HomeRoute: Hashable {
   case organizationInvites(OrgModels.Summary)
   case organizationPending(OrgModels.Summary)
   case organizationLearners(OrgModels.Summary)
+  case memberArea(String)
+  case memberItem(String, String)
+  case memberNotices(String)
+  case memberCard(String)
+  case memberPrefs(String)
+  case memberFeedback(String)
+  case memberNearby(String)
   #if PRAYER_LOCK
   case prayerLock
   #endif
@@ -80,7 +87,8 @@ enum HomeRoute: Hashable {
     case .dhikr: "dhikr"
     case .ezkar: "ezkar"
     case .circles, .circle: "streak_circles"
-    case .organizations, .organization, .orgActivity, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners: "organizations"
+    case .organizations, .organization, .orgActivity, .orgAppearance, .organizationInvites, .organizationPending, .organizationLearners,
+      .memberArea, .memberItem, .memberNotices, .memberCard, .memberPrefs, .memberFeedback, .memberNearby: "organizations"
     case .panelWeb(let organizationId, _, _): organizationId == nil ? nil : "organizations"
     case .dailyReading: "daily_reading"
     case .greetings: "greetings"
@@ -175,6 +183,13 @@ enum HomeRoute: Hashable {
     case .organizationInvites(let org): OrgInvitesView(org: org)
     case .organizationPending(let org): OrgPendingView(org: org)
     case .organizationLearners(let org): OrgLearnersView(org: org)
+    case .memberArea(let org): MemberAreaListView(orgId: org)
+    case .memberItem(let org, let item): MemberItemDetailView(orgId: org, itemId: item)
+    case .memberNotices(let org): MemberNoticesView(orgId: org)
+    case .memberCard(let org): MemberCardView(orgId: org)
+    case .memberPrefs(let org): MemberPrefsView(orgId: org)
+    case .memberFeedback(let org): MemberFeedbackView(orgId: org)
+    case .memberNearby(let org): MemberNearbyView(orgId: org)
     #if PRAYER_LOCK
     case .prayerLock: PrayerLockView()
     #endif

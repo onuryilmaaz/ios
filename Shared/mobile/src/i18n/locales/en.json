@@ -3059,5 +3059,111 @@
     "placeholder": "Write your note",
     "delete": "Delete note",
     "deleteMessage": "Delete this note?"
+  },
+  "member": {
+    "title": "Member area",
+    "seeAll": "See all",
+    "empty": "Nothing here yet.",
+    "emptyFilter": "Nothing in this section.",
+    "error": "Couldn't load the member area.",
+    "actionError": "Couldn't complete that. Try again.",
+    "pinned": "Pinned",
+    "more": "More",
+    "filter": {
+      "all": "All",
+      "events": "Events",
+      "mine": "My tasks",
+      "polls": "Polls",
+      "goals": "Goals",
+      "notices": "Announcements",
+      "media": "Media"
+    },
+    "kind": {
+      "event": "Event",
+      "activity": "Participation",
+      "progress": "Goal",
+      "poll": "Poll",
+      "form": "Task",
+      "dues": "Dues",
+      "certificate": "Certificate",
+      "gallery": "Gallery",
+      "notice": "Announcement",
+      "welcome": "Welcome"
+    },
+    "join": "Join",
+    "joinWaitlist": "Join the waitlist",
+    "volunteer": "Volunteer",
+    "leave": "Withdraw",
+    "leaveConfirm": "Do you want to withdraw?",
+    "acknowledge": "Mark as read",
+    "acknowledged": "Read",
+    "reportPayment": "I've paid",
+    "paymentReported": "Payment reported",
+    "paymentVerified": "Payment verified",
+    "joined": "You're going",
+    "approved": "Confirmed",
+    "waitlist": "Waitlist position: {{n}}",
+    "participants": "{{count}} participants",
+    "capacity": "{{count}} / {{capacity}} people",
+    "waiting": "{{n}} waiting",
+    "closed": "Ended",
+    "full": "Full",
+    "daysLeft": "{{n}} days left",
+    "today": "Today",
+    "teacher": "Instructor: {{name}}",
+    "openMap": "Open in Maps",
+    "yourVote": "Your vote",
+    "votes": "{{n}} votes",
+    "unvote": "Remove my vote",
+    "answerPlaceholder": "Your answer",
+    "answerSend": "Send answer",
+    "answerSaved": "Your answer was saved",
+    "contributeReading": "Total pages I've read",
+    "contributeGoal": "My total contribution",
+    "contributeSave": "Save contribution",
+    "dismissWelcome": "OK",
+    "certificateHolder": "Issued to {{name}}",
+    "link": {
+      "image": "Open image",
+      "video": "Open video",
+      "live": "Open live stream",
+      "document": "Open document",
+      "map": "Open in Maps",
+      "web": "Open link"
+    },
+    "card": {
+      "title": "My member card",
+      "number": "Card no",
+      "joined": "Member since {{date}}",
+      "hint": "Show this code at event check-in.",
+      "qrLabel": "Member card QR code"
+    },
+    "prefs": {
+      "title": "Notifications",
+      "hint": "Choose which notifications you get from this organization.",
+      "notice": "Announcements",
+      "manual": "Messages from the organization",
+      "reminder": "Event reminders",
+      "community": "New content"
+    },
+    "feedback": {
+      "title": "Prayers and suggestions",
+      "prayer": "Prayer request",
+      "suggestion": "Suggestion",
+      "placeholder": "Your message",
+      "anonymous": "Hide my name",
+      "send": "Send",
+      "sent": "Your message reached the organization's management.",
+      "prayers": "Prayer requests",
+      "anonymousAuthor": "Anonymous"
+    },
+    "nearby": {
+      "title": "Organizations near me"
+    },
+    "notices": {
+      "title": "Announcements",
+      "unread": "New",
+      "read": "Read"
+    }
   }
 }

@@ -30,7 +30,9 @@ struct OrganizationView: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             cover(page)
-            if page.communityEnabled == true {
+            if MemberAreaLogic.nativeEnabled(page.communityNative) {
+              MemberAreaBlock(orgId: id)
+            } else if page.communityEnabled == true {
               AppButton(title: t("orgs.memberArea")) {
                 HomeNavigation.shared.path.append(.panelWeb(id, community: true))
               }
@@ -103,8 +105,14 @@ struct OrganizationView: View {
     case "contact":
       OrgContactCard(contact: page.membership.org.contact).tourAnchor("org.contact")
     case "announcements":
-      announcements(page.communityEnabled == true ? Array(page.announcements.prefix(3)) : page.announcements).tourAnchor("org.announcements")
-      if page.communityEnabled == true && page.announcements.count > 3 {
+      announcements(page.communityEnabled == true || MemberAreaLogic.nativeEnabled(page.communityNative) ? Array(page.announcements.prefix(3)) : page.announcements).tourAnchor("org.announcements")
+      if MemberAreaLogic.nativeEnabled(page.communityNative) {
+        if page.announcements.count > 3 || !(MemberAreaStore.shared(id).area?.notices.isEmpty ?? true) {
+          AppButton(title: t("orgs.archive"), variant: .outline) {
+            HomeNavigation.shared.path.append(.memberNotices(id))
+          }
+        }
+      } else if page.communityEnabled == true && page.announcements.count > 3 {
         AppButton(title: t("orgs.archive"), variant: .outline) {
           HomeNavigation.shared.path.append(.panelWeb(id, community: true, archive: true))
         }
@@ -523,6 +531,7 @@ struct OrganizationView: View {
       let result = try await OrganizationAPI.page(id, eventId: activity?.eventId, announcementId: activity?.announcementId)
       if Task.isCancelled { return false }
       page = result
+      if MemberAreaLogic.nativeEnabled(result.communityNative) && activity == nil { await MemberAreaStore.shared(id).load() }
       return true
     } catch {
       if !Task.isCancelled && !(error is CancellationError) && page == nil { failed = true }

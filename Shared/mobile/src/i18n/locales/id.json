@@ -3223,5 +3223,111 @@
         "desc": "Cincin 33 butir; tombol Hitung menambah penghitung yang sama dengan widget."
       }
     }
+  },
+  "member": {
+    "title": "Area anggota",
+    "seeAll": "Lihat semua",
+    "empty": "Belum ada konten.",
+    "emptyFilter": "Tidak ada konten di bagian ini.",
+    "error": "Area anggota tidak dapat dimuat.",
+    "actionError": "Tindakan gagal. Coba lagi.",
+    "pinned": "Disematkan",
+    "more": "Lainnya",
+    "filter": {
+      "all": "Semua",
+      "events": "Acara",
+      "mine": "Tugas saya",
+      "polls": "Jajak pendapat",
+      "goals": "Target",
+      "notices": "Pengumuman",
+      "media": "Media"
+    },
+    "kind": {
+      "event": "Acara",
+      "activity": "Partisipasi",
+      "progress": "Target",
+      "poll": "Jajak pendapat",
+      "form": "Tugas",
+      "dues": "Iuran",
+      "certificate": "Sertifikat",
+      "gallery": "Galeri",
+      "notice": "Pengumuman",
+      "welcome": "Selamat datang"
+    },
+    "join": "Ikut",
+    "joinWaitlist": "Masuk daftar tunggu",
+    "volunteer": "Jadi relawan",
+    "leave": "Batalkan",
+    "leaveConfirm": "Ingin membatalkan keikutsertaan?",
+    "acknowledge": "Sudah dibaca",
+    "acknowledged": "Dibaca",
+    "reportPayment": "Saya sudah bayar",
+    "paymentReported": "Pembayaran dilaporkan",
+    "paymentVerified": "Pembayaran terverifikasi",
+    "joined": "Kamu ikut",
+    "approved": "Dikonfirmasi",
+    "waitlist": "Posisi daftar tunggu: {{n}}",
+    "participants": "{{count}} peserta",
+    "capacity": "{{count}} / {{capacity}} orang",
+    "waiting": "{{n}} menunggu",
+    "closed": "Selesai",
+    "full": "Penuh",
+    "daysLeft": "{{n}} hari lagi",
+    "today": "Hari ini",
+    "teacher": "Pengajar: {{name}}",
+    "openMap": "Buka di Peta",
+    "yourVote": "Pilihanmu",
+    "votes": "{{n}} suara",
+    "unvote": "Tarik pilihanku",
+    "answerPlaceholder": "Jawabanmu",
+    "answerSend": "Kirim jawaban",
+    "answerSaved": "Jawabanmu tersimpan",
+    "contributeReading": "Total halaman yang saya baca",
+    "contributeGoal": "Total kontribusiku",
+    "contributeSave": "Simpan kontribusi",
+    "dismissWelcome": "OK",
+    "certificateHolder": "Atas nama {{name}}",
+    "link": {
+      "image": "Buka gambar",
+      "video": "Buka video",
+      "live": "Buka siaran langsung",
+      "document": "Buka dokumen",
+      "map": "Buka di Peta",
+      "web": "Buka tautan"
+    },
+    "card": {
+      "title": "Kartu anggotaku",
+      "number": "No. kartu",
+      "joined": "Anggota sejak {{date}}",
+      "hint": "Tunjukkan kode ini saat masuk acara.",
+      "qrLabel": "Kode QR kartu anggota"
+    },
+    "prefs": {
+      "title": "Notifikasi",
+      "hint": "Pilih notifikasi yang ingin kamu terima dari organisasi.",
+      "notice": "Pengumuman",
+      "manual": "Pesan organisasi",
+      "reminder": "Pengingat acara",
+      "community": "Konten baru"
+    },
+    "feedback": {
+      "title": "Doa dan saran",
+      "prayer": "Permintaan doa",
+      "suggestion": "Saran",
+      "placeholder": "Pesanmu",
+      "anonymous": "Sembunyikan namaku",
+      "send": "Kirim",
+      "sent": "Pesanmu sudah sampai ke pengurus.",
+      "prayers": "Permintaan doa",
+      "anonymousAuthor": "Anonim"
+    },
+    "nearby": {
+      "title": "Organisasi di dekatku"
+    },
+    "notices": {
+      "title": "Pengumuman",
+      "unread": "Baru",
+      "read": "Dibaca"
+    }
   }
 }

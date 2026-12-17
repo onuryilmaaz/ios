@@ -102,6 +102,8 @@ enum OrgModels {
     var leadership: [Leader]? = nil
     var leadershipDirectory: [DirectoryLeader]? = nil
     var communityEnabled: Bool? = nil
+    /// Sunucunun native üye alanı sürümü (eski sunucuda yok).
+    var communityNative: Int? = nil
     var pageSections: [PageSection]? = nil
 
     var displayedSections: [PageSection] { pageSections ?? PageSection.defaults }

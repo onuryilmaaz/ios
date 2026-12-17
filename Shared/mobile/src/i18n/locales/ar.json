@@ -3059,5 +3059,111 @@
     "placeholder": "اكتب ملاحظتك",
     "delete": "حذف الملاحظة",
     "deleteMessage": "هل تريد حذف هذه الملاحظة؟"
+  },
+  "member": {
+    "title": "منطقة الأعضاء",
+    "seeAll": "عرض الكل",
+    "empty": "لا يوجد محتوى بعد.",
+    "emptyFilter": "لا يوجد محتوى في هذا القسم.",
+    "error": "تعذّر تحميل منطقة الأعضاء.",
+    "actionError": "تعذّر إتمام العملية. حاول مرة أخرى.",
+    "pinned": "مثبّت",
+    "more": "المزيد",
+    "filter": {
+      "all": "الكل",
+      "events": "الفعاليات",
+      "mine": "مهامي",
+      "polls": "الاستطلاعات",
+      "goals": "الأهداف",
+      "notices": "الإعلانات",
+      "media": "الوسائط"
+    },
+    "kind": {
+      "event": "فعالية",
+      "activity": "مشاركة",
+      "progress": "هدف",
+      "poll": "استطلاع",
+      "form": "مهمة",
+      "dues": "اشتراك",
+      "certificate": "شهادة",
+      "gallery": "معرض",
+      "notice": "إعلان",
+      "welcome": "أهلًا بك"
+    },
+    "join": "انضم",
+    "joinWaitlist": "انضم إلى قائمة الانتظار",
+    "volunteer": "تطوّع",
+    "leave": "انسحب",
+    "leaveConfirm": "هل تريد الانسحاب؟",
+    "acknowledge": "قرأته",
+    "acknowledged": "تمت القراءة",
+    "reportPayment": "دفعت",
+    "paymentReported": "تم الإبلاغ عن الدفع",
+    "paymentVerified": "تم تأكيد الدفع",
+    "joined": "أنت مشارك",
+    "approved": "تم التأكيد",
+    "waitlist": "ترتيبك في الانتظار: {{n}}",
+    "participants": "{{count}} مشارك",
+    "capacity": "{{count}} / {{capacity}} شخص",
+    "waiting": "{{n}} في الانتظار",
+    "closed": "انتهت",
+    "full": "اكتمل العدد",
+    "daysLeft": "بقي {{n}} يوم",
+    "today": "اليوم",
+    "teacher": "المدرّب: {{name}}",
+    "openMap": "افتح في الخرائط",
+    "yourVote": "صوتك",
+    "votes": "{{n}} صوت",
+    "unvote": "سحب صوتي",
+    "answerPlaceholder": "إجابتك",
+    "answerSend": "أرسل الإجابة",
+    "answerSaved": "تم حفظ إجابتك",
+    "contributeReading": "مجموع الصفحات التي قرأتها",
+    "contributeGoal": "مجموع مساهمتي",
+    "contributeSave": "احفظ المساهمة",
+    "dismissWelcome": "حسنًا",
+    "certificateHolder": "باسم {{name}}",
+    "link": {
+      "image": "افتح الصورة",
+      "video": "افتح الفيديو",
+      "live": "افتح البث المباشر",
+      "document": "افتح المستند",
+      "map": "افتح في الخرائط",
+      "web": "افتح الرابط"
+    },
+    "card": {
+      "title": "بطاقة عضويتي",
+      "number": "رقم البطاقة",
+      "joined": "عضو منذ {{date}}",
+      "hint": "اعرض هذا الرمز عند دخول الفعالية.",
+      "qrLabel": "رمز QR لبطاقة العضوية"
+    },
+    "prefs": {
+      "title": "الإشعارات",
+      "hint": "اختر الإشعارات التي تريد تلقيها من الجمعية.",
+      "notice": "الإعلانات",
+      "manual": "رسائل الجمعية",
+      "reminder": "تذكيرات الفعاليات",
+      "community": "محتوى جديد"
+    },
+    "feedback": {
+      "title": "الدعاء والاقتراحات",
+      "prayer": "طلب دعاء",
+      "suggestion": "اقتراح",
+      "placeholder": "رسالتك",
+      "anonymous": "إخفاء اسمي",
+      "send": "إرسال",
+      "sent": "وصلت رسالتك إلى إدارة الجمعية.",
+      "prayers": "طلبات الدعاء",
+      "anonymousAuthor": "مجهول"
+    },
+    "nearby": {
+      "title": "جمعيات قريبة مني"
+    },
+    "notices": {
+      "title": "الإعلانات",
+      "unread": "جديد",
+      "read": "مقروء"
+    }
   }
 }

@@ -3223,5 +3223,111 @@
         "desc": "Ring mit 33 Perlen; die Zählen-Taste erhöht denselben Zähler wie das Widget."
       }
     }
+  },
+  "member": {
+    "title": "Mitgliederbereich",
+    "seeAll": "Alle anzeigen",
+    "empty": "Noch keine Inhalte.",
+    "emptyFilter": "Keine Inhalte in diesem Bereich.",
+    "error": "Mitgliederbereich konnte nicht geladen werden.",
+    "actionError": "Das hat nicht geklappt. Versuche es erneut.",
+    "pinned": "Angeheftet",
+    "more": "Mehr",
+    "filter": {
+      "all": "Alle",
+      "events": "Veranstaltungen",
+      "mine": "Meine Aufgaben",
+      "polls": "Umfragen",
+      "goals": "Ziele",
+      "notices": "Ankündigungen",
+      "media": "Medien"
+    },
+    "kind": {
+      "event": "Veranstaltung",
+      "activity": "Teilnahme",
+      "progress": "Ziel",
+      "poll": "Umfrage",
+      "form": "Aufgabe",
+      "dues": "Beitrag",
+      "certificate": "Urkunde",
+      "gallery": "Galerie",
+      "notice": "Ankündigung",
+      "welcome": "Willkommen"
+    },
+    "join": "Teilnehmen",
+    "joinWaitlist": "Auf die Warteliste",
+    "volunteer": "Mithelfen",
+    "leave": "Absagen",
+    "leaveConfirm": "Möchtest du absagen?",
+    "acknowledge": "Gelesen",
+    "acknowledged": "Gelesen",
+    "reportPayment": "Ich habe gezahlt",
+    "paymentReported": "Zahlung gemeldet",
+    "paymentVerified": "Zahlung bestätigt",
+    "joined": "Du nimmst teil",
+    "approved": "Bestätigt",
+    "waitlist": "Wartelistenplatz: {{n}}",
+    "participants": "{{count}} Teilnehmende",
+    "capacity": "{{count}} / {{capacity}} Personen",
+    "waiting": "{{n}} auf der Warteliste",
+    "closed": "Beendet",
+    "full": "Ausgebucht",
+    "daysLeft": "Noch {{n}} Tage",
+    "today": "Heute",
+    "teacher": "Lehrkraft: {{name}}",
+    "openMap": "In Karten öffnen",
+    "yourVote": "Deine Stimme",
+    "votes": "{{n}} Stimmen",
+    "unvote": "Stimme zurückziehen",
+    "answerPlaceholder": "Deine Antwort",
+    "answerSend": "Antwort senden",
+    "answerSaved": "Deine Antwort wurde gespeichert",
+    "contributeReading": "Gelesene Seiten insgesamt",
+    "contributeGoal": "Mein Beitrag insgesamt",
+    "contributeSave": "Beitrag speichern",
+    "dismissWelcome": "OK",
+    "certificateHolder": "Ausgestellt für {{name}}",
+    "link": {
+      "image": "Bild öffnen",
+      "video": "Video öffnen",
+      "live": "Livestream öffnen",
+      "document": "Dokument öffnen",
+      "map": "In Karten öffnen",
+      "web": "Link öffnen"
+    },
+    "card": {
+      "title": "Mein Mitgliedsausweis",
+      "number": "Ausweis-Nr.",
+      "joined": "Mitglied seit {{date}}",
+      "hint": "Zeige diesen Code beim Einlass.",
+      "qrLabel": "QR-Code des Mitgliedsausweises"
+    },
+    "prefs": {
+      "title": "Benachrichtigungen",
+      "hint": "Wähle, welche Benachrichtigungen du vom Verein erhältst.",
+      "notice": "Ankündigungen",
+      "manual": "Nachrichten des Vereins",
+      "reminder": "Erinnerungen an Veranstaltungen",
+      "community": "Neue Inhalte"
+    },
+    "feedback": {
+      "title": "Bittgebete und Vorschläge",
+      "prayer": "Bitte um Bittgebet",
+      "suggestion": "Vorschlag",
+      "placeholder": "Deine Nachricht",
+      "anonymous": "Meinen Namen verbergen",
+      "send": "Senden",
+      "sent": "Deine Nachricht ist beim Vorstand angekommen.",
+      "prayers": "Bitten um Bittgebet",
+      "anonymousAuthor": "Anonym"
+    },
+    "nearby": {
+      "title": "Vereine in meiner Nähe"
+    },
+    "notices": {
+      "title": "Ankündigungen",
+      "unread": "Neu",
+      "read": "Gelesen"
+    }
   }
 }

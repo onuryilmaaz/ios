@@ -3223,5 +3223,111 @@
         "desc": "Anillo de 33 cuentas; el botón Contar avanza el mismo contador que el widget."
       }
     }
+  },
+  "member": {
+    "title": "Área de miembros",
+    "seeAll": "Ver todo",
+    "empty": "Aún no hay contenido.",
+    "emptyFilter": "No hay contenido en esta sección.",
+    "error": "No se pudo cargar el área de miembros.",
+    "actionError": "No se pudo completar. Inténtalo de nuevo.",
+    "pinned": "Fijado",
+    "more": "Más",
+    "filter": {
+      "all": "Todo",
+      "events": "Eventos",
+      "mine": "Mis tareas",
+      "polls": "Encuestas",
+      "goals": "Metas",
+      "notices": "Anuncios",
+      "media": "Multimedia"
+    },
+    "kind": {
+      "event": "Evento",
+      "activity": "Participación",
+      "progress": "Meta",
+      "poll": "Encuesta",
+      "form": "Tarea",
+      "dues": "Cuota",
+      "certificate": "Certificado",
+      "gallery": "Galería",
+      "notice": "Anuncio",
+      "welcome": "Bienvenida"
+    },
+    "join": "Unirme",
+    "joinWaitlist": "Unirme a la lista de espera",
+    "volunteer": "Ser voluntario",
+    "leave": "Cancelar",
+    "leaveConfirm": "¿Quieres cancelar tu participación?",
+    "acknowledge": "Leído",
+    "acknowledged": "Leído",
+    "reportPayment": "Ya pagué",
+    "paymentReported": "Pago notificado",
+    "paymentVerified": "Pago verificado",
+    "joined": "Vas a participar",
+    "approved": "Confirmado",
+    "waitlist": "Puesto en lista de espera: {{n}}",
+    "participants": "{{count}} participantes",
+    "capacity": "{{count}} / {{capacity}} personas",
+    "waiting": "{{n}} en espera",
+    "closed": "Finalizado",
+    "full": "Completo",
+    "daysLeft": "Faltan {{n}} días",
+    "today": "Hoy",
+    "teacher": "Instructor: {{name}}",
+    "openMap": "Abrir en Mapas",
+    "yourVote": "Tu voto",
+    "votes": "{{n}} votos",
+    "unvote": "Retirar mi voto",
+    "answerPlaceholder": "Tu respuesta",
+    "answerSend": "Enviar respuesta",
+    "answerSaved": "Tu respuesta se guardó",
+    "contributeReading": "Total de páginas que he leído",
+    "contributeGoal": "Mi aportación total",
+    "contributeSave": "Guardar aportación",
+    "dismissWelcome": "Aceptar",
+    "certificateHolder": "A nombre de {{name}}",
+    "link": {
+      "image": "Abrir imagen",
+      "video": "Abrir video",
+      "live": "Abrir transmisión en directo",
+      "document": "Abrir documento",
+      "map": "Abrir en Mapas",
+      "web": "Abrir enlace"
+    },
+    "card": {
+      "title": "Mi carné de miembro",
+      "number": "N.º de carné",
+      "joined": "Miembro desde {{date}}",
+      "hint": "Muestra este código al entrar al evento.",
+      "qrLabel": "Código QR del carné de miembro"
+    },
+    "prefs": {
+      "title": "Notificaciones",
+      "hint": "Elige qué notificaciones recibes de la asociación.",
+      "notice": "Anuncios",
+      "manual": "Mensajes de la asociación",
+      "reminder": "Recordatorios de eventos",
+      "community": "Contenido nuevo"
+    },
+    "feedback": {
+      "title": "Súplicas y sugerencias",
+      "prayer": "Petición de súplica",
+      "suggestion": "Sugerencia",
+      "placeholder": "Tu mensaje",
+      "anonymous": "Ocultar mi nombre",
+      "send": "Enviar",
+      "sent": "Tu mensaje llegó a la directiva.",
+      "prayers": "Peticiones de súplica",
+      "anonymousAuthor": "Anónimo"
+    },
+    "nearby": {
+      "title": "Asociaciones cerca de mí"
+    },
+    "notices": {
+      "title": "Anuncios",
+      "unread": "Nuevo",
+      "read": "Leído"
+    }
   }
 }

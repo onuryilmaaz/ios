@@ -3223,5 +3223,111 @@
         "desc": "33 دانوں کا رنگ؛ گنیں بٹن ویجیٹ والا ہی کاؤنٹر بڑھاتا ہے۔"
       }
     }
+  },
+  "member": {
+    "title": "اراکین کا حصہ",
+    "seeAll": "سب دیکھیں",
+    "empty": "ابھی کوئی مواد نہیں۔",
+    "emptyFilter": "اس حصے میں کوئی مواد نہیں۔",
+    "error": "اراکین کا حصہ لوڈ نہیں ہو سکا۔",
+    "actionError": "عمل مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔",
+    "pinned": "پن شدہ",
+    "more": "مزید",
+    "filter": {
+      "all": "سب",
+      "events": "تقریبات",
+      "mine": "میرے کام",
+      "polls": "رائے شماری",
+      "goals": "اہداف",
+      "notices": "اعلانات",
+      "media": "میڈیا"
+    },
+    "kind": {
+      "event": "تقریب",
+      "activity": "شرکت",
+      "progress": "ہدف",
+      "poll": "رائے شماری",
+      "form": "کام",
+      "dues": "چندہ",
+      "certificate": "سند",
+      "gallery": "گیلری",
+      "notice": "اعلان",
+      "welcome": "خوش آمدید"
+    },
+    "join": "شامل ہوں",
+    "joinWaitlist": "انتظار کی فہرست میں شامل ہوں",
+    "volunteer": "رضاکار بنیں",
+    "leave": "دستبردار ہوں",
+    "leaveConfirm": "کیا آپ دستبردار ہونا چاہتے ہیں؟",
+    "acknowledge": "پڑھ لیا",
+    "acknowledged": "پڑھا گیا",
+    "reportPayment": "میں نے ادائیگی کر دی",
+    "paymentReported": "ادائیگی کی اطلاع دی گئی",
+    "paymentVerified": "ادائیگی کی تصدیق ہو گئی",
+    "joined": "آپ شریک ہیں",
+    "approved": "تصدیق شدہ",
+    "waitlist": "انتظار میں آپ کا نمبر: {{n}}",
+    "participants": "{{count}} شرکاء",
+    "capacity": "{{count}} / {{capacity}} افراد",
+    "waiting": "{{n}} انتظار میں",
+    "closed": "ختم ہو گئی",
+    "full": "جگہ پوری",
+    "daysLeft": "{{n}} دن باقی",
+    "today": "آج",
+    "teacher": "معلم: {{name}}",
+    "openMap": "نقشے میں کھولیں",
+    "yourVote": "آپ کا ووٹ",
+    "votes": "{{n}} ووٹ",
+    "unvote": "میرا ووٹ واپس لیں",
+    "answerPlaceholder": "آپ کا جواب",
+    "answerSend": "جواب بھیجیں",
+    "answerSaved": "آپ کا جواب محفوظ ہو گیا",
+    "contributeReading": "میرے پڑھے گئے کل صفحات",
+    "contributeGoal": "میرا کل حصہ",
+    "contributeSave": "حصہ محفوظ کریں",
+    "dismissWelcome": "ٹھیک ہے",
+    "certificateHolder": "{{name}} کے نام",
+    "link": {
+      "image": "تصویر کھولیں",
+      "video": "ویڈیو کھولیں",
+      "live": "براہ راست نشریات کھولیں",
+      "document": "دستاویز کھولیں",
+      "map": "نقشے میں کھولیں",
+      "web": "لنک کھولیں"
+    },
+    "card": {
+      "title": "میرا رکنیت کارڈ",
+      "number": "کارڈ نمبر",
+      "joined": "رکن از {{date}}",
+      "hint": "تقریب میں داخلے پر یہ کوڈ دکھائیں۔",
+      "qrLabel": "رکنیت کارڈ کا QR کوڈ"
+    },
+    "prefs": {
+      "title": "اطلاعات",
+      "hint": "منتخب کریں کہ آپ تنظیم سے کون سی اطلاعات چاہتے ہیں۔",
+      "notice": "اعلانات",
+      "manual": "تنظیم کے پیغامات",
+      "reminder": "تقریبات کی یاد دہانی",
+      "community": "نیا مواد"
+    },
+    "feedback": {
+      "title": "دعا اور تجاویز",
+      "prayer": "دعا کی درخواست",
+      "suggestion": "تجویز",
+      "placeholder": "آپ کا پیغام",
+      "anonymous": "میرا نام چھپائیں",
+      "send": "بھیجیں",
+      "sent": "آپ کا پیغام انتظامیہ تک پہنچ گیا۔",
+      "prayers": "دعا کی درخواستیں",
+      "anonymousAuthor": "گمنام"
+    },
+    "nearby": {
+      "title": "میرے قریب تنظیمیں"
+    },
+    "notices": {
+      "title": "اعلانات",
+      "unread": "نیا",
+      "read": "پڑھا گیا"
+    }
   }
 }

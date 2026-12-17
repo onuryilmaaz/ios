@@ -3059,5 +3059,111 @@
     "placeholder": "Notunu yaz",
     "delete": "Notu sil",
     "deleteMessage": "Bu not silinsin mi?"
+  },
+  "member": {
+    "title": "Üye alanı",
+    "seeAll": "Tümünü gör",
+    "empty": "Henüz içerik yok.",
+    "emptyFilter": "Bu bölümde içerik yok.",
+    "error": "Üye alanı yüklenemedi.",
+    "actionError": "İşlem tamamlanamadı. Tekrar dene.",
+    "pinned": "Sabit",
+    "more": "Diğer",
+    "filter": {
+      "all": "Tümü",
+      "events": "Etkinlikler",
+      "mine": "Görevlerim",
+      "polls": "Anketler",
+      "goals": "Hedefler",
+      "notices": "Duyurular",
+      "media": "Medya"
+    },
+    "kind": {
+      "event": "Etkinlik",
+      "activity": "Katılım",
+      "progress": "Hedef",
+      "poll": "Anket",
+      "form": "Görev",
+      "dues": "Aidat",
+      "certificate": "Belge",
+      "gallery": "Galeri",
+      "notice": "Duyuru",
+      "welcome": "Hoş geldin"
+    },
+    "join": "Katıl",
+    "joinWaitlist": "Yedek listeye katıl",
+    "volunteer": "Gönüllü ol",
+    "leave": "Vazgeç",
+    "leaveConfirm": "Katılımından vazgeçmek istiyor musun?",
+    "acknowledge": "Okudum",
+    "acknowledged": "Okundu",
+    "reportPayment": "Ödeme yaptım",
+    "paymentReported": "Ödeme bildirildi",
+    "paymentVerified": "Ödeme doğrulandı",
+    "joined": "Katılıyorsun",
+    "approved": "Onaylandı",
+    "waitlist": "Yedek sıran: {{n}}",
+    "participants": "{{count}} katılımcı",
+    "capacity": "{{count}} / {{capacity}} kişi",
+    "waiting": "{{n}} yedek",
+    "closed": "Sona erdi",
+    "full": "Kontenjan doldu",
+    "daysLeft": "{{n}} gün kaldı",
+    "today": "Bugün",
+    "teacher": "Eğitmen: {{name}}",
+    "openMap": "Haritada aç",
+    "yourVote": "Senin oyun",
+    "votes": "{{n}} oy",
+    "unvote": "Oyu geri çek",
+    "answerPlaceholder": "Yanıtın",
+    "answerSend": "Yanıtı gönder",
+    "answerSaved": "Yanıtın kaydedildi",
+    "contributeReading": "Okuduğum toplam sayfa",
+    "contributeGoal": "Toplam katkım",
+    "contributeSave": "Katkıyı kaydet",
+    "dismissWelcome": "Tamam",
+    "certificateHolder": "{{name}} adına",
+    "link": {
+      "image": "Görseli aç",
+      "video": "Videoyu aç",
+      "live": "Canlı yayını aç",
+      "document": "Belgeyi aç",
+      "map": "Haritada aç",
+      "web": "Bağlantıyı aç"
+    },
+    "card": {
+      "title": "Üye kartım",
+      "number": "Kart no",
+      "joined": "Üyelik: {{date}}",
+      "hint": "Etkinlik girişinde bu kodu göster.",
+      "qrLabel": "Üye kartı QR kodu"
+    },
+    "prefs": {
+      "title": "Bildirimler",
+      "hint": "Hangi dernek bildirimlerini almak istediğini seç.",
+      "notice": "Duyurular",
+      "manual": "Dernek mesajları",
+      "reminder": "Etkinlik hatırlatmaları",
+      "community": "Yeni içerikler"
+    },
+    "feedback": {
+      "title": "Dua ve öneri",
+      "prayer": "Dua isteği",
+      "suggestion": "Öneri",
+      "placeholder": "Mesajın",
+      "anonymous": "Adımı gizle",
+      "send": "Gönder",
+      "sent": "Mesajın dernek yönetimine ulaştı.",
+      "prayers": "Dua istekleri",
+      "anonymousAuthor": "Anonim"
+    },
+    "nearby": {
+      "title": "Yakınımdaki dernekler"
+    },
+    "notices": {
+      "title": "Duyurular",
+      "unread": "Yeni",
+      "read": "Okundu"
+    }
   }
 }

@@ -3223,5 +3223,111 @@
         "desc": "Cincin 33 biji; butang Kira menambah pembilang yang sama dengan widget."
       }
     }
+  },
+  "member": {
+    "title": "Ruang ahli",
+    "seeAll": "Lihat semua",
+    "empty": "Belum ada kandungan.",
+    "emptyFilter": "Tiada kandungan dalam bahagian ini.",
+    "error": "Ruang ahli tidak dapat dimuatkan.",
+    "actionError": "Tindakan tidak berjaya. Cuba lagi.",
+    "pinned": "Disematkan",
+    "more": "Lagi",
+    "filter": {
+      "all": "Semua",
+      "events": "Acara",
+      "mine": "Tugasan saya",
+      "polls": "Undian",
+      "goals": "Sasaran",
+      "notices": "Pengumuman",
+      "media": "Media"
+    },
+    "kind": {
+      "event": "Acara",
+      "activity": "Penyertaan",
+      "progress": "Sasaran",
+      "poll": "Undian",
+      "form": "Tugasan",
+      "dues": "Yuran",
+      "certificate": "Sijil",
+      "gallery": "Galeri",
+      "notice": "Pengumuman",
+      "welcome": "Selamat datang"
+    },
+    "join": "Sertai",
+    "joinWaitlist": "Sertai senarai menunggu",
+    "volunteer": "Jadi sukarelawan",
+    "leave": "Tarik diri",
+    "leaveConfirm": "Adakah anda mahu menarik diri?",
+    "acknowledge": "Sudah dibaca",
+    "acknowledged": "Dibaca",
+    "reportPayment": "Saya sudah bayar",
+    "paymentReported": "Bayaran dilaporkan",
+    "paymentVerified": "Bayaran disahkan",
+    "joined": "Anda menyertai",
+    "approved": "Disahkan",
+    "waitlist": "Kedudukan menunggu: {{n}}",
+    "participants": "{{count}} peserta",
+    "capacity": "{{count}} / {{capacity}} orang",
+    "waiting": "{{n}} menunggu",
+    "closed": "Tamat",
+    "full": "Penuh",
+    "daysLeft": "{{n}} hari lagi",
+    "today": "Hari ini",
+    "teacher": "Pengajar: {{name}}",
+    "openMap": "Buka dalam Peta",
+    "yourVote": "Undian anda",
+    "votes": "{{n}} undian",
+    "unvote": "Tarik balik undian",
+    "answerPlaceholder": "Jawapan anda",
+    "answerSend": "Hantar jawapan",
+    "answerSaved": "Jawapan anda disimpan",
+    "contributeReading": "Jumlah halaman yang saya baca",
+    "contributeGoal": "Jumlah sumbangan saya",
+    "contributeSave": "Simpan sumbangan",
+    "dismissWelcome": "OK",
+    "certificateHolder": "Atas nama {{name}}",
+    "link": {
+      "image": "Buka imej",
+      "video": "Buka video",
+      "live": "Buka siaran langsung",
+      "document": "Buka dokumen",
+      "map": "Buka dalam Peta",
+      "web": "Buka pautan"
+    },
+    "card": {
+      "title": "Kad ahli saya",
+      "number": "No. kad",
+      "joined": "Ahli sejak {{date}}",
+      "hint": "Tunjukkan kod ini semasa masuk acara.",
+      "qrLabel": "Kod QR kad ahli"
+    },
+    "prefs": {
+      "title": "Pemberitahuan",
+      "hint": "Pilih pemberitahuan yang anda mahu terima daripada persatuan.",
+      "notice": "Pengumuman",
+      "manual": "Mesej persatuan",
+      "reminder": "Peringatan acara",
+      "community": "Kandungan baharu"
+    },
+    "feedback": {
+      "title": "Doa dan cadangan",
+      "prayer": "Permintaan doa",
+      "suggestion": "Cadangan",
+      "placeholder": "Mesej anda",
+      "anonymous": "Sembunyikan nama saya",
+      "send": "Hantar",
+      "sent": "Mesej anda telah sampai kepada pengurusan.",
+      "prayers": "Permintaan doa",
+      "anonymousAuthor": "Tanpa nama"
+    },
+    "nearby": {
+      "title": "Persatuan berhampiran"
+    },
+    "notices": {
+      "title": "Pengumuman",
+      "unread": "Baharu",
+      "read": "Dibaca"
+    }
   }
 }

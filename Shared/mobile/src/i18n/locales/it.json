@@ -3223,5 +3223,111 @@
         "desc": "Anello da 33 grani; il pulsante Conta fa avanzare lo stesso contatore del widget."
       }
     }
+  },
+  "member": {
+    "title": "Area soci",
+    "seeAll": "Vedi tutto",
+    "empty": "Ancora nessun contenuto.",
+    "emptyFilter": "Nessun contenuto in questa sezione.",
+    "error": "Impossibile caricare l'area soci.",
+    "actionError": "Operazione non riuscita. Riprova.",
+    "pinned": "Fissato",
+    "more": "Altro",
+    "filter": {
+      "all": "Tutto",
+      "events": "Eventi",
+      "mine": "Le mie attività",
+      "polls": "Sondaggi",
+      "goals": "Obiettivi",
+      "notices": "Annunci",
+      "media": "Media"
+    },
+    "kind": {
+      "event": "Evento",
+      "activity": "Partecipazione",
+      "progress": "Obiettivo",
+      "poll": "Sondaggio",
+      "form": "Attività",
+      "dues": "Quota",
+      "certificate": "Attestato",
+      "gallery": "Galleria",
+      "notice": "Annuncio",
+      "welcome": "Benvenuto"
+    },
+    "join": "Partecipa",
+    "joinWaitlist": "Mettiti in lista d'attesa",
+    "volunteer": "Fai volontariato",
+    "leave": "Ritirati",
+    "leaveConfirm": "Vuoi ritirare la tua partecipazione?",
+    "acknowledge": "Letto",
+    "acknowledged": "Letto",
+    "reportPayment": "Ho pagato",
+    "paymentReported": "Pagamento segnalato",
+    "paymentVerified": "Pagamento verificato",
+    "joined": "Partecipi",
+    "approved": "Confermato",
+    "waitlist": "Posizione in lista d'attesa: {{n}}",
+    "participants": "{{count}} partecipanti",
+    "capacity": "{{count}} / {{capacity}} persone",
+    "waiting": "{{n}} in attesa",
+    "closed": "Concluso",
+    "full": "Al completo",
+    "daysLeft": "Mancano {{n}} giorni",
+    "today": "Oggi",
+    "teacher": "Insegnante: {{name}}",
+    "openMap": "Apri in Mappe",
+    "yourVote": "Il tuo voto",
+    "votes": "{{n}} voti",
+    "unvote": "Ritira il mio voto",
+    "answerPlaceholder": "La tua risposta",
+    "answerSend": "Invia risposta",
+    "answerSaved": "La tua risposta è stata salvata",
+    "contributeReading": "Pagine lette in totale",
+    "contributeGoal": "Il mio contributo totale",
+    "contributeSave": "Salva contributo",
+    "dismissWelcome": "OK",
+    "certificateHolder": "Intestato a {{name}}",
+    "link": {
+      "image": "Apri immagine",
+      "video": "Apri video",
+      "live": "Apri diretta",
+      "document": "Apri documento",
+      "map": "Apri in Mappe",
+      "web": "Apri link"
+    },
+    "card": {
+      "title": "La mia tessera",
+      "number": "N. tessera",
+      "joined": "Socio dal {{date}}",
+      "hint": "Mostra questo codice all'ingresso dell'evento.",
+      "qrLabel": "Codice QR della tessera"
+    },
+    "prefs": {
+      "title": "Notifiche",
+      "hint": "Scegli quali notifiche ricevere dall'associazione.",
+      "notice": "Annunci",
+      "manual": "Messaggi dell'associazione",
+      "reminder": "Promemoria eventi",
+      "community": "Nuovi contenuti"
+    },
+    "feedback": {
+      "title": "Preghiere e suggerimenti",
+      "prayer": "Richiesta di preghiera",
+      "suggestion": "Suggerimento",
+      "placeholder": "Il tuo messaggio",
+      "anonymous": "Nascondi il mio nome",
+      "send": "Invia",
+      "sent": "Il tuo messaggio è arrivato alla direzione.",
+      "prayers": "Richieste di preghiera",
+      "anonymousAuthor": "Anonimo"
+    },
+    "nearby": {
+      "title": "Associazioni vicino a me"
+    },
+    "notices": {
+      "title": "Annunci",
+      "unread": "Nuovo",
+      "read": "Letto"
+    }
   }
 }
