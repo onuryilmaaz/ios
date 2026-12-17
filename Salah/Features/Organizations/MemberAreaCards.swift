@@ -128,6 +128,7 @@ struct MemberItemCard: View {
       } else {
         header.accessibilityElement(children: .combine)
       }
+      if item.card != .gallery { inlineImages }
       interactive
       if !compact { linkList }
     }
@@ -442,6 +443,22 @@ struct MemberItemCard: View {
     .accessibilityElement(children: .combine)
   }
 
+  /// Galeri dışı kartlardaki görseller: tam genişlikte; özette yalnız ilki. Dokununca tam ekran.
+  @ViewBuilder
+  private var inlineImages: some View {
+    let images = item.links.filter { $0.type == .image }.compactMap { MemberAreaLogic.safeURL($0.url) }
+    ForEach(Array((compact ? Array(images.prefix(1)) : images).enumerated()), id: \.offset) { _, url in
+      Button { Haptics.impact(.light); viewing = ImageTarget(url: url) } label: {
+        Color.clear.aspectRatio(16 / 10, contentMode: .fit)
+          .overlay { RemoteImage(url: url) { tokens.fill } }
+          .clipShape(.rect(cornerRadius: 14))
+          .contentShape(.rect)
+      }
+      .buttonStyle(PressableStyle())
+      .accessibilityLabel(t("member.link.image"))
+    }
+  }
+
   private var gallerySection: some View {
     let images = item.links.filter { $0.type == .image }
     let shown = compact ? Array(images.prefix(2)) : images
@@ -490,7 +507,8 @@ struct MemberItemCard: View {
 
   @ViewBuilder
   private var linkList: some View {
-    let others = item.links.filter { !($0.type == .image && item.card == .gallery) }
+    // Görseller bağlantı satırı olarak değil, kartın içinde gösterilir (inlineImages / gallerySection).
+    let others = item.links.filter { $0.type != .image }
     ForEach(others) { link in
       if let url = MemberAreaLogic.safeURL(link.url) {
         Button {
