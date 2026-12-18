@@ -11,7 +11,7 @@ final class PresenceStore {
   private static let sentKey = "@salah_presence_sent_v1"
   private static let geoKey = "@salah_presence_geo_v2"
 
-  private struct Sent: Codable { let day: String; let districtId: String }
+  private struct Sent: Codable { let day: String; let districtId: String; var version: String? }
   private struct Geo: Codable { let districtId: String; let lat: Double?; let lon: Double? }
 
   private var running = false
@@ -30,7 +30,8 @@ final class PresenceStore {
     let districtId = Locations.selectedDistrictId
     guard let stateId = Locations.selectedStateId, let state = Locations.state(stateId) else { return }
     let day = localDateString(now)
-    if let sent = LocalStore.decode(Sent.self, Self.sentKey), sent.day == day, sent.districtId == districtId { return }
+    let version = UpdateGate.currentVersion
+    if let sent = LocalStore.decode(Sent.self, Self.sentKey), sent.day == day, sent.districtId == districtId, sent.version == version { return }
 
     let country = Locations.country(state.countryId)
     let city = Locations.displayName(state.name)
@@ -43,6 +44,7 @@ final class PresenceStore {
       "city": .string(city),
       "district": .string(district),
       "districtId": .string(districtId),
+      "appVersion": .string(version),
     ]
     if let lat = geo?.lat, let lon = geo?.lon {
       body["lat"] = .number(lat)
@@ -50,10 +52,17 @@ final class PresenceStore {
     }
     do {
       try await APIClient.shared.send("POST", "/presence", body: .object(body))
-      LocalStore.encode(Sent(day: day, districtId: districtId), for: Self.sentKey)
+      LocalStore.encode(Sent(day: day, districtId: districtId, version: version), for: Self.sentKey)
     } catch {
       // Sessiz: kuyruk yok, sonraki öne gelişte yeniden denenir.
     }
+  }
+
+  /// Seçili ülke (ISO, yoksa ad) ve il: bildirim kaydı da aynı değerleri gönderir, panel bölge hedeflemesi eşleşsin diye.
+  static var region: (country: String, city: String)? {
+    guard let stateId = Locations.selectedStateId, let state = Locations.state(stateId) else { return nil }
+    let country = Locations.country(state.countryId)
+    return (country?.iso ?? country?.name ?? "Türkiye", Locations.displayName(state.name))
   }
 
   /// İlçe merkezi (CLGeocoder, ileri kodlama): önce "ilçe, il, ülke", olmazsa "il, ülke"; sonuç ilçe başına

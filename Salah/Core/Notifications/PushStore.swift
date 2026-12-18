@@ -61,12 +61,19 @@ final class PushStore {
 
   private func upload(_ token: String) async {
     let language = Localizer.shared.serverLanguage
-    let signature = [token, language, UpdateGate.currentVersion, AuthStore.shared.user?.id ?? ""].joined(separator: "|")
+    let region = PresenceStore.region
+    let signature = [token, language, UpdateGate.currentVersion, AuthStore.shared.user?.id ?? "", region?.country ?? "", region?.city ?? ""].joined(separator: "|")
     guard LocalStore.string(Self.signatureKey) != signature else { return }
-    let body: JSONValue = [
+    var fields: [String: JSONValue] = [
       "token": .string(token), "platform": .string("ios"), "environment": .string(Self.environment),
       "language": .string(language), "appVersion": .string(UpdateGate.currentVersion),
     ]
+    // Panelden bölgeye göre bildirim için yalnız seçili ülke ve il (ilçe ve koordinat gönderilmez).
+    if let region {
+      fields["country"] = .string(region.country)
+      fields["city"] = .string(region.city)
+    }
+    let body: JSONValue = .object(fields)
     guard (try? await APIClient.shared.send("POST", "/push/device", body: body)) != nil else { return }
     LocalStore.set(signature, for: Self.signatureKey)
   }
