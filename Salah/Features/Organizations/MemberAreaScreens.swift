@@ -14,10 +14,20 @@ struct MemberScreen<Content: View>: View {
           .padding(14).padding(.bottom, 84)
       }
       .scrollIndicators(.hidden)
+      .scrollDismissesKeyboard(.interactively)
       .refreshable { await onRefresh?() }
     }
     .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
+    .toolbar {
+      ToolbarItemGroup(placement: .keyboard) {
+        Spacer()
+        Button(t("zakat.keyboardDone")) {
+          Haptics.impact(.light)
+          UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        }
+      }
+    }
   }
 }
 
@@ -35,7 +45,7 @@ private struct MemberStateView<Ready: View>: View {
     } else if store.failed {
       VStack(alignment: .leading, spacing: 12) {
         Text(t("member.error")).font(.subheadline).foregroundStyle(tokens.textSecondary)
-        AppButton(title: t("common.retry"), variant: .outline) { Task { await store.load() } }.frame(maxWidth: 180)
+        AppButton(title: t("common.retry"), variant: .outline, loading: store.loading) { Task { await store.load() } }.frame(maxWidth: 180)
       }
     } else {
       ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, minHeight: 120)
@@ -51,7 +61,7 @@ struct MemberAreaListView: View {
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberScreen(title: t("member.title"), onRefresh: { await store.load() }) {
+    MemberScreen(title: t("member.title"), onRefresh: { await store.load(userInitiated: true) }) {
       MemberStateView(store: store) { area in
         MemberQuickLinks(orgId: orgId, area: area)
         chips
@@ -126,12 +136,12 @@ struct MemberItemDetailView: View {
 
   var body: some View {
     MemberScreen(title: store.area?.item(itemId).map { $0.card == .text ? t("member.title") : t("member.kind.\($0.card.rawValue)") } ?? t("member.title"),
-      onRefresh: { await store.load() }) {
+      onRefresh: { await store.load(userInitiated: true) }) {
       MemberStateView(store: store) { area in
         if let item = area.item(itemId) {
           MemberItemCard(store: store, item: item)
         } else {
-          Text(t("member.empty")).font(.subheadline).foregroundStyle(tokens.textSecondary)
+          Text(t("member.itemGone")).font(.subheadline).foregroundStyle(tokens.textSecondary)
         }
       }
     }
@@ -141,20 +151,25 @@ struct MemberItemDetailView: View {
 
 /// Klasik etkinlik/duyuru ekranında bulunamayan kimlik için üye alanı öğesini aynı ekranda gösterir; yoksa `fallback`.
 struct MemberItemInlineView<Fallback: View>: View {
+  @Environment(\.tokens) private var tokens
   let orgId: String
   let itemId: String
   @ViewBuilder var fallback: Fallback
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberStateView(store: store) { area in
-      if let item = area.item(itemId) {
-        MemberItemCard(store: store, item: item)
-      } else {
-        fallback
+    if store.hidden || (store.failed && store.area == nil) {
+      fallback.task { await store.load() }
+    } else {
+      MemberStateView(store: store) { area in
+        if let item = area.item(itemId) {
+          MemberItemCard(store: store, item: item)
+        } else {
+          Text(t("member.itemGone")).font(.subheadline).foregroundStyle(tokens.textSecondary)
+        }
       }
+      .task { await store.load() }
     }
-    .task { await store.load() }
   }
 }
 
@@ -166,7 +181,7 @@ struct MemberNoticesView: View {
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberScreen(title: t("member.notices.title"), onRefresh: { await store.load() }) {
+    MemberScreen(title: t("member.notices.title"), onRefresh: { await store.load(userInitiated: true) }) {
       MemberStateView(store: store) { area in
         let rows = MemberAreaLogic.noticeRows(area)
         if rows.isEmpty {
@@ -241,7 +256,7 @@ struct MemberCardView: View {
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberScreen(title: t("member.card.title"), onRefresh: { await store.load() }) {
+    MemberScreen(title: t("member.card.title"), onRefresh: { await store.load(userInitiated: true) }) {
       MemberStateView(store: store) { area in
         let profile = area.profile
         VStack(spacing: 14) {
@@ -277,24 +292,25 @@ struct MemberCardView: View {
   }
 }
 
-/// Bildirim tercihleri: dört anahtar. Başarısızlıkta anahtar eski durumuna döner (state yalnız yanıtla değişir).
+/// Bildirim tercihleri: dört anahtar. Anahtar hemen döner (iyimser); sunucu reddederse eski durumuna geri alınır.
 struct MemberPrefsView: View {
   @Environment(\.tokens) private var tokens
   let orgId: String
+  @State private var local: [String]?
+  @State private var syncing = false
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberScreen(title: t("member.prefs.title"), onRefresh: { await store.load() }) {
+    MemberScreen(title: t("member.prefs.title"), onRefresh: { await store.load(userInitiated: true) }) {
       MemberStateView(store: store) { area in
         Text(t("member.prefs.hint")).font(.subheadline).foregroundStyle(tokens.textSecondary)
         Card {
           ForEach(Array(MemberAreaLogic.categoryKeys.enumerated()), id: \.element) { index, key in
             if index > 0 { Divider().overlay(tokens.line).padding(.vertical, 4) }
-            Toggle(isOn: binding(key, muted: area.profile.muted)) {
+            Toggle(isOn: binding(key, muted: local ?? area.profile.muted)) {
               Text(t("member.prefs.\(key)")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
             }
             .tint(tokens.accent).frame(minHeight: 44)
-            .disabled(store.isBusy("prefs"))
           }
         }
       }
@@ -306,9 +322,25 @@ struct MemberPrefsView: View {
     Binding(
       get: { !muted.contains(key) },
       set: { on in
-        Haptics.impact(.medium)
-        Task { await store.run(.preferences(muted: MemberAreaLogic.toggled(muted, key: key, on: on)), key: "prefs") }
+        local = MemberAreaLogic.toggled(muted, key: key, on: on)
+        Task { await sync() }
       })
+  }
+
+  /// Bekleyen yerel durumu sırayla sunucuya yazar; başarısızlıkta yerel durum atılır (sunucudaki değer görünür).
+  private func sync() async {
+    guard !syncing else { return }
+    syncing = true
+    defer { syncing = false }
+    while let want = local {
+      let server = store.area?.profile.muted ?? []
+      if Set(want) == Set(server) { break }
+      if await store.run(.preferences(muted: want), key: "prefs") == false {
+        local = nil
+        return
+      }
+    }
+    local = nil
   }
 }
 
@@ -322,7 +354,7 @@ struct MemberFeedbackView: View {
   private var store: MemberAreaStore { .shared(orgId) }
 
   var body: some View {
-    MemberScreen(title: t("member.feedback.title"), onRefresh: { await store.load() }) {
+    MemberScreen(title: t("member.feedback.title"), onRefresh: { await store.load(userInitiated: true) }) {
       kindPicker
       TextEditor(text: $text)
         .scrollContentBackground(.hidden)

@@ -79,6 +79,8 @@ enum MemberArea {
     var when: String?
     var place: String?
     var teacher: String?
+    /// Oluşturulma zamanı (ISO); sunucu eski ise yok.
+    var created: String?
     var links: [Link] = []
     var options: [String] = []
     var anonymous = false
@@ -97,7 +99,7 @@ enum MemberArea {
     var actions: [Action] = []
 
     enum CodingKeys: String, CodingKey {
-      case id, kind, card, title, body, pinned, start, end, when, place, teacher, links, options, anonymous
+      case id, kind, card, title, body, pinned, start, end, when, place, teacher, created, links, options, anonymous
       case capacity, goal, progress, value, count, waiting, contributed, totals, closed, full, mine, actions
     }
 
@@ -117,6 +119,7 @@ enum MemberArea {
       when = opt(.when)
       place = opt(.place)
       teacher = opt(.teacher)
+      created = opt(.created)
       links = ((opt(.links) as [Failable<Link>]?) ?? []).compactMap(\.value)
       options = opt(.options) ?? []
       anonymous = opt(.anonymous) ?? false
@@ -317,9 +320,30 @@ enum MemberAreaLogic {
 
   static func counterText(_ item: MemberArea.Item) -> String? {
     guard let count = item.count else { return nil }
-    var text = item.capacity.map { t("member.capacity", ["count": count, "capacity": $0]) } ?? t("member.participants", ["count": count])
+    var text = item.capacity.map { t("member.capacity", ["count": count, "capacity": $0]) } ?? participantsText(count)
     if let waiting = item.waiting, waiting > 0 { text += " · " + t("member.waiting", ["n": waiting]) }
     return text
+  }
+
+  /// Uygulama i18n'i çoğul eki desteklemiyor: n == 1 için ayrı `*One` anahtarları.
+  static func participantsText(_ n: Int) -> String { t(n == 1 ? "member.participantsOne" : "member.participants", ["count": n]) }
+  static func daysLeftText(_ n: Int) -> String { t(n == 1 ? "member.daysLeftOne" : "member.daysLeft", ["n": n]) }
+  static func votesText(_ n: Int) -> String { t(n == 1 ? "member.votesOne" : "member.votes", ["n": n]) }
+
+  /// Arapça-Hint (٠-٩) ve Doğu Arapça-Hint (۰-۹) rakamlarını Latin rakama çevirir.
+  static func latinDigits(_ text: String) -> String {
+    String(text.unicodeScalars.map { scalar -> Character in
+      switch scalar.value {
+      case 0x0660...0x0669: Character(UnicodeScalar(scalar.value - 0x0660 + 0x30)!)
+      case 0x06F0...0x06F9: Character(UnicodeScalar(scalar.value - 0x06F0 + 0x30)!)
+      default: Character(scalar)
+      }
+    })
+  }
+
+  /// Katkı alanı ön değeri: yalnız kullanıcının kendi katkısı (grubun toplamı değil).
+  static func contributionPrefill(_ item: MemberArea.Item) -> String {
+    item.mine.answer.flatMap { Int(latinDigits($0)) }.map(String.init) ?? ""
   }
 
   enum Dues: Equatable { case none, reported, verified }
@@ -344,7 +368,7 @@ enum MemberAreaLogic {
 
   /// Katkı girişi: 0..goal tamsayı; geçersizse nil.
   static func contribution(_ text: String, goal: Double?) -> Int? {
-    guard let value = Int(text.trimmingCharacters(in: .whitespaces)), value >= 0 else { return nil }
+    guard let value = Int(latinDigits(text).trimmingCharacters(in: .whitespaces)), value >= 0 else { return nil }
     if let goal, Double(value) > goal { return nil }
     return value
   }
@@ -357,6 +381,8 @@ enum MemberAreaLogic {
 
   /// Geri sayım: 0 bugün, n gelecek gün; geçmişse nil.
   static func daysLeft(_ item: MemberArea.Item, now: Date = Date(), calendar: Calendar = .current) -> Int? {
+    if item.closed { return nil }
+    if let end = OrgLogic.date(item.end), end < now { return nil }
     guard let date = OrgLogic.date(item.when) ?? OrgLogic.date(item.start) else { return nil }
     let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: date)).day ?? -1
     return days >= 0 ? days : nil
@@ -407,7 +433,7 @@ enum MemberAreaLogic {
   static func noticeRows(_ area: MemberArea.Area) -> [NoticeRow] {
     let classic = area.notices.map { NoticeRow(id: $0.id, title: $0.title, body: $0.body, date: $0.startsAt, unread: !$0.read, classic: true) }
     let cards = area.items.filter { $0.card == .notice }.map {
-      NoticeRow(id: $0.id, title: $0.title, body: $0.body, date: $0.start ?? $0.when, unread: $0.mine.answer == nil, classic: false)
+      NoticeRow(id: $0.id, title: $0.title, body: $0.body, date: $0.start ?? $0.when ?? $0.created, unread: $0.mine.answer == nil, classic: false)
     }
     return (classic + cards).sorted { (OrgLogic.date($0.date) ?? .distantPast) > (OrgLogic.date($1.date) ?? .distantPast) }
   }
@@ -438,12 +464,16 @@ enum MemberAreaAPI {
 @Observable
 final class MemberAreaStore {
   private static var cache: [String: MemberAreaStore] = [:]
+  /// Önbellek kullanıcıya bağlıdır: oturum değişince başka kullanıcının verisi görünmez.
   static func shared(_ org: String) -> MemberAreaStore {
-    if let store = cache[org] { return store }
+    let key = (AuthStore.shared.user?.id ?? "") + "|" + org
+    if let store = cache[key] { return store }
     let store = MemberAreaStore(org: org)
-    cache[org] = store
+    cache[key] = store
     return store
   }
+  /// Çıkışta tüm üye alanı verisini siler.
+  static func clearAll() { cache.removeAll() }
 
   let org: String
   var area: MemberArea.Area?
@@ -452,18 +482,26 @@ final class MemberAreaStore {
   /// 404: üyelik yok, blok gizlenir.
   var hidden = false
   private(set) var busy: Set<String> = []
+  /// Sıra dışı yanıtlar: yalnız en son başlatılan komut, ve komutla çakışmayan yükleme uygulanır.
+  @ObservationIgnored private var commandSeq = 0
+  @ObservationIgnored private var commandsInFlight = 0
+  @ObservationIgnored private var mutationEpoch = 0
 
   private init(org: String) { self.org = org }
 
   func isBusy(_ key: String) -> Bool { busy.contains(key) }
 
-  func load() async {
+  /// `userInitiated`: kullanıcı çekip yeniledi; veri varken başarısız olursa uyarı gösterilir.
+  func load(userInitiated: Bool = false) async {
     guard !loading else { return }
     loading = true
     defer { loading = false }
+    let epoch = mutationEpoch
     do {
       let result = try await MemberAreaAPI.fetch(org)
       if Task.isCancelled { return }
+      // Yükleme sürerken bir komut başladı ya da bitti: komutun yanıtı daha günceldir.
+      guard epoch == mutationEpoch, commandsInFlight == 0 else { return }
       area = result
       failed = false
       hidden = false
@@ -475,6 +513,8 @@ final class MemberAreaStore {
         failed = false
       } else if area == nil {
         failed = true
+      } else if userInitiated {
+        Toast.error(t("member.error"))
       }
     }
   }
@@ -484,11 +524,26 @@ final class MemberAreaStore {
   func run(_ command: MemberArea.Command, key: String, silent: Bool = false) async -> Bool {
     guard !busy.contains(key) else { return false }
     busy.insert(key)
-    defer { busy.remove(key) }
+    commandSeq += 1
+    let seq = commandSeq
+    commandsInFlight += 1
+    mutationEpoch += 1
+    var finished = false
+    func finish() {
+      guard !finished else { return }
+      finished = true
+      busy.remove(key)
+      commandsInFlight -= 1
+      mutationEpoch += 1
+    }
+    defer { finish() }
     do {
       let result = try await MemberAreaAPI.send(org, command)
-      area = result
-      hidden = false
+      // Daha yeni bir komut başladıysa onun yanıtı geçerlidir.
+      if seq == commandSeq {
+        area = result
+        hidden = false
+      }
       if !silent { Haptics.notify(.success) }
       return true
     } catch {
@@ -498,6 +553,7 @@ final class MemberAreaStore {
         hidden = true
       } else {
         AppAlert.error(t("common.error"), t("member.actionError"))
+        finish()
         await load()
       }
       return false

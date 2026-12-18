@@ -541,7 +541,7 @@ struct OrganizationView: View {
       let result = try await OrganizationAPI.page(id, eventId: activity?.eventId, announcementId: activity?.announcementId)
       if Task.isCancelled { return false }
       page = result
-      if MemberAreaLogic.nativeEnabled(result.communityNative) && activity == nil { await MemberAreaStore.shared(id).load() }
+      if MemberAreaLogic.nativeEnabled(result.communityNative) && activity == nil { Task { await MemberAreaStore.shared(id).load() } }
       return true
     } catch {
       if !Task.isCancelled && !(error is CancellationError) && page == nil { failed = true }

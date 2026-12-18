@@ -151,4 +151,55 @@ struct MemberAreaTests {
     #expect(rows.map(\.id) == ["c1", "n1"])
     #expect(rows[0].unread && !rows[0].classic && !rows[1].unread && rows[1].classic)
   }
+
+  @Test func contributionPrefillIsOwnNotGroupTotal() {
+    var item = MemberArea.Item(id: "g")
+    item.contributed = 250
+    #expect(MemberAreaLogic.contributionPrefill(item) == "")
+    item.mine.answer = "yes"
+    #expect(MemberAreaLogic.contributionPrefill(item) == "")
+    item.mine.answer = "20"
+    #expect(MemberAreaLogic.contributionPrefill(item) == "20")
+  }
+
+  @Test func noticeDateFallsBackToCreated() throws {
+    let a = try area(#"""
+    {"items":[{"id":"a","card":"notice","created":"2026-03-01T00:00:00Z"},
+      {"id":"b","card":"notice","created":"2026-01-01T00:00:00Z","when":"2026-05-01T00:00:00Z"},
+      {"id":"c","card":"notice","created":"2026-01-01T00:00:00Z","start":"2026-02-01T00:00:00Z","when":"2026-09-01T00:00:00Z"}]}
+    """#)
+    let rows = MemberAreaLogic.noticeRows(a)
+    #expect(rows.map(\.id) == ["b", "a", "c"])
+    #expect(rows.first { $0.id == "a" }?.date == "2026-03-01T00:00:00Z")
+    #expect(rows.first { $0.id == "c" }?.date == "2026-02-01T00:00:00Z")
+  }
+
+  @Test func arabicIndicDigitsParse() {
+    #expect(MemberAreaLogic.latinDigits("٠١٢٣٤٥٦٧٨٩") == "0123456789")
+    #expect(MemberAreaLogic.latinDigits("۰۱۲۳۴۵۶۷۸۹") == "0123456789")
+    #expect(MemberAreaLogic.contribution("١٢", goal: 100) == 12)
+    #expect(MemberAreaLogic.contribution("۱۰۱", goal: 100) == nil)
+  }
+
+  @Test func daysLeftHiddenWhenClosedOrEnded() {
+    let calendar = Calendar(identifier: .gregorian)
+    let now = ISO8601DateFormatter().date(from: "2026-12-17T10:00:00Z")!
+    var item = MemberArea.Item(id: "e")
+    item.when = "2026-12-17T20:00:00Z"
+    #expect(MemberAreaLogic.daysLeft(item, now: now, calendar: calendar) == 0)
+    item.closed = true
+    #expect(MemberAreaLogic.daysLeft(item, now: now, calendar: calendar) == nil)
+    item.closed = false
+    item.end = "2026-12-17T09:00:00Z"
+    #expect(MemberAreaLogic.daysLeft(item, now: now, calendar: calendar) == nil)
+  }
+
+  @Test func pluralOneKeys() {
+    #expect(MemberAreaLogic.daysLeftText(1) == t("member.daysLeftOne", ["n": 1]))
+    #expect(MemberAreaLogic.daysLeftText(3) == t("member.daysLeft", ["n": 3]))
+    #expect(MemberAreaLogic.participantsText(1) == t("member.participantsOne", ["count": 1]))
+    #expect(MemberAreaLogic.votesText(1) == t("member.votesOne", ["n": 1]))
+    #expect(MemberAreaLogic.votesText(2) == t("member.votes", ["n": 2]))
+    #expect(MemberAreaLogic.daysLeftText(1) != "member.daysLeftOne")
+  }
 }

@@ -50,7 +50,7 @@ struct MemberAreaBlock: View {
       Card {
         VStack(alignment: .leading, spacing: 12) {
           Text(t("member.error")).font(.subheadline).foregroundStyle(tokens.textSecondary)
-          AppButton(title: t("common.retry"), variant: .outline) { Task { await store.load() } }.frame(maxWidth: 180)
+          AppButton(title: t("common.retry"), variant: .outline, loading: store.loading) { Task { await store.load() } }.frame(maxWidth: 180)
         }
       }
     } else {
@@ -167,7 +167,7 @@ struct MemberItemCard: View {
           .foregroundStyle(item.card == .event ? tokens.accentText : tokens.textSecondary).tabularNumbers()
       }
       if item.card == .event, let days = MemberAreaLogic.daysLeft(item) {
-        Text(days == 0 ? t("member.today") : t("member.daysLeft", ["n": days]))
+        Text(days == 0 ? t("member.today") : MemberAreaLogic.daysLeftText(days))
           .font(.system(size: 13, weight: .semibold)).foregroundStyle(gold)
       }
       if let teacher = item.teacher, !teacher.isEmpty {
@@ -298,7 +298,7 @@ struct MemberItemCard: View {
       }
     }
     .task(id: item.mine.answer) {
-      amount = item.mine.answer.flatMap { Int($0) }.map(String.init) ?? String(Int(item.contributed))
+      amount = MemberAreaLogic.contributionPrefill(item)
     }
   }
 
@@ -346,7 +346,7 @@ struct MemberItemCard: View {
             .multilineTextAlignment(.leading)
           Spacer(minLength: 6)
           if let totals = item.totals, index < totals.count {
-            Text(t("member.votes", ["n": totals[index]])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+            Text(MemberAreaLogic.votesText(totals[index])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
           }
         }
         if let fraction {

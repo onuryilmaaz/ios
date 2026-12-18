@@ -125,6 +125,7 @@ final class AuthStore {
     isAuthenticated = false
     RamadanStore.shared.reset()
     HatimPlanStore.shared.reset()
+    MemberAreaStore.clearAll()
   }
 
   #if DEBUG
