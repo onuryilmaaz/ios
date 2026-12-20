@@ -485,3 +485,56 @@ extension PrayerGuideTests {
     }
   }
 }
+
+@MainActor
+struct LearnMemoryTests {
+  @Test func relatedLessons() {
+    let ids = Set(MemoryLesson.all.map(\.id))
+    let steps = PrayerGuide.guides.flatMap(\.steps)
+    #expect(Set(steps.flatMap { $0.study ?? [] }).count == 14)
+    for step in steps {
+      let links = step.study ?? []
+      #expect(ids.isSuperset(of: links))
+      if step.title == "Kıyam" { #expect(links.contains("s1")) }
+    }
+  }
+
+  @Test func contentAndQuestions() {
+    let lessons = MemoryLesson.all
+    #expect(Set(lessons.map(\.id)).count == 24)
+    #expect(lessons.compactMap(\.surah).sorted() == [1] + Array(105...114))
+    #expect(lessons.first?.lines.count == 7)
+    #expect(lessons.flatMap(\.lines).count == 106)
+    for lesson in lessons {
+      #expect(!lesson.lines.isEmpty)
+      for (i, line) in lesson.lines.enumerated() {
+        let answers = lesson.choices(i)
+        #expect(Set(answers).count == 3)
+        #expect(answers.filter { $0 == line.answer }.count == 1)
+        #expect(!line.reading.isEmpty && !line.meaning.isEmpty && !line.answer.isEmpty)
+        if lesson.surah != nil {
+          #expect(line.audio.hasPrefix("diyanet/tecvid/uygulama/"))
+          #expect(line.words?.allSatisfy { !$0.audio.isEmpty && !$0.meaning.isEmpty } == true)
+        } else {
+          #expect(line.audio.hasPrefix("https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/"))
+          #expect(line.end == 0 || (line.end ?? 0) > (line.start ?? 0))
+          if i > 0 { #expect(lesson.lines[i-1].end == line.start) }
+        }
+      }
+    }
+    for id in ["quran","memory","prayer"] {
+      #expect(Bundle.main.url(forResource: "learn_entry_" + id, withExtension: "json", subdirectory: "lottie") != nil)
+    }
+  }
+
+  @Test func resumeIsScopedAndBounded() throws {
+    let lesson = try #require(MemoryLesson.all.first)
+    let key = "memory-test-" + UUID().uuidString
+    defer { LocalStore.remove(key + ".memory.last", key + ".memory." + lesson.id) }
+    lesson.save(key, 4)
+    #expect(lesson.cursor(key) == 4)
+    #expect(lesson.cursor(key + ".other") == 0)
+    lesson.save(key, 500)
+    #expect(lesson.cursor(key) == lesson.lines.count - 1)
+  }
+}

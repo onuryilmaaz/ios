@@ -8,6 +8,7 @@ struct PrayerGuide: Decodable, Identifiable {
     let rakat, motion: Int?
     let male, female: String?
     let audio: String
+    let study: [String]?
     let alternateAudio, alternateNarration: String?
 
     func presented(woman: Bool) -> Step {
@@ -17,7 +18,7 @@ struct PrayerGuide: Decodable, Identifiable {
                   diagram: woman ? diagram.replacingOccurrences(of: "learn_prayer_", with: "learn_prayer_woman_") : diagram,
                   narration: woman ? alternateNarration ?? narration : narration,
                   rakat: rakat, motion: motion, male: nil, female: nil,
-                  audio: woman ? alternateAudio ?? audio : audio, alternateAudio: nil, alternateNarration: nil)
+                  audio: woman ? alternateAudio ?? audio : audio, study: study, alternateAudio: nil, alternateNarration: nil)
     }
   }
   let rakats: Int?
@@ -63,7 +64,9 @@ struct PrayerGuide: Decodable, Identifiable {
 
 struct LearnEntryView: View {
   var body: some View {
-    if Localizer.shared.language == .tr, let user = AuthStore.shared.user,
+    if DebugLaunch.learn == "learn-entry" {
+      LearnChoiceView(key: "debug.learn.entry")
+    } else if Localizer.shared.language == .tr, let user = AuthStore.shared.user,
        user.roles?.contains("admin") == true, !PrayerGuide.guides.isEmpty, DebugLaunch.learn == nil {
       LearnChoiceView(key: "@salah_learn_focus_v1_\(user.id)").id(user.id)
     } else { LearnHubView() }
@@ -75,6 +78,8 @@ private struct LearnChoiceView: View {
   let key: String
   @State private var focus: String?
   @State private var active: PrayerGuide?
+  @State private var resumeMemory = false
+  @State private var linkedLesson: String?
   @State private var woman: Bool
   @State private var school: String
   @State private var watching = false
@@ -84,11 +89,19 @@ private struct LearnChoiceView: View {
     let saved = LocalStore.string(key + ".school")
     _school = State(initialValue: PrayerGuide.schools.first { $0.school == saved }?.school ?? "hanafi")
     _woman = State(initialValue: LocalStore.string(key + ".illustration") == "woman")
-    _focus = State(initialValue: LocalStore.string(key))
+    #if DEBUG
+    if DebugLaunch.learn == "learn-entry", let lesson = UserDefaults.standard.string(forKey: "SalahDebugMemoryLesson") {
+      _linkedLesson = State(initialValue: MemoryLesson.all.first { $0.id == lesson }?.id)
+    }
+    #endif
   }
 
   var body: some View {
-    if focus == "quran" {
+    if focus == "memory" || linkedLesson != nil {
+      MemoryScreen(storage: key, linkedLesson: linkedLesson, resume: resumeMemory) {
+        if linkedLesson != nil { linkedLesson = nil } else { choose(nil) }
+      }
+    } else if focus == "quran" {
       LearnHubView(changeGoal: { choose(nil) })
     } else {
       VStack(spacing: 0) {
@@ -110,7 +123,7 @@ private struct LearnChoiceView: View {
                       watching = true
                     }
                   }
-                  PrayerPractice(guide: active, key: key, close: back, scroll: scroll, woman: woman).id(active.school)
+                  PrayerPractice(guide: active, key: key, close: back, scroll: scroll, woman: woman, openLesson: { linkedLesson = $0 }).id(active.school)
                 }
               } else if focus == "prayer" {
                 heading("Namaz kılmayı öğren")
@@ -120,14 +133,19 @@ private struct LearnChoiceView: View {
                   let index = guide.savedIndex(key)
                   card(guide.title + guide.lengthLabel, index > guide.steps.count ? "Tamamlandı · Tekrar et" :
                         index == guide.steps.count ? "Kendini dene" : "Adım \(index + 1) / \(guide.steps.count) · \(guide.steps[index].title)") {
+                    LocalStore.set(guide.id, for: key + ".last." + school)
                     active = guide
                   }
                 }
                 Text("Kaynaklar · Diyanet Namaz İlmihali ve abdest rehberi, TDV İslâm Ansiklopedisi (Abdest, Mesh, Namaz, Kıyam, Kunut, Ka‘de, Celse, Secde, Rek‘at ve Vitir Namazı). Her mezhep için bir örnek uygulama gösterilir.").font(.footnote).foregroundStyle(tokens.textSecondary)
               } else {
-                heading("Ne öğrenmek istiyorsun?")
-                card("Kur’an öğren", "Elif-Ba, tecvid, kelimeler ve okuyuş pratiği") { choose("quran") }
-                card("Namaz kılmayı öğren", "Abdest, sünnetler, farzlar ve vitir · Önizleme") { choose("prayer") }
+                LearnStart(storage: key, guides: PrayerGuide.guides.filter { $0.school == school }) { destination, resume in
+                  resumeMemory = resume && destination == "memory"
+                  choose(destination)
+                  if destination == "prayer", resume {
+                    active = PrayerGuide.guides.first { $0.school == school && $0.id == LocalStore.string(key + ".last." + school) }
+                  }
+                }
               }
             }.padding(16).padding(.bottom, 90)
           }.id(active?.id ?? focus ?? "start")
@@ -142,6 +160,7 @@ private struct LearnChoiceView: View {
         LocalStore.set(value, for: key + ".school")
         if let id = active?.id {
           active = PrayerGuide.guides.first { $0.school == value && $0.id == id }
+          LocalStore.set(id, for: key + ".last." + value)
         }
       }
       .onChange(of: woman) { _, value in
@@ -157,7 +176,7 @@ private struct LearnChoiceView: View {
 
   private func choose(_ value: String?) {
     focus = value
-    LocalStore.set(value, for: key)
+    if let value { LocalStore.set(value, for: key) }
   }
 
   private func heading(_ title: String) -> some View {
@@ -276,7 +295,9 @@ private struct PrayerPractice: View {
   @State private var index: Int
   @State private var retry = false
 
-  init(guide: PrayerGuide, key: String, close: @escaping () -> Void, scroll: ScrollViewProxy, woman: Bool) {
+  let openLesson: (String) -> Void
+  init(guide: PrayerGuide, key: String, close: @escaping () -> Void, scroll: ScrollViewProxy, woman: Bool, openLesson: @escaping (String) -> Void) {
+    self.openLesson = openLesson
     self.guide = guide
     self.woman = woman
     self.key = guide.progressKey(key)
@@ -299,6 +320,9 @@ private struct PrayerPractice: View {
         Text(step.title).font(.title2.bold())
         PrayerMedia(step: step).id("\(index)-\(woman)")
         Text(step.body).font(.title3).lineSpacing(5)
+        if let ids = step.study {
+          RelatedMemory(ids: ids, open: openLesson)
+        }
         LearnButton(title: index + 1 == count ? "Kendini dene" : "Sonraki adım") { move(index + 1) }
       } else if index == count {
         Text(guide.question).font(.title2.bold())

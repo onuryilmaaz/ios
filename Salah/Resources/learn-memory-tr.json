@@ -1,0 +1,2181 @@
+[
+  {
+    "id": "s1",
+    "title": "Fâtiha",
+    "note": "1. sûre",
+    "surah": 1,
+    "lines": [
+      {
+        "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+        "reading": "Bismillahirrahmanirrahim",
+        "meaning": "Rahman ve Rahim olan Allah'ın adıyla",
+        "words": [
+          {
+            "text": "بِسْمِ",
+            "meaning": "adıyla",
+            "audio": "learnwords/001_001_001.mp3"
+          },
+          {
+            "text": "ٱللَّهِ",
+            "meaning": "Allah'ın",
+            "audio": "learnwords/001_001_002.mp3"
+          },
+          {
+            "text": "ٱلرَّحْمَـٰنِ",
+            "meaning": "Rahman",
+            "audio": "learnwords/001_001_003.mp3"
+          },
+          {
+            "text": "ٱلرَّحِيمِ",
+            "meaning": "Rahim",
+            "audio": "learnwords/001_001_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/besmele.m4a"
+      },
+      {
+        "arabic": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+        "reading": "El hamdü lillahi rabbil alemin",
+        "meaning": "Hamd, Alemlerin Rabbi Allah'a mahsustur",
+        "words": [
+          {
+            "text": "ٱلْحَمْدُ",
+            "meaning": "hamdolsun",
+            "audio": "learnwords/001_002_001.mp3"
+          },
+          {
+            "text": "لِلَّهِ",
+            "meaning": "Allah'a",
+            "audio": "learnwords/001_002_002.mp3"
+          },
+          {
+            "text": "رَبِّ",
+            "meaning": "Rabbi",
+            "audio": "learnwords/001_002_003.mp3"
+          },
+          {
+            "text": "ٱلْعَـٰلَمِينَ",
+            "meaning": "Alemlerin",
+            "audio": "learnwords/001_002_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_1.m4a"
+      },
+      {
+        "arabic": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+        "reading": "Er rahmanir rahıym",
+        "meaning": "O Rahman ve Rahim'dir",
+        "words": [
+          {
+            "text": "ٱلرَّحْمَـٰنِ",
+            "meaning": "(O) Rahman'dır",
+            "audio": "learnwords/001_003_001.mp3"
+          },
+          {
+            "text": "ٱلرَّحِيمِ",
+            "meaning": "Rahim'dir",
+            "audio": "learnwords/001_003_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_2.m4a"
+      },
+      {
+        "arabic": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+        "reading": "Maliki yevmid din",
+        "meaning": "Din Gününün sahibidir",
+        "words": [
+          {
+            "text": "مَـٰلِكِ",
+            "meaning": "sahibidir",
+            "audio": "learnwords/001_004_001.mp3"
+          },
+          {
+            "text": "يَوْمِ",
+            "meaning": "gününün",
+            "audio": "learnwords/001_004_002.mp3"
+          },
+          {
+            "text": "ٱلدِّينِ",
+            "meaning": "Din",
+            "audio": "learnwords/001_004_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_3.m4a"
+      },
+      {
+        "arabic": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+        "reading": "İyyake na’büdü ve iyyake nesteıyn",
+        "meaning": "Ancak Sana kulluk eder ve yalnız Senden yardım dileriz",
+        "words": [
+          {
+            "text": "إِيَّاكَ",
+            "meaning": "ancak sana",
+            "audio": "learnwords/001_005_001.mp3"
+          },
+          {
+            "text": "نَعْبُدُ",
+            "meaning": "kulluk ederiz",
+            "audio": "learnwords/001_005_002.mp3"
+          },
+          {
+            "text": "وَإِيَّاكَ",
+            "meaning": "ancak senden",
+            "audio": "learnwords/001_005_003.mp3"
+          },
+          {
+            "text": "نَسْتَعِينُ",
+            "meaning": "yardım isteriz",
+            "audio": "learnwords/001_005_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_4.m4a"
+      },
+      {
+        "arabic": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+        "reading": "İhdinas sıratal müstekıym",
+        "meaning": "Bizi doğru yola eriştir",
+        "words": [
+          {
+            "text": "ٱهْدِنَا",
+            "meaning": "bizi ilet",
+            "audio": "learnwords/001_006_001.mp3"
+          },
+          {
+            "text": "ٱلصِّرَٰطَ",
+            "meaning": "yola",
+            "audio": "learnwords/001_006_002.mp3"
+          },
+          {
+            "text": "ٱلْمُسْتَقِيمَ",
+            "meaning": "doğru",
+            "audio": "learnwords/001_006_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_5.m4a"
+      },
+      {
+        "arabic": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+        "reading": "Sıratallezine en’amte aleyhim ğayril mağdubi aleyhim ve lad dallin",
+        "meaning": "Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil",
+        "words": [
+          {
+            "text": "صِرَٰطَ",
+            "meaning": "yoluna",
+            "audio": "learnwords/001_007_001.mp3"
+          },
+          {
+            "text": "ٱلَّذِينَ",
+            "meaning": "onlar ki",
+            "audio": "learnwords/001_007_002.mp3"
+          },
+          {
+            "text": "أَنْعَمْتَ",
+            "meaning": "ni'met verdin",
+            "audio": "learnwords/001_007_003.mp3"
+          },
+          {
+            "text": "عَلَيْهِمْ",
+            "meaning": "kimselerin",
+            "audio": "learnwords/001_007_004.mp3"
+          },
+          {
+            "text": "غَيْرِ",
+            "meaning": "değil",
+            "audio": "learnwords/001_007_005.mp3"
+          },
+          {
+            "text": "ٱلْمَغْضُوبِ",
+            "meaning": "gazabedilmiş olanların",
+            "audio": "learnwords/001_007_006.mp3"
+          },
+          {
+            "text": "عَلَيْهِمْ",
+            "meaning": "kendilerine",
+            "audio": "learnwords/001_007_007.mp3"
+          },
+          {
+            "text": "وَلَا",
+            "meaning": "ve değil",
+            "audio": "learnwords/001_007_008.mp3"
+          },
+          {
+            "text": "ٱلضَّآلِّينَ",
+            "meaning": "sapmışların",
+            "audio": "learnwords/001_007_009.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fatiha-suresi/fatiha_6.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s112",
+    "title": "İhlâs",
+    "note": "112. sûre",
+    "surah": 112,
+    "lines": [
+      {
+        "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+        "reading": "Kul hüvallahü ehad",
+        "meaning": "De ki: O Allah bir tektir",
+        "words": [
+          {
+            "text": "قُلْ",
+            "meaning": "de ki",
+            "audio": "learnwords/112_001_001.mp3"
+          },
+          {
+            "text": "هُوَ",
+            "meaning": "O",
+            "audio": "learnwords/112_001_002.mp3"
+          },
+          {
+            "text": "ٱللَّهُ",
+            "meaning": "Allah",
+            "audio": "learnwords/112_001_003.mp3"
+          },
+          {
+            "text": "أَحَدٌ",
+            "meaning": "birdir",
+            "audio": "learnwords/112_001_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/ihlas-suresi/ihlas_suresi_1.m4a"
+      },
+      {
+        "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+        "reading": "Allahüs samed",
+        "meaning": "Allah her şeyden müstağni ve her şey O'na muhtaçtır",
+        "words": [
+          {
+            "text": "ٱللَّهُ",
+            "meaning": "Allah",
+            "audio": "learnwords/112_002_001.mp3"
+          },
+          {
+            "text": "ٱلصَّمَدُ",
+            "meaning": "Samed'dir",
+            "audio": "learnwords/112_002_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/ihlas-suresi/ihlas_suresi_2.m4a"
+      },
+      {
+        "arabic": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+        "reading": "Lem yelid ve lem yuled",
+        "meaning": "O doğurmamış ve doğmamıştır",
+        "words": [
+          {
+            "text": "لَمْ",
+            "meaning": "doğurmamıştır",
+            "audio": "learnwords/112_003_001.mp3"
+          },
+          {
+            "text": "يَلِدْ",
+            "meaning": "doğurmadı",
+            "audio": "learnwords/112_003_002.mp3"
+          },
+          {
+            "text": "وَلَمْ",
+            "meaning": "ve",
+            "audio": "learnwords/112_003_003.mp3"
+          },
+          {
+            "text": "يُولَدْ",
+            "meaning": "doğurulmamıştır",
+            "audio": "learnwords/112_003_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/ihlas-suresi/ihlas_suresi_3.m4a"
+      },
+      {
+        "arabic": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+        "reading": "Ve lem yekün lehu küfüven ehad",
+        "meaning": "Hiçbir şey O'na denk değildir",
+        "words": [
+          {
+            "text": "وَلَمْ",
+            "meaning": "ve",
+            "audio": "learnwords/112_004_001.mp3"
+          },
+          {
+            "text": "يَكُن",
+            "meaning": "olmamıştır",
+            "audio": "learnwords/112_004_002.mp3"
+          },
+          {
+            "text": "لَّهُۥ",
+            "meaning": "O'nun",
+            "audio": "learnwords/112_004_003.mp3"
+          },
+          {
+            "text": "كُفُوًا",
+            "meaning": "dengi",
+            "audio": "learnwords/112_004_004.mp3"
+          },
+          {
+            "text": "أَحَدٌۢ",
+            "meaning": "hiçbir şey",
+            "audio": "learnwords/112_004_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/ihlas-suresi/ihlas_suresi_4.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s108",
+    "title": "Kevser",
+    "note": "108. sûre",
+    "surah": 108,
+    "lines": [
+      {
+        "arabic": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+        "reading": "İnna a’taynakel kevser",
+        "meaning": "Doğrusu sana pek çok nimet vermişizdir",
+        "words": [
+          {
+            "text": "إِنَّآ",
+            "meaning": "elbette biz",
+            "audio": "learnwords/108_001_001.mp3"
+          },
+          {
+            "text": "أَعْطَيْنَـٰكَ",
+            "meaning": "sana verdik",
+            "audio": "learnwords/108_001_002.mp3"
+          },
+          {
+            "text": "ٱلْكَوْثَرَ",
+            "meaning": "Kevser'i",
+            "audio": "learnwords/108_001_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kevser-suresi/kevser_suresi_1.m4a"
+      },
+      {
+        "arabic": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+        "reading": "Fe salli li rabbike venhar",
+        "meaning": "Öyleyse Rabbin için namaz kıl, kurban kes",
+        "words": [
+          {
+            "text": "فَصَلِّ",
+            "meaning": "öyleyse namaz kıl",
+            "audio": "learnwords/108_002_001.mp3"
+          },
+          {
+            "text": "لِرَبِّكَ",
+            "meaning": "Rabbin için",
+            "audio": "learnwords/108_002_002.mp3"
+          },
+          {
+            "text": "وَٱنْحَرْ",
+            "meaning": "ve kurban kes",
+            "audio": "learnwords/108_002_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kevser-suresi/kevser_suresi_2.m4a"
+      },
+      {
+        "arabic": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+        "reading": "İnne şanieke hüvel’ebter",
+        "meaning": "Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir",
+        "words": [
+          {
+            "text": "إِنَّ",
+            "meaning": "şüphesiz",
+            "audio": "learnwords/108_003_001.mp3"
+          },
+          {
+            "text": "شَانِئَكَ",
+            "meaning": "sana buğzeden",
+            "audio": "learnwords/108_003_002.mp3"
+          },
+          {
+            "text": "هُوَ",
+            "meaning": "o",
+            "audio": "learnwords/108_003_003.mp3"
+          },
+          {
+            "text": "ٱلْأَبْتَرُ",
+            "meaning": "sonu kesik olandır",
+            "audio": "learnwords/108_003_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kevser-suresi/kevser_suresi_3.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s113",
+    "title": "Felak",
+    "note": "113. sûre",
+    "surah": 113,
+    "lines": [
+      {
+        "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+        "reading": "Kul e’uzü birabbilfelak",
+        "meaning": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım",
+        "words": [
+          {
+            "text": "قُلْ",
+            "meaning": "de ki",
+            "audio": "learnwords/113_001_001.mp3"
+          },
+          {
+            "text": "أَعُوذُ",
+            "meaning": "sığınırım ben",
+            "audio": "learnwords/113_001_002.mp3"
+          },
+          {
+            "text": "بِرَبِّ",
+            "meaning": "Rabbe",
+            "audio": "learnwords/113_001_003.mp3"
+          },
+          {
+            "text": "ٱلْفَلَقِ",
+            "meaning": "karanlığı yarıp sabahı ortaya çıkaran",
+            "audio": "learnwords/113_001_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/felak-suresi/felak_suresi_1.m4a"
+      },
+      {
+        "arabic": "مِن شَرِّ مَا خَلَقَ",
+        "reading": "Minşerri ma halak",
+        "meaning": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım",
+        "words": [
+          {
+            "text": "مِن",
+            "meaning": "şerrinden",
+            "audio": "learnwords/113_002_001.mp3"
+          },
+          {
+            "text": "شَرِّ",
+            "meaning": "şerrinden",
+            "audio": "learnwords/113_002_002.mp3"
+          },
+          {
+            "text": "مَا",
+            "meaning": "şeylerin",
+            "audio": "learnwords/113_002_003.mp3"
+          },
+          {
+            "text": "خَلَقَ",
+            "meaning": "yarattığı",
+            "audio": "learnwords/113_002_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/felak-suresi/felak_suresi_2.m4a"
+      },
+      {
+        "arabic": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "reading": "Ve min şerri ğasikın iza vekab",
+        "meaning": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım",
+        "words": [
+          {
+            "text": "وَمِن",
+            "meaning": "ve",
+            "audio": "learnwords/113_003_001.mp3"
+          },
+          {
+            "text": "شَرِّ",
+            "meaning": "şerrinden",
+            "audio": "learnwords/113_003_002.mp3"
+          },
+          {
+            "text": "غَاسِقٍ",
+            "meaning": "gecenin",
+            "audio": "learnwords/113_003_003.mp3"
+          },
+          {
+            "text": "إِذَا",
+            "meaning": "zaman",
+            "audio": "learnwords/113_003_004.mp3"
+          },
+          {
+            "text": "وَقَبَ",
+            "meaning": "karanlığı çöktüğü",
+            "audio": "learnwords/113_003_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/felak-suresi/felak_suresi_3.m4a"
+      },
+      {
+        "arabic": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
+        "reading": "Ve min şerrinneffasati fiyl’ukad",
+        "meaning": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım",
+        "words": [
+          {
+            "text": "وَمِن",
+            "meaning": "ve",
+            "audio": "learnwords/113_004_001.mp3"
+          },
+          {
+            "text": "شَرِّ",
+            "meaning": "şerrinden",
+            "audio": "learnwords/113_004_002.mp3"
+          },
+          {
+            "text": "ٱلنَّفَّـٰثَـٰتِ",
+            "meaning": "üfleyenlerin",
+            "audio": "learnwords/113_004_003.mp3"
+          },
+          {
+            "text": "فِى",
+            "meaning": "düğümlere",
+            "audio": "learnwords/113_004_004.mp3"
+          },
+          {
+            "text": "ٱلْعُقَدِ",
+            "meaning": "düğümlere",
+            "audio": "learnwords/113_004_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/felak-suresi/felak_suresi_4.m4a"
+      },
+      {
+        "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "reading": "Ve min şerri hasidin iza hased",
+        "meaning": "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım",
+        "words": [
+          {
+            "text": "وَمِن",
+            "meaning": "ve",
+            "audio": "learnwords/113_005_001.mp3"
+          },
+          {
+            "text": "شَرِّ",
+            "meaning": "şerrinden",
+            "audio": "learnwords/113_005_002.mp3"
+          },
+          {
+            "text": "حَاسِدٍ",
+            "meaning": "hasedcinin",
+            "audio": "learnwords/113_005_003.mp3"
+          },
+          {
+            "text": "إِذَا",
+            "meaning": "zaman",
+            "audio": "learnwords/113_005_004.mp3"
+          },
+          {
+            "text": "حَسَدَ",
+            "meaning": "hased ettiği",
+            "audio": "learnwords/113_005_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/felak-suresi/felak_suresi_5.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s114",
+    "title": "Nâs",
+    "note": "114. sûre",
+    "surah": 114,
+    "lines": [
+      {
+        "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "reading": "Kul e’uzü birabbinnas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "قُلْ",
+            "meaning": "de ki",
+            "audio": "learnwords/114_001_001.mp3"
+          },
+          {
+            "text": "أَعُوذُ",
+            "meaning": "sığınırım ben",
+            "audio": "learnwords/114_001_002.mp3"
+          },
+          {
+            "text": "بِرَبِّ",
+            "meaning": "Rabbine",
+            "audio": "learnwords/114_001_003.mp3"
+          },
+          {
+            "text": "ٱلنَّاسِ",
+            "meaning": "insanların",
+            "audio": "learnwords/114_001_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_1.m4a"
+      },
+      {
+        "arabic": "مَلِكِ ٱلنَّاسِ",
+        "reading": "Melikinnas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "مَلِكِ",
+            "meaning": "padişahına",
+            "audio": "learnwords/114_002_001.mp3"
+          },
+          {
+            "text": "ٱلنَّاسِ",
+            "meaning": "insanların",
+            "audio": "learnwords/114_002_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_2.m4a"
+      },
+      {
+        "arabic": "إِلَٰهِ ٱلنَّاسِ",
+        "reading": "İlahinnas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "إِلَـٰهِ",
+            "meaning": "tanrısına",
+            "audio": "learnwords/114_003_001.mp3"
+          },
+          {
+            "text": "ٱلنَّاسِ",
+            "meaning": "insanların",
+            "audio": "learnwords/114_003_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_3.m4a"
+      },
+      {
+        "arabic": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+        "reading": "Min şerrilvesvasil hannas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "مِن",
+            "meaning": "şerrinden",
+            "audio": "learnwords/114_004_001.mp3"
+          },
+          {
+            "text": "شَرِّ",
+            "meaning": "şerrinden",
+            "audio": "learnwords/114_004_002.mp3"
+          },
+          {
+            "text": "ٱلْوَسْوَاسِ",
+            "meaning": "vesvesecinin",
+            "audio": "learnwords/114_004_003.mp3"
+          },
+          {
+            "text": "ٱلْخَنَّاسِ",
+            "meaning": "sinsi",
+            "audio": "learnwords/114_004_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_4.m4a"
+      },
+      {
+        "arabic": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+        "reading": "Elleziy yüvesvisü fiysudurinnas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "ٱلَّذِى",
+            "meaning": "o ki",
+            "audio": "learnwords/114_005_001.mp3"
+          },
+          {
+            "text": "يُوَسْوِسُ",
+            "meaning": "fısıldar",
+            "audio": "learnwords/114_005_002.mp3"
+          },
+          {
+            "text": "فِى",
+            "meaning": "göğüslerine",
+            "audio": "learnwords/114_005_003.mp3"
+          },
+          {
+            "text": "صُدُورِ",
+            "meaning": "göğüslerine",
+            "audio": "learnwords/114_005_004.mp3"
+          },
+          {
+            "text": "ٱلنَّاسِ",
+            "meaning": "insanların",
+            "audio": "learnwords/114_005_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_5.m4a"
+      },
+      {
+        "arabic": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+        "reading": "Minel cinnetivennas",
+        "meaning": "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım",
+        "words": [
+          {
+            "text": "مِنَ",
+            "meaning": "cinlerden",
+            "audio": "learnwords/114_006_001.mp3"
+          },
+          {
+            "text": "ٱلْجِنَّةِ",
+            "meaning": "cinlerden",
+            "audio": "learnwords/114_006_002.mp3"
+          },
+          {
+            "text": "وَٱلنَّاسِ",
+            "meaning": "ve insanlar(dan);",
+            "audio": "learnwords/114_006_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nas-suresi/nas_suresi_6.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s105",
+    "title": "Fîl",
+    "note": "105. sûre",
+    "surah": 105,
+    "lines": [
+      {
+        "arabic": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
+        "reading": "E lem tera keyfe feale rabbüke bi ashabil fıl",
+        "meaning": "Fil sahiplerine Rabbinin ne ettiğini görmedin mi",
+        "words": [
+          {
+            "text": "أَلَمْ",
+            "meaning": "görmedin mi?",
+            "audio": "learnwords/105_001_001.mp3"
+          },
+          {
+            "text": "تَرَ",
+            "meaning": "görmedin mi",
+            "audio": "learnwords/105_001_002.mp3"
+          },
+          {
+            "text": "كَيْفَ",
+            "meaning": "nasıl",
+            "audio": "learnwords/105_001_003.mp3"
+          },
+          {
+            "text": "فَعَلَ",
+            "meaning": "yaptığını",
+            "audio": "learnwords/105_001_004.mp3"
+          },
+          {
+            "text": "رَبُّكَ",
+            "meaning": "Rabbinin",
+            "audio": "learnwords/105_001_005.mp3"
+          },
+          {
+            "text": "بِأَصْحَـٰبِ",
+            "meaning": "sahiplerine",
+            "audio": "learnwords/105_001_006.mp3"
+          },
+          {
+            "text": "ٱلْفِيلِ",
+            "meaning": "fil",
+            "audio": "learnwords/105_001_007.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fil-suresi/fil_suresi_1.m4a"
+      },
+      {
+        "arabic": "أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلࣲ‏",
+        "reading": "E lem yec’al keydehüm fı tadlıl",
+        "meaning": "Onların düzenlerini boşa çıkarmadı mı",
+        "words": [
+          {
+            "text": "أَلَمْ",
+            "meaning": "çıkarmadı mı?",
+            "audio": "learnwords/105_002_001.mp3"
+          },
+          {
+            "text": "يَجْعَلْ",
+            "meaning": "kılmadı mı",
+            "audio": "learnwords/105_002_002.mp3"
+          },
+          {
+            "text": "كَيْدَهُمْ",
+            "meaning": "onların tuzaklarını",
+            "audio": "learnwords/105_002_003.mp3"
+          },
+          {
+            "text": "فِى",
+            "meaning": "boşa",
+            "audio": "learnwords/105_002_004.mp3"
+          },
+          {
+            "text": "تَضْلِيلٍۢ",
+            "meaning": "boşa",
+            "audio": "learnwords/105_002_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fil-suresi/fil_suresi_2.m4a"
+      },
+      {
+        "arabic": "وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ",
+        "reading": "Ve ersele aleyhim tayran ebabıl",
+        "meaning": "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi",
+        "words": [
+          {
+            "text": "وَأَرْسَلَ",
+            "meaning": "ve gönderdi",
+            "audio": "learnwords/105_003_001.mp3"
+          },
+          {
+            "text": "عَلَيْهِمْ",
+            "meaning": "üzerlerine",
+            "audio": "learnwords/105_003_002.mp3"
+          },
+          {
+            "text": "طَيْرًا",
+            "meaning": "kuşlar",
+            "audio": "learnwords/105_003_003.mp3"
+          },
+          {
+            "text": "أَبَابِيلَ",
+            "meaning": "sürü sürü",
+            "audio": "learnwords/105_003_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fil-suresi/fil_suresi_3.m4a"
+      },
+      {
+        "arabic": "تَرۡمِيهِم بِحِجَارَةࣲ مِّن سِجِّيلࣲ‏",
+        "reading": "Termıhim bi hıcaratin min siccıl",
+        "meaning": "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi",
+        "words": [
+          {
+            "text": "تَرْمِيهِم",
+            "meaning": "onlara atıyorlardı",
+            "audio": "learnwords/105_004_001.mp3"
+          },
+          {
+            "text": "بِحِجَارَةٍۢ",
+            "meaning": "sertleşmiş taşlar",
+            "audio": "learnwords/105_004_002.mp3"
+          },
+          {
+            "text": "مِّن",
+            "meaning": "çamurdan",
+            "audio": "learnwords/105_004_003.mp3"
+          },
+          {
+            "text": "سِجِّيلٍۢ",
+            "meaning": "pişmiş çamurdan",
+            "audio": "learnwords/105_004_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fil-suresi/fil_suresi_4.m4a"
+      },
+      {
+        "arabic": "فَجَعَلَهُمۡ كَعَصۡفࣲ مَّأۡكُولِۭ",
+        "reading": "Fecealehüm keasfin me’kul",
+        "meaning": "Sonunda onları, yenilmiş ekin gibi yaptı",
+        "words": [
+          {
+            "text": "فَجَعَلَهُمْ",
+            "meaning": "nihayet onları yaptı",
+            "audio": "learnwords/105_005_001.mp3"
+          },
+          {
+            "text": "كَعَصْفٍۢ",
+            "meaning": "ekin yaprağı gibi",
+            "audio": "learnwords/105_005_002.mp3"
+          },
+          {
+            "text": "مَّأْكُولٍۭ",
+            "meaning": "yenmiş",
+            "audio": "learnwords/105_005_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/fil-suresi/fil_suresi_5.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s106",
+    "title": "Kureyş",
+    "note": "106. sûre",
+    "surah": 106,
+    "lines": [
+      {
+        "arabic": "لِإِيلَٰفِ قُرَيۡشٍ",
+        "reading": "Li iylafi kurayş",
+        "meaning": "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır",
+        "words": [
+          {
+            "text": "لِإِيلَـٰفِ",
+            "meaning": "alıştırdığı için",
+            "audio": "learnwords/106_001_001.mp3"
+          },
+          {
+            "text": "قُرَيْشٍ",
+            "meaning": "Kureyşi",
+            "audio": "learnwords/106_001_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kureys-suresi/kureys_suresi_1.m4a"
+      },
+      {
+        "arabic": "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+        "reading": "İylafihim rıhleteş şitai ves sayf",
+        "meaning": "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır",
+        "words": [
+          {
+            "text": "إِۦلَـٰفِهِمْ",
+            "meaning": "onları alıştırdığı için",
+            "audio": "learnwords/106_002_001.mp3"
+          },
+          {
+            "text": "رِحْلَةَ",
+            "meaning": "yolculuğuna",
+            "audio": "learnwords/106_002_002.mp3"
+          },
+          {
+            "text": "ٱلشِّتَآءِ",
+            "meaning": "kış",
+            "audio": "learnwords/106_002_003.mp3"
+          },
+          {
+            "text": "وَٱلصَّيْفِ",
+            "meaning": "ve yaz",
+            "audio": "learnwords/106_002_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kureys-suresi/kureys_suresi_2.m4a"
+      },
+      {
+        "arabic": "فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ",
+        "reading": "Felya’büdu rabbe hazelbeyt",
+        "meaning": "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler",
+        "words": [
+          {
+            "text": "فَلْيَعْبُدُوا۟",
+            "meaning": "kulluk etsinler",
+            "audio": "learnwords/106_003_001.mp3"
+          },
+          {
+            "text": "رَبَّ",
+            "meaning": "Rabbine",
+            "audio": "learnwords/106_003_002.mp3"
+          },
+          {
+            "text": "هَـٰذَا",
+            "meaning": "bu",
+            "audio": "learnwords/106_003_003.mp3"
+          },
+          {
+            "text": "ٱلْبَيْتِ",
+            "meaning": "evin",
+            "audio": "learnwords/106_003_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kureys-suresi/kureys_suresi_3.m4a"
+      },
+      {
+        "arabic": "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعࣲ وَءَامَنَهُم مِّنۡ خَوۡفِۭ",
+        "reading": "Ellezı at’amehüm min cuıv ve amenehüm min havf",
+        "meaning": "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler",
+        "words": [
+          {
+            "text": "ٱلَّذِىٓ",
+            "meaning": "o ki",
+            "audio": "learnwords/106_004_001.mp3"
+          },
+          {
+            "text": "أَطْعَمَهُم",
+            "meaning": "onları yedirip",
+            "audio": "learnwords/106_004_002.mp3"
+          },
+          {
+            "text": "مِّن",
+            "meaning": "açlıktan (kurtardı)",
+            "audio": "learnwords/106_004_003.mp3"
+          },
+          {
+            "text": "جُوعٍۢ",
+            "meaning": "açlıktan",
+            "audio": "learnwords/106_004_004.mp3"
+          },
+          {
+            "text": "وَءَامَنَهُم",
+            "meaning": "ve onları güvene kavuşturdu",
+            "audio": "learnwords/106_004_005.mp3"
+          },
+          {
+            "text": "مِّنْ",
+            "meaning": "korkudan",
+            "audio": "learnwords/106_004_006.mp3"
+          },
+          {
+            "text": "خَوْفٍۭ",
+            "meaning": "korkudan",
+            "audio": "learnwords/106_004_007.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kureys-suresi/kureys_suresi_4.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s107",
+    "title": "Maûn",
+    "note": "107. sûre",
+    "surah": 107,
+    "lines": [
+      {
+        "arabic": "أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ",
+        "reading": "E raeytellezi yükezzibü bid din",
+        "meaning": "Dini yalan sayanı gördün mü",
+        "words": [
+          {
+            "text": "أَرَءَيْتَ",
+            "meaning": "gördün mü?",
+            "audio": "learnwords/107_001_001.mp3"
+          },
+          {
+            "text": "ٱلَّذِى",
+            "meaning": "kimseyi",
+            "audio": "learnwords/107_001_002.mp3"
+          },
+          {
+            "text": "يُكَذِّبُ",
+            "meaning": "yalanlayan",
+            "audio": "learnwords/107_001_003.mp3"
+          },
+          {
+            "text": "بِٱلدِّينِ",
+            "meaning": "dini",
+            "audio": "learnwords/107_001_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_1.m4a"
+      },
+      {
+        "arabic": "فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ",
+        "reading": "Fe zalikellezi yedu’ul yetim",
+        "meaning": "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur",
+        "words": [
+          {
+            "text": "فَذَٰلِكَ",
+            "meaning": "işte o",
+            "audio": "learnwords/107_002_001.mp3"
+          },
+          {
+            "text": "ٱلَّذِى",
+            "meaning": "iter kakar",
+            "audio": "learnwords/107_002_002.mp3"
+          },
+          {
+            "text": "يَدُعُّ",
+            "meaning": "itip kakar",
+            "audio": "learnwords/107_002_003.mp3"
+          },
+          {
+            "text": "ٱلْيَتِيمَ",
+            "meaning": "öksüzü",
+            "audio": "learnwords/107_002_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_2.m4a"
+      },
+      {
+        "arabic": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+        "reading": "Ve la yehuddu ala taamil miskin",
+        "meaning": "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur",
+        "words": [
+          {
+            "text": "وَلَا",
+            "meaning": "ve",
+            "audio": "learnwords/107_003_001.mp3"
+          },
+          {
+            "text": "يَحُضُّ",
+            "meaning": "teşvik etmez",
+            "audio": "learnwords/107_003_002.mp3"
+          },
+          {
+            "text": "عَلَىٰ",
+            "meaning": "doyurmaya",
+            "audio": "learnwords/107_003_003.mp3"
+          },
+          {
+            "text": "طَعَامِ",
+            "meaning": "doyurmaya",
+            "audio": "learnwords/107_003_004.mp3"
+          },
+          {
+            "text": "ٱلْمِسْكِينِ",
+            "meaning": "yoksulu",
+            "audio": "learnwords/107_003_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_3.m4a"
+      },
+      {
+        "arabic": "فَوَيۡلࣱ لِّلۡمُصَلِّينَ",
+        "reading": "Fe veylün lil müsallin",
+        "meaning": "Vay o namaz kılanların haline ki",
+        "words": [
+          {
+            "text": "فَوَيْلٌۭ",
+            "meaning": "vay haline",
+            "audio": "learnwords/107_004_001.mp3"
+          },
+          {
+            "text": "لِّلْمُصَلِّينَ",
+            "meaning": "namaz kılanların",
+            "audio": "learnwords/107_004_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_4.m4a"
+      },
+      {
+        "arabic": "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+        "reading": "Ellezine hüm an salatihim sahun",
+        "meaning": "Onlar kıldıkları namazdan gafildirler",
+        "words": [
+          {
+            "text": "ٱلَّذِينَ",
+            "meaning": "ki",
+            "audio": "learnwords/107_005_001.mp3"
+          },
+          {
+            "text": "هُمْ",
+            "meaning": "onlar",
+            "audio": "learnwords/107_005_002.mp3"
+          },
+          {
+            "text": "عَن",
+            "meaning": "namazlarından",
+            "audio": "learnwords/107_005_003.mp3"
+          },
+          {
+            "text": "صَلَاتِهِمْ",
+            "meaning": "namazlarından",
+            "audio": "learnwords/107_005_004.mp3"
+          },
+          {
+            "text": "سَاهُونَ",
+            "meaning": "gaflet ederler",
+            "audio": "learnwords/107_005_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_5.m4a"
+      },
+      {
+        "arabic": "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+        "reading": "Ellezine hüm yüraun",
+        "meaning": "Onlar gösteriş yaparlar",
+        "words": [
+          {
+            "text": "ٱلَّذِينَ",
+            "meaning": "ki",
+            "audio": "learnwords/107_006_001.mp3"
+          },
+          {
+            "text": "هُمْ",
+            "meaning": "onlar",
+            "audio": "learnwords/107_006_002.mp3"
+          },
+          {
+            "text": "يُرَآءُونَ",
+            "meaning": "gösteriş yaparlar",
+            "audio": "learnwords/107_006_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_6.m4a"
+      },
+      {
+        "arabic": "وَيَمۡنَعُونَ ٱلۡمَاعُونَ",
+        "reading": "Ve yemneunel maun",
+        "meaning": "Onlar basit şeyleri dahi vermezler",
+        "words": [
+          {
+            "text": "وَيَمْنَعُونَ",
+            "meaning": "ve esirgerler",
+            "audio": "learnwords/107_007_001.mp3"
+          },
+          {
+            "text": "ٱلْمَاعُونَ",
+            "meaning": "en ufak bir yardımı",
+            "audio": "learnwords/107_007_002.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/maun-suresi/maun_suresi_7.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s109",
+    "title": "Kâfirûn",
+    "note": "109. sûre",
+    "surah": 109,
+    "lines": [
+      {
+        "arabic": "قُلۡ يَٰٓأَيُّهَا ٱلۡكَٰفِرُونَ",
+        "reading": "Kul ya eyyühel kafirun",
+        "meaning": "De ki: \"Ey inkarcılar",
+        "words": [
+          {
+            "text": "قُلْ",
+            "meaning": "de ki",
+            "audio": "learnwords/109_001_001.mp3"
+          },
+          {
+            "text": "يَـٰٓأَيُّهَا",
+            "meaning": "ey",
+            "audio": "learnwords/109_001_002.mp3"
+          },
+          {
+            "text": "ٱلْكَـٰفِرُونَ",
+            "meaning": "inkar edenler",
+            "audio": "learnwords/109_001_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_1.m4a"
+      },
+      {
+        "arabic": "لَآ أَعۡبُدُ مَا تَعۡبُدُونَ",
+        "reading": "La a’büdü ma ta’büdun",
+        "meaning": "Ben sizin taptıklarınıza tapmam",
+        "words": [
+          {
+            "text": "لَآ",
+            "meaning": "ben ibadet etmem",
+            "audio": "learnwords/109_002_001.mp3"
+          },
+          {
+            "text": "أَعْبُدُ",
+            "meaning": "kulluk ederim",
+            "audio": "learnwords/109_002_002.mp3"
+          },
+          {
+            "text": "مَا",
+            "meaning": "şeye",
+            "audio": "learnwords/109_002_003.mp3"
+          },
+          {
+            "text": "تَعْبُدُونَ",
+            "meaning": "sizin taptığınız",
+            "audio": "learnwords/109_002_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_2.m4a"
+      },
+      {
+        "arabic": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+        "reading": "Ve la entüm abidune ma a’büd",
+        "meaning": "Benim taptığıma da sizler tapmazsınız",
+        "words": [
+          {
+            "text": "وَلَآ",
+            "meaning": "ve (etmezsiniz)",
+            "audio": "learnwords/109_003_001.mp3"
+          },
+          {
+            "text": "أَنتُمْ",
+            "meaning": "siz de",
+            "audio": "learnwords/109_003_002.mp3"
+          },
+          {
+            "text": "عَـٰبِدُونَ",
+            "meaning": "ibadeti",
+            "audio": "learnwords/109_003_003.mp3"
+          },
+          {
+            "text": "مَآ",
+            "meaning": "benim taptığıma",
+            "audio": "learnwords/109_003_004.mp3"
+          },
+          {
+            "text": "أَعْبُدُ",
+            "meaning": "kulluk ederim",
+            "audio": "learnwords/109_003_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_3.m4a"
+      },
+      {
+        "arabic": "وَلَآ أَنَا۠ عَابِدࣱ مَّا عَبَدتُّمۡ",
+        "reading": "Ve la ene abidün ma abedtüm",
+        "meaning": "Ben de sizin taptığınıza tapacak değilim",
+        "words": [
+          {
+            "text": "وَلَآ",
+            "meaning": "ve değil(im)",
+            "audio": "learnwords/109_004_001.mp3"
+          },
+          {
+            "text": "أَنَا۠",
+            "meaning": "ben",
+            "audio": "learnwords/109_004_002.mp3"
+          },
+          {
+            "text": "عَابِدٌۭ",
+            "meaning": "ibadet eden",
+            "audio": "learnwords/109_004_003.mp3"
+          },
+          {
+            "text": "مَّا",
+            "meaning": "sizin taptıklarınıza",
+            "audio": "learnwords/109_004_004.mp3"
+          },
+          {
+            "text": "عَبَدتُّمْ",
+            "meaning": "kulluk ettikleriniz",
+            "audio": "learnwords/109_004_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_4.m4a"
+      },
+      {
+        "arabic": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+        "reading": "Ve la entüm abidune ma a’büd",
+        "meaning": "Benim taptığıma da sizler tapmıyorsunuz",
+        "words": [
+          {
+            "text": "وَلَآ",
+            "meaning": "ve değilsiniz",
+            "audio": "learnwords/109_005_001.mp3"
+          },
+          {
+            "text": "أَنتُمْ",
+            "meaning": "siz de",
+            "audio": "learnwords/109_005_002.mp3"
+          },
+          {
+            "text": "عَـٰبِدُونَ",
+            "meaning": "ibadet eden",
+            "audio": "learnwords/109_005_003.mp3"
+          },
+          {
+            "text": "مَآ",
+            "meaning": "benim ibadet ettiğime",
+            "audio": "learnwords/109_005_004.mp3"
+          },
+          {
+            "text": "أَعْبُدُ",
+            "meaning": "kulluk ederim",
+            "audio": "learnwords/109_005_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_5.m4a"
+      },
+      {
+        "arabic": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+        "reading": "Leküm diynüküm ve liye din",
+        "meaning": "Sizin dininiz size, benim dinim banadır",
+        "words": [
+          {
+            "text": "لَكُمْ",
+            "meaning": "sizindir",
+            "audio": "learnwords/109_006_001.mp3"
+          },
+          {
+            "text": "دِينُكُمْ",
+            "meaning": "sizin dininiz",
+            "audio": "learnwords/109_006_002.mp3"
+          },
+          {
+            "text": "وَلِىَ",
+            "meaning": "ve benimdir",
+            "audio": "learnwords/109_006_003.mp3"
+          },
+          {
+            "text": "دِينِ",
+            "meaning": "benim dinim",
+            "audio": "learnwords/109_006_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/kafirun-suresi/kafirun_suresi_6.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s110",
+    "title": "Nasr",
+    "note": "110. sûre",
+    "surah": 110,
+    "lines": [
+      {
+        "arabic": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+        "reading": "İza cae nasrullahi velfeth",
+        "meaning": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir",
+        "words": [
+          {
+            "text": "إِذَا",
+            "meaning": "zaman",
+            "audio": "learnwords/110_001_001.mp3"
+          },
+          {
+            "text": "جَآءَ",
+            "meaning": "geldiği",
+            "audio": "learnwords/110_001_002.mp3"
+          },
+          {
+            "text": "نَصْرُ",
+            "meaning": "yardımı",
+            "audio": "learnwords/110_001_003.mp3"
+          },
+          {
+            "text": "ٱللَّهِ",
+            "meaning": "Allah'ın",
+            "audio": "learnwords/110_001_004.mp3"
+          },
+          {
+            "text": "وَٱلْفَتْحُ",
+            "meaning": "ve fetih",
+            "audio": "learnwords/110_001_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nasr-suresi/nasr_suresi_1.m4a"
+      },
+      {
+        "arabic": "وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجࣰ ا",
+        "reading": "Veraeytennase yedhulune fiy diynillahi efvace",
+        "meaning": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir",
+        "words": [
+          {
+            "text": "وَرَأَيْتَ",
+            "meaning": "ve gördüğün (zaman)",
+            "audio": "learnwords/110_002_001.mp3"
+          },
+          {
+            "text": "ٱلنَّاسَ",
+            "meaning": "insanların",
+            "audio": "learnwords/110_002_002.mp3"
+          },
+          {
+            "text": "يَدْخُلُونَ",
+            "meaning": "girdiklerini",
+            "audio": "learnwords/110_002_003.mp3"
+          },
+          {
+            "text": "فِى",
+            "meaning": "dinine",
+            "audio": "learnwords/110_002_004.mp3"
+          },
+          {
+            "text": "دِينِ",
+            "meaning": "dinine",
+            "audio": "learnwords/110_002_005.mp3"
+          },
+          {
+            "text": "ٱللَّهِ",
+            "meaning": "Allah'ın",
+            "audio": "learnwords/110_002_006.mp3"
+          },
+          {
+            "text": "أَفْوَاجًۭا",
+            "meaning": "dalga dalga",
+            "audio": "learnwords/110_002_007.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nasr-suresi/nasr_suresi_2.m4a"
+      },
+      {
+        "arabic": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا",
+        "reading": "Fesebbıh bihamdi rabbike vestağfirh innehu kane tevvaba",
+        "meaning": "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir",
+        "words": [
+          {
+            "text": "فَسَبِّحْ",
+            "meaning": "o halde tesbih et",
+            "audio": "learnwords/110_003_001.mp3"
+          },
+          {
+            "text": "بِحَمْدِ",
+            "meaning": "överek",
+            "audio": "learnwords/110_003_002.mp3"
+          },
+          {
+            "text": "رَبِّكَ",
+            "meaning": "Rabbini",
+            "audio": "learnwords/110_003_003.mp3"
+          },
+          {
+            "text": "وَٱسْتَغْفِرْهُ ۚ",
+            "meaning": "ve O'ndan mağfiret dile",
+            "audio": "learnwords/110_003_004.mp3"
+          },
+          {
+            "text": "إِنَّهُۥ",
+            "meaning": "çünkü O",
+            "audio": "diyanet/tecvid/uygulama/nasr-suresi/nasr_suresi_3.m4a",
+            "start": 7780,
+            "end": 10600
+          },
+          {
+            "text": "كَانَ",
+            "meaning": "tevbeyi kabul edendir",
+            "audio": "learnwords/110_003_006.mp3"
+          },
+          {
+            "text": "تَوَّابًۢا",
+            "meaning": "tövbeleri çokça kabul eden",
+            "audio": "learnwords/110_003_007.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/nasr-suresi/nasr_suresi_3.m4a"
+      }
+    ]
+  },
+  {
+    "id": "s111",
+    "title": "Tebbet",
+    "note": "111. sûre",
+    "surah": 111,
+    "lines": [
+      {
+        "arabic": "تَبَّتۡ يَدَآ أَبِي لَهَبࣲ وَتَبَّ",
+        "reading": "Tebbet yeda ebiy lehebiv ve tebb",
+        "meaning": "Ebu Leheb'in elleri kurusun; kurudu da",
+        "words": [
+          {
+            "text": "تَبَّتْ",
+            "meaning": "kurusun",
+            "audio": "learnwords/111_001_001.mp3"
+          },
+          {
+            "text": "يَدَآ",
+            "meaning": "iki eli",
+            "audio": "learnwords/111_001_002.mp3"
+          },
+          {
+            "text": "أَبِى",
+            "meaning": "Ebu",
+            "audio": "learnwords/111_001_003.mp3"
+          },
+          {
+            "text": "لَهَبٍۢ",
+            "meaning": "Leheb'in",
+            "audio": "learnwords/111_001_004.mp3"
+          },
+          {
+            "text": "وَتَبَّ",
+            "meaning": "zaten kurudu da",
+            "audio": "learnwords/111_001_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/tebbet-suresi/tebbet_suresi_1.m4a"
+      },
+      {
+        "arabic": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
+        "reading": "Ma ağna ’anhü malühu ve ma keseb",
+        "meaning": "Malı ve kazandığı kendisine fayda vermedi",
+        "words": [
+          {
+            "text": "مَآ",
+            "meaning": "kurtaramadı",
+            "audio": "learnwords/111_002_001.mp3"
+          },
+          {
+            "text": "أَغْنَىٰ",
+            "meaning": "fayda verdi",
+            "audio": "learnwords/111_002_002.mp3"
+          },
+          {
+            "text": "عَنْهُ",
+            "meaning": "onu",
+            "audio": "learnwords/111_002_003.mp3"
+          },
+          {
+            "text": "مَالُهُۥ",
+            "meaning": "malı",
+            "audio": "learnwords/111_002_004.mp3"
+          },
+          {
+            "text": "وَمَا",
+            "meaning": "ve",
+            "audio": "learnwords/111_002_005.mp3"
+          },
+          {
+            "text": "كَسَبَ",
+            "meaning": "kazandığı",
+            "audio": "learnwords/111_002_006.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/tebbet-suresi/tebbet_suresi_2.m4a"
+      },
+      {
+        "arabic": "سَيَصۡلَىٰ نَارࣰ ا ذَاتَ لَهَبࣲ‏",
+        "reading": "Seyasla naran zate leheb",
+        "meaning": "Alevli ateşe yaslanacaktır",
+        "words": [
+          {
+            "text": "سَيَصْلَىٰ",
+            "meaning": "girecektir",
+            "audio": "learnwords/111_003_001.mp3"
+          },
+          {
+            "text": "نَارًۭا",
+            "meaning": "bir ateşe",
+            "audio": "learnwords/111_003_002.mp3"
+          },
+          {
+            "text": "ذَاتَ",
+            "meaning": "alevli",
+            "audio": "learnwords/111_003_003.mp3"
+          },
+          {
+            "text": "لَهَبٍۢ",
+            "meaning": "alevli",
+            "audio": "learnwords/111_003_004.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/tebbet-suresi/tebbet_suresi_3.m4a"
+      },
+      {
+        "arabic": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ",
+        "reading": "Vemraetüh hammaletel hatab",
+        "meaning": "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır",
+        "words": [
+          {
+            "text": "وَٱمْرَأَتُهُۥ",
+            "meaning": "ve karısı",
+            "audio": "learnwords/111_004_001.mp3"
+          },
+          {
+            "text": "حَمَّالَةَ",
+            "meaning": "hamalı",
+            "audio": "learnwords/111_004_002.mp3"
+          },
+          {
+            "text": "ٱلْحَطَبِ",
+            "meaning": "odun",
+            "audio": "learnwords/111_004_003.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/tebbet-suresi/tebbet_suresi_4.m4a"
+      },
+      {
+        "arabic": "فِي جِيدِهَا حَبۡلࣱ مِّن مَّسَدِۭ",
+        "reading": "Fi cidiha hablüm mim mesed",
+        "meaning": "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır",
+        "words": [
+          {
+            "text": "فِى",
+            "meaning": "boynunda",
+            "audio": "learnwords/111_005_001.mp3"
+          },
+          {
+            "text": "جِيدِهَا",
+            "meaning": "boynunda",
+            "audio": "learnwords/111_005_002.mp3"
+          },
+          {
+            "text": "حَبْلٌۭ",
+            "meaning": "bir ip",
+            "audio": "learnwords/111_005_003.mp3"
+          },
+          {
+            "text": "مِّن",
+            "meaning": "hurma lifinden",
+            "audio": "learnwords/111_005_004.mp3"
+          },
+          {
+            "text": "مَّسَدٍۭ",
+            "meaning": "bükülmüş liften",
+            "audio": "learnwords/111_005_005.mp3"
+          }
+        ],
+        "audio": "diyanet/tecvid/uygulama/tebbet-suresi/tebbet_suresi_5.m4a"
+      }
+    ]
+  },
+  {
+    "id": "subhaneke",
+    "title": "Sübhâneke",
+    "note": "Açılış duası · Hanefî ve Hanbelî örneği",
+    "lines": [
+      {
+        "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ",
+        "reading": "Sübhânekellâhümme ve bihamdik.",
+        "meaning": "Allah’ım, seni eksikliklerden uzak tutar ve sana hamd ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/3_SUBHANEKE.mp3",
+        "start": 0,
+        "end": 4600
+      },
+      {
+        "arabic": "وَتَبَارَكَ اسْمُكَ",
+        "reading": "Ve tebârekesmük.",
+        "meaning": "Senin adın bereketlidir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/3_SUBHANEKE.mp3",
+        "start": 4600,
+        "end": 7300
+      },
+      {
+        "arabic": "وَتَعَالٰى جَدُّكَ",
+        "reading": "Ve teâlâ ceddük.",
+        "meaning": "Şanın yücedir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/3_SUBHANEKE.mp3",
+        "start": 7300,
+        "end": 10400
+      },
+      {
+        "arabic": "وَلَا اِلٰهَ غَيْرُكَ",
+        "reading": "Ve lâ ilâhe ğayruk.",
+        "meaning": "Senden başka ilâh yoktur.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/3_SUBHANEKE.mp3",
+        "start": 10400,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "ruku-tesbih",
+    "title": "Rükû tesbihi",
+    "note": "Rükûda söylenen zikir",
+    "lines": [
+      {
+        "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+        "reading": "Sübhâne rabbiyel-azîm.",
+        "meaning": "Yüce Rabbimi bütün eksikliklerden uzak tutarım.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/4_RUKU.mp3",
+        "start": 0,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "secde-tesbih",
+    "title": "Secde tesbihi",
+    "note": "Secdede söylenen zikir",
+    "lines": [
+      {
+        "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+        "reading": "Sübhâne rabbiyel-a‘lâ.",
+        "meaning": "En yüce Rabbimi bütün eksikliklerden uzak tutarım.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/5_SECDE.mp3",
+        "start": 0,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "tahiyyat",
+    "title": "Ettehiyyâtü",
+    "note": "Oturuş duası · Hanefî ve Hanbelî örneği",
+    "lines": [
+      {
+        "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+        "reading": "Ettehiyyâtü lillâhi ves-salavâtü vet-tayyibât.",
+        "meaning": "Bütün saygılar, ibadetler ve güzel sözler Allah’a aittir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/7_HANEFI_ETTEHIYATU.mp3",
+        "start": 0,
+        "end": 6650
+      },
+      {
+        "arabic": "اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ",
+        "reading": "Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh.",
+        "meaning": "Allah’ın selamı, rahmeti ve bereketi senin üzerine olsun, ey Peygamber!",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/7_HANEFI_ETTEHIYATU.mp3",
+        "start": 6650,
+        "end": 14650
+      },
+      {
+        "arabic": "اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ",
+        "reading": "Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn.",
+        "meaning": "Selam bize ve Allah’ın iyi kullarına olsun.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/7_HANEFI_ETTEHIYATU.mp3",
+        "start": 14650,
+        "end": 22000
+      },
+      {
+        "arabic": "اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ",
+        "reading": "Eşhedü en lâ ilâhe illallâh.",
+        "meaning": "Allah’tan başka ilâh olmadığına şahitlik ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/7_HANEFI_ETTEHIYATU.mp3",
+        "start": 22000,
+        "end": 27400
+      },
+      {
+        "arabic": "وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        "reading": "Ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+        "meaning": "Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/7_HANEFI_ETTEHIYATU.mp3",
+        "start": 27400,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "salli",
+    "title": "Allâhümme salli",
+    "note": "Son oturuş · Salavat",
+    "lines": [
+      {
+        "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ",
+        "reading": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed.",
+        "meaning": "Allah’ım, Muhammed’e ve ailesine rahmet et.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/8_ALLAHUMMESALLI.mp3",
+        "start": 0,
+        "end": 7750
+      },
+      {
+        "arabic": "كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ",
+        "reading": "Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm.",
+        "meaning": "İbrâhim’e ve ailesine rahmet ettiğin gibi.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/8_ALLAHUMMESALLI.mp3",
+        "start": 7750,
+        "end": 14900
+      },
+      {
+        "arabic": "اِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "reading": "İnneke hamîdün mecîd.",
+        "meaning": "Şüphesiz sen övgüye layıksın, şanın yücedir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/8_ALLAHUMMESALLI.mp3",
+        "start": 14900,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "barik",
+    "title": "Allâhümme bârik",
+    "note": "Son oturuş · Salavat",
+    "lines": [
+      {
+        "arabic": "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ",
+        "reading": "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed.",
+        "meaning": "Allah’ım, Muhammed’e ve ailesine bereket ver.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/9_ALLAHUMMEBARIK.mp3",
+        "start": 0,
+        "end": 7950
+      },
+      {
+        "arabic": "كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ",
+        "reading": "Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm.",
+        "meaning": "İbrâhim’e ve ailesine bereket verdiğin gibi.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/9_ALLAHUMMEBARIK.mp3",
+        "start": 7950,
+        "end": 15700
+      },
+      {
+        "arabic": "اِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "reading": "İnneke hamîdün mecîd.",
+        "meaning": "Şüphesiz sen övgüye layıksın, şanın yücedir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/9_ALLAHUMMEBARIK.mp3",
+        "start": 15700,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "rabbena-atina",
+    "title": "Rabbenâ âtinâ",
+    "note": "Bakara 201’den dua",
+    "lines": [
+      {
+        "arabic": "رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً",
+        "reading": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhireti hasene.",
+        "meaning": "Rabbimiz, bize dünyada da ahirette de iyilik ver.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/10_RABBENA_DUALARI.mp3",
+        "start": 0,
+        "end": 7600
+      },
+      {
+        "arabic": "وَقِنَا عَذَابَ النَّارِ",
+        "reading": "Ve kınâ azâben-nâr.",
+        "meaning": "Bizi ateşin azabından koru.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/10_RABBENA_DUALARI.mp3",
+        "start": 7600,
+        "end": 12000
+      }
+    ]
+  },
+  {
+    "id": "rabbenagfirli",
+    "title": "Rabbenâğfirlî",
+    "note": "İbrâhim 41 · Bağışlanma duası",
+    "lines": [
+      {
+        "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+        "reading": "Rabbenağfirlî ve li-vâlideyye ve lil-mü’minîne yevme yekûmül-hisâb.",
+        "meaning": "Rabbimiz, hesap gününde beni, anne babamı ve müminleri bağışla.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/10_RABBENA_DUALARI.mp3",
+        "start": 12000,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "kunut-1",
+    "title": "Kunut duası 1",
+    "note": "Vitir · Hanefî örneği",
+    "lines": [
+      {
+        "arabic": "اَللّٰهُمَّ اِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ",
+        "reading": "Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk.",
+        "meaning": "Allah’ım, senden yardım, bağışlanma ve doğru yolu isteriz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 0,
+        "end": 7750
+      },
+      {
+        "arabic": "وَنُؤْمِنُ بِكَ وَنَتُوبُ اِلَيْكَ",
+        "reading": "Ve nü’minü bike ve netûbü ileyk.",
+        "meaning": "Sana inanır, sana tövbe ederiz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 7750,
+        "end": 12450
+      },
+      {
+        "arabic": "وَنَتَوَكَّلُ عَلَيْكَ",
+        "reading": "Ve netevekkelü aleyk.",
+        "meaning": "Sana güveniriz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 12450,
+        "end": 16100
+      },
+      {
+        "arabic": "وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ",
+        "reading": "Ve nüsnî aleykel-hayra küllehû, neşkürüke ve lâ nekfürük.",
+        "meaning": "Seni tüm iyiliklerle över, sana şükreder ve nankörlük etmeyiz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 16100,
+        "end": 23800
+      },
+      {
+        "arabic": "وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ",
+        "reading": "Ve nahleu ve netrükü men yefcürük.",
+        "meaning": "Sana karşı geleni bırakır ve ondan uzaklaşırız.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 23800,
+        "end": 29400
+      }
+    ]
+  },
+  {
+    "id": "kunut-2",
+    "title": "Kunut duası 2",
+    "note": "Vitir · Hanefî örneği",
+    "lines": [
+      {
+        "arabic": "اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي",
+        "reading": "Allâhümme iyyâke na’büdü ve leke nusallî.",
+        "meaning": "Allah’ım, yalnız sana kulluk eder ve senin için namaz kılarız.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 29400,
+        "end": 35000
+      },
+      {
+        "arabic": "وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ",
+        "reading": "Ve nescüdü ve ileyke nes’â ve nahfid.",
+        "meaning": "Sana secde eder, sana yönelip gayret ederiz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 35000,
+        "end": 39800
+      },
+      {
+        "arabic": "نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ",
+        "reading": "Nercû rahmeteke ve nahşâ azâbek.",
+        "meaning": "Rahmetini umar, azabından korkarız.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 39800,
+        "end": 44650
+      },
+      {
+        "arabic": "اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+        "reading": "İnne azâbeke bil-küffâri mülhık.",
+        "meaning": "Şüphesiz azabın inkârcılara ulaşır.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/hanefi/6_KUNUT_DUALARI.mp3",
+        "start": 44650,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "iftitah-safii",
+    "title": "Veccehtü",
+    "note": "Açılış duası · Şâfiî örneği",
+    "lines": [
+      {
+        "arabic": "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمٰوَاتِ وَالْاَرْضَ حَنِيفًا مُسْلِمًا",
+        "reading": "Veccehtü vechiye lillezî fataras-semâvâti vel-arda hanîfen müslimâ.",
+        "meaning": "Yüzümü, gönülden teslim olarak gökleri ve yeri yaratana çevirdim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/2_SAFI_IFTITAH.mp3",
+        "start": 0,
+        "end": 7100
+      },
+      {
+        "arabic": "وَمَا اَنَا مِنَ الْمُشْرِكِينَ",
+        "reading": "Ve mâ ene minel-müşrikîn.",
+        "meaning": "Ben ortak koşanlardan değilim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/2_SAFI_IFTITAH.mp3",
+        "start": 7100,
+        "end": 11000
+      },
+      {
+        "arabic": "اِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلّٰهِ رَبِّ الْعَالَمِينَ",
+        "reading": "İnne salâtî ve nüsükî ve mahyâye ve memâtî lillâhi rabbil-âlemîn.",
+        "meaning": "Namazım, ibadetim, hayatım ve ölümüm âlemlerin Rabbi Allah içindir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/2_SAFI_IFTITAH.mp3",
+        "start": 11000,
+        "end": 19900
+      },
+      {
+        "arabic": "لَا شَرِيكَ لَهُ",
+        "reading": "Lâ şerîke leh.",
+        "meaning": "O’nun ortağı yoktur.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/2_SAFI_IFTITAH.mp3",
+        "start": 19900,
+        "end": 22900
+      },
+      {
+        "arabic": "وَبِذٰلِكَ اُمِرْتُ وَاَنَا مِنَ الْمُسْلِمِينَ",
+        "reading": "Ve bizâlike ümirtü ve ene minel-müslimîn.",
+        "meaning": "Bana böyle emredildi ve ben Müslümanlardanım.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/2_SAFI_IFTITAH.mp3",
+        "start": 22900,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "tahiyyat-safii",
+    "title": "Tahiyyât",
+    "note": "Oturuş duası · Şâfiî örneği",
+    "lines": [
+      {
+        "arabic": "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ",
+        "reading": "Ettehiyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh.",
+        "meaning": "Bütün saygılar, bereketler, ibadetler ve güzel sözler Allah’a aittir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/4_SAFI_TAHIYYATU.mp3",
+        "start": 0,
+        "end": 6650
+      },
+      {
+        "arabic": "اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ",
+        "reading": "Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh.",
+        "meaning": "Allah’ın selamı, rahmeti ve bereketi senin üzerine olsun, ey Peygamber!",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/4_SAFI_TAHIYYATU.mp3",
+        "start": 6650,
+        "end": 13900
+      },
+      {
+        "arabic": "اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ",
+        "reading": "Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn.",
+        "meaning": "Selam bize ve Allah’ın iyi kullarına olsun.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/4_SAFI_TAHIYYATU.mp3",
+        "start": 13900,
+        "end": 20600
+      },
+      {
+        "arabic": "اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ",
+        "reading": "Eşhedü en lâ ilâhe illallâh.",
+        "meaning": "Allah’tan başka ilâh olmadığına şahitlik ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/4_SAFI_TAHIYYATU.mp3",
+        "start": 20600,
+        "end": 25400
+      },
+      {
+        "arabic": "وَاَشْهَدُ اَنَّ سَيِّدَنَا مُحَمَّدًا رَسُولُ اللّٰهِ",
+        "reading": "Ve eşhedü enne seyyidenâ Muhammeden rasûlullâh.",
+        "meaning": "Efendimiz Muhammed’in Allah’ın elçisi olduğuna şahitlik ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/4_SAFI_TAHIYYATU.mp3",
+        "start": 25400,
+        "end": 0
+      }
+    ]
+  },
+  {
+    "id": "kunut-safii",
+    "title": "Kunut duası",
+    "note": "Şâfiî örneği",
+    "lines": [
+      {
+        "arabic": "اَللّٰهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ",
+        "reading": "Allâhümmehdinî fîmen hedeyt.",
+        "meaning": "Allah’ım, doğru yola ilettiklerinle beni de ilet.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 0,
+        "end": 3500
+      },
+      {
+        "arabic": "وَعَافِنِي فِيمَنْ عَافَيْتَ",
+        "reading": "Ve âfinî fîmen âfeyt.",
+        "meaning": "Esenlik verdiklerinle bana da esenlik ver.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 3500,
+        "end": 7250
+      },
+      {
+        "arabic": "وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ",
+        "reading": "Ve tevellenî fîmen tevelleyt.",
+        "meaning": "Dost edindiklerinle beni de dost edin.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 7250,
+        "end": 11250
+      },
+      {
+        "arabic": "وَبَارِكْ لِي فِيمَا اَعْطَيْتَ",
+        "reading": "Ve bârik lî fîmâ a’tayt.",
+        "meaning": "Bana verdiklerini bereketli kıl.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 11250,
+        "end": 15500
+      },
+      {
+        "arabic": "وَقِنِي شَرَّ مَا قَضَيْتَ",
+        "reading": "Ve kınî şerra mâ kadayt.",
+        "meaning": "Beni takdir ettiğin şeylerin kötülüğünden koru.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 15500,
+        "end": 19500
+      },
+      {
+        "arabic": "فَاِنَّكَ تَقْضِي وَلَا يُقْضٰى عَلَيْكَ",
+        "reading": "Fe inneke takdî ve lâ yukdâ aleyk.",
+        "meaning": "Hüküm senindir, sana hükmedilmez.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 19500,
+        "end": 24400
+      },
+      {
+        "arabic": "وَاِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ",
+        "reading": "Ve innehû lâ yezillü men vâleyt.",
+        "meaning": "Dost edindiğin kimse alçalmaz.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 24400,
+        "end": 28600
+      },
+      {
+        "arabic": "وَلَا يَعِزُّ مَنْ عَادَيْتَ",
+        "reading": "Ve lâ yeizzü men âdeyt.",
+        "meaning": "Düşman olduğun kimse yücelmez.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 28600,
+        "end": 32300
+      },
+      {
+        "arabic": "تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        "reading": "Tebârekte rabbenâ ve teâleyt.",
+        "meaning": "Rabbimiz, bereketin sonsuz, şanın yücedir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 32300,
+        "end": 36200
+      },
+      {
+        "arabic": "فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ",
+        "reading": "Felekel-hamdü alâ mâ kadayt.",
+        "meaning": "Hükmünden dolayı hamd sana aittir.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 36200,
+        "end": 40100
+      },
+      {
+        "arabic": "أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+        "reading": "Estağfirüke ve etûbü ileyk.",
+        "meaning": "Senden bağışlanma diler, sana tövbe ederim.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 40100,
+        "end": 43600
+      },
+      {
+        "arabic": "وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ",
+        "reading": "Ve sallallâhu alâ seyyidinâ Muhammedin ve âlihî ve sahbihî ve sellem.",
+        "meaning": "Allah’ın rahmeti ve selamı Efendimiz Muhammed’e, ailesine ve arkadaşlarına olsun.",
+        "audio": "https://namaz.diyanet.gov.tr/namaz/assets/audio/dualar/safi/3_SAFI_KUNUT_DUALARI.mp3",
+        "start": 43600,
+        "end": 0
+      }
+    ]
+  }
+]

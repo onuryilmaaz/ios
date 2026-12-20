@@ -83,8 +83,37 @@ def clip(text):
     return "muhammet-yolcu-" + hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
+def related_lessons(step, school):
+    title = step["title"]
+    if title == "Kıyam":
+        links = []
+        if "Sübhâneke" in step["body"] or "Sübhaneke" in step["body"]:
+            links.append("subhaneke")
+        if "İftitah duası" in step["body"]:
+            links.append("iftitah-safii")
+        return links + ["s1"]
+    if title == "Rükû":
+        return ["ruku-tesbih"]
+    if title in ("Secde", "İkinci secde"):
+        return ["secde-tesbih"]
+    if title in ("İlk oturuş", "Son oturuş"):
+        links = {"shafii": ["tahiyyat-safii"], "maliki": []}.get(school, ["tahiyyat"])
+        if title == "Son oturuş" or "salli" in step["body"]:
+            links += ["salli", "barik"]
+        if title == "Son oturuş" and school == "hanafi":
+            links += ["rabbena-atina", "rabbenagfirli"]
+        return links
+    if title in ("Sabah kunutu", "Ramazanda kunut") and school == "shafii":
+        return ["kunut-safii"]
+    if title == "Vitir kunutu" and school == "hanafi":
+        return ["kunut-1", "kunut-2"]
+    return []
+
+
 for guide in guides:
     for step in guide["steps"]:
+        if guide.get("rakats") and (related := related_lessons(step, guide["school"])):
+            step["study"] = related
         step["audio"] = clip(step["narration"])
         if "alternateNarration" in step:
             step["alternateAudio"] = clip(step["alternateNarration"])

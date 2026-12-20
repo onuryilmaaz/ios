@@ -103,7 +103,7 @@ struct LearnListenRepeatCard: View {
         if let verse = step.verse {
           LearnVerseView(verse: verse)
         } else {
-          LearnArabic(text: step.arabic, size: 30, color: tokens.textPrimary)
+          if !step.arabic.isEmpty { LearnArabic(text: step.arabic, size: 30, color: tokens.textPrimary) }
           if let audio = step.audio { LearnListenButton(audio: audio).frame(maxWidth: .infinity, alignment: .center) }
         }
       }
@@ -113,7 +113,10 @@ struct LearnListenRepeatCard: View {
       recordCard
     }
     .onAppear { recorder.refreshPermission() }
-    .onChange(of: phase) { _, next in if next == .active { recorder.refreshPermission() } }
+    .onChange(of: phase) { _, next in
+      if next == .active { recorder.refreshPermission() }
+      if next == .background { recorder.stopRecording(); recorder.stopPlayback() }
+    }
     .onDisappear { recorder.discard() }
     .sheet(item: $check) { item in
       ReciteCheckSheet(target: item.target, samples: item.samples).environment(\.tokens, tokens).presentationDetents([.large]).presentationDragIndicator(.visible)
