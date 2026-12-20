@@ -33,7 +33,7 @@ struct LearnTabView: View {
 
   var body: some View {
     NavigationStack(path: $nav.path) {
-      LearnHubView()
+      LearnEntryView()
         .navigationDestination(for: LearnRoute.self) { route in
           switch route {
           case .section(let section): LearnGate(section) { LearnSectionView(section: section) }

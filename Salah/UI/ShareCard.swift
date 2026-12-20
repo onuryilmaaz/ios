@@ -86,7 +86,7 @@ struct ShareImageSheet<Card: View>: View {
         VStack(spacing: 17.5) {
           framed
           // RN: Kapat flex-1, Paylaş flex-2.
-          let buttonWidth = (geometry.size.width - 40 - 10.5) / 3
+          let buttonWidth = max(0, geometry.size.width - 40 - 10.5) / 3
           HStack(spacing: 10.5) {
             AppButton(title: t("common.close"), variant: .secondary) {
               Haptics.impact(.light)

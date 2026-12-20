@@ -13,6 +13,12 @@
       "size": 19919022,
       "sha256": "b7ce95204d06dbda61098004b6edf61fed3d623c21b5bb9fd9581ecee01291d6",
       "files": 732
+    },
+    "prayer": {
+      "url": "https://salah-app.com/packs/prayer-tr-f90b7b5d0505.zip",
+      "size": 19802332,
+      "sha256": "f90b7b5d0505b28fd05247ed3fc8871ff2a041aae9a76bc1d6af64e8c7621990",
+      "files": 112
     }
   }
 }

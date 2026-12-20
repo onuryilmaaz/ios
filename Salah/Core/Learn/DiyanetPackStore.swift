@@ -4,7 +4,7 @@ import Observation
 // MARK: - Paket bilgisi (Resources/diyanet-packs.json, değiştirilmez)
 
 enum DiyanetPackID: String, CaseIterable, Sendable {
-  case okuma, tecvid
+  case okuma, tecvid, prayer
 }
 
 struct DiyanetPackInfo: Codable, Equatable, Sendable {

@@ -474,7 +474,7 @@ private struct MushafPageView: View {
   private var gap: CGFloat { ornament.frameGap }
   private var outer: CGFloat { 8 + max(insets.leading, insets.trailing) }
   /// Metin bloğunun genişliği.
-  private var textWidth: CGFloat { size.width - 2 * (outer + Self.margin + band + gap) }
+  private var textWidth: CGFloat { max(1, size.width - 2 * (outer + Self.margin + band + gap)) }
 
   var body: some View {
     let landscape = size.width > size.height

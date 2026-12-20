@@ -54,22 +54,9 @@ struct LearnOnboardingView: View {
     VStack(alignment: .leading, spacing: 10.5) {
       Text(t("learn.onbLevelTitle")).font(.system(size: 28, weight: .bold)).foregroundStyle(tokens.textPrimary).padding(.bottom, 7)
       ForEach(LearnLevel.allCases, id: \.self) { option in
-        let selected = level == option
-        Button {
-          Haptics.impact(.light)
+        LearnChoiceRow(title: t("learn.onbLevel.\(option.rawValue)"), chosen: level == option) {
           level = option
-        } label: {
-          HStack(spacing: 10.5) {
-            Text(t("learn.onbLevel.\(option.rawValue)")).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)
-              .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            Ionicon(selected ? "radio-button-on" : "radio-button-off", size: 22, color: selected ? tokens.learn.accent : tokens.inkSubtle)
-          }
-          .padding(17.5)
-          .background(tokens.learn.card, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? tokens.learn.accent : tokens.learn.line, lineWidth: selected ? 1.5 : 1))
         }
-        .buttonStyle(PressableStyle())
-        .accessibilityAddTraits(selected ? .isSelected : [])
       }
     }
   }

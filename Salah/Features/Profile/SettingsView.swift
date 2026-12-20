@@ -242,7 +242,6 @@ struct SettingsView: View {
     _ icon: String, _ label: String, sub: String? = nil, trailing: String? = nil, chevron: Bool = false,
     last: Bool = false, toggle: Binding<Bool>? = nil, action: (() -> Void)? = nil
   ) -> some View {
-    let dark = tokens.isDark
     let teal = tokens.accent
     let subColor = tokens.inkFaint
     let content = HStack(spacing: 0) {
@@ -382,7 +381,6 @@ struct LegalSheet: View {
   var body: some View {
     let content = Self.all[doc.rawValue]?[lang]
     let labels = Self.labels[lang]!
-    let dark = tokens.isDark
     VStack(spacing: 0) {
       HStack {
         Text(content?.heading ?? "")

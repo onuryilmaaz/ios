@@ -104,7 +104,6 @@ struct ProfileView: View {
   }
 
   private func hero(_ user: AuthUser?) -> some View {
-    let dark = tokens.isDark
     let heroColor = tokens.heroBand
     let stats = GamificationStore.shared.stats
     let earned = BadgeShowcase.earnedBadges(GamificationStore.shared)

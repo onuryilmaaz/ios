@@ -10,7 +10,6 @@ struct LoginView: View {
   @State private var social = SocialAuthModel()
 
   var body: some View {
-    let dark = tokens.isDark
     let busy = loading || social.loading != nil
     EmailAuthLayout(title: t("auth.login.welcome"), subtitle: t("auth.login.subtitle")) {
       VStack(alignment: .leading, spacing: 0) {
@@ -70,7 +69,6 @@ struct LoginView: View {
   }
 
   private func socialButton<Content: View>(_ provider: SocialAuthModel.Provider, @ViewBuilder content: () -> Content) -> some View {
-    let dark = tokens.isDark
     return Button {
       Task { await social.signIn(provider) { error = $0 } }
     } label: {

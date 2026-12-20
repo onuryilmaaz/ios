@@ -1369,6 +1369,11 @@ def cmd_pack():
         size = os.path.getsize(zpath)
         out["packs"][name] = {"url": f"https://salah-app.com/packs/diyanet-{name}-v1.zip", "size": size, "sha256": h, "files": len(files)}
         print(name, len(files), "dosya", round(size / 1e6, 1), "MB", h[:12])
+    if os.path.exists(PACKS_JSON):
+        with open(PACKS_JSON, encoding="utf-8") as previous:
+            prayer = json.load(previous)["packs"].get("prayer")
+        if prayer:
+            out["packs"]["prayer"] = prayer
     json.dump(out, open(PACKS_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("yazildi:", PACKS_JSON)
 

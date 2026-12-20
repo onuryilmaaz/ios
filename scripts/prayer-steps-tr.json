@@ -1,0 +1,183 @@
+{
+  "abdest": {
+    "id": "abdest",
+    "title": "Abdest nasıl alınır?",
+    "steps": [
+      {
+        "title": "Niyet",
+        "body": "Kollar dirseklerin üstüne kadar sıvanır. \"Niyet ettim Allah rızası için abdest almaya\" diye niyet edilir, eûzü-besmele çekilir.",
+        "diagram": "learn_prayer_arms",
+        "narration": "Kollarını dirseklerinin üstüne kadar sıva. Abdest almaya niyet et ve besmele çek."
+      },
+      {
+        "title": "Elleri yıkamak",
+        "body": "Eller bileklere kadar üç kez yıkanır. Parmak araları ovulur, yüzük varsa oynatılarak altı ıslatılır.",
+        "diagram": "learn_prayer_hands",
+        "narration": "Ellerini bileklerine kadar üç kez yıka. Parmak aralarını ve varsa yüzüğünün altını unutma."
+      },
+      {
+        "title": "Ağza su vermek",
+        "body": "Sağ avuçla ağza üç kez ayrı ayrı su alınır ve her seferinde iyice çalkalanır.",
+        "diagram": "learn_prayer_mouth",
+        "narration": "Sağ avucunla ağzına üç kez su al. Her seferinde ağzını çalkala."
+      },
+      {
+        "title": "Burna su vermek",
+        "body": "Sağ avuçla buruna üç kez su çekilir, sol elle sümkürülerek burun temizlenir.",
+        "diagram": "learn_prayer_nose",
+        "narration": "Sağ avucunla burnuna üç kez su çek. Sol elinle burnunu temizle."
+      },
+      {
+        "title": "Yüzü yıkamak",
+        "body": "Saçların bittiği yerden çene altına, iki kulak yumuşağına kadar yüzün her yeri üç kez yıkanır.",
+        "diagram": "learn_prayer_face",
+        "narration": "Yüzünü saç çizgisinden çene altına kadar, iki kulak arasını da kapsayacak şekilde üç kez yıka."
+      },
+      {
+        "title": "Sağ kolu yıkamak",
+        "body": "Sağ kol dirsekle birlikte üç kez yıkanır, kuru yer kalmayacak şekilde ovulur.",
+        "diagram": "learn_prayer_arms",
+        "narration": "Sağ kolunu dirseğinle birlikte üç kez yıka. Kuru yer kalmasın."
+      },
+      {
+        "title": "Sol kolu yıkamak",
+        "body": "Sol kol dirsekle birlikte üç kez yıkanır, kuru yer kalmayacak şekilde ovulur.",
+        "diagram": "learn_prayer_arms",
+        "narration": "Şimdi sol kolunu dirseğinle birlikte üç kez yıka."
+      },
+      {
+        "title": "Başı meshetmek",
+        "body": "Eller yeniden ıslatılır, sağ elin içi ve parmaklar başın üzerine konularak bir kez meshedilir.",
+        "diagram": "learn_prayer_head",
+        "narration": "Ellerini ıslat. Sağ elini başının üzerine koyarak bir kez meshet."
+      },
+      {
+        "title": "Kulakları meshetmek",
+        "body": "Islak şehadet parmaklarıyla kulakların içi, başparmaklarla kulakların arkası meshedilir.",
+        "diagram": "learn_prayer_ears",
+        "narration": "Islak işaret parmaklarınla kulaklarının içini, başparmaklarınla arkasını meshet."
+      },
+      {
+        "title": "Boynu meshetmek",
+        "body": "Elleri yeniden ıslatmadan, kalan üçer parmağın dış yüzüyle boyun meshedilir.",
+        "diagram": "learn_prayer_neck",
+        "narration": "Ellerini yeniden ıslatmadan, kalan üçer parmağının dışıyla boynunu meshet."
+      },
+      {
+        "title": "Sağ ayağı yıkamak",
+        "body": "Sağ ayak topukla birlikte üç kez yıkanır. Parmak uçlarından başlanır, parmak araları sol elin serçe parmağıyla temizlenir.",
+        "diagram": "learn_prayer_feet",
+        "narration": "Sağ ayağını topuğunla birlikte üç kez yıka. Parmak aralarını temizle."
+      },
+      {
+        "title": "Sol ayağı yıkamak",
+        "body": "Sol ayak da topukla birlikte aynı şekilde üç kez yıkanır. Abdestten sonra kelime-i şehadet getirilir.",
+        "diagram": "learn_prayer_feet",
+        "narration": "Sol ayağını da aynı şekilde üç kez yıka. Ardından kelime-i şehadet getir."
+      }
+    ],
+    "question": "Kollarını yıkarken nereye kadar su ulaştırırsın?",
+    "options": [
+      "Bileklere kadar",
+      "Dirsekler dâhil",
+      "Parmak uçlarına kadar"
+    ],
+    "correct": 1
+  },
+  "steps": {
+    "start": {
+      "title": "Kıbleye dönmek ve niyet",
+      "body": "Kıbleye dönülür. Allah rızası için bugünkü {vakit} namazının farzını kılmaya niyet edilir.",
+      "diagram": "learn_prayer_stand",
+      "narration": "Kıbleye dön. Erkekler için namazdan önce kamet getirmek sünnettir. Şimdi, bugünkü {vakit} namazının farzını kılmaya niyet et.",
+      "alternateNarration": "Kıbleye dön. Kadınlar kamet getirmez. Şimdi, bugünkü {vakit} namazının farzını kılmaya niyet et."
+    },
+    "takbir": {
+      "title": "İftitah tekbiri",
+      "body": "\"Allâhu ekber\" diyerek namaza başlanır. Avuç içleri kıbleye dönük, parmaklar normal açıklıkta olur.",
+      "diagram": "learn_prayer_takbir",
+      "narration": "Şimdi ellerini kaldır. Avuç içlerin kıbleye dönük olsun. Başparmakların kulak yumuşaklarının hizasına geldiğinde, başlangıç tekbirini getir.",
+      "alternateNarration": "Şimdi ellerini kaldır. Avuç içlerin kıbleye dönük olsun. Parmak uçların omuz hizasına geldiğinde, başlangıç tekbirini getir."
+    },
+    "fold": {
+      "title": "Kıyam",
+      "body": "Tekbirden sonra eller bağlanır, secde edilecek yere bakılır. Sırasıyla Sübhâneke, Eûzü-besmele, Fâtiha okunur, \"âmin\" denir ve bir sûre okunur.",
+      "diagram": "learn_prayer_fold",
+      "narration": "Ellerini göbeğinin altında bağla. Sağ elinin baş ve serçe parmaklarıyla sol bileğini kavra. Secde edeceğin yere bak. Sübhaneke, eûzü besmele ve Fâtiha oku. Âmin dedikten sonra bir sûre oku.",
+      "alternateNarration": "Sağ elini sol elinin üzerine koy. Ellerini göğüs hizasında tut. Bileğini kavrama. Secde edeceğin yere bak. Sübhaneke, eûzü besmele ve Fâtiha oku. Âmin dedikten sonra bir sûre oku."
+    },
+    "bow": {
+      "title": "Rükû",
+      "body": "\"Allâhu ekber\" diyerek rükûa eğilinir, ayakların üzerine bakılır ve üç kez \"Sübhâne rabbiyel-azîm\" denir.",
+      "diagram": "learn_prayer_bow",
+      "narration": "Tekbir getirerek rükûya eğil. Sırtını ve başını aynı hizada tut. Parmaklarını açarak dizlerini kavra. Ayaklarının üzerine bak ve rükû tesbihini üç kez söyle.",
+      "alternateNarration": "Tekbir getirerek rükûya eğil. Dizlerini hafifçe bük. Parmaklarını birleştirip ellerini dizlerine koy. Sırtın hafif eğimli olsun. Ayaklarının üzerine bak ve rükû tesbihini üç kez söyle."
+    },
+    "rise": {
+      "title": "Rükûdan kalkış",
+      "body": "\"Semiallâhu limen hamideh\" diyerek doğrulunur, ayakta \"Rabbenâ lekel-hamd\" denir.",
+      "diagram": "learn_prayer_rise",
+      "narration": "Rükûdan doğrulurken ve ayakta, ekranda gösterilen sözleri sırasıyla söyle."
+    },
+    "sujud": {
+      "title": "Secde",
+      "body": "\"Allâhu ekber\" diyerek secdeye varılır. Önce dizler, sonra eller, sonra alın ve burun yere konur. Baş iki elin arasında olur, burnun kenarlarına bakılır ve üç kez \"Sübhâne rabbiyel-a'lâ\" denir. Ayaklar yerden kaldırılmaz.",
+      "diagram": "learn_prayer_sujud",
+      "narration": "Tekbir getirerek secdeye var. Dizlerini, ellerini, alnını ve burnunu yere koy. Dirseklerini yerden ve gövdenden uzak tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle.",
+      "alternateNarration": "Tekbir getirerek secdeye var. Dizlerini, ellerini, alnını ve burnunu yere koy. Kollarını gövdene, karnını uyluklarına yakın tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle."
+    },
+    "sit": {
+      "title": "İki secde arası oturuş",
+      "body": "\"Allâhu ekber\" diyerek baş kaldırılıp dizler üzerine oturulur. Eller, parmaklar diz hizasında olacak şekilde uylukların üzerine konur, kucağa bakılır. \"Sübhânallah\" diyecek kadar oturulur.",
+      "diagram": "learn_prayer_kneel",
+      "narration": "Tekbir getirerek başını kaldır. Sol ayağının üzerine otur. Sağ ayağını dik tut ve parmak uçlarını kıbleye yönelt. Ellerini uyluklarına koy ve biraz bekle.",
+      "alternateNarration": "Tekbir getirerek başını kaldır. Ayaklarını sağa doğru uzatıp yan yatırarak otur. Ellerini uyluklarına koy ve biraz bekle."
+    },
+    "second": {
+      "title": "İkinci secde",
+      "body": "\"Allâhu ekber\" diyerek ikinci kez secdeye varılır ve üç kez \"Sübhâne rabbiyel-a'lâ\" denir.",
+      "diagram": "learn_prayer_sujud",
+      "narration": "Tekbir getirerek ikinci kez secdeye var. Dirseklerini yerden ve gövdenden uzak tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle.",
+      "alternateNarration": "Tekbir getirerek ikinci kez secdeye var. Kollarını gövdene, karnını uyluklarına yakın tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle."
+    },
+    "up": {
+      "title": "Ayağa kalkış",
+      "body": "\"Allâhu ekber\" diyerek ayağa kalkılır ve eller bağlanır. Kalkarken önce baş, sonra eller kaldırılır, eller dizlere dayanarak dizler yerden kaldırılır.",
+      "diagram": "learn_prayer_fold",
+      "narration": "Tekbir getirerek ayağa kalk. Ellerini göbeğinin altında bağla. Sağ elinin baş ve serçe parmaklarıyla sol bileğini kavra.",
+      "alternateNarration": "Tekbir getirerek ayağa kalk. Sağ elini sol elinin üzerine koy. Ellerini göğüs hizasında tut. Bileğini kavrama."
+    },
+    "read": {
+      "title": "Kıyam",
+      "body": "Besmele çekilir. Fâtiha okunur, âmin denir ve ardından bir sûre okunur.",
+      "diagram": "learn_prayer_fold",
+      "narration": "Besmele çek ve Fâtiha oku. Âmin dedikten sonra bir sûre oku."
+    },
+    "last": {
+      "title": "Son oturuş",
+      "body": "İkinci secdeden sonra oturulur. Eller uyluklar üzerinde, kucağa bakılır. Sırasıyla Ettehiyyâtü, Allâhümme salli, Allâhümme bârik ve Rabbenâ duaları okunur.",
+      "diagram": "learn_prayer_kneel",
+      "narration": "İkinci secdeden sonra son oturuşa geç. Sol ayağının üzerine otur. Sağ ayağını dik tut ve parmak uçlarını kıbleye yönelt. Ellerini uyluklarına koy. Ekranda sıralanan duaları oku.",
+      "alternateNarration": "İkinci secdeden sonra son oturuşa geç. Ayaklarını sağa doğru uzatıp yan yatırarak otur. Ellerini uyluklarına koy. Ekranda sıralanan duaları oku."
+    },
+    "salam": {
+      "title": "Selam",
+      "body": "Baş önce sağa çevrilerek \"Esselâmü aleyküm ve rahmetullâh\" denir, sonra sola çevrilerek aynısı söylenir. Selam verirken omuz başlarına bakılır. Böylece namaz tamamlanır.",
+      "diagram": "learn_prayer_kneel",
+      "narration": "Başını önce sağa çevirerek selam ver. Sonra sola çevirerek tekrar selam ver."
+    },
+    "middle": {
+      "title": "İlk oturuş",
+      "diagram": "learn_prayer_kneel",
+      "body": "İkinci secdeden sonra oturulur. Yalnız Ettehiyyâtü okunur. Selam vermeden üçüncü rekâta geçilir.",
+      "narration": "İkinci secdeden sonra ilk oturuşa geç. Sol ayağının üzerine otur. Sağ ayağını dik tut ve parmak uçlarını kıbleye yönelt. Yalnız Ettehiyyâtü duasını oku. Henüz selam verme.",
+      "alternateNarration": "İkinci secdeden sonra ilk oturuşa geç. Ayaklarını sağa doğru uzatıp yan yatırarak otur. Yalnız Ettehiyyâtü duasını oku. Henüz selam verme."
+    },
+    "fatiha": {
+      "title": "Kıyam",
+      "diagram": "learn_prayer_fold",
+      "body": "Besmele çekilip Fâtiha okunur ve âmin denir. Farzın bu rekâtında Fâtiha’dan sonra başka bir sûre eklenmez.",
+      "narration": "Besmele çek ve Fâtiha oku. Âmin de. Bu rekâtta başka bir sûre ekleme."
+    }
+  }
+}

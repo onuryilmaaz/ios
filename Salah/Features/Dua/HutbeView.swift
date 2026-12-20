@@ -53,7 +53,6 @@ struct HutbeView: View {
   private func content(list: [HutbeParser.Item], selected: HutbeParser.Item) -> some View {
     let isLatest = selected.id == list.first?.id
     let others = Array(list.filter { $0.id != selected.id }.prefix(8))
-    let dark = tokens.isDark
 
     return ScrollViewReader { proxy in
       ScrollView {

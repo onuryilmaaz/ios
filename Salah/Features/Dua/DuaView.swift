@@ -235,7 +235,6 @@ private struct DuaCategorySheet: View {
   let onSelect: (Dua) -> Void
 
   var body: some View {
-    let dark = tokens.isDark
     VStack(spacing: 0) {
       SheetHeader {
         HStack(spacing: 10.5) {
@@ -313,7 +312,6 @@ private struct DuaDetailSheet: View {
   let onShare: (Dua) -> Void
 
   var body: some View {
-    let dark = tokens.isDark
     VStack(spacing: 0) {
       SheetHeader {
         Text(dua.title).font(.system(size: 15.75, weight: .semibold)).foregroundStyle(tokens.inkStrong)
@@ -421,7 +419,6 @@ private struct DuaMoodFinder: View {
   @State private var reportID: UUID?
 
   var body: some View {
-    let dark = tokens.isDark
     let accent = tokens.accent
     let canAsk = !text.trimmingCharacters(in: .whitespaces).isEmpty
 

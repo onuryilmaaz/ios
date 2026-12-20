@@ -57,7 +57,7 @@ struct LearnCatalogTests {
     #expect(catalog.units(.elifba).reduce(0) { $0 + $1.lessons.count } == 38 && catalog.units(.tajweed).reduce(0) { $0 + $1.lessons.count } == 53)
     #expect(catalog.units(.words).reduce(0) { $0 + $1.lessons.count } == 50)
     #expect(Set(catalog.content.keys) == Set(LearnContentKey.all))
-    #expect(catalog.packs.keys.sorted() == ["okuma", "tecvid"] && catalog.reciteModel?.sha256 == ReciteModel.sha256)
+    #expect(catalog.packs.keys.sorted() == ["okuma", "prayer", "tecvid"] && catalog.reciteModel?.sha256 == ReciteModel.sha256)
     #expect(catalog.tajweedTable.count == 9)
     // Kanonik Tecvid sırası: işaretler uygulamadan önce.
     let ids = catalog.units(.tajweed).map(\.id)
@@ -400,5 +400,88 @@ struct LearnCatalogTests {
     let data = try #require(LearnCatalog.decode(LearnTajweedVersesData.self, from: Data(#"{"verses":{"101:11":"نَارٌ حَامِيَةُۢ <span class=end>١١</span>"}}"#.utf8)))
     #expect(LearnTajweedSource.segments(key, data: data) != nil)
     #expect(LearnTajweedSource.segments(.init(s: 1, a: 1), data: data) == nil)
+  }
+}
+
+struct PrayerGuideTests {
+  @Test func bundledPilot() {
+    let guides = PrayerGuide.guides
+    let schools = ["hanafi", "shafii", "maliki", "hanbali"]
+    #expect(PrayerGuide.schools.map(\.school) == schools)
+    #expect(Set(guides.map { $0.progressKey("user") }).count == 56)
+    #expect(guides.first { $0.id == "sabah" }?.progressKey("user") == "user.sabah.v2")
+    for school in schools {
+      let all = guides.filter { $0.school == school }
+      let group = all.filter { !$0.id.hasSuffix("_sunnet") && $0.id != "vitir" }
+      let four = school == "hanafi" ? 4 : 2
+      #expect(all.filter { $0.id.hasSuffix("_sunnet") }.compactMap(\.rakats) == [2, four, 2, four, 2, four, 2])
+      let witr = all.first { $0.id == "vitir" }
+      #expect(witr?.rakats == 3)
+      let titles = witr?.steps.filter { $0.rakat == 3 }.map(\.title) ?? []
+      if school == "hanafi" {
+        #expect(Array(titles.dropFirst(2).prefix(3)) == ["Kunut tekbiri", "Vitir kunutu", "Rükû"])
+      } else if school == "maliki" {
+        #expect(!titles.contains { $0.contains("kunut") })
+      } else {
+        #expect(titles.firstIndex { $0.contains("kunut") } == (titles.firstIndex(of: "Rükûdan kalkış") ?? -2) + 1)
+      }
+      #expect(group.map(\.id) == ["abdest", "sabah", "ogle", "ikindi", "aksam", "yatsi"])
+      let morning = school == "shafii" || school == "maliki" ? 18 : 17
+      #expect(group.map { $0.steps.count } == [school == "hanafi" ? 12 : 11, morning, 32, 32, 25, 32])
+      #expect(group.compactMap(\.rakats) == [2, 4, 4, 3, 4])
+    }
+    #expect([9, 10, 11, 12, 13].map { PrayerGuide.expandedMorningIndex($0) } == [9, 15, 16, 17, 18])
+    for guide in guides {
+      let kunut = guide.steps.firstIndex { $0.title == "Sabah kunutu" }
+      if guide.id == "sabah", ["shafii", "maliki"].contains(guide.school) {
+        let expected = guide.school == "shafii" ? "Rükûdan kalkış" : "Kıyam"
+        #expect(kunut != nil)
+        if let i = kunut, i > 0 { #expect(guide.steps[i - 1].title == expected) }
+      } else { #expect(kunut == nil) }
+      if let n = guide.rakats {
+        let split = guide.id == "vitir" && guide.school != "hanafi"
+        #expect(guide.steps.filter { $0.title == "İlk oturuş" }.count == (n > 2 && !split ? 1 : 0))
+        for title in ["Son oturuş", "Selam"] {
+          #expect(guide.steps.filter { $0.title == title }.compactMap(\.rakat) == (split ? [2, n] : [n]))
+        }
+        for r in 1...n {
+          let poses = guide.steps.filter { $0.rakat == r }
+          #expect(poses.filter { $0.diagram == "learn_prayer_sujud" }.count == 2)
+          #expect(poses.filter { $0.diagram == "learn_prayer_bow" }.count == 1)
+        }
+      }
+      #expect(guide.steps.allSatisfy { !$0.title.isEmpty && !$0.body.isEmpty })
+      for step in guide.steps {
+        #expect((step.motion != nil) == (guide.rakats != nil))
+        #expect(!step.narration.isEmpty)
+        let alternate = step.presented(woman: true)
+        for clip in [step.audio, alternate.audio] {
+          #expect(clip.hasPrefix("muhammet-yolcu-"))
+          #expect(Bundle.main.url(forResource: clip, withExtension: "mp3", subdirectory: "prayer-voice") == nil)
+        }
+        #expect((step.female != nil) == (step.audio != alternate.audio))
+        #expect(Bundle.main.url(forResource: alternate.diagram, withExtension: "json", subdirectory: "lottie") != nil)
+        if step.male != nil {
+          #expect(alternate.narration != step.presented(woman: false).narration)
+        }
+        #expect(Bundle.main.url(forResource: step.diagram, withExtension: "json", subdirectory: "lottie") != nil)
+      }
+      #expect(guide.options.indices.contains(guide.correct))
+    }
+  }
+}
+
+extension PrayerGuideTests {
+  @Test func filmTimelinesCoverBothIllustrations() throws {
+    for variant in ["man", "woman"] {
+      let url = try #require(Bundle.main.url(forResource: "learn_prayer_flow_" + variant, withExtension: "json", subdirectory: "lottie"))
+      let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+      let end = try #require(json["op"] as? Int)
+      for step in PrayerGuide.guides.flatMap(\.steps) {
+        if let start = step.motion {
+          #expect(start >= 0 && start % 92 == 0 && start + 90 < end)
+        }
+      }
+    }
   }
 }

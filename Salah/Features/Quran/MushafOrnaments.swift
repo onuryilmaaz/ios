@@ -142,7 +142,7 @@ struct SurahCartouche: View {
         Text(name)
           .font(.custom(QuranFont.name, size: font * 0.95)).foregroundStyle(style == .hatayi ? Gold.s300 : palette.accent)
           .lineLimit(1).minimumScaleFactor(0.6)
-          .frame(width: plaqueW - height * 0.9)
+          .frame(width: max(0, plaqueW - height * 0.9))
       }
     }
     .frame(maxWidth: .infinity).frame(height: height)

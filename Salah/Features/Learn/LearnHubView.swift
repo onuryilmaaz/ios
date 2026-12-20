@@ -24,6 +24,7 @@ extension DebugLaunch {
 /// Kur'an Öğren ana ekranı: başlık, seri ve günlük hedef çipleri, Devam et kartı, kurs kartları ve yardımcı kartlar.
 /// Kursa dokununca yol tam ekran açılır (`LearnCourseView`).
 struct LearnHubView: View {
+  var changeGoal: (() -> Void)? = nil
   @Environment(\.tokens) private var tokens
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Bindable private var nav = LearnNavigation.shared
@@ -65,11 +66,9 @@ struct LearnHubView: View {
     let progress = LearnProgressStore.shared
     _ = LearnProviders.shared.revision
     return VStack(spacing: 0) {
-      HStack {
-        Text(t("learn.title")).font(.system(size: 28, weight: .bold)).tracking(-0.5).foregroundStyle(look.ink).lineLimit(1)
-          .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
+      StandardHeader(title: t("learn.title"), showBackButton: changeGoal != nil, learn: true, onBack: changeGoal) {
         LearnMoreMenu()
-      }.padding(.horizontal, 16).frame(height: 56)
+      }
       LearnRumiLine().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, -2).padding(.bottom, 10)
       strip(progress)
       if weekBanner { weekCard.padding(.horizontal, 16).padding(.bottom, 8).transition(.move(edge: .top).combined(with: .opacity)) }

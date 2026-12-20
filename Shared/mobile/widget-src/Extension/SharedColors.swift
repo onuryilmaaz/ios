@@ -329,13 +329,8 @@ extension View {
 // MARK: - Widget Background
 
 extension View {
-  @ViewBuilder
   func salahWidgetBackground(_ theme: SalahTheme) -> some View {
-    if #available(iOS 17.0, *) {
-      containerBackground(for: .widget) { ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) } }
-    } else {
-      background(ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) })
-    }
+    containerBackground(for: .widget) { ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) } }
   }
 
   // Uygulama iOS 17 ve üstünü destekler: arka planı widget düzeyinde containerBackground verir.
@@ -344,13 +339,8 @@ extension View {
 
 
   // Apply on the widget's entry view inside StaticConfiguration
-  @ViewBuilder
   func lockWidgetBackground() -> some View {
-    if #available(iOS 17.0, *) {
-      containerBackground(for: .widget) { AccessoryWidgetBackground() }
-    } else {
-      self
-    }
+    containerBackground(for: .widget) { AccessoryWidgetBackground() }
   }
 }
 

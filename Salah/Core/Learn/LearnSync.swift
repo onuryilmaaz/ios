@@ -468,11 +468,9 @@ final class LearnSync {
   func flushForBackground() async {
     guard available, dirty else { return }
     debounceTask?.cancel()
-    let app = UIApplication.shared
-    var id = UIBackgroundTaskIdentifier.invalid
-    id = app.beginBackgroundTask(withName: "learn-sync") { app.endBackgroundTask(id) }
+    let task = BackgroundTask(name: "learn-sync")
     await sync(.background)
-    if id != .invalid { app.endBackgroundTask(id) }
+    task.end()
   }
 
   func sync(_ trigger: Trigger) async {
@@ -616,5 +614,21 @@ final class LearnSync {
       env.showResetError()
       return false
     }
+  }
+}
+
+/// Kısa arka plan görevi: süre dolunca ya da iş bitince bir kez kapanır.
+@MainActor
+final class BackgroundTask {
+  private var id = UIBackgroundTaskIdentifier.invalid
+
+  init(name: String) {
+    id = UIApplication.shared.beginBackgroundTask(withName: name) { self.end() }
+  }
+
+  func end() {
+    guard id != .invalid else { return }
+    UIApplication.shared.endBackgroundTask(id)
+    id = .invalid
   }
 }

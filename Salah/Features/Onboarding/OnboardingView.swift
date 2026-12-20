@@ -180,7 +180,7 @@ struct OnboardingView: View {
         ForEach(Array(Self.slides.enumerated()), id: \.offset) { i, s in
           GeometryReader { bounds in
             ScrollView(.vertical) {
-              page(s, active: i == current, art: min(width - 36, bounds.size.height * (s.kind == .info ? 0.61 : 0.54), 380))
+              page(s, active: i == current, art: max(0, min(width - 36, bounds.size.height * (s.kind == .info ? 0.61 : 0.54), 380)))
                 .frame(width: width)
                 .frame(minHeight: bounds.size.height)
             }

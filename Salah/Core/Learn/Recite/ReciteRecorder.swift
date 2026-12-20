@@ -73,7 +73,6 @@ final class ReciteRecorder {
 
   /// Ses iş parçacığında çalışır; ana aktöre bağlı olmamalı.
   private nonisolated static func tapBlock(converter: AVAudioConverter, target: AVAudioFormat, store: SampleStore) -> AVAudioNodeTapBlock {
-    nonisolated(unsafe) let converter = converter
     return { buffer, _ in
       store.append(ReciteAudio.convert(buffer, using: converter, to: target))
     }

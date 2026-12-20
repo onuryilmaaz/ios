@@ -179,7 +179,7 @@ struct DiyanetZipTests {
   /// Gerçek paketler bu makinedeyse (web-salah/public/packs): SHA diyanet-packs.json ile aynı ve bütün dosyalar açılır.
   @Test @MainActor func realPacksMatchTheManifestWhenPresent() throws {
     let dir = URL(fileURLWithPath: "/Users/onur/Desktop/salah/web-salah/public/packs", isDirectory: true)
-    for (id, name) in [(DiyanetPackID.okuma, "diyanet-okuma-v1.zip"), (.tecvid, "diyanet-tecvid-v1.zip")] {
+    for (id, name) in [(DiyanetPackID.okuma, "diyanet-okuma-v1.zip"), (.tecvid, "diyanet-tecvid-v1.zip"), (.prayer, DiyanetPackCatalog.packs[.prayer]?.url.components(separatedBy: "/").last ?? "missing.zip")] {
       let zip = dir.appendingPathComponent(name)
       guard FileManager.default.fileExists(atPath: zip.path), let info = DiyanetPackCatalog.packs[id] else { continue }
       #expect(ReciteModelStore.sha256(of: zip) == info.sha256)

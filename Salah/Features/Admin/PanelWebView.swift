@@ -204,7 +204,7 @@ private final class PanelBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
 
   func webView(
     _ view: WKWebView, decidePolicyFor action: WKNavigationAction,
-    decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void
   ) {
     let url = action.request.url
     let blankPopup = url?.absoluteString == "about:blank" && (view === popup || action.targetFrame == nil)
@@ -217,7 +217,7 @@ private final class PanelBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
 
   func webView(
     _ view: WKWebView, decidePolicyFor response: WKNavigationResponse,
-    decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+    decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void
   ) {
     guard response.isForMainFrame else { decisionHandler(.allow); return }
     let url = response.response.url

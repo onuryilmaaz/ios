@@ -84,6 +84,31 @@ struct LearnListenButton: View {
   }
 }
 
+struct LearnChoiceRow: View {
+  @Environment(\.tokens) private var tokens
+  let title: String
+  let chosen: Bool
+  let action: () -> Void
+
+  var body: some View {
+    let look = tokens.learn
+    Button {
+      Haptics.impact(.light)
+      action()
+    } label: {
+      HStack {
+        Text(title).font(.body.weight(chosen ? .bold : .medium))
+          .foregroundStyle(chosen ? look.heroInk : look.ink).multilineTextAlignment(.leading)
+        Spacer()
+        Ionicon(chosen ? "checkmark-circle" : "radio-button-off", size: 22,
+                color: chosen ? look.goldLight : look.lockInk)
+      }.padding(.horizontal, 18).padding(.vertical, 15)
+        .background(chosen ? look.hero : look.card, in: .rect(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(chosen ? look.gold : look.lock, lineWidth: 1))
+    }.buttonStyle(PressableStyle()).accessibilityAddTraits(chosen ? .isSelected : [])
+  }
+}
+
 /// Günlük hedef seçimi: 5 / 10 / 15 dakika.
 struct LearnGoalPicker: View {
   @Environment(\.tokens) private var tokens
@@ -99,12 +124,12 @@ struct LearnGoalPicker: View {
         } label: {
           VStack(spacing: 2) {
             Text("\(value)").font(.system(size: 28, weight: .bold)).tabularNumbers()
-            Text(t("learn.minutesShort")).font(.system(size: 13))
+            Text(t("learn.minutesShort")).font(.system(size: 13)).foregroundStyle(selected ? tokens.learn.goldLight : tokens.learn.ink)
           }
-          .foregroundStyle(selected ? tokens.learn.onAccent : tokens.textPrimary)
+          .foregroundStyle(selected ? tokens.learn.heroInk : tokens.learn.ink)
           .frame(maxWidth: .infinity, minHeight: 84)
-          .background(selected ? tokens.learn.accent : tokens.learn.card, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? Color.clear : tokens.learn.line, lineWidth: 1))
+          .background(selected ? tokens.learn.hero : tokens.learn.card, in: .rect(cornerRadius: 21))
+          .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? tokens.learn.gold : tokens.learn.lock, lineWidth: 1))
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])

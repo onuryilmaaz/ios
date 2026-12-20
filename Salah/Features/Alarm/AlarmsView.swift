@@ -85,7 +85,6 @@ struct AlarmsView: View {
 
   private func content(_ store: AlarmStore) -> some View {
     let s = store.settings
-    let dark = tokens.isDark
     return ScrollViewReader { proxy in
     ScrollView {
       VStack(alignment: .leading, spacing: 24) {
@@ -411,7 +410,6 @@ struct AlarmChip: View {
   let action: () -> Void
 
   var body: some View {
-    let dark = tokens.isDark
     Button {
       Haptics.impact(.light)
       action()

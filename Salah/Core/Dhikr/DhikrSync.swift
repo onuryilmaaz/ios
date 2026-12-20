@@ -182,12 +182,10 @@ final class DhikrSync {
   func flushForBackground() async {
     guard env.available() else { return }
     debounceTask?.cancel()
-    let app = UIApplication.shared
-    var id = UIBackgroundTaskIdentifier.invalid
-    id = app.beginBackgroundTask(withName: "dhikr-sync") { app.endBackgroundTask(id) }
+    let task = BackgroundTask(name: "dhikr-sync")
     dirty = true
     await sync(.background)
-    if id != .invalid { app.endBackgroundTask(id) }
+    task.end()
   }
 
   /// Çıkış: `since` sıfırlanır, başkasının payı silinir; kendi zikirler cihazda kalır.

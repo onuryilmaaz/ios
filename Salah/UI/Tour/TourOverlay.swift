@@ -46,7 +46,7 @@ struct TourOverlay: View {
         let need = bodyHeight > 0 ? Self.cardFixed + bodyHeight : 260
         let overlap = max(spaceBelow, spaceAbove) < need
         let overlapAtBottom = below
-        let cardWidth = min(bounds.width - 32, Self.maxCardWidth)
+        let cardWidth = max(0, min(bounds.width - 32, Self.maxCardWidth))
         let cardMinX = (bounds.width - cardWidth) / 2
         // Ok balonun köşelerine taşmadan öğenin ortasına bakar.
         let caretX = min(max(hole.midX, cardMinX + 28), cardMinX + cardWidth - 28)
