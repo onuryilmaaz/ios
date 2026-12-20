@@ -38,8 +38,8 @@ struct WelcomeView: View {
       VStack(spacing: 10.5) {
         socialButton(.apple) {
           HStack(spacing: 10.5) {
-            Ionicon("logo-apple", size: 20, color: tokens.onAccent)
-            Text(t("auth.welcome.apple")).font(.system(size: 17, weight: .bold)).foregroundStyle(tokens.onAccent)
+            Ionicon("logo-apple", size: 20, color: appleInk)
+            Text(t("auth.welcome.apple")).font(.system(size: 17, weight: .bold)).foregroundStyle(appleInk)
           }
           .frame(maxWidth: .infinity, minHeight: 49)
           .background(tokens.pick(.white, Accent.s900, styled: tokens.hero), in: .rect(cornerRadius: 14))
@@ -87,6 +87,9 @@ struct WelcomeView: View {
     .statusBar(.auto)
   }
 
+  /// Apple düğmesi yazısı: zeminle (`pick(.white, Accent.s900, styled: hero)`) eşleşir.
+  private var appleInk: Color { tokens.pick(Forest.s950, .white, styled: tokens.onHero) }
+
   private func socialButton<Label: View>(_ provider: SocialAuthModel.Provider, @ViewBuilder label: () -> Label) -> some View {
     Button {
       Haptics.impact(.light)
@@ -95,7 +98,7 @@ struct WelcomeView: View {
       label()
         .overlay {
           if social.loading == provider {
-            ProgressView().tint(provider == .apple ? (tokens.onAccent) : tokens.accentSolid)
+            ProgressView().tint(provider == .apple ? appleInk : tokens.accentSolid)
           }
         }
     }

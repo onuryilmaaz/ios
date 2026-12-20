@@ -69,6 +69,8 @@ struct Tokens {
   var inkPlaceholder: Color { style == nil ? Forest.s400 : inkSubtle }
   /// Sabit `accent-600` (yükleme göstergesi, seçili sekme zemini).
   var accentSolid: Color { style == nil ? Accent.s600 : accent }
+  /// Hero zemin üstündeki ana yazı.
+  var onHero: Color { look?.heroInk ?? .white }
   /// Hero kart üstünde ikincil yazı (`accent-200`).
   var heroMuted: Color { look.map { $0.heroInk.opacity(0.8) } ?? Accent.s200 }
   /// Yazı alanı zemini: koyu `slate-900/0.7`, açık beyaz.

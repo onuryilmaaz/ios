@@ -8,8 +8,8 @@ enum SplashSequence {
     case play, showBrand, fade, finish
   }
 
-  /// `splash.json` süresi (264 kare / 160 fps, scripts/gen-splash-lottie.py) ve kaybolmadan önce logonun ek duruşu.
-  static let animationMs = 1650 + 100
+  /// `splash.json` süresi (262 kare / 100 fps, scripts/gen-splash-lottie.py) ve kaybolmadan önce logonun ek duruşu.
+  static let animationMs = 2620 + 150
 
   static func run(
     reduceMotion: Bool,

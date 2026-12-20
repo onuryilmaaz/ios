@@ -10,7 +10,8 @@ struct SalahApp: App {
     // ilk açılışta yerel depoya kopyalanır.
     LegacyMigration.runIfNeeded()
     // Vakit saatleri seçilen yerin saat diliminde yorumlanır; ilk vakit hesabından önce sabitlenir.
-    LocationTimeZone.apply()
+    // Kayıtlı zone hemen kullanılır, ilçe listesini okuyan tam çözüm ilk kareden sonra (.task).
+    LocationTimeZone.applyStored()
     #if DEBUG
     if DebugLaunch.sample { StorePreview.install() }
     #endif
@@ -21,6 +22,7 @@ struct SalahApp: App {
       AppRoot()
         .task {
           guard !DebugLaunch.isIsolated else { return }
+          LocationTimeZone.apply()
           _ = NetworkMonitor.shared
           WatchBridge.shared.activate()
           OfflineQueue.shared.onFlushed = { _ in

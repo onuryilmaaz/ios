@@ -100,7 +100,10 @@ final class Localizer {
   private(set) var preference: LanguagePreference
   private(set) var language: AppLanguage
 
+  /// Dil tabloları gerektiğinde okunur: açılışta yalnız seçili dil, yedeği ve Türkçe (14 dilin hepsi ~2 MB JSON,
+  /// açılışı geciktiriyordu). Kilit: bildirim ve widget metinleri arka planda da istenebilir.
   @ObservationIgnored private var tables: [AppLanguage: [String: Entry]] = [:]
+  @ObservationIgnored private let tablesLock = NSLock()
 
   private enum Entry {
     case text(String)
@@ -120,7 +123,6 @@ final class Localizer {
     }
     preference = pref
     language = pref.resolved
-    for lang in AppLanguage.allCases { tables[lang] = Self.load(lang) }
   }
 
   func setPreference(_ pref: LanguagePreference) {
@@ -155,16 +157,25 @@ final class Localizer {
 
   func list(_ key: String) -> [String] {
     for lang in [language, language.fallback, .tr] {
-      if case .list(let items)? = tables[lang]?[key] { return items }
+      if case .list(let items)? = table(lang)[key] { return items }
     }
     return []
   }
 
   private func lookup(_ key: String) -> String? {
     for lang in [language, language.fallback, .tr] {
-      if case .text(let s)? = tables[lang]?[key] { return s }
+      if case .text(let s)? = table(lang)[key] { return s }
     }
     return nil
+  }
+
+  private func table(_ lang: AppLanguage) -> [String: Entry] {
+    tablesLock.lock()
+    defer { tablesLock.unlock() }
+    if let t = tables[lang] { return t }
+    let t = Self.load(lang)
+    tables[lang] = t
+    return t
   }
 
   private static func load(_ lang: AppLanguage) -> [String: Entry] {

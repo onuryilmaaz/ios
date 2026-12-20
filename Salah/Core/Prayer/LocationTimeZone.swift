@@ -92,6 +92,20 @@ enum LocationTimeZone {
     return changed
   }
 
+  /// Açılış (SalahApp.init): son uygulanan zone App Group'tan sabitlenir; ilçe listesi (~800 KB JSON) ilk
+  /// kareden önce okunmaz. Asıl çözüm `apply()` ile ilk kareden sonra yapılır (SalahApp `.task`); zone ancak
+  /// ilçe değişince değişir, o da `apply` çağırır. Kayıt yoksa (ilk açılış, izole önizleme) hemen çözülür.
+  static func applyStored() {
+    guard !DebugLaunch.isIsolated,
+      let id = UserDefaults(suiteName: PrayerZone.appGroupID)?.string(forKey: PrayerZone.storageKey),
+      let zone = TimeZone(identifier: id)
+    else {
+      apply()
+      return
+    }
+    PrayerZone.pin(zone)
+  }
+
   /// Seçim değişti: zone'u hemen uygula, çok dilimli ülkedeyse arka planda çöz.
   static func districtChanged() {
     apply()

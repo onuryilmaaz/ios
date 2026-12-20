@@ -1,7 +1,7 @@
 import Lottie
 import SwiftUI
 
-/// Soğuk açılışta ~2,2 sn'lik marka animasyonu (Lottie, `scripts/gen-splash-lottie.py`): cami çizgiyle
+/// Soğuk açılışta ~4 sn'lik marka animasyonu (Lottie, `scripts/gen-splash-lottie.py`): cami çizgiyle
 /// çizilir, hilal belirir ve yakınlaşarak uygulama simgesindeki logoya dönüşür. Statik açılış ekranıyla
 /// aynı zümrüt zeminden başlar (LaunchScreen.storyboard), bitince hafifçe büyüyerek kaybolur.
 /// "Hareketi azalt" açıksa yalnız son kare (logo) kısa süre görünür.
@@ -28,7 +28,10 @@ struct SplashView: View {
       Color(hex: AppColor.forest.scales.accent[9]).ignoresSafeArea()
 
       LottieView(animation: .named("splash", subdirectory: "lottie"))
-        .configuration(LottieConfiguration(renderingEngine: .mainThread))
+        // Core Animation motoru animasyonu sistemin render sürecinde oynatır: altta ana ekran kurulurken
+        // ana iş parçacığı meşgul olsa da kare düşmez (.mainThread açılışta kasıyordu). Desteklenmeyen
+        // bir özellik eklenirse .automatic kendiliğinden ana iş parçacığı motoruna döner.
+        .configuration(LottieConfiguration(renderingEngine: .automatic))
         .resizable()
         .playbackMode(mode)
         .ignoresSafeArea()
