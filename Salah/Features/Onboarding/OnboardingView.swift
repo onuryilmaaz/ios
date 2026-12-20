@@ -147,7 +147,7 @@ struct OnboardingView: View {
             .padding(.vertical, 20)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .disabled(busy)
         .accessibilityLabel(t("onboarding.slideA11y", ["n": i + 1, "total": Self.slides.count]))
         .accessibilityAddTraits(i == current ? .isSelected : [])

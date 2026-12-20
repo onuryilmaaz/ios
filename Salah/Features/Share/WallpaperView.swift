@@ -147,7 +147,7 @@ struct WallpaperView: View {
   private var list: some View {
     let current = items
     if source == .verse && loading && current.isEmpty {
-      ProgressView().frame(maxWidth: .infinity).padding(.vertical, 28)
+      AppSpinner().frame(maxWidth: .infinity).padding(.vertical, 28)
     } else if current.isEmpty {
       QuranEmptyView(icon: "albums-outline", title: t("wallpaper.empty"))
     } else {

@@ -46,7 +46,7 @@ struct VerseDetailView: View {
               }
             }.scrollIndicators(.hidden)
           }
-          if loading { ProgressView().tint(tokens.accent).frame(maxWidth: .infinity).padding(.vertical, 35) }
+          if loading { AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(.vertical, 35) }
           else if wordsTab { wordsContent }
           else if let translation {
             VStack(alignment: .leading, spacing: 4) {

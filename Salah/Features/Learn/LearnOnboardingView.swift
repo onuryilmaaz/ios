@@ -90,7 +90,7 @@ struct LearnOnboardingView: View {
         HStack {
           Text(t("learn.reminderToggle")).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
           Spacer()
-          Toggle("", isOn: $reminderOn).labelsHidden().tint(tokens.learn.accent)
+          Toggle("", isOn: $reminderOn).labelsHidden().toggleStyle(AppToggleStyle(tint: tokens.learn.accent))
         }.padding(.horizontal, 14).padding(.vertical, 10.5)
         if reminderOn { RowDivider(leading: 0); LearnReminderTimeRow(time: $time) }
       }

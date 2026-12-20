@@ -320,7 +320,7 @@ struct LearnSettingsSheet: View {
           HStack {
             Text(t("learn.reminderToggle")).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
             Spacer()
-            Toggle("", isOn: $enabled).labelsHidden().tint(tokens.learn.accent)
+            Toggle("", isOn: $enabled).labelsHidden().toggleStyle(AppToggleStyle(tint: tokens.learn.accent))
           }.padding(.horizontal, 14).padding(.vertical, 10.5)
           if enabled { RowDivider(leading: 0); LearnReminderTimeRow(time: $time) }
         }

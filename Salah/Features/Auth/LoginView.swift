@@ -77,7 +77,7 @@ struct LoginView: View {
       HStack(spacing: 8.75) { content() }
         .opacity(social.loading == provider ? 0 : 1)
         .overlay {
-          if social.loading == provider { ProgressView().tint(provider == .apple ? (tokens.inkStrong) : tokens.accentSolid) }
+          if social.loading == provider { AppSpinner(color: provider == .apple ? (tokens.inkStrong) : tokens.accentSolid) }
         }
         .frame(maxWidth: .infinity, minHeight: 42)
         .background(tokens.pick(Color.white.opacity(0.06), .white, styled: tokens.fill), in: .rect(cornerRadius: 21))

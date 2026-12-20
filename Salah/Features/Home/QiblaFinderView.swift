@@ -43,7 +43,7 @@ struct QiblaFinderView: View {
       switch store.state {
       case .locating:
         VStack(spacing: 14) {
-          ProgressView().controlSize(.large).tint(theme.accent)
+          AppSpinner(size: 36, color: theme.accent)
           Text(t("qibla.locating")).font(.system(size: 14)).foregroundStyle(theme.muted)
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
       case .failure(let failure):

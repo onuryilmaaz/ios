@@ -11,21 +11,21 @@ struct OrgAppearanceView: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
           Card {
-            Toggle(isOn: Binding(get: { OrganizationStore.shared.orgView }, set: { Haptics.impact(.medium); OrganizationStore.shared.setOrgView($0) })) {
+            Toggle(isOn: Binding(get: { OrganizationStore.shared.orgView }, set: { OrganizationStore.shared.setOrgView($0) })) {
               VStack(alignment: .leading, spacing: 3) {
                 Text(t("orgs.view.title")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
                 Text(t("orgs.view.sub")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
               }
             }
-            .tint(tokens.accent)
+            .toggleStyle(AppToggleStyle(spread: true))
             Divider().overlay(tokens.line).padding(.vertical, 6)
-            Toggle(isOn: Binding(get: { OrganizationStore.shared.logoVisible }, set: { Haptics.impact(.medium); OrganizationStore.shared.setLogoVisible($0) })) {
+            Toggle(isOn: Binding(get: { OrganizationStore.shared.logoVisible }, set: { OrganizationStore.shared.setLogoVisible($0) })) {
               VStack(alignment: .leading, spacing: 3) {
                 Text(t("orgs.showLogo")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
                 Text(t("orgs.showLogoHint")).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary)
               }
             }
-            .tint(tokens.accent)
+            .toggleStyle(AppToggleStyle(spread: true))
             watermarkToggle("orgs.watermarkWidgets", hint: "orgs.watermarkHint", isOn: OrganizationStore.shared.watermarkWidgets) { OrganizationStore.shared.setWatermarkWidgets($0) }
             watermarkToggle("orgs.watermarkWatch", isOn: OrganizationStore.shared.watermarkWatch) { OrganizationStore.shared.setWatermarkWatch($0) }
           }
@@ -40,13 +40,13 @@ struct OrgAppearanceView: View {
 
   /// Filigran anahtarı: "logoyu göster" kapalıyken pasif.
   private func watermarkToggle(_ key: String, hint: String? = nil, isOn: Bool, set: @escaping (Bool) -> Void) -> some View {
-    Toggle(isOn: Binding(get: { isOn }, set: { Haptics.impact(.medium); set($0) })) {
+    Toggle(isOn: Binding(get: { isOn }, set: { set($0) })) {
       VStack(alignment: .leading, spacing: 3) {
         Text(t(key)).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
         if let hint { Text(t(hint)).font(.system(size: 13)).lineSpacing(2).foregroundStyle(tokens.textSecondary) }
       }
     }
-    .tint(tokens.accent)
+    .toggleStyle(AppToggleStyle(spread: true))
     .disabled(!OrganizationStore.shared.logoVisible)
     .padding(.top, 10)
   }

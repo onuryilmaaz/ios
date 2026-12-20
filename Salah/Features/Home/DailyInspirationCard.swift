@@ -70,8 +70,7 @@ struct DailyInspirationCard: View {
       if let item = NotificationNavigation.shared.inspiration ?? model.current {
         card(item)
       } else if model.isLoading || model.current == nil {
-        ProgressView()
-          .tint(tokens.accent)
+        AppSpinner()
           .frame(maxWidth: .infinity, minHeight: 180)
           .background(tokens.surface, in: .rect(cornerRadius: 21))
           .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
@@ -132,7 +131,7 @@ struct DailyInspirationCard: View {
         } label: {
           Group {
             if model.isLoading {
-              ProgressView().controlSize(.small).tint(tokens.inkMuted)
+              AppSpinner(size: 14, color: tokens.inkMuted)
             } else {
               Ionicon("refresh-outline", size: 17, color: tokens.inkMuted)
             }

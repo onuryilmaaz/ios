@@ -320,20 +320,20 @@ struct MushafReaderView: View {
         Text(t("mushaf.scriptNote")).font(.system(size: 12)).foregroundStyle(ct.textSecondary).fixedSize(horizontal: false, vertical: true)
       }
       if MushafService.showsMeanings {
-        Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafWords }, set: { Haptics.impact(.medium); QuranReadingStore.shared.setMushafWords($0) })) {
+        Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafWords }, set: { QuranReadingStore.shared.setMushafWords($0) })) {
           VStack(alignment: .leading, spacing: 2) {
             Text(t("mushaf.wordsToggle")).font(.system(size: 15)).foregroundStyle(ct.textPrimary)
             Text(t("mushaf.wordsHint")).font(.system(size: 12)).foregroundStyle(ct.textSecondary)
           }
-        }.tint(ct.accent)
+        }.toggleStyle(AppToggleStyle(tint: ct.accent, spread: true))
       }
       if AuthStore.shared.isAuthenticated {
-        Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafAutoLog }, set: { Haptics.impact(.medium); QuranReadingStore.shared.setMushafAutoLog($0) })) {
+        Toggle(isOn: Binding(get: { QuranReadingStore.shared.mushafAutoLog }, set: { QuranReadingStore.shared.setMushafAutoLog($0) })) {
           VStack(alignment: .leading, spacing: 2) {
             Text(t("mushaf.autoLog")).font(.system(size: 15)).foregroundStyle(ct.textPrimary)
             Text(t("mushaf.autoLogHint")).font(.system(size: 12)).foregroundStyle(ct.textSecondary)
           }
-        }.tint(ct.accent)
+        }.toggleStyle(AppToggleStyle(tint: ct.accent, spread: true))
       }
       Spacer(minLength: 0)
     }.padding(17.5).background { chromeBackground }

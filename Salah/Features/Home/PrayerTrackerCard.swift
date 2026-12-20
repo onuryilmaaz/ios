@@ -128,7 +128,7 @@ struct PrayerTrackerCard: View {
         ZStack {
           circleBackground(isTracked: isTracked, isKaza: isKaza, isCurrent: isCurrent && isAuthenticated, isExpired: isExpired && isAuthenticated)
           if showSpinner && !isTracked {
-            ProgressView().tint(tokens.accent)
+            AppSpinner(color: tokens.accent)
           } else {
             Ionicon(
               isTracked ? (isKaza ? "time-outline" : "checkmark")

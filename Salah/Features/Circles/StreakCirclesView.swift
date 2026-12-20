@@ -108,7 +108,7 @@ struct StreakCirclesView: View {
       }
       .frame(maxWidth: .infinity).padding(.vertical, 24)
     } else {
-      ProgressView().tint(tokens.accent).frame(maxWidth: .infinity).padding(30)
+      AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(30)
     }
   }
 
@@ -251,7 +251,7 @@ struct StreakCircleView: View {
         }
         Spacer()
       } else {
-        ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
+        AppSpinner(color: tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
     .learnBackground()

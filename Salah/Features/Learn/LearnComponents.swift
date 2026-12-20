@@ -123,7 +123,7 @@ struct LearnReminderTimeRow: View {
     HStack {
       Text(t("learn.reminderTime")).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
       Spacer()
-      DatePicker("", selection: $time, displayedComponents: .hourAndMinute).labelsHidden().tint(tokens.learn.accent)
+      AppTimePicker(selection: $time)
     }
     .padding(.horizontal, 14).padding(.vertical, 8.5)
   }
@@ -176,7 +176,7 @@ struct LearnButton: View {
       let primary = variant == .primary
       Button(action: action) {
         Group {
-          if loading { ProgressView().tint(look.onAccent) } else {
+          if loading { AppSpinner(color: look.onAccent) } else {
             Text(title).font(.system(size: prominent ? 17 : 15, weight: .semibold)).foregroundStyle(primary ? look.onAccent : look.ink).lineLimit(1)
           }
         }

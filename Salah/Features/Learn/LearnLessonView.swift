@@ -263,7 +263,7 @@ struct LearnDemoView: View {
         VStack(spacing: 0) {
           StandardHeader(title: t("learn.title"))
           Spacer()
-          if loaded { Text("learn-tajweed.json").font(.system(size: 13)).foregroundStyle(tokens.textSecondary) } else { ProgressView().tint(tokens.learn.accent) }
+          if loaded { Text("learn-tajweed.json").font(.system(size: 13)).foregroundStyle(tokens.textSecondary) } else { AppSpinner(color: tokens.learn.accent) }
           Spacer()
         }.learnBackground().toolbar(.hidden, for: .navigationBar)
       }

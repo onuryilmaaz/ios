@@ -88,7 +88,7 @@ struct SocialButtons: View {
           Text(t("auth.welcome.google")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.pick(.white, Forest.s800, styled: tokens.inkMuted))
         }
         .opacity(model.loading == .google ? 0 : 1)
-        .overlay { if model.loading == .google { ProgressView().tint(tokens.accentSolid) } }
+        .overlay { if model.loading == .google { AppSpinner(color: tokens.accentSolid) } }
         .frame(maxWidth: .infinity, minHeight: 42)
         .background(tokens.pick(Forest.s900.opacity(0.5), .white, styled: tokens.fill), in: .rect(cornerRadius: 21))
         .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.pick(Color.white.opacity(0.1), Forest.s200, styled: tokens.line), lineWidth: 1))
@@ -103,7 +103,7 @@ struct SocialButtons: View {
           Text(t("auth.welcome.apple")).font(.system(size: 14, weight: .semibold)).foregroundStyle(dark ? .black : .white)
         }
         .opacity(model.loading == .apple ? 0 : 1)
-        .overlay { if model.loading == .apple { ProgressView().tint(dark ? .black : .white) } }
+        .overlay { if model.loading == .apple { AppSpinner(color: dark ? .black : .white) } }
         .frame(maxWidth: .infinity, minHeight: 42)
         .background(dark ? .white : .black, in: .rect(cornerRadius: 14))
       }

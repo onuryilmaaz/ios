@@ -105,7 +105,7 @@ struct HatimGroupsView: View {
       .frame(maxWidth: .infinity)
       .padding(.vertical, 24)
     } else {
-      ProgressView().tint(tokens.accent).frame(maxWidth: .infinity).padding(30)
+      AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(30)
     }
   }
 
@@ -234,7 +234,7 @@ struct HatimGroupView: View {
         Spacer()
       } else {
         Spacer()
-        ProgressView().tint(tokens.accent)
+        AppSpinner(color: tokens.accent)
         Spacer()
       }
     }

@@ -22,7 +22,7 @@ struct HutbePdfView: View {
         failedView
       } else {
         Spacer()
-        ProgressView().tint(tokens.accent)
+        AppSpinner(color: tokens.accent)
         Text(t("common.loading")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).padding(.top, 12)
         Spacer()
       }

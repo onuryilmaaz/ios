@@ -98,7 +98,7 @@ struct WelcomeView: View {
       label()
         .overlay {
           if social.loading == provider {
-            ProgressView().tint(provider == .apple ? appleInk : tokens.accentSolid)
+            AppSpinner(color: provider == .apple ? appleInk : tokens.accentSolid)
           }
         }
     }

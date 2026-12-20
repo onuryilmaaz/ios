@@ -53,6 +53,8 @@ struct QuranBookmarksView: View {
   @Bindable private var nav = QuranNavigation.shared
   @State private var surahs: [Surah] = []
   @State private var newestFirst = true
+  @State private var sortSheet = false
+  @State private var optionsFor: QuranBookmarkStore.Bookmark?
 
   var body: some View {
     let store = QuranBookmarkStore.shared
@@ -62,15 +64,14 @@ struct QuranBookmarksView: View {
     }
     VStack(spacing: 0) {
       StandardHeader(title: t("quranBookmarks.title"), learn: true) {
-        Menu {
-          Picker("", selection: $newestFirst) {
-            Text(t("quranBookmarks.sortNewest")).tag(true)
-            Text(t("quranBookmarks.sortMushaf")).tag(false)
-          }
-        } label: {
+        Button { Haptics.impact(.light); sortSheet = true } label: {
           Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
             .background(look.quranCard, in: .circle).overlay(Circle().stroke(look.quranLine, lineWidth: 1))
-        }.accessibilityLabel(t("quranBookmarks.sort"))
+        }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranBookmarks.sort"))
+          .appOptionSheet(isPresented: $sortSheet, title: t("quranBookmarks.sort"), options: [
+            AppOption(id: true, title: t("quranBookmarks.sortNewest")),
+            AppOption(id: false, title: t("quranBookmarks.sortMushaf")),
+          ], selected: newestFirst) { newestFirst = $0 }
       }
       if items.isEmpty && mark == nil {
         QuranEmptyView(icon: "bookmark-outline", title: t("quranBookmarks.empty"), message: t("quranBookmarks.emptyHint"), learn: true).padding(.horizontal, 32).frame(maxHeight: .infinity)
@@ -90,10 +91,13 @@ struct QuranBookmarksView: View {
             }
             ForEach(items) { item in
               QuranMarkRow(surah: item.surah, verse: item.verse, surahTitle: title(item.surah), date: item.createdAt) {
+                // Uzun basış menüyü açtıysa parmak kalkınca sureye gidilmesin.
+                guard optionsFor == nil else { return }
                 Haptics.impact(.light); nav.path.append(.surah(item.surah, item.verse))
-              }.contextMenu {
-                Button(role: .destructive) { confirmRemove(item) } label: { Label(t("quranBookmarks.remove"), systemImage: "bookmark.slash") }
-              }
+              }.simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in
+                Haptics.impact(.medium)
+                optionsFor = item
+              })
             }
           }.padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 24)
         }.scrollIndicators(.hidden)
@@ -101,6 +105,11 @@ struct QuranBookmarksView: View {
     }
     .learnBackground().toolbar(.hidden, for: .navigationBar)
     .task { surahs = await QuranService.surahs() }
+    .appOptionSheet(
+      isPresented: Binding(get: { optionsFor != nil }, set: { if !$0 { optionsFor = nil } }),
+      title: optionsFor.map { t("quranBookmarks.rowTitle", ["name": title($0.surah), "verse": $0.verse]) },
+      options: [AppOption(id: "remove", title: t("quranBookmarks.remove"), icon: "trash-outline", destructive: true)]
+    ) { _ in if let item = optionsFor { confirmRemove(item) } }
   }
 
   private func title(_ id: Int) -> String { surahs.first { $0.id == id }.map { surahName($0) } ?? "\(id)" }
@@ -115,6 +124,7 @@ struct QuranNotesView: View {
   private var look: LearnLook { tokens.learn }
   @State private var surahs: [Surah] = []
   @State private var newestFirst = true
+  @State private var sortSheet = false
   @State private var editing: QuranVerseRef?
 
   var body: some View {
@@ -123,15 +133,14 @@ struct QuranNotesView: View {
     }
     VStack(spacing: 0) {
       StandardHeader(title: t("quranNotes.title"), learn: true) {
-        Menu {
-          Picker("", selection: $newestFirst) {
-            Text(t("quranBookmarks.sortNewest")).tag(true)
-            Text(t("quranBookmarks.sortMushaf")).tag(false)
-          }
-        } label: {
+        Button { Haptics.impact(.light); sortSheet = true } label: {
           Ionicon("swap-vertical-outline", size: 18, color: look.muted).frame(width: 35, height: 35)
             .background(look.quranCard, in: .circle).overlay(Circle().stroke(look.quranLine, lineWidth: 1))
-        }.accessibilityLabel(t("quranBookmarks.sort"))
+        }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranBookmarks.sort"))
+          .appOptionSheet(isPresented: $sortSheet, title: t("quranBookmarks.sort"), options: [
+            AppOption(id: true, title: t("quranBookmarks.sortNewest")),
+            AppOption(id: false, title: t("quranBookmarks.sortMushaf")),
+          ], selected: newestFirst) { newestFirst = $0 }
       }
       if items.isEmpty {
         QuranEmptyView(icon: "document-text-outline", title: t("quranNotes.empty"), message: t("quranNotes.emptyHint"), learn: true).padding(.horizontal, 32).frame(maxHeight: .infinity)
@@ -166,7 +175,6 @@ struct QuranNoteEditor: View {
   let surahTitle: String
   var learn = false
   @State private var text = ""
-  @FocusState private var focused: Bool
 
   var body: some View {
     let look = tokens.learn
@@ -180,12 +188,7 @@ struct QuranNoteEditor: View {
             .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }
-      TextEditor(text: $text).font(.system(size: 16)).foregroundStyle(learn ? look.ink : tokens.textPrimary).tint(learn ? look.accent : tokens.accent).focused($focused)
-        .scrollContentBackground(.hidden).padding(10).frame(minHeight: 140)
-        .background(learn ? look.quranCard : tokens.surface, in: .rect(cornerRadius: 16)).overlay(RoundedRectangle(cornerRadius: 16).stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
-        .overlay(alignment: .topLeading) {
-          if text.isEmpty { Text(t("quranNotes.placeholder")).font(.system(size: 16)).foregroundStyle(learn ? look.muted : tokens.inkSubtle).padding(.horizontal, 15).padding(.vertical, 18).allowsHitTesting(false) }
-        }
+      AppTextArea(text: $text, placeholder: t("quranNotes.placeholder"), minHeight: 140, autofocus: QuranNoteStore.shared.note(surah, verse)?.text.isEmpty ?? true)
       AppButton(title: t("common.save")) {
         Haptics.impact(.medium)
         QuranNoteStore.shared.set(surah, verse, text: text)
@@ -203,6 +206,6 @@ struct QuranNoteEditor: View {
       Spacer(minLength: 0)
     }.padding(16).background { if learn { Color.clear.learnBackground() } else { tokens.canvas } }
       .presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
-      .onAppear { text = QuranNoteStore.shared.note(surah, verse)?.text ?? ""; if text.isEmpty { focused = true } }
+      .onAppear { text = QuranNoteStore.shared.note(surah, verse)?.text ?? "" }
   }
 }

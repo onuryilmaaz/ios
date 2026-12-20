@@ -90,7 +90,7 @@ struct SurahDetailView: View {
       }
       if model.loading {
         VStack(spacing: 14) {
-          ProgressView().tint(palette.accent)
+          AppSpinner(color: palette.accent)
           Text(t("surah.loading")).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.secondary)
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
       } else if model.verses.isEmpty {
@@ -254,7 +254,7 @@ struct SurahDetailView: View {
   private func barButton(_ icon: String, _ title: String, accent: Bool = false, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       HStack(spacing: 5) {
-        if audio.state == .loading && accent { ProgressView().tint(tokens.onAccent).scaleEffect(0.7) }
+        if audio.state == .loading && accent { AppSpinner(size: 14, color: tokens.onAccent) }
         else { Ionicon(icon, size: 15, color: accent ? tokens.onAccent : tokens.accent) }
         Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? tokens.onAccent : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
       }.padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 40)

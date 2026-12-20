@@ -82,7 +82,7 @@ struct OzelGunView: View {
   private var action: some View {
     Button { OzelGunActions.confirm(starting: !store.isActive, screen: true) } label: {
       HStack(spacing: 7) {
-        if store.isLoading { ProgressView().tint(.white) }
+        if store.isLoading { AppSpinner(color: .white) }
         else {
           Ionicon(store.isActive ? "stop-circle-outline" : "play-circle-outline", size: 18, color: .white)
           Text(t(store.isActive ? "ozelGun.screen.endToday" : "ozelGun.screen.startNew")).font(.system(size: 12.25, weight: .semibold)).foregroundStyle(.white)

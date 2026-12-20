@@ -166,10 +166,9 @@ struct AlarmsView: View {
               }
               Spacer()
               Toggle("", isOn: Binding(get: { s.sahur.onlyRamadan }, set: { v in
-                Haptics.impact(.medium)
                 Task { await store.update { $0.sahur.onlyRamadan = v } }
               }))
-              .labelsHidden().tint(tokens.accent)
+              .labelsHidden().toggleStyle(AppToggleStyle())
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10.5)
@@ -237,10 +236,9 @@ struct AlarmsView: View {
       }
       Spacer()
       Toggle("", isOn: Binding(get: { active }, set: { v in
-        Haptics.impact(.medium)
         Task { await toggleCustom(c, enabled: v) }
       }))
-      .labelsHidden().tint(tokens.accent)
+      .labelsHidden().toggleStyle(AppToggleStyle())
     }
     .padding(.horizontal, 14)
     .padding(.vertical, 12.25)
@@ -455,10 +453,9 @@ private struct ToggleRow<Content: View>: View {
         }
         Spacer()
         Toggle("", isOn: Binding(get: { value }, set: { v in
-          Haptics.impact(.medium)
           onChange(v)
         }))
-        .labelsHidden().tint(tokens.accent)
+        .labelsHidden().toggleStyle(AppToggleStyle())
       }
       .padding(.horizontal, 14)
       .padding(.vertical, 12.25)

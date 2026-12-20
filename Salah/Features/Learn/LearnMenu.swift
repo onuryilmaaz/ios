@@ -165,10 +165,9 @@ struct LearnMenuSheet: View {
     HStack(spacing: 12) {
       icon(name, look, red: false)
       Text(title).font(.system(size: 16)).foregroundStyle(look.ink).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
-      Toggle("", isOn: isOn).labelsHidden().tint(look.accent)
+      Toggle("", isOn: isOn).labelsHidden().toggleStyle(AppToggleStyle(tint: look.accent))
     }
     .padding(.horizontal, 12).frame(height: 52)
-    .onChange(of: isOn.wrappedValue) { _, _ in Haptics.impact(.medium) }
     .accessibilityElement(children: .combine)
   }
 

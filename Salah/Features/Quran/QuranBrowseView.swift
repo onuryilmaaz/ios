@@ -96,6 +96,8 @@ struct QuranBrowseView: View {
   private var look: LearnLook { tokens.learn }
   @Bindable private var nav = QuranNavigation.shared
   @State var tab: QuranBrowseTab
+  @State private var surahSheet = false
+  @State private var pageSheet = false
   @State private var surahs: [Surah] = []
   @State private var query = ""
   @State private var pageQuery = ""
@@ -264,16 +266,14 @@ struct QuranBrowseView: View {
       VStack(alignment: .leading, spacing: 14) {
         Text(t("quranBrowse.goHint")).font(.system(size: 14)).foregroundStyle(look.muted)
         HStack(spacing: 10) {
-          Menu {
-            Picker("", selection: Binding(get: { goSurah }, set: { setSurah($0) })) {
-              ForEach(1...114, id: \.self) { Text("\($0). \(name($0))").tag($0) }
-            }
-          } label: { menuCapsule(t("quranBrowse.surah"), name(goSurah)) }.frame(maxWidth: .infinity)
-          Menu {
-            Picker("", selection: Binding(get: { goPage }, set: { setPage($0) })) {
-              ForEach(1...QuranIndex.pageCount, id: \.self) { Text(t("quranBrowse.pageTitle", ["n": $0])).tag($0) }
-            }
-          } label: { menuCapsule(t("quranBrowse.page"), t("quranBrowse.pageTitle", ["n": goPage])) }.frame(maxWidth: .infinity)
+          Button { Haptics.impact(.light); surahSheet = true } label: { menuCapsule(t("quranBrowse.surah"), name(goSurah)) }
+            .buttonStyle(PressableStyle()).frame(maxWidth: .infinity)
+            .appOptionSheet(isPresented: $surahSheet, title: t("quranBrowse.surah"),
+                            options: (1...114).map { AppOption(id: $0, title: "\($0). \(name($0))") }, selected: goSurah) { setSurah($0) }
+          Button { Haptics.impact(.light); pageSheet = true } label: { menuCapsule(t("quranBrowse.page"), t("quranBrowse.pageTitle", ["n": goPage])) }
+            .buttonStyle(PressableStyle()).frame(maxWidth: .infinity)
+            .appOptionSheet(isPresented: $pageSheet, title: t("quranBrowse.page"),
+                            options: (1...QuranIndex.pageCount).map { AppOption(id: $0, title: t("quranBrowse.pageTitle", ["n": $0])) }, selected: goPage) { setPage($0) }
         }
         HStack(spacing: 18) {
           stepButton(dirIcon("chevron-back"), enabled: goVerse > 1, label: t("quranBrowse.prevVerse")) { setVerse(goVerse - 1) }

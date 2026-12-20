@@ -469,7 +469,7 @@ private struct DuaMoodFinder: View {
         } label: {
           Group {
             if loading {
-              ProgressView().tint(.white).controlSize(.small)
+              AppSpinner(size: 14, color: .white)
             } else {
               Text(t("dua.mood.suggest")).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.white)
             }

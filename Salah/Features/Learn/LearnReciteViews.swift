@@ -377,7 +377,7 @@ struct ReciteReadingView: View {
         Text(t("hifz.loadFailed")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
         LearnButton(title: t("common.retry")) { Task { await model.loadVerse() } }.frame(width: 180)
       } else if model.phase == .loading {
-        ProgressView().tint(tokens.learn.accent)
+        AppSpinner(color: tokens.learn.accent)
       } else if hidden {
         Ionicon("eye-off-outline", size: 28, color: tokens.inkSubtle)
         Text(t("learn.recite.hiddenHint")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
@@ -404,7 +404,7 @@ struct ReciteReadingView: View {
           }.frame(maxWidth: .infinity, minHeight: 44)
         }.buttonStyle(PressableStyle())
       } else if model.phase == .transcribing {
-        ProgressView().tint(tokens.learn.accent).controlSize(.large).frame(width: 84, height: 84)
+        AppSpinner(size: 36, color: tokens.learn.accent).frame(width: 84, height: 84)
         Text(t("learn.recite.listening")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textSecondary)
       } else {
         let recording = model.phase == .recording
@@ -498,7 +498,7 @@ struct ReciteCheckSheet: View {
             .font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center).padding(.top, 30)
         } else {
           VStack(spacing: 12) {
-            ProgressView().tint(tokens.learn.accent).controlSize(.large)
+            AppSpinner(size: 36, color: tokens.learn.accent)
             Text(t("learn.recite.listening")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textSecondary)
           }.padding(.top, 40)
         }

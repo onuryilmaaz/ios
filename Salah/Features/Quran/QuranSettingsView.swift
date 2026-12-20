@@ -47,12 +47,12 @@ struct QuranSettingsView: View {
   }
 
   private func toggleRow(_ title: String, hint: String? = nil, on: Bool, set: @escaping (Bool) -> Void) -> some View {
-    Toggle(isOn: Binding(get: { on }, set: { Haptics.impact(.medium); set($0) })) {
+    Toggle(isOn: Binding(get: { on }, set: { set($0) })) {
       VStack(alignment: .leading, spacing: 2) {
         Text(title).font(.system(size: 15, weight: .medium)).foregroundStyle(look.ink)
         if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(look.muted) }
       }
-    }.tint(look.accent)
+    }.toggleStyle(AppToggleStyle(tint: look.accent, spread: true))
   }
 
   private func optionRow<Value: Hashable>(_ options: [(Value, String)], selected: Value, set: @escaping (Value) -> Void) -> some View {
@@ -97,7 +97,7 @@ struct QuranSettingsView: View {
   private func slider(_ value: Double, set: @escaping (Double) -> Void) -> some View {
     HStack(spacing: 10) {
       Text("A").font(.system(size: 13, weight: .medium)).foregroundStyle(look.muted)
-      Slider(value: Binding(get: { value }, set: { set((($0 * 20).rounded() / 20)) }), in: QuranReadingSettings.scaleRange, step: 0.05).tint(look.accent)
+      AppSlider(value: Binding(get: { value }, set: { set((($0 * 20).rounded() / 20)) }), range: QuranReadingSettings.scaleRange, step: 0.05, color: look.accent)
       Text("A").font(.system(size: 22, weight: .medium)).foregroundStyle(look.muted)
     }.environment(\.layoutDirection, .leftToRight).accessibilityLabel(t("surah.fontSize"))
   }
@@ -147,7 +147,7 @@ struct QuranSettingsView: View {
           HStack(spacing: 10) {
             Button { Haptics.impact(.light); preview.toggle(reciter.id) } label: {
               ZStack {
-                if preview.loadingID == reciter.id { ProgressView().tint(look.accent) }
+                if preview.loadingID == reciter.id { AppSpinner(color: look.accent) }
                 else { Ionicon(preview.playingID == reciter.id ? "pause" : "play", size: 14, color: look.accent) }
               }.frame(width: 34, height: 34).background(look.accentSoft, in: .circle)
             }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranSettings.previewReciter", ["name": reciter.name]))

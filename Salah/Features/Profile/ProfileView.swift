@@ -352,7 +352,7 @@ struct ProfileView: View {
           .background(selected ? (tokens.pick(Forest.s800, Color.white, styled: tokens.fill)) : Color.clear, in: .rect(cornerRadius: 14))
           .contentShape(.rect(cornerRadius: 14))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
       }
     }

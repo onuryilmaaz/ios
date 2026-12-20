@@ -23,7 +23,7 @@ struct HutbeView: View {
         content(list: list, selected: selected)
       } else {
         Spacer()
-        ProgressView().tint(tokens.accent)
+        AppSpinner(color: tokens.accent)
         Text(t("common.loading")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).padding(.top, 12)
         Spacer()
       }
@@ -79,7 +79,7 @@ struct HutbeView: View {
             Card {
               if textState == .loading || text == nil {
                 HStack(spacing: 10) {
-                  ProgressView().tint(tokens.accent)
+                  AppSpinner(color: tokens.accent)
                   Text(t("hutbe.textLoading")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
                 }
                 .frame(maxWidth: .infinity)

@@ -89,7 +89,7 @@ struct DayPrayerList: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         if updating == id {
-          ProgressView().tint(tokens.accent).frame(width: 28, height: 28)
+          AppSpinner(color: tokens.accent).frame(width: 28, height: 28)
         } else if locked {
           Ionicon("lock-closed-outline", size: 16, color: tokens.textSecondary)
             .frame(width: 28, height: 28)

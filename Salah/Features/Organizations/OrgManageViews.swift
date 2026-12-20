@@ -27,7 +27,7 @@ private struct OrgListScreen<Content: View>: View {
         }
         Spacer()
       } else {
-        ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
+        AppSpinner(color: tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
     .learnBackground()

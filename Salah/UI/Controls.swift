@@ -18,7 +18,7 @@ struct AppButton: View {
     Button(action: action) {
       Group {
         if loading {
-          ProgressView().tint(loaderColor)
+          AppSpinner(color: loaderColor)
         } else {
           Text(title)
             .font(.system(size: prominent ? 17 : 15, weight: .semibold))
@@ -80,6 +80,7 @@ struct InputField: View {
   var isPassword = false
   var contentType: UITextContentType?
   var prominent = false
+  var autofocus = false
   @FocusState private var focused: Bool
   @State private var revealed = false
 
@@ -126,6 +127,7 @@ struct InputField: View {
       .onChange(of: text) { _, value in
         if let maxLength, value.count > maxLength { text = String(value.prefix(maxLength)) }
       }
+      .onAppear { if autofocus { focused = true } }
       if let error {
         Text(error)
           .font(.system(size: 13))

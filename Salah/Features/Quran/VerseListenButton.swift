@@ -17,7 +17,7 @@ struct VerseListenButton: View {
   var body: some View {
     Button { Haptics.impact(.light); toggle() } label: {
       HStack(spacing: 5) {
-        if active, audio.state == .loading { ProgressView().controlSize(.small).tint(tokens.accent) }
+        if active, audio.state == .loading { AppSpinner(size: 14, color: tokens.accent) }
         else { Ionicon(active ? "stop" : "volume-high", size: 16, color: active ? tokens.accent : tokens.inkMuted) }
         if showsTitle { Text(t(active ? stopKey : playKey)).font(.system(size: 13, weight: .semibold)).foregroundStyle(active ? tokens.accent : tokens.inkMuted) }
       }

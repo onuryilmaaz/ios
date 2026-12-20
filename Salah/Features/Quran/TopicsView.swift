@@ -101,7 +101,15 @@ struct TopicVerseCard: View {
   @State private var verse: TopicVerseText?
   @State private var failed = false
   @State private var sharing: TopicVerseText?
+  @State private var moreSheet = false
   private let saved = TopicSavedStore.shared
+
+  private func moreOptions(_ item: TopicVerseText) -> [AppOption<String>] {
+    var out: [AppOption<String>] = []
+    if item.page != nil { out.append(AppOption(id: "mushaf", title: t("topics.openMushaf"), icon: "book-outline")) }
+    if AppControlStore.shared.isOn("wallpapers") { out.append(AppOption(id: "wallpaper", title: t("topics.wallpaper"), icon: "image-outline")) }
+    return out
+  }
 
   var body: some View {
     Card {
@@ -128,16 +136,15 @@ struct TopicVerseCard: View {
       HStack(spacing: 7) {
         Text(item.source).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
           .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
-        if links { Menu {
-          if let page = item.page {
-            Button(t("topics.openMushaf")) { Haptics.impact(.light); HomeNavigation.shared.mushaf = .init(id: page) }
-          }
-          if AppControlStore.shared.isOn("wallpapers") {
-            Button(t("topics.wallpaper")) { Haptics.impact(.light); HomeNavigation.shared.path.append(.wallpaper(ref)) }
-          }
-        } label: {
-          Ionicon("ellipsis-horizontal", size: 17, color: tokens.inkMuted).frame(width: 31.5, height: 31.5).background(tokens.fill, in: .circle)
-        }.accessibilityLabel(t("topics.more")) }
+        if links {
+          Button { Haptics.impact(.light); moreSheet = true } label: {
+            Ionicon("ellipsis-horizontal", size: 17, color: tokens.inkMuted).frame(width: 31.5, height: 31.5).background(tokens.fill, in: .circle)
+          }.buttonStyle(PressableStyle()).accessibilityLabel(t("topics.more"))
+            .appOptionSheet(isPresented: $moreSheet, title: item.source, options: moreOptions(item)) { choice in
+              if choice == "mushaf", let page = item.page { HomeNavigation.shared.mushaf = .init(id: page) }
+              if choice == "wallpaper" { HomeNavigation.shared.path.append(.wallpaper(ref)) }
+            }
+        }
         VerseListenButton(refs: VerseAudio.refs(surah: ref.s, from: ref.a, to: min(ref.to, ref.a + TopicVerses.maxRange - 1)))
         action("share-outline", label: t("common.share")) { Haptics.impact(.light); sharing = item }
         action(saved.isSaved(ref) ? "bookmark" : "bookmark-outline", label: t(saved.isSaved(ref) ? "topics.unsave" : "topics.save"),

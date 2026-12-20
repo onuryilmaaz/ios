@@ -96,8 +96,7 @@ struct HatimPlanView: View {
         ForEach([30, 60, 90], id: \.self) { option(.days($0), t("hatim.plan.days", ["count": $0])) }
         option(.custom, t("hatim.plan.custom"))
         if preset == .custom {
-          DatePicker(t("hatim.plan.custom"), selection: $custom, in: Date()..., displayedComponents: .date)
-            .labelsHidden().environment(\.locale, Localizer.shared.locale).tint(tokens.accent)
+          AppDatePicker(selection: $custom, minDate: Date())
             .frame(maxWidth: .infinity, alignment: .leading)
         }
       }
@@ -132,10 +131,9 @@ struct HatimPlanView: View {
       }
       Spacer(minLength: 0)
       if reminderOn && enabled {
-        DatePicker("", selection: $reminderTime, displayedComponents: .hourAndMinute)
-          .labelsHidden().environment(\.locale, Localizer.shared.locale)
+        AppTimePicker(selection: $reminderTime)
       }
-      Toggle("", isOn: Binding(get: { reminderOn && enabled }, set: { reminderOn = $0 })).labelsHidden().tint(tokens.accent).disabled(!enabled)
+      Toggle("", isOn: Binding(get: { reminderOn && enabled }, set: { reminderOn = $0 })).labelsHidden().toggleStyle(AppToggleStyle()).disabled(!enabled)
     }
     .accessibilityElement(children: .contain)
   }

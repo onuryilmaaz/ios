@@ -117,15 +117,7 @@ private struct DuaJournalForm: View {
 
         VStack(alignment: .leading, spacing: 0) {
           FieldLabel(t("duaJournal.textLabel"))
-          TextField("", text: $draft.text, prompt: Text(t("duaJournal.textPlaceholder")).foregroundStyle(tokens.inkSubtle), axis: .vertical)
-            .font(.system(size: 15))
-            .lineLimit(5...12)
-            .foregroundStyle(tokens.textPrimary)
-            .tint(tokens.accent)
-            .padding(12.25)
-            .background(tokens.canvas, in: .rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.line, lineWidth: 1))
-            .onChange(of: draft.text) { _, v in if v.count > DuaJournalStore.textLimit { draft.text = String(v.prefix(DuaJournalStore.textLimit)) } }
+          AppTextArea(text: $draft.text, placeholder: t("duaJournal.textPlaceholder"), minHeight: 120, maxLength: DuaJournalStore.textLimit)
         }
 
         HStack {
@@ -134,7 +126,7 @@ private struct DuaJournalForm: View {
             Text(t("duaJournal.reminderHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           }
           .frame(maxWidth: .infinity, alignment: .leading)
-          Toggle("", isOn: Binding(get: { remind }, set: { Haptics.impact(.medium); remind = $0 })).labelsHidden().tint(tokens.accent)
+          Toggle("", isOn: Binding(get: { remind }, set: { remind = $0 })).labelsHidden().toggleStyle(AppToggleStyle())
         }
 
         if remind {

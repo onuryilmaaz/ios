@@ -10,6 +10,7 @@
 		004E0FE0C66329A5ECC253F1 /* HomeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88502AFE7A692141AF1321B /* HomeTests.swift */; };
 		00D4C70EE8459F7FA0ED7040 /* ReadableLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773C7A646D310C89F0304373 /* ReadableLayout.swift */; };
 		010E143B1F10AB8BDBAB2706 /* PrayerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53EEFFA87052E4D561DB884 /* PrayerWindow.swift */; };
+		0128B78489B1EE93A7737C50 /* AppControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8284C8E183841A8A43D4D0 /* AppControls.swift */; };
 		01391D11E5CD4F7D921F6238 /* MushafListeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6ABDDDCB2025479C3C1B3FD /* MushafListeningTests.swift */; };
 		01A9669F5A5816B915F69A9D /* ShareImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF364C10F8FE7568F4DC064B /* ShareImageTests.swift */; };
 		01E3762BDE27D66466D65AB1 /* DailyReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38615078B91E1C4878813F25 /* DailyReading.swift */; };
@@ -719,6 +720,7 @@
 		38615078B91E1C4878813F25 /* DailyReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReading.swift; sourceTree = "<group>"; };
 		39384E0FA3F68F32D624EE9D /* PrayerZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerZone.swift; sourceTree = "<group>"; };
 		3A25BFC52D98196B018B71EB /* PrayerLockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLockStore.swift; sourceTree = "<group>"; };
+		3A8284C8E183841A8A43D4D0 /* AppControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppControls.swift; sourceTree = "<group>"; };
 		3B240B6E57F33D775947C29F /* LearnPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnPath.swift; sourceTree = "<group>"; };
 		3B9EC4EEB18C95297002D195 /* SalahWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SalahWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3C34D1C386A70AE5BB19958A /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
@@ -1569,6 +1571,7 @@
 			children = (
 				28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */,
 				16FBC93511EF15F7A310E87C /* AlertDialog.swift */,
+				3A8284C8E183841A8A43D4D0 /* AppControls.swift */,
 				344792F63AD9E0076411C6BD /* Badge.swift */,
 				F8B2F39640F00C371833D9D8 /* BrandMarks.swift */,
 				D625A5AF193F17EE5001F3FD /* Card.swift */,
@@ -2874,6 +2877,7 @@
 				81C04FB775E703AB1C2EE2DF /* AppColorPicker.swift in Sources */,
 				0C96C214946A664CAE0EDC43 /* AppColorStore.swift in Sources */,
 				E328F27F96C559183C57AF73 /* AppControl.swift in Sources */,
+				0128B78489B1EE93A7737C50 /* AppControls.swift in Sources */,
 				94F9050EA2906CA5A4D3C8ED /* AppIconPicker.swift in Sources */,
 				52BE56FFDDBFBF2D4140111D /* AppLinks.swift in Sources */,
 				E6BB4F123CD08A451E986C99 /* AssistantView.swift in Sources */,

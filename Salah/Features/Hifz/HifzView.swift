@@ -188,7 +188,7 @@ private struct HifzReviewView: View {
                 Text(t("hifz.reveal")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
               }
             } else {
-              ProgressView().tint(tokens.accent)
+              AppSpinner(color: tokens.accent)
             }
           }
           .frame(maxWidth: .infinity, minHeight: 200)
@@ -196,7 +196,7 @@ private struct HifzReviewView: View {
           .background(tokens.surface, in: .rect(cornerRadius: 21))
           .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
 
         if let verse {
           Button {
@@ -308,7 +308,7 @@ private struct HifzAddSheet: View {
               Text(t("hifz.surahsFailed")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
               AppButton(title: t("common.retry")) { attempt += 1 }.frame(width: 180)
             } else {
-              ProgressView().tint(tokens.accent)
+              AppSpinner(color: tokens.accent)
             }
           }
           .frame(maxWidth: .infinity).padding(.vertical, 30)

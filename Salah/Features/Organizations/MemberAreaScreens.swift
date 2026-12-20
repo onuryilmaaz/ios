@@ -19,15 +19,7 @@ struct MemberScreen<Content: View>: View {
     }
     .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
-    .toolbar {
-      ToolbarItemGroup(placement: .keyboard) {
-        Spacer()
-        Button(t("zakat.keyboardDone")) {
-          Haptics.impact(.light)
-          UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        }
-      }
-    }
+    .appKeyboardDone(t("zakat.keyboardDone"))
   }
 }
 
@@ -48,7 +40,7 @@ private struct MemberStateView<Ready: View>: View {
         AppButton(title: t("common.retry"), variant: .outline, loading: store.loading) { Task { await store.load() } }.frame(maxWidth: 180)
       }
     } else {
-      ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, minHeight: 120)
+      AppSpinner(color: tokens.accent).frame(maxWidth: .infinity, minHeight: 120)
     }
   }
 }
@@ -230,7 +222,10 @@ struct MemberNoticesView: View {
   }
 
   private func noticeSheet(_ row: MemberAreaLogic.NoticeRow) -> some View {
-    NavigationStack {
+    VStack(spacing: 0) {
+      StandardHeader(title: t("member.notices.title"), showBackButton: false) {
+        CircleIconButton(icon: "close", color: tokens.ink, accessibilityLabel: t("common.close")) { Haptics.impact(.light); selected = nil }
+      }.padding(.top, 8)
       ScrollView {
         VStack(alignment: .leading, spacing: 10) {
           Text(row.title).font(.title3.bold()).foregroundStyle(tokens.textPrimary)
@@ -240,11 +235,8 @@ struct MemberNoticesView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(20)
       }
-      .background(tokens.surface)
-      .navigationTitle(t("member.notices.title"))
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("common.close")) { selected = nil } } }
     }
+    .background(tokens.surface)
     .presentationDragIndicator(.visible)
   }
 }
@@ -310,7 +302,7 @@ struct MemberPrefsView: View {
             Toggle(isOn: binding(key, muted: local ?? area.profile.muted)) {
               Text(t("member.prefs.\(key)")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
             }
-            .tint(tokens.accent).frame(minHeight: 44)
+            .toggleStyle(AppToggleStyle(spread: true)).frame(minHeight: 44)
           }
         }
       }
@@ -356,24 +348,12 @@ struct MemberFeedbackView: View {
   var body: some View {
     MemberScreen(title: t("member.feedback.title"), onRefresh: { await store.load(userInitiated: true) }) {
       kindPicker
-      TextEditor(text: $text)
-        .scrollContentBackground(.hidden)
-        .font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-        .frame(minHeight: 140).padding(8)
-        .background(tokens.surface, in: .rect(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.line, lineWidth: 1))
-        .overlay(alignment: .topLeading) {
-          if text.isEmpty {
-            Text(t("member.feedback.placeholder")).font(.system(size: 15)).foregroundStyle(tokens.inkSubtle)
-              .padding(.horizontal, 13).padding(.vertical, 16).allowsHitTesting(false)
-          }
-        }
-        .onChange(of: text) { _, value in if value.count > 1200 { text = String(value.prefix(1200)) } }
+      AppTextArea(text: $text, placeholder: t("member.feedback.placeholder"), minHeight: 140, maxLength: 1200)
         .accessibilityLabel(t("member.feedback.placeholder"))
       Toggle(isOn: $anonymous) {
         Text(t("member.feedback.anonymous")).font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
       }
-      .tint(tokens.accent).frame(minHeight: 44)
+      .toggleStyle(AppToggleStyle(spread: true)).frame(minHeight: 44)
       AppButton(title: t("member.feedback.send"), loading: store.isBusy("message"), disabled: !MemberAreaLogic.validMessage(text)) { send() }
       if let messages = store.area?.messages, !messages.isEmpty {
         Text(t("member.feedback.prayers")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)

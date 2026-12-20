@@ -65,16 +65,7 @@ struct ZakatView: View {
     }
     .learnBackground()
     .toolbar(.hidden, for: .navigationBar)
-    .toolbar {
-      ToolbarItemGroup(placement: .keyboard) {
-        Spacer()
-        Button(t("zakat.keyboardDone")) {
-          Haptics.impact(.light)
-          UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        }
-        .tint(tokens.accent)
-      }
-    }
+    .appKeyboardDone(t("zakat.keyboardDone"))
     .task {
       switch DebugLaunch.sheet {
       case "fitre": section = .fitre

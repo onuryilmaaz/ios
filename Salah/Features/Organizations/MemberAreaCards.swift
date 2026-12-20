@@ -55,7 +55,7 @@ struct MemberAreaBlock: View {
       }
     } else {
       Card {
-        ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, minHeight: 44)
+        AppSpinner(color: tokens.accent).frame(maxWidth: .infinity, minHeight: 44)
       }
     }
   }
@@ -135,7 +135,7 @@ struct MemberItemCard: View {
     .background(item.card == .welcome ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(item.pinned ? gold.opacity(0.6) : tokens.line, lineWidth: 1))
     .overlay(alignment: .topTrailing) {
-      if busy { ProgressView().tint(tokens.accent).padding(14) }
+      if busy { AppSpinner(color: tokens.accent).padding(14) }
     }
     .sheet(item: $viewing) { target in MemberImageViewer(url: target.url) }
   }
@@ -270,7 +270,7 @@ struct MemberItemCard: View {
   private var progressSection: some View {
     VStack(alignment: .leading, spacing: 8) {
       if let fraction = MemberAreaLogic.progressFraction(item), let goal = item.goal {
-        ProgressView(value: fraction).tint(tokens.accent)
+        AppProgressBar(value: fraction, color: tokens.accent)
           .accessibilityValue("\(Int(MemberAreaLogic.progressValue(item))) / \(Int(goal))")
         Text("\(Int(MemberAreaLogic.progressValue(item))) / \(Int(goal))").font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
       }
@@ -350,7 +350,7 @@ struct MemberItemCard: View {
           }
         }
         if let fraction {
-          ProgressView(value: fraction).tint(tokens.accent)
+          AppProgressBar(value: fraction, color: tokens.accent)
         }
         if selected {
           Text(t("member.yourVote")).font(.system(size: 12, weight: .semibold)).foregroundStyle(tokens.accentText)
@@ -378,20 +378,7 @@ struct MemberItemCard: View {
   private var formSection: some View {
     if item.actions.contains(.answer) {
       VStack(alignment: .leading, spacing: 10) {
-        TextEditor(text: $answer)
-          .scrollContentBackground(.hidden)
-          .font(.system(size: 15)).foregroundStyle(tokens.textPrimary)
-          .frame(minHeight: 96)
-          .padding(8)
-          .background(tokens.surface, in: .rect(cornerRadius: 14))
-          .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.line, lineWidth: 1))
-          .overlay(alignment: .topLeading) {
-            if answer.isEmpty {
-              Text(t("member.answerPlaceholder")).font(.system(size: 15)).foregroundStyle(tokens.inkSubtle)
-                .padding(.horizontal, 13).padding(.vertical, 16).allowsHitTesting(false)
-            }
-          }
-          .onChange(of: answer) { _, value in if value.count > 1500 { answer = String(value.prefix(1500)) } }
+        AppTextArea(text: $answer, placeholder: t("member.answerPlaceholder"), minHeight: 96, maxLength: 1500)
         AppButton(title: t("member.answerSend"), loading: busy, disabled: !MemberAreaLogic.validAnswer(answer)) {
           Haptics.impact(.medium)
           Task {
@@ -562,15 +549,15 @@ struct MemberImageViewer: View {
   let url: URL
 
   var body: some View {
-    NavigationStack {
-      RemoteImage(url: url, fit: true) { ProgressView().tint(tokens.accent) }
+    VStack(spacing: 0) {
+      HStack {
+        Spacer()
+        CircleIconButton(icon: "close", color: tokens.ink, accessibilityLabel: t("common.close")) { Haptics.impact(.light); dismiss() }
+      }.padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 6)
+      RemoteImage(url: url, fit: true) { AppSpinner(color: tokens.accent) }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(tokens.surface)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-          ToolbarItem(placement: .confirmationAction) { Button(t("common.close")) { dismiss() } }
-        }
     }
+    .background(tokens.surface)
     .presentationDragIndicator(.visible)
   }
 }

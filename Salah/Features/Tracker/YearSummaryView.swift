@@ -47,7 +47,7 @@ struct YearSummaryView: View {
             }
             .padding(.horizontal, 32)
           } else {
-            ProgressView().tint(.white)
+            AppSpinner(color: .white)
           }
           Spacer()
         }

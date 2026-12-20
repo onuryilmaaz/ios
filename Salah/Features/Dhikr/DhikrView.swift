@@ -219,12 +219,11 @@ struct DhikrView: View {
 
   private func liveToggle(_ store: DhikrStore) -> some View {
     Toggle(isOn: Binding(get: { store.liveEnabled }, set: { value in
-      Haptics.impact(.medium)
       store.setLiveEnabled(value)
     })) {
       Text(t("dhikr.liveToggle")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary)
     }
-    .tint(tokens.accent)
+    .toggleStyle(AppToggleStyle(spread: true))
     .padding(.horizontal, 17.5).padding(.vertical, 12)
     .background(tokens.surface, in: .rect(cornerRadius: 21))
     .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
@@ -282,7 +281,7 @@ private struct DhikrCounter: View {
       .animation(.easeOut(duration: 0.08), value: pulse)
       .contentShape(Circle())
     }
-    .buttonStyle(.plain)
+    .buttonStyle(PressableStyle(pressedOpacity: 1))
     .frame(maxWidth: .infinity)
     .accessibilityLabel(t("dhikr.counterA11y", ["count": count, "target": target > 0 ? "\(target)" : "-"]))
     .accessibilityHint(t("dhikr.tapToCount"))

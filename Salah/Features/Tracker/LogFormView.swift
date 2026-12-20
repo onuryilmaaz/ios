@@ -124,12 +124,7 @@ struct LogFormView: View {
     return VStack(alignment: .leading, spacing: 0) {
       FieldLabel(t("tracker.form.date"))
       HStack(spacing: 10.5) {
-        Ionicon("calendar-outline", size: 18, color: tokens.accent)
-        DatePicker("", selection: $day, in: ...Date(), displayedComponents: .date)
-          .labelsHidden()
-          .tint(tokens.accent)
-          .environment(\.locale, Localizer.shared.locale)
-          .onChange(of: day) { Haptics.impact(.light) }
+        AppDatePicker(selection: $day, maxDate: Date())
         Spacer(minLength: 0)
         if !today {
           Button {
@@ -228,15 +223,16 @@ struct LogFormView: View {
 }
 
 /// −/+ düğmeli sayı alanı. RN: TrackerScreen `NumberStepper`.
-private struct NumberStepper: View {
+struct NumberStepper: View {
   @Environment(\.tokens) private var tokens
   @Binding var value: String
   var step = 1
+  var range: ClosedRange<Int> = 0...Int.max
 
   var body: some View {
     let current = Int(value) ?? 0
     HStack(spacing: 10.5) {
-      button("remove", t("common.decrease")) { value = String(max(0, current - step)) }
+      button("remove", t("common.decrease")) { value = String(max(range.lowerBound, current - step)) }
       TextField("", text: $value, prompt: Text(verbatim: "0").foregroundStyle(tokens.inkSubtle))
         .font(.system(size: 14))
         .foregroundStyle(tokens.textPrimary)
@@ -247,7 +243,7 @@ private struct NumberStepper: View {
         .frame(height: 42)
         .background(tokens.surface, in: .rect(cornerRadius: 10.5))
         .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.lineStrong, lineWidth: 1))
-      button("add", t("common.increase")) { value = String(current + step) }
+      button("add", t("common.increase")) { value = String(min(range.upperBound, current + step)) }
     }
   }
 

@@ -96,7 +96,7 @@ struct OrganizationsView: View {
     if let membership = store.current {
       pending(membership)
     } else if !loaded && !failed {
-      ProgressView().tint(tokens.accent).frame(maxWidth: .infinity).padding(30)
+      AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(30)
     } else {
       Card { Text(t("orgs.intro")).font(.system(size: 15)).lineSpacing(3).foregroundStyle(tokens.textPrimary) }
       HStack(spacing: 10) {
@@ -251,7 +251,7 @@ struct OrgJoinSheet: View {
             ErrorBanner(message: t("orgs.error.invalidCode"))
           }
         } else {
-          ProgressView().tint(tokens.accent)
+          AppSpinner(color: tokens.accent)
         }
         AppButton(title: t("common.close"), variant: .outline, disabled: busy || social.loading != nil) { dismiss() }
       }

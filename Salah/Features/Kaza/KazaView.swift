@@ -93,9 +93,8 @@ struct KazaView: View {
         Text(t("kaza.witrHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
       }.frame(maxWidth: .infinity, alignment: .leading)
       Toggle("", isOn: Binding(get: { store.debt.witr }, set: { on in
-        Haptics.impact(.medium)
         Task { await store.setWitr(on) }
-      })).labelsHidden().tint(tokens.accent)
+      })).labelsHidden().toggleStyle(AppToggleStyle())
     }
     .padding(14)
     .background(tokens.surface, in: .rect(cornerRadius: 21))
@@ -177,21 +176,21 @@ struct KazaCalculatorView: View {
         VStack(alignment: .leading, spacing: 16) {
           Text(t("kaza.calcHint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           GroupedCard {
-            dateRow(t("kaza.calcStart"), $start, range: Date.distantPast...end)
+            dateRow(t("kaza.calcStart"), $start, maxDate: end)
             RowDivider()
-            dateRow(t("kaza.calcEnd"), $end, range: start...Date())
+            dateRow(t("kaza.calcEnd"), $end, minDate: start, maxDate: Date())
             RowDivider()
             HStack {
               Text(t("kaza.calcDeduct")).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary)
               Spacer()
-              Toggle("", isOn: $deduct).labelsHidden().tint(tokens.accent)
+              Toggle("", isOn: $deduct).labelsHidden().toggleStyle(AppToggleStyle())
             }.padding(14)
             if deduct {
               RowDivider()
               HStack {
                 Text(t("kaza.calcMonthly", ["days": monthly])).font(.system(size: 15)).foregroundStyle(tokens.textPrimary).tabularNumbers()
                 Spacer()
-                Stepper("", value: $monthly, in: 1...15).labelsHidden()
+                NumberStepper(value: Binding(get: { String(monthly) }, set: { monthly = min(15, max(1, Int($0) ?? 1)) }), range: 1...15).frame(width: 170)
               }.padding(14)
             }
           }
@@ -221,12 +220,11 @@ struct KazaCalculatorView: View {
     .learnBackground()
   }
 
-  private func dateRow(_ label: String, _ value: Binding<Date>, range: ClosedRange<Date>) -> some View {
+  private func dateRow(_ label: String, _ value: Binding<Date>, minDate: Date? = nil, maxDate: Date? = nil) -> some View {
     HStack {
       Text(label).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary)
       Spacer()
-      DatePicker("", selection: value, in: range, displayedComponents: .date)
-        .labelsHidden().environment(\.locale, Localizer.shared.locale).tint(tokens.accent)
+      AppDatePicker(selection: value, minDate: minDate, maxDate: maxDate)
     }.padding(14)
   }
 }

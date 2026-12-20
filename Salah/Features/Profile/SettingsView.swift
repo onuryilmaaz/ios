@@ -256,7 +256,7 @@ struct SettingsView: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       if let toggle {
-        Toggle(label, isOn: toggle).labelsHidden().tint(teal).padding(.leading, 12)
+        Toggle(label, isOn: toggle).labelsHidden().toggleStyle(AppToggleStyle()).padding(.leading, 12)
       } else if let trailing {
         Ionicon(trailing, size: 16, color: trailing == "sync-outline" ? teal : subColor)
       } else if chevron {

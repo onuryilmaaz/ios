@@ -17,7 +17,7 @@ struct LearnReviewSessionView: View {
     VStack(spacing: 0) {
       StandardHeader(title: t("learn.reviewTitle"))
       if loading {
-        Spacer(); ProgressView().tint(tokens.learn.accent); Spacer()
+        Spacer(); AppSpinner(color: tokens.learn.accent); Spacer()
       } else if index >= cards.count {
         done
       } else {

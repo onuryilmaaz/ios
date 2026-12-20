@@ -116,7 +116,7 @@ struct LearnLessonLoaderView: View {
               LearnButton(title: t("common.retry")) { Task { await load() } }.frame(maxWidth: 220)
             }
           } else {
-            ProgressView().tint(tokens.learn.accent)
+            AppSpinner(color: tokens.learn.accent)
           }
           Spacer()
         }.frame(maxWidth: .infinity, maxHeight: .infinity).learnBackground()

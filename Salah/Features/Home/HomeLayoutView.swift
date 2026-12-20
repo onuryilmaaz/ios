@@ -86,7 +86,7 @@ struct HomeLayoutView: View {
           })
       )
       .labelsHidden()
-      .tint(tokens.accent)
+      .toggleStyle(AppToggleStyle())
       .accessibilityLabel(t("homeLayout.toggleA11y", ["label": label]))
     }
     .padding(12.25)

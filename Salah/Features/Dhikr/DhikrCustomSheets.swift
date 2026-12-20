@@ -7,7 +7,6 @@ struct DhikrCustomEditorSheet: View {
   let editing: DhikrShared.CustomItem?
   @State private var name: String
   @State private var note: String
-  @FocusState private var focused: Bool
 
   init(editing: DhikrShared.CustomItem?) {
     self.editing = editing
@@ -22,19 +21,10 @@ struct DhikrCustomEditorSheet: View {
       VStack(alignment: .leading, spacing: 12) {
         Text(t(editing == nil ? "dhikr.customNewTitle" : "dhikr.customEditTitle"))
           .font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-        field(t("dhikr.customName"), hint: t("dhikr.customNameHint", ["max": DhikrShared.customNameMax])) {
-          TextField("", text: $name)
-            .focused($focused)
-            .onChange(of: name) { _, next in
-              if next.count > DhikrShared.customNameMax { name = String(next.prefix(DhikrShared.customNameMax)) }
-            }
-        }
-        field(t("dhikr.customNote"), hint: nil) {
-          TextField("", text: $note, axis: .vertical).lineLimit(1...3)
-            .onChange(of: note) { _, next in
-              if next.count > DhikrShared.customNoteMax { note = String(next.prefix(DhikrShared.customNoteMax)) }
-            }
-        }
+        InputField(label: t("dhikr.customName"), text: $name, maxLength: DhikrShared.customNameMax, autofocus: editing == nil)
+        Text(t("dhikr.customNameHint", ["max": DhikrShared.customNameMax])).font(.system(size: 12)).foregroundStyle(tokens.inkSubtle)
+        FieldLabel(t("dhikr.customNote"))
+        AppTextArea(text: $note, minHeight: 64, maxLength: DhikrShared.customNoteMax)
         Button {
           Haptics.impact(.medium)
           let ok = editing.map { DhikrStore.shared.updateCustom(id: $0.id, name: name, note: note) }
@@ -65,18 +55,6 @@ struct DhikrCustomEditorSheet: View {
     }
     .scrollIndicators(.hidden)
     .learnBackground()
-    .onAppear { if editing == nil { focused = true } }
-  }
-
-  private func field<Content: View>(_ label: String, hint: String?, @ViewBuilder content: () -> Content) -> some View {
-    VStack(alignment: .leading, spacing: 6) {
-      Text(label).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textSecondary)
-      content()
-        .font(.system(size: 16)).foregroundStyle(tokens.textPrimary).tint(tokens.accent)
-        .padding(.horizontal, 14).padding(.vertical, 12)
-        .background(tokens.fill, in: .rect(cornerRadius: 14))
-      if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(tokens.inkSubtle) }
-    }
   }
 }
 

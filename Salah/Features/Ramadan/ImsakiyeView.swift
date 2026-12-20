@@ -19,7 +19,7 @@ struct ImsakiyeView: View {
         message
       } else {
         Spacer()
-        ProgressView().tint(tokens.accent)
+        AppSpinner(color: tokens.accent)
         Spacer()
       }
     }

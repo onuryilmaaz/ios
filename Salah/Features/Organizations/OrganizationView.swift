@@ -58,7 +58,7 @@ struct OrganizationView: View {
         }
         Spacer()
       } else {
-        ProgressView().tint(tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
+        AppSpinner(color: tokens.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
     .learnBackground()
@@ -212,7 +212,10 @@ struct OrganizationView: View {
   }
 
   private func aboutSheet(_ page: OrgModels.Page) -> some View {
-    NavigationStack {
+    VStack(spacing: 0) {
+      StandardHeader(title: t("orgs.about"), showBackButton: false) {
+        CircleIconButton(icon: "close", color: tokens.ink, accessibilityLabel: t("common.close")) { Haptics.impact(.light); showingAbout = false }
+      }.padding(.top, 8)
       ScrollView {
         VStack(alignment: .leading, spacing: 18) {
           Text(page.membership.org.name).font(.title2.bold()).foregroundStyle(tokens.textPrimary)
@@ -234,15 +237,8 @@ struct OrganizationView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(20)
       }
-      .background(tokens.surface)
-      .navigationTitle(t("orgs.about"))
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .confirmationAction) {
-          Button(t("common.close")) { showingAbout = false }
-        }
-      }
     }
+    .background(tokens.surface)
     .presentationDragIndicator(.visible)
   }
 
@@ -455,7 +451,7 @@ struct OrganizationView: View {
           Button { startHatim() } label: {
             HStack(spacing: 6) {
               if startingHatim {
-                ProgressView().tint(tokens.onAccent)
+                AppSpinner(color: tokens.onAccent)
               } else {
                 Ionicon("add", size: 18, color: tokens.onAccent)
               }
@@ -616,7 +612,7 @@ private struct OrgChainRow: View {
       Text(chain.kindLabel ?? (chain.kind == "custom" ? chain.title : t("community.kind.\(chain.kind)"))).font(.caption).foregroundStyle(tokens.accent)
       Text(chain.title).font(.headline).foregroundStyle(tokens.textPrimary)
       if let description = chain.description { Text(description).font(.subheadline).foregroundStyle(tokens.textSecondary) }
-      ProgressView(value: Double(min(chain.total, chain.goal)), total: Double(chain.goal)).tint(tokens.accent)
+      AppProgressBar(value: Double(min(chain.total, chain.goal)), total: Double(chain.goal), color: tokens.accent)
         .accessibilityLabel(t("community.progress", ["total": chain.total, "goal": chain.goal]))
       Text(t("community.progress", ["total": chain.total, "goal": chain.goal])).font(.subheadline).tabularNumbers()
       Text(t("community.contributors", ["mine": chain.myTotal, "people": chain.participants])).font(.footnote).foregroundStyle(tokens.textSecondary)
