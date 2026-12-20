@@ -956,21 +956,32 @@
     "title": "Çevrimdışı mod"
   },
   "onboarding": {
-    "allowLocation": "Konum İznini Ver",
-    "allowNotifications": "Bildirimleri Aç",
+    "invite": {
+      "title": "Davet bağlantın mı var?",
+      "hint": "Derneğinden gelen bağlantıyı kopyalayıp buraya yapıştır.",
+      "error": "Geçerli bir Salah davet bağlantısı kopyalayıp tekrar dene."
+    },
+    "granted": "İzin zaten açık",
+    "account": {
+      "title": "Kaldığın yerden devam et",
+      "desc": "İbadet kayıtlarını tüm cihazlarında görmek için giriş yap. İstersen bunu daha sonra profilinden de yapabilirsin.",
+      "guest": "Giriş yapmadan devam et"
+    },
+    "allowLocation": "Konumumu kullan",
+    "allowNotifications": "Bildirimleri aç",
     "continue": "Devam Et",
     "location": {
-      "desc": "Doğru namaz vakitleri için konumunuza ihtiyacımız var. İzin verirseniz şehrinizi otomatik buluruz; istemezseniz daha sonra elle seçebilirsiniz.",
-      "title": "Konumunuzu Ayarlayın"
+      "desc": "Konumunu kullanarak şehrini bulalım. İstersen daha sonra elle de seçebilirsin.",
+      "title": "Şehrinin namaz vakitleri"
     },
-    "next": "İleri",
+    "next": "Başlayalım",
     "notifications": {
-      "desc": "Her namaz vaktinde nazikçe hatırlatma alın. Ezan sesi ve ayet/hadis bildirimleri opsiyoneldir, her zaman ayarlardan kapatabilirsiniz.",
-      "title": "Bildirimleri Aç"
+      "desc": "Namaz vakti girdiğinde haber verelim. Hatırlatmaları istediğin zaman değiştirebilirsin.",
+      "title": "Vaktinde hatırla"
     },
     "s1": {
-      "desc": "Günlük ibadetlerinizi kolaylaştırmak, manevi hayatınızı zenginleştirmek için tasarlandı.",
-      "title": "Salah'a Hoş Geldiniz"
+      "desc": "Namaz vakitleri, Kur’an ve ibadet takibi bir arada.",
+      "title": "Salah’a hoş geldin"
     },
     "skip": "Geç",
     "skipForNow": "Şimdilik atla",

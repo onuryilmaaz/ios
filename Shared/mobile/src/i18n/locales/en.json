@@ -956,6 +956,17 @@
     "title": "Offline mode"
   },
   "onboarding": {
+    "invite": {
+      "title": "Have an invite link?",
+      "hint": "Copy the link from your organization and paste it here.",
+      "error": "Copy a valid Salah invite link and try again."
+    },
+    "granted": "Permission already granted",
+    "account": {
+      "title": "Sync your worship log",
+      "desc": "Sign in to sync your worship log across devices. You can also sign in later from your profile.",
+      "guest": "Continue without signing in"
+    },
     "allowLocation": "Allow Location",
     "allowNotifications": "Turn On Notifications",
     "continue": "Continue",
@@ -969,7 +980,7 @@
       "title": "Turn On Notifications"
     },
     "s1": {
-      "desc": "Designed to make your daily worship easier and enrich your spiritual life.",
+      "desc": "Prayer times, Quran and worship tracking in one place.",
       "title": "Welcome to Salah"
     },
     "skip": "Skip",

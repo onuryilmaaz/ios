@@ -935,6 +935,17 @@
     "title": "Mode hors ligne"
   },
   "onboarding": {
+    "invite": {
+      "title": "Un lien d’invitation ?",
+      "hint": "Copiez le lien de votre association et collez-le ici.",
+      "error": "Copiez un lien d’invitation Salah valide et réessayez."
+    },
+    "granted": "Autorisation déjà accordée",
+    "account": {
+      "title": "Synchronisez votre journal de prières",
+      "desc": "Connectez-vous pour synchroniser votre journal de prières entre vos appareils. Vous pouvez aussi vous connecter plus tard depuis votre profil.",
+      "guest": "Continuer sans se connecter"
+    },
     "allowLocation": "Autoriser la localisation",
     "allowNotifications": "Activer les notifications",
     "continue": "Continuer",
@@ -948,7 +959,7 @@
       "title": "Activer les notifications"
     },
     "s1": {
-      "desc": "Conçue pour faciliter votre adoration quotidienne et enrichir votre vie spirituelle.",
+      "desc": "Horaires de prière, Coran et journal de prières au même endroit.",
       "title": "Bienvenue dans Salah"
     },
     "skip": "Passer",

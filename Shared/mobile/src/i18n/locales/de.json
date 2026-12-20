@@ -935,6 +935,17 @@
     "title": "Offline-Modus"
   },
   "onboarding": {
+    "invite": {
+      "title": "Hast du einen Einladungslink?",
+      "hint": "Kopiere den Link deines Vereins und füge ihn hier ein.",
+      "error": "Kopiere einen gültigen Salah-Einladungslink und versuche es erneut."
+    },
+    "granted": "Berechtigung bereits erteilt",
+    "account": {
+      "title": "Dein Gebetstagebuch synchronisieren",
+      "desc": "Melde dich an, um dein Gebetstagebuch auf deinen Geräten zu synchronisieren. Das geht auch später über dein Profil.",
+      "guest": "Ohne Anmeldung weiter"
+    },
     "allowLocation": "Standort erlauben",
     "allowNotifications": "Benachrichtigungen einschalten",
     "continue": "Weiter",
@@ -948,7 +959,7 @@
       "title": "Benachrichtigungen einschalten"
     },
     "s1": {
-      "desc": "Gemacht, um deinen täglichen Gottesdienst zu erleichtern und dein spirituelles Leben zu bereichern.",
+      "desc": "Gebetszeiten, Koran und dein Gebetstagebuch an einem Ort.",
       "title": "Willkommen bei Salah"
     },
     "skip": "Überspringen",

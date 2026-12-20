@@ -216,9 +216,9 @@ def backdrop():
     ]
 
 
-def compose(name, layers):
+def compose(name, layers, include_backdrop=True):
     """layers: üstten alta; zemin en altta."""
-    ls = layers + backdrop()
+    ls = layers + backdrop() if include_backdrop else layers
     for i, l in enumerate(ls):
         l["ind"] = i + 1
     return {"v": "5.7.4", "fr": FR, "ip": 0, "op": OP, "w": W, "h": H, "nm": name, "ddd": 0, "assets": [], "layers": ls,
@@ -465,7 +465,167 @@ def notifications():
     return compose("notifications", [banner, bell] + waves)
 
 
-SCENES = {"welcome": welcome, "times": times, "quran": quran, "tracker": tracker, "tools": tools, "prayerLock": prayer_lock,
+# İlk kurulum için kemerli gece manzaraları. Renkler sahne içinde sabittir.
+DEFAULTS.update(brass=0xBD903F, sand=0xE5CAA0, night=0x0C2639, jade=0x12756D, sea=0x279D88, mint=0x88D8B6,
+                ivory=0xFFF5D8, amber=0xF5B84E, sun=0xFFDF86, shade=0x0B2E36)
+
+
+def painted(name, color, *shapes):
+    return group(name, [*shapes, fill(color)])
+
+
+def portal(radius, bottom):
+    vertices, incoming, outgoing = arc(120, 104, radius, 180, 360)
+    return path([(120-radius, bottom), *vertices, (120+radius, bottom)],
+                [[0, 0], *incoming, [0, 0]], [[0, 0], *outgoing, [0, 0]])
+
+
+def lantern(x, y, angle):
+    chain = group("chain", [line(x, 14, x, y-10), stroke("brass", .65)])
+    glass = painted("glass", "sun", rect(x, y, 9, 15, 2))
+    cage = group("filigree", [rect(x, y, 9, 15, 2), line(x, y-7, x, y+7), stroke("brass", .8)])
+    caps = painted("caps", "brass", poly([(x-7, y-7), (x, y-14), (x+7, y-7)]),
+                   poly([(x-6, y+7), (x, y+12), (x+6, y+7)]), ellipse(x, y+14, 2))
+    return layer("lantern", [caps, cage, glass, chain], a=(x, 14), p=(x, 14),
+                 r=loop([(0, angle), (60, -angle), (120, angle)]))
+
+
+def night_scene(name, subjects):
+    # A gradual twilight sky formed from nested arches, with no external images.
+    sky = layer("twilight", [
+        group("outer", [portal(93, 210), stroke("brass", .8)]),
+        group("beading", [portal(90, 208), stroke("brass", 1.3, dash=(.3, 3.2))]),
+        group("gold leaf", [portal(87, 206), stroke("amber", 1.6)]),
+        *[group("haze", [portal(86, 206), fill("sea", 4)], tr(p=(120, 206), a=(120, 206), s=scale))
+          for scale in range(70, 101, 3)],
+        painted("sky", "night", portal(86, 206)),
+    ])
+    stars = []
+    for i, (x, y, size) in enumerate([(60, 72, 4), (88, 48, 3), (135, 41, 4), (170, 62, 5),
+                                     (188, 98, 3), (49, 116, 3), (13, 137, 5), (228, 152, 5)]):
+        pulse = loop([(0, 40), (12 + i*10, 100), (38 + i*10, 40), (120, 40)])
+        color = "brass" if i > 5 else "sun"
+        stars.append(layer("spark", [painted("light", color, star(x, y, size, size*.3))], o=pulse))
+    dust = [ellipse(x, y, .65 + i % 3 * .35) for i in range(85)
+            for x, y in [(40 + i*67 % 160, 26 + i*43 % 135)]
+            if (x-120)**2 + (y-104)**2 < 78**2]
+    stars.append(layer("constellation", [painted("dust", "ivory", *dust)], o=72))
+    ridge = layer("hills", [
+        painted("near", "shade", path([(34, 175), (206, 185), (206, 206), (34, 206)],
+                outs=[(64, -28), (0, 0), (0, 0), (0, 0)])),
+        painted("far", "jade", poly([(34, 177), (85, 185), (206, 147), (206, 206), (34, 206)])),
+        painted("mist", "sea", poly([(34, 148), (206, 191), (206, 206), (34, 206)])),
+    ])
+    sill = layer("sill", [
+        painted("jewel", "ivory", star(120, 209, 5, 1.8)),
+        painted("tile", "brass", star(120, 209, 10, 7, 8)),
+        painted("ledge", "brass", rect(120, 206, 199, 2, 1), rect(120, 212, 168, .8, .4)),
+    ])
+    return compose(name, [sill, lantern(19, 68, 4), lantern(221, 48, -5),
+                          *subjects, *stars, ridge, sky], include_backdrop=False)
+
+
+def first_light():
+    towers = []
+    for x in (61, 179):
+        towers.append(rise("tower", [
+            painted("balcony", "amber", rect(x, 120, 16, 3, 1), rect(x, 137, 14, 2, 1),
+                    rect(x, 108, 12, 2), ellipse(x, 80, 2.5)),
+            painted("shade", "sand", rect(x+3, 156, 4, 96)),
+            painted("shaft", "ivory", rect(x, 156, 10, 96)),
+            painted("cap", "sea", poly([(x-6, 108), (x, 81), (x+6, 108)])),
+        ], (x, 182), 3))
+    trees = [painted("cypress", "shade", ellipse(x, 205-h/2, w, h), rect(x, 201, 3, 10))
+             for x, h, w in [(41, 41, 10), (50, 58, 9), (190, 45, 9), (199, 62, 11)]]
+    ribs = [group("rib", [path([(120, 103), (x, 146)], outs=[((x-120)*.8, 8), (0, 0)],
+                                 ins=[(0, 0), (0, -22)], closed=False), stroke("mint", .65, 75)])
+            for x in range(90, 151, 10)]
+    mosque = layer("courtyard", [
+        *trees,
+        painted("door", "shade", rect(120, 190, 19, 32), ellipse(120, 174, 19)),
+        painted("arch", "amber", rect(120, 190, 23, 32), ellipse(120, 174, 23)),
+        painted("entry", "ivory", rect(120, 184, 32, 44), half_dome(120, 162, 16)),
+        painted("arches", "night", *[rect(x, 188, 8, 30, 4) for x in (57, 70, 83, 96, 144, 157, 170, 183)]),
+        painted("arcade", "sand", rect(120, 187, 148, 38)),
+        painted("cornice", "amber", rect(120, 167, 149, 3), rect(120, 146, 88, 4)),
+        painted("windows", "jade", *[rect(x, 157, 5, 12, 2.5) for x in range(85, 157, 10)]),
+        painted("facade", "ivory", rect(120, 157, 82, 20)),
+        *ribs,
+        painted("glaze", "sea", half_dome(114, 146, 36)),
+        painted("dome", "jade", half_dome(120, 146, 42)),
+        painted("spire", "sun", rect(120, 98, 1.5, 16), ellipse(120, 98, 5), crescent(120, 88, 5, 2, -2, 4)),
+        painted("wings", "jade", half_dome(75, 167, 17), half_dome(165, 167, 17)),
+        *towers,
+    ])
+    moon = layer("moon", [painted("crescent", "sun", crescent(113, 59, 17, 7, -6, 15))], p=bob(4)(120, 120))
+    lights = [layer("lamp", [painted("light", "sun", rect(x, 183, 4, 7, 2))],
+                    o=loop([(0, 30), (15+i*12, 100), (48+i*12, 30), (120, 30)]))
+              for i, x in enumerate((70, 83, 96, 144, 157, 170))]
+    return night_scene("firstLight", [moon, *lights, mosque])
+
+
+def first_city():
+    chart = layer("map", [rise("fold", [
+        group("route", [poly([(58, 168), (99, 179), (143, 159), (180, 169)], False), stroke("jade", 3, dash=(4, 5))]),
+        group("streets", [line(60, 137, 103, 167), line(86, 130, 71, 181), line(143, 146, 188, 157),
+                          line(174, 130, 160, 184), stroke("sand", 2)]),
+        painted("crease", "mint", poly([(96, 132), (144, 118), (148, 181), (92, 196)])),
+        painted("paper", "ivory", poly([(57, 120), (96, 132), (144, 118), (183, 130), (197, 195),
+                                        (148, 181), (92, 196), (43, 184)])),
+    ], (120, 181), 2)])
+    pin = layer("pin", [
+        group("dial", [ellipse(120, 90, 51), stroke("ivory", 1, dash=(1, 3))]),
+        painted("core", "night", ellipse(120, 90, 45)),
+        painted("bezel", "ivory", ellipse(120, 90, 48)),
+        painted("compass", "amber", ellipse(120, 90, 66)),
+        painted("point", "amber", poly([(91, 106), (120, 153), (149, 106)])),
+    ], p=bob(9)(120, 120))
+    needle = layer("needle", [painted("north", "ivory", star(120, 90, 19, 5))],
+                   a=(120, 90), p=bob(9)(120, 90), r=loop([(0, -15), (60, 45), (120, -15)]))
+    return night_scene("firstCity", [needle, pin, chart])
+
+
+def first_call():
+    bell = layer("chime", [
+        painted("gleam", "ivory", crescent(120, 103, 13, 5, -4, 11)),
+        painted("trim", "brass", rect(120, 126, 68, 2, 1)),
+        painted("brim", "sun", rect(120, 135, 84, 10, 5)),
+        painted("reflection", "sun", rect(97, 108, 3, 20, 1.5)),
+        painted("body", "amber", half_dome(120, 99, 30), poly([(90, 98), (150, 98), (156, 134), (84, 134)])),
+        painted("handle", "sun", ellipse(120, 69, 13), ellipse(120, 142, 17)),
+    ], a=(120, 69), p=(120, 69), r=loop([(0, 0), (12, 14), (28, -12), (43, 7), (58, 0), (120, 0)]))
+    waves = layer("sound", [group("arcs", [arc_path(120, 105, r, a-24, a+24), stroke("mint", 3)])
+                            for r in (51, 61) for a in (0, 180)],
+                  o=loop([(0, 20), (20, 100), (65, 20), (120, 20)]))
+    notice = layer("reminder", [
+        painted("lines", "jade", rect(130, 174, 60, 4, 2), rect(120, 182, 40, 3, 1.5)),
+        painted("badge", "amber", ellipse(83, 178, 14)),
+        painted("card", "ivory", rect(120, 178, 116, 30, 12)),
+    ], p=bob(4)(120, 120))
+    return night_scene("firstCall", [notice, bell, waves])
+
+
+def first_sync():
+    devices = []
+    for x, y in [(85, 118), (153, 137)]:
+        devices.append(layer("journal", [
+            group("check", [poly([(x-12, y), (x-4, y+8), (x+13, y-10)], False), stroke("ivory", 4)]),
+            group("medallion", [ellipse(x, y, 47), stroke("brass", .9, dash=(1, 2))]),
+            painted("seal", "jade", ellipse(x, y, 40)),
+            painted("details", "jade", rect(x, y-39, 16, 4, 2), rect(x, y+39, 20, 3, 1.5)),
+            painted("screen", "ivory", rect(x, y, 56, 94, 10)),
+            painted("case", "amber", rect(x, y, 62, 100, 13)),
+        ], p=bob(4)(120, 120)))
+    links = layer("sync", [
+        group("orbit", [arc_path(120, 122, 72, a, a+38), stroke("sun", 3)]) for a in (85, 265)
+    ] + [painted("tips", "sun", poly([(77, 175), (83, 190), (90, 178)]),
+                                      poly([(163, 69), (157, 54), (150, 66)]))],
+        r=loop([(0, -8), (60, 12), (120, -8)]))
+    return night_scene("firstSync", [links, *devices])
+
+
+SCENES = {"firstLight": first_light, "firstCity": first_city, "firstCall": first_call, "firstSync": first_sync,
+          "welcome": welcome, "times": times, "quran": quran, "tracker": tracker, "tools": tools, "prayerLock": prayer_lock,
           "location": location, "notifications": notifications}
 
 if __name__ == "__main__":

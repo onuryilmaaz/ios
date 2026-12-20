@@ -935,6 +935,17 @@
     "title": "Mode luring"
   },
   "onboarding": {
+    "invite": {
+      "title": "Punya tautan undangan?",
+      "hint": "Salin tautan dari organisasi Anda dan tempel di sini.",
+      "error": "Salin tautan undangan Salah yang valid dan coba lagi."
+    },
+    "granted": "Izin sudah diberikan",
+    "account": {
+      "title": "Sinkronkan catatan ibadah",
+      "desc": "Masuk untuk menyinkronkan catatan ibadah di berbagai perangkat. Anda juga bisa masuk nanti dari profil.",
+      "guest": "Lanjutkan tanpa masuk"
+    },
     "allowLocation": "Izinkan Lokasi",
     "allowNotifications": "Aktifkan Notifikasi",
     "continue": "Lanjutkan",
@@ -948,7 +959,7 @@
       "title": "Aktifkan Notifikasi"
     },
     "s1": {
-      "desc": "Dirancang untuk memudahkan ibadah harian Anda dan memperkaya kehidupan spiritual Anda.",
+      "desc": "Jadwal salat, Al-Qur’an, dan catatan ibadah dalam satu aplikasi.",
       "title": "Selamat datang di Salah"
     },
     "skip": "Lewati",

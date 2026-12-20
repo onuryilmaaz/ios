@@ -140,7 +140,7 @@ private struct AppRoot: View {
         if OnboardingStore.shared.done {
           RootView().transition(.opacity)
         } else {
-          OnboardingView().transition(.opacity)
+          OnboardingView(animateScene: !splash).transition(.opacity)
         }
       }
       .allowsHitTesting(!splash)

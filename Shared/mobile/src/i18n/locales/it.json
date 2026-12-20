@@ -935,6 +935,17 @@
     "title": "Modalità offline"
   },
   "onboarding": {
+    "invite": {
+      "title": "Hai un link di invito?",
+      "hint": "Copia il link della tua associazione e incollalo qui.",
+      "error": "Copia un link di invito Salah valido e riprova."
+    },
+    "granted": "Permesso già concesso",
+    "account": {
+      "title": "Sincronizza il diario delle preghiere",
+      "desc": "Accedi per sincronizzare il diario delle preghiere tra i tuoi dispositivi. Puoi accedere anche più tardi dal tuo profilo.",
+      "guest": "Continua senza accedere"
+    },
     "allowLocation": "Consenti posizione",
     "allowNotifications": "Attiva notifiche",
     "continue": "Continua",
@@ -948,7 +959,7 @@
       "title": "Attiva le notifiche"
     },
     "s1": {
-      "desc": "Progettata per facilitare la tua adorazione quotidiana e arricchire la tua vita spirituale.",
+      "desc": "Orari delle preghiere, Corano e diario delle preghiere in un unico posto.",
       "title": "Benvenuto in Salah"
     },
     "skip": "Salta",

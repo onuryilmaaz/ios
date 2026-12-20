@@ -935,6 +935,17 @@
     "title": "Modo sin conexión"
   },
   "onboarding": {
+    "invite": {
+      "title": "¿Tienes un enlace de invitación?",
+      "hint": "Copia el enlace de tu asociación y pégalo aquí.",
+      "error": "Copia un enlace de invitación válido de Salah e inténtalo de nuevo."
+    },
+    "granted": "Permiso ya concedido",
+    "account": {
+      "title": "Sincroniza tu registro de oraciones",
+      "desc": "Inicia sesión para sincronizar tu registro de oraciones entre dispositivos. También puedes iniciar sesión más tarde desde tu perfil.",
+      "guest": "Continuar sin iniciar sesión"
+    },
     "allowLocation": "Permitir ubicación",
     "allowNotifications": "Activar notificaciones",
     "continue": "Continuar",
@@ -948,7 +959,7 @@
       "title": "Activa las notificaciones"
     },
     "s1": {
-      "desc": "Diseñada para facilitar tu adoración diaria y enriquecer tu vida espiritual.",
+      "desc": "Horarios de oración, Corán y registro de oraciones en un solo lugar.",
       "title": "Bienvenido a Salah"
     },
     "skip": "Omitir",

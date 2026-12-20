@@ -935,6 +935,17 @@
     "title": "Mod luar talian"
   },
   "onboarding": {
+    "invite": {
+      "title": "Ada pautan jemputan?",
+      "hint": "Salin pautan daripada persatuan anda dan tampal di sini.",
+      "error": "Salin pautan jemputan Salah yang sah dan cuba lagi."
+    },
+    "granted": "Kebenaran telah diberikan",
+    "account": {
+      "title": "Segerakkan rekod ibadah",
+      "desc": "Log masuk untuk menyegerakkan rekod ibadah antara peranti. Anda juga boleh log masuk kemudian melalui profil anda.",
+      "guest": "Teruskan tanpa log masuk"
+    },
     "allowLocation": "Benarkan Lokasi",
     "allowNotifications": "Aktifkan Pemberitahuan",
     "continue": "Teruskan",
@@ -948,7 +959,7 @@
       "title": "Aktifkan Pemberitahuan"
     },
     "s1": {
-      "desc": "Direka untuk memudahkan ibadah harian dan memperkaya kehidupan rohani anda.",
+      "desc": "Waktu solat, al-Quran dan rekod ibadah dalam satu aplikasi.",
       "title": "Selamat Datang ke Salah"
     },
     "skip": "Langkau",

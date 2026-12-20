@@ -13,6 +13,7 @@ struct SceneAnimation: View {
   var active = true
   /// Yalnız bir kez (giriş + bir tur) oynar ve son karede durur: ekran başlığındaki sahne (`ScreenScene`).
   var once = false
+  var startAtRest = false
   @State private var introDone = false
 
   /// Giriş bitişi ve son kare (betikteki INTRO ve OP).
@@ -20,8 +21,9 @@ struct SceneAnimation: View {
   static let end: AnimationFrameTime = 150
 
   private var mode: LottiePlaybackMode {
-    if reduceMotion || !active { return .paused(at: .progress(Self.restFrame[scene] ?? 0.5)) }
+    if reduceMotion || !active { return .paused(at: .progress(startAtRest ? 0.2 : (Self.restFrame[scene] ?? 0.5))) }
     if once { return .playing(.fromFrame(0, toFrame: Self.end, loopMode: .playOnce)) }
+    if startAtRest { return .playing(.fromFrame(Self.introEnd, toFrame: Self.end, loopMode: .loop)) }
     return introDone
       ? .playing(.fromFrame(Self.introEnd, toFrame: Self.end, loopMode: .loop))
       : .playing(.fromFrame(0, toFrame: Self.end, loopMode: .playOnce))

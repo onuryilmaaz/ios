@@ -3,10 +3,10 @@
 
 Çıktı: Shared/mobile/assets/lottie/splash.json (Android'e scripts/sync-shared.sh kopyalar).
 Renkler varsayılan uygulama simgesiyle aynı: zemin accent-900 orman (#113C2F, LaunchScreen ve
-splash_background), çizim ve logo gold-300, logo halkaları zemin üstünde soluk altın.
+splash_background), çizim ve logo gold-300, kemer zemin üstünde soluk altın.
 "Derin Orman" kuralı gereği parlama (radyal gradyan) katmanı çıkarılır; zemin katmanı da çıkarılır,
 zemini görünüm boyar (ekran oranı 9:16'dan uzun olduğundan boşluklar aynı renkte kalır).
-Son kare varsayılan uygulama simgesindeki logodur (halkalar, hilal ve kubbe, صلاة, Salah).
+Son kare varsayılan uygulama simgesindeki logodur (hilal ve kubbe, صلاة, Salah).
 
 Kullanım: python3 scripts/gen-splash-lottie.py
 """
@@ -38,11 +38,9 @@ SRC_WHITE = (1.0, 1.0, 1.0)
 
 DROP_LAYERS = {"Glow", "BG", "Logo rings"}  # son karede logo çerçevesiz (halkalar yok)
 
-# Kaynak 60 fps, 285 kare (4,75 sn): soğuk açılış için uzun. Kareler aynı kalır, oynatma hızı
-# 100 fps; son hareket (logo yazısı) 258. karede biter, sonrası END_FRAME'de kesilir (~2,62 sn).
-# Değişirse SplashSequence.animationMs (iOS ve Android) de değişir.
-FPS = 100
-END_FRAME = 262
+# Kaynaktaki anahtar kareleri koru. 264 / 160 = 1,65 sn (iki platformda SplashSequence).
+FPS = 160
+END_FRAME = 264
 
 # Cami kaynakta ekranı kenardan kenara dolduruyordu. Cami sahnesini taşıyan "Zoom" boş katmanı
 # başlangıçta küçültülür ve cami ekranın ortasına alınır; yakınlaşmanın son değeri (hilalin logoya
@@ -207,7 +205,7 @@ def shape_layer(layers, nm, shapes, parent):
   return {"ddd": 0, "ind": next_ind(layers), "ty": 4, "nm": nm, "sr": 1,
           "ks": {"o": mosque_fade(layers), "r": st(0), "p": st([0, 0, 0]), "a": st([0, 0, 0]),
                  "s": st([100, 100, 100])},
-          "ao": 0, "ip": 0, "op": 285, "st": 0, "bm": 0, "parent": parent, "shapes": shapes}
+          "ao": 0, "ip": 0, "op": 285, "st": 0, "bm": 0, **({"parent": parent} if parent is not None else {}), "shapes": shapes}
 
 
 def fade_rings(layers):
@@ -278,6 +276,45 @@ def add_stars(layers):
   layers.insert(i, shape_layer(layers, "Stars", groups, zoom))
 
 
+def add_arch(layers):
+  """Kemer kamera hareketinden bağımsız kalır. İki kanat tepeden birlikte çizilir."""
+  shapes = []
+  color, _ = gold(100)
+
+  def stroke(width, opacity):
+    return {"ty": "st", "c": st(color), "o": st(opacity), "w": st(width), "lc": 2, "lj": 2}
+
+  def draw(start, end):
+    return {"ty": "tm", "s": st(0), "e": anim([(start, 0, EIO), (end, 100, EIO)]), "o": st(0), "m": 1}
+
+  def jewel(x, y, size, start, opacity):
+    star = {"ty": "sr", "sy": 1, "pt": st(4), "p": st([0, 0]), "r": st(0),
+            "ir": st(size * .32), "is": st(0), "or": st(size), "os": st(0)}
+    shapes.append(group([star, {"ty": "fl", "c": st(color), "o": st(opacity), "r": 1}], p=(x, y),
+                        s=anim([(start, [0, 0], EOUT), (start + 30, [115, 145], EIO),
+                                (start + 54, [90, 115], EIO)])))
+
+  for side in (-1, 1):
+    for offset, width, opacity, start in [(0, 3, 53, 0), (22, 2, 24, 12)]:
+      x = 540 + side * (334 + offset)
+      path = {"v": [[540, 428 - offset], [x, 820], [x, 1240], [540 + side * 150, 1410 + offset]],
+              "i": [[0, 0], [0, -254], [0, 0], [side * 120, 0]],
+              "o": [[side * 92, 105], [0, 0], [0, 116], [0, 0]], "c": False}
+      shapes.append(group([{"ty": "sh", "ks": st(path)}, stroke(width, opacity), draw(start, start + 130)]))
+    shapes.append(group([line((540 + side * 150, 1410), (540 + side * 36, 1410)),
+                         stroke(3, 53), draw(129, 174)]))
+    jewel(540 + side * 356, 1010, 15, 86, 95)
+    jewel(540 + side * 124, 657, 11, 166, 70)
+    jewel(540 + side * 202, 840, 16, 185, 88)
+    jewel(540 + side * 178, 1138, 9, 205, 70)
+  shapes.append(group([line((540, 431), (540, 538)), stroke(3, 55), draw(8, 62)]))
+  jewel(540, 572, 25, 42, 100)
+  jewel(540, 1410, 19, 148, 100)
+  frame = shape_layer(layers, "Mihrab", shapes, None)
+  frame["ks"]["o"] = anim([(0, 0, EOUT), (42, 100, EOUT)])
+  layers.append(frame)
+
+
 def main():
   with open(SRC, encoding="utf-8") as f:
     d = json.load(f)
@@ -291,6 +328,7 @@ def main():
   fade_rings(d["layers"])
   add_reflection(d["layers"])
   add_stars(d["layers"])
+  add_arch(d["layers"])
   os.makedirs(os.path.dirname(OUT), exist_ok=True)
   with open(OUT, "w", encoding="utf-8") as f:
     json.dump(d, f, separators=(",", ":"), ensure_ascii=False)

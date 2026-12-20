@@ -1,7 +1,7 @@
 import Lottie
 import SwiftUI
 
-/// Soğuk açılışta ~4 sn'lik marka animasyonu (Lottie, `scripts/gen-splash-lottie.py`): cami çizgiyle
+/// Soğuk açılışta ~2,2 sn'lik marka animasyonu (Lottie, `scripts/gen-splash-lottie.py`): cami çizgiyle
 /// çizilir, hilal belirir ve yakınlaşarak uygulama simgesindeki logoya dönüşür. Statik açılış ekranıyla
 /// aynı zümrüt zeminden başlar (LaunchScreen.storyboard), bitince hafifçe büyüyerek kaybolur.
 /// "Hareketi azalt" açıksa yalnız son kare (logo) kısa süre görünür.
