@@ -17,61 +17,23 @@ struct DuaView: View {
       StandardHeader(title: t("dua.title"))
       ScrollView {
         VStack(alignment: .leading, spacing: 0) {
-          if AppControlStore.shared.isOn("ezkar") {
-            NavigationLink(value: HomeRoute.ezkar(nil)) {
-              HStack(spacing: 10.5) {
-                Ionicon("sunny-outline", size: 18, color: tokens.accent)
-                  .frame(width: 35, height: 35).background(tokens.accentSoft, in: .circle)
-                VStack(alignment: .leading, spacing: 1.75) {
-                  Text(t("ezkar.title")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-                  Text(t("ezkar.hint")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
-                }.frame(maxWidth: .infinity, alignment: .leading)
-                Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
-              }
-              .padding(14)
-              .background(tokens.surface, in: .rect(cornerRadius: 21))
-              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          let hasDhikr = AppControlStore.shared.isOn("dhikr")
+          let hasEzkar = AppControlStore.shared.isOn("ezkar")
+          VStack(spacing: 12) {
+            if hasDhikr {
+              NavigationLink(value: HomeRoute.dhikr) {
+                FeatureTile(title: t("dhikr.title"), detail: t("dhikr.duaHint"), illustration: "memory", featured: true)
+              }.simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
             }
-            .buttonStyle(PressableStyle())
-            .simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
-            .padding(.top, 14)
-          }
-          if AppControlStore.shared.isOn("dhikr") {
-            NavigationLink(value: HomeRoute.dhikr) {
-              HStack(spacing: 10.5) {
-                Ionicon("finger-print-outline", size: 18, color: tokens.accent)
-                  .frame(width: 35, height: 35).background(tokens.accentSoft, in: .circle)
-                VStack(alignment: .leading, spacing: 1.75) {
-                  Text(t("dhikr.title")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-                  Text(t("dhikr.duaHint")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
-                }.frame(maxWidth: .infinity, alignment: .leading)
-                Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
-              }
-              .padding(14)
-              .background(tokens.surface, in: .rect(cornerRadius: 21))
-              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+            if hasEzkar {
+              NavigationLink(value: HomeRoute.ezkar(nil)) {
+                FeatureTile(title: t("ezkar.title"), detail: t("ezkar.hint"), illustration: "dawn", featured: !hasDhikr)
+              }.simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
             }
-            .buttonStyle(PressableStyle())
-            .simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
-            .padding(.top, AppControlStore.shared.isOn("ezkar") ? 10.5 : 14)
-          }
-          NavigationLink(value: HomeRoute.duaJournal) {
-            HStack(spacing: 10.5) {
-              Ionicon("create-outline", size: 18, color: tokens.accent)
-                .frame(width: 35, height: 35).background(tokens.accentSoft, in: .circle)
-              VStack(alignment: .leading, spacing: 1.75) {
-                Text(t("duaJournal.title")).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-                Text(t("duaJournal.entry")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
-              }.frame(maxWidth: .infinity, alignment: .leading)
-              Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
-            }
-            .padding(14)
-            .background(tokens.surface, in: .rect(cornerRadius: 21))
-            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-          }
-          .buttonStyle(PressableStyle())
-          .simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
-          .padding(.top, 10.5)
+            NavigationLink(value: HomeRoute.duaJournal) {
+              FeatureTile(title: t("duaJournal.title"), detail: t("duaJournal.entry"), illustration: "journal", featured: !hasDhikr && !hasEzkar)
+            }.simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })
+          }.buttonStyle(PressableStyle()).padding(.top, 14)
           DuaMoodFinder { selected = $0 }
             .padding(.top, 14)
             .padding(.bottom, 17.5)
@@ -106,10 +68,7 @@ struct DuaView: View {
             Spacer().frame(height: 10.5)
           }
 
-          Text(t("dua.categories"))
-            .font(.system(size: 13, weight: .medium))
-            .foregroundStyle(tokens.textSecondary)
-            .padding(.bottom, 10.5)
+          SectionLabel(t("dua.categories"))
           VStack(spacing: 10.5) {
             ForEach(categories) { cat in
               Button {
@@ -117,20 +76,17 @@ struct DuaView: View {
                 category = cat
               } label: {
                 HStack(spacing: 0) {
-                  Ionicon(cat.icon, size: 22, color: tokens.accent)
-                    .frame(width: 42, height: 42)
-                    .background(tokens.accentSoft, in: .circle)
+                  AppSeal(icon: cat.icon, size: 42)
                     .padding(.trailing, 14)
                   VStack(alignment: .leading, spacing: 1.75) {
-                    Text(cat.title).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.inkStrong)
-                    Text(t("dua.count", ["count": cat.duas.count])).font(.system(size: 10.5)).foregroundStyle(tokens.textSecondary)
+                    Text(cat.title).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.inkStrong)
+                    Text(t("dua.count", ["count": cat.duas.count])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
                   Ionicon(dirIcon("chevron-forward"), size: 20, color: tokens.pick(.white.opacity(0.2), Forest.s400, styled: tokens.inkMuted))
                 }
                 .padding(14)
-                .background(tokens.surface, in: .rect(cornerRadius: 21))
-                .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+                .appPanel(tokens)
               }
               .buttonStyle(PressableStyle())
             }
@@ -347,8 +303,7 @@ private struct DuaDetailSheet: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .background(tokens.surface, in: .rect(cornerRadius: 21))
-            .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+            .appPanel(tokens)
           }
 
           if !dua.turkish.isEmpty {
@@ -480,8 +435,7 @@ private struct DuaMoodFinder: View {
       }
       .padding(.horizontal, 10.5)
       .padding(.vertical, 3.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .padding(.top, 10.5)
 
       if let suggestion {
@@ -502,8 +456,7 @@ private struct DuaMoodFinder: View {
               }
               .padding(.horizontal, 14)
               .padding(.vertical, 10.5)
-              .background(tokens.surface, in: .rect(cornerRadius: 21))
-              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+              .appPanel(tokens)
             }
             .buttonStyle(PressableStyle())
           }

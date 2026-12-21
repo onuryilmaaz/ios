@@ -75,8 +75,7 @@ struct OzelGunView: View {
       }
       Text(t("ozelGun.screen.protectionText")).font(.system(size: 10.5)).lineSpacing(6).foregroundStyle(tokens.textSecondary)
     }.frame(maxWidth: .infinity, alignment: .leading).padding(17.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
   }
 
   private var action: some View {
@@ -111,15 +110,13 @@ struct OzelGunView: View {
             placeholder(width: 130, height: 22)
             placeholder(width: 110, height: 10)
           }.frame(maxWidth: .infinity, alignment: .leading)
-        }.padding(21).background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        }.padding(21).appPanel(tokens)
         VStack(alignment: .leading, spacing: 10.5) {
           placeholder(width: 140, height: 14)
           placeholder(height: 10)
           placeholder(width: 270, height: 10)
           placeholder(width: 180, height: 10)
-        }.padding(17.5).background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        }.padding(17.5).appPanel(tokens)
         placeholder(height: 56, radius: 16)
       }.padding(16)
     }.scrollIndicators(.hidden).accessibilityElement(children: .ignore).accessibilityLabel(t("common.loading"))

@@ -111,8 +111,7 @@ struct MemberAreaListView: View {
         Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
       }
       .padding(.horizontal, 17.5).frame(maxWidth: .infinity, minHeight: 56)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .contentShape(.rect)
     }
     .buttonStyle(PressableStyle())
@@ -213,8 +212,7 @@ struct MemberNoticesView: View {
         }
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .contentShape(.rect)
     }
     .buttonStyle(PressableStyle())
@@ -276,8 +274,7 @@ struct MemberCardView: View {
           Text(t("member.card.hint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).multilineTextAlignment(.center)
         }
         .padding(20).frame(maxWidth: .infinity)
-        .background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .appPanel(tokens)
       }
     }
     .task { await store.load() }

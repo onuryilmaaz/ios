@@ -105,8 +105,7 @@ struct PrayerHistoryView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private var kazaLink: some View {
@@ -120,8 +119,7 @@ struct PrayerHistoryView: View {
         Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
       }
       .padding(14)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
     }
     .buttonStyle(PressableStyle())
     .simultaneousGesture(TapGesture().onEnded { Haptics.impact(.light) })

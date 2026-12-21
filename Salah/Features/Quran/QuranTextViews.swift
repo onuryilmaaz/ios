@@ -38,8 +38,7 @@ struct TajweedLegendView: View {
           }
         }
       }
-    }.padding(10.5).background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1)).accessibilityLabel(t("tajweed.legendA11y"))
+    }.padding(10.5).appPanel(tokens).accessibilityLabel(t("tajweed.legendA11y"))
   }
 }
 

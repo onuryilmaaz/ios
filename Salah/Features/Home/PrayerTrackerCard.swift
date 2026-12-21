@@ -62,6 +62,13 @@ struct PrayerTrackerCard: View {
             .padding(.horizontal, 8.75)
             .padding(.vertical, 3.5)
             .background(tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50, in: .capsule)
+          } else if signedIn && !OzelGunStore.shared.isActive {
+            HStack(spacing: 4) {
+              ForEach(0..<total, id: \.self) { index in
+                Capsule().fill(index < shown ? tokens.accent : tokens.accent.opacity(0.15))
+                  .frame(width: 14, height: 5)
+              }
+            }.accessibilityHidden(true)
           }
         }
         .padding(.bottom, 17.5)
@@ -257,8 +264,7 @@ struct StreakCelebration: View {
       .padding(.horizontal, 21)
       .padding(.vertical, 28)
       .frame(maxWidth: .infinity)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .scaleEffect(shown ? 1 : 0.92)
       .padding(.horizontal, 28)
     }

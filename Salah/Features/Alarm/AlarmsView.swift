@@ -286,8 +286,7 @@ struct AlarmsView: View {
       }
       .padding(14)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
     }
   }
 
@@ -775,7 +774,6 @@ struct AlarmsCard: View {
   var body: some View {
     let store = AlarmStore.shared
     let s = store.settings
-    let dark = tokens.isDark
     let next = store.authorized ? store.next : nil
     let chips: [String] = {
       var out = AlarmPlan.prayerKeys.filter { s.prayers[$0]?.enabled == true }.map { prayerLabel($0) }
@@ -793,9 +791,8 @@ struct AlarmsCard: View {
           onOpen()
         } label: {
           HStack(spacing: 10.5) {
-            Ionicon(next == nil ? "alarm-outline" : "alarm", size: 20, color: tokens.gold)
-              .frame(width: 38.5, height: 38.5)
-              .background(dark ? Gold.s700.opacity(0.2) : Gold.s50, in: .circle)
+            LearnLottie(name: "learn_entry_alarm")
+              .frame(width: 62, height: 62).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1.75) {
               if let next {
                 Text(t("alarm.screen.next")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

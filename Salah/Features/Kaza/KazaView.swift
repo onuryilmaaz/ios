@@ -12,7 +12,6 @@ struct KazaView: View {
       ScrollViewReader { proxy in
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
-          ScreenScene(scene: "tools").padding(.bottom, -4)
           summary(store)
           counters(store).tourAnchor("kaza.counters")
           witrRow(store)
@@ -45,8 +44,14 @@ struct KazaView: View {
     let total = store.total
     let finish = KazaPlan.finishDate(store.debt.counts, witr: store.debt.witr, perDay: store.perDay, from: Date())
     return VStack(alignment: .leading, spacing: 0) {
-      Text(t("kaza.total")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
-      Text("\(total)").font(.system(size: 34, weight: .bold)).foregroundStyle(.white).tabularNumbers().padding(.top, 3.5)
+      HStack {
+        VStack(alignment: .leading, spacing: 4) {
+          Text(t("kaza.total")).font(.system(size: 13, weight: .medium)).foregroundStyle(Gold.s300)
+          Text("\(total)").font(.system(size: 34, weight: .bold)).foregroundStyle(.white).tabularNumbers().padding(.top, 3.5)
+        }
+        Spacer(minLength: 8)
+        LearnLottie(name: "learn_entry_prayer", onDark: true).frame(width: 84, height: 84).accessibilityHidden(true)
+      }
       if let finish {
         HStack(spacing: 10.5) {
           Text(t("kaza.finish", ["perDay": store.perDay, "date": finish.formatted(.dateTime.day().month(.wide).year().locale(Localizer.shared.locale))]))
@@ -97,8 +102,7 @@ struct KazaView: View {
       })).labelsHidden().toggleStyle(AppToggleStyle())
     }
     .padding(14)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private var info: some View {
@@ -238,9 +242,7 @@ struct KazaCard: View {
     let store = KazaStore.shared
     Button { Haptics.impact(.light); onOpen() } label: {
       HStack(spacing: 10.5) {
-        Ionicon("hourglass-outline", size: 22, color: tokens.gold)
-          .frame(width: 42, height: 42)
-          .background(tokens.isDark ? Gold.s700.opacity(0.25) : Gold.s100, in: .circle)
+        LearnLottie(name: "learn_entry_prayer").frame(width: 58, height: 58).accessibilityHidden(true)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(t("kaza.title")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           if store.total > 0 {
@@ -252,8 +254,7 @@ struct KazaCard: View {
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
       }
       .padding(17.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
     }
     .buttonStyle(PressableStyle())
     .padding(.horizontal, 14).padding(.bottom, 10.5)

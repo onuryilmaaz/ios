@@ -116,7 +116,7 @@ struct TrackerView: View {
   private func hero(_ logs: [TrackerLog]) -> some View {
     let types = Set(logs.compactMap(\.type)).count
     let date = Date().formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Localizer.shared.locale))
-    return HStack(alignment: .bottom) {
+    return HStack(alignment: .center, spacing: 12) {
       VStack(alignment: .leading, spacing: 3.5) {
         Text(date.capitalized(with: Localizer.shared.locale))
           .font(.system(size: 15))
@@ -131,16 +131,22 @@ struct TrackerView: View {
             .foregroundStyle(.white.opacity(0.75))
         }
       }
-      Spacer()
-      VStack(alignment: .trailing, spacing: 0) {
-        Text("\(types)/\(ActivityType.allCases.count)")
-          .font(.system(size: 22, weight: .semibold))
-          .foregroundStyle(Gold.s300)
-          .tabularNumbers()
-        Text(t("tracker.hero.types"))
-          .font(.system(size: 13))
-          .foregroundStyle(.white.opacity(0.6))
-      }
+      Spacer(minLength: 0)
+      VStack(spacing: 6) {
+        let total = ActivityType.allCases.count
+        ZStack {
+          ForEach(0..<total, id: \.self) { i in
+            Circle()
+              .trim(from: (CGFloat(i) + 0.09) / CGFloat(total), to: (CGFloat(i) + 0.91) / CGFloat(total))
+              .stroke(i < types ? Gold.s300 : Color.white.opacity(0.24), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+              .rotationEffect(.degrees(-90))
+          }
+          Text("\(types)/\(total)").font(.system(size: 19, weight: .semibold))
+            .foregroundStyle(Gold.s300).tabularNumbers()
+        }.frame(width: 68, height: 68)
+        Text(t("tracker.hero.types")).font(.system(size: 13)).foregroundStyle(.white.opacity(0.85))
+          .multilineTextAlignment(.center)
+      }.accessibilityElement(children: .combine)
     }
     .padding(17.5)
     .background(tokens.heroBand, in: .rect(cornerRadius: 21))
@@ -187,9 +193,9 @@ struct ActivityRow: View {
 
     Button(action: onTap) {
       HStack(spacing: 10.5) {
-        Ionicon(type.icon, size: 19, color: has ? tokens.accent : tokens.inkMuted)
+        Ionicon(type.icon, size: 19, color: has ? tokens.onAccent : tokens.accent)
           .frame(width: 35, height: 35)
-          .background(has ? (tokens.accentSoft) : tokens.fill, in: .circle)
+          .background(has ? tokens.accent : tokens.accentSoft, in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(type.label)
             .font(.system(size: 14, weight: .medium))
@@ -199,7 +205,8 @@ struct ActivityRow: View {
             .foregroundStyle(has ? (tokens.accentText) : tokens.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon("add-circle-outline", size: 24, color: tokens.accent)
+        Ionicon("add", size: 20, color: tokens.accent)
+          .frame(width: 32, height: 32).background(tokens.accentSoft, in: .circle)
       }
       .padding(.horizontal, 14)
       .padding(.vertical, 10.5)

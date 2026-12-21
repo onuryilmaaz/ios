@@ -38,13 +38,11 @@ struct HomeDiscoverCard: View {
             ForEach(items) { item in
               Button { Haptics.impact(.light); open(item.route) } label: {
                 HStack(spacing: 10.5) {
-                  Ionicon(item.icon, size: 19, color: tokens.accent).frame(width: 38, height: 38)
-                    .background(tokens.accent.opacity(0.12), in: .circle)
+                  AppSeal(icon: item.icon)
                   Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
                   Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
                 }.padding(.vertical, 10.5).padding(.leading, 10.5).padding(.trailing, 14)
-                  .background(tokens.surface, in: .rect(cornerRadius: 21))
-                  .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+                  .appPanel(tokens)
               }.buttonStyle(PressableStyle()).accessibilityLabel(item.title)
             }
           }

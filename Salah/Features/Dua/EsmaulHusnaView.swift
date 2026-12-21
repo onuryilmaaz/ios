@@ -87,8 +87,7 @@ struct EsmaulHusnaView: View {
       }
       .padding(.horizontal, 14)
       .padding(.vertical, 8.75)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .padding(.horizontal, 14)
       .padding(.top, 7)
       .padding(.bottom, 7)
@@ -124,8 +123,7 @@ struct EsmaulHusnaView: View {
                 }
               }
               .padding(14)
-              .background(tokens.surface, in: .rect(cornerRadius: 21))
-              .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+              .appPanel(tokens)
             }
             .buttonStyle(PressableStyle(pressedOpacity: 0.85))
           }

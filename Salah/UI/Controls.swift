@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// RN `<Button>`: tam yuvarlak (pill), `h-12` = 42 pt (NativeWind'de rem 14: 1 birim 3,5 pt).
-/// RN: components/ui/Button.tsx
 struct AppButton: View {
   enum Variant { case primary, secondary, danger, outline }
 
@@ -23,15 +21,16 @@ struct AppButton: View {
           Text(title)
             .font(.system(size: prominent ? 17 : 15, weight: .semibold))
             .foregroundStyle(textColor)
-            .lineLimit(1)
+            .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85)
         }
       }
       .padding(.horizontal, 21)
-      .frame(maxWidth: .infinity, minHeight: prominent ? 52 : 42)
-      .background(background, in: .capsule)
+      .padding(.vertical, 8)
+      .frame(maxWidth: .infinity, minHeight: prominent ? 54 : 48)
+      .background(background, in: .rect(cornerRadius: 16))
       .overlay {
         if variant == .outline {
-          Capsule().stroke(tokens.style != nil ? tokens.line : (tokens.isDark ? Forest.s700 : Forest.s300), lineWidth: 1)
+          RoundedRectangle(cornerRadius: 16).strokeBorder(tokens.accent.opacity(0.55), lineWidth: 1)
         }
       }
       .opacity(isDisabled ? 0.5 : 1)
@@ -43,7 +42,7 @@ struct AppButton: View {
   private var background: Color {
     switch variant {
     case .primary: tokens.accent
-    case .secondary: tokens.fill
+    case .secondary: tokens.accentSoft
     case .danger: tokens.isDark ? Color(hex: 0xef4444) : Color(hex: 0xdc2626)
     case .outline: .clear
     }
@@ -52,7 +51,7 @@ struct AppButton: View {
   private var textColor: Color {
     switch variant {
     case .primary: tokens.onAccent
-    case .secondary, .outline: tokens.style != nil ? tokens.ink : (tokens.inkHeading)
+    case .secondary, .outline: tokens.accent
     case .danger: .white
     }
   }
@@ -66,8 +65,6 @@ struct AppButton: View {
   }
 }
 
-/// RN `<Input>`: etiket, `h-12` (42 pt) alan, odakta vurgu kenarlığı, hata metni; altta `mb-4` (14 pt).
-/// `isPassword` göz düğmesiyle gizle/göster ekler. RN: components/ui/Input.tsx
 struct InputField: View {
   @Environment(\.tokens) private var tokens
   var label: String?
@@ -91,7 +88,7 @@ struct InputField: View {
       }
       HStack(spacing: 8.75) {
         if let leftIcon {
-          Ionicon(leftIcon, size: 18, color: tokens.inkSubtle)
+          Ionicon(leftIcon, size: 19, color: focused ? tokens.accent : tokens.inkMuted)
         }
         Group {
           if isPassword && !revealed {
@@ -100,7 +97,7 @@ struct InputField: View {
             TextField("", text: $text, prompt: prompt)
           }
         }
-        .font(.system(size: prominent ? 16 : 14))
+        .font(.system(size: prominent ? 16 : 15))
         .foregroundStyle(tokens.textPrimary)
         .tint(tokens.accent)
         .keyboardType(keyboard)
@@ -119,9 +116,9 @@ struct InputField: View {
         }
       }
       .padding(.horizontal, prominent ? 16 : 14)
-      .frame(height: prominent ? 54 : 42)
-      .background(tokens.surface, in: .rect(cornerRadius: prominent ? 14 : 10.5))
-      .overlay(RoundedRectangle(cornerRadius: prominent ? 14 : 10.5).stroke(borderColor, lineWidth: 1))
+      .frame(minHeight: prominent ? 54 : 48)
+      .background(tokens.surface, in: .rect(cornerRadius: 16))
+      .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(borderColor, lineWidth: focused ? 2 : 1))
       .contentShape(.rect)
       .onTapGesture { focused = true }
       .onChange(of: text) { _, value in
@@ -138,7 +135,7 @@ struct InputField: View {
     .padding(.bottom, 14)
   }
 
-  private var prompt: Text { Text(placeholder).foregroundStyle(tokens.inkSubtle) }
+  private var prompt: Text { Text(placeholder).foregroundStyle(tokens.inkMuted) }
 
   private var borderColor: Color {
     if error != nil { return tokens.isDark ? Color(hex: 0xf87171) : Color(hex: 0xef4444) }
@@ -173,26 +170,28 @@ struct Chip: View {
     Button(action: action) {
       Text(title)
         .font(.system(size: 13, weight: .medium))
-        .foregroundStyle(selected ? (tokens.onAccent) : (tokens.pick(Forest.s300, Forest.s700, styled: tokens.ink)))
+        .foregroundStyle(selected ? tokens.onAccent : tokens.ink)
         .padding(.horizontal, 12.25)
-        .padding(.vertical, 7)
-        .background(selected ? tokens.accent : tokens.fill, in: .capsule)
+        .padding(.vertical, 9)
+        .background(selected ? tokens.accent : tokens.surface, in: .capsule)
+        .overlay(Capsule().strokeBorder(selected ? .clear : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
     .accessibilityAddTraits(selected ? .isSelected : [])
   }
 }
 
-/// Bölüm etiketi: büyük harf/eyebrow yok, 13 pt.
 struct SectionLabel: View {
   @Environment(\.tokens) private var tokens
   let text: String
   init(_ text: String) { self.text = text }
 
   var body: some View {
-    Text(text)
-      .font(.system(size: 13, weight: .medium))
-      .foregroundStyle(tokens.textSecondary)
+    HStack(spacing: 8) {
+      LearnStar().fill(tokens.gold).frame(width: 11, height: 11).accessibilityHidden(true)
+      Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.ink)
+    }
+      .accessibilityAddTraits(.isHeader)
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.leading, 3.5)
       .padding(.bottom, 7)
@@ -206,8 +205,7 @@ struct GroupedCard<Content: View>: View {
 
   var body: some View {
     VStack(spacing: 0) { content }
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
   }
 }
 

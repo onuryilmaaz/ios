@@ -63,10 +63,10 @@ struct EzkarView: View {
           session = item
         } label: {
           HStack(spacing: 7) {
-            Ionicon(item == .morning ? "sunny-outline" : "moon-outline", size: 17, color: selected ? .white : tokens.inkMuted)
+            Ionicon(item == .morning ? "sunny-outline" : "moon-outline", size: 17, color: selected ? Gold.s300 : tokens.accent)
             Text(t(item.labelKey)).font(.system(size: 15, weight: .semibold)).foregroundStyle(selected ? .white : tokens.textPrimary)
           }.frame(maxWidth: .infinity).padding(.vertical, 10.5)
-            .background(selected ? (tokens.pick(Accent.s700, Accent.s600, styled: tokens.accentSoft)) : tokens.surface, in: .rect(cornerRadius: 21))
+            .background(selected ? tokens.hero : tokens.surface, in: .rect(cornerRadius: 21))
             .overlay(RoundedRectangle(cornerRadius: 21).stroke(selected ? .clear : tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityAddTraits(selected ? .isSelected : [])
       }

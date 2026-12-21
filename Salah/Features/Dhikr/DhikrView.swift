@@ -153,8 +153,7 @@ struct DhikrView: View {
     }
     .frame(maxWidth: .infinity)
     .padding(17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   /// Tesbihat adımları: her adımın doluluğu.
@@ -225,8 +224,7 @@ struct DhikrView: View {
     }
     .toggleStyle(AppToggleStyle(spread: true))
     .padding(.horizontal, 17.5).padding(.vertical, 12)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private func circleButton(_ icon: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -261,19 +259,23 @@ private struct DhikrCounter: View {
       pulse.toggle()
     } label: {
       ZStack {
-        Circle().fill(tokens.accentSoft)
-        Circle().stroke(tokens.fill, lineWidth: 10).padding(5)
+        Circle().fill(tokens.hero)
+        Circle().stroke(Gold.s300.opacity(0.5), lineWidth: 1).padding(22)
+        Circle().stroke(.white.opacity(0.22), lineWidth: 9).padding(8)
+        LearnStar().fill(Gold.s300).frame(width: 14, height: 14).offset(y: -78)
         Circle().trim(from: 0, to: progress)
-          .stroke(tokens.accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-          .rotationEffect(.degrees(-90)).padding(5)
+          .stroke(Gold.s300, style: StrokeStyle(lineWidth: 9, lineCap: .round))
+          .rotationEffect(.degrees(-90)).padding(8)
           .animation(.easeOut(duration: 0.15), value: progress)
         VStack(spacing: 3.5) {
           Text("\(count)")
-            .font(.system(size: 64, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+            .font(.system(size: 64, weight: .bold)).foregroundStyle(.white).tabularNumbers()
+            .lineLimit(1).minimumScaleFactor(0.35).frame(maxWidth: 192)
             .contentTransition(.numericText())
             .animation(.snappy(duration: 0.15), value: count)
           Text(target > 0 ? "/ \(target)" : t("dhikr.tapToCount"))
-            .font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textSecondary).tabularNumbers()
+            .font(.system(size: 15, weight: .medium)).foregroundStyle(Gold.s300).tabularNumbers()
+            .frame(maxWidth: 174)
         }
       }
       .frame(width: 260, height: 260)
@@ -297,9 +299,7 @@ struct DhikrCard: View {
     let store = DhikrStore.shared
     Button { Haptics.impact(.light); onOpen() } label: {
       HStack(spacing: 10.5) {
-        Ionicon("finger-print-outline", size: 22, color: tokens.accent)
-          .frame(width: 42, height: 42)
-          .background(tokens.accentSoft, in: .circle)
+        LearnLottie(name: "learn_entry_memory").frame(width: 58, height: 58).accessibilityHidden(true)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(t("dhikr.title")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           Text(store.today > 0 ? t("dhikr.cardToday", ["count": store.today]) : t("dhikr.cardStart"))
@@ -308,8 +308,7 @@ struct DhikrCard: View {
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
       }
       .padding(17.5)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
     }
     .buttonStyle(PressableStyle())
     .padding(.horizontal, 14).padding(.bottom, 10.5)

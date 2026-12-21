@@ -20,12 +20,10 @@ struct QuickActionsCard: View {
           onSelect(action.route)
         } label: {
           VStack(spacing: 7) {
-            Ionicon(action.icon, size: 22, color: tokens.accent)
-              .frame(width: 42, height: 42)
-              .background(tokens.accentSoft, in: .circle)
+            AppSeal(icon: action.icon, size: 46)
             Text(t("home.quick.short.\(action.key)"))
               .font(.system(size: 13, weight: .medium))
-              .foregroundStyle(tokens.inkBody)
+              .foregroundStyle(tokens.ink)
               .multilineTextAlignment(.center)
               .lineLimit(2)
               .padding(.horizontal, 3.5)
@@ -38,8 +36,7 @@ struct QuickActionsCard: View {
     }
     .padding(.horizontal, 7)
     .padding(.vertical, 14)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
     .padding(.horizontal, 14)
     .padding(.bottom, 10.5)
   }

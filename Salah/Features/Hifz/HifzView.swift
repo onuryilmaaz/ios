@@ -193,8 +193,7 @@ private struct HifzReviewView: View {
           }
           .frame(maxWidth: .infinity, minHeight: 200)
           .padding(17.5)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          .appPanel(tokens)
         }
         .buttonStyle(PressableStyle())
 
@@ -293,8 +292,7 @@ private struct HifzAddSheet: View {
             Text(t("hifz.change")).font(.system(size: 13)).foregroundStyle(tokens.accent)
           }
           .padding(14)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          .appPanel(tokens)
         }.buttonStyle(PressableStyle())
         stepper(t("hifz.from"), value: $from, range: 1...to)
         stepper(t("hifz.to"), value: $to, range: from...surah.verse_count)
@@ -337,8 +335,7 @@ private struct HifzAddSheet: View {
             }
           }
         }
-        .background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .appPanel(tokens)
         }
       }
     }
@@ -379,8 +376,7 @@ private struct HifzAddSheet: View {
       }
     }
     .padding(.horizontal, 14).padding(.vertical, 10.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private func add(_ surah: Surah) async {

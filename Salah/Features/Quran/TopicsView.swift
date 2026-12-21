@@ -36,8 +36,7 @@ struct TopicsView: View {
           Text(t("topics.count", ["count": saved.ids.count])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
-      }.padding(14).background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      }.padding(14).appPanel(tokens)
     }.buttonStyle(PressableStyle())
   }
 
@@ -51,8 +50,7 @@ struct TopicsView: View {
           .multilineTextAlignment(.leading).padding(.top, 2)
         Text(t("topics.count", ["count": topic.verses.count])).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.inkMuted).padding(.top, 6)
       }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .appPanel(tokens)
     }.buttonStyle(PressableStyle())
       .accessibilityLabel("\(topic.title), \(t("topics.count", ["count": topic.verses.count]))")
   }

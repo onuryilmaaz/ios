@@ -163,6 +163,9 @@ struct QiblaFinderView: View {
       HStack(spacing: 6) {
         ForEach(QiblaTheme.all) { option in swatch(option) }
       }
+      .padding(.horizontal, 8).padding(.vertical, 3)
+      .background(theme.surface, in: .capsule)
+      .overlay(Capsule().strokeBorder(theme.idleRim, lineWidth: 1))
       Text(t("qibla.themeLabel", ["name": t(theme.nameKey)])).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
     }
     .tourAnchor("qibla.themes")
@@ -178,7 +181,11 @@ struct QiblaFinderView: View {
     } label: {
       ZStack {
         Circle().fill(option.background)
-        Circle().fill(option.accent).frame(width: 12, height: 12)
+        if selected {
+          Ionicon("checkmark", size: 18, color: option.accent)
+        } else {
+          LearnStar().fill(option.accent).frame(width: 14, height: 14)
+        }
         Circle().stroke(theme.idleRim, lineWidth: 1)
         if selected { Circle().stroke(theme.accent, lineWidth: 2).padding(-4) }
       }

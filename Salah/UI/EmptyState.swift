@@ -15,9 +15,7 @@ struct EmptyState<Action: View>: View {
       if let scene {
         SceneAnimation(scene: scene).frame(width: 140, height: 140).padding(.bottom, 6)
       } else {
-        Ionicon(icon, size: 26, color: tokens.inkMuted)
-          .frame(width: 49, height: 49)
-          .background(tokens.fill, in: .circle)
+        AppSeal(icon: icon, size: 68)
           .padding(.bottom, 14)
       }
       Text(title)
@@ -27,7 +25,7 @@ struct EmptyState<Action: View>: View {
         .padding(.bottom, 3.5)
       if let message {
         Text(message)
-          .font(.system(size: 12.25))
+          .font(.system(size: 14))
           .lineSpacing(3)
           .foregroundStyle(tokens.textSecondary)
           .multilineTextAlignment(.center)

@@ -98,7 +98,6 @@ struct AssistantView: View {
     ("prayer", "moon-outline"), ("witr", "sparkles-outline"), ("friday", "calendar-outline"),
     ("qada", "time-outline"), ("sahw", "layers-outline"), ("women", "female-outline"),
   ]
-  private static let questionIcons = ["help-circle-outline", "list-outline", "book-outline"]
 
   var body: some View {
     VStack(spacing: 0) {
@@ -249,27 +248,28 @@ struct AssistantView: View {
       .scrollIndicators(.hidden)
       .padding(.horizontal, -16)
 
-      LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+      VStack(spacing: 9) {
         ForEach(Array(questions.enumerated()), id: \.element) { index, key in
           AssistantStagger(index: index) {
             Button {
               Haptics.impact(.light)
               Task { await model.send(t(key)) }
             } label: {
-              VStack(alignment: .leading, spacing: 0) {
+              HStack(spacing: 12) {
                 Ionicon(topicIcon, size: 18, color: look.accent)
                   .frame(width: 34, height: 34)
                   .background(look.accentSoft, in: .circle)
-                Spacer(minLength: 8)
                 Text(t(key))
                   .font(.system(size: 14.5, weight: .medium))
                   .lineSpacing(2)
                   .foregroundStyle(look.ink)
                   .multilineTextAlignment(.leading)
                   .fixedSize(horizontal: false, vertical: true)
+                  .frame(maxWidth: .infinity, alignment: .leading)
+                Ionicon(dirIcon("arrow-forward"), size: 18, color: look.accent)
               }
               .padding(13)
-              .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
+              .contentShape(.rect)
               .background(look.quranCard, in: .rect(cornerRadius: 21))
               .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
             }

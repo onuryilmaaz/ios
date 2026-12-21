@@ -140,10 +140,16 @@ struct SurahBrowserView: View {
     let background = look.quranHero
     return Button { Haptics.impact(.light); nav.openMushaf(page) } label: {
       VStack(alignment: .leading, spacing: 0) {
-        Text(t("mushaf.title")).font(.system(size: 12, weight: .semibold)).foregroundStyle(look.goldLight)
-        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(look.heroInk).lineLimit(1).minimumScaleFactor(0.65).padding(.top, 5)
+        HStack(spacing: 4) {
+          Text(t("mushaf.title")).font(.system(size: 13, weight: .semibold)).foregroundStyle(look.goldLight)
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+          Spacer(minLength: 0)
+          LearnLottie(name: "learn_entry_quran", onDark: true)
+            .frame(width: 46, height: 46).accessibilityHidden(true)
+        }
+        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(look.heroInk).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading).padding(.top, 3)
         progressBar(Double(page) / Double(QuranIndex.pageCount), fill: look.goldLight, track: look.heroInk.opacity(0.2)).padding(.top, 9)
-        Text(t("quranHome.mushafLine", ["surah": name, "juz": index.juz(ofPage: page), "page": page]))
+        Text(t("quranHome.mushafLine", ["surah": "\(t("quranBrowse.surah")) \(start.surah)", "juz": index.juz(ofPage: page), "page": page]))
           .font(.system(size: 12)).foregroundStyle(look.heroInk.opacity(0.78)).lineLimit(2).multilineTextAlignment(.leading).padding(.top, 8)
         Spacer(minLength: 10)
         capsuleLabel(t(started ? "quranHome.continue" : "quranHome.start"), fill: look.goldLight, text: look.quranHero)
@@ -163,10 +169,16 @@ struct SurahBrowserView: View {
     let background = look.quranCard
     return Button { Haptics.impact(.light); open(id, verse: verse) } label: {
       VStack(alignment: .leading, spacing: 0) {
-        Text(t("quranHome.mealRead")).font(.system(size: 12, weight: .semibold)).foregroundStyle(look.gold)
-        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(look.ink).lineLimit(1).minimumScaleFactor(0.65).padding(.top, 5)
+        HStack(spacing: 4) {
+          Text(t("quranHome.mealRead")).font(.system(size: 13, weight: .semibold)).foregroundStyle(look.accent)
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+          Spacer(minLength: 0)
+          LearnLottie(name: "learn_entry_translation", onDark: false)
+            .frame(width: 46, height: 46).accessibilityHidden(true)
+        }
+        Text(name).font(.system(size: 20, weight: .bold)).foregroundStyle(look.ink).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading).padding(.top, 3)
         progressBar(Double(verse) / Double(count), fill: look.gold, track: look.ink.opacity(0.12)).padding(.top, 9)
-        Text(t("quranHome.mealLine", ["surah": name, "juz": index.juz(of: id, verse), "verse": verse]))
+        Text(t("quranHome.mealLine", ["surah": "\(t("quranBrowse.surah")) \(id)", "juz": index.juz(of: id, verse), "verse": verse]))
           .font(.system(size: 12)).foregroundStyle(look.muted).lineLimit(2).multilineTextAlignment(.leading).padding(.top, 8)
         Spacer(minLength: 10)
         capsuleLabel(t(last == nil ? "quranHome.start" : "quranHome.continue"), fill: look.accent, text: look.onAccent)

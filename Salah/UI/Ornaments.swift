@@ -82,3 +82,24 @@ struct DecorPattern: View {
     .accessibilityHidden(true)
   }
 }
+
+/// Small decorative seal shared by navigation rows and empty states.
+struct AppSeal: View {
+  @Environment(\.tokens) private var tokens
+  let icon: String
+  var size: CGFloat = 40
+  var tint: Color? = nil
+
+  var body: some View {
+    ZStack {
+      ForEach(0..<2, id: \.self) { i in
+        RoundedRectangle(cornerRadius: size * 0.18)
+          .fill(tokens.accentSoft.opacity(0.65))
+          .overlay(RoundedRectangle(cornerRadius: size * 0.18).stroke(tokens.gold.opacity(0.42), lineWidth: 0.8))
+          .frame(width: size * 0.8, height: size * 0.8)
+          .rotationEffect(.degrees(i == 0 ? 0 : 45))
+      }
+      Ionicon(icon, size: size * 0.46, color: tint ?? tokens.accent)
+    }.frame(width: size, height: size).accessibilityHidden(true)
+  }
+}

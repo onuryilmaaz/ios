@@ -94,8 +94,7 @@ struct StreakCirclesView: View {
             Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.inkSubtle)
           }
           .padding(14)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          .appPanel(tokens)
         }
         .buttonStyle(PressableStyle(pressedOpacity: 0.85))
         .accessibilityLabel("\(t("circles.kind.\(circle.kind)")), \(t("circles.shared")) \(t("circles.sharedDays", ["count": circle.sharedStreak]))")

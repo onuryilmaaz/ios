@@ -88,13 +88,7 @@ struct ProfileView: View {
   // MARK: - Sections
 
   private func sectionTitle(_ text: String) -> some View {
-    Text(text)
-      .font(.system(size: 13, weight: .semibold))
-      .foregroundStyle(tokens.textSecondary)
-      .padding(.horizontal, 30)
-      .padding(.top, 22)
-      .padding(.bottom, 8)
-      .frame(maxWidth: .infinity, alignment: .leading)
+    SectionLabel(text).padding(.horizontal, 18).padding(.top, 20)
   }
 
   private func initials(_ user: AuthUser?) -> String {
@@ -228,9 +222,6 @@ struct ProfileView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
-  private var iconCircleBg: Color { tokens.pick(Accent.s400.opacity(0.16), Accent.s50, styled: tokens.accentSoft) }
-  private var iconCircleFg: Color { tokens.pick(Accent.s300, Accent.s600, styled: tokens.accent) }
-
   private func personalInfo(_ user: AuthUser?) -> some View {
     let rows: [(String, String, String)] = [
       ("person-outline", t("profile.fullName"), "\(user?.firstName ?? "-") \(user?.lastName ?? "")"),
@@ -241,30 +232,25 @@ struct ProfileView: View {
     ]
     return VStack(alignment: .leading, spacing: 0) {
       ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-        if index > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
+        if index > 0 { RowDivider(leading: 66) }
         infoRow(row.0, row.1, row.2)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 22))
-    .overlay(RoundedRectangle(cornerRadius: 22).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private func infoRow(_ icon: String, _ label: String, _ value: String) -> some View {
     HStack(spacing: 12) {
-      Ionicon(icon, size: 17, color: iconCircleFg)
-        .frame(width: 32, height: 32)
-        .background(iconCircleBg, in: .circle)
-      Text(label).font(.system(size: 15)).foregroundStyle(tokens.textPrimary).lineLimit(1)
-      Spacer(minLength: 8)
-      Text(value)
-        .font(.system(size: 15))
-        .foregroundStyle(tokens.textSecondary)
-        .lineLimit(1)
-        .truncationMode(.tail)
+      AppSeal(icon: icon, size: 38)
+      VStack(alignment: .leading, spacing: 3) {
+        Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+        Text(value).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          .fixedSize(horizontal: false, vertical: true)
+      }.frame(maxWidth: .infinity, alignment: .leading)
     }
-    .padding(.horizontal, 16)
-    .frame(minHeight: 54)
+    .padding(.horizontal, 16).padding(.vertical, 11)
+    .accessibilityElement(children: .combine)
   }
 
   private var editScreen: some View {
@@ -359,8 +345,7 @@ struct ProfileView: View {
     .background(tokens.canvas, in: .rect(cornerRadius: 17))
     .padding(6)
     .frame(maxWidth: .infinity)
-    .background(tokens.surface, in: .rect(cornerRadius: 22))
-    .overlay(RoundedRectangle(cornerRadius: 22).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private func settingsMenu(isAdmin: Bool) -> some View {
@@ -372,30 +357,26 @@ struct ProfileView: View {
     ]
     return VStack(spacing: 0) {
       ForEach(Array(items.enumerated()), id: \.element.key) { index, item in
-        if index > 0 { Rectangle().fill(tokens.line).frame(height: 1) }
+        if index > 0 { RowDivider(leading: 66) }
         menuRow(icon: item.icon, title: t("profile.menu.\(item.key)"), sub: t("profile.menu.\(item.key)Sub"), route: item.route, gold: false)
       }
       if isAdmin {
-        Rectangle().fill(tokens.line).frame(height: 1)
+        RowDivider(leading: 66)
         menuRow(icon: "shield-checkmark", title: t("profile.adminPanel"), sub: t("profile.adminSub"), route: .admin, gold: true)
       }
     }
     .frame(maxWidth: .infinity)
-    .background(tokens.surface, in: .rect(cornerRadius: 22))
-    .overlay(RoundedRectangle(cornerRadius: 22).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
     .clipShape(.rect(cornerRadius: 22))
   }
 
   private func menuRow(icon: String, title: String, sub: String, route: HomeRoute, gold: Bool) -> some View {
-    let dark = tokens.isDark
     return Button {
       Haptics.impact(.light)
       HomeNavigation.shared.path.append(route)
     } label: {
       HStack(spacing: 12) {
-        Ionicon(icon, size: 18, color: gold ? tokens.gold : iconCircleFg)
-          .frame(width: 36, height: 36)
-          .background(gold ? (dark ? Color(hex: 0x3d3418) : Gold.s50) : iconCircleBg, in: .circle)
+        AppSeal(icon: icon, size: 42, tint: gold ? tokens.gold : tokens.accent)
         VStack(alignment: .leading, spacing: 1) {
           Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           Text(sub).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
@@ -588,8 +569,7 @@ struct BadgeShowcase: View {
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(tokens.surface, in: .rect(cornerRadius: 22))
-    .overlay(RoundedRectangle(cornerRadius: 22).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
     .task { if store.badges == nil { await store.fetchStats() } }
   }
 

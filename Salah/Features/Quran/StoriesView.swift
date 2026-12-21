@@ -48,8 +48,7 @@ struct StoriesView: View {
           Ionicon("checkmark-circle", size: 20, color: tokens.accent).accessibilityLabel(t("stories.done"))
         }
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
-      }.padding(14).background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      }.padding(14).appPanel(tokens)
     }.buttonStyle(PressableStyle())
       .accessibilityLabel("\(story.title), \(t("stories.sections", ["count": story.sections.count]))\(done ? ", \(t("stories.done"))" : "")")
   }

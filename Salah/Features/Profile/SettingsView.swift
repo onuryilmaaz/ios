@@ -221,9 +221,8 @@ struct SettingsView: View {
 
   func group<Content: View>(anchor: String? = nil, @ViewBuilder _ content: () -> Content) -> some View {
     VStack(spacing: 0) { content() }
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
-      .clipShape(.rect(cornerRadius: 21))
+      .appPanel(tokens)
+      .clipShape(.rect(cornerRadius: 24))
       .tourAnchor(anchor)
       .padding(.bottom, 21)
   }
@@ -245,12 +244,10 @@ struct SettingsView: View {
     let teal = tokens.accent
     let subColor = tokens.inkFaint
     let content = HStack(spacing: 0) {
-      Ionicon(icon, size: 17, color: teal)
-        .frame(width: 31.5, height: 31.5)
-        .background(tokens.accentSoft, in: .circle)
+      AppSeal(icon: icon, size: 36)
         .padding(.trailing, 10.5)
       VStack(alignment: .leading, spacing: 1.75) {
-        Text(label).font(.system(size: 16)).foregroundStyle(tokens.textPrimary)
+        Text(label).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)
         if let sub { Text(sub).font(.system(size: 13)).foregroundStyle(tokens.textSecondary) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -265,7 +262,7 @@ struct SettingsView: View {
     .padding(.horizontal, 14)
     .padding(.vertical, 12.25)
     .contentShape(.rect)
-    .overlay(alignment: .bottom) { if !last { RowDivider(leading: 0) } }
+    .overlay(alignment: .bottom) { if !last { RowDivider(leading: 60) } }
 
     return Group {
       if let action {
@@ -489,8 +486,7 @@ private struct LanguagePickerSheet: View {
               .environment(\.layoutDirection, lang.isRTL ? .rightToLeft : .leftToRight)
           }
         }
-        .background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .appPanel(tokens)
         .padding(.horizontal, 16).padding(.bottom, 24)
       }
       .scrollIndicators(.hidden)

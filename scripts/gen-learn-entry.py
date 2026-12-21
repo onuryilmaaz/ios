@@ -48,3 +48,36 @@ beads += [inked(a,[poly([(63,128),(68,142),(94,148),(124,148)],False)],4),
           solid(a,[poly([(146,145),(181,137),(181,162),(146,152)])]),
           solid(g,octagram(94,88,22)),inked(g,[ellipse(94,88,57)],2)]
 emit("memory",beads)
+
+# Companion illustrations for the daily alarm and translation cards.
+clock = [solid(g,[ellipse(100,106,14)]),
+         inked(a,[poly([(100,68),(100,106),(127,120)],False)],8),
+         inked(g,[ellipse(100,106,118)],6),
+         inked(a,[ellipse(100,106,103)],2)]
+for side in [-1,1]:
+    clock.extend([solid(a,[poly([(100+side*x,y) for x,y in [(24,42),(36,30),(50,26),(64,30),(74,42),(77,55),(68,65)]])]),
+                  inked(a,[line(100+side*36,155,100+side*47,171)],9)])
+clock.append(solid(g,[rect(100,33,24,9,4),rect(100,40,7,14,2)]))
+emit("alarm",clock)
+
+page = [solid(g,[poly([(114,35),(139,35),(139,85),(126,75),(114,85)])]),
+        inked(a,[rect(97,100,109,133,10),line(61,36,61,164)],6),
+        inked(g,[line(77,63,99,63),line(77,106,132,106),line(77,121,132,121),line(77,136,111,136)],5),
+        solid(a,octagram(89,84,9))]
+emit("translation",page)
+
+# Sunrise for morning/evening remembrance and a journal with a pencil.
+rays = []
+for degree in range(0,181,30):
+    t = math.radians(degree)
+    def ray_point(r):
+        return (round(100+r*math.cos(t),2),round(109-r*math.sin(t),2))
+    rays.append(poly([ray_point(54),ray_point(68)],False))
+arc = [(round(100+42*math.cos(math.radians(t)),2),round(109-42*math.sin(math.radians(t)),2)) for t in range(0,181,6)]
+emit("dawn", [inked(g,rays,6),solid(g,[poly(arc)]),
+              inked(a,[line(27,117,173,117),line(50,133,150,133),line(76,149,124,149)],6)])
+emit("journal", [solid(g,[poly([(100,123),(110,100),(161,48),(175,62),(124,114)]),
+                           poly([(165,44),(172,37),(186,51),(179,58)])]),
+                 inked(a,[poly([(137,56),(137,42),(46,42),(46,158),(137,158),(137,111)],False),
+                          line(65,42,65,158),line(81,72,115,72),line(81,88,104,88)],6),
+                 solid(g,[poly([(80,144),(95,144),(95,170),(87,163),(80,170)])])])

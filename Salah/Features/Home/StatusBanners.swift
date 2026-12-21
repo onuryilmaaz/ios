@@ -125,8 +125,7 @@ struct CumaCard: View {
             }
           }
         }
-        .background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+        .appPanel(tokens)
         .padding(.horizontal, 14)
         .padding(.bottom, 10.5)
         .fullScreenCover(isPresented: $sharing) {
@@ -256,8 +255,7 @@ struct BannerRow<Content: View, Trailing: View>: View {
       trailing
     }
     .padding(17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
     .padding(.horizontal, 14)
     .padding(.bottom, 10.5)
   }

@@ -138,8 +138,7 @@ struct OrganizationsView: View {
       .buttonStyle(PressableStyle())
     }
     .padding(17.5)
-    .background(tokens.surface, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    .appPanel(tokens)
   }
 
   private func leave(_ id: String) async {

@@ -22,10 +22,11 @@ struct StandardHeader<Right: View>: View {
             Haptics.impact(.light)
             if let onBack { onBack() } else { dismiss() }
           } label: {
-            Ionicon(dirIcon("chevron-back"), size: 20, color: learn ? look.ink : tokens.ink)
-              .frame(width: 35, height: 35)
+            Ionicon(dirIcon("chevron-back"), size: 19, color: learn ? look.accent : tokens.accent)
+              .frame(width: 38, height: 38)
               .background(learn ? look.quranCard : tokens.surface, in: .circle)
               .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
+            .frame(width: 44, height: 44).contentShape(.circle)
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("common.back"))
@@ -34,7 +35,7 @@ struct StandardHeader<Right: View>: View {
           Text(title)
             .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(learn ? look.ink : tokens.textPrimary)
-            .lineLimit(1)
+            .lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.85)
             .frame(maxWidth: .infinity)
             .accessibilityAddTraits(.isHeader)
 
@@ -59,6 +60,15 @@ struct StandardHeader<Right: View>: View {
     .padding(.horizontal, 16)
     .frame(height: 56)
     .background { if !learn && tokens.style == nil { tokens.canvas } }
+    .overlay(alignment: .bottom) {
+      if showBackButton && !learn && tokens.style != nil {
+        HStack(spacing: 5) {
+          Rectangle().fill(tokens.line).frame(width: 34, height: 1)
+          LearnStar().fill(tokens.gold).frame(width: 7, height: 7)
+          Rectangle().fill(tokens.line).frame(width: 34, height: 1)
+        }.accessibilityHidden(true).allowsHitTesting(false)
+      }
+    }
   }
 }
 

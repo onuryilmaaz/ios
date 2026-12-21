@@ -64,8 +64,7 @@ struct LocationSelectionView: View {
           }
           .padding(.horizontal, 14)
           .padding(.vertical, 10.5)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          .appPanel(tokens)
           .padding(.vertical, 8)
 
           switch step {

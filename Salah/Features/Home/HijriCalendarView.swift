@@ -104,8 +104,7 @@ struct HijriCalendarView: View {
         legend("calendar.legendSpecial", color: Amber.s400, size: 5.25)
         Spacer(minLength: 0)
       }.padding(.horizontal, 14).padding(.vertical, 10.5)
-    }.background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    }.appPanel(tokens)
   }
 
   private func monthButton(_ icon: String, label: String, delta: Int) -> some View {
@@ -189,8 +188,7 @@ struct HijriCalendarView: View {
   private func section<Content: View>(_ key: String, @ViewBuilder content: () -> Content) -> some View {
     VStack(alignment: .leading, spacing: 7) {
       Text(t(key)).font(.system(size: 13, weight: .medium)).foregroundStyle(tokens.textSecondary).padding(.leading, 3.5)
-      VStack(spacing: 0, content: content).background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      VStack(spacing: 0, content: content).appPanel(tokens)
     }
   }
   private var divider: some View { Rectangle().fill(tokens.fill).frame(height: 1) }

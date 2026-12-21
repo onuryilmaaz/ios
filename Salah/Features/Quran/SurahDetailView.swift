@@ -290,8 +290,7 @@ struct SurahDetailView: View {
           })
       }.frame(height: 16).environment(\.layoutDirection, .leftToRight)
       if audio.failed { Text(t("surah.audioFailed")).font(.system(size: 12)).foregroundStyle(tokens.danger) }
-    }.padding(.horizontal, 14).padding(.vertical, 10).background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+    }.padding(.horizontal, 14).padding(.vertical, 10).appPanel(tokens)
   }
   private func time(_ seconds: Double) -> String { let s = max(0, Int(seconds)); return "\(s / 60):\(String(format: "%02d", s % 60))" }
 

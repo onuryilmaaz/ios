@@ -72,8 +72,7 @@ struct DailyInspirationCard: View {
       } else if model.isLoading || model.current == nil {
         AppSpinner()
           .frame(maxWidth: .infinity, minHeight: 180)
-          .background(tokens.surface, in: .rect(cornerRadius: 21))
-          .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+          .appPanel(tokens)
       }
     }
     .padding(.horizontal, 14)

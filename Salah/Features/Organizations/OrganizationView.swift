@@ -251,8 +251,7 @@ struct OrganizationView: View {
         Ionicon(dirIcon("chevron-forward"), size: 15, color: tokens.inkSubtle)
       }
       .padding(.horizontal, 17.5).frame(maxWidth: .infinity, minHeight: 64)
-      .background(tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      .appPanel(tokens)
       .contentShape(.rect)
     }
     .buttonStyle(PressableStyle(pressedOpacity: 0.7))

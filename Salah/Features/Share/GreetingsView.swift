@@ -48,8 +48,7 @@ struct GreetingsView: View {
         }.frame(maxWidth: .infinity, alignment: .leading)
         if occasion.isToday { Badge(t("greetings.today")) }
         Ionicon(dirIcon("chevron-forward"), size: 18, color: tokens.inkSubtle)
-      }.padding(14).background(tokens.surface, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.line, lineWidth: 1))
+      }.padding(14).appPanel(tokens)
     }.buttonStyle(PressableStyle())
       .accessibilityLabel("\(occasion.name), \(occasion.date.formatted(.dateTime.day().month(.wide).locale(Localizer.shared.locale)))")
   }

@@ -527,11 +527,11 @@ struct AppOptionSheet<ID: Hashable>: View {
         }
         Text(option.title).font(.system(size: 15, weight: isSelected ? .semibold : .medium)).foregroundStyle(color)
           .frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
-        if isSelected { Ionicon("checkmark", size: 18, color: tokens.accent) }
+        if isSelected { Ionicon("checkmark-circle", size: 22, color: tokens.accent) }
       }
       .padding(.horizontal, 14).padding(.vertical, 8).frame(minHeight: 52)
       .background(isSelected ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 16))
-      .overlay(RoundedRectangle(cornerRadius: 16).stroke(tokens.line, lineWidth: 1))
+      .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(isSelected ? tokens.accent : tokens.line, lineWidth: 1))
     }
     .buttonStyle(PressableStyle())
     .accessibilityAddTraits(isSelected ? .isSelected : [])
