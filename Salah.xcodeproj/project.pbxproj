@@ -312,6 +312,7 @@
 		9976BB79A08CD3D53602EE54 /* DhikrSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C5D6CCA5F5E215171BF053B /* DhikrSync.swift */; };
 		9A819A52405B1941D32B9E2D /* LearnOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF09735773C69B6D865F51B9 /* LearnOnboardingView.swift */; };
 		9BD7E6437A59C662F84CBAA9 /* Ionicons.glyphmap.json in Resources */ = {isa = PBXBuildFile; fileRef = 26E68430EE8E20A0AEE6AC14 /* Ionicons.glyphmap.json */; };
+		37835DDE723141A98DD31E02 /* SalahIcons.json in Resources */ = {isa = PBXBuildFile; fileRef = 1E4598B3E6274B36B532FA02 /* SalahIcons.json */; };
 		9CBF68721E40227C3316769F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 744BFB28CD9C4D1740B92B13 /* PrivacyInfo.xcprivacy */; };
 		9CC4FBE6A0173BAFB6EA4A09 /* NotificationDelivery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBFCEC669D095B620D55326 /* NotificationDelivery.swift */; };
 		9CE2D8BAD58536E62C105966 /* alarm_ogle.caf in Resources */ = {isa = PBXBuildFile; fileRef = B5F108C6D8108B1E4B4E707C /* alarm_ogle.caf */; };
@@ -682,6 +683,7 @@
 		25474C18EC276429C04AFBEB /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
 		257E7D92BF0D847DD089D557 /* notif_ezan_ikindi.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notif_ezan_ikindi.caf; sourceTree = "<group>"; };
 		26E68430EE8E20A0AEE6AC14 /* Ionicons.glyphmap.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Ionicons.glyphmap.json; sourceTree = "<group>"; };
+		1E4598B3E6274B36B532FA02 /* SalahIcons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = SalahIcons.json; sourceTree = "<group>"; };
 		2743EF87A3C0A3EDB6136EAF /* hadiths_v2.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = hadiths_v2.db; sourceTree = "<group>"; };
 		2882A7B5B1D9E061C7DC190F /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiReportButton.swift; sourceTree = "<group>"; };
@@ -1619,6 +1621,7 @@
 				46AAF4DF4299E043DD0DA181 /* ezkar.json */,
 				8A6E8052CFB84E297FAB7A42 /* HijriCalendarPreview.json */,
 				26E68430EE8E20A0AEE6AC14 /* Ionicons.glyphmap.json */,
+				1E4598B3E6274B36B532FA02 /* SalahIcons.json */,
 				590897072762960204EC51D8 /* learn-attributions.json */,
 				5B9762E36EE9DEB7E45B4C71 /* learn-catalog.json */,
 				3EA471228813E7FE81AECB2F /* learn-memory-tr.json */,
@@ -2677,6 +2680,7 @@
 				D50B93C00B965C62938460CB /* HijriCalendarPreview.json in Resources */,
 				F0A09A5A643E36023DE0BCAE /* InfoPlist.strings in Resources */,
 				9BD7E6437A59C662F84CBAA9 /* Ionicons.glyphmap.json in Resources */,
+				37835DDE723141A98DD31E02 /* SalahIcons.json in Resources */,
 				766FC8B5B80F567560A8D004 /* Ionicons.ttf in Resources */,
 				483472FA9494D5CEB4C6A06A /* LaunchScreen.storyboard in Resources */,
 				0D257830E4188A6D36271AAB /* Localizable.strings in Resources */,

@@ -64,10 +64,13 @@ extension Tokens {
 
 extension View {
   /// Öğren ekranlarının zemini: görünüm rengi ve çok silik geometrik desen.
-  func learnBackground() -> some View { modifier(LearnBackgroundModifier()) }
+  func learnBackground(fullPattern: Bool = false) -> some View {
+    modifier(LearnBackgroundModifier(fullPattern: fullPattern))
+  }
 }
 
 private struct LearnBackgroundModifier: ViewModifier {
+  let fullPattern: Bool
   @Environment(\.tokens) private var tokens
 
   func body(content: Content) -> some View {
@@ -76,7 +79,7 @@ private struct LearnBackgroundModifier: ViewModifier {
       ZStack {
         if tokens.style != nil {
           look.canvas
-          LearnPatternTile(color: look.pattern, opacity: look.patternOpacity)
+          LearnPatternTile(color: look.pattern, opacity: look.patternOpacity * (fullPattern ? 1 : 0.35))
         } else {
           tokens.canvas
         }

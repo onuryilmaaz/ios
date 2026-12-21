@@ -89,6 +89,23 @@ struct WeekDaysTests {
 
 @MainActor
 struct SVGPathTests {
+  @MainActor @Test func sharedIcons() {
+    let icons = SalahIcons.paths
+    for key in ["sabah", "gunes", "ogle", "ikindi", "aksam", "yatsi"] {
+      #expect(prayerIcon(key) == "prayer-" + key)
+    }
+    #expect(prayerIcon("fajr") == prayerIcon("İmsak"))
+    for type in ActivityType.allCases { #expect(icons[type.activitySymbol] != nil) }
+    for (name, paths) in icons {
+      #expect((1...2).contains(paths.count))
+      for path in paths {
+        #expect(!path.isEmpty)
+        let bounds = path.cgPath.boundingBoxOfPath
+        #expect(bounds.minX >= 0 && bounds.minY >= 0 && bounds.maxX <= 24 && bounds.maxY <= 24, "Outside icon grid: \(name)")
+      }
+    }
+  }
+
   /// Google logosunun parçaları 48×48 kutuyu doldurmalı (sıkışık yazım: "-.15", "s.27-3.14.76").
   @Test func parsesCompactSyntaxWithinViewBox() {
     let p = SVGPath.parse("M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z")

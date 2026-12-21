@@ -26,7 +26,7 @@ struct LearnOnboardingView: View {
       LearnButton(title: t(step == steps - 1 ? "learn.onbFinish" : "learn.continue"), disabled: step == 0 && level == nil) { next() }
         .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 7)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -135,7 +135,7 @@ struct LearnCreditsView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
   }
 }

@@ -49,7 +49,7 @@ struct LearnSectionListView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -119,7 +119,7 @@ struct LearnLessonLoaderView: View {
             AppSpinner(color: tokens.learn.accent)
           }
           Spacer()
-        }.frame(maxWidth: .infinity, maxHeight: .infinity).learnBackground()
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).learnBackground(fullPattern: true)
       }
     }
     .toolbar(.hidden, for: .navigationBar)

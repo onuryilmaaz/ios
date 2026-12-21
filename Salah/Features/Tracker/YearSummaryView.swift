@@ -408,12 +408,12 @@ struct YearStoryMore: View {
   static func items(_ s: YearSummary) -> [Item] {
     var list: [Item] = []
     if s.teheccud.count > 0 { list.append(.init(icon: "moon-outline", title: t("yearSummary.teheccud"), value: t("yearSummary.nights", ["count": s.teheccud.count]))) }
-    if s.nafile.count > 0 { list.append(.init(icon: "star-outline", title: t("yearSummary.nafile"), value: t("yearSummary.rakaat", ["count": Int(s.nafile.rakaat)]))) }
-    if s.fastingDays > 0 { list.append(.init(icon: "restaurant-outline", title: t("yearSummary.fasting"), value: t("yearSummary.days", ["count": s.fastingDays]))) }
+    if s.nafile.count > 0 { list.append(.init(icon: "activity-nafile", title: t("yearSummary.nafile"), value: t("yearSummary.rakaat", ["count": Int(s.nafile.rakaat)]))) }
+    if s.fastingDays > 0 { list.append(.init(icon: "activity-fasting", title: t("yearSummary.fasting"), value: t("yearSummary.days", ["count": s.fastingDays]))) }
     if s.kazaPaid + s.kazaMarked > 0 { list.append(.init(icon: "refresh-outline", title: t("yearSummary.kaza"), value: t("yearSummary.prayersCount", ["count": s.kazaPaid + s.kazaMarked]))) }
-    if s.sadaka.count > 0 { list.append(.init(icon: "heart-outline", title: t("yearSummary.sadaka"), value: t("yearSummary.times", ["count": s.sadaka.count]))) }
-    if s.duaMinutes > 0 { list.append(.init(icon: "hand-left-outline", title: t("yearSummary.dua"), value: t("yearSummary.minutes", ["count": s.duaMinutes]))) }
-    if s.memorizedAyets > 0 { list.append(.init(icon: "school-outline", title: t("yearSummary.memorization"), value: t("yearSummary.ayets", ["count": s.memorizedAyets]))) }
+    if s.sadaka.count > 0 { list.append(.init(icon: "activity-sadaka", title: t("yearSummary.sadaka"), value: t("yearSummary.times", ["count": s.sadaka.count]))) }
+    if s.duaMinutes > 0 { list.append(.init(icon: "salah-dua", title: t("yearSummary.dua"), value: t("yearSummary.minutes", ["count": s.duaMinutes]))) }
+    if s.memorizedAyets > 0 { list.append(.init(icon: "activity-memorization", title: t("yearSummary.memorization"), value: t("yearSummary.ayets", ["count": s.memorizedAyets]))) }
     return list
   }
 

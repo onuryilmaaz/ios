@@ -57,7 +57,7 @@ struct LogFormView: View {
 
   private var header: some View {
     HStack(spacing: 10.5) {
-      Ionicon(type.icon, size: 19, color: tokens.accent)
+      Ionicon(type.activitySymbol, size: 22, color: tokens.accent, detail: tokens.gold)
         .frame(width: 35, height: 35)
         .background(tokens.accentSoft, in: .circle)
       VStack(alignment: .leading, spacing: 0) {

@@ -1,23 +1,43 @@
 import SwiftUI
 
-/// RN'deki `<Ionicons>` ile aynı glifler: aynı font dosyası ve glyph haritası
-/// (@expo/vector-icons). Görünüm birebir aynı kalsın diye SF Symbols yerine kullanılır.
+/// Both apps use the same 24-unit drawings. Unmapped symbols retain the bundled font.
+enum SalahIcons {
+  static let paths: [String: [Path]] = {
+    guard let url = Bundle.main.url(forResource: "SalahIcons", withExtension: "json"),
+          let data = try? Data(contentsOf: url),
+          let source = try? JSONDecoder().decode([String: [String]].self, from: data) else { return [:] }
+    return source.mapValues { $0.map(SVGPath.parse) }
+  }()
+}
+
 struct Ionicon: View {
   let name: String
-  var size: CGFloat = 24
-  var color: Color = .primary
+  let size: CGFloat
+  let color: Color
+  let detail: Color?
 
-  init(_ name: String, size: CGFloat = 24, color: Color = .primary) {
+  init(_ name: String, size: CGFloat = 24, color: Color = .primary, detail: Color? = nil) {
     self.name = name
     self.size = size
     self.color = color
+    self.detail = detail
   }
 
   var body: some View {
-    Text(Ionicon.glyph(name))
-      .font(.custom("Ionicons", fixedSize: size))
-      .foregroundStyle(color)
-      .accessibilityHidden(true)
+    if let drawing = SalahIcons.paths[name] {
+      Canvas { context, bounds in
+        context.scaleBy(x: bounds.width / 24, y: bounds.height / 24)
+        for (i, path) in drawing.enumerated() {
+          context.stroke(path, with: .color(i == 0 ? color : detail ?? color),
+                         style: StrokeStyle(lineWidth: 1.85, lineCap: .round, lineJoin: .round))
+        }
+      }.frame(width: size, height: size).accessibilityHidden(true)
+    } else {
+      Text(Ionicon.glyph(name))
+        .font(.custom("Ionicons", fixedSize: size))
+        .foregroundStyle(color)
+        .accessibilityHidden(true)
+    }
   }
 
   private static let glyphs: [String: Int] = {
@@ -67,7 +87,9 @@ private enum PrayerIcons {
     else { return [:] }
     var map: [String: String] = [:]
     for p in file.prayers {
-      for alias in [p.key] + p.aliases { map[alias] = p.ionicon }
+      let drawing = "prayer-" + p.key
+      let name = SalahIcons.paths[drawing] == nil ? p.ionicon : drawing
+      for alias in [p.key] + p.aliases { map[alias] = name }
     }
     return map
   }()

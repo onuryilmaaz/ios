@@ -150,7 +150,7 @@ private struct LearnChoiceView: View {
             }.padding(16).padding(.bottom, 90)
           }.id(active?.id ?? focus ?? "start")
         }
-      }.learnBackground().toolbar(.hidden, for: .navigationBar)
+      }.learnBackground(fullPattern: true).toolbar(.hidden, for: .navigationBar)
     }
   }
 

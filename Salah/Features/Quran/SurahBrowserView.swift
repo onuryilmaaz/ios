@@ -205,10 +205,10 @@ struct SurahBrowserView: View {
   private var boxes: some View {
     HStack(spacing: 10.5) {
       box("list-outline", t("quranHome.surahs")) { Haptics.impact(.light); nav.path.append(.browse(.surah)) }.tourAnchor("quran.list")
-      box("grid-outline", t("quranHome.juzs")) { Haptics.impact(.light); nav.path.append(.browse(.juz)) }
-      box("flash-outline", t("quranHome.quickGo")) { Haptics.impact(.light); nav.path.append(.browse(.go)) }
+      box("layers-outline", t("quranHome.juzs")) { Haptics.impact(.light); nav.path.append(.browse(.juz)) }
+      box("navigate-outline", t("quranHome.quickGo")) { Haptics.impact(.light); nav.path.append(.browse(.go)) }
       if AppControlStore.shared.isOn("hatim_plan") {
-        box("flag-outline", t("quranHome.hatim")) { Haptics.impact(.light); nav.path.append(.hatim) }
+        box("ribbon-outline", t("quranHome.hatim")) { Haptics.impact(.light); nav.path.append(.hatim) }
       } else {
         box("albums-outline", t("quranHome.pages")) { Haptics.impact(.light); nav.path.append(.browse(.page)) }
       }
@@ -218,7 +218,7 @@ struct SurahBrowserView: View {
   private func box(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       VStack(spacing: 8) {
-        Ionicon(icon, size: 24, color: look.accent)
+        Ionicon(icon, size: 25, color: look.accent, detail: look.gold)
         Text(title).font(.system(size: 12, weight: .medium)).foregroundStyle(look.ink).lineLimit(1).minimumScaleFactor(0.7)
       }.frame(maxWidth: .infinity, minHeight: 82).padding(.horizontal, 4)
         .background(look.quranCard, in: .rect(cornerRadius: 21))

@@ -791,8 +791,7 @@ struct AlarmsCard: View {
           onOpen()
         } label: {
           HStack(spacing: 10.5) {
-            LearnLottie(name: "learn_entry_alarm")
-              .frame(width: 62, height: 62).accessibilityHidden(true)
+            AppSeal(icon: "alarm-outline", size: 42)
             VStack(alignment: .leading, spacing: 1.75) {
               if let next {
                 Text(t("alarm.screen.next")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

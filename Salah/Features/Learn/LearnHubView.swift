@@ -76,7 +76,7 @@ struct LearnHubView: View {
         content.padding(.horizontal, 16).padding(.top, 2).padding(.bottom, 100)
       }.scrollIndicators(.hidden)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .overlay { LearnConfetti(trigger: confetti).ignoresSafeArea() }
     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     .toolbar(.hidden, for: .navigationBar)
@@ -295,7 +295,7 @@ struct LearnSectionView: View {
         Spacer()
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .learnBackground()
+      .learnBackground(fullPattern: true)
       .toolbar(.hidden, for: .navigationBar)
     }
   }
@@ -333,6 +333,6 @@ struct LearnSettingsSheet: View {
         }.padding(.top, 7)
       }.padding(16)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
   }
 }

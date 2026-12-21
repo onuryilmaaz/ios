@@ -87,7 +87,7 @@ struct SettingsView: View {
     let showOrgs = OrganizationStore.shared.enabled
     let alarmsOn = AlarmStore.shared.supported && AppControlStore.shared.isOn("alarms")
 
-    SectionLabel(t("settings.groups.general")).padding(.leading, 10.5)
+    SectionLabel(t("settings.groups.general"), decorated: false).padding(.leading, 10.5)
     group(anchor: "settings.general") {
       row(
         "location-outline", t("settings.location.section"),
@@ -117,7 +117,7 @@ struct SettingsView: View {
       }
     }
 
-    SectionLabel(t("settings.groups.notifications")).padding(.leading, 10.5)
+    SectionLabel(t("settings.groups.notifications"), decorated: false).padding(.leading, 10.5)
     group(anchor: "settings.notifications") {
       row("notifications-outline", t("settings.pages.prayer"), sub: t("settings.pages.prayerSub"), chevron: true) {
         HomeNavigation.shared.path.append(.settingsPrayerNotifications)
@@ -132,14 +132,14 @@ struct SettingsView: View {
       }
     }
 
-    SectionLabel(t("settings.groups.appearance")).padding(.leading, 10.5)
+    SectionLabel(t("settings.groups.appearance"), decorated: false).padding(.leading, 10.5)
     group(anchor: "settings.appearance") {
       row("color-palette-outline", t("settings.groups.appearance"), sub: t("appColor.\(AppColorStore.shared.choice.rawValue)"), chevron: true, last: true) {
         HomeNavigation.shared.path.append(.settingsAppearance)
       }
     }
 
-    SectionLabel(t("settings.groups.data")).padding(.leading, 10.5)
+    SectionLabel(t("settings.groups.data"), decorated: false).padding(.leading, 10.5)
     group {
       row("cloud-download-outline", t(exporting ? "settings.data.preparing" : "settings.data.export"), sub: t("settings.data.exportSub"), trailing: exporting ? "hourglass-outline" : "share-outline", last: true) {
         guard !exporting else { return }
@@ -149,7 +149,7 @@ struct SettingsView: View {
 
     let social = socialLinks
     if !social.isEmpty {
-      SectionLabel(t("community.social")).padding(.leading, 10.5)
+      SectionLabel(t("community.social"), decorated: false).padding(.leading, 10.5)
       group {
         ForEach(Array(social.enumerated()), id: \.element.url) { index, link in
           row("link-outline", link.label, trailing: "open-outline", last: index == social.count - 1) {
@@ -159,7 +159,7 @@ struct SettingsView: View {
       }
     }
 
-    SectionLabel(t("settings.groups.about")).padding(.leading, 10.5)
+    SectionLabel(t("settings.groups.about"), decorated: false).padding(.leading, 10.5)
     group {
       row("map-outline", t("tour.replay"), sub: t("tour.replaySub"), chevron: true) {
         TourStore.shared.replayAll()
@@ -244,7 +244,7 @@ struct SettingsView: View {
     let teal = tokens.accent
     let subColor = tokens.inkFaint
     let content = HStack(spacing: 0) {
-      AppSeal(icon: icon, size: 36)
+      PlainMenuIcon(icon: icon)
         .padding(.trailing, 10.5)
       VStack(alignment: .leading, spacing: 1.75) {
         Text(label).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)

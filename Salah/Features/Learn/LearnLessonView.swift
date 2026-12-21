@@ -32,7 +32,7 @@ struct LearnLessonView: View {
         Spacer()
       }
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
     .learnActiveTime()
@@ -265,7 +265,7 @@ struct LearnDemoView: View {
           Spacer()
           if loaded { Text("learn-tajweed.json").font(.system(size: 13)).foregroundStyle(tokens.textSecondary) } else { AppSpinner(color: tokens.learn.accent) }
           Spacer()
-        }.learnBackground().toolbar(.hidden, for: .navigationBar)
+        }.learnBackground(fullPattern: true).toolbar(.hidden, for: .navigationBar)
       }
     }
     .task {

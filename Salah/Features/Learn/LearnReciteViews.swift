@@ -106,7 +106,7 @@ struct LearnReciteListView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
     .task {
       surahs = await QuranService.surahs()
@@ -213,7 +213,7 @@ struct ReciteVersePickerSheet: View {
         }.scrollIndicators(.hidden)
       }
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
   }
 
   private func stepButton(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -342,7 +342,7 @@ struct ReciteReadingView: View {
         }.padding(16).padding(.bottom, 84)
       }.scrollIndicators(.hidden)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
     .task(id: model.target) {
       await model.loadVerse()
@@ -504,7 +504,7 @@ struct ReciteCheckSheet: View {
         }
       }.padding(16)
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .task {
       await model.loadVerse()
       if model.problem == nil { model.process(samples) }

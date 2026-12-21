@@ -251,7 +251,7 @@ struct LearnDebugResultView: View {
       }.padding(.horizontal, 16).frame(height: 56)
       LearnLessonResultView(result: LearnLessonResult(correct: 9, total: 10, duration: 142), onContinue: { dismiss() })
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
   }

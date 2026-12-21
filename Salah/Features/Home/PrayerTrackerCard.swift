@@ -62,13 +62,6 @@ struct PrayerTrackerCard: View {
             .padding(.horizontal, 8.75)
             .padding(.vertical, 3.5)
             .background(tokens.isDark ? Gold.s700.opacity(0.2) : Gold.s50, in: .capsule)
-          } else if signedIn && !OzelGunStore.shared.isActive {
-            HStack(spacing: 4) {
-              ForEach(0..<total, id: \.self) { index in
-                Capsule().fill(index < shown ? tokens.accent : tokens.accent.opacity(0.15))
-                  .frame(width: 14, height: 5)
-              }
-            }.accessibilityHidden(true)
           }
         }
         .padding(.bottom, 17.5)
@@ -140,9 +133,10 @@ struct PrayerTrackerCard: View {
             Ionicon(
               isTracked ? (isKaza ? "time-outline" : "checkmark")
                 : !isAuthenticated ? "lock-closed-outline" : prayerIcon(prayer.id),
-              size: isTracked ? 20 : 18,
+              size: isTracked ? 20 : (isAuthenticated ? 24 : 18),
               color: isTracked ? (isKaza ? .white : tokens.onAccent)
-                : (isCurrent && isAuthenticated) ? tokens.gold : tokens.inkSubtle
+                : !isAuthenticated ? tokens.inkSubtle : (isCurrent ? tokens.gold : tokens.accent),
+              detail: isAuthenticated && !isTracked ? tokens.gold : nil
             )
             .transition(.opacity)
           }

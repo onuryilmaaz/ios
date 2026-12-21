@@ -181,14 +181,34 @@ struct Chip: View {
   }
 }
 
+struct PlainMenuIcon: View {
+  @Environment(\.tokens) private var tokens
+  let icon: String
+  var size: CGFloat = 31.5
+  var tint: Color? = nil
+
+  var body: some View {
+    Text(Ionicon.glyph(icon))
+      .font(.custom("Ionicons", fixedSize: size * 0.54))
+      .foregroundStyle(tint ?? tokens.accent)
+      .frame(width: size, height: size)
+      .background(tokens.accentSoft, in: Circle())
+      .accessibilityHidden(true)
+  }
+}
+
 struct SectionLabel: View {
   @Environment(\.tokens) private var tokens
   let text: String
-  init(_ text: String) { self.text = text }
+  let decorated: Bool
+  init(_ text: String, decorated: Bool = true) {
+    self.text = text
+    self.decorated = decorated
+  }
 
   var body: some View {
     HStack(spacing: 8) {
-      LearnStar().fill(tokens.gold).frame(width: 11, height: 11).accessibilityHidden(true)
+      if decorated { LearnStar().fill(tokens.gold).frame(width: 11, height: 11).accessibilityHidden(true) }
       Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.ink)
     }
       .accessibilityAddTraits(.isHeader)

@@ -17,6 +17,7 @@ struct Tokens {
   var canvas: Color { look?.canvas ?? (isDark ? Forest.s950 : Forest.s50) }
   var surface: Color { look?.quranCard ?? (isDark ? Forest.s900 : .white) }
   var line: Color { look?.quranLine ?? (isDark ? Forest.s800 : Forest.s200) }
+  var panelLine: Color { ink.opacity(isDark ? 0.13 : 0.09) }
   var ink: Color { look?.ink ?? (isDark ? Forest.s50 : Forest.s900) }
   var inkMuted: Color { look?.muted ?? (isDark ? Forest.s400 : Forest.s600) }
   var inkSubtle: Color { look?.muted.opacity(0.75) ?? (isDark ? Forest.s600 : Forest.s400) }

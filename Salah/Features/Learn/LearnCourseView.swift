@@ -62,7 +62,7 @@ struct LearnCourseView: View {
       topBar
       path
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .overlay { LearnConfetti(trigger: confetti).ignoresSafeArea() }
     .overlay {
       if let medal {

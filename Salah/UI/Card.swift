@@ -16,7 +16,7 @@ extension View {
   func appPanel(_ tokens: Tokens) -> some View {
     let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
     return background(tokens.surface, in: shape)
-      .overlay(shape.strokeBorder(tokens.line, lineWidth: 1).allowsHitTesting(false))
+      .overlay(shape.strokeBorder(tokens.panelLine, lineWidth: 1).allowsHitTesting(false))
   }
 
 
@@ -58,7 +58,7 @@ struct FeatureTile: View {
     }
     .padding(.vertical, 12).padding(.horizontal, 18)
     .background(featured ? look.hero : tokens.surface, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(featured ? .clear : tokens.line, lineWidth: 1))
+    .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(featured ? .clear : tokens.panelLine, lineWidth: 1))
     .contentShape(.rect)
   }
 }

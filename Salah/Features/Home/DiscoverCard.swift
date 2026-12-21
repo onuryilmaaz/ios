@@ -15,10 +15,10 @@ struct HomeDiscoverCard: View {
   /// Panelden kapatılan kutucuk gösterilmez; hepsi kapalıysa kart da yok.
   static var items: [Item] {
     ([
-      .init(id: "ezkar", module: "ezkar", icon: "sunny-outline", title: t("ezkar.title"), route: .ezkar(nil)),
-      .init(id: "daily", module: "daily_reading", icon: "today-outline", title: t("discover.daily"), route: .dailyReading),
+      .init(id: "ezkar", module: "ezkar", icon: "salah-ezkar", title: t("ezkar.title"), route: .ezkar(nil)),
+      .init(id: "daily", module: "daily_reading", icon: "salah-daily", title: t("discover.daily"), route: .dailyReading),
       .init(id: "topics", module: "topics", icon: "grid-outline", title: t("discover.topics"), route: .topics),
-      .init(id: "stories", module: "stories", icon: "library-outline", title: t("discover.stories"), route: .stories),
+      .init(id: "stories", module: "stories", icon: "salah-stories", title: t("discover.stories"), route: .stories),
       .init(id: "wallpaper", module: "wallpapers", icon: "image-outline", title: t("discover.wallpapers"), route: .wallpaper(nil)),
       .init(id: "greetings", module: "greetings", icon: "gift-outline", title: t("discover.greetings"), route: .greetings),
     ] as [Item]).filter { AppControlStore.shared.isOn($0.module) }

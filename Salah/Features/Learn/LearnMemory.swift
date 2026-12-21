@@ -211,7 +211,7 @@ struct MemoryScreen: View {
       } else {
         ScrollView { library.padding(16).padding(.bottom, 94) }
       }
-    }.learnBackground().toolbar(.hidden, for: .navigationBar)
+    }.learnBackground(fullPattern: true).toolbar(.hidden, for: .navigationBar)
   }
 
   private var library: some View {

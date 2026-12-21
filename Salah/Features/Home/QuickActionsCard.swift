@@ -6,10 +6,10 @@ struct QuickActionsCard: View {
   let onSelect: (HomeRoute) -> Void
 
   private static let actions: [(key: String, icon: String, route: HomeRoute)] = [
-    ("dua", "hand-left-outline", .dua),
-    ("calendar", "moon-outline", .calendar),
-    ("esma", "sparkles-outline", .esma),
-    ("history", "calendar-outline", .history),
+    ("dua", "salah-dua", .dua),
+    ("calendar", "salah-calendar", .calendar),
+    ("esma", "salah-esma", .esma),
+    ("history", "salah-history", .history),
   ]
 
   var body: some View {

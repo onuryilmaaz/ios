@@ -88,7 +88,7 @@ struct ProfileView: View {
   // MARK: - Sections
 
   private func sectionTitle(_ text: String) -> some View {
-    SectionLabel(text).padding(.horizontal, 18).padding(.top, 20)
+    SectionLabel(text, decorated: false).padding(.horizontal, 18).padding(.top, 20)
   }
 
   private func initials(_ user: AuthUser?) -> String {
@@ -242,7 +242,7 @@ struct ProfileView: View {
 
   private func infoRow(_ icon: String, _ label: String, _ value: String) -> some View {
     HStack(spacing: 12) {
-      AppSeal(icon: icon, size: 38)
+      PlainMenuIcon(icon: icon, size: 32)
       VStack(alignment: .leading, spacing: 3) {
         Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
         Text(value).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
@@ -376,7 +376,7 @@ struct ProfileView: View {
       HomeNavigation.shared.path.append(route)
     } label: {
       HStack(spacing: 12) {
-        AppSeal(icon: icon, size: 42, tint: gold ? tokens.gold : tokens.accent)
+        PlainMenuIcon(icon: icon, size: 36, tint: gold ? tokens.gold : tokens.accent)
         VStack(alignment: .leading, spacing: 1) {
           Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
           Text(sub).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

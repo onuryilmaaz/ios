@@ -1,6 +1,13 @@
 import SwiftUI
 
-/// İbadet Defteri sekmesi. RN: screens/user/TrackerScreen.tsx
+/// Only the app uses the drawings. Widget glyph names remain unchanged.
+extension ActivityType {
+  var activitySymbol: String {
+    let key = self == .dua ? "salah-dua" : "activity-" + rawValue
+    return SalahIcons.paths[key] == nil ? icon : key
+  }
+}
+
 struct TrackerView: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.scenePhase) private var scenePhase
@@ -193,7 +200,7 @@ struct ActivityRow: View {
 
     Button(action: onTap) {
       HStack(spacing: 10.5) {
-        Ionicon(type.icon, size: 19, color: has ? tokens.onAccent : tokens.accent)
+        Ionicon(type.activitySymbol, size: 22, color: has ? tokens.onAccent : tokens.accent, detail: has ? nil : tokens.gold)
           .frame(width: 35, height: 35)
           .background(has ? tokens.accent : tokens.accentSoft, in: .circle)
         VStack(alignment: .leading, spacing: 1.75) {

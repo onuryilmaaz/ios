@@ -24,7 +24,7 @@ struct LearnReviewSessionView: View {
         card(cards[index])
       }
     }
-    .learnBackground()
+    .learnBackground(fullPattern: true)
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
     .task { await load() }

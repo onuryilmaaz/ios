@@ -140,7 +140,7 @@ struct PrayerHeroCard: View {
             AlarmQuickMenu.open(item.key, openAlarms: onAlarms)
           } label: {
           VStack(spacing: 0) {
-            Ionicon(prayerIcon(item.label), size: 14, color: active ? goldOnDark : .white.opacity(0.45))
+            Ionicon(prayerIcon(item.label), size: 20, color: active ? goldOnDark : .white.opacity(0.78))
             Text(prayerLabel(item.label))
               .font(.system(size: 12, weight: active ? .semibold : .regular))
               .foregroundStyle(active ? goldOnDark : .white.opacity(0.55))

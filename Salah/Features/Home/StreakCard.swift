@@ -91,8 +91,7 @@ struct StreakCard: View {
       }
     }
     .padding(17.5)
-    .background(tokens.isDark ? Color(hex: 0x28230f) : Gold.s50, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.isDark ? Color(hex: 0x3d3418) : Gold.s100, lineWidth: 1))
+    .appPanel(tokens)
     .padding(.horizontal, 14)
     .padding(.bottom, 10.5)
     .fullScreenCover(isPresented: $sharing) {
@@ -120,7 +119,7 @@ struct StreakCard: View {
         } else if day.isToday {
           Circle().strokeBorder(tokens.isDark ? Gold.s600 : Gold.s300, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
         } else {
-          Circle().fill(tokens.isDark ? Color.white.opacity(0.05) : Color.white.opacity(0.7))
+          Circle().fill(tokens.ink.opacity(0.06))
         }
       }
       .frame(width: 31.5, height: 31.5)

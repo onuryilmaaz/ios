@@ -85,7 +85,7 @@ struct RecapCard: View {
           FlowLayout(spacing: 7) {
             ForEach(activities) { a in
               HStack(spacing: 5.25) {
-                Ionicon(a.icon, size: 13, color: tokens.accent)
+                Ionicon(a.activitySymbol, size: 13, color: tokens.accent)
                 Text("\(a.label) · \(recap.activities[a.rawValue] ?? 0)")
                   .font(.system(size: 13))
                   .foregroundStyle(tokens.pick(Accent.s200, Accent.s700, styled: tokens.accent))

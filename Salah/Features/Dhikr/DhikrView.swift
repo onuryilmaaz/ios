@@ -299,7 +299,7 @@ struct DhikrCard: View {
     let store = DhikrStore.shared
     Button { Haptics.impact(.light); onOpen() } label: {
       HStack(spacing: 10.5) {
-        LearnLottie(name: "learn_entry_memory").frame(width: 58, height: 58).accessibilityHidden(true)
+        AppSeal(icon: "repeat-outline", size: 42)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(t("dhikr.title")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           Text(store.today > 0 ? t("dhikr.cardToday", ["count": store.today]) : t("dhikr.cardStart"))

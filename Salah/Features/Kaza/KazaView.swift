@@ -242,7 +242,7 @@ struct KazaCard: View {
     let store = KazaStore.shared
     Button { Haptics.impact(.light); onOpen() } label: {
       HStack(spacing: 10.5) {
-        LearnLottie(name: "learn_entry_prayer").frame(width: 58, height: 58).accessibilityHidden(true)
+        AppSeal(icon: "salah-history", size: 42)
         VStack(alignment: .leading, spacing: 1.75) {
           Text(t("kaza.title")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
           if store.total > 0 {

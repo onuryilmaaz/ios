@@ -83,7 +83,7 @@ struct DecorPattern: View {
   }
 }
 
-/// Small decorative seal shared by navigation rows and empty states.
+/// Shared icon for cards, navigation rows and empty states.
 struct AppSeal: View {
   @Environment(\.tokens) private var tokens
   let icon: String
@@ -91,15 +91,9 @@ struct AppSeal: View {
   var tint: Color? = nil
 
   var body: some View {
-    ZStack {
-      ForEach(0..<2, id: \.self) { i in
-        RoundedRectangle(cornerRadius: size * 0.18)
-          .fill(tokens.accentSoft.opacity(0.65))
-          .overlay(RoundedRectangle(cornerRadius: size * 0.18).stroke(tokens.gold.opacity(0.42), lineWidth: 0.8))
-          .frame(width: size * 0.8, height: size * 0.8)
-          .rotationEffect(.degrees(i == 0 ? 0 : 45))
-      }
-      Ionicon(icon, size: size * 0.46, color: tint ?? tokens.accent)
-    }.frame(width: size, height: size).accessibilityHidden(true)
+    Ionicon(icon, size: size * 0.53, color: tint ?? tokens.accent)
+      .frame(width: size, height: size)
+      .background(tokens.accentSoft, in: Circle())
+      .accessibilityHidden(true)
   }
 }
