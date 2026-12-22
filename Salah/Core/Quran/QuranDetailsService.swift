@@ -150,6 +150,14 @@ extension QuranService {
     if let chapter = readChapterWords(surah, language: lang), let words = chapter[verse] { return words }
     let key = "@salah_words_\(lang)_\(surah)_\(verse)"
     if let cached = LocalStore.decode([VerseWord].self, key) { return cached }
+    // Ders paketinde eksiksiz yerel karşılığı olan ayetler ağ olmadan da açılır.
+    if let local = await LearnWordSource.verse(s: surah, a: verse),
+       local.allSatisfy({ !$0.meaningIsEnglish && $0.meaning?.isEmpty == false && !$0.arabic.isEmpty }) {
+      return local.map { VerseWord(arabic: $0.arabic, transliteration: $0.transliteration, meaning: $0.meaning) }
+    }
+    #if DEBUG
+    if DebugLaunch.quran != nil { return QuranPreview.words(verse: verse) }
+    #endif
     guard !DebugLaunch.isIsolated else { return [] }
     struct Response: Decodable {
       struct Body: Decodable { var words: [Word] }

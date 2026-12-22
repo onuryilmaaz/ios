@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Kişisel hedef belirle",
+    "period": "Son {{days}} gün",
+    "entries": "kayıt",
+    "today": "Bugün için öneri",
+    "done": "Hedefe ulaştın",
+    "forecast": "Son 30 günlük hızınla tahmini bitiş {{date}}"
+  },
   "community": {
     "social": "Sosyal medya",
     "openLinkError": "Bağlantı açılamadı.",
@@ -2612,6 +2620,51 @@
     "stop": "Durdur",
     "all": "Tümünü dinle",
     "stopAll": "Dinlemeyi durdur"
+  },
+  "shortStudy": {
+    "review": "Önce şu kelimeleri tekrar çalış",
+    "group": "{{first}}–{{last}}. ayetlerin ortak meali",
+    "pending": "Hoca incelemesi bekleyen önizleme",
+    "gusul": "Gusül nasıl alınır?",
+    "teyemmum": "Teyemmüm nasıl yapılır?",
+    "gusulNote": "Boy abdesti · 4 adım",
+    "teyemmumNote": "Su kullanılamadığında · 4 adım",
+    "source": "Kaynak · TDV İslâm Ansiklopedisi",
+    "complete": "Tamamlandı · Tekrar et",
+    "gusulGuide": {
+      "title1": "Hazırlan",
+      "body1": "Temiz su hazırla. Suyun deriye ulaşmasını engelleyen tabakaları ve bedendeki kirleri gider. Ellerini ve temizlenmesi gereken yerleri yıka.",
+      "title2": "Niyet et ve başla",
+      "title3": "Ağız ve burun",
+      "title4": "Bütün bedeni yıka",
+      "body4": "Saç dipleri ve kulak arkaları dâhil başını, sonra sağ ve sol tarafını yıka. Göbek çukuru, deri kıvrımları ve parmak aralarında kuru yer bırakma. Bedenini ovalayarak ara vermeden tamamla.",
+      "hanafi2": "Besmele çek ve kalben gusle niyet et. Hanefî mezhebinde gusle niyet sünnettir.",
+      "shafii2": "Besmele çek. Bedenini yıkamaya başladığında gusle kalben niyet et. Niyet farzdır.",
+      "maliki2": "Besmele çek ve yıkamaya başlarken gusle niyet et. Niyet ve bedeni ovalamak farzdır. Yıkamayı ara vermeden sürdür.",
+      "hanbali2": "Gusle niyet et ve besmeleyle başla. Hanbelî mezhebinde niyet gerekir, hatırlayan kişi besmeleyi de ihmal etmemelidir.",
+      "hanafi3": "Ağzının içini çalkala ve burnunun içini suyla yıka. Her ikisi de farzdır. Ardından namaz abdesti alabilirsin.",
+      "shafii3": "Ağzını çalkala ve burnunu suyla temizle. Bunlar sünnettir. Namaz abdesti alarak devam edebilirsin.",
+      "slug": "gusul",
+      "maliki3": "Ağzını çalkala ve burnunu suyla temizle. Bunlar sünnettir. Namaz abdesti alarak devam edebilirsin.",
+      "hanbali3": "Ağzının içini çalkala ve burnunun içini suyla yıka. Her ikisi de farzdır. Ardından namaz abdesti alabilirsin."
+    },
+    "teyemmumGuide": {
+      "title1": "Sebebi kontrol et",
+      "body1": "Gerekli aramaya rağmen su bulunamadığında veya suyu kullanmaya geçerli bir engel olduğunda teyemmüm yapılabilir. Bu örnekte temiz, elde toz bırakan toprak kullanılır. Yüzük gibi engelleri çıkar.",
+      "title2": "Vakit ve niyet",
+      "title3": "Yüzü ve elleri mesh et",
+      "title4": "Namaza hazırlan",
+      "body4": "Parmak aralarını da mesh et. Suya ulaşınca veya suyu kullanma engeli kalkınca sonraki namaz için gereken abdesti ya da guslü suyla al. Özel durumları hocana danış.",
+      "hanafi2": "Vakit girmeden de teyemmüm edebilirsin. Besmele çek ve namaz kılabilmek için teyemmüme niyet et.",
+      "shafii2": "Namaz vakti girdikten sonra suyu ara. Bulamazsan besmele çek. Toprağı alırken farz namazı kılabilmeye niyet et ve yüzü meshe başlarken niyetini koru. Her farz için yenile.",
+      "maliki2": "Vakit girdikten sonra besmele çek ve farz namazı kılabilmek için teyemmüme niyet et. Adımları peş peşe uygula ve namazı geciktirme. Her farz için yenile.",
+      "hanbali2": "Vakit girdikten sonra besmele çek. Abdest veya gusülden hangisinin yerine yapacağını belirleyip farz namazı kılabilmek için niyet et. Vakit çıkınca teyemmümü yenile.",
+      "hanafi3": "Avuçlarını toprağa hafifçe vur. Yüzünün tamamını mesh et. İkinci kez toprağa dokunup sol elinle sağ kolunu, sağ elinle sol kolunu dirsekler dâhil mesh et.",
+      "maliki3": "Avuçlarını toprağa hafifçe vur. Yüzünü, ardından ellerini bilekler dâhil mesh et. Elleri bileklere kadar mesh etmek farzdır. İkinci kez toprağa dokunup dirseklere kadar tamamlamak sünnettir.",
+      "slug": "teyemmum",
+      "shafii3": "Avuçlarını toprağa hafifçe vur. Yüzünün tamamını mesh et. İkinci kez toprağa dokunup sol elinle sağ kolunu, sağ elinle sol kolunu dirsekler dâhil mesh et.",
+      "hanbali3": "Avuçlarını toprağa hafifçe vur. Önce yüzünü, hemen ardından ellerini bilekler dâhil mesh et. Elleri bileklere kadar mesh etmek farzdır. İkinci kez toprağa dokunup dirseklere kadar tamamlamak sünnettir."
+    }
   },
   "learn": {
     "path": {

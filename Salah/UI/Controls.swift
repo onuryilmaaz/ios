@@ -14,16 +14,11 @@ struct AppButton: View {
   var body: some View {
     let isDisabled = loading || disabled
     Button(action: action) {
-      Group {
-        if loading {
-          AppSpinner(color: loaderColor)
-        } else {
-          Text(title)
-            .font(.system(size: prominent ? 17 : 15, weight: .semibold))
-            .foregroundStyle(textColor)
-            .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85)
-        }
-      }
+      Text(title)
+        .font(.system(size: prominent ? 17 : 15, weight: .semibold))
+        .foregroundStyle(textColor)
+        .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85)
+        .opacity(loading ? 0 : 1)
       .padding(.horizontal, 21)
       .padding(.vertical, 8)
       .frame(maxWidth: .infinity, minHeight: prominent ? 54 : 48)
@@ -33,10 +28,14 @@ struct AppButton: View {
           RoundedRectangle(cornerRadius: 16).strokeBorder(tokens.accent.opacity(0.55), lineWidth: 1)
         }
       }
-      .opacity(isDisabled ? 0.5 : 1)
+      .overlay { if loading { AppSpinner(color: loaderColor) } }
+      .opacity(disabled && !loading ? 0.5 : 1)
+      .contentShape(.rect(cornerRadius: 16))
     }
     .buttonStyle(PressableStyle(pressedOpacity: 0.8))
     .disabled(isDisabled)
+    .accessibilityLabel(title)
+    .accessibilityValue(loading ? t("common.loading") : "")
   }
 
   private var background: Color {
@@ -105,17 +104,22 @@ struct InputField: View {
         .textInputAutocapitalization(keyboard == .emailAddress || contentType == .username || isPassword ? .never : .sentences)
         .autocorrectionDisabled(keyboard == .emailAddress || contentType == .username || isPassword)
         .focused($focused)
+        .accessibilityLabel(label ?? placeholder)
         if isPassword {
           Button {
+            let restoreFocus = focused
             revealed.toggle()
+            if restoreFocus { DispatchQueue.main.async { focused = true } }
           } label: {
-            Ionicon(revealed ? "eye-outline" : "eye-off-outline", size: 20, color: tokens.inkSubtle)
+            Ionicon(revealed ? "eye-outline" : "eye-off-outline", size: 20, color: tokens.textSecondary)
+              .frame(width: 44, height: 44).contentShape(.rect)
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t(revealed ? "input.hidePassword" : "input.showPassword"))
         }
       }
-      .padding(.horizontal, prominent ? 16 : 14)
+      .padding(.leading, prominent ? 16 : 14)
+      .padding(.trailing, isPassword ? 4 : (prominent ? 16 : 14))
       .frame(minHeight: prominent ? 54 : 48)
       .background(tokens.surface, in: .rect(cornerRadius: 16))
       .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(borderColor, lineWidth: focused ? 2 : 1))
@@ -278,5 +282,43 @@ struct FlowLayout: Layout {
       x += size.width + spacing
       rowHeight = max(rowHeight, size.height)
     }
+  }
+}
+
+
+struct AppSearchField: View {
+  @Environment(\.tokens) private var tokens
+  @Binding var text: String
+  var placeholder: String
+  var clearLabel: String
+  var learn = false
+  var keyboard: UIKeyboardType = .default
+  @FocusState private var focused: Bool
+
+  var body: some View {
+    let look = tokens.learn
+    let accent = learn ? look.accent : tokens.accent
+    let muted = learn ? look.muted : tokens.textSecondary
+    HStack(spacing: 8) {
+      Ionicon("search", size: 18, color: focused ? accent : muted)
+        .accessibilityHidden(true)
+      TextField(placeholder, text: $text, prompt: Text(placeholder).foregroundStyle(muted))
+        .font(.system(size: 15)).foregroundStyle(learn ? look.ink : tokens.textPrimary)
+        .tint(accent).focused($focused).keyboardType(keyboard)
+        .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.search)
+        .onSubmit { focused = false }
+        .accessibilityLabel(placeholder)
+      if !text.isEmpty {
+        Button { Haptics.impact(.light); text = "" } label: {
+          Ionicon("close-circle", size: 19, color: muted)
+            .frame(width: 44, height: 44).contentShape(.rect)
+        }.buttonStyle(PressableStyle()).accessibilityLabel(clearLabel)
+      }
+    }
+    .padding(.leading, 14).padding(.trailing, text.isEmpty ? 14 : 2)
+    .frame(minHeight: 46)
+    .background(learn ? look.quranCard : tokens.surface, in: .capsule)
+    .overlay(Capsule().strokeBorder(focused ? accent : (learn ? look.quranLine : tokens.panelLine), lineWidth: focused ? 1.5 : 1))
+    .contentShape(.capsule).onTapGesture { focused = true }
   }
 }

@@ -24,12 +24,27 @@ struct HomeDiscoverCard: View {
     ] as [Item]).filter { AppControlStore.shared.isOn($0.module) }
   }
 
+  static func suggestion(at time: String, times: PrayerTimes) -> String {
+    if time < times.imsak || time >= times.yatsi { return "stories" }
+    if time < times.ogle || time >= times.aksam { return "ezkar" }
+    return time < times.ikindi ? "daily" : "topics"
+  }
+
   static var available: Bool { !items.isEmpty }
 
+  var times: PrayerTimes? = nil
   var open: (HomeRoute) -> Void
 
   var body: some View {
-    let items = Self.items
+    TimelineView(.everyMinute) { context in
+      let friday = PrayerZone.calendar.component(.weekday, from: context.date) == 6
+      let first = friday ? "greetings" : times.map { Self.suggestion(at: formatHHMM(context.date), times: $0) }
+      content(first: first)
+    }
+  }
+
+  @ViewBuilder private func content(first: String?) -> some View {
+    let items = Self.items.sorted { $0.id == first && $1.id != first }
     if !items.isEmpty {
       VStack(alignment: .leading, spacing: 7) {
         SectionLabel(t("discover.title")).padding(.horizontal, 17)

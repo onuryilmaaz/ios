@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Fijar una meta personal",
+    "period": "Últimos {{days}} días",
+    "entries": "registros",
+    "today": "Sugerencia para hoy",
+    "done": "Meta lograda",
+    "forecast": "Fin estimado al ritmo de los últimos 30 días · {{date}}"
+  },
   "community": {
     "social": "Redes sociales",
     "openLinkError": "No se pudo abrir el enlace.",

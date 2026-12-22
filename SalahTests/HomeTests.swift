@@ -6,6 +6,15 @@ import Testing
 struct HomeLayoutReconcileTests {
   typealias S = HomeLayoutStore.Section
 
+  @Test func discoverFollowsLocalPrayerTimes() {
+    let times = PrayerTimes(imsak: "05:30", gunes: "07:00", ogle: "12:30", ikindi: "16:00", aksam: "19:00", yatsi: "20:30")
+    let cases: [(String, String)] = [
+      ("00:00", "stories"), ("05:29", "stories"), ("05:30", "ezkar"), ("07:00", "ezkar"),
+      ("12:30", "daily"), ("16:00", "topics"), ("19:00", "ezkar"), ("20:30", "stories")
+    ]
+    for (time, suggestion) in cases { #expect(HomeDiscoverCard.suggestion(at: time, times: times) == suggestion) }
+  }
+
   @Test func keepsUserOrderAndVisibility() {
     let stored = HomeLayoutStore.defaults.reversed().map { S(key: $0.key, visible: $0.key != .streak) }
     let result = HomeLayoutStore.reconcile(Array(stored))

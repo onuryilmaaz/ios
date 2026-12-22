@@ -285,6 +285,11 @@ struct ReciteResultSummary: View {
         legend(tokens.learn.gold, t("learn.recite.different"), dashed: false)
         legend(tokens.textSecondary.opacity(0.7), t("learn.recite.skipped"), dashed: true)
       }
+      let retry = result.words.filter { !$0.matched }.prefix(3)
+      if !retry.isEmpty && Localizer.shared.language == .tr {
+        Text(t("shortStudy.review")).font(.subheadline.weight(.semibold)).foregroundStyle(tokens.textPrimary)
+        LearnArabic(text: retry.map { $0.source }.joined(separator: "   ·   "), size: 24, color: tokens.learn.accent)
+      }
       if !result.extras.isEmpty {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
           Text(t("learn.recite.extras")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)

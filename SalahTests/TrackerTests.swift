@@ -4,6 +4,22 @@ import Testing
 
 @MainActor
 struct TrackerTextTests {
+  @Test func personalGoals() {
+    let goal = WorshipGoal()
+    #expect(WorshipGoal.decode(goal.encoded)?.target == 7)
+    #expect(WorshipGoal.decode("quran|8|1") == nil)
+    #expect(WorshipGoal.decode("dua|30|0") == nil)
+    let r = InsightsStore.Recap(period: "week", from: "", to: "", days: 7, prayers: 0, possiblePrayers: 35,
+      kaza: 0, perfectDays: 0, byPrayerTime: [:], quranPages: 6, activities: ["quran": 1, "dua": 2])
+    #expect(goal.count(r) == 6)
+    #expect(WorshipGoal(type: .dua).count(r) == 2)
+    #expect(goal.suggestion(done: 6, monthly: 90, loggedToday: false) == 1)
+    #expect(goal.suggestion(done: 7, monthly: 90, loggedToday: false) == nil)
+    #expect(goal.suggestion(done: 0, monthly: 90, loggedToday: true) == nil)
+    #expect(WorshipGoal.daysLeft(remaining: 7, monthly: 60) == 4)
+    #expect(WorshipGoal.daysLeft(remaining: 7, monthly: 0) == nil)
+  }
+
   func log(_ type: ActivityType, _ value: JSONValue, id: String = "1") -> TrackerLog {
     TrackerLog(id: id, date: "2026-10-18", activity_type: type.rawValue, value: value, notes: nil, created_at: nil)
   }

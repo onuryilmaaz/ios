@@ -17,7 +17,8 @@ struct StandardHeader<Right: View>: View {
     let look = tokens.learn
     Group {
       if showBackButton {
-        HStack {
+        let side: CGFloat = Right.self == EmptyView.self ? 44 : 88
+        HStack(spacing: 6) {
           Button {
             Haptics.impact(.light)
             if let onBack { onBack() } else { dismiss() }
@@ -30,7 +31,7 @@ struct StandardHeader<Right: View>: View {
           }
           .buttonStyle(PressableStyle())
           .accessibilityLabel(t("common.back"))
-          .frame(width: 84, alignment: .leading)
+          .frame(width: side, alignment: .leading)
 
           Text(title)
             .font(.system(size: 17, weight: .semibold))
@@ -41,7 +42,7 @@ struct StandardHeader<Right: View>: View {
 
           // EmptyView, frame verilse de HStack'ten çıkar. Açık bir yer tutucu
           // iki yanda eşit alan bırakır; başlık düğme yokken de merkezde kalır.
-          Color.clear.frame(width: 84)
+          Color.clear.frame(width: side, height: 44)
             .overlay(alignment: .trailing) { right }
         }
       } else {
@@ -50,7 +51,7 @@ struct StandardHeader<Right: View>: View {
             .font(.system(size: 28, weight: .bold))
             .tracking(-0.5)
             .foregroundStyle(learn ? look.ink : tokens.textPrimary)
-            .lineLimit(1)
+            .lineLimit(1).minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
           right
@@ -58,7 +59,7 @@ struct StandardHeader<Right: View>: View {
       }
     }
     .padding(.horizontal, 16)
-    .frame(height: 56)
+    .frame(minHeight: 56)
     .background { if !learn && tokens.style == nil { tokens.canvas } }
     .overlay(alignment: .bottom) {
       if showBackButton && !learn && tokens.style != nil {
@@ -94,6 +95,7 @@ struct CircleIconButton: View {
         .frame(width: size, height: size)
         .background(tokens.surface, in: .circle)
         .overlay(Circle().stroke(tokens.line, lineWidth: 1))
+        .frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
     .buttonStyle(PressableStyle())
     .accessibilityLabel(accessibilityLabel)

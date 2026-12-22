@@ -22,7 +22,7 @@ final class QuranAudioPlayer {
   @ObservationIgnored private var generation = 0
 
   func configure(_ verses: [Verse]) {
-    if self.verses.map(\.id) != verses.map(\.id) { stop() }
+    if self.verses.map(\.id) != verses.map(\.id) { stop(); repeatMode = .off }
     self.verses = verses
     onFinish = nil
   }
@@ -32,12 +32,18 @@ final class QuranAudioPlayer {
     reciter = id
     QuranReadingStore.shared.setReciter(id)
   }
+  private(set) var speed: Float = 1
+  func changeSpeed(_ value: Float) {
+    speed = value
+    if state == .playing { player?.rate = speed }
+  }
+
   func toggle() {
     switch state {
     case .idle: play(index: 0)
     case .loading: break
     case .playing: player?.pause(); state = .paused
-    case .paused: player?.play(); state = .playing
+    case .paused: player?.playImmediately(atRate: speed); state = .playing
     }
   }
   func play(index: Int) {
@@ -65,7 +71,7 @@ final class QuranAudioPlayer {
         guard let self, self.generation == version else { return }
         if status == AVPlayerItem.Status.readyToPlay.rawValue {
           self.duration = self.player?.currentItem?.duration.seconds.finiteOrZero ?? 0
-          self.player?.play()
+          self.player?.playImmediately(atRate: self.speed)
           self.state = .playing
         } else if status == AVPlayerItem.Status.failed.rawValue {
           self.stop()
@@ -95,7 +101,7 @@ final class QuranAudioPlayer {
   func seek(_ seconds: Double) {
     guard seconds.isFinite, duration > 0 else { return }
     position = min(duration, max(0, seconds))
-    player?.seek(to: CMTime(seconds: position, preferredTimescale: 600))
+    player?.seek(to: CMTime(seconds: position, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
   }
   func stop() {
     generation += 1

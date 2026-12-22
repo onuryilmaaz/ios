@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Tetapkan matlamat peribadi",
+    "period": "{{days}} hari lalu",
+    "entries": "rekod",
+    "today": "Cadangan hari ini",
+    "done": "Matlamat tercapai",
+    "forecast": "Anggaran selesai mengikut kadar 30 hari lalu · {{date}}"
+  },
   "community": {
     "social": "Media sosial",
     "openLinkError": "Pautan tidak dapat dibuka.",

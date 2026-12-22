@@ -28,6 +28,11 @@ struct TrackerView: View {
             .tourAnchor("tracker.hero")
             .padding(.bottom, 14)
 
+          if let id = AuthStore.shared.user?.id, !insights.unavailable {
+            let key = "tracker.goal." + String(describing: id)
+            GoalCard(storage: key, open: open).id(key).padding(.bottom, 14)
+          }
+
           GroupedCard {
             ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
               if i > 0 { RowDivider(leading: 68) }
@@ -297,5 +302,108 @@ struct ProfileButton: View {
     guard AuthStore.shared.isAuthenticated else { return AuthFlow.shared.present() }
     HomeNavigation.shared.path = [.profile]
     NotificationNavigation.shared.requestHome()
+  }
+}
+
+
+private struct GoalCard: View {
+  @Environment(\.tokens) private var tokens
+  let storage: String
+  let open: (ActivityType) -> Void
+  @State private var goal: WorshipGoal?
+  @State private var editing = false
+  @State private var draft = WorshipGoal()
+  @State private var amount = "7"
+
+  init(storage: String, open: @escaping (ActivityType) -> Void) {
+    self.storage = storage
+    self.open = open
+    _goal = State(initialValue: WorshipGoal.decode(LocalStore.string(storage)))
+  }
+
+  var body: some View {
+    Card {
+      Button {
+        draft = goal ?? WorshipGoal()
+        amount = String(draft.target)
+        editing.toggle()
+      } label: {
+        HStack(spacing: 10) {
+          Ionicon((goal?.type.activitySymbol) ?? "flag-outline", size: 20, color: tokens.accent)
+          Text(goal.map { $0.type.label + " · " + period($0.days) } ?? t("personalGoal.title"))
+            .font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          Spacer()
+          Ionicon(editing ? "chevron-up" : "chevron-down", size: 17, color: tokens.textSecondary)
+        }.contentShape(Rectangle())
+      }.buttonStyle(.plain)
+      if editing { editor }
+      else if let goal { status(goal) }
+    }
+  }
+
+  private func period(_ days: Int) -> String { t("personalGoal.period", ["days": days]) }
+  private func unit(_ type: ActivityType) -> String { type == .quran ? type.unit : t("personalGoal.entries") }
+
+  @ViewBuilder private func status(_ g: WorshipGoal) -> some View {
+    let insights = InsightsStore.shared
+    if let r = insights.recap(g.days == 7 ? .week : .month) {
+      let done = g.count(r)
+      AppProgressBar(value: Double(done), total: Double(g.target), height: 7).padding(.top, 12)
+      Text("\(done) / \(g.target) " + unit(g.type) + (done >= g.target ? " · " + t("personalGoal.done") : ""))
+        .font(.subheadline).foregroundStyle(tokens.textSecondary).padding(.top, 6)
+      if let month = insights.recap(.month), month.to == r.to, r.to == localDateString(),
+         let n = g.suggestion(done: done, monthly: g.count(month), loggedToday: TrackerStore.shared.todayLogs.contains { $0.type == g.type }) {
+        Button { open(g.type) } label: {
+          HStack {
+            Text(t("personalGoal.today") + " · \(n) " + unit(g.type))
+            Spacer()
+            Ionicon("add", size: 20, color: tokens.accent)
+          }.font(.subheadline.weight(.medium)).foregroundStyle(tokens.accent).frame(minHeight: 42).contentShape(Rectangle())
+        }
+      }
+    } else {
+      Text("\(g.target) " + unit(g.type)).foregroundStyle(tokens.textSecondary)
+    }
+  }
+
+  private var editor: some View {
+    VStack(spacing: 12) {
+      FlowLayout(spacing: 6) {
+        ForEach(ActivityType.allCases, id: \.self) { type in
+          Chip(title: type.label, selected: draft.type == type) { draft.type = type }
+        }
+      }.frame(maxWidth: .infinity, alignment: .leading)
+      HStack(spacing: 8) {
+        ForEach([7, 30], id: \.self) { days in
+          Chip(title: period(days), selected: draft.days == days) { draft.days = days }
+        }
+      }.frame(maxWidth: .infinity, alignment: .leading)
+      HStack {
+        NumberStepper(value: Binding(get: { amount }, set: { amount = String($0.filter(\.isNumber).prefix(4)) }), range: 1...9999)
+        Text(unit(draft.type)).font(.subheadline).foregroundStyle(tokens.textSecondary)
+      }
+      HStack {
+        AppButton(title: t("common.cancel"), variant: .secondary) { editing = false }
+        AppButton(title: t("common.save")) {
+          guard let n = Int(amount), n > 0 else { return }
+          draft.target = n
+          save(draft)
+        }.disabled((Int(amount) ?? 0) < 1)
+      }
+      if goal != nil {
+        Button { save(nil) } label: {
+          HStack(spacing: 6) {
+            Ionicon("trash-outline", size: 16, color: tokens.textSecondary)
+            Text(t("common.delete")).font(.system(size: 14)).foregroundStyle(tokens.textSecondary)
+          }.frame(minHeight: 44).contentShape(.rect)
+        }.buttonStyle(PressableStyle())
+      }
+    }.padding(.top, 12)
+  }
+
+  private func save(_ value: WorshipGoal?) {
+    LocalStore.set(value?.encoded, for: storage)
+    goal = value
+    editing = false
   }
 }

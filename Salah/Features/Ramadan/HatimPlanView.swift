@@ -73,6 +73,7 @@ struct HatimPlanView: View {
         Text(p.finished ? t("hatim.card.finished") : p.overdue ? t("hatim.card.overdue")
           : t("hatim.plan.status", ["pages": p.remaining, "days": p.daysLeft, "daily": p.dailyTarget]))
           .font(.system(size: 14)).lineSpacing(3).foregroundStyle(tokens.textSecondary).tabularNumbers().padding(.top, 5.25)
+        if !p.finished { HatimForecast(remaining: p.remaining) }
       }
       AppButton(title: t("hatim.plan.delete"), variant: .outline) {
         Haptics.impact(.light)

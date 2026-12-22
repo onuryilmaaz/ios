@@ -196,3 +196,33 @@ enum Heatmap {
     return Calendar.current.date(from: DateComponents(year: p[0], month: p[1], day: p[2]))
   }
 }
+
+
+struct WorshipGoal {
+  var type: ActivityType = .quran
+  var days = 7
+  var target = 7
+
+  var encoded: String { [type.rawValue, String(days), String(target)].joined(separator: "|") }
+
+  static func decode(_ value: String?) -> Self? {
+    guard let parts = value?.components(separatedBy: "|"), parts.count == 3,
+          let type = ActivityType(rawValue: parts[0]), let days = Int(parts[1]), [7, 30].contains(days),
+          let target = Int(parts[2]), (1...9999).contains(target) else { return nil }
+    return Self(type: type, days: days, target: target)
+  }
+
+  func count(_ recap: InsightsStore.Recap) -> Int {
+    type == .quran ? recap.quranPages : recap.activities[type.rawValue] ?? 0
+  }
+
+  func suggestion(done: Int, monthly: Int, loggedToday: Bool) -> Int? {
+    guard !loggedToday, done < target else { return nil }
+    return min(target - done, max(1, (monthly + 29) / 30))
+  }
+
+  static func daysLeft(remaining: Int, monthly: Int) -> Int? {
+    guard remaining > 0, monthly > 0 else { return nil }
+    return (remaining * 30 + monthly - 1) / monthly
+  }
+}

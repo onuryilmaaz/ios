@@ -186,7 +186,17 @@ enum QuranSearch {
   }
 }
 
-enum QuranRepeatMode: String, CaseIterable { case off, single, surah }
+enum QuranRepeatMode: String, CaseIterable {
+  case off, single, surah
+
+  var nextMode: Self {
+    switch self {
+    case .off: .single
+    case .single: .surah
+    case .surah: .off
+    }
+  }
+}
 enum QuranAudioSequence {
   static func next(index: Int, count: Int, repeatMode: QuranRepeatMode) -> Int? {
     guard count > 0, index >= 0, index < count else { return nil }

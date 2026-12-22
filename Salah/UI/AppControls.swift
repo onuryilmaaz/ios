@@ -621,3 +621,62 @@ extension View {
   /// Klavyenin üstünde "Bitti" düğmesi (sayı klavyelerinde dönüş tuşu yok).
   func appKeyboardDone(_ title: String) -> some View { modifier(AppKeyboardDoneBar(title: title)) }
 }
+
+
+/// One seek on release. The thumb previews the pending position without restarting playback.
+struct PlaybackStrip: View {
+  @Environment(\.tokens) private var tokens
+  let fraction: Double
+  let speed: Float
+  let label: (Double) -> String
+  let seek: (Double) -> Void
+  let changeSpeed: (Float) -> Void
+  @GestureState private var pending: Double?
+  @State private var expanded = false
+  private let rates: [Float] = [0.75, 1, 1.25, 1.5, 2]
+  private func title(_ rate: Float) -> String { formatNumber(Double(rate)) + "×" }
+
+  var body: some View {
+    let shown = pending ?? min(1, max(0, fraction))
+    VStack(spacing: 0) {
+      HStack(spacing: 10) {
+        Text(label(shown)).font(.system(size: 12, weight: .medium)).monospacedDigit()
+          .foregroundStyle(tokens.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+        GeometryReader { geo in
+          let span = max(1, geo.size.width - 20)
+          ZStack(alignment: .leading) {
+            Capsule().fill(tokens.fill).frame(height: 6)
+            Capsule().fill(tokens.accent).frame(width: 10 + span * shown, height: 6)
+            Circle().fill(tokens.surface).frame(width: 20, height: 20)
+              .overlay(Circle().strokeBorder(tokens.accent, lineWidth: 2.5))
+              .overlay(Circle().fill(tokens.gold).frame(width: 7, height: 7))
+              .offset(x: shown * span)
+          }.frame(maxHeight: .infinity).contentShape(.rect)
+            .gesture(DragGesture(minimumDistance: 0)
+              .updating($pending) { drag, preview, _ in preview = min(1, max(0, (drag.location.x - 10) / span)) }
+              .onEnded { drag in seek(min(1, max(0, (drag.location.x - 10) / span))) })
+        }.frame(height: 44).accessibilityElement().accessibilityValue(label(shown))
+          .accessibilityAdjustableAction { seek(min(1, max(0, shown + ($0 == .increment ? 0.05 : -0.05)))) }
+        Button { expanded.toggle() } label: {
+          HStack(spacing: 3) {
+            Text(title(speed)).font(.system(size: 13, weight: .semibold)).monospacedDigit()
+            Ionicon(expanded ? "chevron-up" : "chevron-down", size: 12, color: tokens.accent)
+          }.foregroundStyle(tokens.accent).padding(.horizontal, 9).frame(height: 30)
+            .background(tokens.accentSoft, in: .capsule).frame(height: 44).contentShape(.rect)
+        }.buttonStyle(PressableStyle())
+      }
+      if expanded {
+        HStack(spacing: 3) {
+          ForEach(rates, id: \.self) { rate in
+            Button { changeSpeed(rate); expanded = false } label: {
+              Text(title(rate)).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
+                .foregroundStyle(rate == speed ? tokens.onAccent : tokens.textPrimary)
+                .frame(maxWidth: .infinity).frame(height: 34)
+                .background(rate == speed ? tokens.accent : .clear, in: .capsule)
+            }.buttonStyle(PressableStyle()).accessibilityAddTraits(rate == speed ? .isSelected : [])
+          }
+        }.padding(4).background(tokens.fill, in: .capsule).padding(.bottom, 6)
+      }
+    }.environment(\.layoutDirection, .leftToRight)
+  }
+}

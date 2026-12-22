@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Tetapkan target pribadi",
+    "period": "{{days}} hari terakhir",
+    "entries": "catatan",
+    "today": "Saran hari ini",
+    "done": "Target tercapai",
+    "forecast": "Perkiraan selesai berdasarkan 30 hari terakhir · {{date}}"
+  },
   "community": {
     "social": "Media sosial",
     "openLinkError": "Tautan tidak dapat dibuka.",

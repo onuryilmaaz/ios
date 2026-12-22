@@ -135,19 +135,9 @@ struct LocationSelectionView: View {
   }
 
   private var searchField: some View {
-    HStack(spacing: 7) {
-      Ionicon("search", size: 16, color: tokens.textSecondary)
-      TextField(t(step == .country ? "location.searchCountry" : "location.searchDistrict"), text: $query)
-        .font(.system(size: 15))
-        .foregroundStyle(tokens.textPrimary)
-        .autocorrectionDisabled()
-        .textInputAutocapitalization(.never)
-        .submitLabel(.search)
-    }
-    .padding(.horizontal, 14)
-    .padding(.vertical, 11)
-    .background(tokens.surface, in: .rect(cornerRadius: 10.5))
-    .overlay(RoundedRectangle(cornerRadius: 10.5).stroke(tokens.line, lineWidth: 1))
+    AppSearchField(text: $query,
+      placeholder: t(step == .country ? "location.searchCountry" : "location.searchDistrict"),
+      clearLabel: t("quran.clearSearch"))
   }
 
   private func matches(_ c: Locations.Country) -> Bool {

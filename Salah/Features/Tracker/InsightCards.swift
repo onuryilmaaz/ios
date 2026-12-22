@@ -111,12 +111,12 @@ struct RecapCard: View {
           Haptics.impact(.light)
           period = p
         } label: {
-          Text(t(p == .week ? "insights.recap.week" : "insights.recap.month"))
+          Text(t("personalGoal.period", ["days": p == .week ? 7 : 30]))
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(period == p ? tokens.textPrimary : tokens.textSecondary)
+            .foregroundStyle(period == p ? tokens.onAccent : tokens.textSecondary)
             .padding(.horizontal, 12.25)
             .padding(.vertical, 5.25)
-            .background(period == p ? (tokens.pick(Forest.s700, .white, styled: tokens.fill)) : .clear, in: .capsule)
+            .background(period == p ? tokens.accent : .clear, in: .capsule)
         }
         .buttonStyle(PressableStyle())
         .accessibilityAddTraits(period == p ? .isSelected : [])
@@ -342,6 +342,7 @@ struct HatimCard: View {
             .tabularNumbers()
         }
 
+        if q.currentPages > 0 { HatimForecast(remaining: q.pagesPerHatim - q.currentPages) }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 6) {
           ForEach(0..<Self.juz, id: \.self) { i in
             let fill = min(1, max(0, (Double(q.currentPages) - Double(i) * perJuz) / perJuz))
@@ -417,3 +418,20 @@ struct ProgressBar: View {
   }
 }
 
+
+
+struct HatimForecast: View {
+  @Environment(\.tokens) private var tokens
+  let remaining: Int
+
+  var body: some View {
+    if let month = InsightsStore.shared.recap(.month), month.to == localDateString(),
+       let days = WorshipGoal.daysLeft(remaining: remaining, monthly: month.quranPages),
+       let base = Heatmap.parse(month.to),
+       let end = Calendar.current.date(byAdding: .day, value: days, to: base) {
+      let date = end.formatted(.dateTime.day().month(.abbreviated).year().locale(Localizer.shared.locale))
+      Text(t("personalGoal.forecast", ["date": date]))
+        .font(.system(size: 13)).foregroundStyle(tokens.textSecondary).padding(.top, 6)
+    }
+  }
+}

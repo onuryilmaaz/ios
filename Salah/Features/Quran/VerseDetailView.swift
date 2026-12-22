@@ -14,6 +14,14 @@ struct VerseDetailView: View {
   @State private var selectedWord: Int?
   @State private var arabic = ""
 
+  init(surahID: Int, name: String, verse: Verse, showWords: Bool = false, wordIndex: Int? = nil) {
+    self.surahID = surahID
+    self.name = name
+    self.verse = verse
+    _wordsTab = State(initialValue: showWords)
+    _selectedWord = State(initialValue: wordIndex)
+  }
+
   var body: some View {
     VStack(spacing: 0) {
       HStack {
@@ -70,13 +78,10 @@ struct VerseDetailView: View {
     .learnBackground()
     .presentationDetents([.fraction(0.9), .large]).presentationDragIndicator(.visible)
     .task(id: Localizer.shared.language) { authorID = QuranService.authors.first?.id ?? "diyanet" }
-    .task(id: "\(authorID)-\(wordsTab)") {
-      guard !authorID.isEmpty else { return }
+    .task(id: "\(Localizer.shared.language.rawValue)-\(authorID)-\(wordsTab)") {
+      guard wordsTab || !authorID.isEmpty else { return }
       loading = true
       if wordsTab {
-        #if DEBUG
-        if DebugLaunch.quran != nil { words = QuranPreview.words(verse: verse.verse_number); loading = false; return }
-        #endif
         let result = await QuranService.words(surah: surahID, verse: verse.verse_number)
         if !Task.isCancelled { words = result; loading = false }
       } else {
@@ -102,25 +107,23 @@ struct VerseDetailView: View {
     VStack(alignment: .leading, spacing: 16) {
       if words.isEmpty { Text(t("verse.noWords")).font(.system(size: 12.25)).foregroundStyle(tokens.inkSubtle) }
       else {
+        Text(t("mushaf.wordsHint")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
         FlowLayout {
           ForEach(Array(words.enumerated()), id: \.offset) { index, word in
             Button { Haptics.impact(.light); selectedWord = selectedWord == index ? nil : index } label: {
               VStack(spacing: 2) {
                 Text(QuranFont.text(word.arabic)).font(.custom(QuranFont.name, size: 21)).foregroundStyle(tokens.textPrimary)
                 if let text = word.transliteration { Text(text).font(.system(size: 12, weight: .bold)).foregroundStyle(tokens.accent) }
+                if selectedWord == index {
+                  Text(word.meaning ?? t("verse.noWords")).font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(tokens.textPrimary).multilineTextAlignment(.center)
+                    .frame(maxWidth: 180).fixedSize(horizontal: false, vertical: true)
+                }
               }.padding(.horizontal, 10.5).padding(.vertical, 7).background(selectedWord == index ? tokens.accentSoft : tokens.surface, in: .rect(cornerRadius: 21))
                 .overlay(RoundedRectangle(cornerRadius: 21).stroke(selectedWord == index ? tokens.accent : tokens.line, lineWidth: 1))
             }.buttonStyle(PressableStyle())
           }
         }
-        if let index = selectedWord, words.indices.contains(index) {
-          VStack(alignment: .leading, spacing: 3.5) {
-            QuranArabicText(text: words[index].arabic, color: tokens.textPrimary, accent: tokens.accent, size: 26.25)
-            Text(words[index].transliteration ?? "").font(.system(size: 12.25, weight: .bold).italic()).foregroundStyle(tokens.accent)
-            Text(words[index].meaning ?? "").font(.system(size: 12.25)).foregroundStyle(tokens.textSecondary)
-          }.padding(14).background(tokens.accentSoft, in: .rect(cornerRadius: 14))
-        }
-        Text(t("verse.wordsNote")).font(.system(size: 12)).foregroundStyle(tokens.inkSubtle).multilineTextAlignment(.center)
       }
     }
   }

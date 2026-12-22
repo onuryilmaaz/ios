@@ -71,7 +71,7 @@ struct SurahPickerSheet: View {
             .overlay(Circle().stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
       }.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 10)
-      QuranSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: learn).padding(.horizontal, 14).padding(.bottom, 8)
+      AppSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: learn).padding(.horizontal, 14).padding(.bottom, 8)
       ScrollView {
         let filtered = QuranSearch.surahs(surahs, query: query)
         LazyVStack(spacing: 0) {
@@ -155,7 +155,7 @@ struct QuranBrowseView: View {
     ScrollView {
       VStack(spacing: 12) {
         if let last = QuranReadingStore.shared.lastRead { lastReadCard(last) }
-        QuranSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: true)
+        AppSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: true)
         let filtered = QuranSearch.surahs(surahs, query: query)
         if surahs.isEmpty {
           ForEach(0..<8, id: \.self) { _ in RoundedRectangle(cornerRadius: 12).fill(look.fill).frame(height: 46) }
@@ -211,17 +211,9 @@ struct QuranBrowseView: View {
   private var pageTab: some View {
     let numbers = pageQuery.isEmpty ? Array(1...QuranIndex.pageCount) : (1...QuranIndex.pageCount).filter { String($0).contains(pageQuery) }
     return VStack(spacing: 10) {
-      HStack(spacing: 7) {
-        Ionicon("search", size: 17, color: look.muted)
-        TextField(t("quranBrowse.pageSearch"), text: $pageQuery).font(.system(size: 14)).foregroundStyle(look.ink).tint(look.accent)
-          .keyboardType(.numberPad)
-          .onChange(of: pageQuery) { _, v in pageQuery = String(v.filter(\.isNumber).prefix(3)) }
-        if !pageQuery.isEmpty {
-          Button { Haptics.impact(.light); pageQuery = "" } label: { Ionicon("close-circle", size: 17, color: look.muted) }
-            .buttonStyle(PressableStyle()).accessibilityLabel(t("quran.clearSearch"))
-        }
-      }.padding(.horizontal, 12.25).frame(height: 38.5).background(look.quranCard, in: .rect(cornerRadius: 21))
-        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1)).padding(.horizontal, 16)
+      AppSearchField(text: $pageQuery, placeholder: t("quranBrowse.pageSearch"), clearLabel: t("quran.clearSearch"), learn: true, keyboard: .numberPad)
+        .onChange(of: pageQuery) { _, v in pageQuery = String(v.filter(\.isNumber).prefix(3)) }
+        .padding(.horizontal, 16)
       ScrollView {
         if numbers.isEmpty {
           QuranEmptyView(icon: "search-outline", title: t("quranBrowse.pageNone"), learn: true)

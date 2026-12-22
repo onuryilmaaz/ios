@@ -68,29 +68,8 @@ struct EsmaulHusnaView: View {
     VStack(spacing: 0) {
       StandardHeader(title: t("esma.title"))
 
-      HStack(spacing: 7) {
-        Ionicon("search", size: 16, color: tokens.textSecondary)
-        TextField("", text: $query, prompt: Text(t("esma.search")).foregroundStyle(tokens.inkSubtle))
-          .font(.system(size: 12.25))
-          .foregroundStyle(tokens.inkStrong)
-          .tint(tokens.accent)
-          .autocorrectionDisabled()
-        if !query.isEmpty {
-          Button {
-            query = ""
-          } label: {
-            Ionicon("close-circle", size: 16, color: tokens.inkSubtle)
-          }
-          .buttonStyle(PressableStyle())
-          .accessibilityLabel(t("esma.clearSearch"))
-        }
-      }
-      .padding(.horizontal, 14)
-      .padding(.vertical, 8.75)
-      .appPanel(tokens)
-      .padding(.horizontal, 14)
-      .padding(.top, 7)
-      .padding(.bottom, 7)
+      AppSearchField(text: $query, placeholder: t("esma.search"), clearLabel: t("esma.clearSearch"))
+        .padding(.horizontal, 16).padding(.vertical, 7)
 
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 10.5) {

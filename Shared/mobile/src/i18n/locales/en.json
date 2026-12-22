@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Set a personal goal",
+    "period": "Last {{days}} days",
+    "entries": "logs",
+    "today": "Suggested today",
+    "done": "Goal reached",
+    "forecast": "Estimated finish at your 30-day pace · {{date}}"
+  },
   "community": {
     "social": "Social media",
     "openLinkError": "Couldn’t open the link.",

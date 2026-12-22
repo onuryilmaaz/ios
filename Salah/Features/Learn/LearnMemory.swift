@@ -21,6 +21,13 @@ struct MemoryLesson: Decodable, Identifiable {
 
   static let all: [MemoryLesson] = LearnCatalog.load([MemoryLesson].self, "learn-memory-tr") ?? []
 
+  func meaning(_ index: Int) -> String {
+    let text = lines[index].meaning
+    let range = lines.indices.filter { lines[$0].meaning == text }
+    guard surah != nil, let first = range.first, let last = range.last, first < last else { return text }
+    return t("shortStudy.group", ["first": first + 1, "last": last + 1]) + "\n" + text
+  }
+
   func choices(_ index: Int) -> [String] {
     let answer = lines[index].answer
     let words = Set(lines.flatMap { $0.arabic.split(separator: " ").map(String.init) })
@@ -135,7 +142,11 @@ struct LearnStart: View {
 
   var body: some View {
     let done = [LearnSection.elifba, .tajweed, .words].reduce(0) { $0 + LearnProgressStore.shared.passedCount($1) }
-    let prayerDone = guides.filter { $0.savedIndex(storage) > $0.steps.count }.count
+    let extra = ["gusul", "teyemmum"]
+    let school = guides.first?.school ?? "hanafi"
+    let prayerDone = guides.filter { $0.savedIndex(storage) >= $0.steps.count }.count
+      + extra.filter { LocalStore.string(storage + ".purity." + school + "." + $0) == "1" }.count
+    let count = guides.count + extra.count
     let memoryDone = lessons.filter { $0.done(storage) }.count
     Text("Bugün ne çalışmak istersin?").font(.title3.bold()).foregroundStyle(look.ink)
     if let (id, title) = resume {
@@ -153,7 +164,7 @@ struct LearnStart: View {
     }
     entry("quran", "Kur’an öğren", "Harflerden başlayıp tecvid ve okuyuşla ilerle.", done > 0 ? "\(done) ders tamamlandı" : "Elif-Ba ile başla")
     entry("prayer", "Namaz kılmayı öğren", "Abdestten vitre, hareketleri adım adım izle.",
-          prayerDone > 0 ? "\(prayerDone) / \(guides.count) ders" : "\(guides.count) ders · 4 mezhep")
+          prayerDone > 0 ? "\(prayerDone) / \(count) ders" : "\(count) ders · 4 mezhep")
     entry("memory", "Dua ve sûre ezberle", "Dinle, sesini kaydet ve ezberini sına.",
           memoryDone > 0 ? "\(memoryDone) / \(lessons.count) tamamlandı" : "11 sûre · 13 dua ve zikir")
   }
@@ -357,7 +368,7 @@ private struct MemoryPractice: View {
       LearnArabic(text: mode == 2 && !correct ? line.prompt : line.arabic, size: 31, color: look.ink)
       if mode != 2 || correct {
         Text(line.reading).font(.body.weight(.semibold)).foregroundStyle(look.ink).lineSpacing(3)
-        Text(line.meaning).font(.subheadline).foregroundStyle(look.tabInk).lineSpacing(3)
+        Text(lesson.meaning(index)).font(.subheadline).foregroundStyle(look.tabInk).lineSpacing(3)
       }
     }.padding(18).background(look.card, in: .rect(cornerRadius: 22))
   }

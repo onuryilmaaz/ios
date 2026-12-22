@@ -404,6 +404,14 @@ struct LearnCatalogTests {
 }
 
 struct PrayerGuideTests {
+  @Test func filmSeek() {
+    #expect(PrayerGuide.playbackPosition(0, count: 10).index == 0)
+    let mid = PrayerGuide.playbackPosition(0.25, count: 10)
+    #expect(mid.index == 2 && mid.offset == 0.5)
+    let end = PrayerGuide.playbackPosition(1, count: 10)
+    #expect(end.index == 9 && end.offset < 1)
+  }
+
   @Test func bundledPilot() {
     let guides = PrayerGuide.guides
     let schools = ["hanafi", "shafii", "maliki", "hanbali"]
@@ -488,6 +496,18 @@ extension PrayerGuideTests {
 
 @MainActor
 struct LearnMemoryTests {
+  @Test func memoryLessonChoices() {
+    let bank = MemoryLesson.all.filter { $0.surah != nil && $0.lines.count >= 3 }
+    #expect(bank.count == 11)
+    for lesson in bank {
+      for index in lesson.lines.indices {
+        let choices = lesson.choices(index)
+        #expect(choices.count == 3 && Set(choices).count == 3)
+        #expect(choices.contains(lesson.lines[index].answer))
+      }
+    }
+  }
+
   @Test func relatedLessons() {
     let ids = Set(MemoryLesson.all.map(\.id))
     let steps = PrayerGuide.guides.flatMap(\.steps)

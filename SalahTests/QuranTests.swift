@@ -122,6 +122,11 @@ struct QuranSearchAndAudioTests {
     #expect(QuranSearch.verses([v], query: "٣") == [v])
     #expect(QuranSearch.verses([v], query: "30").isEmpty)
   }
+  @Test func repeatCycle() {
+    #expect(QuranRepeatMode.off.nextMode == .single)
+    #expect(QuranRepeatMode.single.nextMode == .surah)
+    #expect(QuranRepeatMode.surah.nextMode == .off)
+  }
   @Test func audioUsesGlobalVerseIdAndCompletionRules() {
     #expect(QuranAudioSequence.url(surah: 1, verse: 8, globalVerseID: 8, reciter: "ar.alafasy")?.absoluteString.hasSuffix("/ar.alafasy/8.mp3") == true)
     #expect(QuranAudioSequence.url(surah: 1, verse: 1, globalVerseID: 0, reciter: "ar.alafasy") == nil)

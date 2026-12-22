@@ -1,4 +1,12 @@
 {
+  "personalGoal": {
+    "title": "Persönliches Ziel setzen",
+    "period": "Letzte {{days}} Tage",
+    "entries": "Einträge",
+    "today": "Vorschlag für heute",
+    "done": "Ziel erreicht",
+    "forecast": "Voraussichtliches Ende im Tempo der letzten 30 Tage · {{date}}"
+  },
   "community": {
     "social": "Soziale Medien",
     "openLinkError": "Der Link konnte nicht geöffnet werden.",

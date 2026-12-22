@@ -43,6 +43,12 @@ struct PrayerGuide: Decodable, Identifiable {
     return base + "." + id + (id == "sabah" ? ".v2" : "")
   }
 
+  static func playbackPosition(_ fraction: Double, count: Int) -> (index: Int, offset: Double) {
+    let position = min(Double(count) - 0.001, max(0, fraction * Double(count)))
+    let index = Int(position)
+    return (index, position - Double(index))
+  }
+
   func savedIndex(_ base: String) -> Int {
     if let value = Int(LocalStore.string(progressKey(base)) ?? "") { return max(0, value) }
     guard school == "hanafi", id == "sabah" else { return 0 }
@@ -125,16 +131,25 @@ private struct LearnChoiceView: View {
                   }
                   PrayerPractice(guide: active, key: key, close: back, scroll: scroll, woman: woman, openLesson: { linkedLesson = $0 }).id(active.school)
                 }
+              } else if let focus, ["gusul", "teyemmum"].contains(focus) {
+                heading(t("shortStudy." + focus))
+                preferences
+                PurityStudy(kind: focus, school: school, storage: key, close: back).id(school)
               } else if focus == "prayer" {
                 heading("Namaz kılmayı öğren")
                 preferences
                 Text("Tek başına namaz · Hoca kontrolü bekleyen önizleme").foregroundStyle(tokens.textSecondary)
                 ForEach(PrayerGuide.guides.filter { $0.school == school }) { guide in
                   let index = guide.savedIndex(key)
-                  card(guide.title + guide.lengthLabel, index > guide.steps.count ? "Tamamlandı · Tekrar et" :
-                        index == guide.steps.count ? "Kendini dene" : "Adım \(index + 1) / \(guide.steps.count) · \(guide.steps[index].title)") {
+                  card(guide.title + guide.lengthLabel, index >= guide.steps.count ? "Tamamlandı · Tekrar et" : "Adım \(index + 1) / \(guide.steps.count) · \(guide.steps[index].title)") {
                     LocalStore.set(guide.id, for: key + ".last." + school)
                     active = guide
+                  }
+                  if guide.id == "abdest" {
+                    ForEach(["gusul", "teyemmum"], id: \.self) { kind in
+                      let done = LocalStore.string(key + ".purity." + school + "." + kind) == "1"
+                      card(t("shortStudy." + kind), t(done ? "shortStudy.complete" : "shortStudy." + kind + "Note")) { focus = kind }
+                    }
                   }
                 }
                 Text("Kaynaklar · Diyanet Namaz İlmihali ve abdest rehberi, TDV İslâm Ansiklopedisi (Abdest, Mesh, Namaz, Kıyam, Kunut, Ka‘de, Celse, Secde, Rek‘at ve Vitir Namazı). Her mezhep için bir örnek uygulama gösterilir.").font(.footnote).foregroundStyle(tokens.textSecondary)
@@ -171,6 +186,7 @@ private struct LearnChoiceView: View {
   private func back() {
     if watching { watching = false }
     else if active != nil { active = nil }
+    else if focus == "gusul" || focus == "teyemmum" { focus = "prayer" }
     else if focus != nil { choose(nil) }
   }
 
@@ -293,7 +309,6 @@ private struct PrayerPractice: View {
   let scroll: ScrollViewProxy
   let woman: Bool
   @State private var index: Int
-  @State private var retry = false
 
   let openLesson: (String) -> Void
   init(guide: PrayerGuide, key: String, close: @escaping () -> Void, scroll: ScrollViewProxy, woman: Bool, openLesson: @escaping (String) -> Void) {
@@ -323,21 +338,13 @@ private struct PrayerPractice: View {
         if let ids = step.study {
           RelatedMemory(ids: ids, open: openLesson)
         }
-        LearnButton(title: index + 1 == count ? "Kendini dene" : "Sonraki adım") { move(index + 1) }
-      } else if index == count {
-        Text(guide.question).font(.title2.bold())
-        ForEach(guide.options.indices, id: \.self) { i in
-          LearnButton(title: guide.options[i]) {
-            if i == guide.correct { move(count + 1) } else { retry = true }
-          }
-        }
-        if retry { Text("Tekrar dene. Önceki adımlara dönebilirsin.") }
+        LearnButton(title: index + 1 == count ? "Dersi tamamla" : "Sonraki adım") { move(index + 1) }
       } else {
-        Text("Doğru! Dersi tamamladın.").font(.title2.bold())
+        Text("Dersi tamamladın.").font(.title2.bold())
         LearnButton(title: "Derslere dön", action: close)
         Button("Tekrar çalış") { move(0) }
       }
-      if index > 0 && index <= count { Button("Önceki adım") { move(index - 1) } }
+      if index > 0 && index < count { Button("Önceki adım") { move(index - 1) } }
     }.foregroundStyle(tokens.textPrimary).padding(20).frame(maxWidth: .infinity, alignment: .leading)
       .background(tokens.learn.card, in: .rect(cornerRadius: 22))
   }
@@ -345,7 +352,6 @@ private struct PrayerPractice: View {
   private func move(_ next: Int) {
     scroll.scrollTo("guide-top", anchor: .top)
     index = next
-    retry = false
     LocalStore.set(String(next), for: key)
   }
 }
@@ -418,6 +424,11 @@ private final class PrayerVoice: NSObject, AVAudioPlayerDelegate {
   var elapsed: TimeInterval { player?.currentTime ?? 0 }
   var duration: TimeInterval { player?.duration ?? 0 }
   var onEnd: (() -> Void)?
+  private(set) var speed: Float = 1
+  func changeSpeed(_ rate: Float) {
+    speed = rate
+    player?.rate = rate
+  }
   private var muted = false
   func setMuted(_ value: Bool) { muted = value; player?.volume = value ? 0 : 1 }
 
@@ -433,7 +444,7 @@ private final class PrayerVoice: NSObject, AVAudioPlayerDelegate {
   }
   var playing: Bool { player != nil }
 
-  func toggle(_ clip: String) {
+  func toggle(_ clip: String, fraction: Double = 0, startPaused: Bool = false) {
     if playing { stop(); return }
     available = true
     paused = false
@@ -442,7 +453,11 @@ private final class PrayerVoice: NSObject, AVAudioPlayerDelegate {
           let audio = try? AVAudioPlayer(contentsOf: url) else { available = false; return }
     audio.delegate = self
     audio.volume = muted ? 0 : 1
-    guard audio.play() else { available = false; return }
+    audio.enableRate = true
+    audio.rate = speed
+    audio.currentTime = audio.duration * fraction
+    paused = startPaused
+    guard startPaused ? audio.prepareToPlay() : audio.play() else { available = false; return }
     player = audio
   }
 
@@ -470,7 +485,7 @@ private final class PrayerVoice: NSObject, AVAudioPlayerDelegate {
   }
 }
 
-// Viewing is independent of the lesson cursor and quiz result.
+// Viewing is independent of the lesson cursor and completion status.
 struct PrayerFilm: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.scenePhase) private var phase
@@ -507,13 +522,18 @@ struct PrayerFilm: View {
             .currentFrame(frame)
             .aspectRatio(340 / 220.0, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 20)).accessibilityHidden(true)
-          ProgressView(value: (Double(index) + progress) / Double(count)).tint(tokens.learn.accent)
+          PlaybackStrip(fraction: (Double(index) + progress) / Double(count), speed: voice.speed,
+            label: { "\(min(count, 1 + Int($0 * Double(count)))) / \(count)" },
+            seek: { fraction in
+              let target = PrayerGuide.playbackPosition(fraction, count: count)
+              play(target.index, fraction: target.offset, paused: voice.paused)
+            }, changeSpeed: voice.changeSpeed)
         }
       }
       HStack {
         Text(finished ? "Gösterim tamamlandı" : step.title).font(.title3.bold())
         Spacer()
-        Text("\(index + 1) / \(count)").font(.subheadline).monospacedDigit()
+
       }
       HStack(spacing: 12) {
         Button { play(0) } label: { Image(systemName: "arrow.counterclockwise").frame(width: 44, height: 44) }
@@ -557,11 +577,36 @@ struct PrayerFilm: View {
       }
   }
 
-  private func play(_ target: Int) {
+  private func play(_ target: Int, fraction: Double = 0, paused: Bool = false) {
     voice.stop()
     index = target
     finished = false
     voice.setMuted(muted)
-    voice.toggle(guide.steps[target].presented(woman: woman).audio)
+    voice.toggle(guide.steps[target].presented(woman: woman).audio, fraction: fraction, startPaused: paused)
+  }
+}
+
+private struct PurityStudy: View {
+  @Environment(\.tokens) private var tokens
+  let kind, school, storage: String
+  let close: () -> Void
+  private func copy(_ field: String) -> String { t("shortStudy." + kind + "Guide." + field) }
+
+  var body: some View {
+    let look = tokens.learn
+    Text(t("shortStudy.pending")).font(.footnote).foregroundStyle(look.muted)
+    ForEach(1...4, id: \.self) { n in
+      VStack(alignment: .leading, spacing: 8) {
+        Text("\(n). " + copy("title\(n)")).font(.headline).foregroundStyle(look.done)
+        Text(copy((n == 2 || n == 3 ? school : "body") + String(n))).foregroundStyle(look.ink).lineSpacing(4)
+      }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(look.card, in: .rect(cornerRadius: 20))
+    }
+    if let url = URL(string: "https://islamansiklopedisi.org.tr/" + kind) {
+      Link(t("shortStudy.source"), destination: url).font(.footnote).foregroundStyle(look.done)
+    }
+    LearnButton(title: "Dersi tamamla") {
+      LocalStore.set("1", for: storage + ".purity." + school + "." + kind)
+      close()
+    }
   }
 }

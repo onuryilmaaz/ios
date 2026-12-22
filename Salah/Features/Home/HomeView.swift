@@ -257,7 +257,7 @@ struct HomeView: View {
     case .quickActions:
       if isAuthenticated { QuickActionsCard { push($0) }.tourAnchor("home.quickActions") }
     case .discover:
-      HomeDiscoverCard { push($0) }.tourAnchor("home.discover")
+      HomeDiscoverCard(times: model.today?.times) { push($0) }.tourAnchor("home.discover")
     case .dailyInspiration:
       DailyInspirationCard().tourAnchor("home.inspiration")
     case .dayRing:

@@ -45,7 +45,7 @@ struct SurahBrowserView: View {
             ProfileButton(learn: true)
           }
         }
-        QuranSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: true)
+        AppSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: true)
           .tourAnchor("quran.search")
           .padding(.horizontal, 14).padding(.top, 10.5).padding(.bottom, 7)
         ScrollViewReader { proxy in
@@ -333,27 +333,6 @@ struct SurahBrowserView: View {
     case "bookmarks": nav.path = [.bookmarks]
     default: break
     }
-  }
-}
-
-struct QuranSearchField: View {
-  @Environment(\.tokens) private var tokens
-  @Binding var text: String
-  var placeholder: String
-  var clearLabel: String
-  var learn = false
-  var body: some View {
-    let look = tokens.learn
-    HStack(spacing: 7) {
-      Ionicon("search", size: 17, color: learn ? look.muted : tokens.inkSubtle)
-      TextField(placeholder, text: $text).font(.system(size: 14)).foregroundStyle(learn ? look.ink : tokens.textPrimary).tint(learn ? look.accent : tokens.accent)
-        .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.search)
-      if !text.isEmpty {
-        Button { Haptics.impact(.light); text = "" } label: { Ionicon("close-circle", size: 17, color: learn ? look.muted : tokens.inkSubtle) }
-          .buttonStyle(PressableStyle()).accessibilityLabel(clearLabel)
-      }
-    }.padding(.horizontal, 12.25).frame(height: 38.5).background(learn ? look.quranCard : tokens.surface, in: .rect(cornerRadius: 21))
-      .overlay(RoundedRectangle(cornerRadius: 21).stroke(learn ? look.quranLine : tokens.line, lineWidth: 1))
   }
 }
 

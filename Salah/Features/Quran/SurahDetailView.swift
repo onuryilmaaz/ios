@@ -9,6 +9,7 @@ final class SurahDetailModel {
   /// Kelime meali: ayet numarası → kelimeler.
   private(set) var words: [Int: [VerseWord]] = [:]
   private(set) var wordsFailed = false
+  private var wordsKey = ""
 
   func load(_ id: Int) async {
     loading = true
@@ -23,7 +24,10 @@ final class SurahDetailModel {
     UsageStore.shared.record("quran.surah")
   }
   func loadWords(_ id: Int) async {
-    guard words.isEmpty else { return }
+    let key = "\(id)-\(QuranService.wordLanguage)"
+    guard words.isEmpty || key != wordsKey else { return }
+    words = [:]
+    wordsKey = key
     wordsFailed = false
     let result = await QuranService.chapterWords(id)
     if Task.isCancelled { return }
@@ -52,8 +56,11 @@ struct SurahDetailView: View {
   @State private var search = ""
   @State private var searching = false
   @State private var detail: Verse?
+  @State private var showWords = false
+  @State private var wordIndex: Int?
   @State private var share: Verse?
   @State private var initialFocus = false
+  @State private var followVerses = false
   @State private var pickerOpen = false
   @State private var settingsOpen = false
   @State private var noteTarget: QuranVerseRef?
@@ -68,6 +75,11 @@ struct SurahDetailView: View {
 
   private var name: String { model.surah.map { surahName($0) } ?? t("quran.detail") }
   private var displayed: [Verse] { QuranSearch.verses(model.verses, query: search) }
+  private var playingNumber: Int? {
+    guard audio.verses.indices.contains(audio.activeIndex), audio.verses[audio.activeIndex].surah_id == currentID else { return nil }
+    return audio.verses[audio.activeIndex].verse_number
+  }
+
   private var topVisible: Int { visible.min() ?? focus ?? 1 }
 
   var body: some View {
@@ -82,7 +94,7 @@ struct SurahDetailView: View {
       header
       if searching {
         HStack(spacing: 7) {
-          QuranSearchField(text: $search, placeholder: t("surah.searchPlaceholder"), clearLabel: t("quran.clearSearch"))
+          AppSearchField(text: $search, placeholder: t("surah.searchPlaceholder"), clearLabel: t("quran.clearSearch"))
           Button { Haptics.impact(.light); search = ""; searching = false } label: {
             Ionicon("close-circle", size: 20, color: tokens.inkSubtle)
           }.buttonStyle(PressableStyle()).accessibilityLabel(t("surah.closeSearch"))
@@ -122,7 +134,7 @@ struct SurahDetailView: View {
           }
           .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
           .onChange(of: audio.activeIndex) { _, index in
-            guard model.verses.indices.contains(index) else { return }
+            guard model.verses.indices.contains(index), playingNumber != nil else { return }
             let verse = model.verses[index]
             if !flowing(settings) && displayed.contains(where: { $0.id == verse.id }) {
               withAnimation { proxy.scrollTo(verse.id, anchor: UnitPoint(x: 0.5, y: 0.15)) }
@@ -132,7 +144,7 @@ struct SurahDetailView: View {
           .task {
             guard !initialFocus else { return }
             initialFocus = true
-            let number = focus ?? 1
+            let number = playingNumber ?? focus ?? 1
             QuranReadingStore.shared.setLastRead(surahId: currentID, name: name, verse: number)
             if let verse = model.verses.first(where: { $0.verse_number == number }), number > 1 {
               try? await Task.sleep(for: .milliseconds(250))
@@ -150,7 +162,7 @@ struct SurahDetailView: View {
     .task(id: "\(currentID)-\(Localizer.shared.language.rawValue)") { await model.load(currentID) }
     .task(id: "\(currentID)-\(settings.tajweed)") { if settings.tajweed { await model.loadTajweed(currentID) } }
     .task(id: "\(currentID)-\(settings.wordByWord)-\(Localizer.shared.language.rawValue)") { if wordMode(settings) { await model.loadWords(currentID) } }
-    .sheet(item: $detail) { verse in VerseDetailView(surahID: currentID, name: name, verse: verse).environment(\.tokens, tokens) }
+    .sheet(item: $detail) { verse in VerseDetailView(surahID: currentID, name: name, verse: verse, showWords: showWords, wordIndex: wordIndex).environment(\.tokens, tokens) }
     .fullScreenCover(item: $share) { verse in VerseShareView(verse: verse, surahName: name).environment(\.tokens, tokens) }
     .sheet(isPresented: $pickerOpen) {
       SurahPickerSheet(title: t("quranDetail.pickSurah"), learn: !sepia) { id in switchSurah(id) }.environment(\.tokens, tokens)
@@ -162,7 +174,7 @@ struct SurahDetailView: View {
       if DebugLaunch.quran == "flow" { QuranReadingStore.shared.updateSettings { $0.layoutMode = .mushaf; $0.showTranslation = false } }
     }
     .onDisappear {
-      if !model.verses.isEmpty, !searching, let first = visible.min() {
+      if !model.verses.isEmpty, !searching, let first = playingNumber ?? visible.min() {
         QuranReadingStore.shared.setLastRead(surahId: currentID, name: name, verse: first)
       }
     }
@@ -171,15 +183,18 @@ struct SurahDetailView: View {
   /// Akış kipi yalnız Arapça açık, meal kapalıyken.
   private func flowing(_ settings: QuranReadingSettings) -> Bool {
     settings.layoutMode == .mushaf && settings.showArabic && !settings.showTranslation
+      && (focus ?? 1) <= 1 && !followVerses && playingNumber == nil
   }
 
   private func switchSurah(_ id: Int) {
     guard id != currentID else { return }
     audio.stop()
+    model = SurahDetailModel()
     visible = []
     search = ""
     searching = false
     initialFocus = false
+    followVerses = false
     focus = nil
     currentID = id
   }
@@ -226,7 +241,7 @@ struct SurahDetailView: View {
       if audio.state != .idle || audio.failed { playerRow }
       HStack(spacing: 4) {
         barButton("book-outline", t("mushaf.title")) {
-          nav(QuranIndex.shared.page(of: currentID, topVisible))
+          nav(QuranIndex.shared.page(of: currentID, playingNumber ?? topVisible))
         }
         barToggle(t("quranDetail.translation"), on: settings.showTranslation) {
           guard !(settings.showTranslation && !settings.showArabic) else { return }
@@ -246,7 +261,8 @@ struct SurahDetailView: View {
   private func listen() {
     Haptics.impact(.medium)
     if audio.state == .idle {
-      let start = QuranReadingStore.shared.lastRead.flatMap { $0.surahId == currentID ? $0.verseNumber : nil } ?? topVisible
+      if flowing(QuranReadingStore.shared.settings) { followVerses = true }
+      let start = topVisible
       audio.play(index: model.verses.firstIndex { $0.verse_number == start } ?? 0)
     } else { audio.toggle() }
   }
@@ -276,22 +292,46 @@ struct SurahDetailView: View {
       HStack(spacing: 8) {
         Text(audio.activeIndex >= 0 && audio.verses.indices.contains(audio.activeIndex) ? t("surah.nthVerse", ["n": audio.verses[audio.activeIndex].verse_number]) : t("quran.verseCount", ["count": audio.verses.count]))
           .font(.system(size: 12, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-        Text(audio.duration > 0 ? "\(time(audio.position)) / \(time(audio.duration))" : "").font(.system(size: 12)).foregroundStyle(tokens.inkSubtle).tabularNumbers()
         Spacer()
         QuranDownloadButton(surah: currentID, surahName: name, reciter: audio.reciter)
       }
-      GeometryReader { geometry in
-        ZStack(alignment: .leading) {
-          Capsule().fill(tokens.fill)
-          Capsule().fill(tokens.accent).frame(width: geometry.size.width * (audio.duration > 0 ? min(1, audio.position / audio.duration) : 0))
-        }.frame(height: 4).frame(maxHeight: .infinity)
-          .contentShape(.rect).gesture(DragGesture(minimumDistance: 0).onChanged { event in
-            audio.seek(min(1, max(0, event.location.x / max(1, geometry.size.width))) * audio.duration)
-          })
-      }.frame(height: 16).environment(\.layoutDirection, .leftToRight)
+      if audio.duration > 0 {
+        PlaybackStrip(fraction: audio.position / audio.duration, speed: audio.speed,
+          label: { "\(time($0 * audio.duration)) / \(time(audio.duration))" },
+          seek: { audio.seek($0 * audio.duration) }, changeSpeed: audio.changeSpeed)
+      }
+      if playingNumber != nil { playbackControls }
       if audio.failed { Text(t("surah.audioFailed")).font(.system(size: 12)).foregroundStyle(tokens.danger) }
     }.padding(.horizontal, 14).padding(.vertical, 10).appPanel(tokens)
   }
+  private var playbackControls: some View {
+    let mode = audio.repeatMode
+    let index = audio.activeIndex
+    return HStack(spacing: 6) {
+      Button {
+        audio.repeatMode = mode.nextMode
+      } label: {
+        HStack(spacing: 5) {
+          Ionicon("repeat", size: 18, color: tokens.accent)
+          Text(t(mode == .off ? "alarm.custom.repeat" : mode == .single ? "surah.modeVerse" : "quranBrowse.surah"))
+            .font(.system(size: 13, weight: .semibold)).foregroundStyle(tokens.accent).lineLimit(1)
+        }.padding(.horizontal, 12).frame(height: 34)
+          .background(mode == .off ? tokens.fill : tokens.accentSoft, in: .capsule)
+      }.buttonStyle(PressableStyle()).accessibilityAddTraits(mode == .off ? [] : .isSelected)
+      Spacer(minLength: 0)
+      playbackButton("play-skip-back", "yearSummary.story.previous", index > 0) { audio.play(index: index - 1) }
+      playbackButton("stop", "listen.stop", true) { audio.repeatMode = .off; audio.stop() }
+      playbackButton("play-skip-forward", "yearSummary.story.next", index + 1 < audio.verses.count) { audio.play(index: index + 1) }
+    }
+  }
+
+  private func playbackButton(_ icon: String, _ key: String, _ enabled: Bool, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      Ionicon(icon, size: 17, color: enabled ? tokens.textPrimary : tokens.inkSubtle)
+        .frame(width: 44, height: 44).contentShape(.rect)
+    }.buttonStyle(PressableStyle()).disabled(!enabled).accessibilityLabel(t(key))
+  }
+
   private func time(_ seconds: Double) -> String { let s = max(0, Int(seconds)); return "\(s / 60):\(String(format: "%02d", s % 60))" }
 
   // MARK: Ayet kartı
@@ -308,7 +348,8 @@ struct SurahDetailView: View {
         Text("\(verse.verse_number)").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(tokens.onAccent)
           .frame(width: 21, height: 21).background(p.accent, in: .circle)
         Spacer()
-        cardIcon("book-outline", color: p.secondary, label: t("surah.tafsir")) { detail = verse }
+        cardIcon("language-outline", color: p.secondary, label: t("verse.tabWords")) { openWords(verse) }
+        cardIcon("book-outline", color: p.secondary, label: t("surah.tafsir")) { showWords = false; wordIndex = nil; detail = verse }
         cardIcon("share-outline", color: p.secondary, label: t("surah.shareVerse")) { share = verse }
         cardIcon(marked ? "bookmark" : "bookmark-outline", color: marked ? p.accent : p.secondary, label: t(marked ? "quranDetail.unbookmark" : "quranDetail.bookmark"), medium: true) {
           QuranBookmarkStore.shared.toggle(currentID, verse.verse_number)
@@ -324,7 +365,7 @@ struct SurahDetailView: View {
             Text(text).font(.system(size: 24 * arabicScale)).lineSpacing(26 * arabicScale).foregroundStyle(p.primary)
           }
           if wordMode(settings), let words = model.words[verse.verse_number], !words.isEmpty {
-            wordGrid(words, scale: arabicScale, palette: p).padding(.vertical, 4)
+            wordGrid(words, verse: verse, scale: arabicScale, palette: p).padding(.vertical, 4)
           } else {
             QuranArabicText(text: verse.verse_simplified, segments: settings.tajweed ? model.tajweed[verse.verse_number] : nil, color: p.arabic, accent: p.accent,
                             size: 22 * arabicScale, centered: settings.arabicAlign == .center).padding(.vertical, 4)
@@ -356,23 +397,31 @@ struct SurahDetailView: View {
       .buttonStyle(PressableStyle()).accessibilityLabel(label)
   }
 
+  private func openWords(_ verse: Verse, index: Int? = nil) {
+    showWords = true
+    wordIndex = index
+    detail = verse
+  }
+
   private func wordMode(_ settings: QuranReadingSettings) -> Bool {
     settings.wordByWord && settings.layoutMode == .verses && Localizer.shared.language != .ar
   }
 
   /// Kelime meali: her Arapça kelimenin altında anlamı, sağdan sola akar.
-  private func wordGrid(_ words: [VerseWord], scale: Double, palette p: QuranReadingPalette) -> some View {
+  private func wordGrid(_ words: [VerseWord], verse: Verse, scale: Double, palette p: QuranReadingPalette) -> some View {
     FlowLayout(spacing: 10.5) {
-      ForEach(Array(words.enumerated()), id: \.offset) { _, word in
-        VStack(spacing: 3.5) {
-          Text(QuranFont.text(word.arabic)).font(.custom(QuranFont.name, size: 22 * scale)).foregroundStyle(p.arabic).fixedSize()
-          Text(word.meaning ?? "").font(.system(size: 12 * scale)).foregroundStyle(p.secondary)
-            .multilineTextAlignment(.center).frame(maxWidth: 110 * scale).fixedSize(horizontal: false, vertical: true)
-            .environment(\.layoutDirection, Localizer.shared.layoutDirection)
-        }
-        .padding(.horizontal, 7).padding(.vertical, 5.25)
-        .background(p.canvas.opacity(0.6), in: .rect(cornerRadius: 10.5))
-        .accessibilityElement(children: .combine)
+      ForEach(Array(words.enumerated()), id: \.offset) { index, word in
+        Button { openWords(verse, index: index) } label: {
+          VStack(spacing: 3.5) {
+            Text(QuranFont.text(word.arabic)).font(.custom(QuranFont.name, size: 22 * scale)).foregroundStyle(p.arabic).fixedSize()
+            Text(word.meaning ?? "").font(.system(size: 12 * scale)).foregroundStyle(p.secondary)
+              .multilineTextAlignment(.center).frame(maxWidth: 110 * scale).fixedSize(horizontal: false, vertical: true)
+              .environment(\.layoutDirection, Localizer.shared.layoutDirection)
+          }
+          .padding(.horizontal, 7).padding(.vertical, 5.25)
+          .background(p.canvas.opacity(0.6), in: .rect(cornerRadius: 10.5))
+          .accessibilityElement(children: .combine)
+        }.buttonStyle(PressableStyle())
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
