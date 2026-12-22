@@ -14,8 +14,8 @@ struct Tokens {
 
   private var look: LearnLook? { style.map { LearnLook(style: $0, isDark: isDark) } }
 
-  var canvas: Color { look?.canvas ?? (isDark ? Forest.s950 : Forest.s50) }
-  var surface: Color { look?.quranCard ?? (isDark ? Forest.s900 : .white) }
+  var canvas: Color { look?.canvas ?? (isDark ? Forest.nightCanvas : Forest.s50) }
+  var surface: Color { look?.quranCard ?? (isDark ? Forest.nightCard : .white) }
   var line: Color { look?.quranLine ?? (isDark ? Forest.s800 : Forest.s200) }
   var panelLine: Color { ink.opacity(isDark ? 0.13 : 0.09) }
   var ink: Color { look?.ink ?? (isDark ? Forest.s50 : Forest.s900) }

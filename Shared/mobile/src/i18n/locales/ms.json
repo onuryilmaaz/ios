@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Cari dalam Salah",
+    "recent": "Terbaru",
+    "travel": "Mod perjalanan",
+    "choose": "Pilih lokasi sementara",
+    "restore": "Pulihkan lokasi asal",
+    "suggestion": "Penggera terdahulu",
+    "report": "Laporkan masalah",
+    "what": "Apa yang berlaku?",
+    "diary": "Jurnal",
+    "compare": "Perbandingan bulanan",
+    "lock": "Kunci biometrik",
+    "unlock": "Buka kunci",
+    "library": "Pustaka",
+    "guide": "Panduan solat",
+    "repeat": "Dengar dan ulang",
+    "poses": "Pergerakan",
+    "follow": "Ikuti perkataan"
+  },
+  "noticeLog": {
+    "title": "Sejarah pemberitahuan",
+    "hint": "7 hari lalu · Pada peranti ini",
+    "empty": "Tiada pemberitahuan disimpan",
+    "clear": "Kosongkan sejarah",
+    "confirm": "Kosongkan sejarah peranti ini? Tetapan peringatan tidak berubah.",
+    "search": "Cari pemberitahuan",
+    "all": "Semua"
+  },
+  "downloadsHub": {
+    "offline": "Penggunaan luar talian",
+    "stored": "Kandungan pada peranti ini",
+    "prayer": "Audio solat · Turki",
+    "ready": "Sedia",
+    "missing": "Belum dimuat turun",
+    "remove": "Padam pakej ini daripada peranti? Anda boleh memuat turunnya semula.",
+    "add": "Tambah audio surah",
+    "preparing": "Menyediakan"
+  },
+  "quranLibrary": {
+    "playlists": "Senarai main",
+    "collections": "Koleksi",
+    "search": "Cari terjemahan",
+    "compare": "Bandingkan terjemahan",
+    "name": "Nama senarai",
+    "add": "Tambah surah",
+    "all": "Semua surah",
+    "ready": "Surah dimuat turun",
+    "empty": "Tiada hasil",
+    "hint": "Tambah daripada butiran ayat.",
+    "up": "Alih ke atas"
+  },
+  "listeningOptions": {
+    "focus": "Mod fokus",
+    "title": "Pilihan audio",
+    "timer": "Pemasa tidur",
+    "off": "Tutup",
+    "minutes": "{{n}} min",
+    "end": "Akhir surah",
+    "range": "Ulang julat ayat",
+    "first": "Ayat awal",
+    "last": "Ayat akhir"
+  },
   "personalGoal": {
     "title": "Tetapkan matlamat peribadi",
     "period": "{{days}} hari lalu",

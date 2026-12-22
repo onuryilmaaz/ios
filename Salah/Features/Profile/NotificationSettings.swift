@@ -288,3 +288,75 @@ extension SettingsView {
     ])
   }
 }
+
+struct NoticeHistorySheet: View {
+  @Environment(\.tokens) private var tokens
+  @Environment(\.dismiss) private var dismiss
+  @State private var query = ""
+  @State private var filter = 0
+  private let history = NoticeHistory.shared
+  private let labels = ["noticeLog.all", "prayerLock.prayers", "settings.pages.reminders", "settings.notifications.announcements"]
+  private let icons = ["time-outline", "notifications-outline", "calendar-outline", "megaphone-outline"]
+
+  private var visible: [NoticeEntry] {
+    let locale = Localizer.shared.locale
+    let phrase = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(with: locale)
+    return history.entries.filter { item in
+      (filter == 0 || filter == item.group) &&
+        (phrase.isEmpty || [item.title, item.body, item.subtitle].contains { $0.lowercased(with: locale).contains(phrase) })
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      HStack(spacing: 10) {
+        Text(t("noticeLog.title")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        Spacer()
+        if !history.entries.isEmpty {
+          CircleIconButton(icon: "trash-outline", color: tokens.danger, accessibilityLabel: t("noticeLog.clear")) {
+            AppAlert.confirm(t("noticeLog.clear"), t("noticeLog.confirm"), confirmText: t("common.delete"), destructive: true) {
+              history.clear()
+              query = ""
+              filter = 0
+            }
+          }
+        }
+        CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
+      }
+      Text(t("noticeLog.hint")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+      if !history.entries.isEmpty {
+        AppSearchField(text: $query, placeholder: t("noticeLog.search"), clearLabel: t("quran.clearSearch"))
+        ScrollView(.horizontal) {
+          HStack(spacing: 7) {
+            ForEach(labels.indices, id: \.self) { index in
+              Chip(title: t(labels[index]), selected: index == filter) { filter = index }
+            }
+          }
+        }.scrollIndicators(.hidden)
+      }
+      ScrollView {
+        let items = visible
+        LazyVStack(spacing: 10) {
+          if items.isEmpty {
+            VStack(spacing: 12) {
+              Ionicon(history.entries.isEmpty ? "notifications-outline" : "search-outline", size: 28, color: tokens.accent)
+              Text(t(history.entries.isEmpty ? "noticeLog.empty" : "quranLibrary.empty")).font(.system(size: 15)).foregroundStyle(tokens.textSecondary)
+            }.frame(maxWidth: .infinity).padding(30).appPanel(tokens)
+          }
+          ForEach(items) { item in
+            VStack(alignment: .leading, spacing: 7) {
+              HStack(spacing: 7) {
+                Ionicon(icons[item.group], size: 16, color: tokens.accent)
+                Text(item.date.formatted(date: .abbreviated, time: .shortened)).font(.system(size: 12)).foregroundStyle(tokens.accent)
+              }
+              if !item.title.isEmpty { Text(item.title).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary) }
+              if !item.body.isEmpty { Text(item.body).font(.system(size: 14)).lineSpacing(5).foregroundStyle(tokens.textPrimary) }
+              if !item.subtitle.isEmpty { Text(item.subtitle).font(.system(size: 12)).foregroundStyle(tokens.textSecondary) }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(16).appPanel(tokens)
+          }
+        }.padding(.bottom, 20)
+      }.id("\(filter)|\(query)").scrollDismissesKeyboard(.interactively)
+    }.padding(.horizontal, 16).padding(.top, 20).learnBackground()
+      .task { await history.refresh() }
+  }
+}

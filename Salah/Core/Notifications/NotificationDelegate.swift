@@ -97,10 +97,12 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
   // (bildirime basınca). Tamamlama her zaman ana iş parçacığında çağrılır.
   nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+    let entry = NoticeEntry(notification)
     let payload = NotificationPayload(notification.request.content.userInfo)
     DispatchQueue.main.async {
       MainActor.assumeIsolated {
         if NotificationStore.shared.preferences.isMuted() { return completionHandler([]) }
+        if let entry { NoticeHistory.shared.merge([entry]) }
         let plays = payload.type == "prayer_time" && payload.adhanSound && AdhanPlayer.shared.play(payload.prayerKey)
         // Tam ezan çalınmıyorsa (ör. ses dosyası okunamadıysa) kısa sesi koru.
         completionHandler(plays ? [.banner, .list] : [.banner, .list, .sound])
@@ -114,10 +116,12 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
       DispatchQueue.main.async(execute: completionHandler)
       return
     }
+    let entry = NoticeEntry(response.notification)
     let payload = NotificationPayload(response.notification.request.content.userInfo)
     let id = response.notification.request.identifier
     DispatchQueue.main.async {
       MainActor.assumeIsolated {
+        if let entry { NoticeHistory.shared.merge([entry]) }
         NotificationNavigation.shared.receive(payload, id: id)
         if payload.type == "prayer_time" { AdhanPlayer.shared.receiveTap(payload.prayerKey) }
         if payload.type == "hatim_reminder", let url = URL(string: "salah://tracker/quran") { UIApplication.shared.open(url) }
@@ -136,6 +140,82 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
         }
       }
       completionHandler()
+    }
+  }
+}
+
+/// Only visible notification fields are retained. No navigation payload or push token is stored.
+struct NoticeEntry: Codable, Sendable, Identifiable, Equatable {
+  let id: String
+  let type: String
+  let title: String
+  let subtitle: String
+  let body: String
+  let date: Date
+
+  var group: Int {
+    switch type {
+    case "prayer_time", "prayer_reminder", "missed_prayer": 1
+    case "announcement": 3
+    default: 2
+    }
+  }
+}
+
+extension NoticeEntry {
+  nonisolated init?(_ notification: UNNotification) {
+    let content = notification.request.content
+    let payload = NotificationPayload(content.userInfo)
+    guard PlannedNotification.Kind(rawValue: payload.type) != nil || payload.type == "announcement" else { return nil }
+    let full = payload.type == "spiritual_reminder" && !payload.body.isEmpty ? payload.body : content.body
+    self.init(id: notification.request.identifier, type: payload.type, title: content.title,
+              subtitle: content.subtitle, body: full, date: notification.date)
+  }
+}
+
+@Observable final class NoticeHistory {
+  static let shared = NoticeHistory()
+  private static let key = "@salah_notice_history_v1"
+  private static let cutoffKey = "@salah_notice_cleared_v1"
+  private(set) var entries: [NoticeEntry] = []
+  private var cleared: Date = .distantPast
+
+  private init() {
+    guard !DebugLaunch.isIsolated else { return }
+    cleared = LocalStore.decode(Date.self, Self.cutoffKey) ?? .distantPast
+    entries = LocalStore.decode([NoticeEntry].self, Self.key) ?? []
+    merge([])
+  }
+
+  static func recent(_ input: [NoticeEntry], now: Date, cleared: Date) -> [NoticeEntry] {
+    let cutoff = max(cleared, now.addingTimeInterval(-7 * 86400))
+    var seen = Set<String>()
+    let visible = input.filter { item in
+      item.date > cutoff && item.date <= now && !item.id.isEmpty && (!item.title.isEmpty || !item.body.isEmpty)
+    }.sorted { $0.date > $1.date }
+    return Array(visible.filter { seen.insert($0.id).inserted }.prefix(100))
+  }
+
+  func refresh() async {
+    guard !DebugLaunch.isIsolated else { return }
+    let delivered = await UNUserNotificationCenter.current().deliveredNotifications()
+    merge(delivered.compactMap { NoticeEntry($0) })
+  }
+
+  func merge(_ incoming: [NoticeEntry]) {
+    let next = Self.recent(incoming + entries, now: Date(), cleared: cleared)
+    guard next != entries else { return }
+    entries = next
+    if !DebugLaunch.isIsolated { LocalStore.encode(next, for: Self.key) }
+  }
+
+  func clear() {
+    cleared = Date()
+    entries = []
+    if !DebugLaunch.isIsolated {
+      // Prevent already delivered items from reappearing when the app next becomes active.
+      LocalStore.encode(cleared, for: Self.cutoffKey)
+      LocalStore.remove(Self.key)
     }
   }
 }

@@ -80,6 +80,8 @@ struct LearnEntryView: View {
 }
 
 private struct LearnChoiceView: View {
+  @State private var showGuide = false
+  @State private var showLibrary = false
   @Environment(\.tokens) private var tokens
   let key: String
   @State private var focus: String?
@@ -139,6 +141,10 @@ private struct LearnChoiceView: View {
                 heading("Namaz kılmayı öğren")
                 preferences
                 Text("Tek başına namaz · Hoca kontrolü bekleyen önizleme").foregroundStyle(tokens.textSecondary)
+                card("Namaz rehberi", "Hazırlık, dualar, cemaat ve diğer namazlar") { showGuide = true }
+                  .sheet(isPresented: $showGuide) { ResourceShelf(guide: true) }
+                card("Kütüphane", "Hadisler, siyer, günlük sünnetler ve sözlük") { showLibrary = true }
+                  .sheet(isPresented: $showLibrary) { ResourceShelf() }
                 ForEach(PrayerGuide.guides.filter { $0.school == school }) { guide in
                   let index = guide.savedIndex(key)
                   card(guide.title + guide.lengthLabel, index >= guide.steps.count ? "Tamamlandı · Tekrar et" : "Adım \(index + 1) / \(guide.steps.count) · \(guide.steps[index].title)") {
@@ -302,6 +308,7 @@ private struct PrayerPreferences: View {
 }
 
 private struct PrayerPractice: View {
+  @State private var compare = false
   @Environment(\.tokens) private var tokens
   let guide: PrayerGuide
   let key: String
@@ -324,6 +331,18 @@ private struct PrayerPractice: View {
   var body: some View {
     let count = guide.steps.count
     Text("\(guide.schoolName) anlatımı · Önizleme").font(.subheadline).foregroundStyle(tokens.textSecondary)
+    if guide.rakats != nil {
+      Text("Hareketler").font(.headline).foregroundStyle(tokens.textPrimary)
+      ScrollView(.horizontal, showsIndicators: false) {
+        HStack {
+          ForEach(guide.steps.indices, id: \.self) { n in
+            Button("\(n + 1) · " + guide.steps[n].title) { move(n) }
+              .padding(14).foregroundStyle(index == n ? tokens.accent : tokens.textPrimary)
+              .background(index == n ? tokens.accent.opacity(0.12) : tokens.surface, in: Capsule())
+          }
+        }
+      }
+    }
     ProgressView(value: Double(min(index + 1, count)), total: Double(count)).tint(tokens.learn.accent)
     VStack(alignment: .leading, spacing: 16) {
       if index < count {
@@ -335,12 +354,26 @@ private struct PrayerPractice: View {
         Text(step.title).font(.title2.bold())
         PrayerMedia(step: step).id("\(index)-\(woman)")
         Text(step.body).font(.title3).lineSpacing(5)
+        if guide.rakats != nil {
+          Button(compare ? "Karşılaştırmayı kapat" : "Dört mezhebi karşılaştır") { compare.toggle() }
+            .foregroundStyle(tokens.accent).frame(minHeight: 46)
+          if compare {
+            ForEach(PrayerGuide.guides.filter { $0.id == guide.id }, id: \.school) { variant in
+              Text(variant.schoolName).font(.headline).foregroundStyle(tokens.accent)
+              if let other = variant.steps.first(where: { $0.title == step.title && $0.rakat == step.rakat })?.presented(woman: woman) {
+                LearnLottie(name: other.diagram).frame(width: 124, height: 124).id(other.diagram).frame(maxWidth: .infinity)
+                Text(other.body).lineSpacing(4)
+              } else { Text("Bu anlatımda aynı adım yok.") }
+            }
+          }
+        }
         if let ids = step.study {
           RelatedMemory(ids: ids, open: openLesson)
         }
         LearnButton(title: index + 1 == count ? "Dersi tamamla" : "Sonraki adım") { move(index + 1) }
       } else {
         Text("Dersi tamamladın.").font(.title2.bold())
+        if guide.rakats != nil { AfterPrayer() }
         LearnButton(title: "Derslere dön", action: close)
         Button("Tekrar çalış") { move(0) }
       }
@@ -363,14 +396,38 @@ private struct PrayerMedia: View {
   @Environment(\.accessibilityReduceMotion) private var reduce
   @State private var voice = PrayerVoice()
   @State private var replay = 0
+  @State private var repeatLeft = 0
+  private func stopRepeating() {
+    repeatLeft = 0
+    voice.onEnd = nil
+    voice.stop()
+  }
 
   var body: some View {
     VStack(spacing: 6) {
+      if DiyanetPackStore.shared.isReady(.prayer) {
+        Button(repeatLeft == 0 ? "Dinle ve tekrarla · 3 kez" : "Durdur · \(repeatLeft)") {
+          if repeatLeft > 0 { stopRepeating() }
+          else {
+            voice.stop()
+            repeatLeft = 3
+            voice.onEnd = { repeatLeft = max(0, repeatLeft - 1) }
+            voice.toggle(step.audio)
+          }
+        }.frame(minHeight: 44).foregroundStyle(tokens.accent)
+          .task(id: repeatLeft) {
+            guard (1...2).contains(repeatLeft) else { return }
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled && phase == .active { voice.toggle(step.audio) }
+          }
+      }
       LearnLottie(name: step.diagram).frame(width: 160, height: 160).id(replay)
       HStack(spacing: 20) {
         if DiyanetPackStore.shared.isReady(.prayer) {
           if voice.available {
             Button(voice.playing ? "Durdur" : "Dinle", systemImage: voice.playing ? "stop.fill" : "speaker.wave.2.fill") {
+              repeatLeft = 0
+              voice.onEnd = nil
               voice.toggle(step.audio)
             }.frame(minHeight: 44)
           } else {
@@ -382,8 +439,8 @@ private struct PrayerMedia: View {
         }
       }.font(.subheadline.bold()).foregroundStyle(tokens.learn.accent)
     }.frame(maxWidth: .infinity)
-      .onDisappear { voice.stop() }
-      .onChange(of: phase) { _, value in if value != .active { voice.stop() } }
+      .onDisappear { stopRepeating() }
+      .onChange(of: phase) { _, value in if value != .active { stopRepeating() } }
   }
 }
 
@@ -552,6 +609,7 @@ struct PrayerFilm: View {
       }.foregroundStyle(tokens.learn.accent)
       if !voice.available { Text("Ses kaydı açılamadı.") }
       Text(step.body).font(.body).lineSpacing(4)
+      if finished { AfterPrayer() }
       Button("Adım adım çalış", action: close).foregroundStyle(tokens.learn.accent).frame(minHeight: 44)
       Text("Hoca kontrolü bekleyen önizleme").font(.footnote).foregroundStyle(tokens.textSecondary)
     }.foregroundStyle(tokens.textPrimary)
@@ -607,6 +665,17 @@ private struct PurityStudy: View {
     LearnButton(title: "Dersi tamamla") {
       LocalStore.set("1", for: storage + ".purity." + school + "." + kind)
       close()
+    }
+  }
+}
+
+private struct AfterPrayer: View {
+  var body: some View {
+    if AppControlStore.shared.isOn("dhikr") {
+      LearnButton(title: "Tesbihata geç") {
+        NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: RootView.Tab.home)
+        HomeNavigation.shared.path.append(.dhikr)
+      }
     }
   }
 }

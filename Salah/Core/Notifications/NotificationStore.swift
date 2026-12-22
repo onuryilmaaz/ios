@@ -271,6 +271,16 @@ final class NotificationStore {
 
   #if DEBUG
   func preview(_ section: String) {
+    if section == "history" && DebugLaunch.isIsolated {
+      let prayer = prayerLabel("ogle")
+      NoticeHistory.shared.merge([
+        NoticeEntry(id: "sample.1", type: "spiritual_reminder", title: t("notif.testTitle"), subtitle: t("notif.testSubtitle"),
+                    body: t("notif.testBody"), date: Date().addingTimeInterval(-60)),
+        NoticeEntry(id: "sample.2", type: "prayer_time", title: t("notif.prayerTitle", ["prayer": prayer]), subtitle: t("notif.prayerSubtitle"),
+                    body: t("notif.prayerBody", ["prayer": prayer]), date: Date().addingTimeInterval(-86400))
+      ])
+      return
+    }
     preferences.enabled = true
     if section == "mute" { preferences.muteUntil = Date().addingTimeInterval(3600) }
   }

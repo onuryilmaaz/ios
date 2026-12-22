@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Cerca in Salah",
+    "recent": "Recenti",
+    "travel": "Modalità viaggio",
+    "choose": "Scegli luogo temporaneo",
+    "restore": "Ripristina luogo precedente",
+    "suggestion": "Ultima sveglia",
+    "report": "Segnala un problema",
+    "what": "Cosa è successo?",
+    "diary": "Diario",
+    "compare": "Confronto mensile",
+    "lock": "Blocco biometrico",
+    "unlock": "Sblocca",
+    "library": "Biblioteca",
+    "guide": "Guida alla preghiera",
+    "repeat": "Ascolta e ripeti",
+    "poses": "Movimenti",
+    "follow": "Segui le parole"
+  },
+  "noticeLog": {
+    "title": "Cronologia notifiche",
+    "hint": "Ultimi 7 giorni · Su questo dispositivo",
+    "empty": "Nessuna notifica salvata",
+    "clear": "Cancella cronologia",
+    "confirm": "Cancellare la cronologia da questo dispositivo? I promemoria non cambieranno.",
+    "search": "Cerca notifiche",
+    "all": "Tutte"
+  },
+  "downloadsHub": {
+    "offline": "Uso offline",
+    "stored": "Contenuti sul dispositivo",
+    "prayer": "Audio preghiera · Turco",
+    "ready": "Pronto",
+    "missing": "Non scaricato",
+    "remove": "Eliminare il pacchetto dal dispositivo? Potrai scaricarlo di nuovo.",
+    "add": "Aggiungi audio sura",
+    "preparing": "Preparazione"
+  },
+  "quranLibrary": {
+    "playlists": "Playlist",
+    "collections": "Raccolte",
+    "search": "Cerca nella traduzione",
+    "compare": "Confronta traduzioni",
+    "name": "Nome elenco",
+    "add": "Aggiungi sura",
+    "all": "Tutte le sure",
+    "ready": "Sure scaricate",
+    "empty": "Nessun risultato",
+    "hint": "Aggiungi versetti dai dettagli.",
+    "up": "Sposta su"
+  },
+  "listeningOptions": {
+    "focus": "Modalità concentrazione",
+    "title": "Opzioni audio",
+    "timer": "Timer di spegnimento",
+    "off": "No",
+    "minutes": "{{n}} min",
+    "end": "Fine della sura",
+    "range": "Ripeti versetti",
+    "first": "Primo versetto",
+    "last": "Ultimo versetto"
+  },
   "personalGoal": {
     "title": "Imposta un obiettivo",
     "period": "Ultimi {{days}} giorni",

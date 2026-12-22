@@ -8,6 +8,7 @@ enum QuranRoute: Hashable {
   case browse(QuranBrowseTab)
   case settings
   case notes
+  case library(LibraryKind)
   case bookmarks
   case hatim
 }
@@ -64,6 +65,7 @@ struct SurahBrowserView: View {
         case .browse(let tab): QuranBrowseView(initialTab: tab)
         case .settings: QuranSettingsView()
         case .notes: QuranNotesView()
+        case .library(let kind): QuranLibraryView(kind: kind)
         case .bookmarks: QuranBookmarksView()
         case .hatim: HatimPlanView()
         }
@@ -87,9 +89,6 @@ struct SurahBrowserView: View {
     .fullScreenCover(item: $nav.mushaf) { page in
       MushafReaderView(initialPage: page.id).environment(\.tokens, tokens)
     }
-    .onChange(of: nav.path) {
-      if nav.path.isEmpty { QuranAudioPlayer.shared.stop() }
-    }
   }
 
   private func roundButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
@@ -105,6 +104,7 @@ struct SurahBrowserView: View {
   private var content: some View {
     continueCards
     boxes
+    LibraryShortcuts()
     if AppControlStore.shared.isOn("hifz") {
       HifzEntryCard(onOpen: { nav.path.append(.hifz) }, learn: true).tourAnchor("quran.hifz")
     }

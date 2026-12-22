@@ -619,3 +619,25 @@ struct NotificationNavigationTests {
     #expect(!written && nav.inspiration == nil)
   }
 }
+
+@MainActor
+struct NoticeHistoryTests {
+  let now = Date(timeIntervalSince1970: 2_000_000_000)
+  func entry(_ id: String, _ age: Int) -> NoticeEntry {
+    NoticeEntry(id: id, type: "prayer_time", title: "test", subtitle: "", body: "", date: now.addingTimeInterval(-Double(age)))
+  }
+
+  @Test func newestUniqueOnly() {
+    let input = [entry("a", 30), entry("a", 10), entry("b", 15), entry("old", 7 * 86400), entry("future", -1)]
+    #expect(NoticeHistory.recent(input, now: now, cleared: .distantPast) == [entry("a", 10), entry("b", 15)])
+    #expect(NoticeHistory.recent(input, now: now, cleared: now.addingTimeInterval(-15)) == [entry("a", 10)])
+    #expect(NoticeHistory.recent(input, now: now, cleared: now).isEmpty)
+  }
+
+  @Test func boundedAndGrouped() {
+    let input = (1...120).map { entry(String($0), $0) }
+    let result = NoticeHistory.recent(Array(input.reversed()), now: now, cleared: .distantPast)
+    #expect(result == Array(input.prefix(100)))
+    #expect(result.first?.group == 1)
+  }
+}

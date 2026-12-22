@@ -3,6 +3,7 @@ import SwiftUI
 /// Ana sayfanın üst alanı: o anki/sıradaki vakte geri sayım ve günün vakitleri.
 /// RN: components/home/PrayerTimesCard.tsx
 struct PrayerHeroCard: View {
+  @State private var selectedTime: String?
   let today: PrayerDay?
   let isLoading: Bool
   let locationName: String
@@ -18,6 +19,14 @@ struct PrayerHeroCard: View {
     TimelineView(.periodic(from: .now, by: 1)) { context in
       let window = today.map { PrayerWindow.compute($0.times, completed: completed, now: context.date, tomorrow: PrayerTimesService.tomorrowTimes(now: context.date)) }
       content(window: window, now: context.date)
+    }
+    .sheet(isPresented: Binding(get: { selectedTime != nil }, set: { if !$0 { selectedTime = nil } })) {
+      if let key = selectedTime {
+        TimeDetail(key: key, today: today) {
+          selectedTime = nil
+          AlarmQuickMenu.open(key, openAlarms: onAlarms)
+        }.presentationDragIndicator(.visible)
+      }
     }
   }
 
@@ -137,7 +146,7 @@ struct PrayerHeroCard: View {
           let alarms = AlarmStore.shared
           let alarmOn = alarms.supported && alarms.authorized && alarms.settings.prayers[item.key]?.enabled == true
           Button {
-            AlarmQuickMenu.open(item.key, openAlarms: onAlarms)
+            selectedTime = item.key
           } label: {
           VStack(spacing: 0) {
             Ionicon(prayerIcon(item.label), size: 20, color: active ? goldOnDark : .white.opacity(0.78))
@@ -161,7 +170,6 @@ struct PrayerHeroCard: View {
           .contentShape(.rect)
           }
           .buttonStyle(PressableStyle())
-          .disabled(!alarms.supported)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel("\(prayerLabel(item.label)) \(time)\(active ? ", \(t("home.hero.now"))" : "")\(alarmOn ? ", \(t("alarm.quick.pill"))" : "")")
         }
@@ -230,5 +238,60 @@ private struct WindowProgress: View {
         }
       }
       .clipShape(.capsule)
+  }
+}
+
+private struct TimeDetail: View {
+  let key: String
+  let today: PrayerDay?
+  let quick: () -> Void
+  @Environment(\.tokens) private var colors
+  @Environment(\.dismiss) private var dismiss
+  @State private var days: [PrayerDay] = []
+  var body: some View {
+    let district = Locations.selectedDistrictId
+    let alarms = AlarmStore.shared
+    let current = alarms.settings.prayers[key]
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        HStack {
+          Text(Locations.selectedDisplayName).foregroundStyle(colors.textSecondary)
+          Spacer()
+          CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
+        }
+        Text(prayerLabel(key) + "   " + (today?.times[key] ?? "--:--")).font(.largeTitle.bold()).foregroundStyle(colors.accent)
+        ForEach(Array(days.dropFirst().prefix(3).indices), id: \.self) { i in
+          if let date = days[i].localDay {
+            HStack {
+              Text(date, format: .dateTime.weekday().day().month()).environment(\.timeZone, PrayerZone.calendar.timeZone)
+              Spacer()
+              Text(days[i].times[key] ?? "--:--").monospacedDigit().bold()
+            }
+          }
+        }
+        if alarms.supported {
+          LibraryAction(icon: "alarm-outline", label: t("alarm.quick.title", ["prayer": prayerLabel(key)]), action: quick)
+          if let before = LocalStore.decode([Int].self, "alarm.previous." + key), !before.isEmpty,
+             current?.enabled != true || current?.offsets != before {
+            LibraryAction(icon: "time-outline", label: t("toolsHub.suggestion") + " · " + before.map { AlarmText.offset($0) }.joined(separator: ", ")) {
+              Task { if await alarms.setPrayer(key, enabled: true, offsets: before) { dismiss() } }
+            }
+          }
+        }
+        Text(t("toolsHub.travel")).font(.headline).foregroundStyle(colors.textSecondary)
+        if let origin = LocalStore.string("trip.origin")?.components(separatedBy: "|"), origin.count == 3 {
+          LibraryAction(icon: "location-outline", label: t("toolsHub.restore") + " · " + (Locations.district(origin[1])?.name ?? "")) {
+            Locations.select(stateId: origin[0], districtId: origin[1], source: origin[2])
+            LocalStore.remove("trip.origin")
+            dismiss()
+          }
+        } else {
+          LibraryAction(icon: "location-outline", label: t("toolsHub.choose")) {
+            dismiss()
+            HomeNavigation.shared.path.append(.travel)
+          }
+        }
+      }.foregroundStyle(colors.textPrimary).padding(20)
+    }.learnBackground().task { days = await PrayerTimesService.upcomingDays(districtId: district) }
   }
 }

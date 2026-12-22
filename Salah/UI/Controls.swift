@@ -322,3 +322,22 @@ struct AppSearchField: View {
     .contentShape(.capsule).onTapGesture { focused = true }
   }
 }
+
+
+private struct ConfirmationPulse: ViewModifier {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  let confirmed: Bool
+  func body(content: Content) -> some View {
+    content.phaseAnimator([1.0, 1.11, 1.0], trigger: confirmed) { view, scale in
+      view.scaleEffect(confirmed && !reduceMotion ? scale : 1)
+    } animation: { scale in
+      .easeOut(duration: scale > 1 ? 0.11 : 0.17)
+    }
+  }
+}
+
+extension View {
+  func confirmationPulse(_ confirmed: Bool) -> some View {
+    modifier(ConfirmationPulse(confirmed: confirmed))
+  }
+}

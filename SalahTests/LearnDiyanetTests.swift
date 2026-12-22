@@ -215,6 +215,7 @@ struct DiyanetPackStoreTests {
     // Yeni açılışta durum işaretten okunur.
     let again = DiyanetPackStore(root: root, packs: store.packs, fetcher: PackFetcher(mode: .fail), debugDir: nil)
     #expect(again.state(.okuma) == .ready)
+    #expect(await again.installedBytes(.okuma) == 4)
     store.deleteAll()
     #expect(store.state(.okuma) == .missing && DiyanetSound.url("diyanet/elifba/a.m4a", root: root, debugDir: nil) == nil)
     #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("diyanet/elifba").path))

@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Search Salah",
+    "recent": "Recently used",
+    "travel": "Travel mode",
+    "choose": "Choose temporary location",
+    "restore": "Restore previous location",
+    "suggestion": "Previous alarm preference",
+    "report": "Report a problem",
+    "what": "What happened?",
+    "diary": "Journal",
+    "compare": "Monthly comparison",
+    "lock": "Biometric lock",
+    "unlock": "Unlock",
+    "library": "Library",
+    "guide": "Prayer guide",
+    "repeat": "Listen and repeat",
+    "poses": "Movements",
+    "follow": "Word tracking"
+  },
+  "noticeLog": {
+    "title": "Notification history",
+    "hint": "Last 7 days · Saved on this device",
+    "empty": "No saved notifications",
+    "clear": "Clear history",
+    "confirm": "Clear notification history on this device? Reminder settings will stay the same.",
+    "search": "Search notifications",
+    "all": "All"
+  },
+  "downloadsHub": {
+    "offline": "Offline use",
+    "stored": "Content on this device",
+    "prayer": "Prayer audio · Turkish",
+    "ready": "Ready",
+    "missing": "Not downloaded",
+    "remove": "Remove this package from this device? You can download it again later.",
+    "add": "Add surah audio",
+    "preparing": "Preparing"
+  },
+  "quranLibrary": {
+    "playlists": "Playlists",
+    "collections": "Collections",
+    "search": "Search translation",
+    "compare": "Compare translations",
+    "name": "List name",
+    "add": "Add surah",
+    "all": "All surahs",
+    "ready": "Downloaded surahs",
+    "empty": "No results",
+    "hint": "Add verses from verse details.",
+    "up": "Move up"
+  },
+  "listeningOptions": {
+    "focus": "Focus mode",
+    "title": "Listening options",
+    "timer": "Sleep timer",
+    "off": "Off",
+    "minutes": "{{n}} min",
+    "end": "End of surah",
+    "range": "Repeat a verse range",
+    "first": "First verse",
+    "last": "Last verse"
+  },
   "personalGoal": {
     "title": "Set a personal goal",
     "period": "Last {{days}} days",

@@ -55,6 +55,10 @@ enum QuranService {
     .th: "Society of Institutes and Universities",
   ]
 
+  static func surahsCached() -> [Surah] {
+    memoSurahs ?? LocalStore.decode([Surah].self, surahsCacheKey) ?? []
+  }
+
   static func surahs() async -> [Surah] {
     #if DEBUG
     if DebugLaunch.quran != nil { return QuranPreview.surahs }

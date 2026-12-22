@@ -110,6 +110,57 @@ struct QuranReadingTests {
 
 @MainActor
 struct QuranSearchAndAudioTests {
+  @Test func timedWordsRespectBoundariesAndMissingData() {
+    let parts = [[0, 1, 600, 970], [1, 2, 980, 1560]]
+    #expect(ChapterTiming.word(parts, 2, 600) == 0)
+    #expect(ChapterTiming.word(parts, 2, 970) == nil)
+    #expect(ChapterTiming.word(parts, 2, 980) == 1)
+    #expect(ChapterTiming.word(parts, 3, 980) == nil)
+    #expect(ChapterTiming.word([[0]], 1, 600) == nil)
+    #expect(ChapterTiming.word([[1, 2, 980, 1560]], 2, 980) == nil)
+  }
+
+  @Test func offlinePackageScope() {
+    let keys = OfflineSize.keys("tr", "diyanet")
+    #expect(Set(keys).count == 114)
+    #expect(Set(keys).isDisjoint(with: OfflineSize.keys("tr", "esed")))
+    #expect(Set(keys).isDisjoint(with: OfflineSize.keys("en", "en")))
+    var usage = OfflineSize()
+    usage.include(nil)
+    usage.include("[]")
+    usage.include("ş")
+    #expect(usage.count == 1 && usage.bytes == 2)
+  }
+
+  @Test func editionValidation() {
+    let rows = (1...7).map { n in
+      Verse(id: n, surah_id: 1, verse_number: n, verse_simplified: "", page_number: nil, juz_number: nil, transcription: nil,
+            translation: .init(text: "test", author: .init(id: "diyanet", name: "Diyanet")))
+    }
+    #expect(QuranService.validEdition(1, "diyanet", rows))
+    #expect(!QuranService.validEdition(1, "esed", rows))
+    #expect(!QuranService.validEdition(1, "diyanet", Array(rows.dropLast())))
+    #expect(!QuranService.validEdition(1, "diyanet", Array(rows.reversed())))
+  }
+
+  @Test func libraryQueueAndMembership() {
+    var item = LibraryList(name: "A", refs: [.init(surah: 114), .init(surah: 1)])
+    let queue = item.queue()
+    #expect(queue.map { $0.id } == Array(6231...6236) + Array(1...7))
+    #expect(queue[6].verse_number == 1)
+    item.toggle(.init(surah: 1))
+    #expect(item.refs == [.init(surah: 114)])
+    item.toggle(.init(surah: 1, verse: 7))
+    #expect(item.refs.last?.verse == 7)
+  }
+
+  @Test func rangeOrder() {
+    #expect(QuranAudioPlayer.rangeQueue(first: 2, last: 3, times: 3, count: 3) == [1,2,1,2,1,2])
+    #expect(QuranAudioPlayer.rangeQueue(first: 1, last: 1, times: 5, count: 1).count == 5)
+    #expect(QuranAudioPlayer.rangeQueue(first: 3, last: 2, times: 3, count: 3).isEmpty)
+    #expect(QuranAudioPlayer.rangeQueue(first: 1, last: 4, times: 3, count: 3).isEmpty)
+  }
+
   @Test func normalizesTurkishAndArabicDigits() {
     #expect(QuranSearch.normalize(" ŞÜKÜR ÂLİM ı ") == "sukur alim i")
     #expect(QuranSearch.normalize("١٢") == "12")

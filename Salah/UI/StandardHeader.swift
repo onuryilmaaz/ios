@@ -13,6 +13,7 @@ struct StandardHeader<Right: View>: View {
   var onBack: (() -> Void)? = nil
   @ViewBuilder var right: Right
 
+  @State private var report = false
   var body: some View {
     let look = tokens.learn
     Group {
@@ -34,11 +35,13 @@ struct StandardHeader<Right: View>: View {
           .frame(width: side, alignment: .leading)
 
           Text(title)
-            .font(.system(size: 17, weight: .semibold))
+            .font(.headline)
             .foregroundStyle(learn ? look.ink : tokens.textPrimary)
             .lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.85)
             .frame(maxWidth: .infinity)
             .accessibilityAddTraits(.isHeader)
+            .onLongPressGesture { report = true }
+            .accessibilityAction(named: Text(t("toolsHub.report"))) { report = true }
 
           // EmptyView, frame verilse de HStack'ten çıkar. Açık bir yer tutucu
           // iki yanda eşit alan bırakır; başlık düğme yokken de merkezde kalır.
@@ -48,18 +51,21 @@ struct StandardHeader<Right: View>: View {
       } else {
         HStack {
           Text(title)
-            .font(.system(size: 28, weight: .bold))
+            .font(.title.bold())
             .tracking(-0.5)
             .foregroundStyle(learn ? look.ink : tokens.textPrimary)
-            .lineLimit(1).minimumScaleFactor(0.8)
+            .lineLimit(2).minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
+            .onLongPressGesture { report = true }
+            .accessibilityAction(named: Text(t("toolsHub.report"))) { report = true }
           right
         }
       }
     }
     .padding(.horizontal, 16)
     .frame(minHeight: 56)
+    .sheet(isPresented: $report) { ProblemReport(screen: title) }
     .background { if !learn && tokens.style == nil { tokens.canvas } }
     .overlay(alignment: .bottom) {
       if showBackButton && !learn && tokens.style != nil {
@@ -99,5 +105,32 @@ struct CircleIconButton: View {
     }
     .buttonStyle(PressableStyle())
     .accessibilityLabel(accessibilityLabel)
+  }
+}
+
+struct ProblemReport: View {
+  let screen: String
+  @Environment(\.tokens) private var tokens
+  @Environment(\.dismiss) private var dismiss
+  @State private var message = ""
+  var body: some View {
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+    let info = "Salah \(version) · iOS \(UIDevice.current.systemVersion) · \(screen)"
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        HStack {
+          Text(t("toolsHub.report")).font(.title2.bold())
+          Spacer()
+          CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
+        }
+        Text(info).foregroundStyle(tokens.textSecondary)
+        TextField(t("toolsHub.what"), text: $message, axis: .vertical)
+          .lineLimit(4...12).padding().background(tokens.surface, in: RoundedRectangle(cornerRadius: 16))
+        ShareLink(item: info + "\n" + message) {
+          Text(t("common.share")).font(.headline).frame(maxWidth: .infinity, minHeight: 50)
+            .foregroundStyle(tokens.accent).background(tokens.accent.opacity(0.12), in: Capsule())
+        }.disabled(message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+      }.foregroundStyle(tokens.textPrimary).padding()
+    }.learnBackground()
   }
 }

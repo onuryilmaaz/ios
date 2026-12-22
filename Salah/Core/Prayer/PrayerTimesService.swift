@@ -37,9 +37,16 @@ enum PrayerTimesService {
 
   /// Bugün ve sonraki günler. Elde bugünün Diyanet verisi yoksa (uzun çevrimdışı, sunucuda yeni yıl yok) ilçenin
   /// koordinatıyla cihazda hesaplanan 30 gün döner (`PrayerCalc`).
+  private static var loading: [String: Task<[PrayerDay], Never>] = [:]
   static func upcomingDays(districtId: String) async -> [PrayerDay] {
     let sourceId = Locations.prayerDistrictId(districtId)
-    return withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
+    if let pending = loading[sourceId] { return await pending.value }
+    let task = Task { @MainActor in
+      withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
+    }
+    loading[sourceId] = task
+    defer { loading[sourceId] = nil }
+    return await task.value
   }
 
   private static let coordsPrefix = "@salah_district_coords_v1_"

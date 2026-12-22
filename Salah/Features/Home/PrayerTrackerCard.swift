@@ -142,6 +142,7 @@ struct PrayerTrackerCard: View {
           }
         }
         .frame(width: 52, height: 52)
+        .confirmationPulse(isTracked)
         .padding(.bottom, 7)
 
         Text(prayerLabel(prayer.name))

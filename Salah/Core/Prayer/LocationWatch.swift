@@ -65,6 +65,7 @@ enum LocationWatch {
   private static var running = false
 
   static func check() async {
+    guard LocalStore.string("trip.origin") == nil else { return }
     guard !DebugLaunch.isIsolated, !running else { return }
     running = true
     defer { running = false }
@@ -86,6 +87,7 @@ enum LocationWatch {
     else { return }
     LocalStore.encode(Resolved(lat: lat, lon: lon, districtId: district._id), for: lastResolvedKey)
 
+    guard LocalStore.string("trip.origin") == nil else { return }
     switch decide(
       currentDistrictId: currentId, resolvedDistrictId: district._id,
       source: LocalStore.string(Locations.sourceKey), declinedDistrictId: LocalStore.string(declinedDistrictKey)

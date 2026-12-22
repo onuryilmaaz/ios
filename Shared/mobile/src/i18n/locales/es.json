@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Buscar en Salah",
+    "recent": "Recientes",
+    "travel": "Modo viaje",
+    "choose": "Elegir ubicación temporal",
+    "restore": "Restaurar ubicación anterior",
+    "suggestion": "Alarma anterior",
+    "report": "Informar de un problema",
+    "what": "¿Qué pasó?",
+    "diary": "Diario",
+    "compare": "Comparación mensual",
+    "lock": "Bloqueo biométrico",
+    "unlock": "Desbloquear",
+    "library": "Biblioteca",
+    "guide": "Guía de oración",
+    "repeat": "Escuchar y repetir",
+    "poses": "Movimientos",
+    "follow": "Seguimiento de palabras"
+  },
+  "noticeLog": {
+    "title": "Historial de notificaciones",
+    "hint": "Últimos 7 días · En este dispositivo",
+    "empty": "No hay notificaciones guardadas",
+    "clear": "Borrar historial",
+    "confirm": "¿Borrar el historial de este dispositivo? Los recordatorios no cambiarán.",
+    "search": "Buscar notificaciones",
+    "all": "Todas"
+  },
+  "downloadsHub": {
+    "offline": "Uso sin conexión",
+    "stored": "Contenido del dispositivo",
+    "prayer": "Audio de oración · Turco",
+    "ready": "Listo",
+    "missing": "Sin descargar",
+    "remove": "¿Eliminar este paquete del dispositivo? Puedes descargarlo de nuevo más tarde.",
+    "add": "Añadir audio de sura",
+    "preparing": "Preparando"
+  },
+  "quranLibrary": {
+    "playlists": "Listas",
+    "collections": "Colecciones",
+    "search": "Buscar en traducción",
+    "compare": "Comparar traducciones",
+    "name": "Nombre de lista",
+    "add": "Añadir sura",
+    "all": "Todas las suras",
+    "ready": "Suras descargadas",
+    "empty": "Sin resultados",
+    "hint": "Añade aleyas desde los detalles.",
+    "up": "Subir"
+  },
+  "listeningOptions": {
+    "focus": "Modo de concentración",
+    "title": "Opciones de audio",
+    "timer": "Temporizador",
+    "off": "No",
+    "minutes": "{{n}} min",
+    "end": "Fin de la sura",
+    "range": "Repetir aleyas",
+    "first": "Primera aleya",
+    "last": "Última aleya"
+  },
   "personalGoal": {
     "title": "Fijar una meta personal",
     "period": "Últimos {{days}} días",

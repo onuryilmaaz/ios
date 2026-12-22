@@ -54,7 +54,11 @@ final class AlarmStore {
   }
 
   func update(_ change: (inout AlarmSettings) -> Void) async {
+    let former = settings.prayers
     change(&settings)
+    for (key, old) in former where old.enabled && settings.prayers[key] != old {
+      LocalStore.encode(old.offsets, for: "alarm.previous." + key)
+    }
     LocalStore.encode(settings, for: Self.settingsKey)
     await sync(force: true)
   }

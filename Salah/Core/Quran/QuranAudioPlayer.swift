@@ -13,6 +13,53 @@ final class QuranAudioPlayer {
   private(set) var reciter = QuranReadingStore.shared.reciter
   private(set) var verses: [Verse] = []
   var repeatMode = QuranRepeatMode.off
+  private(set) var title = ""
+  private(set) var segment: [Int] = []
+  private(set) var cursor = 0
+  private(set) var sleepMinutes = 0
+  @ObservationIgnored private var sleepTask: Task<Void, Never>?
+
+  func setSleep(_ minutes: Int) {
+    sleepTask?.cancel()
+    sleepMinutes = minutes
+    if minutes == -1 {
+      repeatMode = .off
+      segment = []
+    }
+    guard minutes > 0 else { return }
+    sleepTask = Task { @MainActor [weak self] in
+      do { try await Task.sleep(for: .seconds(minutes * 60)) } catch { return }
+      self?.stop()
+    }
+  }
+
+  func playRange(first: Int, last: Int, times: Int) {
+    let queue = Self.rangeQueue(first: first, last: last, times: times, count: verses.count)
+    guard let start = queue.first else { return }
+    if sleepMinutes == -1 { setSleep(0) }
+    repeatMode = .off
+    segment = queue
+    cursor = 0
+    startItem(index: start)
+  }
+
+  static func rangeQueue(first: Int, last: Int, times: Int, count: Int) -> [Int] {
+    guard first >= 1, first <= last, last <= count, [3, 5, 10].contains(times) else { return [] }
+    return (0..<times).flatMap { _ in (first - 1)..<last }
+  }
+
+  func step(_ delta: Int) {
+    if segment.isEmpty { play(index: activeIndex + delta); return }
+    guard segment.indices.contains(cursor + delta) else { return }
+    cursor += delta
+    startItem(index: segment[cursor])
+  }
+
+  func advanceRepeat() {
+    if sleepMinutes == -1 { setSleep(0) }
+    if !segment.isEmpty { segment = []; return }
+    repeatMode = repeatMode.nextMode
+  }
   /// Dizi kendiliğinden bitince (durdurulunca değil) çağrılır; mushaf sonraki sayfaya geçer.
   @ObservationIgnored var onFinish: (() -> Void)?
   @ObservationIgnored private var player: AVPlayer?
@@ -21,7 +68,11 @@ final class QuranAudioPlayer {
   @ObservationIgnored private var timeObserver: Any?
   @ObservationIgnored private var generation = 0
 
-  func configure(_ verses: [Verse]) {
+  var playlistID: String?
+
+  func configure(_ verses: [Verse], title: String = "") {
+    playlistID = nil
+    self.title = title
     if self.verses.map(\.id) != verses.map(\.id) { stop(); repeatMode = .off }
     self.verses = verses
     onFinish = nil
@@ -47,10 +98,15 @@ final class QuranAudioPlayer {
     }
   }
   func play(index: Int) {
+    segment = []
+    startItem(index: index)
+  }
+
+  private func startItem(index: Int) {
     guard verses.indices.contains(index), let remote = QuranAudioSequence.url(surah: verses[index].surah_id, verse: verses[index].verse_number, globalVerseID: verses[index].id, reciter: reciter) else { stop(); return }
     // İndirilmişse çevrimdışı çalar.
     let url = QuranDownloads.localFile(surah: verses[index].surah_id, globalVerseID: verses[index].id, reciter: reciter) ?? remote
-    stop()
+    releaseItem()
     guard !DebugLaunch.isIsolated else { return }
     // Ezan ve Kur'an aynı ses oturumunda üst üste çalmasın.
     AdhanPlayer.shared.stop()
@@ -90,6 +146,10 @@ final class QuranAudioPlayer {
     endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
       Task { @MainActor in
         guard let self, self.generation == version else { return }
+        if !self.segment.isEmpty {
+          if self.cursor + 1 < self.segment.count { self.step(1) } else { self.stop() }
+          return
+        }
         if let next = QuranAudioSequence.next(index: self.activeIndex, count: self.verses.count, repeatMode: self.repeatMode) { self.play(index: next) }
         else {
           self.stop()
@@ -104,6 +164,14 @@ final class QuranAudioPlayer {
     player?.seek(to: CMTime(seconds: position, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
   }
   func stop() {
+    playlistID = nil
+    setSleep(0)
+    segment = []
+    cursor = 0
+    releaseItem()
+  }
+
+  private func releaseItem() {
     generation += 1
     player?.pause()
     if let timeObserver { player?.removeTimeObserver(timeObserver) }

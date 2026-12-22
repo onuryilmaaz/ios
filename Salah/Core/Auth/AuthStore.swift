@@ -117,6 +117,7 @@ final class AuthStore {
   }
 
   private func signOutLocally() {
+    NoticeHistory.shared.clear()
     user = nil
     OfflineQueue.shared.clear()
     GamificationStore.shared.reset()

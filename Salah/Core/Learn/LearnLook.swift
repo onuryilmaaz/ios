@@ -22,7 +22,7 @@ struct LearnLook {
     self.isDark = isDark
   }
 
-  var canvas: Color { isDark ? Forest.s950 : Color(hex: 0xf7f3e8) }
+  var canvas: Color { isDark ? Forest.nightCanvas : Color(hex: 0xf7f3e8) }
   var pattern: Color { isDark ? Gold.s300 : Gold.s500 }
   var patternOpacity: Double { isDark ? 0.07 : 0.09 }
   var ink: Color { isDark ? Forest.s50 : Forest.s900 }
@@ -35,7 +35,7 @@ struct LearnLook {
   var goldLight: Color { Gold.s300 }
   var done: Color { isDark ? Accent.s500 : Accent.s600 }
   var doneInk: Color { Gold.s50 }
-  var current: Color { isDark ? Forest.s900 : Gold.s50 }
+  var current: Color { isDark ? Forest.nightCard : Gold.s50 }
   var lock: Color { isDark ? Forest.s800 : Color(hex: 0xe4ddcd) }
   var lockInk: Color { isDark ? Forest.s600 : Color(hex: 0xa39a88) }
   var pathRest: Color { gold.opacity(0.55) }
@@ -48,10 +48,10 @@ struct LearnLook {
   var accent: Color { isDark ? Accent.s400 : Accent.s600 }
   var onAccent: Color { isDark ? Forest.s950 : .white }
   var accentSoft: Color { isDark ? Forest.s800 : Accent.s50 }
-  var card: Color { isDark ? Forest.s900 : .white }
+  var card: Color { isDark ? Forest.nightCard : .white }
   var line: Color { isDark ? Forest.s800 : Forest.s200 }
   /// Kur'an gezinme ekranlarının kart zemini ve kenarı: krem/koyu zümrüt, altın %40 kenar.
-  var quranCard: Color { isDark ? Forest.s900 : Color(hex: 0xfffdf7) }
+  var quranCard: Color { isDark ? Forest.nightCard : Color(hex: 0xfffdf7) }
   var quranLine: Color { isDark ? Gold.s300.opacity(0.22) : Gold.s500.opacity(0.4) }
   var fill: Color { isDark ? Forest.s800 : Forest.s100 }
 }

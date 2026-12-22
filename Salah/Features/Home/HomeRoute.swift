@@ -5,6 +5,7 @@ enum HomeRoute: Hashable {
   case layout
   case qibla
   case location
+  case travel
   case dua
   case duaJournal
   case calendar
@@ -70,7 +71,7 @@ enum HomeRoute: Hashable {
   #endif
 
   /// Panelden kapatılabilen ekranın modülü.
-  private var module: String? {
+  var module: String? {
     switch self {
     case .qibla: "qibla"
     case .dua, .duaJournal: "dua"
@@ -151,6 +152,7 @@ enum HomeRoute: Hashable {
     case .changeEmail: ChangeEmailView()
     case .account: AccountView()
     case .location: LocationSelectionView()
+    case .travel: LocationSelectionView(travel: true)
     case .qibla: QiblaFinderView()
     case .calendar: HijriCalendarView()
     case .ozelGun: OzelGunView()

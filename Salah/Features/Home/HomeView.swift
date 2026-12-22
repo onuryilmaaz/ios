@@ -13,7 +13,9 @@ final class HomeModel {
     locationName = Locations.selectedDisplayName
     if today == nil { isLoading = true }
     defer { isLoading = false }
-    if let day = await PrayerTimesService.today(districtId: districtId) { today = day }
+    let day = await PrayerTimesService.today(districtId: districtId)
+    guard Locations.selectedDistrictId == districtId else { return }
+    if let day { today = day }
     WidgetSync.updatePrayer(today?.times)
     // Kilit ekranı ilham widget'ı kart gizliyken de dolsun (kart görünürse kendisi yazar).
     if inspirationFilledOn != localDateString(),
@@ -29,7 +31,7 @@ final class HomeModel {
 @Observable
 final class HomeNavigation {
   static let shared = HomeNavigation()
-  var path: [HomeRoute] = []
+  var path: [HomeRoute] = [] { didSet { if let route = path.last { Directory.record(route) } } }
   /// Konu ayetinden açılan Mushaf sayfası.
   var mushaf: QuranNavigation.Page?
 }

@@ -56,6 +56,7 @@ struct SurahPickerSheet: View {
   @Environment(\.dismiss) private var dismiss
   var title: String
   var learn = false
+  var allowed: Set<Int>? = nil
   var onPick: (Int) -> Void
   @State private var surahs: [Surah] = []
   @State private var query = ""
@@ -73,7 +74,7 @@ struct SurahPickerSheet: View {
       }.padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 10)
       AppSearchField(text: $query, placeholder: t("quran.search"), clearLabel: t("quran.clearSearch"), learn: learn).padding(.horizontal, 14).padding(.bottom, 8)
       ScrollView {
-        let filtered = QuranSearch.surahs(surahs, query: query)
+        let filtered = QuranSearch.surahs(surahs, query: query).filter { allowed?.contains($0.id) ?? true }
         LazyVStack(spacing: 0) {
           ForEach(Array(filtered.enumerated()), id: \.element.id) { i, s in
             if i > 0 { Rectangle().fill(learn ? look.quranLine : tokens.line).frame(height: 1).padding(.leading, 58) }

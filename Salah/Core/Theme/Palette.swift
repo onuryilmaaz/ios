@@ -66,6 +66,8 @@ struct AppPalette {
 
 /// `slate-*`: seçilen tona çalan nötrler.
 enum Forest {
+  static var nightCanvas: Color { AppColorStore.shared.current == .forest ? Color(hex: 0x0b120f) : s950 }
+  static var nightCard: Color { AppColorStore.shared.current == .forest ? Color(hex: 0x17211c) : s900 }
   static var s50: Color { AppColorStore.shared.palette.neutral[0] }
   static var s100: Color { AppColorStore.shared.palette.neutral[1] }
   static var s200: Color { AppColorStore.shared.palette.neutral[2] }

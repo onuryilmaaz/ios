@@ -14,6 +14,8 @@ struct SettingsView: View {
   @State private var exporting = false
   @State private var legal: LegalSheet.Doc?
   @State private var shareURL: URL?
+  @State private var history = DebugLaunch.notifications == "history"
+  @State private var downloads = false
   @State private var choosingLanguage = false
 
   private var title: String {
@@ -61,12 +63,16 @@ struct SettingsView: View {
       guard page == .home, AuthStore.shared.isAuthenticated else { return }
       await TourStore.shared.startIfNeeded(.settings) {
         TourStore.shared.anchors["settings.general"] != nil && HomeNavigation.shared.path.last == .settings
-          && legal == nil && !choosingLanguage && shareURL == nil
+          && legal == nil && !history && !downloads && !choosingLanguage && shareURL == nil
       }
     }
     .task(id: AuthStore.shared.user) { if page == .home, DebugLaunch.ozelGun == nil { await OzelGunStore.shared.fetch() } }
     .sheet(item: $legal) { doc in
       LegalSheet(initial: doc).environment(\.tokens, tokens)
+    }
+    .sheet(isPresented: $history) { NoticeHistorySheet().presentationDetents([.large]).presentationDragIndicator(.visible) }
+    .sheet(isPresented: $downloads) {
+      QuranDownloadsView().environment(\.tokens, tokens).presentationDetents([.large]).presentationDragIndicator(.visible)
     }
     .sheet(isPresented: $choosingLanguage) {
       LanguagePickerSheet().presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
@@ -122,9 +128,10 @@ struct SettingsView: View {
       row("notifications-outline", t("settings.pages.prayer"), sub: t("settings.pages.prayerSub"), chevron: true) {
         HomeNavigation.shared.path.append(.settingsPrayerNotifications)
       }
-      row("calendar-outline", t("settings.pages.reminders"), sub: t("settings.pages.remindersSub"), chevron: true, last: !alarmsOn) {
+      row("calendar-outline", t("settings.pages.reminders"), sub: t("settings.pages.remindersSub"), chevron: true) {
         HomeNavigation.shared.path.append(.settingsReminders)
       }
+      row("time-outline", t("noticeLog.title"), sub: t("noticeLog.hint"), chevron: true, last: !alarmsOn) { history = true }
       if alarmsOn {
         row("alarm-outline", t("settings.alarms.label"), sub: t("settings.alarms.sub"), chevron: true, last: true) {
           HomeNavigation.shared.path.append(.alarms)
@@ -141,6 +148,9 @@ struct SettingsView: View {
 
     SectionLabel(t("settings.groups.data"), decorated: false).padding(.leading, 10.5)
     group {
+      if AppControlStore.shared.isOn("quran") || AppControlStore.shared.isOn("learn") {
+        row("download-outline", t("quranOffline.title"), sub: t("downloadsHub.offline"), chevron: true) { downloads = true }
+      }
       row("cloud-download-outline", t(exporting ? "settings.data.preparing" : "settings.data.export"), sub: t("settings.data.exportSub"), trailing: exporting ? "hourglass-outline" : "share-outline", last: true) {
         guard !exporting else { return }
         Task { await export() }

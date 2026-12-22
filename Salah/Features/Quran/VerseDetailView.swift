@@ -6,6 +6,8 @@ struct VerseDetailView: View {
   var surahID: Int
   var name: String
   var verse: Verse
+  @State private var compare = false
+  @State private var folders = false
   @State private var wordsTab = false
   @State private var authorID = ""
   @State private var translation: VerseTranslation?
@@ -41,7 +43,12 @@ struct VerseDetailView: View {
         VStack(alignment: .leading, spacing: 14) {
           QuranArabicText(text: arabic.isEmpty ? verse.verse_simplified : arabic, color: tokens.textPrimary, accent: tokens.accent, size: 24)
             .padding(.horizontal, 17.5).padding(.vertical, 14).background(tokens.fill, in: .rect(cornerRadius: 14))
+          LibraryAction(icon: "bookmark-outline", label: t("quranLibrary.collections"), selected: folders) { folders.toggle() }
+          if folders { LibraryLists(kind: .collections, surahs: [], target: LibraryRef(surah: surahID, verse: verse.verse_number)) }
           if !wordsTab && QuranService.authors.count > 1 {
+            LibraryAction(icon: "book-outline", label: t("quranLibrary.compare"), selected: compare) { compare.toggle() }
+          }
+          if !wordsTab && QuranService.authors.count > 1 && !compare {
             ScrollView(.horizontal) {
               HStack(spacing: 7) {
                 ForEach(QuranService.authors) { author in
@@ -54,7 +61,11 @@ struct VerseDetailView: View {
               }
             }.scrollIndicators(.hidden)
           }
-          if loading { AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(.vertical, 35) }
+          if compare && !wordsTab && QuranService.authors.count > 1 {
+            ForEach(QuranService.authors) { author in
+              ComparisonCard(author: author, verse: verse)
+            }
+          } else if loading { AppSpinner(color: tokens.accent).frame(maxWidth: .infinity).padding(.vertical, 35) }
           else if wordsTab { wordsContent }
           else if let translation {
             VStack(alignment: .leading, spacing: 4) {

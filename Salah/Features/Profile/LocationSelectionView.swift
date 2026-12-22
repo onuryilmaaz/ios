@@ -3,6 +3,7 @@ import SwiftUI
 /// Ülke → il/eyalet → ilçe/şehir seçimi. RN: screens/user/LocationSelectionScreen.tsx
 /// Türkiye dışı ülkeler Diyanet'in yurtdışı listesinden; tek eyaletli ülkede eyalet adımı atlanır.
 struct LocationSelectionView: View {
+  var travel = false
   @Environment(\.tokens) private var tokens
   @Environment(\.dismiss) private var dismiss
   @State private var countryId: String = Locations.selectedCountryId
@@ -190,6 +191,10 @@ struct LocationSelectionView: View {
   private func districtItem(_ district: Locations.District, region: String? = nil) -> some View {
     item(district.name, selected: districtId == district._id, showChevron: false,
          note: region.map(Locations.displayName)) {
+      let previous = Locations.selectedDistrictId
+      if travel, district._id != previous, let state = Locations.selectedStateId ?? Locations.district(previous)?.state_id {
+        LocalStore.set([state, previous, LocalStore.string(Locations.sourceKey) ?? "manual"].joined(separator: "|"), for: "trip.origin")
+      }
       Locations.select(stateId: district.state_id, districtId: district._id, source: "manual")
       dismiss()
     }

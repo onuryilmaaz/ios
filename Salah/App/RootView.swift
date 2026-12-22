@@ -53,6 +53,12 @@ struct RootView: View {
       guard !Task.isCancelled, canRequestReview else { return }
       await StoreReview.homeVisited()
     }
+    .onReceive(NotificationCenter.default.publisher(for: Notification.Name("salah.find.tab"))) { note in
+      if let next = note.object as? Tab { select(next) }
+    }
+    .task(id: scenePhase) {
+      if scenePhase == .active { await NoticeHistory.shared.refresh() }
+    }
     .task(id: YearStoryTrigger(active: scenePhase == .active, signedIn: AuthStore.shared.isAuthenticated)) {
       guard scenePhase == .active, yearStory == nil, let year = await YearSummaryStore.shared.pendingStory() else { return }
       // Başka bir pencere (tur, giriş, uyarı, ezber oturumu gibi tam ekranlar) kapanınca açılır; en fazla ~20 sn beklenir.
@@ -138,20 +144,25 @@ struct RootView: View {
   private var tabs: some View {
     TabView(selection: Binding(get: { tab }, set: { select($0) })) {
       HomeView()
+        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .home { listeningBar } }
         .tabItem { Label(t("tabs.home"), systemImage: "house.fill") }
         .tag(Tab.home)
       ModuleGated("quran") { SurahBrowserView() }.readableScreen()
+        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .quran { listeningBar } }
         .tabItem { Label(t("tabs.quran"), systemImage: "book.fill") }
         .tag(Tab.quran)
       if AppControlStore.shared.isOn("learn") {
         LearnTabView().readableScreen()
+        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .learn { listeningBar } }
           .tabItem { Label(t("tabs.learn"), systemImage: "graduationcap.fill") }
           .tag(Tab.learn)
       }
       ModuleGated("tracker") { TrackerView() }.readableScreen()
+        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .tracker { listeningBar } }
         .tabItem { Label(t("tabs.tracker"), systemImage: "chart.bar.fill") }
         .tag(Tab.tracker)
       ModuleGated("assistant") { AssistantView() }.readableScreen()
+        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .assistant { listeningBar } }
         .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
         .tag(Tab.assistant)
     }
@@ -159,6 +170,45 @@ struct RootView: View {
     .tint(tabTint)
     .toolbarBackground(tokens.surface, for: .tabBar)
     .toolbarBackground(.visible, for: .tabBar)
+  }
+
+  @ViewBuilder private var listeningBar: some View {
+    let audio = QuranAudioPlayer.shared
+    let nav = QuranNavigation.shared
+    if !audio.title.isEmpty, audio.onFinish == nil, audio.verses.indices.contains(audio.activeIndex),
+       AppControlStore.shared.isOn("quran"), audio.state != .idle {
+      let verse = audio.verses[audio.activeIndex]
+      let here = tab == .quran && nav.path.last.map { if case .surah = $0 { return true }; return false } == true
+      if !here {
+        HStack(spacing: 4) {
+          Button {
+            if audio.playlistID != nil {
+              if nav.path.last != .library(.playlists) { nav.path.append(.library(.playlists)) }
+              select(.quran)
+            } else if case .surah(let id, _) = nav.path.last, id == verse.surah_id { select(.quran) }
+            else { nav.path.append(.surah(verse.surah_id, verse.verse_number)); select(.quran) }
+          } label: {
+            HStack(spacing: 10) {
+              Ionicon("book-outline", size: 20, color: tokens.accent)
+              VStack(alignment: .leading, spacing: 2) {
+                Text(audio.playlistID == nil ? audio.title : audio.title + " · " + String(verse.surah_id)).font(.subheadline.bold()).foregroundStyle(tokens.textPrimary).lineLimit(1)
+                Text(t("surah.nthVerse", ["n": verse.verse_number])).font(.caption).foregroundStyle(tokens.textSecondary)
+              }
+              Spacer()
+            }.frame(minHeight: 44).contentShape(.rect)
+          }
+          let playing = audio.state == .playing
+          Button { audio.toggle() } label: {
+            Ionicon(playing ? "pause" : "play", size: 18, color: tokens.onAccent)
+              .frame(width: 36, height: 36).background(tokens.accent, in: .circle).frame(width: 44, height: 44)
+          }.disabled(audio.state == .loading).accessibilityLabel(t(playing ? "surah.pause" : "surah.play"))
+          Button { audio.repeatMode = .off; audio.stop() } label: {
+            Ionicon("close", size: 20, color: tokens.textSecondary).frame(width: 44, height: 44).contentShape(.rect)
+          }.accessibilityLabel(t("listen.stop"))
+        }.buttonStyle(PressableStyle()).padding(.leading, 16).padding(4).appPanel(tokens)
+          .padding(.horizontal, 12).padding(.vertical, 4)
+      }
+    }
   }
 
   private var tabTint: Color { tokens.style != nil ? tokens.accent : (tokens.isDark ? Accent.s500 : Accent.s600) }

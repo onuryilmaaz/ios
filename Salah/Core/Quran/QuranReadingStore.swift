@@ -168,7 +168,7 @@ final class QuranReadingStore {
 }
 
 enum QuranSearch {
-  static func normalize(_ text: String) -> String {
+  nonisolated static func normalize(_ text: String) -> String {
     let replacements = ["ı": "i", "â": "a", "ā": "a", "î": "i", "ī": "i", "û": "u", "ū": "u", "ö": "o", "ô": "o", "ü": "u", "ş": "s", "ç": "c", "ğ": "g"]
     var result = text.lowercased().replacingOccurrences(of: "\u{0307}", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
     for (from, to) in replacements { result = result.replacingOccurrences(of: from, with: to) }

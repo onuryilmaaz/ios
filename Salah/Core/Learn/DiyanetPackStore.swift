@@ -249,6 +249,18 @@ final class DiyanetPackStore {
   }
 
   /// Paketin açılmış dosyalarını siler (işaretteki listeye göre); hata durumunu da temizler.
+  func installedBytes(_ id: DiyanetPackID) async -> Int64 {
+    let manifest = marker(id)
+    let base = root
+    return await Task.detached(priority: .utility) {
+      guard let text = try? String(contentsOf: manifest, encoding: .utf8) else { return Int64(0) }
+      return text.split(separator: "\n").dropFirst().reduce(Int64(0)) { sum, path in
+        let url = base.appendingPathComponent(String(path))
+        return sum + Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+      }
+    }.value
+  }
+
   func delete(pack id: DiyanetPackID) {
     tasks[id]?.cancel()
     tasks[id] = nil

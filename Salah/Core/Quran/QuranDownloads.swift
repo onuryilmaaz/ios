@@ -17,6 +17,7 @@ final class QuranDownloads {
   /// Süren indirmeler: anahtar → 0...1.
   private(set) var progress: [String: Double] = [:]
   /// Metin indirmesi: 0...1, yoksa nil.
+  private(set) var downloadingEdition: String?
   private(set) var textProgress: Double?
   /// İndirilen ses boyutu (bayt); `refreshSize` ile güncellenir.
   private(set) var audioBytes: Int64 = 0
@@ -205,18 +206,23 @@ final class QuranDownloads {
   // MARK: - Metin
 
   /// 114 surenin metnini (seçili dilde meal ile) önbelleğe alır; zaten olanlar ağa çıkmaz.
-  func downloadAllText() {
+  func downloadAllText(extra: String? = nil) {
     guard textTask == nil, !DebugLaunch.isIsolated else { return }
+    downloadingEdition = extra
     textProgress = 0
     textTask = Task {
       var ok = 0
       for id in 1...114 {
         if Task.isCancelled { break }
-        if !(await QuranService.surah(id)).isEmpty { ok += 1 }
+        if let extra {
+          guard await QuranService.downloadExtra(id, extra) else { break }
+          ok += 1
+        } else if !(await QuranService.surah(id)).isEmpty { ok += 1 }
         textProgress = Double(id) / 114
       }
       textTask = nil
       textProgress = nil
+      downloadingEdition = nil
       if Task.isCancelled { return }
       if ok == 114 { Toast.success(t("quranOffline.textDone")) } else { Toast.error(t("quranOffline.failedTitle"), t("quranOffline.failed")) }
     }

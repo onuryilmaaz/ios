@@ -30,7 +30,7 @@ struct QuranSettingsView: View {
     .task { preview = await QuranService.verse(surahId: 1, verseNumber: 1) }
     .onDisappear { QuranReciterPreview.shared.stop() }
     .sheet(isPresented: $downloadsOpen) {
-      QuranDownloadsView().environment(\.tokens, tokens).presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
+      QuranDownloadsView().environment(\.tokens, tokens).presentationDetents([.large]).presentationDragIndicator(.visible)
     }
   }
 

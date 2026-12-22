@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Cari di Salah",
+    "recent": "Terakhir digunakan",
+    "travel": "Mode perjalanan",
+    "choose": "Pilih lokasi sementara",
+    "restore": "Pulihkan lokasi sebelumnya",
+    "suggestion": "Alarm sebelumnya",
+    "report": "Laporkan masalah",
+    "what": "Apa yang terjadi?",
+    "diary": "Jurnal",
+    "compare": "Perbandingan bulanan",
+    "lock": "Kunci biometrik",
+    "unlock": "Buka kunci",
+    "library": "Pustaka",
+    "guide": "Panduan salat",
+    "repeat": "Dengar dan ulangi",
+    "poses": "Gerakan",
+    "follow": "Ikuti kata"
+  },
+  "noticeLog": {
+    "title": "Riwayat notifikasi",
+    "hint": "7 hari terakhir · Di perangkat ini",
+    "empty": "Tidak ada notifikasi tersimpan",
+    "clear": "Hapus riwayat",
+    "confirm": "Hapus riwayat di perangkat ini? Pengaturan pengingat tidak berubah.",
+    "search": "Cari notifikasi",
+    "all": "Semua"
+  },
+  "downloadsHub": {
+    "offline": "Penggunaan luring",
+    "stored": "Konten di perangkat ini",
+    "prayer": "Audio salat · Turki",
+    "ready": "Siap",
+    "missing": "Belum diunduh",
+    "remove": "Hapus paket ini dari perangkat? Anda bisa mengunduhnya lagi nanti.",
+    "add": "Tambah audio surah",
+    "preparing": "Menyiapkan"
+  },
+  "quranLibrary": {
+    "playlists": "Daftar putar",
+    "collections": "Koleksi",
+    "search": "Cari terjemahan",
+    "compare": "Bandingkan terjemahan",
+    "name": "Nama daftar",
+    "add": "Tambah surah",
+    "all": "Semua surah",
+    "ready": "Surah terunduh",
+    "empty": "Tidak ada hasil",
+    "hint": "Tambahkan dari detail ayat.",
+    "up": "Pindah ke atas"
+  },
+  "listeningOptions": {
+    "focus": "Mode fokus",
+    "title": "Opsi audio",
+    "timer": "Pengatur waktu tidur",
+    "off": "Mati",
+    "minutes": "{{n}} mnt",
+    "end": "Akhir surah",
+    "range": "Ulangi rentang ayat",
+    "first": "Ayat awal",
+    "last": "Ayat akhir"
+  },
   "personalGoal": {
     "title": "Tetapkan target pribadi",
     "period": "{{days}} hari terakhir",

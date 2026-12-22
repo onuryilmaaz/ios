@@ -1,4 +1,5 @@
 import SwiftUI
+import LocalAuthentication
 
 /// Only the app uses the drawings. Widget glyph names remain unchanged.
 extension ActivityType {
@@ -9,6 +10,68 @@ extension ActivityType {
 }
 
 struct TrackerView: View {
+  var body: some View {
+    if let id = AuthStore.shared.user?.id { PrivateTracker(id: id).id(id) }
+  }
+}
+
+private struct PrivateTracker: View {
+  let id: String
+  @Environment(\.scenePhase) private var phase
+  @Environment(\.tokens) private var colors
+  @State private var enabled: Bool
+  @State private var unlocked = false
+  @State private var context: LAContext?
+  @State private var failed = false
+  init(id: String) {
+    self.id = id
+    _enabled = State(initialValue: LocalStore.string("tracker.lock." + id) == "1")
+  }
+  var body: some View {
+    Group {
+      if enabled && !unlocked {
+        VStack(spacing: 20) {
+          Text(t("tracker.title")).font(.title.bold()).foregroundStyle(colors.textPrimary)
+          LibraryAction(icon: "lock-closed-outline", label: t("toolsHub.unlock")) { authenticate(toggle: false) }
+          if failed { Text(t("common.retry")).foregroundStyle(colors.textSecondary) }
+        }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).learnBackground()
+      } else {
+        TrackerContents(enabled: enabled, toggle: { authenticate(toggle: true) })
+      }
+    }
+    .onChange(of: phase) { _, next in
+      if next == .background { relock() }
+    }
+    .onDisappear { relock() }
+  }
+  private func relock() {
+    context?.invalidate()
+    context = nil
+    unlocked = false
+  }
+  private func authenticate(toggle: Bool) {
+    guard context == nil else { return }
+    let auth = LAContext()
+    context = auth
+    Task {
+      let ok = (try? await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: t("tracker.title"))) == true
+      guard context === auth, phase != .background else { return }
+      context = nil
+      failed = !ok
+      guard ok else { return }
+      if toggle {
+        enabled.toggle()
+        LocalStore.set(enabled ? "1" : nil, for: "tracker.lock." + id)
+      }
+      unlocked = true
+    }
+  }
+}
+
+private struct TrackerContents: View {
+  let enabled: Bool
+  let toggle: () -> Void
+  @State private var calendarOpen = false
   @Environment(\.tokens) private var tokens
   @Environment(\.scenePhase) private var scenePhase
   @State private var formType: ActivityType? = DebugLaunch.form
@@ -28,9 +91,12 @@ struct TrackerView: View {
             .tourAnchor("tracker.hero")
             .padding(.bottom, 14)
 
+          LibraryAction(icon: enabled ? "lock-closed-outline" : "lock-open-outline", label: t("toolsHub.lock"), selected: enabled, action: toggle)
+          LibraryAction(icon: "calendar-outline", label: t("toolsHub.compare") + " · " + t("toolsHub.diary")) { calendarOpen = true }
+            .padding(.vertical, 12)
           if let id = AuthStore.shared.user?.id, !insights.unavailable {
             let key = "tracker.goal." + String(describing: id)
-            GoalCard(storage: key, open: open).id(key).padding(.bottom, 14)
+            GoalBoard(storage: key, open: open).id(key)
           }
 
           GroupedCard {
@@ -106,6 +172,12 @@ struct TrackerView: View {
     .onChange(of: store.todayLogs.count) { Task { await insights.fetchAll() } }
     .onChange(of: scenePhase) { _, phase in
       if phase == .active { Task { await load() } }
+    }
+    .sheet(isPresented: $calendarOpen) {
+      TrackerCalendar { date in
+        calendarOpen = false
+        selectedDay = DaySelection(day: date)
+      }
     }
     .sheet(item: $selectedDay) { sel in
       DayDetailView(day: sel.day) { selectedDay = nil }
@@ -315,7 +387,9 @@ private struct GoalCard: View {
   @State private var draft = WorshipGoal()
   @State private var amount = "7"
 
-  init(storage: String, open: @escaping (ActivityType) -> Void) {
+  let changed: () -> Void
+  init(storage: String, open: @escaping (ActivityType) -> Void, changed: @escaping () -> Void) {
+    self.changed = changed
     self.storage = storage
     self.open = open
     _goal = State(initialValue: WorshipGoal.decode(LocalStore.string(storage)))
@@ -404,6 +478,172 @@ private struct GoalCard: View {
   private func save(_ value: WorshipGoal?) {
     LocalStore.set(value?.encoded, for: storage)
     goal = value
+    let stamp = max(Int(Date().timeIntervalSince1970 * 1000), (Int(LocalStore.string(storage + ".stamp") ?? "") ?? 0) + 1)
+    LocalStore.set(String(stamp), for: storage + ".stamp")
+    changed()
     editing = false
+  }
+}
+
+private struct GoalBoard: View {
+  struct Row: Decodable { let slot, stamp: Int; let value: String? }
+  struct Response: Decodable { let data: [Row] }
+  let storage: String
+  let open: (ActivityType) -> Void
+  @State private var revision = 0
+  var keys: [String] { [storage, storage + ".2", storage + ".3"] }
+  var body: some View {
+    let values = keys.map { LocalStore.string($0) }
+    VStack(spacing: 14) {
+      ForEach(keys.indices, id: \.self) { i in
+        if values[i] != nil || values.firstIndex(of: nil) == i {
+          GoalCard(storage: keys[i], open: open) { revision += 1 }.id(keys[i] + (values[i] ?? ""))
+        }
+      }
+    }.padding(.bottom, 14).task(id: revision) { await reconcile() }
+  }
+
+  private func reconcile() async {
+    guard !DebugLaunch.isIsolated, let id = AuthStore.shared.user?.id, storage == "tracker.goal." + id,
+      let response = try? await APIClient.shared.get("/tracker/goals", as: Response.self) else { return }
+    var refresh = false
+    for (slot, key) in keys.enumerated() {
+      guard !Task.isCancelled, AuthStore.shared.user?.id == id else { return }
+      let row = response.data.first { $0.slot == slot }
+      let value = LocalStore.string(key)
+      let stamp = Int(LocalStore.string(key + ".stamp") ?? "") ?? (value == nil ? 0 : 1)
+      if stamp > (row?.stamp ?? 0) {
+        _ = try? await APIClient.shared.send("PUT", "/tracker/goals", body: .object([
+          "slot": .number(Double(slot)), "stamp": .number(Double(stamp)), "value": value.map(JSONValue.string) ?? .null
+        ]))
+      } else if let row, row.value == nil || WorshipGoal.decode(row.value) != nil {
+        if row.value != value { LocalStore.set(row.value, for: key); refresh = true }
+        LocalStore.set(String(row.stamp), for: key + ".stamp")
+      }
+    }
+    if refresh { revision += 1 }
+  }
+}
+
+private struct TrackerCalendar: View {
+  let select: (Date) -> Void
+  @Environment(\.tokens) private var colors
+  @Environment(\.dismiss) private var dismiss
+  @State private var date = Date()
+  private let calendar = Calendar(identifier: .gregorian)
+  private var first: Date { calendar.dateInterval(of: .month, for: date)?.start ?? date }
+  private var previous: Date { calendar.date(byAdding: .month, value: -1, to: first) ?? first }
+  private var next: Date { calendar.date(byAdding: .month, value: 1, to: first) ?? first }
+  private func length(_ month: Date) -> Int { calendar.range(of: .day, in: .month, for: month)?.count ?? 28 }
+  private func day(_ n: Int, _ month: Date) -> Date { calendar.date(byAdding: .day, value: n - 1, to: month) ?? month }
+  private var span: Int {
+    let last = min(InsightsStore.shared.history.flatMap { Heatmap.parse($0.to) } ?? Date(), Date())
+    return min(length(previous), length(first), calendar.isDate(last, equalTo: first, toGranularity: .month) ? calendar.component(.day, from: last) : 31)
+  }
+  private func key(_ d: Date) -> String {
+    let parts = calendar.dateComponents([.year, .month, .day], from: d)
+    return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+  }
+  private func total(_ month: Date) -> String {
+    guard let history = InsightsStore.shared.history else { return "—" }
+    let start = key(month), end = key(day(span, month))
+    guard start >= history.from, end <= history.to else { return "—" }
+    return String(history.days.filter { $0.date >= start && $0.date <= end }.reduce(0) { $0 + $1.count })
+  }
+  var body: some View {
+    VStack(spacing: 10) {
+      HStack {
+        Text(t("toolsHub.compare")).font(.headline)
+        Spacer()
+        CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
+      }
+      ScrollView {
+        VStack(alignment: .leading, spacing: 12) {
+          HStack {
+            CircleIconButton(icon: "chevron-back", accessibilityLabel: t("common.back")) { date = previous }
+            Text(first, format: .dateTime.month(.wide).year()).font(.headline)
+            Spacer()
+            if next <= Date() {
+              CircleIconButton(icon: "chevron-forward", accessibilityLabel: next.formatted(.dateTime.month().year())) { date = next }
+            }
+          }
+          Text(t("tracker.day.worship") + " · 1–\(span)").foregroundStyle(colors.textSecondary)
+          ForEach([first, previous], id: \.self) { month in
+            HStack {
+              Text(month, format: .dateTime.month(.wide).year())
+              Spacer()
+              Text(total(month)).bold().monospacedDigit()
+            }.foregroundStyle(colors.accent)
+          }
+          grid
+          LibraryAction(icon: "calendar-outline", label: key(date) + " · " + t("tracker.day.entries")) { select(date) }
+          if let user = AuthStore.shared.user {
+            DiaryEntry(storage: "tracker.diary." + user.id + "." + key(date)).id(key(date))
+          }
+        }
+      }
+    }.padding().foregroundStyle(colors.textPrimary).learnBackground()
+  }
+  private var grid: some View {
+    let offset = (calendar.component(.weekday, from: first) + 5) % 7
+    let names = Localizer.shared.list("common.weekdaysShort")
+    let days = InsightsStore.shared.history?.days ?? []
+    return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 6) {
+      ForEach(names.indices, id: \.self) { i in
+        Text(names[i]).font(.caption).foregroundStyle(colors.textSecondary)
+      }
+      ForEach(0..<offset, id: \.self) { _ in Color.clear.frame(height: 1) }
+      ForEach(1...length(first), id: \.self) { n in
+        let d = day(n, first)
+        let stamp = key(d)
+        let count = days.first { $0.date == stamp }?.count
+        Button { date = d } label: {
+          VStack(spacing: 3) {
+            Text(String(n)).font(.body)
+            Text(count.map { "\($0)/5" } ?? "·").font(.caption2).foregroundStyle(colors.accent)
+          }.frame(maxWidth: .infinity, minHeight: 50)
+            .background(calendar.isDate(d, inSameDayAs: date) ? colors.accent.opacity(0.2) : colors.surface, in: RoundedRectangle(cornerRadius: 10))
+        }.buttonStyle(.plain).disabled(d > Date())
+      }
+    }
+  }
+}
+
+private struct DiaryEntry: View {
+  let storage: String
+  @Environment(\.tokens) private var colors
+  @State private var note = ""
+  @State private var message = ""
+  @State private var unreadable = false
+  private var url: URL {
+    URL.applicationSupportDirectory.appending(path: "Diary").appending(path: storage.replacingOccurrences(of: "/", with: "_"))
+  }
+  var body: some View {
+    Text(t("toolsHub.diary")).font(.headline)
+    TextField(t("toolsHub.diary"), text: $note, axis: .vertical)
+      .lineLimit(4...12).padding().background(colors.surface, in: RoundedRectangle(cornerRadius: 16))
+      .disabled(unreadable).onChange(of: note) { _, _ in message = "" }
+      .onAppear {
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        do { note = try String(contentsOf: url, encoding: .utf8) }
+        catch { unreadable = true; message = t("common.error") }
+      }
+    Button(t("common.save")) {
+      do {
+        let folder = url.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var local = folder
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try local.setResourceValues(values)
+        if note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+          if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.removeItem(at: url) }
+        } else {
+          try Data(note.utf8).write(to: url, options: [.atomic, .completeFileProtection])
+        }
+        message = t("common.success")
+      } catch { message = t("common.error") }
+    }.font(.headline).foregroundStyle(colors.accent).frame(minHeight: 46).disabled(unreadable)
+    if !message.isEmpty { Text(message).foregroundStyle(colors.textSecondary) }
   }
 }

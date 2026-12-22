@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Salah’ta ara",
+    "recent": "Son kullanılanlar",
+    "travel": "Seyahat modu",
+    "choose": "Geçici konum seç",
+    "restore": "Önceki konuma dön",
+    "suggestion": "Önceki alarm tercihin",
+    "report": "Hata bildir",
+    "what": "Ne oldu?",
+    "diary": "Günlük",
+    "compare": "Aylık karşılaştırma",
+    "lock": "Biyometrik kilit",
+    "unlock": "Kilidi aç",
+    "library": "Kütüphane",
+    "guide": "Namaz rehberi",
+    "repeat": "Dinle ve tekrarla",
+    "poses": "Hareketler",
+    "follow": "Kelime takibi"
+  },
+  "noticeLog": {
+    "title": "Bildirim geçmişi",
+    "hint": "Son 7 gün · Bu cihazda kaydedilenler",
+    "empty": "Kayıtlı bildirim yok",
+    "clear": "Geçmişi temizle",
+    "confirm": "Bu cihazdaki bildirim geçmişi silinsin mi? Hatırlatıcı ayarların değişmez.",
+    "search": "Bildirimlerde ara",
+    "all": "Tümü"
+  },
+  "downloadsHub": {
+    "offline": "Çevrimdışı kullanım",
+    "stored": "Bu cihazdaki içerikler",
+    "prayer": "Namaz sesleri · Türkçe",
+    "ready": "Hazır",
+    "missing": "İndirilmedi",
+    "remove": "Bu paketi cihazdan silmek istiyor musun? Daha sonra tekrar indirebilirsin.",
+    "add": "Sure sesi ekle",
+    "preparing": "Hazırlanıyor"
+  },
+  "quranLibrary": {
+    "playlists": "Dinleme listeleri",
+    "collections": "Koleksiyonlar",
+    "search": "Mealde ara",
+    "compare": "Mealleri karşılaştır",
+    "name": "Liste adı",
+    "add": "Sure ekle",
+    "all": "Tüm sureler",
+    "ready": "İndirilen sureler",
+    "empty": "Sonuç bulunamadı",
+    "hint": "Ayet detayından koleksiyona ekleyebilirsin.",
+    "up": "Yukarı taşı"
+  },
+  "listeningOptions": {
+    "focus": "Odak modu",
+    "title": "Dinleme seçenekleri",
+    "timer": "Uyku zamanlayıcısı",
+    "off": "Kapalı",
+    "minutes": "{{n}} dk",
+    "end": "Sure sonunda",
+    "range": "Ayet aralığını tekrarla",
+    "first": "İlk ayet",
+    "last": "Son ayet"
+  },
   "personalGoal": {
     "title": "Kişisel hedef belirle",
     "period": "Son {{days}} gün",

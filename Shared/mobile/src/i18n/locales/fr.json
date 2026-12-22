@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Rechercher dans Salah",
+    "recent": "Récents",
+    "travel": "Mode voyage",
+    "choose": "Choisir un lieu temporaire",
+    "restore": "Rétablir le lieu précédent",
+    "suggestion": "Dernière alarme",
+    "report": "Signaler un problème",
+    "what": "Que s’est-il passé ?",
+    "diary": "Journal",
+    "compare": "Comparaison mensuelle",
+    "lock": "Verrou biométrique",
+    "unlock": "Déverrouiller",
+    "library": "Bibliothèque",
+    "guide": "Guide de prière",
+    "repeat": "Écouter et répéter",
+    "poses": "Mouvements",
+    "follow": "Suivi des mots"
+  },
+  "noticeLog": {
+    "title": "Historique des notifications",
+    "hint": "7 derniers jours · Sur cet appareil",
+    "empty": "Aucune notification enregistrée",
+    "clear": "Effacer l’historique",
+    "confirm": "Effacer l’historique de cet appareil ? Les rappels resteront inchangés.",
+    "search": "Rechercher une notification",
+    "all": "Tout"
+  },
+  "downloadsHub": {
+    "offline": "Utilisation hors ligne",
+    "stored": "Contenu sur cet appareil",
+    "prayer": "Prière audio · Turc",
+    "ready": "Prêt",
+    "missing": "Non téléchargé",
+    "remove": "Supprimer ce fichier de cet appareil ? Vous pourrez le télécharger de nouveau.",
+    "add": "Ajouter une récitation",
+    "preparing": "Préparation"
+  },
+  "quranLibrary": {
+    "playlists": "Listes de lecture",
+    "collections": "Collections",
+    "search": "Chercher dans la traduction",
+    "compare": "Comparer les traductions",
+    "name": "Nom de liste",
+    "add": "Ajouter une sourate",
+    "all": "Toutes les sourates",
+    "ready": "Sourates téléchargées",
+    "empty": "Aucun résultat",
+    "hint": "Ajoutez des versets depuis leur fiche.",
+    "up": "Monter"
+  },
+  "listeningOptions": {
+    "focus": "Mode concentration",
+    "title": "Options d’écoute",
+    "timer": "Minuterie",
+    "off": "Arrêt",
+    "minutes": "{{n}} min",
+    "end": "Fin de la sourate",
+    "range": "Répéter des versets",
+    "first": "Premier verset",
+    "last": "Dernier verset"
+  },
   "personalGoal": {
     "title": "Définir un objectif",
     "period": "{{days}} derniers jours",

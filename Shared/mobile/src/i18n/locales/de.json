@@ -1,4 +1,66 @@
 {
+  "toolsHub": {
+    "search": "Salah durchsuchen",
+    "recent": "Zuletzt verwendet",
+    "travel": "Reisemodus",
+    "choose": "Reiseort wählen",
+    "restore": "Vorigen Ort wiederherstellen",
+    "suggestion": "Letzte Weckzeit",
+    "report": "Problem melden",
+    "what": "Was ist passiert?",
+    "diary": "Tagebuch",
+    "compare": "Monatsvergleich",
+    "lock": "Biometrische Sperre",
+    "unlock": "Entsperren",
+    "library": "Bibliothek",
+    "guide": "Gebetsanleitung",
+    "repeat": "Hören und wiederholen",
+    "poses": "Bewegungen",
+    "follow": "Wortverfolgung"
+  },
+  "noticeLog": {
+    "title": "Benachrichtigungsverlauf",
+    "hint": "Letzte 7 Tage · Auf diesem Gerät",
+    "empty": "Keine gespeicherten Mitteilungen",
+    "clear": "Verlauf löschen",
+    "confirm": "Verlauf auf diesem Gerät löschen? Erinnerungen bleiben unverändert.",
+    "search": "Mitteilungen suchen",
+    "all": "Alle"
+  },
+  "downloadsHub": {
+    "offline": "Offline-Nutzung",
+    "stored": "Inhalte auf diesem Gerät",
+    "prayer": "Gebetsaudio · Türkisch",
+    "ready": "Bereit",
+    "missing": "Nicht geladen",
+    "remove": "Dieses Paket vom Gerät löschen? Du kannst es später erneut laden.",
+    "add": "Suren-Audio hinzufügen",
+    "preparing": "Wird vorbereitet"
+  },
+  "quranLibrary": {
+    "playlists": "Wiedergabelisten",
+    "collections": "Sammlungen",
+    "search": "Übersetzung suchen",
+    "compare": "Übersetzungen vergleichen",
+    "name": "Listenname",
+    "add": "Sure hinzufügen",
+    "all": "Alle Suren",
+    "ready": "Geladene Suren",
+    "empty": "Keine Treffer",
+    "hint": "Füge Verse über die Versdetails hinzu.",
+    "up": "Nach oben"
+  },
+  "listeningOptions": {
+    "focus": "Fokusmodus",
+    "title": "Höroptionen",
+    "timer": "Schlaftimer",
+    "off": "Aus",
+    "minutes": "{{n}} Min.",
+    "end": "Surenende",
+    "range": "Verse wiederholen",
+    "first": "Erster Vers",
+    "last": "Letzter Vers"
+  },
   "personalGoal": {
     "title": "Persönliches Ziel setzen",
     "period": "Letzte {{days}} Tage",
