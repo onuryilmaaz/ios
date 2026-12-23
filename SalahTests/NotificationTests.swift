@@ -361,6 +361,21 @@ struct AdhanTimingTests {
     let next = AdhanTiming.next(days: NotificationFixtures.days, now: NotificationFixtures.date(19, 23), calendar: NotificationFixtures.calendar)
     #expect(next?.key == "imsak" && next?.date == NotificationFixtures.date(20, 5, 25))
   }
+
+  /// Sistem, ses bitti bloğunu arka plan kuyruğunda çağırır; blok MainActor'a bağlı kalırsa uygulama çöker (1.3.2 (3)).
+  @Test func shortAdhanCompletionFromBackgroundQueueStopsPlayer() async throws {
+    let store = NotificationStore.shared
+    let previous = store.preferences
+    store.update { $0.adhanEnabled["ogle"] = true; $0.muteUntil = nil }
+    defer { store.update { $0 = previous } }
+    let player = AdhanPlayer.shared
+    await player.activate()
+    #expect(player.play("ogle"))
+    #expect(player.activePrayer == "ogle")
+    for _ in 0..<150 where player.activePrayer != nil { try await Task.sleep(for: .milliseconds(100)) }
+    #expect(player.activePrayer == nil)
+    player.stop()
+  }
 }
 
 @MainActor

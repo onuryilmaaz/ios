@@ -114,9 +114,11 @@ final class AdhanPlayer: NSObject, AVAudioPlayerDelegate {
     lastKey = key
     lastDate = now
     window.show()
-    AudioServicesPlaySystemSoundWithCompletion(id) { [weak self] in
+    // Sistem bu bloğu arka plan kuyruğunda çağırır; @Sendable olmazsa MainActor sayılır ve uygulama çöker.
+    let soundID = id
+    AudioServicesPlaySystemSoundWithCompletion(soundID) { @Sendable [weak self] in
       Task { @MainActor in
-        guard let self, self.systemSound == id else { return }
+        guard let self, self.systemSound == soundID else { return }
         self.stop()
       }
     }
