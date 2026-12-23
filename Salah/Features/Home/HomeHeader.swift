@@ -151,11 +151,33 @@ enum Directory {
     ("profile.title", .profile, "person-outline"),
   ]
   static var storage: String { "salah.recent." + (AuthStore.shared.user?.id ?? "guest") }
-  static var recent: [String] { LocalStore.decode([String].self, storage) ?? [] }
-  static func record(_ route: HomeRoute) {
-    guard !DebugLaunch.isIsolated, let key = routes.first(where: { $0.1 == route })?.0 else { return }
-    LocalStore.encode(Array(([key] + recent.filter { $0 != key }).prefix(6)), for: storage)
+  private static var preview: [String: [String]] = [:]
+  static var recent: [String] {
+    if DebugLaunch.isIsolated { return preview[storage] ?? [] }
+    return LocalStore.decode([String].self, storage) ?? []
   }
+  static func updated(_ keys: [String], with key: String) -> [String] {
+    var result = [key]
+    for item in keys where !result.contains(item) && result.count < 6 { result.append(item) }
+    return result
+  }
+  static func record(_ route: HomeRoute) {
+    if case .ezkar = route { record("ezkar.title"); return }
+    if let key = routes.first(where: { $0.1 == route })?.0 { record(key) }
+  }
+  static func record(_ key: String) {
+    let next = updated(recent, with: key)
+    if DebugLaunch.isIsolated { preview[storage] = next }
+    else { LocalStore.encode(next, for: storage) }
+  }
+  static func clear() {
+    if DebugLaunch.isIsolated { preview[storage] = nil }
+    else { LocalStore.remove(storage) }
+  }
+  static let tabs: [(String, RootView.Tab, String)] = [
+    ("quran", .quran, "book-outline"), ("learn", .learn, "school-outline"),
+    ("tracker", .tracker, "stats-chart-outline"), ("assistant", .assistant, "sparkles-outline")
+  ]
 }
 
 struct SalahFinder: View {
@@ -166,15 +188,54 @@ struct SalahFinder: View {
   @State private var chapters = QuranService.surahsCached()
   @State private var report = false
   @State private var library = false
-  private let tabs: [(String, RootView.Tab, String)] = [
-    ("quran", .quran, "book-outline"), ("learn", .learn, "school-outline"),
-    ("tracker", .tracker, "stats-chart-outline"), ("assistant", .assistant, "sparkles-outline")
-  ]
+  private struct Entry: Identifiable {
+    let id, icon, label: String
+    let open: () -> Void
+  }
+
+  private func entries(_ q: String) -> [Entry] {
+    var result: [Entry] = []
+    if AppControlStore.shared.isOn("quran") {
+      let rows = q.isEmpty ? chapters.filter { recent.contains("surah." + String($0.id)) } : QuranSearch.surahs(chapters, query: search)
+      for chapter in rows {
+        result.append(Entry(id: "surah." + String(chapter.id), icon: "book-outline", label: surahName(chapter, withSuffix: true)) {
+          dismiss()
+          NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: RootView.Tab.quran)
+          QuranNavigation.shared.path = [.surah(chapter.id, nil)]
+        })
+      }
+    }
+    for tab in Directory.tabs where AppControlStore.shared.isOn(tab.0) && matches("tabs." + tab.0, q) {
+      let key = "tabs." + tab.0
+      result.append(Entry(id: key, icon: tab.2, label: t(key)) {
+        dismiss()
+        NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: tab.1)
+      })
+    }
+    if Localizer.shared.language == .tr && AuthStore.shared.user?.roles?.contains("admin") == true && AppControlStore.shared.isOn("learn") &&
+        (matches("toolsHub.library", q) || ShelfItem.all.contains { !$0.guide && $0.matches(q) }) {
+      result.append(Entry(id: "toolsHub.library", icon: "library-outline", label: t("toolsHub.library")) {
+        Directory.record("toolsHub.library")
+        recent = Directory.recent
+        library = true
+      })
+    }
+    for (key, route, icon) in Directory.routes where matches(key, q) {
+      guard route != .profile || AuthStore.shared.isAuthenticated,
+            route.module.map({ AppControlStore.shared.isOn($0) }) ?? true,
+            route != .alarms || AlarmStore.shared.supported else { continue }
+      result.append(Entry(id: key, icon: icon, label: t(key)) {
+        dismiss()
+        HomeNavigation.shared.path.append(route)
+      })
+    }
+    return result
+  }
+
   var body: some View {
     let q = QuranSearch.normalize(search)
-    let routes = Directory.routes.filter { item in
-      (item.1 != .profile || AuthStore.shared.isAuthenticated) && (item.1.module.map { AppControlStore.shared.isOn($0) } ?? true) && (item.1 != .alarms || AlarmStore.shared.supported)
-    }
+    let results = entries(q)
+    let visible: [Entry] = q.isEmpty ? recent.compactMap { key in results.first { $0.id == key } } : []
     VStack(spacing: 12) {
       HStack {
         Text(t("toolsHub.search")).font(.headline).foregroundStyle(tokens.textPrimary)
@@ -184,57 +245,36 @@ struct SalahFinder: View {
       AppSearchField(text: $search, placeholder: t("toolsHub.search"), clearLabel: t("quran.clearSearch"))
       ScrollView {
         LazyVStack(spacing: 8) {
-          if q.isEmpty && !recent.isEmpty {
+          if !visible.isEmpty {
             HStack {
               Text(t("toolsHub.recent")).font(.subheadline).foregroundStyle(tokens.textSecondary)
               Spacer()
               CircleIconButton(icon: "trash-outline", accessibilityLabel: t("common.delete")) {
-                if !DebugLaunch.isIsolated { LocalStore.remove(Directory.storage) }
+                Directory.clear()
                 recent = []
               }
             }
-            ForEach(recent, id: \.self) { key in
-              if let entry = routes.first(where: { $0.0 == key }) { link(entry) }
+            ForEach(visible) { entry in
+              LibraryAction(icon: entry.icon, label: entry.label, action: entry.open)
             }
+            Text(t("homeSections.discover.label")).font(.subheadline).foregroundStyle(tokens.textSecondary)
+              .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 14).padding(.bottom, 6)
           }
-          if !q.isEmpty && AppControlStore.shared.isOn("quran") {
-            ForEach(QuranSearch.surahs(chapters, query: search)) { chapter in
-              LibraryAction(icon: "book-outline", label: surahName(chapter, withSuffix: true)) {
-                dismiss()
-                NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: RootView.Tab.quran)
-                QuranNavigation.shared.path = [.surah(chapter.id, nil)]
-              }
+          ForEach(results) { entry in
+            if !q.isEmpty || !recent.contains(entry.id) {
+              LibraryAction(icon: entry.icon, label: entry.label, action: entry.open)
             }
-          }
-          ForEach(tabs, id: \.0) { tab in
-            if AppControlStore.shared.isOn(tab.0) && matches("tabs." + tab.0, q) {
-              LibraryAction(icon: tab.2, label: t("tabs." + tab.0)) {
-                dismiss()
-                NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: tab.1)
-              }
-            }
-          }
-          if Localizer.shared.language == .tr && AuthStore.shared.user?.roles?.contains("admin") == true && AppControlStore.shared.isOn("learn") && (matches("toolsHub.library", q) || ShelfItem.all.contains { !$0.guide && $0.matches(q) }) {
-            LibraryAction(icon: "library-outline", label: t("toolsHub.library")) { library = true }
-          }
-          ForEach(routes, id: \.0) { entry in
-            if matches(entry.0, q) && (!q.isEmpty || !recent.contains(entry.0)) { link(entry) }
           }
           if matches("toolsHub.report", q) { LibraryAction(icon: "flag-outline", label: t("toolsHub.report")) { report = true } }
         }
-      }.scrollDismissesKeyboard(.interactively)
+      }.id(q).scrollDismissesKeyboard(.interactively)
     }.padding(16).learnBackground()
+      .onChange(of: Directory.storage) { _, _ in recent = Directory.recent }
       .sheet(isPresented: $report) { ProblemReport(screen: t("tabs.home")) }
       .sheet(isPresented: $library) { ResourceShelf(initial: matches("toolsHub.library", q) ? "" : search) }
   }
 
   private func matches(_ key: String, _ q: String) -> Bool { q.isEmpty || QuranSearch.normalize(t(key)).contains(q) }
-  private func link(_ entry: (String, HomeRoute, String)) -> some View {
-    LibraryAction(icon: entry.2, label: t(entry.0)) {
-      dismiss()
-      HomeNavigation.shared.path.append(entry.1)
-    }
-  }
 }
 
 private struct ShelfItem: Equatable {

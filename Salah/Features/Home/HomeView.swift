@@ -31,7 +31,7 @@ final class HomeModel {
 @Observable
 final class HomeNavigation {
   static let shared = HomeNavigation()
-  var path: [HomeRoute] = [] { didSet { if let route = path.last { Directory.record(route) } } }
+  var path: [HomeRoute] = [] { didSet { if path.count > oldValue.count, let route = path.last { Directory.record(route) } } }
   /// Konu ayetinden açılan Mushaf sayfası.
   var mushaf: QuranNavigation.Page?
 }

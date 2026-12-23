@@ -168,6 +168,7 @@ struct SurahDetailView: View {
     .safeAreaInset(edge: .bottom, spacing: 0) { if !readingOnly && !model.loading && !model.verses.isEmpty { bottomBar(settings).padding(.horizontal, 14).padding(.bottom, 6) } }
     .background { if sepia { palette.canvas.ignoresSafeArea() } else { Color.clear.environment(\.tokens, tokens).learnBackground() } }
     .toolbar(.hidden, for: .navigationBar)
+    .task(id: currentID) { Directory.record("surah." + String(currentID)) }
     .task(id: "\(currentID)-\(Localizer.shared.language.rawValue)") { await model.load(currentID) }
     .task(id: "\(currentID)-\(settings.tajweed)") { if settings.tajweed { await model.loadTajweed(currentID) } }
     .task(id: "\(currentID)-\(wordMode(settings))-\(audio.reciter)") {

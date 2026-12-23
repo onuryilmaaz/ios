@@ -4,6 +4,13 @@ import Testing
 
 @MainActor
 struct HomeLayoutReconcileTests {
+  @Test func recentSearchPromotesReopenedEntriesAndKeepsSix() {
+    let keys = ["tabs.learn", "qibla.title", "surah.1", "dua.title", "calendar.title", "tabs.quran"]
+    let next = Directory.updated(keys, with: "surah.1")
+    #expect(next == ["surah.1", "tabs.learn", "qibla.title", "dua.title", "calendar.title", "tabs.quran"])
+    #expect(Directory.updated(next, with: "toolsHub.library") == ["toolsHub.library"] + Array(next.prefix(5)))
+  }
+
   typealias S = HomeLayoutStore.Section
 
   @Test func discoverFollowsLocalPrayerTimes() {

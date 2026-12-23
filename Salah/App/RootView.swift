@@ -119,6 +119,9 @@ struct RootView: View {
       if atRoot, tab == .home { Task { await LocationWatch.check() } }
     }
     .onChange(of: tab) { _, next in
+      if let entry = Directory.tabs.first(where: { $0.1 == next }), !next.requiresAuthentication || AuthStore.shared.isAuthenticated {
+        Directory.record("tabs." + entry.0)
+      }
       TourStore.shared.cancel()
       if next == .home, HomeNavigation.shared.path.isEmpty { Task { await LocationWatch.check() } }
       if next == .learn { Task { await LearnSync.shared.sync(.open) } }
