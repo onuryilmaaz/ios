@@ -10,6 +10,7 @@ enum WidgetSync {
   /// Açılışta ve öne gelişte: dil, sunucu adresi, premium erişimi, bekleyen "Kıldım"lar, ayetler.
   static func activate() async {
     WidgetBridge.setLanguage(Localizer.shared.language.rawValue)
+    StudioSync.publish()
     WatchBridge.shared.push(force: true)
     WidgetBridge.setAPIURL(APIClient.shared.baseURL.absoluteString)
     // Premium kapalı: widget'lar herkese açık (RN: setPremiumStatus(!PREMIUM_ENABLED || isPremium)).

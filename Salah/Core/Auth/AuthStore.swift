@@ -120,6 +120,7 @@ final class AuthStore {
     NoticeHistory.shared.clear()
     user = nil
     OfflineQueue.shared.clear()
+    StudioSync.publish()
     GamificationStore.shared.reset()
     TrackerStore.shared.reset()
     InsightsStore.shared.reset()

@@ -6,6 +6,7 @@ struct SitePongLiveActivityWidgetBundle: WidgetBundle {
   var body: some Widget {
     // Home screen widgets
     PrayerTimesWidget()
+    StudioWidget()
     PrayerTrackerWidget()
     AmelWidget()
     InspirationWidget()

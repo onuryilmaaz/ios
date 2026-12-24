@@ -14,6 +14,9 @@ enum WidgetBridge {
     guard let ud = defaults, let data = try? JSONSerialization.data(withJSONObject: dict) else { return }
     if ud.data(forKey: key) == data { return }
     ud.set(data, forKey: key)
+    if ["salah_widget_data","salah_tracker_data","salah_daily_reading","salah_ramadan_data"].contains(key) {
+      WidgetCenter.shared.reloadTimelines(ofKind:"SalahStudio")
+    }
     if let kind { WidgetCenter.shared.reloadTimelines(ofKind: kind) } else { WidgetCenter.shared.reloadAllTimelines() }
   }
 

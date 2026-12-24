@@ -3411,5 +3411,50 @@
       "unread": "Baharu",
       "read": "Dibaca"
     }
+  },
+  "shortStudy": {
+    "review": "Review these words first",
+    "group": "Combined meaning of verses {{first}}–{{last}}",
+    "pending": "Preview awaiting instructor review",
+    "gusul": "How do I perform ghusl?",
+    "teyemmum": "How do I perform tayammum?",
+    "gusulNote": "Full ritual bath · 4 steps",
+    "teyemmumNote": "When water cannot be used · 4 steps",
+    "source": "Source · TDV Encyclopaedia of Islam",
+    "complete": "Completed · Review",
+    "gusulGuide": {
+      "title1": "Prepare",
+      "body1": "Prepare clean water. Remove dirt and anything that prevents water from reaching the skin. Wash your hands and any areas that need cleaning.",
+      "title2": "Make your intention and begin",
+      "title3": "Mouth and nose",
+      "title4": "Wash your whole body",
+      "body4": "Wash your head, including the roots of your hair and behind your ears, then your right and left sides. Leave no dry areas in your navel, skin folds or between fingers and toes. Rub your body and finish without interruption.",
+      "hanafi2": "Say Bismillah and intend ghusl in your heart. In the Hanafi school this intention is sunnah.",
+      "shafii2": "Say Bismillah. Intend ghusl in your heart as you start washing your body. Intention is obligatory.",
+      "maliki2": "Say Bismillah and intend ghusl as you start washing. Intention and rubbing the body are obligatory. Continue without interruption.",
+      "hanbali2": "Intend ghusl and begin with Bismillah. The Hanbali school requires intention. Say Bismillah if you remember.",
+      "hanafi3": "Rinse your mouth and wash the inside of your nose with water. Both are obligatory. You may then perform wudu.",
+      "shafii3": "Rinse your mouth and clean your nose with water. These are sunnah. You may continue with wudu.",
+      "slug": "gusul",
+      "maliki3": "Rinse your mouth and clean your nose with water. These are sunnah. You may continue with wudu.",
+      "hanbali3": "Rinse your mouth and wash the inside of your nose with water. Both are obligatory. You may then perform wudu."
+    },
+    "teyemmumGuide": {
+      "title1": "Check the reason",
+      "body1": "Tayammum is possible if water cannot be found after the required search or a valid obstacle prevents its use. This example uses clean earth that leaves dust on your hands. Remove barriers such as rings.",
+      "title2": "Timing and intention",
+      "title3": "Wipe your face and hands",
+      "title4": "Prepare for prayer",
+      "body4": "Wipe between your fingers. When water becomes available or the obstacle ends, use water for the wudu or ghusl required for your next prayer. Ask your teacher about special circumstances.",
+      "hanafi2": "You may perform tayammum before prayer time. Say Bismillah and intend tayammum to be able to pray.",
+      "shafii2": "Look for water after prayer time begins. If you cannot find it, say Bismillah. When taking the earth, intend to be able to offer the obligatory prayer. Maintain the intention as you start wiping your face. Renew for each obligatory prayer.",
+      "maliki2": "After prayer time begins, say Bismillah and intend tayammum to be able to offer the obligatory prayer. Follow the steps in sequence without delay and pray promptly. Renew for each obligatory prayer.",
+      "hanbali2": "After prayer time begins, say Bismillah. Specify whether it replaces wudu or ghusl and intend to be able to offer the obligatory prayer. Renew tayammum when prayer time ends.",
+      "hanafi3": "Lightly touch the earth with your palms. Wipe your entire face. Touch the earth again. Wipe your right arm with your left hand and your left arm with your right hand, including the elbows.",
+      "maliki3": "Lightly touch the earth with your palms. Wipe your face, then your hands including the wrists. Wiping to the wrists is obligatory. A second touch of the earth and wiping to the elbows is sunnah.",
+      "slug": "teyemmum",
+      "shafii3": "Lightly touch the earth with your palms. Wipe your entire face. Touch the earth again. Wipe your right arm with your left hand and your left arm with your right hand, including the elbows.",
+      "hanbali3": "Lightly touch the earth with your palms. Wipe your face, immediately followed by your hands including the wrists. Wiping to the wrists is obligatory. A second touch of the earth and wiping to the elbows is sunnah."
+    }
   }
 }

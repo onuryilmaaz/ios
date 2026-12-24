@@ -44,6 +44,7 @@ struct ProfileView: View {
           hero(user)
             .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 14)
 
+          if let user { PlusEntry(id: user.id).id(user.id) }
           BadgeShowcase().tourAnchor("profile.badges").padding(.horizontal, 14).padding(.bottom, 0)
 
           sectionTitle(t("profile.personalInfo"))

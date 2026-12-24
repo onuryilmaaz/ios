@@ -63,6 +63,7 @@ targets:
       - path: Shared/mobile/widget-src/SalahMomentAttributes.swift
       # Canlı Etkinlik düğmeleri uygulamanın sürecinde çalışır; widget uzantısı aynı dosyayı derler (SALAH_WIDGET).
       - path: Shared/mobile/widget-src/SalahMomentIntents.swift
+      - path: Shared/mobile/widget-src/Extension/StudioFace.swift
       - path: Shared/mobile/widget-src/Extension/WidgetL10n.swift
       # RN kaynaklarının bu depoya alınmış kopyaları
       - path: Shared/mobile/src/i18n/locales

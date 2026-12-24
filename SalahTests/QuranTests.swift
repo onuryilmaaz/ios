@@ -110,6 +110,23 @@ struct QuranReadingTests {
 
 @MainActor
 struct QuranSearchAndAudioTests {
+  @Test func plusPlanRespectsBudgetAndProgress() {
+    var p = PlusPlan(first:4,last:30,start:0,span:7)
+    #expect(p.session(0,3,true).1 == 3)
+    p.shortDay = 0
+    #expect(p.session(0,3,true).1 == 1)
+    p.complete(0,4,true)
+    p.complete(0,4,true)
+    #expect(p.next == 5)
+    #expect(p.session(0,3,true).1 == 0)
+    #expect(p.suggestion(7) == 5)
+    p.suggested = 7
+    #expect(p.suggestion(10) == nil)
+    p.days = [1]
+    #expect(p.session(0,0,true).1 == 0)
+    #expect(p.session(11,0,true).1 == 5)
+  }
+
   @Test func timedWordsRespectBoundariesAndMissingData() {
     let parts = [[0, 1, 600, 970], [1, 2, 980, 1560]]
     #expect(ChapterTiming.word(parts, 2, 600) == 0)

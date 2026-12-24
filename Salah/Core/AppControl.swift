@@ -171,12 +171,14 @@ final class AppControlStore {
     /// Panelin ana sayfa varsayılanı.
     var homeLayout: HomeLayout?
     var socialLinks: [String: String]?
+    var plus: PlusSettings?
   }
 
   private struct Config: Decodable {
     var features: [String]?
     var homeLayout: HomeLayout?
     var socialLinks: [String: String]?
+    var plus: PlusSettings?
     var modules: [String: AppControlLogic.ModuleState]?
     var announcements: [AppControlLogic.Announcement]?
     var ios: UpdatePolicy.Server?
@@ -200,7 +202,7 @@ final class AppControlStore {
   private init() {
     #if DEBUG
     if let raw = UserDefaults.standard.string(forKey: "SalahDebugControl"), let data = Data(base64Encoded: raw), let value = try? JSONDecoder().decode(Config.self, from: data) {
-      snapshot = Snapshot(modules: value.modules, announcements: value.announcements, content: value.content, features: value.features, homeLayout: value.homeLayout, socialLinks: value.socialLinks)
+      snapshot = Snapshot(modules: value.modules, announcements: value.announcements, content: value.content, features: value.features, homeLayout: value.homeLayout, socialLinks: value.socialLinks, plus: value.plus)
       maintenance = value.maintenance
       return
     }
@@ -315,9 +317,11 @@ final class AppControlStore {
     maintenance = fresh.maintenance
     // Sunucu ayarları okuyamadıysa alanlar gelmez: elde olan korunur.
     guard fresh.modules != nil || fresh.announcements != nil else { return }
-    let next = Snapshot(modules: fresh.modules, announcements: fresh.announcements, content: fresh.content, features: fresh.features, homeLayout: fresh.homeLayout, socialLinks: fresh.socialLinks)
+    let next = Snapshot(modules: fresh.modules, announcements: fresh.announcements, content: fresh.content, features: fresh.features, homeLayout: fresh.homeLayout, socialLinks: fresh.socialLinks, plus: fresh.plus)
     snapshot = next
     LocalStore.encode(next, for: Self.key)
+    StudioSync.publish()
+    await StudioSync.refreshAccess()
   }
 
   private var seen: Set<String> {
@@ -465,4 +469,16 @@ struct AnnouncementBanners: View {
       .onAppear { store.markViewed(item.id) }
     }
   }
+}
+
+struct PlusSettings: Codable, Equatable {
+  var studio: StudioPolicy?
+  var audience = "admin"
+  var headline = "Her gün biraz daha ilerle."
+  var shortSession = true
+  var weekly = true
+  var trial = false
+  var monthly = 4999
+  var annual = 49999
+  var preferred = "annual"
 }
