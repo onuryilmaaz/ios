@@ -34,7 +34,7 @@ struct StudioProvider:TimelineProvider {
     let expiry=ud?.object(forKey:"studio.until") as? Date ?? .distantPast
     let key=expiry>date ? "studio.active":"studio.free"
     guard let raw=ud?.data(forKey:key),let design=try? JSONDecoder().decode(StudioDesign.self,from:raw) else {
-      return StudioEntry(date:date,design:StudioDesign(blocks:["note"],note:"Profil · Salah Studio"),content:StudioContent())
+      return StudioEntry(date:date,design:StudioDesign(blocks:["note"],note:"Ana sayfa · Salah Studio"),content:StudioContent())
     }
     let w=WidgetData.load(at:date),done=TrackerData.load(at:date)?.completedPrayers ?? []
     let win=computePrayerWindow(data:w,completed:done,at:date)
@@ -89,7 +89,7 @@ struct StudioWidget:Widget {
   var body:some WidgetConfiguration {
     StaticConfiguration(kind:"SalahStudio",provider:StudioProvider()) { e in
       StudioDisplay(entry:e)
-    }.configurationDisplayName("Salah Studio").description("Profilde tasarladığın kişisel widget.")
-      .supportedFamilies([.systemSmall,.systemMedium,.systemLarge,.accessoryRectangular]).contentMarginsDisabled()
+    }.configurationDisplayName("Salah Studio").description("Salah Studio ile tasarladığın kişisel widget.")
+      .supportedFamilies(StudioFormat.supportedFamilies).contentMarginsDisabled()
   }
 }

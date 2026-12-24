@@ -13,7 +13,7 @@ final class HomeLayoutStore {
   static let shared = HomeLayoutStore()
 
   enum Key: String, Codable, CaseIterable, Sendable {
-    case prayerTracker, streak, quickActions, dailyInspiration, dayRing, alarms, kaza, dhikr, prayerLock, discover
+    case prayerTracker, streak, quickActions, dailyInspiration, dayRing, alarms, kaza, dhikr, prayerLock, discover, studio
 
     var labelKey: String { "homeSections.\(rawValue).label" }
     var descriptionKey: String { "homeSections.\(rawValue).description" }
@@ -28,6 +28,7 @@ final class HomeLayoutStore {
       case .kaza: "hourglass-outline"
       case .dhikr: "finger-print-outline"
       case .prayerLock: "lock-closed-outline"
+      case .studio: "sparkles"
       case .discover: "compass-outline"
       }
     }
@@ -45,6 +46,7 @@ final class HomeLayoutStore {
     .init(key: .prayerLock, visible: true),
     .init(key: .streak, visible: true),
     .init(key: .quickActions, visible: true),
+    .init(key: .studio, visible: true),
     .init(key: .dhikr, visible: true),
     .init(key: .discover, visible: true),
     .init(key: .dailyInspiration, visible: true),
@@ -89,6 +91,7 @@ final class HomeLayoutStore {
     case .alarms: return AppControlStore.shared.isOn("alarms")
     case .dhikr: return AppControlStore.shared.isOn("dhikr")
     case .kaza: return KazaStore.shared.available
+    case .studio: return PlusEntry.studioAvailable
     case .discover: return HomeDiscoverCard.available
     case .prayerLock:
       // Yalnız iOS (Ekran Süresi); Android'de bu kart yok.

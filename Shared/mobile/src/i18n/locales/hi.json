@@ -764,6 +764,10 @@
     "toggleA11y": "{{label}} कार्ड दिखाएं"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "अपने फ़ोन के लिए अपनी पसंद का विजेट बनाएँ"
+    },
     "discover": {
       "label": "खोजें",
       "description": "ज़िक्र, विषय, कहानियाँ और बहुत कुछ"

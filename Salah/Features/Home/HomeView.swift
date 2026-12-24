@@ -258,6 +258,8 @@ struct HomeView: View {
       if isAuthenticated { StreakCard(onCircles: StreakCircleAPI.available ? { push(.circles) } : nil).tourAnchor("home.streak") }
     case .quickActions:
       if isAuthenticated { QuickActionsCard { push($0) }.tourAnchor("home.quickActions") }
+    case .studio:
+      if let user=AuthStore.shared.user { PlusEntry(id:user.id,studio:true).id(user.id) }
     case .discover:
       HomeDiscoverCard(times: model.today?.times) { push($0) }.tourAnchor("home.discover")
     case .dailyInspiration:

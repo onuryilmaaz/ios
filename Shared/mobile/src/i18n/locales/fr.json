@@ -764,6 +764,10 @@
     "toggleA11y": "Afficher la carte {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Crée un widget personnalisé pour ton téléphone"
+    },
     "discover": {
       "label": "Découvrir",
       "description": "Invocations, thèmes, récits et plus"

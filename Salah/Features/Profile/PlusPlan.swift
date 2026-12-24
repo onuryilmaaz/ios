@@ -110,11 +110,56 @@ struct PlusPlan: Codable, Equatable {
   }
 }
 
+private struct StudioLaunchCard:View {
+  let action:()->Void
+  var body:some View {
+    Button(action:action) {
+      VStack(alignment:.leading,spacing:10) {
+        HStack(spacing:6) {
+          Ionicon("sparkles",size:14,color:studioColor("FFE2A2"))
+          Text("WIDGET ATÖLYESİ").font(.system(size:10,weight:.bold)).tracking(1.4)
+        }.foregroundStyle(studioColor("FFE2A2"))
+        Text("Salah Studio").font(.system(size:27,weight:.bold,design:.serif))
+          .foregroundStyle(studioColor("FFFAE9")).lineLimit(1).minimumScaleFactor(0.7)
+        HStack(spacing:10) {
+          Text("Tasarla").font(.system(size:14,weight:.bold))
+          Ionicon("arrow-forward",size:16,color:studioColor("07372F"))
+        }.foregroundStyle(studioColor("07372F")).padding(.horizontal,16).frame(minHeight:34)
+          .background(LinearGradient(colors:[studioColor("FFF1C1"),studioColor("F8C164")],startPoint:.leading,endPoint:.trailing),in:Capsule())
+      }.padding(.vertical,17).padding(.leading,20).padding(.trailing,122)
+        .frame(maxWidth:.infinity,alignment:.leading)
+        .background {
+          GeometryReader { geo in
+            let width=min(geo.size.width*0.65,270)
+            ZStack(alignment:.trailing) {
+              studioColor("052D2B")
+              ZStack {
+                Image("plus_sky").resizable()
+                Image("plus_studio").resizable().scaledToFit().scaleEffect(1.14)
+              }.frame(width:width,height:width/1.5).offset(x:width*0.12)
+            }.frame(width:geo.size.width,height:geo.size.height)
+              .overlay(LinearGradient(stops:[.init(color:studioColor("094F46"),location:0),.init(color:studioColor("052D2B"),location:0.44),.init(color:.clear,location:0.68)],startPoint:.leading,endPoint:.trailing))
+          }
+        }
+        .clipShape(RoundedRectangle(cornerRadius:23))
+        .overlay { RoundedRectangle(cornerRadius:23).strokeBorder(studioColor("F8D38D").opacity(0.45)) }
+    }.buttonStyle(PressableStyle(pressedOpacity:0.85))
+      .accessibilityLabel("Salah Studio, widget tasarla")
+      .padding(.horizontal,14).padding(.bottom,10.5)
+  }
+}
+
 struct PlusEntry: View {
+  static var studioAvailable:Bool {
+    let config=AppControlStore.shared.snapshot.plus ?? PlusSettings()
+    let admin=DebugLaunch.isIsolated || AuthStore.shared.user?.roles?.contains("admin")==true
+    return AuthStore.shared.user != nil && Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran")
+      && config.studio?.enabled != false && (config.audience=="pilot" || (admin && config.audience=="admin"))
+  }
   let id: String
   @Environment(\.tokens) private var colors
   @State private var plan: PlusPlan?
-  @State private var studio = false
+  let studio:Bool
   @State private var open = false
   @State private var edit = false
   @State private var offer = true
@@ -129,9 +174,10 @@ struct PlusEntry: View {
   private var admin: Bool { DebugLaunch.isIsolated || AuthStore.shared.user?.roles?.contains("admin") == true }
   private var visible: Bool { config.audience == "pilot" || (config.audience == "admin" && admin) }
   private var unlocked: Bool { visible && (admin || now < until) }
-  init(id:String) {
+  init(id:String,studio:Bool=false) {
+    self.studio=studio
     self.id = id
-    _plan = State(initialValue: DebugLaunch.isIsolated ? nil : LocalStore.decode(PlusPlan.self,"plus.study.v2."+id))
+    _plan = State(initialValue: (studio || DebugLaunch.isIsolated) ? nil : LocalStore.decode(PlusPlan.self,"plus.study.v2."+id))
   }
   private func access(_ start: Bool) {
     guard !busy, !admin, visible, AuthStore.shared.user?.id == id else { return }
@@ -164,20 +210,22 @@ struct PlusEntry: View {
   var body: some View {
     if Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran") && (visible || plan != nil) {
       let policy=config.studio ?? StudioPolicy()
-      if visible && policy.enabled {
-        LibraryAction(icon:"grid-outline",label:"Salah Studio  ·  Widget tasarla") {
-          studio=true;offer=false;open=true;now=Date();access(false)
-        }.padding(.horizontal,14).padding(.bottom,12)
+      Group {
+        if studio {
+          if Self.studioAvailable {
+            StudioLaunchCard { offer=false;open=true;now=Date();access(false) }
+          }
+        } else {
+          LibraryAction(icon:"sparkles-outline",label:"Salah Plus  ·  "+(plan?.name ?? "Programı keşfet")) {
+            now = Date()
+            day = PlusPlan.today
+            offer = visible && (plan == nil || !unlocked)
+            edit = false
+            open = true
+            access(false)
+          }.padding(.horizontal,14).padding(.bottom,14)
+        }
       }
-      LibraryAction(icon:"sparkles-outline",label:"Salah Plus  ·  "+(plan?.name ?? "Programı keşfet")) {
-        studio=false
-        now = Date()
-        day = PlusPlan.today
-        offer = visible && (plan == nil || !unlocked)
-        edit = false
-        open = true
-        access(false)
-      }.padding(.horizontal,14).padding(.bottom,14)
         .fullScreenCover(isPresented:$open) {
           Group {
             if studio && visible && policy.enabled {

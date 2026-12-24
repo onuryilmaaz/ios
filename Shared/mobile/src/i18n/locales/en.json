@@ -756,6 +756,10 @@
     "toggleA11y": "Show {{label}} card"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Design a custom widget for your phone"
+    },
     "discover": {
       "label": "Discover",
       "description": "Dhikr, topics, stories and more"

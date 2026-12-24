@@ -756,6 +756,10 @@
     "toggleA11y": "إظهار بطاقة {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "صمّم ويدجت مخصّصة لهاتفك"
+    },
     "discover": {
       "label": "استكشف",
       "description": "الأذكار والمواضيع والقصص والمزيد"

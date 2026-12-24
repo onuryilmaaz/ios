@@ -764,6 +764,10 @@
     "toggleA11y": "Показывать карточку «{{label}}»"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Создайте собственный виджет для телефона"
+    },
     "discover": {
       "label": "Обзор",
       "description": "Зикры, темы, истории и многое другое"

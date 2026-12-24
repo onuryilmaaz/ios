@@ -764,6 +764,10 @@
     "toggleA11y": "Tampilkan kartu {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Desain widget khusus untuk ponselmu"
+    },
     "discover": {
       "label": "Jelajahi",
       "description": "Zikir, topik, kisah, dan lainnya"

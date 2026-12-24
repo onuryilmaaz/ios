@@ -756,6 +756,10 @@
     "toggleA11y": "{{label}} kartını göster"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Telefonun için özel widget tasarla"
+    },
     "discover": {
       "label": "Keşfet",
       "description": "Zikirler, konular, kıssalar ve daha fazlası"

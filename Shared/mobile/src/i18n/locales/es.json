@@ -764,6 +764,10 @@
     "toggleA11y": "Mostrar tarjeta {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Diseña un widget personalizado para tu teléfono"
+    },
     "discover": {
       "label": "Descubrir",
       "description": "Dhikr, temas, relatos y más"

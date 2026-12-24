@@ -22,6 +22,14 @@ struct HomeLayoutReconcileTests {
     for (time, suggestion) in cases { #expect(HomeDiscoverCard.suggestion(at: time, times: times) == suggestion) }
   }
 
+  @Test func studioMigratesOnceAndKeepsCustomPosition() {
+    let existing=HomeLayoutStore.defaults.filter { $0.key != .studio }
+    let layout=HomeLayoutStore.reconcile(existing)
+    #expect(layout.firstIndex { $0.key == .studio } == layout.firstIndex { $0.key == .quickActions }! + 1)
+    let hidden=[S(key:.studio,visible:false)]+existing
+    #expect(HomeLayoutStore.reconcile(hidden)==hidden)
+  }
+
   @Test func keepsUserOrderAndVisibility() {
     let stored = HomeLayoutStore.defaults.reversed().map { S(key: $0.key, visible: $0.key != .streak) }
     let result = HomeLayoutStore.reconcile(Array(stored))

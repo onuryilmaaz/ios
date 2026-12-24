@@ -764,6 +764,10 @@
     "toggleA11y": "{{label}} কার্ড দেখান"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "আপনার ফোনের জন্য নিজের মতো উইজেট তৈরি করুন"
+    },
     "discover": {
       "label": "আবিষ্কার",
       "description": "জিকির, বিষয়, কাহিনি ও আরও অনেক কিছু"

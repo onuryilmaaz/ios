@@ -764,6 +764,10 @@
     "toggleA11y": "{{label}} کارڈ دکھائیں"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "اپنے فون کے لیے اپنی پسند کا ویجیٹ بنائیں"
+    },
     "discover": {
       "label": "دریافت کریں",
       "description": "اذکار، موضوعات، قصے اور مزید"

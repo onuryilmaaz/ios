@@ -764,6 +764,10 @@
     "toggleA11y": "Karte {{label}} anzeigen"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Gestalte dein eigenes Widget fürs Smartphone"
+    },
     "discover": {
       "label": "Entdecken",
       "description": "Dhikr, Themen, Geschichten und mehr"

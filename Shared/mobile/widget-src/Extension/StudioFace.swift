@@ -14,14 +14,68 @@ func studioGradient(_ key:String) -> LinearGradient {
   let pair=studioPalette[studioThemes.firstIndex(of:key) ?? 0]
   return LinearGradient(colors:pair.split(separator:" ").map { studioColor(String($0)) },startPoint:.topLeading,endPoint:.bottomTrailing)
 }
+// Representative iPhone canvases in points. WidgetKit supplies the actual size at runtime.
+enum StudioFormat:Int,CaseIterable,Identifiable {
+  case small,medium,large,extraLarge
+  var id:Int { rawValue }
+  var title:String {
+    switch self {
+    case .small: "Küçük"
+    case .medium: "Orta"
+    case .large: "Büyük"
+    case .extraLarge: "Ekstra Büyük"
+    }
+  }
+  var canvas:CGSize {
+    switch self {
+    case .small: CGSize(width:158,height:158)
+    case .medium: CGSize(width:338,height:158)
+    case .large: CGSize(width:338,height:354)
+    case .extraLarge: CGSize(width:338,height:550)
+    }
+  }
+  static var supportedFamilies:[WidgetFamily] {
+    var result:[WidgetFamily]=[.systemSmall,.systemMedium,.systemLarge]
+    #if compiler(>=6.4)
+    if #available(iOS 27.0,*) { result.append(.systemExtraLargePortrait) }
+    #endif
+    result.append(.accessoryRectangular)
+    return result
+  }
+}
+
+struct StudioStyle: Codable,Equatable {
+  var align:String?
+  var scale:Int?
+  var ink:String?
+  var serif:Bool?
+  var space=100
+  var bold:Bool?
+}
 struct StudioDesign: Codable,Equatable,Identifiable {
   var id="", name="Benim günüm", theme="emerald"
   var blocks=["prayer","timer","times"]
   var align="center", serif=false, plus=false
   var image:String?
   var note="", scale=100, opacity=45, icons=true, ink="", source="", size=1
+  var styles:[String:StudioStyle]?
+  func style(_ k:String)->StudioStyle { styles?[k] ?? StudioStyle() }
+  mutating func setStyle(_ k:String,_ style:StudioStyle) {
+    var map=styles ?? [:]
+    map[k]=style==StudioStyle() ? nil : style
+    styles=map.isEmpty ? nil : map
+  }
+  func weight(_ k:String)->CGFloat {
+    let base:CGFloat=k=="timer" ? 1.65 : ["verse","dua"].contains(k) ? 1.8 : 1
+    return base*CGFloat(min(180,max(60,style(k).space)))/100
+  }
+  func rowAt(_ y:CGFloat,height:CGFloat)->String? {
+    var cursor=(y-12)/max(1,height-24)*blocks.map(weight).reduce(0,+)
+    for k in blocks { cursor-=weight(k);if cursor<=0 { return k } }
+    return blocks.last
+  }
   var premium:Bool {
-    plus || !studioThemes.prefix(3).contains(theme) || image != nil || serif || scale != 100 || align != "center" || !ink.isEmpty || !icons
+    blocks.contains { style($0) != StudioStyle() } || plus || !studioThemes.prefix(3).contains(theme) || image != nil || serif || scale != 100 || align != "center" || !ink.isEmpty || !icons
   }
 }
 struct StudioTemplate: Codable,Equatable {
@@ -67,7 +121,6 @@ struct StudioFace:View {
   private var light:Bool { ["cream","mint","rose"].contains(key) && design.image==nil }
   private var ink:Color { studioColor(design.ink.isEmpty ? (light ? "15382F":"FFFAE9") : design.ink) }
   private var accent:Color { studioColor(light ? "805825":"FFDA87") }
-  private var alignment:Alignment { design.align=="left" ? .leading : design.align=="right" ? .trailing : .center }
   var backdrop:some View {
     GeometryReader { g in
       ZStack {
@@ -84,30 +137,37 @@ struct StudioFace:View {
       }.frame(width:g.size.width,height:g.size.height).clipped()
     }
   }
-  private func weight(_ k:String) -> CGFloat { k=="timer" ? 1.65 : ["verse","dua"].contains(k) ? 1.8 : 1 }
-  @ViewBuilder private func line(_ k:String, height:CGFloat,width:CGFloat) -> some View {
+  @ViewBuilder private func line(_ k:String, height:CGFloat,width:CGFloat,magnification:CGFloat) -> some View {
+    let style=design.style(k)
+    let align=style.align ?? design.align
+    let alignment:Alignment=align=="left" ? .leading : align=="right" ? .trailing : .center
     let timer=k=="timer"
     let first=design.blocks.first==k
     let big=timer || design.blocks.count==1
-    let size=min(height*0.68,(timer ? min(42,width/5.8) : big ? 24:16)*CGFloat(design.scale)/100)
-    let text=k=="note" ? design.note : content.text[k] ?? ((studioNames[k] ?? "")+" · —")
+    let base:CGFloat=timer ? min(42*magnification,width/5.8) : (big ? 24:16)*magnification
+    let size=min(height*0.68,base*CGFloat(style.scale ?? design.scale)/100)
+    let compactTimes=k=="times" && width<240
+    let raw=k=="note" ? design.note : content.text[k] ?? ((studioNames[k] ?? "")+" · —")
+    let text=compactTimes ? raw.split(separator:" ").joined(separator:" ") : raw
     Group {
       if timer,let end=content.end,end>date {
         Text(timerInterval:date...end,countsDown:true).monospacedDigit()
       } else {
-        Text((design.icons && first && !timer ? "✦  ":"")+text)
+        Text((design.icons && first && !timer && !compactTimes ? "✦  ":"")+text)
       }
-    }.multilineTextAlignment(design.align=="left" ? .leading : design.align=="right" ? .trailing : .center)
-      .font(.system(size:max(8,size),weight:big || first ? .bold : .regular,design:design.serif ? .serif : .default))
-      .foregroundStyle(first && !timer && design.image==nil ? accent:ink)
-      .lineLimit(["note","verse","dua"].contains(k) ? 5 : 1).minimumScaleFactor(0.56)
+    }.multilineTextAlignment(align=="left" ? .leading : align=="right" ? .trailing : .center)
+      .font(.system(size:max(8,size),weight:(style.bold ?? (big || first)) ? .bold : .regular,design:(style.serif ?? design.serif) ? .serif : .default))
+      .fontWidth(compactTimes ? .condensed : .standard)
+      .foregroundStyle(style.ink.map(studioColor) ?? (first && !timer && design.image==nil && design.ink.isEmpty ? accent:ink))
+      .lineLimit(["note","verse","dua"].contains(k) ? 5 : 1).minimumScaleFactor(compactTimes ? 0.36:0.56)
       .frame(width:max(1,width-26),height:max(1,height),alignment:alignment)
   }
   var body:some View {
     GeometryReader { g in
-      let unit=max(1,g.size.height-24)/max(1,design.blocks.map(weight).reduce(0,+))
+      let magnification:CGFloat=g.size.height>420 ? 1.42 : g.size.height>255 ? 1.18 : 1
+      let unit=max(1,g.size.height-24)/max(1,design.blocks.map(design.weight).reduce(0,+))
       VStack(spacing:0) {
-        ForEach(design.blocks,id:\.self) { k in line(k,height:unit*weight(k),width:g.size.width) }
+        ForEach(design.blocks,id:\.self) { k in line(k,height:unit*design.weight(k),width:g.size.width,magnification:magnification) }
       }.frame(width:g.size.width,height:g.size.height)
     }
   }

@@ -764,6 +764,10 @@
     "toggleA11y": "Mostra la scheda {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Crea un widget personalizzato per il tuo telefono"
+    },
     "discover": {
       "label": "Scopri",
       "description": "Dhikr, temi, racconti e altro"

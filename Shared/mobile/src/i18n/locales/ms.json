@@ -764,6 +764,10 @@
     "toggleA11y": "Papar kad {{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "Reka widget tersuai untuk telefon anda"
+    },
     "discover": {
       "label": "Teroka",
       "description": "Zikir, topik, kisah dan banyak lagi"

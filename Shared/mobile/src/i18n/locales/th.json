@@ -764,6 +764,10 @@
     "toggleA11y": "แสดงการ์ด{{label}}"
   },
   "homeSections": {
+    "studio": {
+      "label": "Salah Studio",
+      "description": "ออกแบบวิดเจ็ตสำหรับโทรศัพท์ของคุณ"
+    },
     "discover": {
       "label": "สำรวจ",
       "description": "ซิกร์ หัวข้อ เรื่องราว และอื่น ๆ"
