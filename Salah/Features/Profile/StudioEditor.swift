@@ -7,14 +7,16 @@ import PhotosUI
   static func book(_ id:String)->StudioBook { LocalStore.decode(StudioBook.self,key(id)) ?? StudioBook() }
   static func refreshAccess() async {
     guard !DebugLaunch.isIsolated,let user=AuthStore.shared.user,
-      AppControlStore.shared.snapshot.plus?.audience=="pilot",
-      user.roles?.contains("admin") != true,
-      LocalStore.string(key(user.id)) != nil else { return }
+      AppControlStore.shared.snapshot.plus?.audience != "off",
+      (AppControlStore.shared.snapshot.plus?.learnPremium == true || LocalStore.string(key(user.id)) != nil) else { return }
     struct Response:Decodable { struct Access:Decodable { let seconds:Int };let data:Access }
     guard let result=try? await APIClient.shared.get("/premium/plus-access",as:Response.self),
           AuthStore.shared.user?.id==user.id else { return }
+    let expiry=Date().addingTimeInterval(Double(result.data.seconds))
+    AppControlStore.shared.plusAccess=(user.id,expiry)
+    guard LocalStore.string(key(user.id)) != nil else { return }
     var current=book(user.id)
-    current.until=Date().addingTimeInterval(Double(result.data.seconds))
+    current.until=expiry
     LocalStore.encode(current,for:key(user.id))
     publish()
   }
@@ -34,7 +36,7 @@ import PhotosUI
     var list=[StudioDesign]()
     if visible,let id=user?.id {
       let b=book(id)
-      until=admin ? .distantFuture : b.until
+      until=b.until
       list=b.items.compactMap { item in
         var d=item
         d.blocks=d.blocks.filter { policy.keys.contains($0) }
@@ -47,7 +49,7 @@ import PhotosUI
       }
     }
     put("studio.active",list.first.flatMap { try? JSONEncoder().encode($0) })
-    put("studio.free",list.first(where:{ !$0.premium }).flatMap { try? JSONEncoder().encode($0) })
+    put("studio.free",plus.studioPlusOnly == true ? nil : list.first(where:{ !$0.premium }).flatMap { try? JSONEncoder().encode($0) })
     if ud.object(forKey:"studio.until") as? Date != until { ud.set(until,forKey:"studio.until");changed=true }
     if ud.dictionary(forKey:"studio.facts") as? [String:String] != facts { ud.set(facts,forKey:"studio.facts");changed=true }
     if changed { WidgetCenter.shared.reloadTimelines(ofKind:"SalahStudio") }

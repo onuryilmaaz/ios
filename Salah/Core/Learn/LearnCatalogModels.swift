@@ -22,11 +22,15 @@ enum LearnAccessRule {
   }
 }
 
-/// iOS'ta henüz premium durumu (RevenueCat) yok; premium sunucuda ve mağazada kapalı (`PREMIUM_ENABLED/ENFORCED=false`),
-/// yani hiçbir şey kilitlenmez. Premium geri açılınca bu iki değer gerçek bayraklara bağlanır.
 enum LearnPremiumState {
-  static var enforced: Bool { false }
-  static var isPremium: Bool { false }
+  static var enforced: Bool {
+    guard let plus = AppControlStore.shared.snapshot.plus, plus.learnPremium == true else { return false }
+    return plus.audience == "pilot" || (plus.audience == "admin" && AuthStore.shared.user?.roles?.contains("admin") == true)
+  }
+  static var isPremium: Bool {
+    guard let access = AppControlStore.shared.plusAccess else { return false }
+    return access.id == AuthStore.shared.user?.id && access.until > Date()
+  }
 }
 
 /// Katalog belgesi. Ad çakışmasın diye `LearnCatalog` (veri dosyası yükleyici) ayrıdır.

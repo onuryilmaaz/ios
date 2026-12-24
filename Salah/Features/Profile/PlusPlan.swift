@@ -173,14 +173,14 @@ struct PlusEntry: View {
   private var config: PlusSettings { AppControlStore.shared.snapshot.plus ?? PlusSettings() }
   private var admin: Bool { DebugLaunch.isIsolated || AuthStore.shared.user?.roles?.contains("admin") == true }
   private var visible: Bool { config.audience == "pilot" || (config.audience == "admin" && admin) }
-  private var unlocked: Bool { visible && (admin || now < until) }
+  private var unlocked: Bool { visible && max(now,Date()) < until }
   init(id:String,studio:Bool=false) {
     self.studio=studio
     self.id = id
     _plan = State(initialValue: (studio || DebugLaunch.isIsolated) ? nil : LocalStore.decode(PlusPlan.self,"plus.study.v2."+id))
   }
   private func access(_ start: Bool) {
-    guard !busy, !admin, visible, AuthStore.shared.user?.id == id else { return }
+    guard !busy, visible, AuthStore.shared.user?.id == id else { return }
     busy = true
     message = ""
     Task {
@@ -192,23 +192,25 @@ struct PlusEntry: View {
       do {
         let raw = try await APIClient.shared.send(start ? "POST":"GET","/premium/plus-access",body:start ? .object([:]) : nil)
         let data = try JSONDecoder().decode(Response.self,from:raw).data
+        guard AuthStore.shared.user?.id == id else { return }
         paid = data.paid
         used = data.used
         now = Date()
         until = now.addingTimeInterval(Double(data.seconds))
+        AppControlStore.shared.plusAccess=(id,until)
         if data.seconds > 0 { offer = false }
         else if start || used { message = used ? "Deneme süren sona erdi. Kayıtların korunuyor." : "Deneme şu anda kapalı." }
       } catch { message = "Erişim kontrol edilemedi. Bağlantını kontrol et." }
     }
   }
   private func save(_ value: PlusPlan) {
-    guard AuthStore.shared.user?.id == id, unlocked else { return }
+    guard AuthStore.shared.user?.id == id, unlocked, config.program != false else { return }
     if !DebugLaunch.isIsolated { LocalStore.encode(value,for:"plus.study.v2."+id) }
     plan = value
     edit = false
   }
   var body: some View {
-    if Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran") && (visible || plan != nil) {
+    if Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran") && visible && (studio || config.program != false || config.learnPremium == true || config.studio?.enabled != false) {
       let policy=config.studio ?? StudioPolicy()
       Group {
         if studio {
@@ -216,7 +218,7 @@ struct PlusEntry: View {
             StudioLaunchCard { offer=false;open=true;now=Date();access(false) }
           }
         } else {
-          LibraryAction(icon:"sparkles-outline",label:"Salah Plus  ·  "+(plan?.name ?? "Programı keşfet")) {
+          LibraryAction(icon:"sparkles-outline",label:"Salah Plus  ·  "+(config.program == false ? "Üyeliğim" : plan?.name ?? "Programı keşfet")) {
             now = Date()
             day = PlusPlan.today
             offer = visible && (plan == nil || !unlocked)
@@ -228,25 +230,33 @@ struct PlusEntry: View {
       }
         .fullScreenCover(isPresented:$open) {
           Group {
-            if studio && visible && policy.enabled {
+            if busy && until == .distantPast {
+              VStack { ProgressView("Erişim kontrol ediliyor…"); Button("Kapat") { open=false } }
+            } else if !studio && config.program == false && !unlocked {
+              PlusOffer(config:config,busy:busy,used:used,message:message,hasPlan:false,close:{open=false},history:{}) {
+                if config.trial && !used { access(true) } else { open=false }
+              }
+            } else if studio && visible && policy.enabled && (unlocked || config.studioPlusOnly != true) {
               StudioEditor(id:id,policy:policy,access:unlocked,until:until,exit:{open=false},upgrade:{offer=true})
                 .fullScreenCover(isPresented:$offer) {
-                  PlusOffer(studioFirst:true,config:config,admin:admin,busy:busy,used:used || unlocked,message:message,hasPlan:false,
+                  PlusOffer(studioFirst:true,config:config,busy:busy,used:used || unlocked,message:message,hasPlan:false,
                     close:{offer=false},history:{}) {
                       if config.trial && !used && !unlocked { access(true) } else { offer=false }
                     }
                 }
-            } else if visible && (offer || (!unlocked && plan == nil)) {
-              PlusOffer(config:config,admin:admin,busy:busy,used:used || unlocked,message:message,hasPlan:plan != nil,
+            } else if visible && (offer || (!unlocked && (studio || plan == nil))) {
+              PlusOffer(config:config,busy:busy,used:used || unlocked,message:message,hasPlan:plan != nil,
                 close:{ open = false },history:{ offer = false }) {
-                  if admin { offer = false }
-                  else if config.trial && !used && !unlocked { access(true) }
+                  if config.trial && !used && !unlocked { access(true) }
                   else { open = false }
                 }
             } else { workspace }
           }.foregroundStyle(colors.textPrimary).background(colors.canvas.ignoresSafeArea()).environment(\.tokens,colors)
             .task {
+              var ticks = 0
               while !Task.isCancelled {
+                if ticks == 4 { access(false); ticks = 0 }
+                ticks += 1
                 now = Date()
                 day = PlusPlan.today
                 try? await Task.sleep(for:.seconds(15))
@@ -264,10 +274,13 @@ struct PlusEntry: View {
       }.padding()
       ScrollView {
         VStack(alignment:.leading,spacing:14) {
-          if unlocked && !admin && !paid {
+          if unlocked && paid { Text("Salah Plus aktif").font(.headline).foregroundStyle(colors.accent) }
+          if unlocked && !paid {
             Text("Ücretsiz deneme · \(Int(ceil(until.timeIntervalSince(now)/86400))) gün kaldı").font(.subheadline.bold()).foregroundStyle(colors.accent)
           }
-          if unlocked && (plan == nil || edit) {
+          if config.program == false {
+            Text("Üyeliğine dahil özellikleri uygulamadan kullanabilirsin.")
+          } else if unlocked && (plan == nil || edit) {
             Setup(active:plan,day:day,cancel:{ edit = false },save:save)
           } else if let current = plan {
             PlanBanner(style:0,title:"\(current.name)  ·  \(current.count)/\(current.total)",
@@ -281,7 +294,7 @@ struct PlusEntry: View {
               }
               LibraryAction(icon:"settings-outline",label:"Planı düzenle") { edit = true }
             } else { Text("Planın ve ilerlemen korunuyor. Yeni çalışmalar kapalı.") }
-            if visible { LibraryAction(icon:"sparkles-outline",label:"Üyelik önizlemesi") { offer = true } }
+            if visible && !unlocked { LibraryAction(icon:"sparkles-outline",label:"Salah Plus’ı keşfet") { offer = true } }
             Text("Çalışma geçmişi").font(.headline)
             ForEach(Set(current.log.keys).union(current.repeats.keys).sorted(by:>),id:\.self) { d in
               Text("\(PlusPlan.label(d))  ·  \(current.log[d] ?? 0) ayet  ·  \(current.repeats[d] ?? 0) tekrar").foregroundStyle(colors.textSecondary)
@@ -302,22 +315,19 @@ private struct PlusOffer: View {
   private let mist = Color(hex:0xbcd8d3)
   private let gold = Color(hex:0xffd888)
   let config: PlusSettings
-  let admin,busy,used: Bool
+  let busy,used: Bool
   let message: String
   let hasPlan: Bool
   let close,history,proceed: () -> Void
-  @State private var choice: Bool?
-  private var annual: Bool { choice ?? (config.preferred == "annual") }
-  private var trial: Bool { !admin && config.trial && !used }
-  private func price(_ n:Int) -> String {
-    String(format:"₺%.2f",locale:Locale(identifier:"tr_TR"),Double(n)/100)
-  }
+  private var trial: Bool { config.trial && !used }
   @State private var page = 0
   @Environment(\.dynamicTypeSize) private var typeSize
   private var slides: [(scene:String,title:String,detail:String)] {
     var items = [("quran",config.headline,"Kur’an çalışacağın günleri ve süreyi seç.\nSalah sana özel bir plan hazırlasın.")]
     if config.shortSession { items.append(("times","Bugün 5 dakikan mı var?","Kısa oturumda önce tekrarlarını yap.\nVaktin kalırsa yeni ayetlere geç.")) }
     if config.weekly { items.append(("tracker","Kendi ritmini bul.","Son yedi gündeki ilerlemeni gör.\nÖnerilen süreyi istersen planına uygula.")) }
+    if config.program == false { items.removeAll() }
+    if config.learnPremium == true { items.append(("quran","Öğren","Premium kurslara, ünitelere ve derslere eriş.")) }
     if config.studio?.enabled != false { items.append(("studio","Salah Studio","Kendi widget’larını tasarla. Plus ile ek tasarımlar, fotoğraflar ve özel temalar kullan.")) }
     if studioFirst && config.studio?.enabled != false { let studio=items.removeLast();items.insert(studio,at:0) }
     return items
@@ -349,23 +359,6 @@ private struct PlusOffer: View {
     }.onChange(of:items.count) { _,count in page = min(page,count-1) }
   }
 
-  private func option(_ yearly:Bool) -> some View {
-    let selected = annual == yearly
-    let ink = selected ? gold : mist
-    return Button { choice = yearly } label: {
-      VStack(alignment:.leading,spacing:6) {
-        HStack {
-          Text(yearly ? "Yıllık" : "Aylık").font(.subheadline.weight(.semibold))
-          Spacer()
-          Ionicon(selected ? "checkmark-circle" : "ellipse-outline",size:22,color:ink)
-        }.foregroundStyle(ink)
-        Text(price(yearly ? config.annual : config.monthly)).font(.title2.bold()).minimumScaleFactor(0.7)
-        Text(yearly ? "Ayda ≈ "+price((config.annual+6)/12) : "Aylık ödeme").font(.footnote).foregroundStyle(mist)
-      }.padding(16).background(selected ? Color(hex:0x18534a) : Color(hex:0x0b3836),in:RoundedRectangle(cornerRadius:21))
-        .overlay { RoundedRectangle(cornerRadius:21).strokeBorder(selected ? gold : Color(hex:0x49716b),lineWidth:selected ? 2 : 1) }
-    }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
-  }
-
   var body: some View {
     VStack(spacing:0) {
       HStack(spacing:7) {
@@ -378,8 +371,6 @@ private struct PlusOffer: View {
       }.padding(.horizontal,18)
       GeometryReader { proxy in
         let art = min(proxy.size.width / 1.5,max(160,min(346,proxy.size.height * 0.47)))
-        let vertical = typeSize >= .xxLarge || proxy.size.width < 350
-        let layout = vertical ? AnyLayout(VStackLayout(spacing:10)) : AnyLayout(HStackLayout(spacing:12))
         ScrollView {
           VStack(spacing:0) {
             Spacer(minLength:0)
@@ -397,11 +388,6 @@ private struct PlusOffer: View {
             }
             Spacer(minLength:0)
             VStack(spacing:10) {
-              layout { option(true); option(false) }
-              if config.monthly * 12 > config.annual {
-                Text("Yıllık planla \(price(config.monthly * 12 - config.annual)) tasarruf")
-                  .font(.subheadline.weight(.semibold)).foregroundStyle(gold)
-              }
               if hasPlan { Button("Kayıtlı planımı gör",action:history).foregroundStyle(ivory).padding(12) }
               if !message.isEmpty { Text(message).foregroundStyle(mist) }
             }.padding(.horizontal,20)
@@ -412,13 +398,13 @@ private struct PlusOffer: View {
       VStack(spacing:12) {
         Button(action:proceed) {
           HStack(spacing:10) {
-            Text(busy ? "Bekleyin…" : admin ? "Programı önizle" : trial ? "7 gün ücretsiz dene" : "Ücretsiz devam et")
+            Text(busy ? "Bekleyin…" : trial ? "\(config.trialDays ?? 7) gün ücretsiz dene" : "Kapat")
               .font(.headline.bold())
             if !busy { Ionicon("arrow-forward",size:20,color:night) }
           }.frame(maxWidth:.infinity).padding(17).foregroundStyle(night)
             .background(LinearGradient(colors:[Color(hex:0xffe8aa),Color(hex:0xf3bd62),Color(hex:0xffdc91)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:18))
         }.buttonStyle(.plain).disabled(busy)
-        Text(trial ? "Örnek fiyatlar · Kart gerekmez, deneme kendiliğinden biter." : "Örnek fiyatlar · Ödeme alınmaz")
+        Text(trial ? "Kart gerekmez. Deneme kendiliğinden biter." : "Bu özellik için aktif Salah Plus üyeliği gerekir.")
           .font(.footnote).foregroundStyle(mist).multilineTextAlignment(.center)
       }.padding(.horizontal,20).padding(.vertical,12)
     } .foregroundStyle(ivory).background(night.ignoresSafeArea()).preferredColorScheme(.dark)

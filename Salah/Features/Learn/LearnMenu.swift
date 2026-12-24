@@ -226,8 +226,8 @@ struct LearnLockedSheet: View {
         LearnStar().stroke(look.gold, lineWidth: 2)
         Ionicon("lock-closed", size: 24, color: look.lockInk)
       }.frame(width: 72, height: 72).padding(.top, 8)
-      Text(t("learn.locked.title")).font(.system(size: 20, weight: .bold)).foregroundStyle(look.ink).multilineTextAlignment(.center)
-      Text(t("learn.locked.body")).font(.system(size: 15)).foregroundStyle(look.muted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+      Text("Salah Plus").font(.system(size: 20, weight: .bold)).foregroundStyle(look.ink).multilineTextAlignment(.center)
+      Text(Localizer.shared.language == .tr ? "Bu içerik Plus üyelerine açık. Profilinden Salah Plus’a göz atabilirsin." : t("learn.locked.body")).font(.system(size: 15)).foregroundStyle(look.muted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: 0)
       LearnButton(title: t("common.ok")) { Haptics.impact(.light); dismiss() }
     }

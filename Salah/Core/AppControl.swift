@@ -186,6 +186,7 @@ final class AppControlStore {
     var content: AppControlLogic.Content?
   }
 
+  var plusAccess: (id: String, until: Date)?
   private(set) var snapshot: Snapshot
   /// Yalnız sunucudan bu açılışta okunan bakım: ağ yoksa ekran açılmaz.
   private(set) var maintenance: AppControlLogic.Maintenance?
@@ -473,6 +474,10 @@ struct AnnouncementBanners: View {
 
 struct PlusSettings: Codable, Equatable {
   var studio: StudioPolicy?
+  var learnPremium: Bool?
+  var trialDays: Int?
+  var program: Bool?
+  var studioPlusOnly: Bool?
   var audience = "admin"
   var headline = "Her gün biraz daha ilerle."
   var shortSession = true
