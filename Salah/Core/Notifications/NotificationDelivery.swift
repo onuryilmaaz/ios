@@ -4,6 +4,7 @@ import UserNotifications
 struct PendingNotice: Sendable {
   var id: String
   var type: String
+  var date: Date? = nil
 }
 
 enum NotificationPermission: Equatable, Sendable { case unknown, denied, allowed }
@@ -32,7 +33,10 @@ struct SystemNotificationDelivery: NotificationDelivery {
   }
   func requestPermission() async throws -> Bool { try await center.requestAuthorization(options: [.alert, .sound]) }
   func pending() async -> [PendingNotice] {
-    await center.pendingNotificationRequests().map { .init(id: $0.identifier, type: $0.content.userInfo["type"] as? String ?? "") }
+    await center.pendingNotificationRequests().map {
+      .init(id: $0.identifier, type: $0.content.userInfo["type"] as? String ?? "",
+            date: ($0.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate())
+    }
   }
   func removePending() { center.removeAllPendingNotificationRequests() }
   func remove(_ identifiers: [String]) {
@@ -42,7 +46,9 @@ struct SystemNotificationDelivery: NotificationDelivery {
 
   func add(_ notice: PlannedNotification) async throws {
     let content = Self.content(notice)
-    let date = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.date)
+    let calendar = PrayerZone.deviceCalendar
+    var date = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.date)
+    date.calendar = calendar
     let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: false)
     try await center.add(UNNotificationRequest(identifier: identifier(notice), content: content, trigger: trigger))
   }

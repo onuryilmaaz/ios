@@ -75,7 +75,7 @@ struct TrackerData: Codable {
   /// Uygulama yeni güne geçince önceki günü "_prev" anahtarında saklar.
   static func load(at date: Date = Date()) -> TrackerData? {
     guard let ud = UserDefaults(suiteName: appGroupID) else { return nil }
-    let key = prayerDayKey(now: date, imsak: WidgetData.load(at: date)?.imsak)
+    let key = islamicDateString(date, imsak: WidgetData.load(at: date)?.imsak)
     for storageKey in ["salah_tracker_data", "salah_tracker_data_prev"] {
       if let data = ud.data(forKey: storageKey),
          let obj = try? JSONDecoder().decode(TrackerData.self, from: data),
@@ -220,20 +220,6 @@ func dayKey(_ date: Date) -> String {
   f.locale = Locale(identifier: "en_US_POSIX")
   f.dateFormat = "yyyy-MM-dd"
   return f.string(from: date)
-}
-
-/// Namaz gününün tarihi ("yyyy-MM-dd"): İmsak'tan önceyse bir önceki gün.
-func prayerDayKey(now: Date = Date(), imsak: String?) -> String {
-  let cal = PrayerZone.calendar
-  var day = now
-  let parts = (imsak ?? "").split(separator: ":").compactMap { Int($0) }
-  if parts.count >= 2 {
-    let c = cal.dateComponents([.hour, .minute], from: now)
-    if (c.hour ?? 0) * 60 + (c.minute ?? 0) < parts[0] * 60 + parts[1] {
-      day = cal.date(byAdding: .day, value: -1, to: now) ?? now
-    }
-  }
-  return PrayerZone.dayKey(day)
 }
 
 // MARK: - Dynamic Prayer Computation

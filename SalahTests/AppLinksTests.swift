@@ -48,3 +48,100 @@ struct AppLinksTests {
     #expect(target("https://onur-yilmaz.com/home") == nil)
   }
 }
+
+@MainActor
+struct AuditFixTests {
+  @Test func mushafLink() {
+    #expect(AppLinks.target(for: URL(string: "salah://mushaf")!) == .mushaf)
+  }
+
+  @Test func permanentRejectionRule() {
+    func rejects(_ status: Int) -> Bool { OfflineQueue.isPermanentRejection(APIError.http(status: status, body: Data())) }
+    for status in [400, 404, 409, 422] { #expect(rejects(status)) }
+    for status in [401, 403, 408, 429, 500, 503] { #expect(!rejects(status)) }
+    #expect(!OfflineQueue.isPermanentRejection(APIError.network(URLError(.timedOut))))
+    #expect(!OfflineQueue.isPermanentRejection(APIError.decoding(URLError(.unknown))))
+  }
+
+  @Test func widgetPendingPrayerReadsOldAndNewFormat() {
+    let new = WidgetPendingPrayer(id: "asr", kaza: false, date: "2026-12-25", owner: "u1")
+    #expect(WidgetPendingPrayer.decode("fajr,fajr:kaza,\(new.encoded),x") == [
+      .init(id: "fajr", kaza: false), .init(id: "fajr", kaza: true), new,
+    ])
+  }
+
+  @Test func ramadanMarksStayWithTheirAccount() {
+    let marks = ["2026-02-20": true, "2026-02-20|A": false, "2026-02-21|B": true]
+    let split = WidgetBridge.splitRamadanMarks(marks, account: "A")
+    #expect(split.take == ["2026-02-20": false])
+    #expect(split.keep == ["2026-02-21|B": true])
+  }
+
+  /// Namaz günü 04:00'te değil imsakta başlar (yazın daha erken, kışın daha geç).
+  @Test(arguments: [
+    ("03:24", "03:23", "2026-06-20"), ("03:24", "03:24", "2026-06-21"),
+    ("06:50", "06:49", "2026-06-20"), ("06:50", "06:50", "2026-06-21"),
+    ("23:40", "00:10", "2026-06-21"), ("", "03:59", "2026-06-20"), ("", "04:00", "2026-06-21"),
+  ])
+  func prayerDayStartsAtImsak(_ imsak: String, _ clock: String, _ expected: String) {
+    let day = PrayerZone.calendar.date(from: DateComponents(year: 2026, month: 6, day: 21, hour: 12))!
+    #expect(islamicDateString(timeOn(clock, day), imsak: imsak) == expected)
+  }
+
+  @Test func legacyServerDayChangesAtFourInIstanbul() {
+    let f = ISO8601DateFormatter()
+    #expect(GamificationStore.legacyServerDay(f.date(from: "2026-12-25T00:59:00Z")!) == "2026-12-24")
+    #expect(GamificationStore.legacyServerDay(f.date(from: "2026-12-25T01:00:00Z")!) == "2026-12-25")
+  }
+
+  @Test func calendarStaysGregorian() {
+    var user = Calendar(identifier: .buddhist)
+    user.firstWeekday = 2
+    let c = PrayerZone.gregorian(like: user)
+    #expect(c.identifier == .gregorian)
+    #expect(c.firstWeekday == 2)
+    #expect(c.timeZone == user.timeZone)
+  }
+
+  @Test func overflowDropsFarthestContentFirst() {
+    func notice(_ id: String, _ type: String, _ day: Double) -> PendingNotice {
+      .init(id: id, type: type, date: Date(timeIntervalSince1970: day))
+    }
+    let pending = [notice("near", "verse", 1), notice("far", "verse", 9), notice("prayer", "prayer_time", 10)]
+    #expect(NotificationStore.overflow(pending: pending, adding: ["prayer", "new"], limit: 3) == ["far"])
+    #expect(NotificationStore.overflow(pending: pending, adding: ["prayer"], limit: 3).isEmpty)
+  }
+
+  @Test func signatureIgnoresCollectionOrder() {
+    var a = NotificationPreferences(), b = NotificationPreferences()
+    a.prayerEnabled = ["imsak": true, "ogle": false]
+    b.prayerEnabled = Dictionary(minimumCapacity: 64)
+    b.prayerEnabled["ogle"] = false
+    b.prayerEnabled["imsak"] = true
+    #expect(a.signature == b.signature)
+    b.prayerEnabled["ogle"] = true
+    #expect(a.signature != b.signature)
+  }
+
+  @Test func arabicDigitsParse() {
+    #expect(ZakatCalc.latinDigits("١٢٫٥") == "12,5")
+    #expect(ZakatCalc.latinDigits("۴۲") == "42")
+  }
+
+  @Test func assistantHistoryRespectsServerLimits() {
+    let messages = (0..<25).map { AssistantModel.Message(role: .user, text: "\($0)") }
+      + [AssistantModel.Message(role: .model, text: String(repeating: "😀", count: 1500))]
+    let history = AssistantModel.history(messages)
+    #expect(history.count == 20)
+    #expect((history.last?["text"]?.stringValue?.utf16.count ?? 9999) <= 2000)
+  }
+
+  @Test func weeklyDatesKeepTheirCalendarDay() {
+    let cal = PrayerZone.deviceCalendar
+    let now = cal.date(from: DateComponents(year: 2026, month: 10, day: 18, hour: 12))!
+    for raw in ["2026-10-18", "2026-10-17T21:00:00.000Z", "2026-10-18T00:00:00.000Z"] {
+      let daily: JSONValue = .array([["date": .string(raw), "prayer_count": .number(5)]])
+      #expect(WeekDay.build(daily: daily, dayNames: [], now: now).last?.full == true)
+    }
+  }
+}

@@ -158,7 +158,7 @@ struct HatimPlanView: View {
   }
 
   private func apply(_ plan: HatimPlan) {
-    if let date = HatimPlan.parse(plan.targetDate, calendar: .current) {
+    if let date = HatimPlan.parse(plan.targetDate, calendar: PrayerZone.deviceCalendar) {
       preset = .custom
       custom = date
     }

@@ -225,14 +225,16 @@ final class DhikrSync {
     }
     let snap = store.syncSnapshot()
     let body = DhikrSyncMapper.body(installId: env.installId(), customs: snap.customs, days: snap.days, since: meta.since)
+    let owner = env.userID()
     do {
       let res = try await transport.sync(body)
+      guard env.userID() == owner else { return }
       store.applyRemoteCustoms(res.customs)
       meta.since = res.serverTime
       meta.others = DhikrSyncMapper.others(res.days)
       dirty = false
       saveMeta()
-    } catch let APIError.http(status, _) where status == 400 {
+    } catch let APIError.http(status, _) where status == 400 && env.userID() == owner {
       halted = true
     } catch {
       // Sessiz: ağ yok, 401, 503; sonraki fırsatta yeniden denenir.

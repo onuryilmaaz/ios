@@ -10,7 +10,7 @@ struct WeekDay: Equatable, Sendable {
 
   /// - Parameter dayNames: Pazartesi ile başlayan kısa gün adları (`common.weekdaysShort`).
   static func build(daily: JSONValue?, dayNames: [String], now: Date = Date()) -> [WeekDay] {
-    let cal = Calendar.current
+    let cal = PrayerZone.deviceCalendar
     var counts: [Date: Int] = [:]
     if case .array(let rows)? = daily {
       for row in rows {
@@ -32,15 +32,16 @@ struct WeekDay: Equatable, Sendable {
     }
   }
 
-  /// Backend tarihi ISO zaman damgası ("…T21:00:00.000Z") ya da yalnız gün ("2026-10-18")
-  /// olabilir; JS'deki `new Date(date)` gibi yorumlanıp yerel güne çevrilir.
+  /// "yyyy-MM-dd" takvim günüdür (saat dilimi çevrilmez). Eski sunucunun ISO damgası (İstanbul ya da UTC gece
+  /// yarısı) İstanbul'daki takvim gününe eşlenir.
   private static func localDay(_ raw: String) -> Date? {
-    var instant = ISO8601DateFormatter.withFractionalSeconds.date(from: raw) ?? ISO8601DateFormatter().date(from: raw)
-    if instant == nil {
-      let f = ISO8601DateFormatter()
-      f.formatOptions = [.withFullDate]
-      instant = f.date(from: raw)
+    guard let instant = ISO8601DateFormatter.withFractionalSeconds.date(from: raw) ?? ISO8601DateFormatter().date(from: raw) else {
+      return parseLocalDate(raw)
     }
-    return instant.map { Calendar.current.startOfDay(for: $0) }
+    var server = Calendar(identifier: .gregorian)
+    server.timeZone = TimeZone(identifier: "Europe/Istanbul") ?? .current
+    let c = server.dateComponents([.year, .month, .day], from: instant)
+    let cal = PrayerZone.deviceCalendar
+    return cal.date(from: c).map { cal.startOfDay(for: $0) }
   }
 }

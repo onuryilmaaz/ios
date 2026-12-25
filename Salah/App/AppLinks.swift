@@ -3,7 +3,7 @@ import Foundation
 /// `salah://` derin bağlantıları (widget'lar ve bildirimler). RN: App.tsx `handleUrl`.
 ///   home | prayer → Ana sayfa, qibla, alarms, hutbe → ana sayfa yığını,
 ///   zikirler[/sabah|/aksam] → sabah ve akşam zikirleri, gunun-okumasi → Günün okuması,
-///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n>[/<ayet>] → Kur'an'da sure, ogren[/<bölüm>] → Kur'an Öğren.
+///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n>[/<ayet>] → Kur'an'da sure, mushaf → kalınan Mushaf sayfası, ogren[/<bölüm>] → Kur'an Öğren.
 ///   https://salah-app.com/d/<slug>?c=<KOD> → dernek katılma önizlemesi.
 ///   paywall: premium kapalıyken erişim zaten açık, yok sayılır.
 @Observable
@@ -20,6 +20,8 @@ final class AppLinks {
   enum Target: Equatable {
     case home(HomeRoute?)
     case tracker(ActivityType?, insights: Bool)
+    /// Kur'an sekmesinde Mushaf, kalınan sayfadan.
+    case mushaf
     /// Kur'an sekmesinde ezber.
     case hifz
     /// Kur'an sekmesinde sure, isteğe bağlı ayet (`sure/18`, `sure/18/10`).
@@ -63,6 +65,7 @@ final class AppLinks {
     case "gunun-okumasi": return .home(.dailyReading)
     case "defter": return .home(.duaJournal)
     case "yil": return .home(.yearSummary)
+    case "mushaf": return .mushaf
     case "ezber": return .hifz
     case "ogren": return .learn(parts.dropFirst().first.flatMap { LearnSection(link: $0) })
     case "sure":

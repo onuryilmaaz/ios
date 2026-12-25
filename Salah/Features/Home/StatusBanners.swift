@@ -66,7 +66,7 @@ final class CumaFlowStore {
   private init() { stored = LocalStore.decode(State.self, Self.key) ?? State() }
 
   /// Perşembe akşamı ertesi günün Cuma'sı sayılır.
-  static func friday(_ now: Date, calendar: Calendar = .current) -> String {
+  static func friday(_ now: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> String {
     let day = calendar.component(.weekday, from: now) == 5 ? calendar.date(byAdding: .day, value: 1, to: now) ?? now : now
     return localDateString(day)
   }

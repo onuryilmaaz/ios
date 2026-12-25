@@ -106,8 +106,9 @@ enum HomeRoute: Hashable {
   var destination: some View {
     if let module, !AppControlStore.shared.isOn(module) || (self == .kaza && !AppControlStore.shared.supports("kaza"))
       || (module == "streak_circles" && !AppControlStore.shared.supports("streakCircles"))
-      || (module == "organizations" && !OrganizationAPI.available)
-      || (self == .yearSummary && !YearSummaryStore.available) {
+      || (module == "organizations" && !OrganizationAPI.available) {
+      ModuleClosedView().readableScreen()
+    } else if self == .yearSummary && !YearSummaryStore.available {
       ModuleClosedView().readableScreen()
     } else if fullBleed {
       screen

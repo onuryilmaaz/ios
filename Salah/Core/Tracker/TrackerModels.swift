@@ -82,7 +82,7 @@ func formatNumber(_ n: Double) -> String {
 
 /// Yerel takvim tarihi (YYYY-MM-DD); UTC değil (gece 00–03 arası kayma olmasın).
 func localDateString(_ d: Date = Date()) -> String {
-  let c = Calendar.current.dateComponents([.year, .month, .day], from: d)
+  let c = PrayerZone.deviceCalendar.dateComponents([.year, .month, .day], from: d)
   return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
 }
 
@@ -90,7 +90,7 @@ func localDateString(_ d: Date = Date()) -> String {
 func parseLocalDate(_ s: String) -> Date? {
   let parts = s.split(separator: "-").compactMap { Int($0) }
   guard parts.count == 3 else { return nil }
-  return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+  return PrayerZone.deviceCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
 }
 
 enum TrackerText {

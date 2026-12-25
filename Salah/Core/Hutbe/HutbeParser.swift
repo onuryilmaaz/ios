@@ -93,7 +93,7 @@ nonisolated enum HutbeParser {
   static func parseDate(_ s: String?) -> Double? {
     guard let s, let m = firstMatch(#"^(\d{1,2})\.(\d{1,2})\.(\d{4})$"#, s.trimmingCharacters(in: .whitespaces)),
       let day = Int(m[1]), let month = Int(m[2]), let year = Int(m[3]),
-      let date = Calendar.current.date(from: DateComponents(year: year, month: month, day: day))
+      let date = PrayerZone.deviceCalendar.date(from: DateComponents(year: year, month: month, day: day))
     else { return nil }
     return date.timeIntervalSince1970 * 1000
   }

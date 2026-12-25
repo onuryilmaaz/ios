@@ -42,11 +42,19 @@ enum PrayerTimesService {
     let sourceId = Locations.prayerDistrictId(districtId)
     if let pending = loading[sourceId] { return await pending.value }
     let task = Task { @MainActor in
-      withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
+      let days = withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
+      if sourceId == Locations.prayerDistrictId(Locations.selectedDistrictId) { publishImsaks(days) }
+      return days
     }
     loading[sourceId] = task
     defer { loading[sourceId] = nil }
     return await task.value
+  }
+
+  /// Seçili ilçenin imsaklarını namaz günü sınırı için yazar (`islamicDateString`). Vakit yoksa sınır 04:00'e döner.
+  static func publishImsaks(_ days: [PrayerDay] = cachedDays(districtId: Locations.selectedDistrictId)) {
+    let table = days.prefix(40).compactMap { d in d.localDay.map { (PrayerZone.dayKey($0), d.times.imsak) } }
+    PrayerZone.setImsaks(Dictionary(table) { $1 }, persist: !DebugLaunch.isIsolated)
   }
 
   private static let coordsPrefix = "@salah_district_coords_v1_"
@@ -124,7 +132,7 @@ enum PrayerTimesService {
     let keep = window.hijriYear != RamadanPlan.previewHijriYear
     if keep, let saved = LocalStore.decode([PrayerDay].self, key), saved.count >= 29 { return saved }
     guard !DebugLaunch.isIsolated, let year = await fetch(districtId: sourceId, range: "yearly") else { throw URLError(.cannotLoadFromNetwork) }
-    let days = RamadanPlan.imsakiye(year, window: window, calendar: .current)
+    let days = RamadanPlan.imsakiye(year, window: window, calendar: PrayerZone.calendar)
     if keep, days.count >= 29 { LocalStore.encode(days, for: key) }
     return days
   }

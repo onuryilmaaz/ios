@@ -31,6 +31,7 @@
 		0C0FEEA5D30A50224504F1A5 /* EsmaulHusnaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430087092B6448E2635AFBDA /* EsmaulHusnaView.swift */; };
 		0C96C214946A664CAE0EDC43 /* AppColorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCAC183AB2A78243C53CFF8 /* AppColorStore.swift */; };
 		0D257830E4188A6D36271AAB /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6F4B94EC6C34CB00C5A20616 /* Localizable.strings */; };
+		0D8BDCD7B6AFBE74595F19E9 /* world-location-aliases.json in Resources */ = {isa = PBXBuildFile; fileRef = 7FA7B78AC530BBA60CE72B36 /* world-location-aliases.json */; };
 		0DA8CEDECEC83C3F1B813F23 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACD2857084E2F73AADF4650 /* Theme.swift */; };
 		0EC39E55B7FB31003AACFEFE /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4944634CF7294EE8C7D57B7F /* InfoPlist.strings */; };
 		0F0E9E3691A9525AB68C98EE /* WallpaperCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9941661B9AB28F86C44F671 /* WallpaperCanvas.swift */; };
@@ -904,6 +905,7 @@
 		7DC1E0ED6B1B54C94FEB09A8 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
 		7DE69FE39EE1A9141D673491 /* UsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStore.swift; sourceTree = "<group>"; };
 		7EFD1F0FA7914AE23FC531A4 /* AppLinksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinksTests.swift; sourceTree = "<group>"; };
+		7FA7B78AC530BBA60CE72B36 /* world-location-aliases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "world-location-aliases.json"; sourceTree = "<group>"; };
 		8001355913CEA9D610F797EC /* learn-quran-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-quran-words.json"; sourceTree = "<group>"; };
 		802FAF502E1C7872AC82354B /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
 		8098D1C8E823B0D1B0481EEA /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
@@ -1578,6 +1580,7 @@
 				B984E472BA52959DD8C5753F /* location-timezones.json */,
 				547C50097DE9A2FE40A0B83A /* prayerIcons.json */,
 				D1E668511777EBAFC01AD289 /* states.json */,
+				7FA7B78AC530BBA60CE72B36 /* world-location-aliases.json */,
 				EA4CD44E830A43AFBCCD1E75 /* world-locations.json */,
 			);
 			path = constants;
@@ -2763,6 +2766,7 @@
 				BECA1FD7D05B227AB3548839 /* tone_beep.caf in Resources */,
 				1808BFDA65E21250208CA068 /* tone_soft.caf in Resources */,
 				C4E0856CF8B1A5E552293557 /* topics.json in Resources */,
+				0D8BDCD7B6AFBE74595F19E9 /* world-location-aliases.json in Resources */,
 				3D68754355817BE3E5342F8A /* world-locations.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

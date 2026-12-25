@@ -6,6 +6,10 @@ import Foundation
 /// - Damga (`token_updated_at`) yalnız refresh token DEĞİŞTİĞİNDE ilerler.
 /// - Bayat damgalı yazma yok sayılır (widget'ın taze token'ını ezmez).
 enum TokenStore {
+  /// Giriş ve çıkışta artar: önceki oturumun isteği yeni token'la tekrarlanmaz.
+  private(set) static var session = 0
+  static func newSession() { session += 1 }
+
   static var accessToken: String? { credentials().access }
   static var refreshToken: String? { credentials().refresh }
 

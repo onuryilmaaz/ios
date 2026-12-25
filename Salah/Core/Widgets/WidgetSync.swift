@@ -32,7 +32,7 @@ enum WidgetSync {
   }
 
   private static func processRamadanMarks() async {
-    let marks = WidgetBridge.takeRamadanMarks()
+    let marks = WidgetBridge.takeRamadanMarks(account: OfflineQueue.shared.accountID)
     guard !marks.isEmpty else { return }
     await RamadanStore.shared.applyWidgetMarks(marks, hijriYear: RamadanSchedule.window(ReligiousCalendarService.cached()).hijriYear)
   }
@@ -63,6 +63,8 @@ enum WidgetSync {
     windowTimer = Task {
       try? await Task.sleep(for: .seconds(max(1, w.end.timeIntervalSince(now) + 1)))
       guard !Task.isCancelled else { return }
+      // İmsakta yeni namaz günü başlar: dünün işaretleri kalkar.
+      GamificationStore.shared.ensureFreshToday()
       updatePrayer(nil)
     }
   }
@@ -71,9 +73,16 @@ enum WidgetSync {
   private static func processPendingPrayers() async {
     // Oturum yüklenmeden App Group kuyruğunu tüketme.
     guard AuthStore.shared.isAuthenticated, !DebugLaunch.isIsolated else { return }
-    let pending = WidgetBridge.takePendingPrayers()
-    let owner = AuthStore.shared.user?.id
-    for p in pending {
+    guard let owner = AuthStore.shared.user?.id else { return }
+    var queued = false
+    for p in WidgetBridge.takePendingPrayers() {
+      let target = p.owner ?? owner
+      // Başka güne ya da hesaba ait işaret o gün ve hesapla kuyruğa girer.
+      if AuthStore.shared.user?.id != target || (p.date ?? islamicDateString()) != islamicDateString() {
+        enqueue(p, owner: target)
+        queued = true
+        continue
+      }
       do {
         _ = try await GamificationStore.shared.trackPrayer(p.id, isKaza: p.kaza)
       } catch is CancellationError {
@@ -81,12 +90,21 @@ enum WidgetSync {
       } catch {
         // Ağ hatası trackPrayer içinde zaten kuyruğa alınır. Buraya kalan
         // geçici sunucu/oturum hataları da widget işaretini kaybettirmesin.
-        if (error as? APIError)?.status != 400 {
-          OfflineQueue.shared.enqueue(method: "post", url: "/prayer/track",
-            body: ["prayer_time": .string(p.id), "is_kaza": .bool(p.kaza), "date": .string(islamicDateString())], owner: owner)
-        }
+        if (error as? APIError)?.status != 400 { enqueue(p, owner: target) }
       }
     }
+    if queued { await OfflineQueue.shared.flush() }
+  }
+
+  /// Çıkışta: bekleyen widget işaretleri ayrılan hesabın kuyruğuna taşınır.
+  static func stashPending(owner: String) {
+    for p in WidgetBridge.takePendingPrayers() { enqueue(p, owner: p.owner ?? owner) }
+    WidgetBridge.claimRamadanMarks(owner)
+  }
+
+  private static func enqueue(_ p: WidgetPendingPrayer, owner: String) {
+    OfflineQueue.shared.enqueue(method: "post", url: "/prayer/track",
+      body: ["prayer_time": .string(p.id), "is_kaza": .bool(p.kaza), "date": .string(p.date ?? islamicDateString())], owner: owner)
   }
 
   // MARK: - Kilit ekranı ayetleri (RN: modules/liveActivity/widgetVerses.ts)

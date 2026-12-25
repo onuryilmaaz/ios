@@ -30,7 +30,7 @@ nonisolated enum GoalsShared {
   }
 
   static func ymd(_ date: Date) -> String {
-    let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+    let c = PrayerZone.deviceCalendar.dateComponents([.year, .month, .day], from: date)
     return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
   }
 

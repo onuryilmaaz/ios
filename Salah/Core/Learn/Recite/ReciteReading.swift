@@ -182,6 +182,13 @@ final class ReciteReadingModel {
     recorder.cancel()
   }
 
+  /// Arka plana geçiş: süren kayıt atılır, mikrofon kapanır.
+  func discardRecording() {
+    guard phase == .recording else { return }
+    recorder.cancel()
+    phase = .ready
+  }
+
   /// Ekrandan çıkış: işlemi iptal eder ve modeli bellekten bırakır.
   func leave() {
     cancel()

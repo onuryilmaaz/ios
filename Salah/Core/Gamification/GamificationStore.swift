@@ -110,9 +110,12 @@ final class GamificationStore {
     guard force || Date().timeIntervalSince(statsFetchedAt) >= Self.freshInterval else { return }
     let seq = mutationSeq
     let owner = OfflineQueue.shared.accountID
+    let day = islamicDateString()
     let task = Task {
       struct Response: Decodable {
         struct Payload: Decodable {
+          /// İşaretlerin ait olduğu gün; eski sunucuda yok.
+          var date: String?
           var stats: Stats
           var badges: JSONValue?
           var allBadges: JSONValue?
@@ -122,36 +125,54 @@ final class GamificationStore {
       }
       if stats == nil { isLoading = true }
       defer { isLoading = false }
-      guard let res = try? await APIClient.shared.get("/gamification/stats", as: Response.self),
+      guard let res = try? await APIClient.shared.get("/gamification/stats?date=\(day)", as: Response.self),
+        OfflineQueue.shared.accountID == owner,
         // Bu sırada işaretleme yapıldıysa yanıt eskidir; mutation kendi yenilemesini yapar.
         seq == mutationSeq, pendingMutations == 0, OfflineQueue.shared.pendingCount == 0,
         res.success, let payload = res.data
       else { return }
       statsFetchedAt = Date()
-      if let owner, OfflineQueue.shared.accountID == owner {
+      var fresh = payload.stats
+      let sameDay = (payload.date ?? Self.legacyServerDay()) == day
+      if !sameDay {
+        // Eski sunucu başka günün işaretlerini döndü (04:00 kuralı): eldekiler korunur, yalnız seri alınır.
+        let current = persisted.statsDate == day ? stats : nil
+        fresh.today_prayers = current?.today_prayers ?? []
+        fresh.kaza_prayers = current?.kaza_prayers ?? []
+      }
+      if let owner {
         OfflineQueue.shared.markSynced(owner)
-        DayCache.shared.setPrayers(payload.stats.today_prayers, day: islamicDateString(), owner: owner)
+        if sameDay { DayCache.shared.setPrayers(fresh.today_prayers, day: day, owner: owner) }
       }
       persisted.badges = payload.badges
       persisted.allBadges = payload.allBadges
       badgesVersion += 1
-      setStats(payload.stats, date: islamicDateString())
+      setStats(fresh, date: day)
     }
     statsTask = task
     await task.value
     statsTask = nil
   }
 
+  /// `date` döndürmeyen sunucunun günü: İstanbul saatiyle 04:00'te değişir.
+  nonisolated static func legacyServerDay(_ now: Date = Date()) -> String {
+    let cal = PrayerZone.calendar(in: TimeZone(identifier: "Europe/Istanbul") ?? .current)
+    let c = cal.dateComponents([.year, .month, .day], from: now.addingTimeInterval(-4 * 3600))
+    return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+  }
+
   func fetchWeeklyStats(force: Bool = false) async {
     if let weeklyTask { return await weeklyTask.value }
     guard force || Date().timeIntervalSince(weeklyFetchedAt) >= Self.freshInterval else { return }
     let seq = mutationSeq
+    let owner = OfflineQueue.shared.accountID
     let task = Task {
       struct Response: Decodable {
         var success: Bool
         var data: JSONValue?
       }
       guard let res = try? await APIClient.shared.get("/gamification/stats/weekly", as: Response.self),
+        OfflineQueue.shared.accountID == owner,
         seq == mutationSeq, pendingMutations == 0, OfflineQueue.shared.pendingCount == 0, res.success, let data = res.data
       else { return }
       weeklyFetchedAt = Date()
@@ -167,6 +188,7 @@ final class GamificationStore {
   /// - Parameter prayerId: fajr | dhuhr | asr | maghrib | isha
   func trackPrayer(_ prayerId: String, isKaza: Bool) async throws -> TrackResult? {
     guard !OzelGunStore.shared.isActive else { return nil }
+    ensureFreshToday()
     var s = stats ?? Stats()
     guard !s.today_prayers.contains(prayerId) else { return nil }
     s.today_prayers.append(prayerId)
@@ -222,6 +244,7 @@ final class GamificationStore {
   }
 
   func untrackPrayer(_ prayerId: String) async throws {
+    ensureFreshToday()
     let wasKaza = stats?.kaza_prayers.contains(prayerId) ?? false
     removeMark(prayerId)
 
@@ -308,6 +331,7 @@ final class GamificationStore {
     weeklyFetchedAt = .distantPast
     LocalStore.encode(Envelope(state: persisted), for: Self.cacheKey)
     WidgetBridge.updateTracker(completed: [], kaza: [], date: islamicDateString())
+    WidgetBridge.clearTrackerHistory()
     WidgetSync.updatePrayer(nil)
   }
 
@@ -316,7 +340,7 @@ final class GamificationStore {
     persisted.stats = s
     persisted.statsDate = date
     LocalStore.encode(Envelope(state: persisted), for: Self.cacheKey)
-    // Kayıtların ait olduğu namaz günü (backend ile aynı, 04:00 sınırlı).
+    // Kayıtların ait olduğu namaz günü (imsakta başlar).
     WidgetBridge.updateTracker(completed: s.today_prayers, kaza: s.kaza_prayers, date: date ?? islamicDateString())
     // Kılınan namaz vakit widget'ının ve Live Activity'nin penceresini değiştirir.
     WidgetSync.updatePrayer(nil)

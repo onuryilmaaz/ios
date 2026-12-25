@@ -24,7 +24,10 @@ struct AuthUser: Codable, Equatable, Sendable {
 final class AuthStore {
   static let shared = AuthStore()
 
-  private(set) var user: AuthUser?
+  private(set) var user: AuthUser? {
+    // Widget bekleyen işaretlerine hesabı yazar.
+    didSet { WidgetBridge.setAccount(user?.id) }
+  }
   private(set) var isAuthenticated = false
   private(set) var hydrated = false
 
@@ -68,6 +71,7 @@ final class AuthStore {
   /// Başarılı girişten sonra (e-posta, Apple, Google): token'ları yazar, profili çeker.
   /// Profil alınamazsa (ör. offline) giriş yanıtındaki kullanıcı saklanır.
   func login(_ response: AuthAPI.LoginResponse) async {
+    TokenStore.newSession()
     TokenStore.adopt(access: response.accessToken, refresh: response.refreshToken)
     UsageStore.shared.record("auth.login")
     UsageStore.shared.recordOnce("first.login")
@@ -119,6 +123,9 @@ final class AuthStore {
   }
 
   private func signOutLocally() {
+    TokenStore.newSession()
+    // Widget'ın bekleyen işaretleri ayrılan hesapta kalır; sonraki girişe geçmez.
+    if let id = user?.id { WidgetSync.stashPending(owner: id) }
     NoticeHistory.shared.clear()
     user = nil
     // Kuyruk saklı kullanıcıya da baktığı için oturum kapanınca kalmamalı.
@@ -130,6 +137,8 @@ final class AuthStore {
     isAuthenticated = false
     RamadanStore.shared.reset()
     HatimPlanStore.shared.reset()
+    KazaStore.shared.reset()
+    GoalsWidgetSync.reset()
     MemberAreaStore.clearAll()
   }
 

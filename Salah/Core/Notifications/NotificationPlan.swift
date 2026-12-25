@@ -90,7 +90,7 @@ enum NotificationPlan {
 
   static func build(
     days: [PrayerDay], preferences p: NotificationPreferences, now: Date,
-    calendar: Calendar = .current, prayerCalendar prayerCalendarOverride: Calendar? = nil,
+    calendar: Calendar = PrayerZone.deviceCalendar, prayerCalendar prayerCalendarOverride: Calendar? = nil,
     verses: [NotificationInspiration] = [], hadiths: [NotificationInspiration] = [],
     religiousDays: [ReligiousDay] = [], alarmCovered: Set<String> = [], hatim: HatimReminder? = nil, nights: RamadanNightsReminder? = nil,
     missed: MissedReminder? = nil, journal: [JournalReminder] = [], fasting: [FastingDay] = [], ezkarDone: Set<EzkarSession> = [], learnDoneToday: Bool? = nil
@@ -298,7 +298,7 @@ enum NotificationPlan {
   static let comebackAfter: TimeInterval = 3 * 24 * 3600
 
   /// 3 gün sonrası; gece rahatsız etmesin diye 10:00–20:00 aralığına çekilir.
-  static func comebackDate(after start: Date, calendar: Calendar = .current) -> Date? {
+  static func comebackDate(after start: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date? {
     let target = start.addingTimeInterval(comebackAfter)
     let hour = calendar.component(.hour, from: target)
     if hour < 10 { return calendar.date(bySettingHour: 10, minute: 0, second: 0, of: target) }
@@ -306,7 +306,7 @@ enum NotificationPlan {
     return target
   }
 
-  static func inspirationSlots(now: Date, calendar: Calendar = .current, frequency: InspirationFrequency = .every2h) -> [Date] {
+  static func inspirationSlots(now: Date, calendar: Calendar = PrayerZone.deviceCalendar, frequency: InspirationFrequency = .every2h) -> [Date] {
     switch frequency {
     case .twiceDaily, .daily:
       // Sabit saatler: günde 1 ise 10:00, günde 2 ise 10:00 ve 20:00; önümüzdeki 7 gün.
@@ -399,13 +399,15 @@ enum MissedPrayers {
   @MainActor
   static func current(now: Date = Date()) -> MissedReminder? {
     guard AuthStore.shared.isAuthenticated, !OzelGunStore.shared.isActive else { return nil }
-    let today = ymd(now, calendar: PrayerZone.calendar)
+    // Gece yarısı–imsak arası işaretler dünündür; bugünün vakitlerine sayılmasın.
+    GamificationStore.shared.ensureFreshToday()
+    let today = islamicDateString(now)
     let done = Set((GamificationStore.shared.stats?.today_prayers ?? []).map { "\(today).\($0)" })
     return .init(prayers: choose(InsightsStore.shared.recap(.month)?.byPrayerTime), done: done)
   }
 
   /// Namaz işaretlenince bugünkü hatırlatma silinir (uygulama, widget ve Siri).
   nonisolated static func cancel(_ backendPrayer: String, now: Date = Date()) {
-    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [requestID(ymd: ymd(now, calendar: PrayerZone.calendar), prayer: backendPrayer)])
+    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [requestID(ymd: islamicDateString(now), prayer: backendPrayer)])
   }
 }

@@ -44,6 +44,11 @@ struct StudioTests {
     #expect(action(CGSize(width:35,height:130)) == .ignore)
     #expect(StudioRowAction.resolve(drag:nil,width:320,exposed:0,anotherOpen:true) == .close)
   }
+  @Test func rightToLeftSwipeDeletesTowardsRowEnd() {
+    let left=CGSize(width:-260,height:5)
+    #expect(StudioRowAction.resolve(drag:studioSwipe(left,rtl:true),width:320,exposed:0,anotherOpen:false) == .delete)
+    #expect(StudioRowAction.resolve(drag:studioSwipe(left,rtl:false),width:320,exposed:0,anotherOpen:false) == .close)
+  }
   @Test func fullSwipeUsesReleaseDistance() {
     #expect(!studioDeleteReady(0,width:0))
     #expect(!studioDeleteReady(-320,width:320))
@@ -149,6 +154,27 @@ struct StudioTests {
     for keys in [["city"],["timer","timer"],[],["other"]] {
       let input=StudioTemplate(theme:"cream",blocks:keys,align:"left",serif:false)
       #expect(throws:URLError.self) { try studioSuggestion(StudioDesign(),input,policy) }
+    }
+  }
+  @Test func textsFollowLanguageAndMatchWidgetTable() {
+    defer { Localizer.shared.setPreference(.system);WL.languageOverride=nil }
+    for language in AppLanguage.allCases {
+      Localizer.shared.setPreference(.fixed(language))
+      WL.languageOverride=language.rawValue
+      #expect(studioNames["prayer"]==t("studioWidget.prayer"))
+      #expect(StudioDesign().name==t("studioWidget.myDay"))
+      #expect(StudioFormat.large.title==t("studioWidget.large"))
+      #expect(PlusFeature.insights.title==t("plus.featureInsights"))
+      // Widget tablosu (wl.py) uygulamanın dil dosyalarıyla aynı kalmalı.
+      for key in studioKeys+["myDay","placeholder","description","allDone","leftToday","ramadanDay","ramadanOff","dhikrToday","streakDays","readingVerse","sampleVerse","sampleDua","sampleIftar"] {
+        let app=t("studioWidget."+key).replacingOccurrences(of:#"\{\{\w+\}\}"#,with:"%@",options:.regularExpression)
+        #expect(app != "studioWidget."+key)
+        #expect(WL.t("studioWidget."+key)==app)
+      }
+      let names=["sabah","ogle","ikindi","aksam","yatsi"].map(studioInitial)
+      #expect(names.allSatisfy { !$0.isEmpty })
+      let sample=StudioContent.sample.text
+      #expect(!sample.values.contains { $0.contains("{{") || $0.contains("%@") || $0.contains("studioWidget.") })
     }
   }
 }

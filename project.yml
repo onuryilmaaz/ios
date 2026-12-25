@@ -80,6 +80,8 @@ targets:
         buildPhase: resources
       - path: Shared/mobile/src/constants/world-locations.json
         buildPhase: resources
+      - path: Shared/mobile/src/constants/world-location-aliases.json
+        buildPhase: resources
       - path: Shared/mobile/src/constants/location-timezones.json
         buildPhase: resources
       - path: Shared/mobile/src/data/surahNamesEn.json

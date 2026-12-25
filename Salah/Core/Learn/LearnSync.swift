@@ -522,8 +522,13 @@ final class LearnSync {
   private func cycle() async {
     lastAttempt = now()
     ensureOwner()
+    let owner = env.userID()
     do {
-      if meta.revision == nil { meta.revision = try await transport.get().revision }
+      if meta.revision == nil {
+        let revision = try await transport.get().revision
+        guard env.userID() == owner else { return }
+        meta.revision = revision
+      }
       // Hatırlatma ayarı bu dosyanın dışında değişir; farkı görünce ayar zamanı güncellenir.
       let reminder = env.reminder()
       if let seen = meta.reminder, seen != reminder { progress.touchSettings() }
@@ -538,6 +543,7 @@ final class LearnSync {
         return
       }
       let res = try await transport.put(LearnSyncMapper.payload(sent, baseRevision: meta.revision ?? 0))
+      guard env.userID() == owner else { return }
       meta.revision = res.revision
       meta.lastSyncAt = nowMs()
       failed = false
@@ -550,7 +556,7 @@ final class LearnSync {
         rerun = true
       }
       saveMeta()
-    } catch let APIError.http(status, _) where status == 400 {
+    } catch let APIError.http(status, _) where status == 400 && env.userID() == owner {
       // Biçim/limit hatası: bu oturumda yeniden deneme.
       halted = true
       failed = true
@@ -600,8 +606,10 @@ final class LearnSync {
       waited += 1
     }
     ensureOwner()
+    let owner = env.userID()
     do {
       let res = try await transport.delete()
+      guard env.userID() == owner else { return false }
       resetLocal()
       meta.revision = res.revision
       meta.reminder = env.reminder()

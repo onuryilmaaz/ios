@@ -104,11 +104,14 @@ enum LocationTimeZone {
       return
     }
     PrayerZone.pin(zone)
+    // Eski sürümden geçişte imsak tablosu henüz yok.
+    if !PrayerZone.hasImsaks { PrayerTimesService.publishImsaks() }
   }
 
   /// Seçim değişti: zone'u hemen uygula, çok dilimli ülkedeyse arka planda çöz.
   static func districtChanged() {
     apply()
+    PrayerTimesService.publishImsaks()
     Task { await resolveIfNeeded() }
   }
 

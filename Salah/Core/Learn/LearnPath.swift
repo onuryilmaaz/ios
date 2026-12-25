@@ -276,18 +276,18 @@ enum LearnWeekly {
     return cal
   }
 
-  static func weekStart(_ date: Date, calendar: Calendar = .current) -> Date {
+  static func weekStart(_ date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date {
     let cal = monday(calendar)
     return cal.dateInterval(of: .weekOfYear, for: date)?.start ?? cal.startOfDay(for: date)
   }
 
   /// Haftanın yyyy-MM-dd kimliği (Pazartesi).
-  static func weekKey(_ date: Date, calendar: Calendar = .current) -> String {
+  static func weekKey(_ date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> String {
     let c = calendar.dateComponents([.year, .month, .day], from: weekStart(date, calendar: calendar))
     return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
   }
 
-  static func days(of date: Date, calendar: Calendar = .current) -> [String] {
+  static func days(of date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> [String] {
     let cal = monday(calendar)
     let start = weekStart(date, calendar: calendar)
     return (0..<7).compactMap { cal.date(byAdding: .day, value: $0, to: start) }.map { d in
@@ -296,13 +296,13 @@ enum LearnWeekly {
     }
   }
 
-  static func isComplete(completed: Set<String>, frozen: [String], today: Date, calendar: Calendar = .current) -> Bool {
+  static func isComplete(completed: Set<String>, frozen: [String], today: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Bool {
     let covered = completed.union(frozen)
     return days(of: today, calendar: calendar).allSatisfy { covered.contains($0) }
   }
 
   /// Tamam ve bu hafta için daha önce kutlanmadıysa true.
-  static func shouldCelebrate(completed: Set<String>, frozen: [String], today: Date, lastCelebrated: String?, calendar: Calendar = .current) -> Bool {
+  static func shouldCelebrate(completed: Set<String>, frozen: [String], today: Date, lastCelebrated: String?, calendar: Calendar = PrayerZone.deviceCalendar) -> Bool {
     isComplete(completed: completed, frozen: frozen, today: today, calendar: calendar) && lastCelebrated != weekKey(today, calendar: calendar)
   }
 }

@@ -29,23 +29,25 @@ struct MarkPrayerIntent: AppIntent {
     // Detect kaza: check if prayer window has expired
     let isKaza = prayerWindowExpired(prayerId: prayerId, widget: widget)
 
+    // Kayıt gününü ve hesabı dokunma anında al (uygulamadaki `islamicDateString` kuralı).
+    let date = islamicDateString(imsak: widget.imsak)
+    let account = ud.string(forKey: "salah_account")
+
     // Optimistic local update so widget refreshes instantly
-    applyLocalUpdate(ud: ud, backendId: backendId, isKaza: isKaza)
+    applyLocalUpdate(ud: ud, backendId: backendId, isKaza: isKaza, dayKey: date)
     ud.synchronize()
     // Uygulamanın kurduğu "vakit çıkmak üzere" hatırlatması (MissedPrayers.id ile aynı kimlik) silinir.
-    let day = PrayerZone.calendar.dateComponents([.year, .month, .day], from: Date())
-    let ymd = String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
-    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["salah.native.missed.\(ymd).\(backendId)"])
+    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["salah.native.missed.\(date).\(backendId)"])
 
     WidgetCenter.shared.reloadAllTimelines()
 
     // Try direct API call — no need to open the app
-    let apiSuccess = await trackOnBackend(ud: ud, prayerTime: backendId, isKaza: isKaza)
+    let apiSuccess = await trackOnBackend(ud: ud, prayerTime: backendId, isKaza: isKaza, date: date)
 
     if !apiSuccess {
       // Fallback: queue so App.tsx syncs it when the app opens
       let existing = ud.string(forKey: "salah_pending_prayers") ?? ""
-      let entry = isKaza ? "\(backendId):kaza" : backendId
+      let entry = WidgetPendingPrayer(id: backendId, kaza: isKaza, date: date, owner: account?.isEmpty == false ? account : nil).encoded
       ud.set(existing.isEmpty ? entry : "\(existing),\(entry)", forKey: "salah_pending_prayers")
     }
 
@@ -57,8 +59,7 @@ struct MarkPrayerIntent: AppIntent {
 
   // MARK: - Local Optimistic Update
 
-  private func applyLocalUpdate(ud: UserDefaults, backendId: String, isKaza: Bool) {
-    let dayKey = prayerDayKey(imsak: WidgetData.load()?.imsak)
+  private func applyLocalUpdate(ud: UserDefaults, backendId: String, isKaza: Bool, dayKey: String) {
     var tracker: TrackerData
     if let raw = ud.data(forKey: "salah_tracker_data"),
        let stored = try? JSONDecoder().decode(TrackerData.self, from: raw), stored.date == dayKey {
@@ -83,34 +84,36 @@ struct MarkPrayerIntent: AppIntent {
 
   // MARK: - Backend API Call
 
-  private func trackOnBackend(ud: UserDefaults, prayerTime: String, isKaza: Bool) async -> Bool {
+  private func trackOnBackend(ud: UserDefaults, prayerTime: String, isKaza: Bool, date: String) async -> Bool {
     // Eski sürümden kalan düz metin token'lar varsa önce Keychain'e taşı.
     SalahKeychain.migrateFromDefaults(ud)
     guard let apiUrl = ud.string(forKey: "salah_api_url"),
           let token = SalahKeychain.get(SalahKeychain.accessToken), !token.isEmpty,
           let url = URL(string: "\(apiUrl)/prayer/track") else { return false }
 
-    if let result = await postTrack(url: url, token: token, prayerTime: prayerTime, isKaza: isKaza) {
+    if let result = await postTrack(url: url, token: token, prayerTime: prayerTime, isKaza: isKaza, date: date) {
       return result
     }
 
     // 401 → try refresh
     if let newToken = await refreshAccessToken(ud: ud) {
-      return await postTrack(url: url, token: newToken, prayerTime: prayerTime, isKaza: isKaza) ?? false
+      return await postTrack(url: url, token: newToken, prayerTime: prayerTime, isKaza: isKaza, date: date) ?? false
     }
 
     return false
   }
 
   // Returns true on 2xx, false on other errors, nil on 401
-  private func postTrack(url: URL, token: String, prayerTime: String, isKaza: Bool) async -> Bool? {
+  private func postTrack(url: URL, token: String, prayerTime: String, isKaza: Bool, date: String) async -> Bool? {
     var req = URLRequest(url: url, timeoutInterval: 10)
     req.httpMethod = "POST"
     req.setValue("application/json", forHTTPHeaderField: "Content-Type")
     req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+    req.setValue(date, forHTTPHeaderField: "X-Prayer-Day")
     req.httpBody = try? JSONSerialization.data(withJSONObject: [
       "prayer_time": prayerTime,
       "is_kaza": isKaza,
+      "date": date,
     ])
 
     do {
@@ -137,6 +140,8 @@ struct MarkPrayerIntent: AppIntent {
     req.setValue("application/json", forHTTPHeaderField: "Content-Type")
     req.httpBody = try? JSONSerialization.data(withJSONObject: ["refreshToken": refreshToken])
 
+    // Damga istekten ÖNCE: yanıt beklenirken çıkış yapıldıysa token'lar geri yazılmaz.
+    let stamp = Date().timeIntervalSince1970 * 1000
     do {
       let (data, _) = try await URLSession.shared.data(for: req)
       guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -144,7 +149,7 @@ struct MarkPrayerIntent: AppIntent {
             let newRefresh = json["refreshToken"] as? String else { return nil }
       // Uygulama ile ortak Keychain: uygulama bir sonraki isteğinde bu taze
       // token'ları doğrudan okur.
-      SalahKeychain.store(access: newAccess, refresh: newRefresh, stampMs: Date().timeIntervalSince1970 * 1000)
+      SalahKeychain.store(access: newAccess, refresh: newRefresh, stampMs: stamp)
       return newAccess
     } catch {
       return nil
@@ -164,8 +169,7 @@ func prayerWindowExpired(prayerId: String, widget: WidgetData, at date: Date = D
   let now = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   let nowMin = (now.hour ?? 0) * 60 + (now.minute ?? 0)
 
-  let imsakMin = timeToMinutes(widget.imsak)
-  let inBridge = imsakMin > 0 && nowMin < imsakMin
+  let inBridge = nowMin < PrayerZone.rolloverMinutes(imsak: widget.imsak)
 
   switch prayerId {
   case "sabah":

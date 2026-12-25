@@ -380,7 +380,7 @@ enum MemberAreaLogic {
   }
 
   /// Geri sayım: 0 bugün, n gelecek gün; geçmişse nil.
-  static func daysLeft(_ item: MemberArea.Item, now: Date = Date(), calendar: Calendar = .current) -> Int? {
+  static func daysLeft(_ item: MemberArea.Item, now: Date = Date(), calendar: Calendar = PrayerZone.deviceCalendar) -> Int? {
     if item.closed { return nil }
     if let end = OrgLogic.date(item.end), end < now { return nil }
     guard let date = OrgLogic.date(item.when) ?? OrgLogic.date(item.start) else { return nil }

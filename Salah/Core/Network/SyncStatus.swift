@@ -42,9 +42,14 @@ final class SyncStatus {
     isSyncing = true
     defer { isSyncing = false }
     await OfflineQueue.shared.flush()
-    // Başka bir yerden başlamış gönderim varsa bitmesi beklenir.
+    // Başka bir yerden başlamış gönderim varsa bitmesi beklenir, kalan varsa bir kez daha gönderilir.
+    let waited = OfflineQueue.shared.isFlushing
     while OfflineQueue.shared.isFlushing { try? await Task.sleep(for: .milliseconds(100)) }
     guard AuthStore.shared.user?.id == id else { return }
+    if waited, OfflineQueue.shared.pendingCount > 0 {
+      await OfflineQueue.shared.flush()
+      guard AuthStore.shared.user?.id == id else { return }
+    }
     await GuestJournal.shared.sync(id)
     if AuthStore.shared.user?.id == id, pending == 0 { await GamificationStore.shared.fetchStats(force: true) }
   }

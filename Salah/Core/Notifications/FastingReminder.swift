@@ -50,7 +50,7 @@ enum FastingReminder {
   /// `from` gününden başlayan `days` gün içindeki nafile oruç günleri (gün başı tarihleriyle, sıralı).
   /// `hijri`: uygulamanın takvim ekranındaki Hicri hesap (`ReligiousCalendar.hijri`).
   static func fastingDays(from: Date, days: Int, hijri: (Date) -> HijriDate, enabled: Set<FastingGroup>,
-                          calendar: Calendar = .current) -> [FastingDay] {
+                          calendar: Calendar = PrayerZone.deviceCalendar) -> [FastingDay] {
     guard days > 0, !enabled.isEmpty else { return [] }
     let start = calendar.startOfDay(for: from)
     var result: [FastingDay] = []

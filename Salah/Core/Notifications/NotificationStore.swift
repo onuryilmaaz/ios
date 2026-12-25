@@ -140,7 +140,9 @@ final class NotificationStore {
       // telefonda bildirim kalmıyordu. Aynı kimlikli bildirimler yerinde güncellenir, yalnız yeni planda olmayanlar silinir;
       // en yakın tarihliler önce kurulur. Silme eklemeden önce: iOS 64'ü aşan en uzak bildirimleri sessizce atar.
       let prayerIDs = Set(prayers.map(delivery.identifier))
-      delivery.remove(pending.filter { Self.phaseOneTypes.contains($0.type) && !prayerIDs.contains($0.id) }.map(\.id))
+      let stale = Set(pending.filter { Self.phaseOneTypes.contains($0.type) && !prayerIDs.contains($0.id) }.map(\.id))
+      delivery.remove(Array(stale))
+      delivery.remove(Self.overflow(pending: pending.filter { !stale.contains($0.id) }, adding: prayerIDs))
       lastError = nil
       var succeeded = await add(prayers, version: version)
       guard version == revision else { continue }
@@ -187,6 +189,15 @@ final class NotificationStore {
     }
   }
 
+  /// 1. aşama eklenince iOS'un 64 sınırı aşılacaksa silinecek en uzak eski 2. aşama bildirimleri.
+  static func overflow(pending: [PendingNotice], adding: Set<String>, limit: Int = 64) -> [String] {
+    let excess = pending.count + adding.subtracting(pending.map(\.id)).count - limit
+    guard excess > 0 else { return [] }
+    return pending.filter { !phaseOneTypes.contains($0.type) && !adding.contains($0.id) }
+      .sorted { ($0.date ?? .distantFuture) > ($1.date ?? .distantFuture) }
+      .prefix(excess).map(\.id)
+  }
+
   /// Planı sırayla kurar; ayar değişirse (revision) yarıda bırakır. Hepsi eklendiyse true.
   private func add(_ notices: [PlannedNotification], version: Int) async -> Bool {
     var succeeded = true
@@ -207,7 +218,7 @@ final class NotificationStore {
   /// Planı belirleyen girdiler: ayarlar, ilçe, dil, saat dilimi, alarmlı vakitler ve gün.
   private func planSignature(_ p: NotificationPreferences) -> String {
     [
-      String(describing: p),
+      p.signature,
       Locations.selectedDistrictId,
       Localizer.shared.language.rawValue,
       TimeZone.current.identifier,

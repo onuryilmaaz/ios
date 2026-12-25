@@ -103,14 +103,16 @@ final class InsightsStore {
 
   func fetchAll() async {
     guard AuthStore.shared.isAuthenticated else { return }
+    let owner = AuthStore.shared.user?.id
     // Dört uç paralel; Task'lar ana aktörde kalır (sonuçlar doğrudan store'a yazılır).
     let tasks = [
-      Task { await load("/gamification/recap?period=week", Recap.self) { self.recaps["week"] = $0 } },
-      Task { await load("/gamification/recap?period=month", Recap.self) { self.recaps["month"] = $0 } },
-      Task { await load("/gamification/history?days=371", History.self) { self.history = $0 } },
-      Task { await load("/gamification/quran-progress", QuranProgress.self) { self.quran = $0 } },
+      Task { await load("/gamification/recap?period=week", Recap.self, owner: owner) { self.recaps["week"] = $0 } },
+      Task { await load("/gamification/recap?period=month", Recap.self, owner: owner) { self.recaps["month"] = $0 } },
+      Task { await load("/gamification/history?days=371", History.self, owner: owner) { self.history = $0 } },
+      Task { await load("/gamification/quran-progress", QuranProgress.self, owner: owner) { self.quran = $0 } },
     ]
     for task in tasks { await task.value }
+    guard AuthStore.shared.user?.id == owner else { return }
     LocalStore.encode(Envelope(state: Persisted(history: history, recaps: recaps, quran: quran)), for: Self.cacheKey)
     // Hatim tamamlandıysa olumlu an: değerlendirme penceresi (kendi sınırları var).
     if let quran, AuthStore.shared.isAuthenticated { StoreReview.hatimsChanged(quran.completedHatims) }
@@ -121,15 +123,16 @@ final class InsightsStore {
     var data: D?
   }
 
-  private func load<T: Decodable>(_ path: String, _ type: T.Type, apply: (T) -> Void) async {
+  private func load<T: Decodable>(_ path: String, _ type: T.Type, owner: String?, apply: (T) -> Void) async {
     do {
       let res = try await APIClient.shared.get(path, as: Response<T>.self)
+      guard AuthStore.shared.user?.id == owner else { return }
       if res.success == true, let data = res.data {
         apply(data)
         unavailable = false
       }
     } catch {
-      if (error as? APIError)?.status == 404 { unavailable = true }
+      if AuthStore.shared.user?.id == owner, (error as? APIError)?.status == 404 { unavailable = true }
     }
   }
 
@@ -165,7 +168,7 @@ enum Heatmap {
 
   /// `weeks` sütun; son sütun bugünün haftası.
   static func build(_ history: InsightsStore.History, weeks: Int = 53) -> [Column] {
-    let cal = Calendar.current
+    let cal = PrayerZone.deviceCalendar
     let counts = Dictionary(history.days.map { ($0.date, $0.count) }, uniquingKeysWith: { a, _ in a })
     let ozel = Set(history.ozelGun)
     let nafile = Dictionary((history.nafile ?? []).map { ($0.date, $0.count) }, uniquingKeysWith: { a, _ in a })
@@ -202,7 +205,7 @@ enum Heatmap {
   static func parse(_ ymd: String) -> Date? {
     let p = ymd.split(separator: "-").compactMap { Int($0) }
     guard p.count == 3 else { return nil }
-    return Calendar.current.date(from: DateComponents(year: p[0], month: p[1], day: p[2]))
+    return PrayerZone.deviceCalendar.date(from: DateComponents(year: p[0], month: p[1], day: p[2]))
   }
 }
 

@@ -368,8 +368,8 @@ enum ZakatCalc {
     var amount: Double
   }
 
-  /// Klavye diline bakmadan okur: "1.250" ve "1,250" bin ayraçlıdır (gram için ondalık), "1.250,50" = 1250,5.
-  static func parseAmount(_ text: String, grouped: Bool = true) -> Double {
+  /// Arapça ve Farsça rakamlar Latin rakama, "٫" virgüle, "٬" noktaya çevrilir.
+  static func latinDigits(_ text: String) -> String {
     var s = ""
     for scalar in text.unicodeScalars {
       switch scalar.value {
@@ -377,10 +377,15 @@ enum ZakatCalc {
       case 0x06F0...0x06F9: s.unicodeScalars.append(Unicode.Scalar(scalar.value - 0x06F0 + 48)!)
       case 0x066B: s.append(",")
       case 0x066C: s.append(".")
-      case 48...57, 44, 46: s.unicodeScalars.append(scalar)
-      default: break
+      default: s.unicodeScalars.append(scalar)
       }
     }
+    return s
+  }
+
+  /// Klavye diline bakmadan okur: "1.250" ve "1,250" bin ayraçlıdır (gram için ondalık), "1.250,50" = 1250,5.
+  static func parseAmount(_ text: String, grouped: Bool = true) -> Double {
+    var s = latinDigits(text).filter { "0123456789,.".contains($0) }
     let dots = s.filter { $0 == "." }.count
     let commas = s.filter { $0 == "," }.count
     if dots > 0, commas > 0, let lastDot = s.lastIndex(of: "."), let lastComma = s.lastIndex(of: ",") {

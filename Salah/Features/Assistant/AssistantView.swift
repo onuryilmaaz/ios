@@ -62,7 +62,7 @@ final class AssistantModel {
       }
       let data: Payload?
     }
-    let history = messages.map { JSONValue.object(["role": .string($0.role.rawValue), "text": .string($0.text)]) }
+    let history = Self.history(messages)
     do {
       let res = try await APIClient.shared.post(
         "/assistant/chat",
@@ -72,6 +72,15 @@ final class AssistantModel {
     } catch {
       let unavailable = (error as? APIError)?.status == 503
       messages.append(Message(role: .model, text: t(unavailable ? "assistant.unavailable" : "assistant.error")))
+    }
+  }
+
+  /// Sunucu sınırları: son 20 mesaj, metin en çok 2000 karakter (UTF-16; boş metin gönderilmez).
+  static func history(_ messages: [Message]) -> [JSONValue] {
+    messages.filter { !$0.text.isEmpty }.suffix(20).map { message in
+      var text = message.text
+      while text.utf16.count > 2000 { text.removeLast(max(1, (text.utf16.count - 2000) / 2)) }
+      return .object(["role": .string(message.role.rawValue), "text": .string(text)])
     }
   }
 

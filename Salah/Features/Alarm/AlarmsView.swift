@@ -728,6 +728,8 @@ enum AlarmSoundPreview {
     player?.play()
     stopTask = Task {
       try? await Task.sleep(for: .seconds(4))
+      // İptal edilen eski bekleme yeni önizlemeyi susturmasın.
+      guard !Task.isCancelled else { return }
       stop()
     }
   }

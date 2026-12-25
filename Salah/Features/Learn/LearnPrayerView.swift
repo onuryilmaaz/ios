@@ -113,7 +113,7 @@ private struct LearnChoiceView: View {
       LearnHubView(changeGoal: { choose(nil) })
     } else {
       VStack(spacing: 0) {
-        StandardHeader(title: active?.title ?? (PlusFeature.academy.required ? "Salah Akademi" : "Öğren"), showBackButton: focus != nil, learn: true, onBack: back)
+        StandardHeader(title: active?.title ?? (PlusFeature.academy.required ? t("plus.featureAcademy") : t("plus.featureLearn")), showBackButton: focus != nil, learn: true, onBack: back)
         ScrollViewReader { scroll in
           ScrollView {
             VStack(alignment: .leading, spacing: 16) {

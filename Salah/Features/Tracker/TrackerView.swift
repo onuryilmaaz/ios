@@ -463,7 +463,7 @@ private struct GoalCard: View {
         }
       }.frame(maxWidth: .infinity, alignment: .leading)
       HStack {
-        NumberStepper(value: Binding(get: { amount }, set: { amount = String($0.filter(\.isNumber).prefix(4)) }), range: 1...9999)
+        NumberStepper(value: Binding(get: { amount }, set: { amount = String(ZakatCalc.latinDigits($0).filter(\.isNumber).prefix(4)) }), range: 1...9999)
         Text(unit(draft.type)).font(.subheadline).foregroundStyle(tokens.textSecondary)
       }
       HStack {
@@ -573,11 +573,11 @@ private struct TrackerCalendar: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 12) {
           HStack {
-            CircleIconButton(icon: "chevron-back", accessibilityLabel: t("common.back")) { date = previous }
+            CircleIconButton(icon: dirIcon("chevron-back"), accessibilityLabel: t("common.back")) { date = previous }
             Text(first, format: .dateTime.month(.wide).year()).font(.headline)
             Spacer()
             if next <= Date() {
-              CircleIconButton(icon: "chevron-forward", accessibilityLabel: next.formatted(.dateTime.month().year())) { date = next }
+              CircleIconButton(icon: dirIcon("chevron-forward"), accessibilityLabel: next.formatted(.dateTime.month().year())) { date = next }
             }
           }
           Text(t("tracker.day.worship") + " · 1–\(span)").foregroundStyle(colors.textSecondary)

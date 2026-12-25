@@ -179,7 +179,7 @@ enum SiriPrayer {
     guard w.mode == .current, let id = PrayerSlotState.idsByName[w.prayerName],
       PrayerSlotState.of(id, times: times, now: now) == .current
     else {
-      // Güneş–Öğle arası ya da 04:00–imsak (yeni namaz günü, Sabah girmedi).
+      // Güneş–Öğle arası.
       let next = w.mode == .current ? w.nextPrayer : w.prayerName
       return t("siri.mark.none", ["prayer": prayerLabel(next), "time": formatHHMM(w.end)])
     }

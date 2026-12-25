@@ -133,6 +133,7 @@ final class RamadanStore {
     guard !DebugLaunch.isIsolated, AuthStore.shared.isAuthenticated, !syncing else { return }
     let waiting = !ledger.pending.isEmpty || !ledger.pendingMarks.isEmpty || ledger.kazaPending != 0
     if !force, !waiting, let lastSync, Date().timeIntervalSince(lastSync) < Self.refreshInterval { return }
+    let owner = AuthStore.shared.user?.id
     syncing = true
     defer { syncing = false }
     let window = RamadanPlan.window(ReligiousCalendarService.cached(), now: Date(), calendar: PrayerZone.calendar)
@@ -158,7 +159,7 @@ final class RamadanStore {
         }
         let body: JSONValue = .object(fields)
         let res = try await APIClient.shared.post("/ramadan/sync", body: body, as: SyncResponse.self)
-        guard let data = res.data else { return }
+        guard AuthStore.shared.user?.id == owner, let data = res.data else { return }
         save(ledger.merged(year, sent: sent, sentKaza: sentKaza, serverDays: data.days, serverKaza: data.kaza, sentMarks: sentMarks, serverMarks: data.marks, serverOzelGun: data.ozel_gun_days))
       }
       lastSync = Date()
@@ -251,6 +252,7 @@ final class HatimPlanStore {
   /// Bekleyen değişiklik varsa gönderir, yoksa sunucudaki planı alır. Eski sürümden kalan yerel plan bir kez gönderilir.
   func sync() async {
     guard !DebugLaunch.isIsolated, AuthStore.shared.isAuthenticated, !syncing else { return }
+    let owner = AuthStore.shared.user?.id
     syncing = true
     defer { syncing = false }
     let pending = LocalStore.string(Self.pendingKey) == "true" || (plan != nil && LocalStore.string(Self.syncedKey) == nil)
@@ -258,15 +260,18 @@ final class HatimPlanStore {
       if pending {
         let sent = plan
         try await APIClient.shared.send("PUT", "/ramadan/hatim-plan", body: ["plan": Self.body(sent)])
+        guard AuthStore.shared.user?.id == owner else { return }
         // Gönderim sürerken plan değiştiyse bekleyen işaret kalır, sonraki eşitlemede gider.
         if plan == sent { LocalStore.set(nil, for: Self.pendingKey) }
       } else {
         let remote = try await APIClient.shared.get("/ramadan/hatim-plan", as: Response.self).data
+        guard AuthStore.shared.user?.id == owner else { return }
         if remote != plan {
           store(remote)
           await NotificationStore.shared.reschedule(force: true)
         }
       }
+      guard AuthStore.shared.user?.id == owner else { return }
       LocalStore.set("true", for: Self.syncedKey)
     } catch {
       // Çevrimdışı ya da geçici hata: yerel plan kalır, sonraki açılışta yeniden denenir.
@@ -292,7 +297,7 @@ final class HatimPlanStore {
   }
 
   /// Sunucudaki hatim ve bugünkü Kur'an kayıtlarıyla ilerleme; veri henüz yoksa nil.
-  func progress(now: Date = Date(), calendar: Calendar = .current) -> HatimPlan.Progress? {
+  func progress(now: Date = Date(), calendar: Calendar = PrayerZone.deviceCalendar) -> HatimPlan.Progress? {
     guard let plan, let q = InsightsStore.shared.quran, q.pagesPerHatim > 0 else { return nil }
     return plan.progress(completedHatims: q.completedHatims, currentPages: q.currentPages, pagesPerHatim: q.pagesPerHatim, todayRead: todayRead, today: now, calendar: calendar)
   }

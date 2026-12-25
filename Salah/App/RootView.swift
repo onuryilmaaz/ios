@@ -243,6 +243,10 @@ struct RootView: View {
       AppLinks.shared.pendingForm = form
       AppLinks.shared.pendingInsights = insights && AuthStore.shared.isAuthenticated
       if tab != .tracker { select(.tracker) }
+    case .mushaf:
+      if tab != .quran { select(.quran) }
+      let store = QuranReadingStore.shared
+      QuranNavigation.shared.openMushaf(store.mushafMark?.page ?? store.mushafPage ?? 1)
     case .hifz:
       if tab != .quran { select(.quran) }
       QuranNavigation.shared.path = [.hifz]

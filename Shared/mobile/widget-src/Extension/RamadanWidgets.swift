@@ -65,7 +65,7 @@ struct RamadanState {
     let fastedDays = Set(data.fasted.compactMap { dayDate($0).map(number) })
     let current = stored?.resolved(for: now)
     let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
-    let tomorrowImsak = days.first { $0.date == dayKey(tomorrow) }?.imsak
+    let tomorrowImsak = days.first { $0.date == PrayerZone.dayKey(tomorrow) }?.imsak
     var target: Date?
     var isSahur = false
     if let imsak = current.flatMap({ clock($0.imsak, on: today) }), let aksam = current.flatMap({ clock($0.aksam, on: today) }) {
@@ -301,12 +301,14 @@ struct FastTodayIntent: AppIntent {
 
   func perform() async throws -> some IntentResult {
     guard let ud = UserDefaults(suiteName: appGroupID), var data = RamadanData.load() else { return .result() }
-    let key = dayKey(Date())
+    let key = PrayerZone.dayKey()
     let fasted = !data.fasted.contains(key)
     if fasted { data.fasted.append(key) } else { data.fasted.removeAll { $0 == key } }
     if let encoded = try? JSONEncoder().encode(data) { ud.set(encoded, forKey: "salah_ramadan_data") }
     var marks = ud.dictionary(forKey: "salah_ramadan_widget_marks") as? [String: Bool] ?? [:]
-    marks[key] = fasted
+    // Başka hesaba geçmesin diye işaret hesapla yazılır.
+    let account = ud.string(forKey: "salah_account") ?? ""
+    marks[account.isEmpty ? key : "\(key)|\(account)"] = fasted
     ud.set(marks, forKey: "salah_ramadan_widget_marks")
     WidgetCenter.shared.reloadTimelines(ofKind: "SalahRamadanFastWidget")
     WidgetCenter.shared.reloadTimelines(ofKind: "SalahRamadanLockWidget")
@@ -316,6 +318,11 @@ struct FastTodayIntent: AppIntent {
 
 // MARK: - İmsakiye
 
+/// Tarihler seçilen yerin saat diliminde yazılır (satır tarihleri oranın gece yarısıdır).
+private var placeDateStyle: Date.FormatStyle {
+  Date.FormatStyle(locale: Locale(identifier: WL.lang), calendar: PrayerZone.calendar, timeZone: PrayerZone.zone)
+}
+
 struct RamadanTableSmallView: View {
   let entry: RamadanEntry
   let theme: SalahTheme
@@ -323,7 +330,7 @@ struct RamadanTableSmallView: View {
   var body: some View {
     if let state = entry.state {
       VStack(alignment: .leading, spacing: 0) {
-        Text(entry.date.formatted(Date.FormatStyle.dateTime.day().month(.wide).locale(Locale(identifier: WL.lang))))
+        Text(entry.date.formatted(placeDateStyle.day().month(.wide)))
           .font(.system(size: 12, weight: .semibold)).foregroundColor(Color.gold(theme)).lineLimit(1)
         Spacer(minLength: 0)
         Text(WL.t("ramadanW.imsak")).font(.system(size: 12)).foregroundColor(theme.textSecondary)
@@ -362,7 +369,7 @@ struct RamadanTableListView: View {
             let on = row.day == state.day
             HStack(spacing: 0) {
               Text("\(row.day)").frame(width: 26, alignment: .leading)
-              Text(row.date.formatted(Date.FormatStyle.dateTime.day().month(.abbreviated).weekday(.abbreviated).locale(Locale(identifier: WL.lang))))
+              Text(row.date.formatted(placeDateStyle.day().month(.abbreviated).weekday(.abbreviated)))
                 .lineLimit(1).minimumScaleFactor(0.8)
               Spacer(minLength: 6)
               Text(row.imsak).frame(width: 48, alignment: .trailing)

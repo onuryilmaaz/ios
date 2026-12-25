@@ -59,7 +59,7 @@ final class TrackerStore {
     defer { isLoading = false }
     // Offline: diskteki kayıtlar korunur.
     let deletes = OfflineQueue.shared.pendingTrackerDeletes()
-    guard let res = try? await APIClient.shared.get("/tracker/today", as: Response.self), res.success, AuthStore.shared.user?.id == owner else { return }
+    guard let res = try? await APIClient.shared.get("/tracker/today?date=\(localDateString())", as: Response.self), res.success, AuthStore.shared.user?.id == owner else { return }
     OfflineQueue.shared.markSynced(owner)
     let pending = OfflineQueue.shared.pendingClientRefs()
     let server = visibleServerLogs(res.data ?? [], earlierDeletes: deletes)
@@ -80,6 +80,7 @@ final class TrackerStore {
       var success: Bool
       var data: TrackerLog?
     }
+    ensureFreshToday()
     let now = Date()
     let today = localDateString(now)
     let targetDate = date ?? today
@@ -235,11 +236,9 @@ final class GuestJournal {
           if let notes=log.notes { body["notes"] = .string(notes) }
           try await APIClient.shared.send("POST","/tracker",body:.object(body))
         }
-      } catch APIError.http(400,let body) where entry.prayer != nil && String(decoding:body,as:UTF8.self).contains("Bu namazı zaten kaydettiniz") {
-        // A previous upload may have succeeded just before connectivity was lost.
       } catch {
-        if error.isNetworkError { break }
-        continue
+        // Kalıcı 4xx (ör. "zaten kaydettiniz") düşer; diğer her hatada kayıt kalır ve aktarım durur.
+        if !OfflineQueue.isPermanentRejection(error) { break }
       }
       entries.removeAll { $0.owner == id && $0.log.id == log.id }
       changed = true

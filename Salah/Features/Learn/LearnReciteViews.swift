@@ -355,7 +355,10 @@ struct ReciteReadingView: View {
       nextTarget = allowNext ? ReciteTargets.next(after: model.target, verseCount: count) : nil
     }
     .onAppear { model.recorder.refreshPermission() }
-    .onChange(of: scenePhase) { _, next in if next == .active { model.recorder.refreshPermission() } }
+    .onChange(of: scenePhase) { _, next in
+      if next == .active { model.recorder.refreshPermission() }
+      if next == .background { model.discardRecording() }
+    }
     .onDisappear { model.leave() }
     // Yol düğümü: eşleşen kelime oranı >= %80 olan ayet biter (ezber tekrarındaki gizli okumalar sayılmaz).
     .onChange(of: model.result) { _, result in

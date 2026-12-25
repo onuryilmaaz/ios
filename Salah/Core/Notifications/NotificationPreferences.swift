@@ -85,6 +85,17 @@ struct NotificationPreferences: Equatable, Sendable {
     raw.flatMap { $0.data(using: .utf8) }.flatMap { try? JSONDecoder().decode(type, from: $0) }
   }
 
+  /// Plan imzası: sözlük ve küme sırası süreçten sürece değişir, sıralanarak yazılır.
+  var signature: String {
+    Mirror(reflecting: self).children.map { child in
+      switch child.value {
+      case let flags as [String: Bool]: flags.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value)" }.joined(separator: ",")
+      case let groups as Set<FastingGroup>: groups.map(\.rawValue).sorted().joined(separator: ",")
+      default: String(describing: child.value)
+      }
+    }.joined(separator: ";")
+  }
+
   func isMuted(at date: Date = Date()) -> Bool { muteUntil.map { $0 > date } ?? false }
 }
 

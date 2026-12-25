@@ -6,6 +6,12 @@ import WidgetKit
 enum GoalsWidgetSync {
   private static let teheccudDaysKey = "@salah_teheccud_days_v1"
 
+  /// Çıkışta: teheccüd geceleri hesabındır; widget yeniden yazılır.
+  static func reset() {
+    LocalStore.remove(teheccudDaysKey)
+    publish()
+  }
+
   static func publish(now: Date = Date()) {
     guard !DebugLaunch.isIsolated else { return }
     let today = GoalsShared.ymd(now)

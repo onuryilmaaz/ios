@@ -34,7 +34,7 @@ struct StudioProvider:TimelineProvider {
     let expiry=ud?.object(forKey:"studio.until") as? Date ?? .distantPast
     let key=expiry>date ? "studio.active":"studio.free"
     guard let raw=ud?.data(forKey:key),let design=try? JSONDecoder().decode(StudioDesign.self,from:raw) else {
-      return StudioEntry(date:date,design:StudioDesign(blocks:["note"],note:"Ana sayfa · Salah Studio"),content:StudioContent())
+      return StudioEntry(date:date,design:StudioDesign(blocks:["note"],note:WL.t("studioWidget.placeholder")),content:StudioContent())
     }
     let w=WidgetData.load(at:date),done=TrackerData.load(at:date)?.completedPrayers ?? []
     let win=computePrayerWindow(data:w,completed:done,at:date)
@@ -48,19 +48,16 @@ struct StudioProvider:TimelineProvider {
     if let win { c.text["prayer"]=win.headline+" · "+win.endTime }
     let slots=["sabah","ogle","ikindi","aksam","yatsi"].map { isPrayerCompleted($0,in:done) }
     let count=slots.filter { $0 }.count
-    c.text["tracker"]=zip(slots,["S","Ö","İ","A","Y"]).map { ($0.0 ? "● ":"○ ")+$0.1 }.joined(separator:"  ")+"   \(count)/5"
-    c.text["goals"]=count==5 ? "5 vakit tamamlandı":"Bugün \(5-count) vakit kaldı"
-    let f=DateFormatter()
-    f.locale=Locale(identifier:"tr_TR"); f.timeZone=PrayerZone.zone; f.dateFormat="d MMMM EEEE"
-    c.text["date"]=f.string(from:date)
-    f.calendar=Calendar(identifier:.islamicUmmAlQura); f.dateFormat="d MMMM y"
-    c.text["hijri"]=f.string(from:date)
+    c.text["tracker"]=studioTracker(slots)
+    c.text["goals"]=count==5 ? WL.t("studioWidget.allDone"):WL.t("studioWidget.leftToday",String(5-count))
+    c.text["date"]=studioDate("dMMMMEEEE",date,PrayerZone.zone)
+    c.text["hijri"]=studioDate("dMMMMy",date,PrayerZone.zone,hijri:true)
     let reading=DailyReadingDay.load(for:PrayerZone.dayKey(date))
     c.text["verse"]=reading?.verse?.text
     c.text["dua"]=reading?.dua?.text
     c.text["esma"]=reading?.esma.map { $0.name+" · "+$0.meaning }
-    c.text["ramadan"]=RamadanState.make(at:date).map { "Ramazan · \($0.day). gün · İftar "+$0.iftar } ?? "Ramazan modu kapalı"
-    c.text["dhikr"]="Bugün \(DhikrShared.rolled(DhikrShared.load() ?? DhikrShared.State()).today) zikir"
+    c.text["ramadan"]=RamadanState.make(at:date).map { WL.t("studioWidget.ramadanDay",String($0.day),$0.iftar) } ?? WL.t("studioWidget.ramadanOff")
+    c.text["dhikr"]=WL.t("studioWidget.dhikrToday",String(DhikrShared.rolled(DhikrShared.load() ?? DhikrShared.State()).today))
     return StudioEntry(date:date,design:design,content:c)
   }
 }
@@ -89,7 +86,7 @@ struct StudioWidget:Widget {
   var body:some WidgetConfiguration {
     StaticConfiguration(kind:"SalahStudio",provider:StudioProvider()) { e in
       StudioDisplay(entry:e)
-    }.configurationDisplayName("Salah Studio").description("Salah Studio ile tasarladığın kişisel widget.")
+    }.configurationDisplayName("Salah Studio").description(WL.t("studioWidget.description"))
       .supportedFamilies(StudioFormat.supportedFamilies).contentMarginsDisabled()
   }
 }

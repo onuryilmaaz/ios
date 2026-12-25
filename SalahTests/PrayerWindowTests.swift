@@ -83,9 +83,9 @@ struct PrayerWindowTests {
     #expect(w.prayerName == "İkindi")
   }
 
-  @Test func islamicDayRollsOverAtFour() {
-    #expect(islamicDateString(at("03:59")) == "2026-09-30")
-    #expect(islamicDateString(at("04:00")) == "2026-10-01")
+  @Test func islamicDayRollsOverAtImsak() {
+    #expect(islamicDateString(at("05:24"), imsak: times.imsak) == "2026-09-30")
+    #expect(islamicDateString(at("05:25"), imsak: times.imsak) == "2026-10-01")
   }
 }
 
@@ -175,8 +175,8 @@ struct PrayerSlotStateTests {
     ("asr", "16:13", .current), ("maghrib", "20:10", .expired), ("isha", "23:30", .current),
     // Gece yarısından sonra: yatsı hâlâ kılınabilir, diğerleri kaza.
     ("isha", "02:00", .current), ("asr", "02:00", .expired),
-    // 04:00–imsak: yeni namaz günü, hiçbir vakit işaretlenemez.
-    ("isha", "04:30", .upcoming), ("fajr", "04:30", .upcoming),
+    // İmsaka kadar önceki namaz günü sürer (04:00'ten sonra da).
+    ("isha", "04:30", .current), ("fajr", "04:30", .expired), ("fajr", "05:25", .current), ("isha", "05:25", .upcoming),
   ])
   func state(_ id: String, _ hhmm: String, _ expected: PrayerSlotState) {
     #expect(PrayerSlotState.of(id, times: times, now: at(hhmm)) == expected)

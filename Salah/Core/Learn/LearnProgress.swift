@@ -68,7 +68,7 @@ enum LearnActiveTime {
   }
 
   /// Sayılan süreyi gece yarısında bölerek günlere dağıtır.
-  static func segments(from: Date, to: Date, lastInteraction: Date, calendar: Calendar = .current) -> [(day: String, seconds: TimeInterval)] {
+  static func segments(from: Date, to: Date, lastInteraction: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> [(day: String, seconds: TimeInterval)] {
     let end = from.addingTimeInterval(counted(from: from, to: to, lastInteraction: lastInteraction))
     var out: [(String, TimeInterval)] = []
     var cursor = from
@@ -97,7 +97,7 @@ enum LearnStreak {
     var completedToday: Bool
   }
 
-  static func evaluate(completed: Set<String>, today: Date, calendar: Calendar = .current) -> Result {
+  static func evaluate(completed: Set<String>, today: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Result {
     var cal = calendar
     cal.firstWeekday = 2
     cal.minimumDaysInFirstWeek = 4

@@ -16,7 +16,7 @@ enum KazaPlan {
   }
 
   /// Her gün her vakitten `perDay` kaza kılınırsa borcun biteceği gün (en büyük sayaca göre). Borç yoksa nil.
-  static func finishDate(_ counts: [String: Int], witr: Bool, perDay: Int, from: Date, calendar: Calendar = .current) -> Date? {
+  static func finishDate(_ counts: [String: Int], witr: Bool, perDay: Int, from: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date? {
     let largest = visiblePrayers(witr: witr).map { counts[$0] ?? 0 }.max() ?? 0
     guard largest > 0, perDay > 0 else { return nil }
     let days = (largest + perDay - 1) / perDay
@@ -24,7 +24,7 @@ enum KazaPlan {
   }
 
   /// Hesaplayıcı: başlangıç ve bitiş günü dahil gün sayısı; kadınlar için aylık özel gün düşülür.
-  static func owedDays(from start: Date, to end: Date, monthlyExemptDays: Int, calendar: Calendar = .current) -> Int {
+  static func owedDays(from start: Date, to end: Date, monthlyExemptDays: Int, calendar: Calendar = PrayerZone.deviceCalendar) -> Int {
     let a = calendar.startOfDay(for: start)
     let b = calendar.startOfDay(for: end)
     guard b >= a else { return 0 }
@@ -72,6 +72,15 @@ final class KazaStore {
     }
   }
 
+  /// Çıkışta önceki kullanıcının sayaçları silinir.
+  func reset() {
+    owner = nil
+    debt = Debt()
+    loaded = false
+    failed = false
+    LocalStore.remove(Self.cacheKey)
+  }
+
   /// Ekran ve kart yalnız bu doğruysa görünür.
   var available: Bool {
     AuthStore.shared.isAuthenticated && AppControlStore.shared.supports("kaza") && AppControlStore.shared.isOn("kaza")
@@ -93,13 +102,14 @@ final class KazaStore {
     ensureOwner()
     guard available, !loading, !DebugLaunch.isIsolated else { return }
     struct Response: Decodable { var data: Debt? }
+    let account = owner
     loading = true
     defer { loading = false }
     await OfflineQueue.shared.flush()
     do {
       let res = try await APIClient.shared.get("/kaza", as: Response.self)
       // Bu sırada - / + yapıldıysa yanıt eskidir; işlemlerin kendi yanıtı gelir.
-      guard pending == 0, let value = res.data, owner == AuthStore.shared.user?.id else { return }
+      guard pending == 0, let value = res.data, account == owner, account == AuthStore.shared.user?.id else { return }
       // Gönderilmemiş işlem varsa sunucu sayacı eskidir.
       guard !OfflineQueue.shared.hasPending(prefix: "/kaza") else { failed = !loaded; return }
       apply(value)
@@ -155,17 +165,22 @@ final class KazaStore {
     }
     let account = owner
     pending += 1
-    defer { pending -= 1 }
+    var rejected = false
     do {
       let data = try await APIClient.shared.send(method, url, body: body)
       if pending == 1, account == AuthStore.shared.user?.id, let value = try? JSONDecoder().decode(Response.self, from: data).data { apply(value) }
     } catch {
       if error.isNetworkError {
         OfflineQueue.shared.enqueue(method: method.lowercased(), url: url, body: body, owner: account)
-      } else if account == AuthStore.shared.user?.id {
-        Toast.error(t("common.error"), t("kaza.saveFailed"))
-        await fetch()
+      } else {
+        rejected = account == AuthStore.shared.user?.id
       }
+    }
+    // `fetch` bekleyen işlem varken yanıtı yazmaz: sayaç önce düşer.
+    pending -= 1
+    if rejected {
+      Toast.error(t("common.error"), t("kaza.saveFailed"))
+      await fetch()
     }
   }
 

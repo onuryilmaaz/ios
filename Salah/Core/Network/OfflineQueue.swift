@@ -226,8 +226,7 @@ final class OfflineQueue {
         if error.isNetworkError || account() != owner { break }
         // Refresh servisi 503 döndüğünde asıl istek hâlâ 401 olabilir.
         // Yetki, zaman aşımı ve hız sınırı hataları da yeniden denenmelidir.
-        guard let status = (error as? APIError)?.status, (400..<500).contains(status),
-          ![401, 403, 408, 429].contains(status) else { break }
+        guard Self.isPermanentRejection(error) else { break }
       }
       // await sırasında ekleme/silme/düzenleme yapılmış olabilir. Yalnız
       // gönderilen kaydı güncel depodan çıkar; eski kopya yenileri ezmesin.
@@ -238,6 +237,12 @@ final class OfflineQueue {
       onFlushed?(synced)
     }
     return synced
+  }
+
+  /// Yeniden denense de kabul edilmeyecek istek (kayıt düşer). Misafir aktarımı da aynı kuralı kullanır.
+  static func isPermanentRejection(_ error: any Error) -> Bool {
+    guard let status = (error as? APIError)?.status else { return false }
+    return (400..<500).contains(status) && ![401, 403, 408, 429].contains(status)
   }
 
   @discardableResult

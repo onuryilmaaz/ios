@@ -113,12 +113,46 @@ enum WidgetBridge {
     WidgetCenter.shared.reloadTimelines(ofKind: "SalahRamadanLockWidget")
   }
 
-  /// Widget düğmesinin bıraktığı oruç işaretleri (gün -> tutuldu mu).
-  static func takeRamadanMarks() -> [String: Bool] {
-    guard let ud = defaults, let marks = ud.dictionary(forKey: "salah_ramadan_widget_marks") as? [String: Bool] else { return [:] }
-    ud.removeObject(forKey: "salah_ramadan_widget_marks")
-    return marks
+  /// Oturumdaki hesap (çıkışta boş): widget bekleyen işaretlere yazar.
+  static func setAccount(_ id: String?) {
+    defaults?.set(id ?? "", forKey: "salah_account")
   }
+
+  /// Çıkışta: önceki günün kayıtları sonraki hesaba görünmesin.
+  static func clearTrackerHistory() {
+    defaults?.removeObject(forKey: "salah_tracker_data_prev")
+  }
+
+  /// Widget düğmesinin bıraktığı oruç işaretleri (gün -> tutuldu mu). Başka hesabın işaretleri yerinde kalır.
+  static func takeRamadanMarks(account: String?) -> [String: Bool] {
+    guard let ud = defaults, let marks = ud.dictionary(forKey: ramadanMarksKey) as? [String: Bool] else { return [:] }
+    let split = splitRamadanMarks(marks, account: account)
+    if split.keep.isEmpty { ud.removeObject(forKey: ramadanMarksKey) } else { ud.set(split.keep, forKey: ramadanMarksKey) }
+    return split.take
+  }
+
+  /// Anahtar "gün" (sahipsiz) ya da "gün|hesap".
+  static func splitRamadanMarks(_ marks: [String: Bool], account: String?) -> (take: [String: Bool], keep: [String: Bool]) {
+    var take: [String: Bool] = [:], keep: [String: Bool] = [:]
+    // Sıralı: aynı günde hesaplı işaret sahipsizin üzerine yazar.
+    for (key, value) in marks.sorted(by: { $0.key < $1.key }) {
+      let parts = key.split(separator: "|", maxSplits: 1).map(String.init)
+      if parts.count == 1 { take[key] = value }
+      else if parts.count == 2, parts[1] == account { take[parts[0]] = value }
+      else { keep[key] = value }
+    }
+    return (take, keep)
+  }
+
+  /// Çıkışta sahipsiz bekleyen işaretler ayrılan hesaba yazılır.
+  static func claimRamadanMarks(_ owner: String) {
+    guard let ud = defaults, let marks = ud.dictionary(forKey: ramadanMarksKey) as? [String: Bool] else { return }
+    var next: [String: Bool] = [:]
+    for (key, value) in marks.sorted(by: { $0.key < $1.key }) { next[key.contains("|") ? key : "\(key)|\(owner)"] = value }
+    ud.set(next, forKey: ramadanMarksKey)
+  }
+
+  private static let ramadanMarksKey = "salah_ramadan_widget_marks"
 
   static func updateAmel(types: [String], total: Int, date: String) {
     write(["types": types, "totalCount": total, "date": date], key: "salah_amel_data", reload: "SalahAmelWidget")
@@ -163,15 +197,11 @@ enum WidgetBridge {
     WidgetCenter.shared.reloadAllTimelines()
   }
 
-  /// Widget'ın "Kıldım" ile işaretleyip sunucuya gönderemediği vakitler ("fajr" ya da "fajr:kaza").
-  static func takePendingPrayers() -> [(id: String, kaza: Bool)] {
+  /// Widget'ın "Kıldım" ile işaretleyip sunucuya gönderemediği vakitler.
+  static func takePendingPrayers() -> [WidgetPendingPrayer] {
     guard let ud = defaults, let raw = ud.string(forKey: "salah_pending_prayers"), !raw.isEmpty else { return [] }
     ud.removeObject(forKey: "salah_pending_prayers")
-    return raw.split(separator: ",").compactMap { entry in
-      let parts = entry.split(separator: ":")
-      guard let id = parts.first, ["fajr", "dhuhr", "asr", "maghrib", "isha"].contains(String(id)) else { return nil }
-      return (String(id), parts.count > 1 && parts[1] == "kaza")
-    }
+    return WidgetPendingPrayer.decode(raw)
   }
 }
 

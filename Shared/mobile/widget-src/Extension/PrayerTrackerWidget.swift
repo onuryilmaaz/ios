@@ -47,10 +47,6 @@ private func buildTrackerTimeline(theme: SalahTheme) -> Timeline<PrayerTrackerEn
     }
   }
 
-  // 04:00: sunucu yeni güne geçer, imsaka kadar işaretleme kapanır.
-  if let rollover = cal.date(bySettingHour: 4, minute: 0, second: 1, of: now), rollover > now {
-    entries.append(PrayerTrackerEntry(date: rollover, tracker: TrackerData.load(at: rollover), widget: widget, theme: theme))
-  }
   entries.sort { $0.date < $1.date }
 
   let midnight = cal.startOfDay(for: cal.date(byAdding: .day, value: 1, to: now)!)
@@ -65,17 +61,16 @@ struct PrayerInfo {
   let timeKey: String
 }
 
-let allPrayers: [PrayerInfo] = [
-  PrayerInfo(id: "sabah",  label: WL.prayer("sabah"),  timeKey: "imsak"),
-  PrayerInfo(id: "ogle",   label: WL.prayer("ogle"),   timeKey: "ogle"),
-  PrayerInfo(id: "ikindi", label: WL.prayer("ikindi"), timeKey: "ikindi"),
-  PrayerInfo(id: "aksam",  label: WL.prayer("aksam"),  timeKey: "aksam"),
-  PrayerInfo(id: "yatsi",  label: WL.prayer("yatsi"),  timeKey: "yatsi"),
-]
-
-/// Sunucunun namaz günü 04:00'te değişir (backend islamicDateStr). 04:00 ile imsak arasında yapılan işaret
-/// bugünün henüz girmemiş vaktine yazılırdı; bu arada hiçbir vakit işaretlenemez (uygulamadaki kural).
-let trackerDayRolloverMinutes = 4 * 60
+// Hesaplanan: dil değişince etiketler de değişir.
+var allPrayers: [PrayerInfo] {
+  [
+    PrayerInfo(id: "sabah",  label: WL.prayer("sabah"),  timeKey: "imsak"),
+    PrayerInfo(id: "ogle",   label: WL.prayer("ogle"),   timeKey: "ogle"),
+    PrayerInfo(id: "ikindi", label: WL.prayer("ikindi"), timeKey: "ikindi"),
+    PrayerInfo(id: "aksam",  label: WL.prayer("aksam"),  timeKey: "aksam"),
+    PrayerInfo(id: "yatsi",  label: WL.prayer("yatsi"),  timeKey: "yatsi"),
+  ]
+}
 
 private func hhmmMinutes(_ s: String) -> Int? {
   let parts = s.split(separator: ":").compactMap { Int($0) }
@@ -84,7 +79,7 @@ private func hhmmMinutes(_ s: String) -> Int? {
 }
 
 /// Vakit girdi mi (işaretlenebilir mi)? Uygulamadaki PrayerTrackerCard.slotState ile aynı kural:
-/// gece yarısı–imsak arası önceki namaz günü (Sabah…Akşam kaza, Yatsı o anki vakit), yalnız 04:00'ten önce.
+/// gece yarısı–imsak arası önceki namaz günü (Sabah…Akşam kaza, Yatsı o anki vakit).
 func isPrayerAvailable(_ p: PrayerInfo, widget: WidgetData?, at date: Date = Date()) -> Bool {
   guard let w = widget else { return false }
   let timeStr: String
@@ -99,10 +94,7 @@ func isPrayerAvailable(_ p: PrayerInfo, widget: WidgetData?, at date: Date = Dat
   guard let pMin = hhmmMinutes(timeStr) else { return false }
   let now = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   let nowMin = (now.hour ?? 0) * 60 + (now.minute ?? 0)
-  if let imsakMin = hhmmMinutes(w.imsak), nowMin < imsakMin {
-    return nowMin < trackerDayRolloverMinutes
-  }
-  return nowMin >= pMin
+  return nowMin < PrayerZone.rolloverMinutes(imsak: w.imsak) || nowMin >= pMin
 }
 
 // MARK: - Shared

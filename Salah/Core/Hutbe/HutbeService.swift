@@ -157,10 +157,17 @@ final class HutbeAudio {
   private(set) var position: Double = 0
   private(set) var duration: Double = 0
 
-  @ObservationIgnored private var player: AVPlayer?
-  @ObservationIgnored private var timeObserver: Any?
-  @ObservationIgnored private var endObserver: NSObjectProtocol?
+  // nonisolated(unsafe): `deinit` temizliği için; yalnız ana aktörde yazılır.
+  @ObservationIgnored private nonisolated(unsafe) var player: AVPlayer?
+  @ObservationIgnored private nonisolated(unsafe) var timeObserver: Any?
+  @ObservationIgnored private nonisolated(unsafe) var endObserver: NSObjectProtocol?
   @ObservationIgnored private var url: URL?
+
+  /// Ekran `stop()` çağırmadan kapanırsa gözlemciler kalmasın.
+  deinit {
+    if let timeObserver { player?.removeTimeObserver(timeObserver) }
+    if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+  }
 
   func load(_ raw: String) {
     stop()

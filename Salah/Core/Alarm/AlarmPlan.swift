@@ -43,7 +43,7 @@ nonisolated enum AlarmPlan {
   }
 
   /// Şimdiden sonraki ilk "saat:dakika" anı (tek seferlik alarm).
-  static func nextOccurrence(hour: Int, minute: Int, now: Date, calendar: Calendar = .current) -> Date {
+  static func nextOccurrence(hour: Int, minute: Int, now: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date {
     let today = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: now) ?? now
     return today > now ? today : calendar.date(byAdding: .day, value: 1, to: today) ?? today
   }
@@ -51,7 +51,7 @@ nonisolated enum AlarmPlan {
   /// - Parameter calendar: kullanıcının kendi alarmları (cihaz saati). `prayerCalendar`: vakitler (uygulama seçilen yerin
   ///   saat dilimini verir; yoksa `calendar`).
   static func build(
-    days: [Day], settings: AlarmSettings, now: Date, horizonDays: Int = planDays, calendar: Calendar = .current,
+    days: [Day], settings: AlarmSettings, now: Date, horizonDays: Int = planDays, calendar: Calendar = PrayerZone.deviceCalendar,
     prayerCalendar prayerCalendarOverride: Calendar? = nil
   ) -> [Planned] {
     let prayerCalendar = prayerCalendarOverride ?? calendar

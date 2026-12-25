@@ -40,8 +40,11 @@ struct DayPrayerList: View {
 
   private var dateString: String { localDateString(selected) }
 
+  /// Seçilen günün ("yyyy-MM-dd") yerin saat dilimindeki karşılığı: kilit kuralı orada gün karşılaştırır.
+  private var placeDay: Date { NotificationPlan.parseDay(dateString, calendar: PrayerZone.calendar) ?? selected }
+
   private func isLocked(_ id: String) -> Bool {
-    !done.contains(id) && PrayerSlotGate.notYet(id, day: selected, now: now, times: todayTimes)
+    !done.contains(id) && PrayerSlotGate.notYet(id, day: placeDay, now: now, times: todayTimes)
   }
 
   private var list: some View {

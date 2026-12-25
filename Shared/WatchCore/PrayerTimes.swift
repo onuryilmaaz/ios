@@ -51,11 +51,8 @@ nonisolated enum PrayerSlotState: Equatable, Sendable {
       let p = hhmm.split(separator: ":").compactMap { Int($0) }
       return (p.first ?? 0) * 60 + (p.count > 1 ? p[1] : 0)
     }
-    // Gece yarısı ile imsak arası hâlâ önceki namaz günü.
-    let inIslamicBridge = nowMin < minutes(times.imsak)
-    // 04:00'ten sonra sunucu yeni güne geçmiş olur (islamicDateString): imsaka kadar yapılan işaret
-    // bugünün henüz girmemiş vaktine yazılırdı. Bu arada hiçbir vakit işaretlenemez.
-    if inIslamicBridge && nowMin >= 4 * 60 { return .upcoming }
+    // Gece yarısı ile imsak arası hâlâ önceki namaz günü (islamicDateString ile aynı sınır).
+    let inIslamicBridge = nowMin < PrayerZone.rolloverMinutes(imsak: times.imsak)
     let key = keys[prayerId]
     let start = minutes(key.flatMap { times[$0.start] } ?? "00:00")
 
@@ -90,13 +87,4 @@ nonisolated enum PrayerSlotGate {
 nonisolated func formatHHMM(_ date: Date) -> String {
   let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
   return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
-}
-
-/// Backend'deki islamicDateStr ile aynı: gece 04:00'dan önce hâlâ önceki İslami gün.
-/// Offline kuyruğa alınan kayıtlar bu tarihle damgalanır. Gün seçilen yerin saat dilimine göredir.
-nonisolated func islamicDateString(_ now: Date = Date()) -> String {
-  let cal = PrayerZone.calendar
-  let d = cal.component(.hour, from: now) < 4 ? now.addingTimeInterval(-5 * 3600) : now
-  let c = cal.dateComponents([.year, .month, .day], from: d)
-  return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
 }

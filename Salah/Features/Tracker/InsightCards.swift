@@ -40,7 +40,7 @@ struct RecapCard: View {
             + Text(verbatim: " / \(recap.possiblePrayers)").font(.system(size: 17)).foregroundStyle(tokens.textSecondary))
             .tabularNumbers()
           Spacer()
-          Text(verbatim: "%\(pct)")
+          Text(verbatim: (Double(pct) / 100).formatted(.percent.locale(Localizer.shared.locale)))
             .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(tokens.pick(Accent.s300, Accent.s700, styled: tokens.accent))
             .tabularNumbers()
@@ -308,7 +308,7 @@ struct HeatmapCard: View {
   }
 
   private static func monthName(_ month: Int) -> String {
-    let d = Calendar.current.date(from: DateComponents(year: 2026, month: month + 1, day: 1))!
+    let d = PrayerZone.deviceCalendar.date(from: DateComponents(year: 2026, month: month + 1, day: 1)) ?? Date()
     return d.formatted(.dateTime.month(.abbreviated).locale(Localizer.shared.locale))
   }
 }
@@ -336,7 +336,7 @@ struct HatimCard: View {
               .tabularNumbers()
           }
           Spacer()
-          Text(verbatim: "%\(pct)")
+          Text(verbatim: (Double(pct) / 100).formatted(.percent.locale(Localizer.shared.locale)))
             .font(.system(size: 28, weight: .semibold))
             .foregroundStyle(tokens.isDark ? Gold.s300 : Gold.s700)
             .tabularNumbers()

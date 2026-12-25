@@ -74,13 +74,13 @@ final class APIClient {
     headers: [String: String] = [:],
     timeout: TimeInterval = 10
   ) async throws -> Data {
-    try await perform(method, path, body: body, raw: nil, headers: headers, timeout: timeout, authRetried: false, timeoutRetried: false)
+    try await perform(method, path, body: body, raw: nil, headers: headers, timeout: timeout, session: TokenStore.session, authRetried: false, timeoutRetried: false)
   }
 
   /// Ham gövdeli POST (multipart dosya yükleme). Oturum kuralları aynı.
   @discardableResult
   func upload(_ path: String, body: Data, contentType: String, timeout: TimeInterval = 60) async throws -> Data {
-    try await perform("POST", path, body: nil, raw: (body, contentType), headers: [:], timeout: timeout, authRetried: false, timeoutRetried: false)
+    try await perform("POST", path, body: nil, raw: (body, contentType), headers: [:], timeout: timeout, session: TokenStore.session, authRetried: false, timeoutRetried: false)
   }
 
   /// Uygulama açılışı ve store'lar da doğrudan /auth/refresh yerine bunu kullanır.
@@ -107,16 +107,25 @@ final class APIClient {
     raw: (data: Data, contentType: String)?,
     headers: [String: String],
     timeout: TimeInterval,
+    session epoch: Int,
     authRetried: Bool,
     timeoutRetried: Bool
   ) async throws -> Data {
     if DebugLaunch.isIsolated { throw APIError.network(URLError(.notConnectedToInternet)) }
+    // Hesap değiştiyse tekrar denenen eski istek yeni token'la gönderilmez.
+    guard epoch == TokenStore.session else { throw APIError.http(status: 401, body: Data()) }
     var request = makeRequest(method, path, body: body, timeout: timeout)
     if let raw {
       request.httpBody = raw.data
       request.setValue(raw.contentType, forHTTPHeaderField: "Content-Type")
     }
+    // Namaz günü seçili yerin imsakında değişir; sunucu seriyi ve özetleri bu güne göre hesaplar.
+    request.setValue(islamicDateString(), forHTTPHeaderField: "X-Prayer-Day")
     for (k, v) in headers { request.setValue(v, forHTTPHeaderField: k) }
+    // Yenilemeden sonraki tekrarda başlık güncel refresh token olmalı (revoke-others).
+    if headers["x-refresh-token"] != nil, let current = TokenStore.refreshToken {
+      request.setValue(current, forHTTPHeaderField: "x-refresh-token")
+    }
     if let token = TokenStore.accessToken {
       request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
     }
@@ -127,7 +136,7 @@ final class APIClient {
       (data, response) = try await session.data(for: request)
     } catch let error as URLError {
       if error.code == .timedOut, !timeoutRetried, !path.contains("/auth/refresh") {
-        return try await perform(method, path, body: body, raw: raw, headers: headers, timeout: timeout, authRetried: authRetried, timeoutRetried: true)
+        return try await perform(method, path, body: body, raw: raw, headers: headers, timeout: timeout, session: epoch, authRetried: authRetried, timeoutRetried: true)
       }
       throw APIError.network(error)
     }
@@ -136,13 +145,14 @@ final class APIClient {
     if (200..<300).contains(status) { return data }
 
     let isAuthEndpoint = ["/auth/login", "/auth/refresh", "/auth/logout"].contains { path.contains($0) }
-    guard status == 401, !isAuthEndpoint, !isLoggingOut, !authRetried else {
+    guard status == 401, !isAuthEndpoint, !isLoggingOut, !authRetried, epoch == TokenStore.session else {
       throw APIError.http(status: status, body: data)
     }
 
     let outcome = await refreshAccessToken()
+    guard epoch == TokenStore.session else { throw APIError.http(status: status, body: data) }
     if outcome.token != nil {
-      return try await perform(method, path, body: body, raw: raw, headers: headers, timeout: timeout, authRetried: true, timeoutRetried: timeoutRetried)
+      return try await perform(method, path, body: body, raw: raw, headers: headers, timeout: timeout, session: epoch, authRetried: true, timeoutRetried: timeoutRetried)
     }
     if outcome.sessionDead, !isLoggingOut {
       isLoggingOut = true
@@ -159,15 +169,20 @@ final class APIClient {
     }
     do {
       let pair = try await postRefresh(refreshToken)
-      TokenStore.adopt(access: pair.accessToken, refresh: pair.refreshToken)
-      return RefreshOutcome(token: pair.accessToken, sessionDead: false)
+      return adopt(pair, replacing: refreshToken)
     } catch let APIError.http(status, _) where status == 400 || status == 401 {
       // Widget aynı Keychain'deki token'ı biz okuduktan sonra yenilemiş olabilir.
-      if let current = TokenStore.refreshToken, current != refreshToken,
-        let pair = try? await postRefresh(current)
-      {
-        TokenStore.adopt(access: pair.accessToken, refresh: pair.refreshToken)
-        return RefreshOutcome(token: pair.accessToken, sessionDead: false)
+      guard let current = TokenStore.refreshToken else { return RefreshOutcome(token: nil, sessionDead: false) }
+      if current != refreshToken {
+        do {
+          let pair = try await postRefresh(current)
+          return adopt(pair, replacing: current)
+        } catch let APIError.http(status, _) where status == 400 || status == 401 {
+          // Yeni token da reddedildi: aşağıda oturum kapanır (bu sırada yine değişmediyse).
+          guard TokenStore.refreshToken == current else { return RefreshOutcome(token: nil, sessionDead: false) }
+        } catch {
+          return RefreshOutcome(token: nil, sessionDead: false)
+        }
       }
       TokenStore.clear()
       return RefreshOutcome(token: nil, sessionDead: true)
@@ -175,6 +190,13 @@ final class APIClient {
       // Ağ hatası / 429 / 5xx: token büyük ihtimalle geçerli, oturuma DOKUNMA.
       return RefreshOutcome(token: nil, sessionDead: false)
     }
+  }
+
+  /// Yanıt beklenirken saklı token değiştiyse (widget yeniledi, çıkış ya da yeni giriş) üzerine yazılmaz.
+  private func adopt(_ pair: TokenPair, replacing sent: String) -> RefreshOutcome {
+    guard TokenStore.refreshToken == sent else { return RefreshOutcome(token: TokenStore.accessToken, sessionDead: false) }
+    TokenStore.adopt(access: pair.accessToken, refresh: pair.refreshToken)
+    return RefreshOutcome(token: pair.accessToken, sessionDead: false)
   }
 
   private struct TokenPair: Decodable {

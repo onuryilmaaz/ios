@@ -9,7 +9,7 @@ struct YearSummaryView: View {
   @State private var sharing = false
 
   init(year: Int? = nil) {
-    _year = State(initialValue: year ?? YearSummaryStore.years().first ?? Calendar.current.component(.year, from: Date()) - 1)
+    _year = State(initialValue: year ?? YearSummaryStore.years().first ?? PrayerZone.deviceCalendar.component(.year, from: Date()) - 1)
   }
 
   var body: some View {
@@ -555,7 +555,7 @@ struct YearSummaryEntryCard: View {
         Ionicon("sparkles-outline", size: 19, color: Gold.s300)
           .frame(width: 38.5, height: 38.5).background(.white.opacity(0.12), in: .circle)
         VStack(alignment: .leading, spacing: 2) {
-          Text(t("yearSummary.entryTitle", ["year": YearSummaryStore.years().first ?? Calendar.current.component(.year, from: Date()) - 1])).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+          Text(t("yearSummary.entryTitle", ["year": YearSummaryStore.years().first ?? PrayerZone.deviceCalendar.component(.year, from: Date()) - 1])).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
           Text(t("yearSummary.entrySub")).font(.system(size: 13)).foregroundStyle(.white.opacity(0.8))
         }
         Spacer(minLength: 0)

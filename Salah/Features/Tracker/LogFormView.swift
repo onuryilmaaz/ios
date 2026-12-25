@@ -174,7 +174,7 @@ struct LogFormView: View {
   }
 
   private func submit() async {
-    func num(_ s: String) -> Double { Double(s.replacingOccurrences(of: ",", with: ".")) ?? 0 }
+    func num(_ s: String) -> Double { Double(ZakatCalc.latinDigits(s).replacingOccurrences(of: ",", with: ".")) ?? 0 }
     var value: [String: JSONValue] = [:]
     let error: String?
     switch type {
@@ -230,7 +230,7 @@ struct NumberStepper: View {
   var range: ClosedRange<Int> = 0...Int.max
 
   var body: some View {
-    let current = Int(value) ?? 0
+    let current = Int(ZakatCalc.latinDigits(value)) ?? 0
     HStack(spacing: 10.5) {
       button("remove", t("common.decrease")) { value = String(max(range.lowerBound, current - step)) }
       TextField("", text: $value, prompt: Text(verbatim: "0").foregroundStyle(tokens.inkSubtle))

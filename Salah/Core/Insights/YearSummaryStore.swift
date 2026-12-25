@@ -48,7 +48,7 @@ final class YearSummaryStore {
   static let revealHour = 10
 
   /// Yıl özeti yılbaşından sonra açıklanır: 1 Ocak 10.00'dan Ocak sonuna kadar, biten yıl için. Diğer zamanlarda nil.
-  static func revealedYear(now: Date = Date(), calendar: Calendar = .current) -> Int? {
+  static func revealedYear(now: Date = Date(), calendar: Calendar = PrayerZone.deviceCalendar) -> Int? {
     let parts = calendar.dateComponents([.year, .month, .day, .hour], from: now)
     guard parts.month == 1, let year = parts.year, let day = parts.day, let hour = parts.hour else { return nil }
     guard day > 1 || hour >= revealHour else { return nil }
@@ -65,7 +65,7 @@ final class YearSummaryStore {
     #if DEBUG
     forced = UserDefaults.standard.bool(forKey: "SalahDebugYearStory")
     #endif
-    guard let year = Self.revealedYear(now: now) ?? (forced ? Self.years(now: now).first ?? Calendar.current.component(.year, from: now) - 1 : nil)
+    guard let year = Self.revealedYear(now: now) ?? (forced ? Self.years(now: now).first ?? PrayerZone.deviceCalendar.component(.year, from: now) - 1 : nil)
     else { return nil }
     if !forced, LocalStore.string(storyKey(year)) == "true" { return nil }
     await load(year)
@@ -82,7 +82,7 @@ final class YearSummaryStore {
   /// Gösterilen yıl (açıklanma dışında boş). Debug izole önizlemede her zaman geçen yıl.
   static func years(now: Date = Date()) -> [Int] {
     #if DEBUG
-    if DebugLaunch.isIsolated { return [Calendar.current.component(.year, from: now) - 1] }
+    if DebugLaunch.isIsolated { return [PrayerZone.deviceCalendar.component(.year, from: now) - 1] }
     #endif
     return revealedYear(now: now).map { [$0] } ?? []
   }

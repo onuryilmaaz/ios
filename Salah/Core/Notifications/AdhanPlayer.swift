@@ -8,7 +8,7 @@ enum AdhanTiming {
     return key != lastKey || lastDate.map { now.timeIntervalSince($0) >= 90 } ?? true
   }
 
-  static func next(days: [PrayerDay], now: Date, calendar: Calendar = .current) -> (key: String, date: Date)? {
+  static func next(days: [PrayerDay], now: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> (key: String, date: Date)? {
     var result: (key: String, date: Date)?
     for day in days {
       guard let base = NotificationPlan.parseDay(day.date, calendar: calendar) else { continue }

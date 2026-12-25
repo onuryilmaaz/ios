@@ -2,9 +2,57 @@ import SwiftUI
 import WidgetKit
 
 let studioKeys = ["prayer","timer","times","tracker","date","hijri","city","verse","dua","esma","dhikr","streak","reading","goals","ramadan","note"]
-let studioNames = Dictionary(uniqueKeysWithValues:zip(studioKeys,["Vakit","Geri sayım","Beş vakit","Namaz takibi","Tarih","Hicri tarih","Konum","Ayet","Dua","Esma","Zikir","Seri","Son okuma","Günlük hedef","Ramazan","Not"]))
+// Uygulama seçili dili Localizer'dan okur; widget eklentisi JSON okuyamadığı için WL tablosunu kullanır.
+func studioText(_ key:String)->String {
+  #if SALAH_WIDGET
+  WL.t("studioWidget."+key)
+  #else
+  t("studioWidget."+key)
+  #endif
+}
+var studioLanguage:String {
+  #if SALAH_WIDGET
+  WL.lang
+  #else
+  Localizer.shared.language.rawValue
+  #endif
+}
+var studioLocale:Locale { Locale(identifier:studioLanguage=="th" ? "th@calendar=gregorian" : studioLanguage) }
+/// Namaz takibi harfi: vakit adının ilk harfi (Arapça tanımlık atlanır, yoksa beşi de aynı harf olur).
+func studioInitial(_ prayer:String)->String {
+  #if SALAH_WIDGET
+  let name=WL.prayer(prayer)
+  #else
+  let name=t("prayers."+prayer)
+  #endif
+  return String((name.hasPrefix("ال") ? name.dropFirst(2) : name[...]).prefix(1))
+}
+func studioTracker(_ done:[Bool])->String {
+  zip(done,["sabah","ogle","ikindi","aksam","yatsi"]).map { ($0.0 ? "● ":"○ ")+studioInitial($0.1) }.joined(separator:"  ")+"   \(done.filter { $0 }.count)/5"
+}
+func studioDate(_ template:String,_ date:Date,_ zone:TimeZone,hijri:Bool = false)->String {
+  let f=DateFormatter()
+  f.locale=studioLocale
+  f.timeZone=zone
+  if hijri { f.calendar=Calendar(identifier:.islamicUmmAlQura) }
+  f.setLocalizedDateFormatFromTemplate(template)
+  return f.string(from:date)
+}
+/// Değişkenli metin: uygulamada `{{ad}}`, widget tablosunda sırayla `%@`.
+func studioText(_ key:String,_ vars:[(String,String)])->String {
+  var text=studioText(key)
+  for (name,value) in vars {
+    #if SALAH_WIDGET
+    if let r=text.range(of:"%@") { text.replaceSubrange(r,with:value) }
+    #else
+    text=text.replacingOccurrences(of:"{{\(name)}}",with:value)
+    #endif
+  }
+  return text
+}
+var studioNames:[String:String] { Dictionary(uniqueKeysWithValues:studioKeys.map { ($0,studioText($0)) }) }
 let studioThemes = ["emerald","cream","night","sunset","gold","blue","rose","mint","black","auto"]
-let studioTitles = ["Zümrüt","Kum","Gece","Gün batımı","Salah Plus","Boğaz","Gül","Nane","AMOLED","Vakte göre"]
+var studioTitles:[String] { studioThemes.map { $0=="gold" ? "Salah Plus" : $0=="black" ? "AMOLED" : studioText($0) } }
 let studioPalette = ["176657 073832","FFFAEB EBD8B7","34406D 0C1732","AC4A36 4B2045","19564B 032A29","106DA0 0B244A","FFE1E7 E7B5C2","DAF9EA A8E1CB","000000 000000","E9BB75 133E62"]
 func studioColor(_ hex:String) -> Color {
   let n = Int(hex, radix:16) ?? 0
@@ -20,10 +68,10 @@ enum StudioFormat:Int,CaseIterable,Identifiable {
   var id:Int { rawValue }
   var title:String {
     switch self {
-    case .small: "Küçük"
-    case .medium: "Orta"
-    case .large: "Büyük"
-    case .extraLarge: "Ekstra Büyük"
+    case .small: studioText("small")
+    case .medium: studioText("medium")
+    case .large: studioText("large")
+    case .extraLarge: studioText("extraLarge")
     }
   }
   var canvas:CGSize {
@@ -53,7 +101,7 @@ struct StudioStyle: Codable,Equatable {
   var bold:Bool?
 }
 struct StudioDesign: Codable,Equatable,Identifiable {
-  var id="", name="Benim günüm", theme="emerald"
+  var id="", name=studioText("myDay"), theme="emerald"
   var blocks=["prayer","timer","times"]
   var align="center", serif=false, plus=false
   var image:String?
@@ -87,7 +135,7 @@ struct StudioTemplate: Codable,Equatable {
   var plus:Bool?
   var image:String?
   var design:StudioDesign {
-    StudioDesign(name:name ?? "Benim günüm",theme:theme,blocks:blocks,align:align,serif:serif,plus:plus ?? false,image:image,source:id ?? "")
+    StudioDesign(name:name ?? studioText("myDay"),theme:theme,blocks:blocks,align:align,serif:serif,plus:plus ?? false,image:image,source:id ?? "")
   }
 }
 struct StudioPolicy: Codable,Equatable {
@@ -108,15 +156,28 @@ struct StudioContent {
   var end:Date?
   var phase="emerald"
   static var sample:StudioContent {
-    StudioContent(text:["prayer":"İkindi vaktine · 16:42","timer":"01:24:36","times":"05:12   13:08   16:42   19:31   21:00",
-      "tracker":"● S   ● Ö   ○ İ   ○ A   ○ Y    2/5","city":"İstanbul","date":"12 Mayıs Pazartesi","hijri":"15 Recep",
-      "reading":"Bakara · 35. ayet","goals":"Bugün 3 vakit kaldı","streak":"12 günlük seri","esma":"Er-Rahmân","verse":"Günün ayeti","dua":"Günün duası","dhikr":"Bugün 33 zikir","ramadan":"İftar · 19:31"])
+    let lang=studioLanguage,tr=lang=="tr",rtl=lang=="ar" || lang=="ur"
+    #if SALAH_WIDGET
+    let asr=WL.prayer("ikindi")
+    #else
+    let asr=t("prayers.ikindi")
+    #endif
+    let zone=TimeZone(secondsFromGMT:0)!
+    return StudioContent(text:["prayer":asr+" · 16:42","timer":"01:24:36","times":"05:12   13:08   16:42   19:31   21:00",
+      "tracker":studioTracker([true,true,false,false,false]),"city":tr ? "İstanbul" : "Istanbul",
+      "date":studioDate("dMMMMEEEE",Date(timeIntervalSince1970:1_747_047_600),zone),
+      "hijri":studioDate("dMMMM",Date(timeIntervalSince1970:1_736_942_400),zone,hijri:true),
+      "reading":studioText("readingVerse",[("surah",tr ? "Bakara" : rtl ? "البقرة" : "Al-Baqarah"),("verse","35")]),
+      "goals":studioText("leftToday",[("count","3")]),"streak":studioText("streakDays",[("count","12")]),
+      "esma":tr ? "Er-Rahmân" : rtl ? "الرحمن" : "Ar-Rahman","verse":studioText("sampleVerse"),"dua":studioText("sampleDua"),
+      "dhikr":studioText("dhikrToday",[("count","33")]),"ramadan":studioText("sampleIftar",[("time","19:31")])])
   }
 }
 struct StudioFace:View {
   let design:StudioDesign
   let content:StudioContent
   let date:Date
+  @Environment(\.layoutDirection) private var direction
   private var key:String { design.theme=="auto" ? content.phase : design.theme }
   private var light:Bool { ["cream","mint","rose"].contains(key) && design.image==nil }
   private var ink:Color { studioColor(design.ink.isEmpty ? (light ? "15382F":"FFFAE9") : design.ink) }
@@ -140,7 +201,10 @@ struct StudioFace:View {
   @ViewBuilder private func line(_ k:String, height:CGFloat,width:CGFloat,magnification:CGFloat) -> some View {
     let style=design.style(k)
     let align=style.align ?? design.align
-    let alignment:Alignment=align=="left" ? .leading : align=="right" ? .trailing : .center
+    // Tasarımdaki sol/sağ fizikseldir; sağdan sola dillerde leading/trailing yer değiştirir.
+    let rtl=direction == .rightToLeft
+    let leading=align==(rtl ? "right":"left"),trailing=align==(rtl ? "left":"right")
+    let alignment:Alignment=leading ? .leading : trailing ? .trailing : .center
     let timer=k=="timer"
     let first=design.blocks.first==k
     let big=timer || design.blocks.count==1
@@ -155,7 +219,7 @@ struct StudioFace:View {
       } else {
         Text((design.icons && first && !timer && !compactTimes ? "✦  ":"")+text)
       }
-    }.multilineTextAlignment(align=="left" ? .leading : align=="right" ? .trailing : .center)
+    }.multilineTextAlignment(leading ? .leading : trailing ? .trailing : .center)
       .font(.system(size:max(8,size),weight:(style.bold ?? (big || first)) ? .bold : .regular,design:(style.serif ?? design.serif) ? .serif : .default))
       .fontWidth(compactTimes ? .condensed : .standard)
       .foregroundStyle(style.ink.map(studioColor) ?? (first && !timer && design.image==nil && design.ink.isEmpty ? accent:ink))
