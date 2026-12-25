@@ -73,7 +73,7 @@ struct LearnEntryView: View {
     if DebugLaunch.learn == "learn-entry" {
       LearnChoiceView(key: "debug.learn.entry")
     } else if Localizer.shared.language == .tr, let user = AuthStore.shared.user,
-       user.roles?.contains("admin") == true, !PrayerGuide.guides.isEmpty, DebugLaunch.learn == nil {
+       (user.roles?.contains("admin") == true || PlusFeature.academy.required), !PrayerGuide.guides.isEmpty, DebugLaunch.learn == nil {
       LearnChoiceView(key: "@salah_learn_focus_v1_\(user.id)").id(user.id)
     } else { LearnHubView() }
   }
@@ -113,7 +113,7 @@ private struct LearnChoiceView: View {
       LearnHubView(changeGoal: { choose(nil) })
     } else {
       VStack(spacing: 0) {
-        StandardHeader(title: active?.title ?? "Öğren", showBackButton: focus != nil, learn: true, onBack: back)
+        StandardHeader(title: active?.title ?? (PlusFeature.academy.required ? "Salah Akademi" : "Öğren"), showBackButton: focus != nil, learn: true, onBack: back)
         ScrollViewReader { scroll in
           ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -160,6 +160,7 @@ private struct LearnChoiceView: View {
                 }
                 Text("Kaynaklar · Diyanet Namaz İlmihali ve abdest rehberi, TDV İslâm Ansiklopedisi (Abdest, Mesh, Namaz, Kıyam, Kunut, Ka‘de, Celse, Secde, Rek‘at ve Vitir Namazı). Her mezhep için bir örnek uygulama gösterilir.").font(.footnote).foregroundStyle(tokens.textSecondary)
               } else {
+                if let user=AuthStore.shared.user { PlusEntry(id:user.id).id(user.id) }
                 LearnStart(storage: key, guides: PrayerGuide.guides.filter { $0.school == school }) { destination, resume in
                   resumeMemory = resume && destination == "memory"
                   choose(destination)

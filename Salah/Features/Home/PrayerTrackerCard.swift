@@ -5,7 +5,6 @@ import SwiftUI
 struct PrayerTrackerCard: View {
   @Environment(\.tokens) private var tokens
   let times: PrayerTimes?
-  var onAuthRequired: () -> Void = {}
   /// 5/5 tamamlanıp seri arttığında (yeni seri sayısıyla).
   var onCelebrate: (Int) -> Void = { _ in }
   /// 5/5'i tamamlayan dokunuş sunucu yanıtını (yeni seri) bekliyor.
@@ -34,11 +33,12 @@ struct PrayerTrackerCard: View {
 
   var body: some View {
     let store = GamificationStore.shared
-    let stats = store.stats
-    let shown = signedIn ? (stats?.today_prayers.count ?? 0) : 0
+
     let total = Self.prayers.count
 
     TimelineView(.everyMinute) { context in
+      let stats = signedIn ? store.stats : GuestJournal.shared.prayers(islamicDateString())
+      let shown = stats?.today_prayers.count ?? 0
       Card {
         HStack(alignment: .center) {
           VStack(alignment: .leading, spacing: 1.75) {
@@ -70,7 +70,7 @@ struct PrayerTrackerCard: View {
 
         HStack(spacing: 0) {
           ForEach(Self.prayers, id: \.id) { prayer in
-            slot(prayer, stats: stats, isAuthenticated: signedIn, showSpinner: store.isLoading && stats == nil, now: context.date)
+            slot(prayer, stats: stats, showSpinner: store.isLoading && stats == nil, now: context.date)
           }
         }
         if signedIn && OzelGunStore.shared.gender == "kadin" && !OzelGunStore.shared.isActive {
@@ -84,7 +84,7 @@ struct PrayerTrackerCard: View {
         }
       }
       .contentShape(.rect)
-      .onTapGesture { if !signedIn { onAuthRequired() } }
+
     }
     .tourAnchor("home.tracker")
     .padding(.horizontal, 14)
@@ -104,15 +104,15 @@ struct PrayerTrackerCard: View {
   }
 
   @ViewBuilder
-  private func slot(_ prayer: Prayer, stats: GamificationStore.Stats?, isAuthenticated: Bool, showSpinner: Bool, now: Date) -> some View {
-    let isTracked = isAuthenticated && (stats?.today_prayers.contains(prayer.id) ?? false)
-    let isKaza = isAuthenticated && (stats?.kaza_prayers.contains(prayer.id) ?? false)
+  private func slot(_ prayer: Prayer, stats: GamificationStore.Stats?, showSpinner: Bool, now: Date) -> some View {
+    let isTracked = (stats?.today_prayers.contains(prayer.id) ?? false)
+    let isKaza = (stats?.kaza_prayers.contains(prayer.id) ?? false)
     let state = slotState(prayer, now: now)
     let isUpcoming = state == .upcoming
     let isCurrent = state == .current
     let isExpired = state == .expired
     let time = times?[prayer.timeKey] ?? "--:--"
-    let showKazaLabel = isKaza || (isExpired && isAuthenticated && !isTracked)
+    let showKazaLabel = isKaza || (isExpired && !isTracked)
 
     let status =
       isKaza ? t("home.tracker.status.kaza")
@@ -122,21 +122,21 @@ struct PrayerTrackerCard: View {
       : t("home.tracker.status.notDone")
 
     Button {
-      Task { await track(prayer, state: state, isAuthenticated: isAuthenticated) }
+      Task { await track(prayer, state: state) }
     } label: {
       VStack(spacing: 0) {
         ZStack {
-          circleBackground(isTracked: isTracked, isKaza: isKaza, isCurrent: isCurrent && isAuthenticated, isExpired: isExpired && isAuthenticated)
+          circleBackground(isTracked: isTracked, isKaza: isKaza, isCurrent: isCurrent, isExpired: isExpired)
           if showSpinner && !isTracked {
             AppSpinner(color: tokens.accent)
           } else {
             Ionicon(
               isTracked ? (isKaza ? "time-outline" : "checkmark")
-                : !isAuthenticated ? "lock-closed-outline" : prayerIcon(prayer.id),
-              size: isTracked ? 20 : (isAuthenticated ? 24 : 18),
+                : prayerIcon(prayer.id),
+              size: isTracked ? 20 : 24,
               color: isTracked ? (isKaza ? .white : tokens.onAccent)
-                : !isAuthenticated ? tokens.inkSubtle : (isCurrent ? tokens.gold : tokens.accent),
-              detail: isAuthenticated && !isTracked ? tokens.gold : nil
+                : (isCurrent ? tokens.gold : tokens.accent),
+              detail: !isTracked ? tokens.gold : nil
             )
             .transition(.opacity)
           }
@@ -154,11 +154,11 @@ struct PrayerTrackerCard: View {
           .tabularNumbers()
       }
       .frame(maxWidth: .infinity)
-      .opacity((isAuthenticated && isUpcoming) || OzelGunStore.shared.isActive ? 0.4 : 1)
+      .opacity((isUpcoming) || OzelGunStore.shared.isActive ? 0.4 : 1)
       .animation(.easeOut(duration: 0.2), value: isTracked)
     }
     .buttonStyle(PressableStyle())
-    .disabled(isTracked || (isAuthenticated && (isUpcoming || OzelGunStore.shared.isActive)))
+    .disabled(isTracked || ((isUpcoming || OzelGunStore.shared.isActive)))
     .accessibilityLabel("\(prayerLabel(prayer.name)) \(time), \(status)")
   }
 
@@ -186,9 +186,11 @@ struct PrayerTrackerCard: View {
     }
   }
 
-  private func track(_ prayer: Prayer, state: SlotState, isAuthenticated: Bool) async {
-    guard isAuthenticated else {
-      onAuthRequired()
+  private func track(_ prayer: Prayer, state: SlotState) async {
+    guard signedIn else {
+      guard state != .upcoming, !DebugLaunch.isIsolated else { return }
+      GuestJournal.shared.mark(prayer.id,day:islamicDateString(),done:true,kaza:state == .expired)
+      Haptics.notify(.success)
       return
     }
     guard !OzelGunStore.shared.isActive, !DebugLaunch.isIsolated else { return }

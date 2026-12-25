@@ -13,6 +13,11 @@ struct YearSummaryView: View {
   }
 
   var body: some View {
+    PlusGate(.insights) { summaryBody }
+      .overlay(alignment:.topTrailing) { if PlusFeature.insights.locked { closeButton } }
+  }
+
+  @ViewBuilder private var summaryBody: some View {
     let store = YearSummaryStore.shared
     ZStack {
       tokens.hero.ignoresSafeArea()

@@ -8,7 +8,7 @@ struct RootView: View {
   enum Tab: Hashable {
     case home, quran, learn, tracker, assistant
 
-    var requiresAuthentication: Bool { self == .tracker || self == .assistant }
+    var requiresAuthentication: Bool { self == .assistant }
   }
 
   @State private var tab: Tab = DebugLaunch.tab ?? .home
@@ -47,6 +47,9 @@ struct RootView: View {
         .environment(\.locale, Localizer.shared.locale)
     }
     .modifier(TourGate(yearStoryShown: yearStory != nil))
+    .task(id: YearStoryTrigger(active: scenePhase == .active, signedIn: AuthStore.shared.isAuthenticated)) {
+      if scenePhase == .active, AuthStore.shared.isAuthenticated { await SyncStatus.shared.syncNow() }
+    }
     .task(id: canRequestReview) {
       guard canRequestReview else { return }
       try? await Task.sleep(for: .seconds(5))
@@ -155,7 +158,7 @@ struct RootView: View {
         .tabItem { Label(t("tabs.quran"), systemImage: "book.fill") }
         .tag(Tab.quran)
       if AppControlStore.shared.isOn("learn") {
-        LearnTabView().readableScreen()
+        PlusGate(.academy) { LearnTabView() }.readableScreen()
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .learn { listeningBar } }
           .tabItem { Label(t("tabs.learn"), systemImage: "graduationcap.fill") }
           .tag(Tab.learn)
@@ -164,7 +167,7 @@ struct RootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .tracker { listeningBar } }
         .tabItem { Label(t("tabs.tracker"), systemImage: "chart.bar.fill") }
         .tag(Tab.tracker)
-      ModuleGated("assistant") { AssistantView() }.readableScreen()
+      ModuleGated("assistant") { PlusGate(.assistant) { AssistantView() } }.readableScreen()
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .assistant { listeningBar } }
         .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
         .tag(Tab.assistant)
@@ -237,10 +240,8 @@ struct RootView: View {
       tab = .home
       HomeNavigation.shared.path = route.map { [$0] } ?? []
     case .tracker(let form, let insights):
-      if AuthStore.shared.isAuthenticated {
-        AppLinks.shared.pendingForm = form
-        AppLinks.shared.pendingInsights = insights
-      }
+      AppLinks.shared.pendingForm = form
+      AppLinks.shared.pendingInsights = insights && AuthStore.shared.isAuthenticated
       if tab != .tracker { select(.tracker) }
     case .hifz:
       if tab != .quran { select(.quran) }

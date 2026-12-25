@@ -69,9 +69,17 @@ final class InsightsStore {
 
   private static let cacheKey = "@salah_insights_cache"
 
-  private(set) var history: History?
+  private var savedHistory: History?
+  private(set) var history: History? {
+    get { PlusFeature.insights.locked ? nil : savedHistory }
+    set { savedHistory = newValue }
+  }
   private(set) var recaps: [String: Recap] = [:]
-  private(set) var quran: QuranProgress?
+  private var savedQuran: QuranProgress?
+  private(set) var quran: QuranProgress? {
+    get { PlusFeature.insights.locked ? nil : savedQuran }
+    set { savedQuran = newValue }
+  }
   private(set) var unavailable = false
 
   private init() {
@@ -91,9 +99,10 @@ final class InsightsStore {
     LocalStore.remove(Self.cacheKey)
   }
 
-  func recap(_ period: Period) -> Recap? { recaps[period.rawValue] }
+  func recap(_ period: Period) -> Recap? { period == .month && PlusFeature.insights.locked ? nil : recaps[period.rawValue] }
 
   func fetchAll() async {
+    guard AuthStore.shared.isAuthenticated else { return }
     // Dört uç paralel; Task'lar ana aktörde kalır (sonuçlar doğrudan store'a yazılır).
     let tasks = [
       Task { await load("/gamification/recap?period=week", Recap.self) { self.recaps["week"] = $0 } },

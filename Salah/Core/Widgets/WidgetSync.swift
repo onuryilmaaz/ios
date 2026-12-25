@@ -72,15 +72,18 @@ enum WidgetSync {
     // Oturum yüklenmeden App Group kuyruğunu tüketme.
     guard AuthStore.shared.isAuthenticated, !DebugLaunch.isIsolated else { return }
     let pending = WidgetBridge.takePendingPrayers()
+    let owner = AuthStore.shared.user?.id
     for p in pending {
       do {
         _ = try await GamificationStore.shared.trackPrayer(p.id, isKaza: p.kaza)
+      } catch is CancellationError {
+        // İptalde kayıt kuyrukta kalmıştır.
       } catch {
         // Ağ hatası trackPrayer içinde zaten kuyruğa alınır. Buraya kalan
         // geçici sunucu/oturum hataları da widget işaretini kaybettirmesin.
         if (error as? APIError)?.status != 400 {
           OfflineQueue.shared.enqueue(method: "post", url: "/prayer/track",
-            body: ["prayer_time": .string(p.id), "is_kaza": .bool(p.kaza), "date": .string(islamicDateString())])
+            body: ["prayer_time": .string(p.id), "is_kaza": .bool(p.kaza), "date": .string(islamicDateString())], owner: owner)
         }
       }
     }

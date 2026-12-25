@@ -251,7 +251,6 @@ struct HomeView: View {
     case .prayerTracker:
       PrayerTrackerCard(
         times: model.today?.times,
-        onAuthRequired: { AuthFlow.shared.present() },
         onCelebrate: { celebrationStreak = $0 }
       )
     case .streak:

@@ -13,7 +13,7 @@ struct DayRingCard: View {
   private var labelRadius: CGFloat { radius + 30 }
 
   var body: some View {
-    let completed = GamificationStore.shared.stats?.today_prayers ?? []
+    let completed = AuthStore.shared.isAuthenticated ? (GamificationStore.shared.stats?.today_prayers ?? []) : GuestJournal.shared.prayers(islamicDateString()).today_prayers
     Card {
       Text(t("dayRing.title"))
         .font(.system(size: 17, weight: .semibold))

@@ -1002,7 +1002,36 @@
     "comebackTitle": "Teruskan peringatan anda",
     "comebackBody": "Anda tidak membuka aplikasi selama beberapa hari. Buka sekali untuk terus menerima pemberitahuan waktu solat serta ayat dan hadis."
   },
+  "plusStore": {
+    "yearly": "Plus Tahunan",
+    "monthly": "Plus Bulanan",
+    "allFeatures": "Semua ciri Plus",
+    "billing": "Bayaran bagi tempoh yang dipilih dicaj ke akaun {{store}} anda. Langganan diperbaharui secara automatik untuk tempoh yang sama sehingga dibatalkan.",
+    "verify": "Sahkan keahlian",
+    "retry": "Cuba lagi",
+    "restore": "Pulihkan pembelian",
+    "manage": "Urus langganan",
+    "privacy": "Privasi",
+    "terms": "Terma penggunaan",
+    "reconnect": "Sambung semula ke gedung",
+    "noPlans": "Tiada langganan tersedia buat masa ini.",
+    "connectFailed": "Tidak dapat menyambung ke {{store}}.",
+    "nothingToRestore": "Tiada langganan aktif untuk dipulihkan.",
+    "verified": "Langganan anda telah disahkan.",
+    "awaiting": "Menunggu kelulusan gedung. Muat semula pengesahan tanpa membeli lagi.",
+    "paymentPending": "Pembayaran menunggu kelulusan.",
+    "unverified": "Keahlian belum dapat disahkan. Cuba sahkan lagi.",
+    "failed": "Urusan gedung tidak dapat diselesaikan."
+  },
   "offline": {
+    "statusTitle": "Penyegerakan",
+    "allSynced": "Semua rekod telah disegerakkan",
+    "waiting": "{{count}} rekod menunggu penyegerakan",
+    "lastSync": "Kali terakhir disegerakkan: {{time}}",
+    "neverSynced": "Belum disegerakkan",
+    "syncNow": "Segerakkan sekarang",
+    "syncing": "Menyegerakkan",
+    "signOutPending": "Terdapat {{count}} rekod yang belum disegerakkan. Rekod disimpan pada peranti ini dan dihantar apabila anda log masuk semula dengan akaun yang sama.",
     "backOnline": "Kembali dalam talian",
     "pending": " • {{count}} rekod akan disegerakkan",
     "synced": "{{count}} rekod tertunggak telah disegerakkan",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Rekod disimpan pada peranti ini dan dipindahkan ke akaun anda apabila anda log masuk.",
     "addA11y": "{{label}}: {{summary}}. Tambah rekod",
     "delete": {
       "a11y": "Padam rekod {{label}}",

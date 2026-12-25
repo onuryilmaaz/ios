@@ -95,7 +95,7 @@ struct StudioTests {
     #expect(draft==basic)
     let style=StudioStyle(align:"right",scale:130,ink:"FFDA87",space:155)
     draft.setStyle("timer",style)
-    #expect(!StudioBook().allowed(draft,access:false))
+    #expect(!StudioBook().allowed(draft,access:false,plusOnly:false))
     draft.blocks=["timer","prayer","times"]
     var restored=try JSONDecoder().decode(StudioDesign.self,from:JSONEncoder().encode(draft))
     #expect(restored.style("timer")==style)
@@ -108,14 +108,20 @@ struct StudioTests {
     restored.blocks=[]
     #expect(restored.rowAt(1,height:158)==nil)
   }
+  @Test func studioPreviewRequiresMembershipToSave() {
+    let design=StudioDesign(id:"a")
+    #expect(!StudioBook().allowed(design,access:false))
+    #expect(!StudioBook(items:[design]).allowed(design,access:false))
+    #expect(StudioBook().allowed(design,access:true))
+  }
   @Test func freePlanAndAccess() {
     let first=StudioDesign(id:"a")
     let book=StudioBook(items:[first])
-    #expect(book.allowed(first,access:false))
-    #expect(!book.allowed(StudioDesign(id:"b"),access:false))
+    #expect(book.allowed(first,access:false,plusOnly:false))
+    #expect(!book.allowed(StudioDesign(id:"b"),access:false,plusOnly:false))
     #expect(book.allowed(StudioDesign(id:"b"),access:true))
-    #expect(!StudioBook().allowed(StudioDesign(theme:"auto"),access:false))
-    #expect(!StudioBook().allowed(StudioDesign(image:"x"),access:false))
+    #expect(!StudioBook().allowed(StudioDesign(theme:"auto"),access:false,plusOnly:false))
+    #expect(!StudioBook().allowed(StudioDesign(image:"x"),access:false,plusOnly:false))
   }
   @Test func mobileSettingsAndTemplate() throws {
     let json=Data(#"{"enabled":true,"ai":false,"disabled":["city"],"templates":[{"id":"test","name":"Cuma","theme":"cream","align":"center","blocks":["date","prayer"],"plus":false,"serif":false}]}"#.utf8)

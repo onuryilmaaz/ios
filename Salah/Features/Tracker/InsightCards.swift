@@ -106,7 +106,7 @@ struct RecapCard: View {
 
   private var segmented: some View {
     HStack(spacing: 0) {
-      ForEach([InsightsStore.Period.week, .month], id: \.self) { p in
+      ForEach(PlusFeature.insights.locked ? [InsightsStore.Period.week] : [.week, .month], id: \.self) { p in
         Button {
           Haptics.impact(.light)
           period = p

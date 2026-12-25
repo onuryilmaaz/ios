@@ -9,6 +9,8 @@ struct DayDetailView: View {
 
   @State private var done: Set<String> = []
   @State private var logs: [TrackerLog] = []
+  /// Yükleme sürerken silinen kayıtlar eski yanıtla geri gelmesin.
+  @State private var removed: Set<String> = []
   @State private var formType: ActivityType?
   /// Gün sayfası açıkken bir şey değişti: kapanınca istatistikler yenilenir.
   @State private var changed = false
@@ -106,14 +108,26 @@ struct DayDetailView: View {
   }
 
   private func load() async {
+    guard AuthStore.shared.isAuthenticated else { logs=GuestJournal.shared.logs(date); return }
     struct Response: Decodable {
       var success: Bool
       var data: [TrackerLog]?
     }
+    guard let owner = AuthStore.shared.user?.id else { return }
+    let date = date
+    let before = OfflineQueue.shared.pendingItems()
+    func show() {
+      let pending = before + OfflineQueue.shared.pendingItems().filter { !before.contains($0) }
+      logs = DayMerge.logs(DayCache.shared.day(date, owner: owner)?.logs ?? [], day: date, pending: pending)
+        .filter { !removed.contains($0.id) }
+    }
+    show()
     // Eski sunucuda bu uç yok: liste boş kalır, ekleme yine çalışır.
-    let deletes = OfflineQueue.shared.pendingTrackerDeletes()
-    guard let res = try? await APIClient.shared.get("/tracker/by-date/\(date)", as: Response.self), res.success else { return }
-    logs = TrackerStore.shared.visibleServerLogs(res.data ?? [], earlierDeletes: deletes)
+    guard let res = try? await APIClient.shared.get("/tracker/by-date/\(date)", as: Response.self), res.success,
+      date == self.date, AuthStore.shared.user?.id == owner
+    else { return }
+    DayCache.shared.setLogs((res.data ?? []).filter { !removed.contains($0.id) }, day: date, owner: owner)
+    show()
   }
 
   private func delete(_ log: TrackerLog) async {
@@ -122,6 +136,7 @@ struct DayDetailView: View {
       Toast.error(t("common.error"), t("history.actionFailed"))
       return
     }
+    removed.insert(log.id)
     logs.removeAll { $0.id == log.id }
     changed = true
   }

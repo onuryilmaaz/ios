@@ -1002,7 +1002,36 @@
     "comebackTitle": "Gardez vos rappels actifs",
     "comebackBody": "Vous n'avez pas ouvert l'application depuis quelques jours. Ouvrez-la une fois pour continuer à recevoir les horaires de prière et les versets/hadiths."
   },
+  "plusStore": {
+    "yearly": "Plus annuel",
+    "monthly": "Plus mensuel",
+    "allFeatures": "Toutes les fonctionnalités Plus",
+    "billing": "Le montant de la période choisie est débité de votre compte {{store}}. L’abonnement se renouvelle automatiquement pour la même période jusqu’à son annulation.",
+    "verify": "Vérifier l’abonnement",
+    "retry": "Réessayer",
+    "restore": "Restaurer les achats",
+    "manage": "Gérer l’abonnement",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "reconnect": "Se reconnecter à la boutique",
+    "noPlans": "Aucun abonnement disponible pour le moment.",
+    "connectFailed": "Connexion à {{store}} impossible.",
+    "nothingToRestore": "Aucun abonnement actif à restaurer.",
+    "verified": "Votre abonnement est vérifié.",
+    "awaiting": "En attente de l’approbation de la boutique. Actualisez la vérification sans racheter.",
+    "paymentPending": "Le paiement est en attente d’approbation.",
+    "unverified": "L’abonnement n’a pas encore pu être vérifié. Réessayez la vérification.",
+    "failed": "L’opération n’a pas pu être effectuée."
+  },
   "offline": {
+    "statusTitle": "Synchronisation",
+    "allSynced": "Toutes vos entrées sont synchronisées",
+    "waiting": "{{count}} entrées en attente de synchronisation",
+    "lastSync": "Dernière synchronisation : {{time}}",
+    "neverSynced": "Pas encore synchronisé",
+    "syncNow": "Synchroniser maintenant",
+    "syncing": "Synchronisation en cours",
+    "signOutPending": "{{count}} entrées ne sont pas encore synchronisées. Elles restent sur cet appareil et seront envoyées lorsque vous vous reconnecterez avec le même compte.",
     "backOnline": "De nouveau en ligne",
     "pending": " • {{count}} entrées seront synchronisées",
     "synced": "{{count}} enregistrements en attente synchronisés",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Tes données sont conservées sur cet appareil et transférées à ton compte à la connexion.",
     "addA11y": "{{label}} : {{summary}}. Ajouter une entrée",
     "delete": {
       "a11y": "Supprimer l'entrée {{label}}",

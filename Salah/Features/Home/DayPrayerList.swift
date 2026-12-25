@@ -10,6 +10,8 @@ struct DayPrayerList: View {
   var onChange: () -> Void = {}
   @State private var loading = false
   @State private var updating: String?
+  /// Yükleme sürerken işaretleme yapılırsa eski sunucu yanıtı yazılmaz.
+  @State private var revision = 0
   @State private var now = Date()
   /// Bugünün önbellekteki vakitleri (vakti girmemiş namazı kilitlemek için).
   @State private var todayTimes: PrayerTimes?
@@ -113,20 +115,30 @@ struct DayPrayerList: View {
   }
 
   private func load() async {
-    guard AuthStore.shared.isAuthenticated else { return }
+    guard AuthStore.shared.isAuthenticated else { done = Set(GuestJournal.shared.prayers(dateString).today_prayers); return }
     struct Response: Decodable {
       struct Log: Decodable { let prayer_time: String }
       let data: [Log]?
     }
     let date = dateString
-    loading = true
+    guard let owner = AuthStore.shared.user?.id else { return }
+    let before = OfflineQueue.shared.pendingItems()
+    let started = revision
+    func show() {
+      // İstek sırasında gönderilen kayıtlar yanıtta olmayabilir: öncekiler de uygulanır.
+      let pending = before + OfflineQueue.shared.pendingItems().filter { !before.contains($0) }
+      done = Set(DayMerge.prayers(DayCache.shared.day(date, owner: owner)?.prayers ?? [], day: date, pending: pending))
+    }
+    show()
+    loading = DayCache.shared.day(date, owner: owner)?.prayers == nil
     defer { loading = false }
     do {
       let res = try await APIClient.shared.get("/prayer/by-date/\(date)", as: Response.self)
-      guard date == dateString else { return }
-      done = Set((res.data ?? []).map(\.prayer_time))
+      guard date == dateString, started == revision, AuthStore.shared.user?.id == owner else { return }
+      DayCache.shared.setPrayers((res.data ?? []).map(\.prayer_time), day: date, owner: owner)
+      show()
     } catch {
-      Toast.error(t("common.error"), t("history.loadFailed"))
+      if !error.isNetworkError && !(error is CancellationError) { Toast.error(t("common.error"), t("history.loadFailed")) }
     }
   }
 
@@ -136,19 +148,40 @@ struct DayPrayerList: View {
     updating = id
     defer { updating = nil }
     let wasDone = done.contains(id)
-    let body: JSONValue = ["prayer_time": .string(id), "date": .string(dateString)]
-    do {
-      if wasDone {
-        try await APIClient.shared.send("DELETE", "/prayer/track", body: body)
-        done.remove(id)
-      } else {
-        try await APIClient.shared.send("POST", "/prayer/track", body: ["prayer_time": .string(id), "is_kaza": .bool(false), "date": .string(dateString)])
-        done.insert(id)
-      }
-      // Seri ve bugünün işaretleri sunucuda yeniden hesaplandı.
-      Task { await GamificationStore.shared.fetchStats(force: true) }
+    if !AuthStore.shared.isAuthenticated {
+      GuestJournal.shared.mark(id,day:dateString,done:!wasDone)
+      done = Set(GuestJournal.shared.prayers(dateString).today_prayers)
       onChange()
+      return
+    }
+    guard let owner = AuthStore.shared.user?.id else { return }
+    let date = dateString
+    let isToday = date == islamicDateString()
+    var body: [String: JSONValue] = ["prayer_time": .string(id), "date": .string(date)]
+    if !wasDone { body["is_kaza"] = .bool(false) }
+    let request = JSONValue.object(body)
+    let method = wasDone ? "DELETE" : "POST"
+    func mark(_ value: Bool) {
+      if date == dateString { if value { done.insert(id) } else { done.remove(id) } }
+      if isToday { GamificationStore.shared.applyLocal(id, done: value) }
+    }
+    revision += 1
+    mark(!wasDone)
+    do {
+      let outcome = try await OfflineQueue.shared.submit(method: method.lowercased(), url: "/prayer/track", body: request) {
+        try await APIClient.shared.send(method, "/prayer/track", body: request)
+      }
+      guard AuthStore.shared.user?.id == owner else { return }
+      if date == dateString { DayCache.shared.setPrayers(Array(done), day: date, owner: owner) }
+      // Seri ve bugünün işaretleri sunucuda yeniden hesaplandı.
+      if case .sent = outcome { Task { await GamificationStore.shared.fetchStats(force: true) } }
+      onChange()
+    } catch is CancellationError {
+      return
     } catch {
+      guard AuthStore.shared.user?.id == owner else { return }
+      mark(wasDone)
+      if isToday { Task { await GamificationStore.shared.fetchStats(force: true) } }
       Toast.error(t("common.error"), (error as? APIError)?.serverMessage ?? t("history.actionFailed"))
     }
   }

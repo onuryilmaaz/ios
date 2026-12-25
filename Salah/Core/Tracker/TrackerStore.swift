@@ -54,11 +54,13 @@ final class TrackerStore {
       var success: Bool
       var data: [TrackerLog]?
     }
+    guard let owner=AuthStore.shared.user?.id else { return }
     isLoading = true
     defer { isLoading = false }
     // Offline: diskteki kayıtlar korunur.
     let deletes = OfflineQueue.shared.pendingTrackerDeletes()
-    guard let res = try? await APIClient.shared.get("/tracker/today", as: Response.self), res.success else { return }
+    guard let res = try? await APIClient.shared.get("/tracker/today", as: Response.self), res.success, AuthStore.shared.user?.id == owner else { return }
+    OfflineQueue.shared.markSynced(owner)
     let pending = OfflineQueue.shared.pendingClientRefs()
     let server = visibleServerLogs(res.data ?? [], earlierDeletes: deletes)
     let received = Set(server.compactMap(\.client_ref))
@@ -82,33 +84,46 @@ final class TrackerStore {
     let today = localDateString(now)
     let targetDate = date ?? today
     let ref = Self.offlinePrefix + UUID().uuidString.lowercased()
+    guard let owner=AuthStore.shared.user?.id else {
+      let log=TrackerLog(id:ref,date:targetDate,activity_type:type.rawValue,value:value,notes:notes,
+        created_at:ISO8601DateFormatter.withFractionalSeconds.string(from:now))
+      GuestJournal.shared.add(log)
+      return log
+    }
     var body: [String: JSONValue] = [
       "activity_type": .string(type.rawValue), "value": value, "client_ref": .string(ref),
     ]
     if let notes { body["notes"] = .string(notes) }
-    if let date { body["date"] = .string(date) }
     let past = targetDate != today
-    do {
-      let res: Response = try await APIClient.shared.post("/tracker", body: .object(body))
+    // Tarih her zaman yazılır: kuyrukta bekleyen kayıt başka gün gönderilebilir.
+    body["date"] = .string(targetDate)
+    let request = JSONValue.object(body)
+    let outcome = try await OfflineQueue.shared.submit(method: "post", url: "/tracker", body: request, clientRef: ref) {
+      try await APIClient.shared.post("/tracker", body: request, as: Response.self)
+    }
+    guard AuthStore.shared.user?.id == owner else { return nil }
+    switch outcome {
+    case .sent(let res):
       guard res.success, let log = res.data else { return nil }
+      DayCache.shared.updateLogs(day: targetDate, owner: owner) { $0.filter { $0.id != log.id } + [log] }
       if !past { set(todayLogs.filter { $0.id != log.id } + [log], date: logsDate) }
       return log
-    } catch where error.isNetworkError {
+    case .queued:
       let optimistic = TrackerLog(
         id: ref, date: targetDate, activity_type: type.rawValue, value: value, notes: notes,
         created_at: ISO8601DateFormatter.withFractionalSeconds.string(from: now))
       if !past { set(todayLogs + [optimistic], date: targetDate) }
-      body["date"] = .string(targetDate)
-      OfflineQueue.shared.enqueue(method: "post", url: "/tracker", body: .object(body), clientRef: ref)
       return optimistic
     }
   }
 
   func delete(_ id: String) async throws {
+    guard let owner=AuthStore.shared.user?.id else { GuestJournal.shared.remove(id); return }
     let previous = todayLogs
     set(todayLogs.filter { $0.id != id }, date: logsDate)
 
     if isOffline(id) {
+      DayCache.shared.removeLog(id, owner: owner)
       guard AppControlStore.shared.supports("trackerOperations") else {
         OfflineQueue.shared.remove(clientRef: id)
         return
@@ -118,11 +133,13 @@ final class TrackerStore {
       return
     }
     do {
-      try await APIClient.shared.send("DELETE", "/tracker/\(id)")
-    } catch where error.isNetworkError {
-      OfflineQueue.shared.enqueue(method: "delete", url: "/tracker/\(id)", body: nil)
+      try await OfflineQueue.shared.submit(method: "delete", url: "/tracker/\(id)", body: nil) {
+        try await APIClient.shared.send("DELETE", "/tracker/\(id)")
+      }
+      DayCache.shared.removeLog(id, owner: owner)
     } catch {
-      set(previous, date: logsDate)
+      guard AuthStore.shared.user?.id == owner else { return }
+      if !(error is CancellationError) { set(previous, date: logsDate) }
       throw error
     }
   }
@@ -157,4 +174,79 @@ final class TrackerStore {
   /// Mağaza görseli fikstürü: bugünün örnek kayıtları (yalnız bellek).
   func preview(_ logs: [TrackerLog]) { todayLogs = logs }
   #endif
+}
+
+// Entries are claimed on sign-in before any request. A failed upload stays with its owner.
+@Observable
+final class GuestJournal {
+  struct Entry: Codable {
+    var log: TrackerLog
+    var prayer: String?
+    var kaza = false
+    var owner: String?
+  }
+  static let shared = GuestJournal()
+  private let key: String
+  private var entries: [Entry] { didSet { LocalStore.encode(entries, for:key) } }
+  private var syncing = Set<String>()
+  init(key:String = "tracker.guest.v1") {
+    self.key = key
+    entries = LocalStore.decode([Entry].self,key) ?? []
+  }
+  func logs(_ day:String) -> [TrackerLog] {
+    entries.filter { $0.owner == nil && $0.prayer == nil && $0.log.date == day }.map(\.log)
+  }
+  func add(_ log:TrackerLog) { entries.append(Entry(log:log)) }
+  func remove(_ id:String) { entries.removeAll { $0.owner == nil && $0.log.id == id } }
+  func prayers(_ day:String) -> GamificationStore.Stats {
+    let items = entries.filter { $0.owner == nil && $0.log.date == day }
+    var result = GamificationStore.Stats()
+    result.today_prayers = items.compactMap(\.prayer)
+    result.kaza_prayers = items.filter(\.kaza).compactMap(\.prayer)
+    return result
+  }
+  func mark(_ prayer:String, day:String, done:Bool, kaza:Bool = false) {
+    if let index = entries.firstIndex(where: { $0.owner == nil && $0.log.date == day && $0.prayer == prayer }) {
+      if !done { entries.remove(at:index) }
+    } else if done {
+      let log = TrackerLog(id:UUID().uuidString,date:day,activity_type:"prayer",value:.object([:]),notes:nil,created_at:nil)
+      entries.append(Entry(log:log,prayer:prayer,kaza:kaza))
+    }
+  }
+  func claim(_ id:String) {
+    guard entries.contains(where:{ $0.owner == nil }) else { return }
+    entries = entries.map { var item=$0; if item.owner == nil { item.owner=id }; return item }
+  }
+  func pending(_ id:String) -> [Entry] { entries.filter { $0.owner == id } }
+  /// Yalnız kalıcı hesap silmede.
+  func clear(_ owner:String) { entries.removeAll { $0.owner == owner } }
+  func sync(_ id:String) async {
+    guard !DebugLaunch.isIsolated, syncing.insert(id).inserted else { return }
+    defer { syncing.remove(id) }
+    var changed = false
+    for entry in pending(id) {
+      guard AuthStore.shared.user?.id == id, !Task.isCancelled else { return }
+      let log = entry.log
+      do {
+        if let prayer = entry.prayer {
+          try await APIClient.shared.send("POST","/prayer/track",body:["date":.string(log.date),"prayer_time":.string(prayer),"is_kaza":.bool(entry.kaza)])
+        } else {
+          var body:[String:JSONValue] = ["date":.string(log.date),"client_ref":.string(log.id),"activity_type":.string(log.activity_type),"value":log.value]
+          if let notes=log.notes { body["notes"] = .string(notes) }
+          try await APIClient.shared.send("POST","/tracker",body:.object(body))
+        }
+      } catch APIError.http(400,let body) where entry.prayer != nil && String(decoding:body,as:UTF8.self).contains("Bu namazı zaten kaydettiniz") {
+        // A previous upload may have succeeded just before connectivity was lost.
+      } catch {
+        if error.isNetworkError { break }
+        continue
+      }
+      entries.removeAll { $0.owner == id && $0.log.id == log.id }
+      changed = true
+    }
+    if changed && AuthStore.shared.user?.id == id {
+      await TrackerStore.shared.fetchTodayLogs()
+      if AuthStore.shared.user?.id == id { await GamificationStore.shared.fetchStats(force:true) }
+    }
+  }
 }

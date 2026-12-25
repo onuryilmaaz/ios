@@ -4,6 +4,29 @@ import Testing
 
 @MainActor
 struct TrackerTextTests {
+  @Test func guestJournalSurvivesRestartAndIsolatesOwners() {
+    #expect(!RootView.Tab.tracker.requiresAuthentication)
+    #expect(RootView.Tab.assistant.requiresAuthentication)
+    let key=UUID().uuidString
+    defer { LocalStore.remove(key) }
+    let journal=GuestJournal(key:key)
+    journal.mark("fajr",day:"2026-12-24",done:true,kaza:true)
+    journal.mark("fajr",day:"2026-12-24",done:true)
+    journal.add(TrackerLog(id:"offline-1",date:"2026-12-23",activity_type:"dua",value:.object([:]),notes:nil,created_at:nil))
+    let reloaded=GuestJournal(key:key)
+    #expect(reloaded.prayers("2026-12-24").kaza_prayers == ["fajr"])
+    #expect(reloaded.logs("2026-12-23").count == 1)
+    reloaded.claim("A")
+    reloaded.claim("B")
+    #expect(reloaded.logs("2026-12-23").isEmpty)
+    #expect(reloaded.prayers("2026-12-24").today_prayers.isEmpty)
+    #expect(reloaded.pending("A").count == 2)
+    #expect(reloaded.pending("B").isEmpty)
+    reloaded.clear("B")
+    #expect(reloaded.pending("A").count == 2)
+    reloaded.clear("A")
+    #expect(GuestJournal(key:key).pending("A").isEmpty)
+  }
   @Test func personalGoals() {
     let goal = WorshipGoal()
     #expect(WorshipGoal.decode(goal.encoded)?.target == 7)

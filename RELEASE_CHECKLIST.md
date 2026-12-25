@@ -1,6 +1,6 @@
 # SwiftUI geçişi: kalan kabul kontrolleri
 
-Kod incelemesi: 18 Ekim 2026. Bu liste uygulanan kod ile cihazda/serviste doğrulanması gerekenleri ayırır. Premium kapalı; Paywall/RevenueCat açılışa dahil değil.
+Kod incelemesi: 18 Ekim 2026. Bu liste uygulanan kod ile cihazda/serviste doğrulanması gerekenleri ayırır. Salah Plus için Node-Ts/docs/SALAH_PLUS_STORE.md adımlarını tamamlayın. TestFlight üzerinden satın alma ve geri yüklemeyi doğrulamadan satışları açmayın.
 
 Bu dosya ayrı iOS deposuna taşınmıştır. `mobile/` ve `Node-Ts/` adları önceki çalışma alanındaki ayrı React Native ve backend depolarını anlatır. `build/` altındaki test/arşiv çıktıları yereldir ve Git'e eklenmez.
 

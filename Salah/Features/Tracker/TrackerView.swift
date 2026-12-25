@@ -11,7 +11,8 @@ extension ActivityType {
 
 struct TrackerView: View {
   var body: some View {
-    if let id = AuthStore.shared.user?.id { PrivateTracker(id: id).id(id) }
+    let id = AuthStore.shared.user?.id ?? "guest"
+    PrivateTracker(id: id).id(id)
   }
 }
 
@@ -80,17 +81,21 @@ private struct TrackerContents: View {
   @State private var selectedDay: DaySelection? = DebugLaunch.day.map(DaySelection.init)
 
   var body: some View {
-    let store = TrackerStore.shared
+    let visibleLogs = AuthStore.shared.isAuthenticated ? TrackerStore.shared.todayLogs : GuestJournal.shared.logs(localDateString())
     let insights = InsightsStore.shared
     VStack(spacing: 0) {
       StandardHeader(title: t("tracker.title"), showBackButton: false) { ProfileButton() }
       ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 0) {
-          hero(store.todayLogs)
+          hero(visibleLogs)
             .tourAnchor("tracker.hero")
             .padding(.bottom, 14)
 
+          if !AuthStore.shared.isAuthenticated {
+            Text(t("tracker.guestStorage")).font(.footnote).foregroundStyle(tokens.textSecondary)
+              .frame(maxWidth:.infinity,alignment:.leading).padding(.bottom,14)
+          }
           LibraryAction(icon: enabled ? "lock-closed-outline" : "lock-open-outline", label: t("toolsHub.lock"), selected: enabled, action: toggle)
           LibraryAction(icon: "calendar-outline", label: t("toolsHub.compare") + " · " + t("toolsHub.diary")) { calendarOpen = true }
             .padding(.vertical, 12)
@@ -102,15 +107,15 @@ private struct TrackerContents: View {
           GroupedCard {
             ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
               if i > 0 { RowDivider(leading: 68) }
-              ActivityRow(type: type, logs: store.todayLogs) { open(type) }
+              ActivityRow(type: type, logs: visibleLogs) { open(type) }
             }
           }
           .tourAnchor("tracker.activities")
 
-          if !store.todayLogs.isEmpty {
+          if !visibleLogs.isEmpty {
             SectionLabel(t("tracker.todayEntries")).padding(.top, 21)
             GroupedCard {
-              ForEach(Array(store.todayLogs.enumerated()), id: \.element.id) { i, log in
+              ForEach(Array(visibleLogs.enumerated()), id: \.element.id) { i, log in
                 if i > 0 { RowDivider() }
                 LogRow(log: log)
               }
@@ -120,8 +125,9 @@ private struct TrackerContents: View {
           if AuthStore.shared.isAuthenticated && !insights.unavailable {
             SectionLabel(t("insights.section")).padding(.top, 21).id("insights")
             VStack(spacing: 14) {
+              RecapCard().id(PlusFeature.insights.locked).tourAnchor("tracker.insights")
+              PlusGate(.insights) {
               if YearSummaryStore.available { YearSummaryEntryCard { yearSummary = true }.tourAnchor("tracker.year") }
-              RecapCard().tourAnchor("tracker.insights")
               HeatmapCard { date in
                 guard let day = parseLocalDate(date) else { return }
                 Haptics.impact(.light)
@@ -129,6 +135,8 @@ private struct TrackerContents: View {
               }
               .tourAnchor("tracker.heatmap")
               HatimCard().tourAnchor("tracker.hatim")
+                .task { if PlusFeature.insights.required && insights.history == nil { await insights.fetchAll() } }
+              }
             }
           }
         }
@@ -169,7 +177,7 @@ private struct TrackerContents: View {
       AppLinks.shared.pendingForm = nil
       formType = type
     }
-    .onChange(of: store.todayLogs.count) { Task { await insights.fetchAll() } }
+    .onChange(of: visibleLogs.count) { Task { await insights.fetchAll() } }
     .onChange(of: scenePhase) { _, phase in
       if phase == .active { Task { await load() } }
     }
@@ -242,6 +250,8 @@ private struct TrackerContents: View {
   }
 
   private func load() async {
+    guard AuthStore.shared.isAuthenticated else { return }
+    if let id = AuthStore.shared.user?.id { await GuestJournal.shared.sync(id) }
     TrackerStore.shared.ensureFreshToday()
     async let logs: Void = TrackerStore.shared.fetchTodayLogs()
     async let stats: Void = InsightsStore.shared.fetchAll()
@@ -545,6 +555,9 @@ private struct TrackerCalendar: View {
     return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
   }
   private func total(_ month: Date) -> String {
+    if !AuthStore.shared.isAuthenticated {
+      return String((1...span).reduce(0) { $0 + GuestJournal.shared.prayers(key(day($1,month))).today_prayers.count })
+    }
     guard let history = InsightsStore.shared.history else { return "—" }
     let start = key(month), end = key(day(span, month))
     guard start >= history.from, end <= history.to else { return "—" }
@@ -596,7 +609,7 @@ private struct TrackerCalendar: View {
       ForEach(1...length(first), id: \.self) { n in
         let d = day(n, first)
         let stamp = key(d)
-        let count = days.first { $0.date == stamp }?.count
+        let count = AuthStore.shared.isAuthenticated ? days.first { $0.date == stamp }?.count : (d > Date() ? nil : GuestJournal.shared.prayers(stamp).today_prayers.count)
         Button { date = d } label: {
           VStack(spacing: 3) {
             Text(String(n)).font(.body)

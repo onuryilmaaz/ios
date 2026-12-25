@@ -149,6 +149,59 @@ private struct StudioLaunchCard:View {
   }
 }
 
+enum PlusFeature: String {
+  case academy = "Salah Akademi"
+  case assistant = "Salah AI"
+  case insights = "Gelişmiş istatistikler"
+
+  var required: Bool {
+    guard let config = AppControlStore.shared.snapshot.plus,
+      config.audience == "pilot" || (config.audience == "admin" && AuthStore.shared.user?.roles?.contains("admin") == true) else { return false }
+    switch self {
+    case .academy: return config.academyPlus != false
+    case .assistant: return config.assistantPlus != false
+    case .insights: return config.insightsPlus != false
+    }
+  }
+
+  var locked: Bool { required && !LearnPremiumState.isPremium }
+}
+
+struct PlusGate<Content: View>: View {
+  let feature: PlusFeature
+  let content: () -> Content
+  @State private var checking = true
+  init(_ feature: PlusFeature, @ViewBuilder content: @escaping () -> Content) {
+    self.feature = feature
+    self.content = content
+  }
+
+  var body: some View {
+    let id = AuthStore.shared.user?.id
+    Group {
+      if !feature.locked { content() }
+      else if let id {
+        if checking { ProgressView().padding() }
+        else { PlusEntry(id:id,feature:feature).id(id) }
+      } else {
+        AppButton(title:t("auth.login.submit")) { AuthFlow.shared.present() }.padding()
+      }
+    }.task(id:feature.required ? id : nil) {
+      guard feature.required, let id else { return }
+      repeat {
+        await StudioSync.refreshAccess()
+        checking = false
+        let expiry = AppControlStore.shared.plusAccess?.until ?? Date.distantPast
+        let delay = expiry > Date() ? min(60,max(1,expiry.timeIntervalSinceNow)) : 60
+        try? await Task.sleep(for:.seconds(delay))
+        if let previous = AppControlStore.shared.plusAccess, previous.id == id, previous.until <= Date() {
+          AppControlStore.shared.plusAccess = nil
+        }
+      } while !Task.isCancelled && AuthStore.shared.user?.id == id
+    }
+  }
+}
+
 struct PlusEntry: View {
   static var studioAvailable:Bool {
     let config=AppControlStore.shared.snapshot.plus ?? PlusSettings()
@@ -160,6 +213,8 @@ struct PlusEntry: View {
   @Environment(\.tokens) private var colors
   @State private var plan: PlusPlan?
   let studio:Bool
+  let account:Bool
+  let feature:PlusFeature?
   @State private var open = false
   @State private var edit = false
   @State private var offer = true
@@ -174,10 +229,12 @@ struct PlusEntry: View {
   private var admin: Bool { DebugLaunch.isIsolated || AuthStore.shared.user?.roles?.contains("admin") == true }
   private var visible: Bool { config.audience == "pilot" || (config.audience == "admin" && admin) }
   private var unlocked: Bool { visible && max(now,Date()) < until }
-  init(id:String,studio:Bool=false) {
+  init(id:String,studio:Bool=false,feature:PlusFeature?=nil,account:Bool=false) {
+    self.account=account
+    self.feature=feature
     self.studio=studio
     self.id = id
-    _plan = State(initialValue: (studio || DebugLaunch.isIsolated) ? nil : LocalStore.decode(PlusPlan.self,"plus.study.v2."+id))
+    _plan = State(initialValue: (studio || feature != nil || account || DebugLaunch.isIsolated) ? nil : LocalStore.decode(PlusPlan.self,"plus.study.v2."+id))
   }
   private func access(_ start: Bool) {
     guard !busy, visible, AuthStore.shared.user?.id == id else { return }
@@ -198,7 +255,7 @@ struct PlusEntry: View {
         now = Date()
         until = now.addingTimeInterval(Double(data.seconds))
         AppControlStore.shared.plusAccess=(id,until)
-        if data.seconds > 0 { offer = false }
+        if data.seconds > 0 { offer = false; if feature != nil { open=false } }
         else if start || used { message = used ? "Deneme süren sona erdi. Kayıtların korunuyor." : "Deneme şu anda kapalı." }
       } catch { message = "Erişim kontrol edilemedi. Bağlantını kontrol et." }
     }
@@ -210,15 +267,20 @@ struct PlusEntry: View {
     edit = false
   }
   var body: some View {
-    if Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran") && visible && (studio || config.program != false || config.learnPremium == true || config.studio?.enabled != false) {
+    if visible && (account || feature != nil || (Localizer.shared.language == .tr && AppControlStore.shared.isOn("quran") && (studio || config.program != false))) {
       let policy=config.studio ?? StudioPolicy()
       Group {
-        if studio {
+        if let feature {
+          VStack(spacing:12) {
+            PlanBanner(style:0,title:feature.rawValue,subtitle:"Bu özellik Salah Plus’a dahil. Tek üyelikle tüm Plus özelliklerini kullan.")
+            AppButton(title:"Salah Plus’ı keşfet") { offer=true; open=true; access(false) }
+          }.padding(16)
+        } else if studio {
           if Self.studioAvailable {
             StudioLaunchCard { offer=false;open=true;now=Date();access(false) }
           }
         } else {
-          LibraryAction(icon:"sparkles-outline",label:"Salah Plus  ·  "+(config.program == false ? "Üyeliğim" : plan?.name ?? "Programı keşfet")) {
+          LibraryAction(icon:"sparkles-outline",label:account ? "Salah Plus  ·  Üyeliğim" : "Kur’an programım  ·  "+(plan?.name ?? "Plan oluştur")) {
             now = Date()
             day = PlusPlan.today
             offer = visible && (plan == nil || !unlocked)
@@ -233,19 +295,19 @@ struct PlusEntry: View {
             if busy && until == .distantPast {
               VStack { ProgressView("Erişim kontrol ediliyor…"); Button("Kapat") { open=false } }
             } else if !studio && config.program == false && !unlocked {
-              PlusOffer(config:config,busy:busy,used:used,message:message,hasPlan:false,close:{open=false},history:{}) {
+              PlusOffer(id:id,refresh:{access(false)},config:config,busy:busy,used:used,message:message,hasPlan:false,close:{open=false},history:{}) {
                 if config.trial && !used { access(true) } else { open=false }
               }
-            } else if studio && visible && policy.enabled && (unlocked || config.studioPlusOnly != true) {
+            } else if studio && visible && policy.enabled {
               StudioEditor(id:id,policy:policy,access:unlocked,until:until,exit:{open=false},upgrade:{offer=true})
                 .fullScreenCover(isPresented:$offer) {
-                  PlusOffer(studioFirst:true,config:config,busy:busy,used:used || unlocked,message:message,hasPlan:false,
+                  PlusOffer(studioFirst:true,id:id,refresh:{access(false)},config:config,busy:busy,used:used || unlocked,message:message,hasPlan:false,
                     close:{offer=false},history:{}) {
                       if config.trial && !used && !unlocked { access(true) } else { offer=false }
                     }
                 }
             } else if visible && (offer || (!unlocked && (studio || plan == nil))) {
-              PlusOffer(config:config,busy:busy,used:used || unlocked,message:message,hasPlan:plan != nil,
+              PlusOffer(id:id,refresh:{access(false)},config:config,busy:busy,used:used || unlocked,message:message,hasPlan:plan != nil,
                 close:{ open = false },history:{ offer = false }) {
                   if config.trial && !used && !unlocked { access(true) }
                   else { open = false }
@@ -278,8 +340,9 @@ struct PlusEntry: View {
           if unlocked && !paid {
             Text("Ücretsiz deneme · \(Int(ceil(until.timeIntervalSince(now)/86400))) gün kaldı").font(.subheadline.bold()).foregroundStyle(colors.accent)
           }
-          if config.program == false {
+          if account || config.program == false {
             Text("Üyeliğine dahil özellikleri uygulamadan kullanabilirsin.")
+            PlusCheckout(id:id,paid:paid) { access(false) }
           } else if unlocked && (plan == nil || edit) {
             Setup(active:plan,day:day,cancel:{ edit = false },save:save)
           } else if let current = plan {
@@ -308,6 +371,8 @@ struct PlusEntry: View {
 
 private struct PlusOffer: View {
   var studioFirst=false
+  let id:String
+  let refresh:()->Void
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var lifted = false
   private let night = Color(hex:0x032a29)
@@ -327,9 +392,13 @@ private struct PlusOffer: View {
     if config.shortSession { items.append(("times","Bugün 5 dakikan mı var?","Kısa oturumda önce tekrarlarını yap.\nVaktin kalırsa yeni ayetlere geç.")) }
     if config.weekly { items.append(("tracker","Kendi ritmini bul.","Son yedi gündeki ilerlemeni gör.\nÖnerilen süreyi istersen planına uygula.")) }
     if config.program == false { items.removeAll() }
-    if config.learnPremium == true { items.append(("quran","Öğren","Premium kurslara, ünitelere ve derslere eriş.")) }
-    if config.studio?.enabled != false { items.append(("studio","Salah Studio","Kendi widget’larını tasarla. Plus ile ek tasarımlar, fotoğraflar ve özel temalar kullan.")) }
+    if config.academyPlus != false { items.insert(("quran","Salah Akademi","Kur’an, namaz ve ezber çalışmalarını tek yerde sürdür."),at:0) }
+    if config.assistantPlus != false { items.append(("studio","Salah AI","Sorularını asistana sor, dua önerileri al.")) }
+    if config.insightsPlus != false { items.append(("tracker","Gelişmiş istatistikler","Aylık ve yıllık özetlerini, ibadet geçmişini ve hatim ilerlemeni gör.")) }
+    if config.academyPlus == false && config.learnPremium == true { items.append(("quran","Öğren","Premium kurslara, ünitelere ve derslere eriş.")) }
+    if config.studio?.enabled != false { items.append(("studio","Salah Studio","Widget’ını tasarla. Plus ile kaydet ve ana ekranında kullan.")) }
     if studioFirst && config.studio?.enabled != false { let studio=items.removeLast();items.insert(studio,at:0) }
+    if items.isEmpty { items.append(("quran","Salah Plus","Üyelik bilgilerin")) }
     return items
   }
 
@@ -388,6 +457,7 @@ private struct PlusOffer: View {
             }
             Spacer(minLength:0)
             VStack(spacing:10) {
+              PlusCheckout(id:id,refresh:refresh)
               if hasPlan { Button("Kayıtlı planımı gör",action:history).foregroundStyle(ivory).padding(12) }
               if !message.isEmpty { Text(message).foregroundStyle(mist) }
             }.padding(.horizontal,20)

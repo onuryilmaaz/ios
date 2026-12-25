@@ -99,8 +99,8 @@ struct StudioPolicy: Codable,Equatable {
 struct StudioBook: Codable {
   var items:[StudioDesign]=[]
   var until=Date.distantPast
-  func allowed(_ d:StudioDesign,access:Bool) -> Bool {
-    access || (!d.premium && (items.isEmpty || items.contains { $0.id == d.id }))
+  func allowed(_ d:StudioDesign,access:Bool,plusOnly:Bool = true) -> Bool {
+    access || (!plusOnly && !d.premium && (items.isEmpty || items.contains { $0.id == d.id }))
   }
 }
 struct StudioContent {

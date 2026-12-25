@@ -474,6 +474,9 @@ struct AnnouncementBanners: View {
 
 struct PlusSettings: Codable, Equatable {
   var studio: StudioPolicy?
+  var academyPlus: Bool?
+  var assistantPlus: Bool?
+  var insightsPlus: Bool?
   var learnPremium: Bool?
   var trialDays: Int?
   var program: Bool?

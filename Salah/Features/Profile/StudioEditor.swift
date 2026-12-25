@@ -7,8 +7,7 @@ import PhotosUI
   static func book(_ id:String)->StudioBook { LocalStore.decode(StudioBook.self,key(id)) ?? StudioBook() }
   static func refreshAccess() async {
     guard !DebugLaunch.isIsolated,let user=AuthStore.shared.user,
-      AppControlStore.shared.snapshot.plus?.audience != "off",
-      (AppControlStore.shared.snapshot.plus?.learnPremium == true || LocalStore.string(key(user.id)) != nil) else { return }
+      let config=AppControlStore.shared.snapshot.plus, config.audience != "off" else { return }
     struct Response:Decodable { struct Access:Decodable { let seconds:Int };let data:Access }
     guard let result=try? await APIClient.shared.get("/premium/plus-access",as:Response.self),
           AuthStore.shared.user?.id==user.id else { return }
@@ -49,7 +48,7 @@ import PhotosUI
       }
     }
     put("studio.active",list.first.flatMap { try? JSONEncoder().encode($0) })
-    put("studio.free",plus.studioPlusOnly == true ? nil : list.first(where:{ !$0.premium }).flatMap { try? JSONEncoder().encode($0) })
+    put("studio.free",plus.studioPlusOnly != false ? nil : list.first(where:{ !$0.premium }).flatMap { try? JSONEncoder().encode($0) })
     if ud.object(forKey:"studio.until") as? Date != until { ud.set(until,forKey:"studio.until");changed=true }
     if ud.dictionary(forKey:"studio.facts") as? [String:String] != facts { ud.set(facts,forKey:"studio.facts");changed=true }
     if changed { WidgetCenter.shared.reloadTimelines(ofKind:"SalahStudio") }
@@ -274,9 +273,13 @@ struct StudioEditor:View {
     LocalStore.encode(book,for:StudioSync.key(id))
     StudioSync.publish()
   }
+  private var canSave:Bool {
+    let member = access && until > Date()
+    return book.allowed(draft,access:member,plusOnly:AppControlStore.shared.snapshot.plus?.studioPlusOnly != false)
+  }
   private func save(){
     guard valid else { return }
-    if !book.allowed(draft,access:access) { upgrade();return }
+    if !canSave { upgrade();return }
     history=StudioHistory()
     if draft.id.isEmpty { draft.id=UUID().uuidString }
     book.items.removeAll { $0.id==draft.id }
@@ -670,7 +673,7 @@ struct StudioEditor:View {
           draft.name=name
         }
       }),maxLength:36)
-      Text("Son kaydettiğin tasarım ana ekranda görünür. İlk tasarım ücretsiz.").foregroundStyle(colors.textSecondary)
+      Text(!access && AppControlStore.shared.snapshot.plus?.studioPlusOnly != false ? "Tasarımları ücretsiz önizleyebilirsin. Kaydetmek ve ana ekranda kullanmak için Salah Plus gerekir." : "Son kaydettiğin tasarım ana ekranda görünür.").foregroundStyle(colors.textSecondary)
       link("albums-outline","Hazır tasarımlar","","templates")
       PlanChip(label:"＋ Yeni tasarım",checked:false) { history.record(draft);draft=blank();section=0;info="" }
       if !book.items.isEmpty { Text("Tasarımlarım").font(.headline) }
@@ -806,7 +809,7 @@ struct StudioEditor:View {
         Text(draft.blocks.isEmpty ? "En az bir içerik ekle." : draft.name.trimmingCharacters(in:.whitespaces).isEmpty ? "Arşivden bir tasarım adı gir." : draft.blocks.contains(where:policy.disabled.contains) ? "Kapalı içerikleri listeden kaldır." : "Notunu yaz veya not satırını kaldır.")
           .font(.footnote).foregroundStyle(colors.textSecondary)
       }
-      AppButton(title:book.allowed(draft,access:access) ? "Kaydet ve uygula":"Salah Plus’ı keşfet",disabled:loading || !valid) {
+      AppButton(title:canSave ? "Kaydet ve uygula":"Salah Plus’ı keşfet",disabled:loading || !valid) {
         dismissKeyboard();save()
       }
     }

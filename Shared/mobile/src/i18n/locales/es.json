@@ -1002,7 +1002,36 @@
     "comebackTitle": "Mantén activos tus recordatorios",
     "comebackBody": "Llevas unos días sin abrir la app. Ábrela una vez para seguir recibiendo avisos de oración y aleyas o hadices."
   },
+  "plusStore": {
+    "yearly": "Plus anual",
+    "monthly": "Plus mensual",
+    "allFeatures": "Todas las funciones Plus",
+    "billing": "El importe del periodo elegido se carga en tu cuenta de {{store}}. La suscripción se renueva automáticamente por el mismo periodo hasta que la canceles.",
+    "verify": "Verificar suscripción",
+    "retry": "Reintentar",
+    "restore": "Restaurar compras",
+    "manage": "Gestionar suscripción",
+    "privacy": "Privacidad",
+    "terms": "Condiciones de uso",
+    "reconnect": "Volver a conectar con la tienda",
+    "noPlans": "No hay suscripciones disponibles en este momento.",
+    "connectFailed": "No se pudo conectar con {{store}}.",
+    "nothingToRestore": "No se encontró ninguna suscripción activa para restaurar.",
+    "verified": "Tu suscripción está verificada.",
+    "awaiting": "Esperando la aprobación de la tienda. Actualiza la verificación sin volver a comprar.",
+    "paymentPending": "El pago está pendiente de aprobación.",
+    "unverified": "Aún no se pudo verificar la suscripción. Vuelve a intentarlo.",
+    "failed": "No se pudo completar la operación de la tienda."
+  },
   "offline": {
+    "statusTitle": "Sincronización",
+    "allSynced": "Todos tus registros están sincronizados",
+    "waiting": "{{count}} registros pendientes de sincronizar",
+    "lastSync": "Última sincronización: {{time}}",
+    "neverSynced": "Aún sin sincronizar",
+    "syncNow": "Sincronizar ahora",
+    "syncing": "Sincronizando",
+    "signOutPending": "Tienes {{count}} registros sin sincronizar. Se guardan en este dispositivo y se enviarán cuando vuelvas a iniciar sesión con la misma cuenta.",
     "backOnline": "De nuevo en línea",
     "pending": " • {{count}} registros se sincronizarán",
     "synced": "{{count}} registros pendientes sincronizados",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Tus registros se guardan en este dispositivo y se transfieren a tu cuenta al iniciar sesión.",
     "addA11y": "{{label}}: {{summary}}. Añadir registro",
     "delete": {
       "a11y": "Eliminar registro de {{label}}",

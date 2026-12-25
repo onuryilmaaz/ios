@@ -95,10 +95,13 @@ final class KazaStore {
     struct Response: Decodable { var data: Debt? }
     loading = true
     defer { loading = false }
+    await OfflineQueue.shared.flush()
     do {
       let res = try await APIClient.shared.get("/kaza", as: Response.self)
       // Bu sırada - / + yapıldıysa yanıt eskidir; işlemlerin kendi yanıtı gelir.
-      guard pending == 0, let value = res.data else { return }
+      guard pending == 0, let value = res.data, owner == AuthStore.shared.user?.id else { return }
+      // Gönderilmemiş işlem varsa sunucu sayacı eskidir.
+      guard !OfflineQueue.shared.hasPending(prefix: "/kaza") else { failed = !loaded; return }
       apply(value)
       failed = false
     } catch {
@@ -143,15 +146,23 @@ final class KazaStore {
 
   private func send(_ method: String, _ url: String, _ body: JSONValue) async {
     struct Response: Decodable { var data: Debt? }
+    // Bekleyen kaza işlemi varsa sıra bozulmasın. `/kaza/adjust` tekrarlanınca iki kez saydığı için
+    // istek önceden kuyruğa yazılmaz (`submit` kullanılmaz).
+    if OfflineQueue.shared.hasPending(prefix: "/kaza") {
+      OfflineQueue.shared.enqueue(method: method.lowercased(), url: url, body: body)
+      await OfflineQueue.shared.flush()
+      return
+    }
+    let account = owner
     pending += 1
     defer { pending -= 1 }
     do {
       let data = try await APIClient.shared.send(method, url, body: body)
-      if pending == 1, let value = try? JSONDecoder().decode(Response.self, from: data).data { apply(value) }
+      if pending == 1, account == AuthStore.shared.user?.id, let value = try? JSONDecoder().decode(Response.self, from: data).data { apply(value) }
     } catch {
       if error.isNetworkError {
-        OfflineQueue.shared.enqueue(method: method.lowercased(), url: url, body: body)
-      } else {
+        OfflineQueue.shared.enqueue(method: method.lowercased(), url: url, body: body, owner: account)
+      } else if account == AuthStore.shared.user?.id {
         Toast.error(t("common.error"), t("kaza.saveFailed"))
         await fetch()
       }

@@ -1002,7 +1002,36 @@
     "comebackTitle": "Jaga pengingat Anda tetap aktif",
     "comebackBody": "Anda belum membuka aplikasi selama beberapa hari. Buka sekali agar notifikasi waktu salat dan ayat/hadis tetap datang."
   },
+  "plusStore": {
+    "yearly": "Plus Tahunan",
+    "monthly": "Plus Bulanan",
+    "allFeatures": "Semua fitur Plus",
+    "billing": "Biaya periode yang dipilih ditagihkan ke akun {{store}} Anda. Langganan diperpanjang otomatis untuk periode yang sama hingga dibatalkan.",
+    "verify": "Verifikasi keanggotaan",
+    "retry": "Coba lagi",
+    "restore": "Pulihkan pembelian",
+    "manage": "Kelola langganan",
+    "privacy": "Privasi",
+    "terms": "Ketentuan penggunaan",
+    "reconnect": "Hubungkan ulang ke toko",
+    "noPlans": "Saat ini tidak ada langganan yang tersedia.",
+    "connectFailed": "Tidak dapat terhubung ke {{store}}.",
+    "nothingToRestore": "Tidak ada langganan aktif untuk dipulihkan.",
+    "verified": "Langganan Anda telah diverifikasi.",
+    "awaiting": "Menunggu persetujuan toko. Perbarui verifikasi tanpa membeli lagi.",
+    "paymentPending": "Pembayaran menunggu persetujuan.",
+    "unverified": "Keanggotaan belum dapat diverifikasi. Coba verifikasi lagi.",
+    "failed": "Proses toko tidak dapat diselesaikan."
+  },
   "offline": {
+    "statusTitle": "Sinkronisasi",
+    "allSynced": "Semua catatan sudah tersinkron",
+    "waiting": "{{count}} catatan menunggu sinkronisasi",
+    "lastSync": "Terakhir disinkronkan: {{time}}",
+    "neverSynced": "Belum disinkronkan",
+    "syncNow": "Sinkronkan sekarang",
+    "syncing": "Menyinkronkan",
+    "signOutPending": "Ada {{count}} catatan yang belum tersinkron. Catatan disimpan di perangkat ini dan dikirim saat Anda masuk lagi dengan akun yang sama.",
     "backOnline": "Kembali daring",
     "pending": " • {{count}} entri akan disinkronkan",
     "synced": "{{count}} catatan tertunda telah disinkronkan",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Catatan disimpan di perangkat ini dan dipindahkan ke akun saat Anda masuk.",
     "addA11y": "{{label}}: {{summary}}. Tambah catatan",
     "delete": {
       "a11y": "Hapus catatan {{label}}",

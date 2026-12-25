@@ -1002,7 +1002,36 @@
     "comebackTitle": "Mantieni attivi i promemoria",
     "comebackBody": "Non apri l'app da qualche giorno. Aprila una volta per continuare a ricevere le notifiche degli orari di preghiera e dei versetti."
   },
+  "plusStore": {
+    "yearly": "Plus annuale",
+    "monthly": "Plus mensile",
+    "allFeatures": "Tutte le funzioni Plus",
+    "billing": "L’importo del periodo scelto viene addebitato sul tuo account {{store}}. L’abbonamento si rinnova automaticamente per lo stesso periodo fino alla disdetta.",
+    "verify": "Verifica abbonamento",
+    "retry": "Riprova",
+    "restore": "Ripristina acquisti",
+    "manage": "Gestisci abbonamento",
+    "privacy": "Privacy",
+    "terms": "Condizioni d’uso",
+    "reconnect": "Riconnetti allo store",
+    "noPlans": "Al momento non è disponibile alcun abbonamento.",
+    "connectFailed": "Impossibile connettersi a {{store}}.",
+    "nothingToRestore": "Nessun abbonamento attivo da ripristinare.",
+    "verified": "Il tuo abbonamento è verificato.",
+    "awaiting": "In attesa dell’approvazione dello store. Aggiorna la verifica senza acquistare di nuovo.",
+    "paymentPending": "Il pagamento è in attesa di approvazione.",
+    "unverified": "Non è stato ancora possibile verificare l’abbonamento. Riprova la verifica.",
+    "failed": "Impossibile completare l’operazione dello store."
+  },
   "offline": {
+    "statusTitle": "Sincronizzazione",
+    "allSynced": "Tutte le registrazioni sono sincronizzate",
+    "waiting": "{{count}} registrazioni in attesa di sincronizzazione",
+    "lastSync": "Ultima sincronizzazione: {{time}}",
+    "neverSynced": "Non ancora sincronizzato",
+    "syncNow": "Sincronizza ora",
+    "syncing": "Sincronizzazione in corso",
+    "signOutPending": "Hai {{count}} registrazioni non ancora sincronizzate. Restano su questo dispositivo e verranno inviate quando accederai di nuovo con lo stesso account.",
     "backOnline": "Di nuovo online",
     "pending": " • {{count}} voci verranno sincronizzate",
     "synced": "{{count}} registrazioni in sospeso sincronizzate",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "I dati restano su questo dispositivo e vengono trasferiti al tuo account quando accedi.",
     "addA11y": "{{label}}: {{summary}}. Aggiungi voce",
     "delete": {
       "a11y": "Elimina voce {{label}}",

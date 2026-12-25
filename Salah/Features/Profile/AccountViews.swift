@@ -72,10 +72,18 @@ struct AccountView: View {
   }
 
   private func confirmLogout() {
+    let pending = SyncStatus.shared.pending
+    var message = t("account.signOutMessage")
+    if pending > 0 { message += "\n\n" + t("offline.signOutPending", ["count": pending]) }
     AppAlert.confirm(
-      t("account.signOut"), t("account.signOutMessage"),
+      t("account.signOut"), message,
       confirmText: t("account.signOut"), cancelText: t("common.cancel"), destructive: true
-    ) { await signOut() }
+    ) {
+      if SyncStatus.shared.pending > 0, NetworkMonitor.shared.isOnline {
+        await SyncStatus.shared.syncNow(waitingAtMost: .seconds(5))
+      }
+      await signOut()
+    }
   }
 
   private func confirmRevoke() {
@@ -141,6 +149,9 @@ struct AccountView: View {
           try await UserAPI.deleteAccount(appleAuthorizationCode: appleCode)
           AppAlert.success(t("account.deletedTitle"), t("account.deleted"))
           await signOut()
+          OfflineQueue.shared.clear(accountID)
+          GuestJournal.shared.clear(accountID)
+          DayCache.shared.clear(accountID)
         } catch {
           AppAlert.error(t("common.error"), t("account.deleteFailed"))
         }

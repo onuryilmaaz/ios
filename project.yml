@@ -7,6 +7,9 @@ name: Salah
 include:
   - path: PrayerLock.yml
 packages:
+  Purchases:
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    exactVersion: 5.114.0
   # Onboarding animasyonları (scripts/gen-onboarding-lottie.py).
   Lottie:
     url: https://github.com/airbnb/lottie-spm
@@ -121,6 +124,8 @@ targets:
       - path: Shared/mobile/src/services/__tests__/fixtures/mushaf-pages.json
         buildPhase: resources
     dependencies:
+      - package: Purchases
+        product: RevenueCat
       - package: Lottie
       # Okuyuş tanıma (whisper.cpp, statik, Metal): sh scripts/build-whisper.sh ile üretilir.
       - framework: Vendor/whisper/whisper.xcframework

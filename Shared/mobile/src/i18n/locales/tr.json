@@ -1023,7 +1023,36 @@
     "comebackTitle": "Bildirimlerin aksamasın",
     "comebackBody": "Birkaç gündür uygulamayı açmadın. Namaz vakti ve ayet/hadis bildirimlerinin devam etmesi için uygulamayı bir kez açman yeterli."
   },
+  "plusStore": {
+    "yearly": "Yıllık Plus",
+    "monthly": "Aylık Plus",
+    "allFeatures": "Tüm Plus özellikleri",
+    "billing": "Seçtiğin dönemin ücreti {{store}} hesabından alınır. Abonelik iptal edilene kadar aynı dönemle otomatik yenilenir.",
+    "verify": "Üyeliği doğrula",
+    "retry": "Tekrar dene",
+    "restore": "Satın alımları geri yükle",
+    "manage": "Aboneliği yönet",
+    "privacy": "Gizlilik",
+    "terms": "Kullanım koşulları",
+    "reconnect": "Mağazaya yeniden bağlan",
+    "noPlans": "Şu anda uygun abonelik bulunamadı.",
+    "connectFailed": "Mağazaya bağlanılamadı: {{store}}",
+    "nothingToRestore": "Geri yüklenecek aktif bir abonelik bulunamadı.",
+    "verified": "Aboneliğin doğrulandı.",
+    "awaiting": "Mağaza onayı bekleniyor. Tekrar satın almadan doğrulamayı yenile.",
+    "paymentPending": "Ödeme onay bekliyor.",
+    "unverified": "Üyelik henüz doğrulanamadı. Doğrulamayı tekrar dene.",
+    "failed": "Mağaza işlemi tamamlanamadı."
+  },
   "offline": {
+    "statusTitle": "Eşitleme",
+    "allSynced": "Tüm kayıtların eşitlendi",
+    "waiting": "{{count}} kayıt eşitlenmeyi bekliyor",
+    "lastSync": "Son eşitleme: {{time}}",
+    "neverSynced": "Henüz eşitlenmedi",
+    "syncNow": "Şimdi eşitle",
+    "syncing": "Eşitleniyor",
+    "signOutPending": "Henüz eşitlenmemiş {{count}} kaydın var. Bu cihazda saklanır ve aynı hesapla yeniden giriş yapınca gönderilir.",
     "backOnline": "Bağlantı geri geldi",
     "pending": " • {{count}} kayıt eşitlenecek",
     "synced": "{{count}} bekleyen kayıt eşitlendi",
@@ -1907,6 +1936,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Kayıtların bu cihazda saklanır ve giriş yaptığında hesabına aktarılır.",
     "addA11y": "{{label}}: {{summary}}. Kayıt ekle",
     "delete": {
       "a11y": "{{label}} kaydını sil",

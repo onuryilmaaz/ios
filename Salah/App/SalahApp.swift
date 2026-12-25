@@ -25,14 +25,18 @@ struct SalahApp: App {
           LocationTimeZone.apply()
           _ = NetworkMonitor.shared
           WatchBridge.shared.activate()
-          OfflineQueue.shared.onFlushed = { _ in
+          OfflineQueue.shared.onFlushed = { count in
+            Toast.success(t("offline.synced", ["count": count]))
             Task { await GamificationStore.shared.fetchStats(force: true) }
+            Task { await TrackerStore.shared.fetchTodayLogs() }
+            Task { await InsightsStore.shared.fetchAll() }
+            Task { await KazaStore.shared.fetch() }
           }
           await AuthStore.shared.hydrate()
           await DebugSession.run()
           Task { await WidgetSync.activate() }
           LiveActivityStarter.shared.listen()
-          await OfflineQueue.shared.flush()
+          Task { await SyncStatus.shared.syncNow() }
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await DhikrSync.shared.sync(.open) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
@@ -59,7 +63,7 @@ struct SalahApp: App {
           }
           if phase == .active, !DebugLaunch.isIsolated {
             Task { await PushStore.shared.sync() }
-            Task { await OfflineQueue.shared.flush() }
+            Task { await SyncStatus.shared.syncNow() }
             Task { await AdhanPlayer.shared.activate() }
             Task { await WidgetSync.activate() }
             Task { await LiveActivityStarter.shared.send() }
@@ -91,7 +95,7 @@ struct SalahApp: App {
           Task { await DhikrSync.shared.sync(.open) }
           // Misafirken cihazda biriken Öğren ilerlemesi girişte hesaba eklenir.
           Task { await LearnSync.shared.sync(.change) }
-          Task { await OfflineQueue.shared.flush() }
+          Task { await SyncStatus.shared.syncNow() }
           Task { await WidgetSync.activate() }
         }
         .onChange(of: AuthStore.shared.user?.id) {
@@ -152,6 +156,9 @@ private struct AppRoot: View {
           .zIndex(1)
       }
     }
+      .overlay(alignment: .bottom) {
+        if !splash && OnboardingStore.shared.done { OfflineBanner() }
+      }
       .onOpenURL { url in
         if let link = OrgLogic.parse(url: url) {
           OrganizationStore.shared.pendingLink = link

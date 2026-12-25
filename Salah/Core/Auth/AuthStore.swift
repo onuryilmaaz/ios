@@ -42,6 +42,7 @@ final class AuthStore {
     if let storedUser {
       user = storedUser
       isAuthenticated = true
+      OfflineQueue.shared.adoptLegacy(storedUser.id)
     }
 
     if storedAccess == nil {
@@ -77,6 +78,7 @@ final class AuthStore {
       user = response.user
       isAuthenticated = true
     }
+    if user?.id == response.user.id && !DebugLaunch.isIsolated { GuestJournal.shared.claim(response.user.id) }
   }
 
   func refreshUser() async {
@@ -119,7 +121,8 @@ final class AuthStore {
   private func signOutLocally() {
     NoticeHistory.shared.clear()
     user = nil
-    OfflineQueue.shared.clear()
+    // Kuyruk saklı kullanıcıya da baktığı için oturum kapanınca kalmamalı.
+    LocalStore.remove(TokenStore.storedUserKey)
     StudioSync.publish()
     GamificationStore.shared.reset()
     TrackerStore.shared.reset()

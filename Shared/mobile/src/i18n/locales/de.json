@@ -1002,7 +1002,36 @@
     "comebackTitle": "Behalte deine Erinnerungen",
     "comebackBody": "Du hast die App seit einigen Tagen nicht geöffnet. Öffne sie einmal, damit Benachrichtigungen zu Gebetszeiten sowie Versen und Hadithen weiter ankommen."
   },
+  "plusStore": {
+    "yearly": "Plus jährlich",
+    "monthly": "Plus monatlich",
+    "allFeatures": "Alle Plus-Funktionen",
+    "billing": "Der Betrag für den gewählten Zeitraum wird deinem {{store}}-Konto belastet. Das Abo verlängert sich automatisch um denselben Zeitraum, bis du kündigst.",
+    "verify": "Mitgliedschaft prüfen",
+    "retry": "Erneut versuchen",
+    "restore": "Käufe wiederherstellen",
+    "manage": "Abo verwalten",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "reconnect": "Erneut mit dem Store verbinden",
+    "noPlans": "Derzeit ist kein passendes Abo verfügbar.",
+    "connectFailed": "Verbindung zu {{store}} fehlgeschlagen.",
+    "nothingToRestore": "Kein aktives Abo zum Wiederherstellen gefunden.",
+    "verified": "Dein Abo wurde bestätigt.",
+    "awaiting": "Die Bestätigung des Stores steht noch aus. Aktualisiere die Prüfung, ohne erneut zu kaufen.",
+    "paymentPending": "Die Zahlung wartet auf Bestätigung.",
+    "unverified": "Die Mitgliedschaft konnte noch nicht bestätigt werden. Prüfe sie erneut.",
+    "failed": "Der Store-Vorgang konnte nicht abgeschlossen werden."
+  },
   "offline": {
+    "statusTitle": "Synchronisierung",
+    "allSynced": "Alle Einträge sind synchronisiert",
+    "waiting": "{{count}} Einträge warten auf Synchronisierung",
+    "lastSync": "Zuletzt synchronisiert: {{time}}",
+    "neverSynced": "Noch nicht synchronisiert",
+    "syncNow": "Jetzt synchronisieren",
+    "syncing": "Wird synchronisiert",
+    "signOutPending": "{{count}} Einträge sind noch nicht synchronisiert. Sie bleiben auf diesem Gerät und werden gesendet, sobald du dich wieder mit demselben Konto anmeldest.",
     "backOnline": "Wieder online",
     "pending": " • {{count}} Einträge werden synchronisiert",
     "synced": "{{count}} ausstehende Einträge synchronisiert",
@@ -1889,6 +1918,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Deine Einträge bleiben auf diesem Gerät und werden bei der Anmeldung in dein Konto übertragen.",
     "addA11y": "{{label}}: {{summary}}. Eintrag hinzufügen",
     "delete": {
       "a11y": "Eintrag {{label}} löschen",

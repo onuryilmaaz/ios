@@ -44,11 +44,16 @@ struct ProfileView: View {
           hero(user)
             .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 14)
 
-          if let user { PlusEntry(id: user.id).id(user.id) }
+          if let user { PlusEntry(id:user.id,account:PlusFeature.academy.required || AppControlStore.shared.snapshot.plus?.program == false).id(user.id) }
           BadgeShowcase().tourAnchor("profile.badges").padding(.horizontal, 14).padding(.bottom, 0)
 
           sectionTitle(t("profile.personalInfo"))
           personalInfo(user).padding(.horizontal, 14)
+
+          if user != nil {
+            sectionTitle(t("offline.statusTitle"))
+            syncStatus.padding(.horizontal, 14)
+          }
 
           sectionTitle(t("profile.appearance"))
           themeRow.tourAnchor("profile.theme").padding(.horizontal, 14)
@@ -252,6 +257,40 @@ struct ProfileView: View {
     }
     .padding(.horizontal, 16).padding(.vertical, 11)
     .accessibilityElement(children: .combine)
+  }
+
+  private var syncStatus: some View {
+    let status = SyncStatus.shared
+    let online = NetworkMonitor.shared.isOnline
+    let pending = status.pending
+    let last = status.lastSyncedAt.map {
+      t("offline.lastSync", ["time": $0.formatted(.dateTime.day().month().hour().minute().locale(Localizer.shared.locale))])
+    }
+    return VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 12) {
+        PlainMenuIcon(icon: !online ? "cloud-offline-outline" : pending > 0 ? "cloud-upload-outline" : "cloud-done-outline", size: 32)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(pending > 0 ? t("offline.waiting", ["count": pending]) : t("offline.allSynced"))
+            .font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+          // Bekleyen yokken "Henüz eşitlenmedi" üst satırla çelişirdi.
+          if let line = last ?? (pending > 0 ? t("offline.neverSynced") : nil) {
+            Text(line).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .accessibilityElement(children: .combine)
+      if pending > 0 && online {
+        AppButton(title: t(status.isSyncing ? "offline.syncing" : "offline.syncNow"), variant: .secondary) {
+          Task { await status.syncNow() }
+        }
+        .disabled(status.isSyncing)
+        .padding(.top, 10.5)
+      }
+    }
+    .padding(.horizontal, 16).padding(.vertical, 11)
+    .appPanel(tokens)
   }
 
   private var editScreen: some View {

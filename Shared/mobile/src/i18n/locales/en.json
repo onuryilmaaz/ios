@@ -1023,7 +1023,36 @@
     "comebackTitle": "Keep your reminders coming",
     "comebackBody": "You haven't opened the app for a few days. Open it once to keep prayer time and verse/hadith notifications coming."
   },
+  "plusStore": {
+    "yearly": "Yearly Plus",
+    "monthly": "Monthly Plus",
+    "allFeatures": "All Plus features",
+    "billing": "Your {{store}} account is charged for the period you choose. The subscription renews automatically for the same period until you cancel.",
+    "verify": "Verify membership",
+    "retry": "Try again",
+    "restore": "Restore purchases",
+    "manage": "Manage subscription",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "reconnect": "Reconnect to the store",
+    "noPlans": "No subscription is available right now.",
+    "connectFailed": "Could not connect to {{store}}.",
+    "nothingToRestore": "No active subscription was found to restore.",
+    "verified": "Your subscription is verified.",
+    "awaiting": "Waiting for store approval. Refresh the verification without buying again.",
+    "paymentPending": "Your payment is awaiting approval.",
+    "unverified": "Your membership could not be verified yet. Try verifying again.",
+    "failed": "The store action could not be completed."
+  },
   "offline": {
+    "statusTitle": "Sync",
+    "allSynced": "All your entries are synced",
+    "waiting": "{{count}} entries waiting to sync",
+    "lastSync": "Last synced: {{time}}",
+    "neverSynced": "Not synced yet",
+    "syncNow": "Sync now",
+    "syncing": "Syncing",
+    "signOutPending": "You have {{count}} entries that are not synced yet. They stay on this device and are sent when you sign in again with the same account.",
     "backOnline": "Back online",
     "pending": " • {{count}} entries will sync",
     "synced": "{{count}} pending records synced",
@@ -1907,6 +1936,7 @@
     }
   },
   "tracker": {
+    "guestStorage": "Your entries stay on this device until you sign in, then sync to your account.",
     "addA11y": "{{label}}: {{summary}}. Add entry",
     "delete": {
       "a11y": "Delete {{label}} entry",

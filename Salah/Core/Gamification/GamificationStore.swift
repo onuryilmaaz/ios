@@ -109,6 +109,7 @@ final class GamificationStore {
     if let statsTask { return await statsTask.value }
     guard force || Date().timeIntervalSince(statsFetchedAt) >= Self.freshInterval else { return }
     let seq = mutationSeq
+    let owner = OfflineQueue.shared.accountID
     let task = Task {
       struct Response: Decodable {
         struct Payload: Decodable {
@@ -127,6 +128,10 @@ final class GamificationStore {
         res.success, let payload = res.data
       else { return }
       statsFetchedAt = Date()
+      if let owner, OfflineQueue.shared.accountID == owner {
+        OfflineQueue.shared.markSynced(owner)
+        DayCache.shared.setPrayers(payload.stats.today_prayers, day: islamicDateString(), owner: owner)
+      }
       persisted.badges = payload.badges
       persisted.allBadges = payload.allBadges
       badgesVersion += 1
@@ -176,19 +181,26 @@ final class GamificationStore {
 
     beginMutation()
     defer { endMutation() }
-    do {
-      struct Response: Decodable {
-        struct Payload: Decodable {
-          var stats: Stats?
-          var streakIncremented: Bool?
-        }
-        var success: Bool
-        var data: Payload?
+    struct Response: Decodable {
+      struct Payload: Decodable {
+        var stats: Stats?
+        var streakIncremented: Bool?
       }
-      // Namaz günü (PrayerZone) istemcide belirlenir; sunucu saat dilimine bağlı kalmaz.
-      let res: Response = try await APIClient.shared.post(
-        "/prayer/track", body: ["prayer_time": .string(prayerId), "is_kaza": .bool(isKaza), "date": .string(islamicDateString())])
-      guard res.success, let payload = res.data else { return nil }
+      var success: Bool
+      var data: Payload?
+    }
+    let owner = OfflineQueue.shared.accountID
+    // Namaz günü (PrayerZone) istemcide belirlenir; sunucu saat dilimine bağlı kalmaz.
+    let date = islamicDateString()
+    let body: JSONValue = ["prayer_time": .string(prayerId), "is_kaza": .bool(isKaza), "date": .string(date)]
+    do {
+      let outcome = try await OfflineQueue.shared.submit(method: "post", url: "/prayer/track", body: body) {
+        try await APIClient.shared.post("/prayer/track", body: body, as: Response.self)
+      }
+      if let owner { DayCache.shared.mark(prayerId, done: true, day: date, owner: owner) }
+      // Çevrimdışı: iyimser işaret KORUNUR, istek kuyrukta bekler.
+      guard case .sent(let res) = outcome else { return TrackResult(offline: true) }
+      guard OfflineQueue.shared.accountID == owner, res.success, let payload = res.data else { return nil }
       // Yanıttaki stats today_prayers içermez; yalnız seri alanları birleştirilir.
       if var current = stats {
         current.current_streak = payload.stats?.current_streak ?? current.current_streak
@@ -201,15 +213,10 @@ final class GamificationStore {
         streakIncremented: payload.streakIncremented ?? false
       )
     } catch {
-      if error.isNetworkError {
-        // Çevrimdışı: iyimser işareti KORU, isteği bugünün tarihiyle kuyruğa al.
-        OfflineQueue.shared.enqueue(
-          method: "post", url: "/prayer/track",
-          body: ["prayer_time": .string(prayerId), "is_kaza": .bool(isKaza), "date": .string(islamicDateString())])
-        return TrackResult(offline: true)
-      }
       // 400 = zaten kayıtlı: işaret doğru, geri alma.
-      if (error as? APIError)?.status != 400 { removeMark(prayerId) }
+      if !(error is CancellationError), OfflineQueue.shared.accountID == owner, (error as? APIError)?.status != 400 {
+        removeMark(prayerId)
+      }
       throw error
     }
   }
@@ -220,22 +227,38 @@ final class GamificationStore {
 
     beginMutation()
     defer { endMutation() }
+    let owner = OfflineQueue.shared.accountID
+    let date = islamicDateString()
+    let body: JSONValue = ["prayer_time": .string(prayerId), "date": .string(date)]
     do {
-      try await APIClient.shared.send("DELETE", "/prayer/track", body: ["prayer_time": .string(prayerId)])
-    } catch {
-      if error.isNetworkError {
-        OfflineQueue.shared.enqueue(
-          method: "delete", url: "/prayer/track",
-          body: ["prayer_time": .string(prayerId), "date": .string(islamicDateString())])
-        return
+      try await OfflineQueue.shared.submit(method: "delete", url: "/prayer/track", body: body) {
+        try await APIClient.shared.send("DELETE", "/prayer/track", body: body)
       }
-      if var s = stats {
+      if let owner { DayCache.shared.mark(prayerId, done: false, day: date, owner: owner) }
+    } catch {
+      if !(error is CancellationError), OfflineQueue.shared.accountID == owner, var s = stats {
         s.today_prayers.append(prayerId)
         if wasKaza { s.kaza_prayers.append(prayerId) }
         setStats(s, date: persisted.statsDate)
       }
       throw error
     }
+  }
+
+  /// İstek yapmadan bugünün işaretini günceller (gün sayfası kendi isteğini gönderir).
+  func applyLocal(_ prayerId: String, done: Bool) {
+    // Yoldaki eski bir sunucu yanıtı bu işareti ezmesin.
+    mutationSeq += 1
+    ensureFreshToday()
+    guard done else { return removeMark(prayerId) }
+    var s = stats ?? Stats()
+    guard !s.today_prayers.contains(prayerId) else { return }
+    s.today_prayers.append(prayerId)
+    setStats(s, date: islamicDateString())
+    MissedPrayers.cancel(prayerId)
+    #if PRAYER_LOCK
+    PrayerLockStore.shared.prayerMarked(prayerId)
+    #endif
   }
 
   // MARK: - Internals
