@@ -107,6 +107,21 @@ enum AdminAPI {
     }
     return try await APIClient.shared.send(method, path, body: body)
   }
+
+  /// Sunucu bu işlemi yalnız e-posta koduyla açılan panel oturumunda yapar (`MFA_REQUIRED`): panel önerilir.
+  static func offerPanel(_ error: any Error) -> Bool {
+    guard needsPanel(error) else { return false }
+    AppAlert.confirm("Web paneli gerekli", "Bu işlem yalnız e-posta koduyla girilen web panelinden yapılabilir.", confirmText: "Paneli aç", cancelText: "Vazgeç") {
+      HomeNavigation.shared.path.append(.panelWeb(nil))
+    }
+    return true
+  }
+
+  static func needsPanel(_ error: any Error) -> Bool {
+    guard case .http(403, let body)? = error as? APIError,
+      case .object(let fields)? = try? JSONDecoder().decode(JSONValue.self, from: body) else { return false }
+    return fields["code"] == .string("MFA_REQUIRED")
+  }
 }
 
 /// RN Dashboard ve kart içi ekran ortak kabuğu.
@@ -927,7 +942,7 @@ struct AdminUserDetailView: View {
       AppAlert.success("Başarılı", "Rol atandı")
     } catch {
       await load()
-      AppAlert.error("Hata", "Rol atanamadı")
+      if !AdminAPI.offerPanel(error) { AppAlert.error("Hata", "Rol atanamadı") }
     }
   }
 
@@ -941,7 +956,7 @@ struct AdminUserDetailView: View {
       AppAlert.success("Başarılı", "Rol kaldırıldı")
     } catch {
       await load()
-      AppAlert.error("Hata", "Rol kaldırılamadı")
+      if !AdminAPI.offerPanel(error) { AppAlert.error("Hata", "Rol kaldırılamadı") }
     }
   }
 
@@ -961,7 +976,7 @@ struct AdminUserDetailView: View {
         await load()
         AppAlert.success("Başarılı", remove ? "Premium kaldırıldı" : "Premium verildi")
       } catch {
-        AppAlert.error("Hata", "Premium durumu değiştirilemedi")
+        if !AdminAPI.offerPanel(error) { AppAlert.error("Hata", "Premium durumu değiştirilemedi") }
       }
     }
   }

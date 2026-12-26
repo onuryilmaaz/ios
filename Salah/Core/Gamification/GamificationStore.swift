@@ -259,7 +259,9 @@ final class GamificationStore {
       }
       if let owner { DayCache.shared.mark(prayerId, done: false, day: date, owner: owner) }
     } catch {
-      if !(error is CancellationError), OfflineQueue.shared.accountID == owner, var s = stats {
+      // 404 = sunucuda zaten yok: geri alma doğru, işaret geri konmaz.
+      if !(error is CancellationError), OfflineQueue.shared.accountID == owner, (error as? APIError)?.status != 404,
+        var s = stats, !s.today_prayers.contains(prayerId) {
         s.today_prayers.append(prayerId)
         if wasKaza { s.kaza_prayers.append(prayerId) }
         setStats(s, date: persisted.statsDate)

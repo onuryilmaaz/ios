@@ -60,6 +60,8 @@ final class OfflineQueue {
   private var stamps: [String: Date] = [:]
   /// `submit` ile gönderimi süren kayıtlar: `flush` onları göndermez.
   private var inFlight: Set<String> = []
+  /// Aynı kayda (gün + vakit) giden son doğrudan istek: sonraki, o bitmeden yola çıkmaz.
+  @ObservationIgnored private var tails: [String: (id: String, task: AsyncStream<Void>)] = [:]
   private(set) var isFlushing = false
   /// Başarılı gönderim sonrası (store'lar sunucudan tazelenir).
   @ObservationIgnored var onFlushed: ((Int) -> Void)?
@@ -140,9 +142,24 @@ final class OfflineQueue {
       return .queued
     }
     inFlight.insert(item.id)
+    let target = Self.target(url: url, body: body).map { "\(owner)|\($0)" }
+    let previous = target.flatMap { tails[$0]?.task }
+    let (finished, finish) = AsyncStream<Void>.makeStream()
+    if let target { tails[target] = (item.id, finished) }
     defer {
       inFlight.remove(item.id)
+      if let target, tails[target]?.id == item.id { tails[target] = nil }
+      finish.finish()
       if read().contains(where: { $0.owner == owner && $0.id != item.id }) { Task { await flush() } }
+    }
+    if let previous {
+      for await _ in previous {}
+      try Task.checkCancellation()
+      // Öndeki istek gidemediyse ya da hesap değiştiyse bu da sırada bekler.
+      let queue = read()
+      guard account() == owner, let mine = queue.firstIndex(where: { $0.id == item.id }),
+        !queue[..<mine].contains(where: { $0.owner == owner && !inFlight.contains($0.id) })
+      else { return .queued }
     }
     do {
       let value = try await direct()
@@ -157,6 +174,13 @@ final class OfflineQueue {
       drop(item.id)
       throw error
     }
+  }
+
+  /// Namaz işareti ve geri alması aynı kayda yazar; sıraları sonucu belirler.
+  private static func target(url: String, body: JSONValue?) -> String? {
+    guard case .object(let fields)? = body, case .string(let prayer)? = fields["prayer_time"] else { return nil }
+    guard case .string(let date)? = fields["date"] else { return "\(url)|\(prayer)" }
+    return "\(url)|\(prayer)|\(date)"
   }
 
   /// Eski sürüm çıkışta kuyruğu sildiği için sahipsiz kayıtlar o an oturumu açık hesabındır.

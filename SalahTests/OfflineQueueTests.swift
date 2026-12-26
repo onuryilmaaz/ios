@@ -163,6 +163,60 @@ struct OfflineQueueTests {
     #expect(f.sent.map(\.url) == ["/next"])
   }
 
+  private func mark(_ prayer: String) -> JSONValue { ["prayer_time": .string(prayer), "date": "2026-12-20"] }
+
+  @Test func undoWaitsForTheMarkStillInFlight() async throws {
+    let f = Fixture()
+    let q = f.queue()
+    var order: [String] = []
+    let first = Task {
+      try await q.submit(method: "post", url: "/prayer/track", body: mark("fajr")) {
+        await withCheckedContinuation { f.continuation = $0 }
+        order.append("mark")
+      }
+    }
+    try await f.waitForSend()
+    let undo = Task { try await q.submit(method: "delete", url: "/prayer/track", body: mark("fajr")) { order.append("undo") } }
+    // Başka vakit beklemez.
+    _ = try await q.submit(method: "post", url: "/prayer/track", body: mark("dhuhr")) { order.append("other") }
+    for _ in 0..<50 { await Task.yield() }
+    #expect(order == ["other"])
+    f.resume()
+    _ = try await first.value
+    guard case .sent = try await undo.value else { Issue.record("sent"); return }
+    #expect(order == ["other", "mark", "undo"])
+    #expect(f.items.isEmpty)
+    #expect(f.sent.isEmpty)
+  }
+
+  @Test func undoStaysQueuedWhenTheMarkCouldNotBeSent() async throws {
+    let f = Fixture()
+    let q = f.queue()
+    let first = Task {
+      try await q.submit(method: "post", url: "/prayer/track", body: mark("fajr")) { () async throws -> Int in
+        await withCheckedContinuation { f.continuation = $0 }
+        throw URLError(.notConnectedToInternet)
+      }
+    }
+    try await f.waitForSend()
+    var direct = false
+    let undo = Task { try await q.submit(method: "delete", url: "/prayer/track", body: mark("fajr")) { direct = true } }
+    for _ in 0..<50 { await Task.yield() }
+    f.resume()
+    _ = try await first.value
+    guard case .queued = try await undo.value else { Issue.record("queued"); return }
+    for _ in 0..<1000 where !f.items.isEmpty { await Task.yield() }
+    #expect(!direct)
+    #expect(f.sent.map(\.method) == ["post", "delete"])
+  }
+
+  @Test func adminPanelIsOfferedOnlyForMfaErrors() {
+    let mfa = APIError.http(status: 403, body: Data(#"{"success":false,"code":"MFA_REQUIRED"}"#.utf8))
+    #expect(AdminAPI.needsPanel(mfa))
+    #expect(!AdminAPI.needsPanel(APIError.http(status: 403, body: Data(#"{"success":false}"#.utf8))))
+    #expect(!AdminAPI.needsPanel(APIError.http(status: 500, body: Data())))
+  }
+
   @Test func dayMergeAppliesPendingOperations() {
     func item(_ method: String, _ url: String, _ body: JSONValue?, _ ref: String? = nil) -> OfflineQueue.Item {
       .init(id: UUID().uuidString, method: method, url: url, body: body, clientRef: ref, queuedAt: "2026-12-20T10:00:00.000Z")
