@@ -243,7 +243,9 @@ final class AppControlStore {
     #if DEBUG
     // `-SalahDebugPlus locked|member|trial` ve `plus-*` rotaları: örnek Plus ayarı, ağsız.
     if DebugLaunch.plusState != nil || DebugLaunch.plusRoute != nil {
-      snapshot = Snapshot(plus: PlusSettings.sample)
+      // `-SalahDebugControl` verilmişse kapalı modüller burada da geçerlidir (mağaza çekimi).
+      let raw = UserDefaults.standard.string(forKey: "SalahDebugControl").flatMap { Data(base64Encoded: $0) }
+      snapshot = Snapshot(modules: raw.flatMap { try? JSONDecoder().decode(Config.self, from: $0) }?.modules, plus: PlusSettings.sample)
       if let state = DebugLaunch.plusState, state != "locked" { accessMemory = PlusAccess.sample(trial: state == "trial") }
       return
     }

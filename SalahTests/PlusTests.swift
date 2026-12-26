@@ -58,6 +58,8 @@ struct PlusTests {
   @Test func scenesFollowConfigAndPrayerOrder() {
     #expect(PlusSceneItem.list(config).map(\.feature) == [.academy, .assistant, .insights, .studio, .program])
     #expect(PlusSceneItem.list(config).map(\.sky) == [0, 1, 2, 3, 4])
+    #expect(PlusSceneItem.list(config, on: { $0 != "learn" }).map(\.feature) == [.assistant, .insights, .studio, .program])
+    #expect(PlusSceneItem.list(config, on: { $0 != "quran" }).map(\.feature) == [.academy, .assistant, .insights])
     var value = config
     value.academyPlus = false
     value.learnPremium = true

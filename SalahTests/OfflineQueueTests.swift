@@ -191,6 +191,8 @@ struct OfflineQueueTests {
 
   @Test func undoStaysQueuedWhenTheMarkCouldNotBeSent() async throws {
     let f = Fixture()
+    // Bağlantı geri alma sonuçlanana kadar yok: arka plandaki gönderim araya girip sırayı değiştiremesin.
+    f.failure = URLError(.notConnectedToInternet)
     let q = f.queue()
     let first = Task {
       try await q.submit(method: "post", url: "/prayer/track", body: mark("fajr")) { () async throws -> Int in
@@ -205,9 +207,15 @@ struct OfflineQueueTests {
     f.resume()
     _ = try await first.value
     guard case .queued = try await undo.value else { Issue.record("queued"); return }
-    for _ in 0..<1000 where !f.items.isEmpty { await Task.yield() }
     #expect(!direct)
-    #expect(f.sent.map(\.method) == ["post", "delete"])
+    #expect(f.items.map(\.method) == ["post", "delete"])
+    f.failure = nil
+    for _ in 0..<1000 where !f.items.isEmpty {
+      await q.flush()
+      await Task.yield()
+    }
+    #expect(f.items.isEmpty)
+    #expect(f.sent.suffix(2).map(\.method) == ["post", "delete"])
   }
 
   @Test func adminPanelIsOfferedOnlyForMfaErrors() {

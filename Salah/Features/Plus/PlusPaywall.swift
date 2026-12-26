@@ -27,15 +27,17 @@ struct PlusSceneItem: Equatable {
   var detail: String { feature?.detail ?? t("plus.memberInfo") }
   var vakit: String { prayerLabel(Self.prayers[sky]) }
 
-  /// Ayara göre süzülmüş, vakit sırasındaki sahneler.
-  static func list(_ config: PlusSettings) -> [PlusSceneItem] {
+  /// Ayara ve açık modüllere göre süzülmüş, vakit sırasındaki sahneler: kapalı bölüm paywall'da vaat edilmez.
+  static func list(_ config: PlusSettings, on: (String) -> Bool = { _ in true }) -> [PlusSceneItem] {
     var items: [PlusSceneItem] = []
-    if config.academyPlus != false { items.append(.init(sky: 0, feature: .academy)) }
-    else if config.learnPremium == true { items.append(.init(sky: 0, feature: .learn)) }
-    if config.assistantPlus != false { items.append(.init(sky: 1, feature: .assistant)) }
-    if config.insightsPlus != false { items.append(.init(sky: 2, feature: .insights)) }
-    if config.studio?.enabled != false { items.append(.init(sky: 3, feature: .studio)) }
-    if config.program != false { items.append(.init(sky: 4, feature: .program)) }
+    if on("learn") {
+      if config.academyPlus != false { items.append(.init(sky: 0, feature: .academy)) }
+      else if config.learnPremium == true { items.append(.init(sky: 0, feature: .learn)) }
+    }
+    if config.assistantPlus != false && on("assistant") { items.append(.init(sky: 1, feature: .assistant)) }
+    if config.insightsPlus != false && on("tracker") { items.append(.init(sky: 2, feature: .insights)) }
+    if config.studio?.enabled != false && on("quran") { items.append(.init(sky: 3, feature: .studio)) }
+    if config.program != false && on("quran") { items.append(.init(sky: 4, feature: .program)) }
     return items.isEmpty ? [.init(sky: 4, feature: nil)] : items
   }
 
@@ -73,7 +75,7 @@ struct PlusPaywall: View {
   }
 
   private var config: PlusSettings { AppControlStore.shared.snapshot.plus ?? PlusSettings() }
-  private var items: [PlusSceneItem] { PlusSceneItem.list(config) }
+  private var items: [PlusSceneItem] { PlusSceneItem.list(config, on: AppControlStore.shared.isOn) }
   private var item: PlusSceneItem { items[min(index, items.count - 1)] }
   private var won: Bool { clock.wonAt != nil }
   private var auto: Bool { !reduceMotion && !voiceOver && held == nil && scenePhase == .active && !won && items.count > 1 }
