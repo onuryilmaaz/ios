@@ -131,7 +131,10 @@ struct LearnLessonLoaderView: View {
   private func load() async {
     failed = false
     // Premium kilidi (katalog erişimi): kilitli ders yüklenmez, "yakında" sayfası açılır ve kapanınca geri dönülür.
-    guard !LearnCatalogStore.shared.isLocked(lesson: lessonID, section: section) else { lockedOpen = true; return }
+    guard !LearnCatalogStore.shared.isLocked(lesson: lessonID, section: section) else {
+      if !PlusFlow.shared.unlockLesson(cancel: { dismiss() }, then: { Task { await load() } }) { lockedOpen = true }
+      return
+    }
     guard let provider = LearnProviders.shared.provider(for: section), var built = await provider.lesson(id: lessonID) else {
       failed = true
       return

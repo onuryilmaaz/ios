@@ -130,6 +130,7 @@ final class AuthStore {
     user = nil
     // Kuyruk saklı kullanıcıya da baktığı için oturum kapanınca kalmamalı.
     LocalStore.remove(TokenStore.storedUserKey)
+    AppControlStore.shared.forgetPlus()
     StudioSync.publish()
     GamificationStore.shared.reset()
     TrackerStore.shared.reset()

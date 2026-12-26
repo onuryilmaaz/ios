@@ -137,7 +137,7 @@ struct LearnCourseView: View {
       let target: String? = forcedUnit ?? currentNode?.id ?? all.last?.nodes.last?.id
       LearnPathList(
         units: all, states: states, linesDone: reveal.lines, unitsDone: unitsDone(all), nodeTitle: nodeTitle, selected: $selected,
-        top: topCard, onStart: { node, unit in start(node, unit, states) }, onLocked: { Haptics.impact(.light); lockedOpen = true },
+        top: topCard, onStart: { node, unit in start(node, unit, states) }, onLocked: { Haptics.impact(.light); openLocked() },
         scrollTarget: target, scrollKey: "\(section.rawValue)\(scrollKey)\(reveal.ready)", scrollAnchor: forcedUnit == nil ? .center : .top)
     }
   }
@@ -147,9 +147,14 @@ struct LearnCourseView: View {
     return nil
   }
 
+  /// Kilitli düğüm: paywall, üyelik gelince `then`; üye ise (sunucu kilidi) eski sayfa.
+  private func openLocked(then: @escaping () -> Void = {}) {
+    if !PlusFlow.shared.unlockLesson(then: then) { lockedOpen = true }
+  }
+
   private func start(_ node: LearnPathNode, _ unit: LearnPathUnit, _ states: [String: LearnNodeState]) {
     // Premium kilidi (katalog erişimi): kilitli düğüm ya da ünite açılmaz, "yakında" sayfası görünür.
-    guard !node.isLocked, !unit.isLocked else { lockedOpen = true; return }
+    guard !node.isLocked, !unit.isLocked else { openLocked { start(node, unit, states) }; return }
     LearnPathPrefs.shared.section = section
     switch node.kind {
     case .lesson(let id):

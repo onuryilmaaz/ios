@@ -14,7 +14,9 @@ struct YearSummaryView: View {
 
   var body: some View {
     PlusGate(.insights) { summaryBody }
-      .overlay(alignment:.topTrailing) { if PlusFeature.insights.locked { closeButton } }
+      .overlay(alignment:.topTrailing) { if PlusFeature.insights.locked { closeButton.padding(12).background(tokens.heroBand, in: .circle).padding(4) } }
+      // `salah://yil`, bildirim ve ana sayfa rotası: kilitliyse önce paywall; vazgeçilirse ekran kapanır.
+      .task { if PlusFeature.insights.locked { PlusFlow.shared.require(.insights, cancel: { dismiss() }) {} } }
   }
 
   @ViewBuilder private var summaryBody: some View {
@@ -544,6 +546,7 @@ struct YearSummaryShareSheet: View {
 /// İbadet ekranındaki giriş kartı.
 struct YearSummaryEntryCard: View {
   @Environment(\.tokens) private var tokens
+  var locked = false
   let action: () -> Void
 
   var body: some View {
@@ -559,6 +562,7 @@ struct YearSummaryEntryCard: View {
           Text(t("yearSummary.entrySub")).font(.system(size: 13)).foregroundStyle(.white.opacity(0.8))
         }
         Spacer(minLength: 0)
+        if locked { Ionicon("sparkles", size: 15, color: Gold.s300) }
         Ionicon(dirIcon("chevron-forward"), size: 16, color: .white.opacity(0.8))
       }
       .padding(14)

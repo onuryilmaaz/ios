@@ -111,9 +111,14 @@ struct LearnHubView: View {
         ForEach(summaries) { summary in
           LearnCourseCard(summary: summary) {
             Haptics.impact(.light)
-            if summary.locked { lockedOpen = true } else { nav.path.append(.course(summary.section)) }
+            if !summary.locked { nav.path.append(.course(summary.section)) }
+            else if !PlusFlow.shared.unlockLesson(then: { nav.path.append(.course(summary.section)) }) { lockedOpen = true }
           }
         }
+      }
+      // Kur'an programım satırı; Akademi girişinden gelindiyse orada zaten görünür.
+      if changeGoal == nil, let user = AuthStore.shared.user {
+        PlusEntry(id: user.id).padding(.horizontal, -14).padding(.bottom, -14)
       }
       if LearnReviewStore.shared.dueCount > 0 {
         LearnReviewDueCard(count: LearnReviewStore.shared.dueCount) { Haptics.impact(.light); nav.path.append(.review) }
@@ -125,7 +130,10 @@ struct LearnHubView: View {
   private func openContinue(_ section: LearnSection, _ next: LearnNextStep?, _ summary: LearnCourseSummary) {
     Haptics.impact(.medium)
     guard let next else { nav.path.append(.course(section)); return }
-    guard !summary.locked, !next.unit.isLocked, !next.node.isLocked else { lockedOpen = true; return }
+    guard !summary.locked, !next.unit.isLocked, !next.node.isLocked else {
+      if !PlusFlow.shared.unlockLesson(then: { nav.path.append(.course(section)) }) { lockedOpen = true }
+      return
+    }
     prefs.section = section
     switch next.node.kind {
     case .lesson(let id):

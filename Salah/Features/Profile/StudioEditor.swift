@@ -8,14 +8,10 @@ import PhotosUI
   static func refreshAccess() async {
     guard !DebugLaunch.isIsolated,let user=AuthStore.shared.user,
       let config=AppControlStore.shared.snapshot.plus, config.audience != "off" else { return }
-    struct Response:Decodable { struct Access:Decodable { let seconds:Int };let data:Access }
-    guard let result=try? await APIClient.shared.get("/premium/plus-access",as:Response.self),
-          AuthStore.shared.user?.id==user.id else { return }
-    let expiry=Date().addingTimeInterval(Double(result.data.seconds))
-    AppControlStore.shared.plusAccess=(user.id,expiry)
-    guard LocalStore.string(key(user.id)) != nil else { return }
+    guard let access=try? await AppControlStore.shared.fetchPlusAccess(),access.id==user.id,
+          LocalStore.string(key(user.id)) != nil else { return }
     var current=book(user.id)
-    current.until=expiry
+    current.until=access.until
     LocalStore.encode(current,for:key(user.id))
     publish()
   }
@@ -318,6 +314,7 @@ struct StudioEditor:View {
     } catch {
       guard aiTab,!Task.isCancelled else { return }
       switch (error as? APIError)?.status {
+      case 402: PlusFlow.shared.denied(.studio)
       case 403: info="studio.aiNoAccess"
       case 429: info="studio.aiTooMany"
       default: info="studio.aiFailed"

@@ -186,7 +186,46 @@ final class AppControlStore {
     var content: AppControlLogic.Content?
   }
 
-  var plusAccess: (id: String, until: Date)?
+  /// Plus erişiminin tek kaynağı. Kalıcıdır (`plus.access.v1.<id>`): soğuk açılışta ve internetsizken kilit görünmez.
+  /// Yalnız oturumdaki hesabın kaydı okunur.
+  var plusAccess: PlusAccess? {
+    guard let id = AuthStore.shared.user?.id else { return nil }
+    if let accessMemory, accessMemory.id == id { return accessMemory }
+    return PlusAccess.load(id)
+  }
+  private var accessMemory: PlusAccess?
+  /// Bu açılışta sunucudan erişimi doğrulanan hesap.
+  private(set) var verifiedAccess: String?
+
+  /// Sunucu yanıtını (0 saniye: hemen kilitli) uygular. Yanıt gelmediyse çağrılmaz: var olan erişim korunur.
+  @discardableResult
+  func applyPlus(_ data: PlusAccess.Response, for id: String, now: Date = Date()) -> PlusAccess {
+    let access = PlusAccess.make(id: id, data: data, now: now)
+    accessMemory = access
+    verifiedAccess = id
+    LocalStore.encode(access, for: PlusAccess.key(id))
+    return access
+  }
+
+  /// Süre dolduysa kaydı yeniler: ekranlar kendiliğinden kilitlenir.
+  func expirePlus(now: Date = Date()) {
+    guard var access = plusAccess, access.until <= now, access.until != .distantPast else { return }
+    access.until = .distantPast
+    access.paid = false
+    accessMemory = access
+    LocalStore.encode(access, for: PlusAccess.key(access.id))
+  }
+
+  /// Çıkışta bellekten silinir.
+  func forgetPlus() {
+    accessMemory = nil
+    verifiedAccess = nil
+  }
+
+  #if DEBUG
+  /// Yalnız izole önizleme: bellekte örnek erişim, diske yazılmaz.
+  func previewPlus(_ access: PlusAccess) { accessMemory = access }
+  #endif
   private(set) var snapshot: Snapshot
   /// Yalnız sunucudan bu açılışta okunan bakım: ağ yoksa ekran açılmaz.
   private(set) var maintenance: AppControlLogic.Maintenance?
@@ -202,6 +241,12 @@ final class AppControlStore {
 
   private init() {
     #if DEBUG
+    // `-SalahDebugPlus locked|member|trial` ve `plus-*` rotaları: örnek Plus ayarı, ağsız.
+    if DebugLaunch.plusState != nil || DebugLaunch.plusRoute != nil {
+      snapshot = Snapshot(plus: PlusSettings.sample)
+      if let state = DebugLaunch.plusState, state != "locked" { accessMemory = PlusAccess.sample(trial: state == "trial") }
+      return
+    }
     if let raw = UserDefaults.standard.string(forKey: "SalahDebugControl"), let data = Data(base64Encoded: raw), let value = try? JSONDecoder().decode(Config.self, from: data) {
       snapshot = Snapshot(modules: value.modules, announcements: value.announcements, content: value.content, features: value.features, homeLayout: value.homeLayout, socialLinks: value.socialLinks, plus: value.plus)
       maintenance = value.maintenance
@@ -490,3 +535,50 @@ struct PlusSettings: Codable, Equatable {
   var annual = 49999
   var preferred = "annual"
 }
+
+/// Plus erişimi (`/premium/plus-access`).
+struct PlusAccess: Codable, Equatable {
+  struct Response: Decodable {
+    var seconds: Int
+    var used: Bool?
+    var paid: Bool?
+  }
+
+  var id: String
+  var until: Date
+  var paid = false
+  var used = false
+  /// Sunucu bitiş tarihini bilmiyor (ücretli üyelikte en çok bir günlük süre döner).
+  var unknownEnd = false
+
+  func active(at now: Date = Date()) -> Bool { until > now }
+
+  static func key(_ id: String) -> String { "plus.access.v1." + id }
+  static func load(_ id: String) -> PlusAccess? {
+    guard let value = LocalStore.decode(PlusAccess.self, key(id)), value.id == id else { return nil }
+    return value
+  }
+  static func make(id: String, data: Response, now: Date) -> PlusAccess {
+    let paid = data.seconds > 0 && data.paid == true
+    return PlusAccess(id: id, until: now.addingTimeInterval(Double(max(0, data.seconds))), paid: paid,
+      used: data.used == true, unknownEnd: paid && (86_300...86_400).contains(data.seconds))
+  }
+
+  #if DEBUG
+  static func sample(trial: Bool) -> PlusAccess {
+    PlusAccess(id: "preview-user", until: Date().addingTimeInterval(trial ? 5 * 86_400 : 300 * 86_400), paid: !trial, used: trial)
+  }
+  #endif
+}
+
+#if DEBUG
+extension PlusSettings {
+  static var sample: PlusSettings {
+    var value = PlusSettings()
+    value.audience = "pilot"
+    value.trial = true
+    value.trialDays = 7
+    return value
+  }
+}
+#endif

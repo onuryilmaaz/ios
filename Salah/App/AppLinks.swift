@@ -5,7 +5,7 @@ import Foundation
 ///   zikirler[/sabah|/aksam] → sabah ve akşam zikirleri, gunun-okumasi → Günün okuması,
 ///   istatistik → İbadet sekmesinde istatistikler, tracker/<tür> → ilgili kayıt formu, sure/<n>[/<ayet>] → Kur'an'da sure, mushaf → kalınan Mushaf sayfası, ogren[/<bölüm>] → Kur'an Öğren.
 ///   https://salah-app.com/d/<slug>?c=<KOD> → dernek katılma önizlemesi.
-///   paywall: premium kapalıyken erişim zaten açık, yok sayılır.
+///   paywall | plus → Salah Plus: üyeye üyelik ekranı, değilse paywall.
 @Observable
 final class AppLinks {
   static let shared = AppLinks()
@@ -28,6 +28,7 @@ final class AppLinks {
     case surah(Int, Int?)
     /// Kur'an sekmesinde Kur'an Öğren (`ogren`, `ogren/<elifba|tecvid|kelimeler|dinlet>`).
     case learn(LearnSection?)
+    case plus
   }
 
   static func target(for url: URL) -> Target? {
@@ -40,6 +41,7 @@ final class AppLinks {
     let parts = ([url.host ?? ""] + url.pathComponents.filter { $0 != "/" }).filter { !$0.isEmpty }
     switch parts.first?.lowercased() {
     case "home", "prayer": return .home(nil)
+    case "paywall", "plus": return .plus
     case "organizations":
       if parts.count == 1 {
         // Dernek panosu bildirimi: `salah://organizations?org=<uuid>&item=<uuid>` → üye alanı öğe ayrıntısı.

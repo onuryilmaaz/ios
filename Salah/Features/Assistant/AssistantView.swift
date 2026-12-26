@@ -24,6 +24,8 @@ final class AssistantModel {
   private(set) var messages: [Message] = AssistantModel.debugMessages
   private(set) var loading = false
   private(set) var resets = 0
+  /// 402 ile geri çevrilen mesaj (yazı alanına geri konur).
+  var rejected: String?
 
   /// Yalnız Debug önizlemesi: `-SalahDebugAssistant chat` örnek sohbet gösterir.
   private static var debugMessages: [Message] {
@@ -70,6 +72,13 @@ final class AssistantModel {
         as: Response.self)
       messages.append(Message(role: .model, text: res.data?.reply ?? t("assistant.fallbackReply"), sources: res.data?.sources ?? [], reportable: res.data?.reply != nil))
     } catch {
+      // Plus gerekli: mesaj yazı alanına döner, paywall açılır.
+      if (error as? APIError)?.status == 402 {
+        if messages.last?.role == .user { messages.removeLast() }
+        rejected = trimmed
+        PlusFlow.shared.denied(.assistant)
+        return
+      }
       let unavailable = (error as? APIError)?.status == 503
       messages.append(Message(role: .model, text: t(unavailable ? "assistant.unavailable" : "assistant.error")))
     }
@@ -441,7 +450,13 @@ struct AssistantView: View {
           Haptics.impact(.medium)
           let text = input
           input = ""
-          Task { await model.send(text) }
+          Task {
+            await model.send(text)
+            if let rejected = model.rejected {
+              model.rejected = nil
+              if input.isEmpty { input = rejected }
+            }
+          }
         } label: {
           ZStack {
             Ionicon("arrow-up", size: 22, color: canSend ? look.onAccent : tokens.inkPlaceholder)

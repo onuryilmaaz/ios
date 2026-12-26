@@ -27,10 +27,7 @@ enum LearnPremiumState {
     guard let plus = AppControlStore.shared.snapshot.plus, plus.learnPremium == true else { return false }
     return plus.audience == "pilot" || (plus.audience == "admin" && AuthStore.shared.user?.roles?.contains("admin") == true)
   }
-  static var isPremium: Bool {
-    guard let access = AppControlStore.shared.plusAccess else { return false }
-    return access.id == AuthStore.shared.user?.id && access.until > Date()
-  }
+  static var isPremium: Bool { AppControlStore.shared.plusAccess?.active() == true }
 }
 
 /// Katalog belgesi. Ad çakışmasın diye `LearnCatalog` (veri dosyası yükleyici) ayrıdır.

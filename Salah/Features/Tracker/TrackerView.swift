@@ -125,18 +125,27 @@ private struct TrackerContents: View {
           if AuthStore.shared.isAuthenticated && !insights.unavailable {
             SectionLabel(t("insights.section")).padding(.top, 21).id("insights")
             VStack(spacing: 14) {
-              RecapCard().id(PlusFeature.insights.locked).tourAnchor("tracker.insights")
-              PlusGate(.insights) {
-              if YearSummaryStore.available { YearSummaryEntryCard { yearSummary = true }.tourAnchor("tracker.year") }
-              HeatmapCard { date in
-                guard let day = parseLocalDate(date) else { return }
-                Haptics.impact(.light)
-                selectedDay = DaySelection(day: day)
+              RecapCard().tourAnchor("tracker.insights")
+              if YearSummaryStore.available {
+                YearSummaryEntryCard(locked: PlusFeature.insights.locked) {
+                  PlusFlow.shared.require(.insights) { yearSummary = true }
+                }.tourAnchor("tracker.year")
               }
-              .tourAnchor("tracker.heatmap")
-              HatimCard().tourAnchor("tracker.hatim")
-                .task { if PlusFeature.insights.required && insights.history == nil { await insights.fetchAll() } }
+              if PlusFeature.insights.locked {
+                PlusInsightsCard()
+              } else {
+                HeatmapCard { date in
+                  guard let day = parseLocalDate(date) else { return }
+                  Haptics.impact(.light)
+                  selectedDay = DaySelection(day: day)
+                }
+                .tourAnchor("tracker.heatmap")
+                HatimCard().tourAnchor("tracker.hatim")
               }
+            }
+            // Üyelik gelince ya da eksik veri varsa istatistikler istenir.
+            .task(id: PlusFeature.insights.locked) {
+              if PlusFeature.insights.required && !PlusFeature.insights.locked && insights.history == nil { await insights.fetchAll() }
             }
           }
         }
@@ -447,6 +456,7 @@ private struct GoalCard: View {
       }
     } else {
       Text("\(g.target) " + unit(g.type)).foregroundStyle(tokens.textSecondary)
+      if g.days == 30 && PlusFeature.insights.locked { PlusUnlockRow() }
     }
   }
 
@@ -459,7 +469,10 @@ private struct GoalCard: View {
       }.frame(maxWidth: .infinity, alignment: .leading)
       HStack(spacing: 8) {
         ForEach([7, 30], id: \.self) { days in
-          Chip(title: period(days), selected: draft.days == days) { draft.days = days }
+          let month = days == 30
+          Chip(title: period(days), selected: draft.days == days, plus: month && PlusFeature.insights.locked) {
+            PlusFlow.shared.require(.insights, when: month) { draft.days = days }
+          }
         }
       }.frame(maxWidth: .infinity, alignment: .leading)
       HStack {
@@ -581,13 +594,14 @@ private struct TrackerCalendar: View {
             }
           }
           Text(t("tracker.day.worship") + " · 1–\(span)").foregroundStyle(colors.textSecondary)
-          ForEach([first, previous], id: \.self) { month in
+          if AuthStore.shared.isAuthenticated && PlusFeature.insights.locked { PlusUnlockRow() }
+          else { ForEach([first, previous], id: \.self) { month in
             HStack {
               Text(month, format: .dateTime.month(.wide).year())
               Spacer()
               Text(total(month)).bold().monospacedDigit()
             }.foregroundStyle(colors.accent)
-          }
+          } }
           grid
           LibraryAction(icon: "calendar-outline", label: key(date) + " · " + t("tracker.day.entries")) { select(date) }
           if let user = AuthStore.shared.user {
@@ -602,10 +616,11 @@ private struct TrackerCalendar: View {
     let names = Localizer.shared.list("common.weekdaysShort")
     let days = InsightsStore.shared.history?.days ?? []
     return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 6) {
-      ForEach(names.indices, id: \.self) { i in
-        Text(names[i]).font(.caption).foregroundStyle(colors.textSecondary)
+      // Kimlikler ızgarada tekil olmalı: başlıklarla çakışan günler (1-6) hiç çizilmiyordu.
+      ForEach(names.indices.map { -100 - $0 }, id: \.self) { i in
+        Text(names[-100 - i]).font(.caption).foregroundStyle(colors.textSecondary)
       }
-      ForEach(0..<offset, id: \.self) { _ in Color.clear.frame(height: 1) }
+      ForEach((0..<offset).map { -200 - $0 }, id: \.self) { _ in Color.clear.frame(height: 1) }
       ForEach(1...length(first), id: \.self) { n in
         let d = day(n, first)
         let stamp = key(d)

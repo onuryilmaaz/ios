@@ -44,7 +44,8 @@ struct AppLinksTests {
 
   @Test func unknownIgnored() {
     #expect(target("salah://tracker/unknown") == .tracker(nil, insights: false))
-    #expect(target("salah://paywall") == nil)
+    #expect(target("salah://paywall") == .plus)
+    #expect(target("salah://plus") == .plus)
     #expect(target("https://onur-yilmaz.com/home") == nil)
   }
 }

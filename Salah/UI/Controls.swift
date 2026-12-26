@@ -168,11 +168,16 @@ struct Chip: View {
   @Environment(\.tokens) private var tokens
   let title: String
   let selected: Bool
+  /// Salah Plus isteyen seçenek: küçük altın yıldız.
+  var plus = false
   let action: () -> Void
 
   var body: some View {
     Button(action: action) {
-      Text(title)
+      HStack(spacing: 4) {
+        Text(title)
+        if plus { Ionicon("sparkles", size: 11, color: tokens.gold) }
+      }
         .font(.system(size: 13, weight: .medium))
         .foregroundStyle(selected ? tokens.onAccent : tokens.ink)
         .padding(.horizontal, 12.25)

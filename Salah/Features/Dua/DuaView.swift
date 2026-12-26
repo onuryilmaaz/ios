@@ -469,15 +469,24 @@ private struct DuaMoodFinder: View {
     .overlay(RoundedRectangle(cornerRadius: 14).stroke(tokens.pick(Accent.s800, Accent.s100, styled: tokens.line), lineWidth: 1))
   }
 
+  /// Yapay zekâ önerisi Salah AI kilidine bağlı: önce paywall, sonra istek gider; yazılan metin kalır.
   private func ask() async {
+    guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !loading else { return }
+    Haptics.impact(.medium)
+    PlusFlow.shared.require(.assistant) { Task { await suggest() } }
+  }
+
+  private func suggest() async {
     let feeling = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !feeling.isEmpty, !loading else { return }
-    Haptics.impact(.medium)
     loading = true
     activeKey = nil
     reportID = nil
     defer { loading = false }
-    if let ai = await DuaLibrary.suggest(feeling: feeling) {
+    let ai: (message: String, duas: [Dua])?
+    do { ai = try await DuaLibrary.suggest(feeling: feeling) }
+    catch { return PlusFlow.shared.denied(.assistant) }
+    if let ai {
       suggestion = (ai.message, ai.duas)
       reportID = UUID()
     } else if let situation = DuaLibrary.matchSituation(feeling) {

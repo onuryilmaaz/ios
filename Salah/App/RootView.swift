@@ -62,8 +62,12 @@ struct RootView: View {
     .task(id: scenePhase) {
       if scenePhase == .active { await NoticeHistory.shared.refresh() }
     }
+    // Plus erişimi: öne gelişte tazelenir, süre dolunca kilitlenir.
+    .task(id: PlusTrigger(active: scenePhase == .active, user: AuthStore.shared.user?.id)) {
+      if scenePhase == .active { await AppControlStore.shared.watchPlus() }
+    }
     .task(id: YearStoryTrigger(active: scenePhase == .active, signedIn: AuthStore.shared.isAuthenticated)) {
-      guard scenePhase == .active, yearStory == nil, let year = await YearSummaryStore.shared.pendingStory() else { return }
+      guard scenePhase == .active, yearStory == nil, !PlusFeature.insights.locked, let year = await YearSummaryStore.shared.pendingStory() else { return }
       // Başka bir pencere (tur, giriş, uyarı, ezber oturumu gibi tam ekranlar) kapanınca açılır; en fazla ~20 sn beklenir.
       // Açılış animasyonu, bakım, güncelleme ve ezan katmanı da beklenir (TourStore.isBlocked).
       @MainActor func free() -> Bool { TourStore.shared.tour == nil && !TourStore.shared.isBlocked(ignoring: ["yearStory"]) && AlertCenter.shared.current == nil }
@@ -83,6 +87,9 @@ struct RootView: View {
     #endif
     .onAppear {
       if let route = DebugLaunch.auth { AuthFlow.shared.present(route) }
+      #if DEBUG
+      if let route = DebugLaunch.plusRoute { PlusFlow.shared.debugShow(route) }
+      #endif
       if let path = DebugLaunch.homePath { HomeNavigation.shared.path = path }
       #if DEBUG
       switch UserDefaults.standard.string(forKey: "SalahDebugUpdate") {
@@ -138,6 +145,7 @@ struct RootView: View {
       tab = .home
     }
     .onChange(of: AuthStore.shared.user) { OzelGunStore.shared.syncAccount() }
+    .onChange(of: AuthStore.shared.user?.id) { PlusFlow.shared.accountChanged() }
     .onChange(of: AuthStore.shared.isAuthenticated) { _, authed in
       TourStore.shared.cancel()
       // Oturum kapanınca giriş isteyen sekmede kalınmaz.
@@ -219,16 +227,23 @@ struct RootView: View {
 
   private var tabTint: Color { tokens.style != nil ? tokens.accent : (tokens.isDark ? Accent.s500 : Accent.s600) }
 
-  private func select(_ next: Tab) {
-    guard next != tab else { return }
+  /// Kilitli sekmede seçim değişmeden paywall açılır; üyelik gelince sekmeye geçilir ve `then` çalışır.
+  private func select(_ next: Tab, then: (() -> Void)? = nil) {
+    guard next != tab else { then?(); return }
     Haptics.impact(.light)
     if next.requiresAuthentication, !AuthStore.shared.isAuthenticated {
       UsageStore.shared.record("auth.wall.\(next)")
       AuthFlow.shared.present()
       return
     }
+    let feature: PlusFeature? = next == .learn ? .academy : next == .assistant && AppControlStore.shared.isOn("assistant") ? .assistant : nil
+    if let feature, feature.locked {
+      PlusFlow.shared.require(feature) { select(next, then: then) }
+      return
+    }
     tab = next
     UsageStore.shared.record("tab.\(next)")
+    then?()
   }
 
   private func open(_ url: URL) {
@@ -255,8 +270,9 @@ struct RootView: View {
       QuranNavigation.shared.path = [.surah(id, verse)]
     case .learn(let section):
       guard AppControlStore.shared.isOn("learn") else { return }
-      if tab != .learn { select(.learn) }
-      if tab == .learn { LearnNavigation.shared.path = section.map { [LearnRoute.section($0)] } ?? [] }
+      select(.learn) { LearnNavigation.shared.path = section.map { [LearnRoute.section($0)] } ?? [] }
+    case .plus:
+      PlusFlow.shared.openMembership()
     }
   }
 
@@ -274,10 +290,30 @@ enum DebugLaunch {
     #if DEBUG
       let env = ProcessInfo.processInfo.environment
       return env["SALAH_TEST_ISOLATED"] == "1" || UserDefaults.standard.bool(forKey: "SalahDebugOffline") || splashPreview || adminPreview || notifications != nil || (quran != nil && quran != "mushafLive") || qibla != nil || calendar != nil || ozelGun != nil || sample
+        || plusState != nil || plusRoute != nil
         || env["XCTestConfigurationFilePath"] != nil || env["XCTestBundlePath"] != nil
         || NSClassFromString("XCTestCase") != nil
     #else
       return false
+    #endif
+  }
+
+  /// -SalahDebugPlus locked|member|trial: örnek Plus ayarı ve erişimi (izole).
+  static var plusState: String? {
+    #if DEBUG
+      return UserDefaults.standard.string(forKey: "SalahDebugPlus")
+    #else
+      return nil
+    #endif
+  }
+
+  /// -SalahDebugRoute plus-paywall[:özellik]|plus-won|plus-member|plus-trial.
+  static var plusRoute: String? {
+    #if DEBUG
+      guard let value = UserDefaults.standard.string(forKey: "SalahDebugRoute"), value.hasPrefix("plus-") else { return nil }
+      return value
+    #else
+      return nil
     #endif
   }
 
@@ -686,6 +722,11 @@ enum DebugLaunch {
     }
   }
 #endif
+
+private struct PlusTrigger: Equatable {
+  let active: Bool
+  let user: String?
+}
 
 private struct YearStoryTrigger: Equatable {
   let active: Bool

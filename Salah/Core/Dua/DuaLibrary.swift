@@ -69,7 +69,8 @@ enum DuaLibrary {
   }
 
   /// AI dua önerisi (Gemini). `nil` → AI kapalı/başarısız; çağıran anahtar kelimeye düşer.
-  static func suggest(feeling: String) async -> (message: String, duas: [Dua])? {
+  /// Yalnız 402 (Plus gerekli) hata olarak yükselir.
+  static func suggest(feeling: String) async throws -> (message: String, duas: [Dua])? {
     struct Response: Decodable {
       struct Payload: Decodable {
         let message: String?
@@ -78,13 +79,17 @@ enum DuaLibrary {
       let data: Payload?
     }
     let catalog = allDuas.map { JSONValue.object(["id": .string($0.id), "title": .string($0.title)]) }
-    guard
-      let res = try? await APIClient.shared.post(
+    let res: Response
+    do {
+      res = try await APIClient.shared.post(
         "/assistant/dua-suggest",
         body: ["feeling": .string(feeling), "duas": .array(catalog), "language": .string(Localizer.shared.serverLanguage)],
-        as: Response.self),
-      let payload = res.data
-    else { return nil }
+        as: Response.self)
+    } catch {
+      if (error as? APIError)?.status == 402 { throw error }
+      return nil
+    }
+    guard let payload = res.data else { return nil }
     let duas = duas(ids: payload.ids ?? [])
     return duas.isEmpty ? nil : (payload.message ?? "", duas)
   }

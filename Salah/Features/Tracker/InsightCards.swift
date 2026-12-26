@@ -9,7 +9,8 @@ struct RecapCard: View {
   private static let prayers = ["fajr", "dhuhr", "asr", "maghrib", "isha"]
 
   var body: some View {
-    if let recap = InsightsStore.shared.recap(period) {
+    // Üyelik biterse 30 günlük seçim haftalığa düşer.
+    if let recap = InsightsStore.shared.recap(PlusFeature.insights.locked ? .week : period) {
       let pct = Int((Double(recap.prayers) / Double(max(1, recap.possiblePrayers)) * 100).rounded())
       let activities = ActivityType.allCases.filter { recap.activities[$0.rawValue] != nil }
 
@@ -106,20 +107,28 @@ struct RecapCard: View {
 
   private var segmented: some View {
     HStack(spacing: 0) {
-      ForEach(PlusFeature.insights.locked ? [InsightsStore.Period.week] : [.week, .month], id: \.self) { p in
+      ForEach([InsightsStore.Period.week, .month], id: \.self) { p in
+        let locked = p == .month && PlusFeature.insights.locked
+        let selected = period == p && !locked
         Button {
           Haptics.impact(.light)
-          period = p
+          PlusFlow.shared.require(p == .month ? .insights : nil, when: p == .month) {
+            period = p
+            if p == .month && InsightsStore.shared.recap(.month) == nil { Task { await InsightsStore.shared.fetchAll() } }
+          }
         } label: {
-          Text(t("personalGoal.period", ["days": p == .week ? 7 : 30]))
+          HStack(spacing: 4) {
+            Text(t("personalGoal.period", ["days": p == .week ? 7 : 30]))
+            if locked { Ionicon("sparkles", size: 11, color: tokens.gold) }
+          }
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(period == p ? tokens.onAccent : tokens.textSecondary)
+            .foregroundStyle(selected ? tokens.onAccent : tokens.textSecondary)
             .padding(.horizontal, 12.25)
             .padding(.vertical, 5.25)
-            .background(period == p ? tokens.accent : .clear, in: .capsule)
+            .background(selected ? tokens.accent : .clear, in: .capsule)
         }
         .buttonStyle(PressableStyle())
-        .accessibilityAddTraits(period == p ? .isSelected : [])
+        .accessibilityAddTraits(selected ? .isSelected : [])
       }
     }
     .padding(3.5)
@@ -396,6 +405,49 @@ struct HatimCard: View {
         }
       }
     }
+  }
+}
+
+/// Isı haritası ve hatim kartının kilitli hâli: kartın tamamı dokunulur.
+/// Aylık verinin yerine geçen küçük satır (30 günlük hedef, aylık karşılaştırma).
+struct PlusUnlockRow: View {
+  @Environment(\.tokens) private var tokens
+
+  var body: some View {
+    Button {
+      Haptics.impact(.light)
+      PlusFlow.shared.require(.insights) { Task { await InsightsStore.shared.fetchAll() } }
+    } label: {
+      HStack(spacing: 8) {
+        Ionicon("sparkles", size: 15, color: tokens.gold)
+        Text(t("plusStore.unlock")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.accent)
+        Spacer(minLength: 0)
+        Ionicon(dirIcon("chevron-forward"), size: 16, color: tokens.textSecondary)
+      }.frame(minHeight: 44).contentShape(.rect)
+    }.buttonStyle(PressableStyle())
+  }
+}
+
+struct PlusInsightsCard: View {
+  @Environment(\.tokens) private var tokens
+
+  var body: some View {
+    Button {
+      Haptics.impact(.light)
+      PlusFlow.shared.require(.insights) { Task { await InsightsStore.shared.fetchAll() } }
+    } label: {
+      Card {
+        HStack(spacing: 7) {
+          Ionicon("sparkles", size: 17, color: tokens.gold)
+          Text(t("plus.featureInsights")).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+        }
+        Text(t("plus.featureInsightsBody")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          .multilineTextAlignment(.leading).padding(.top, 4)
+        Text(t("plusStore.unlock")).font(.system(size: 14, weight: .semibold)).foregroundStyle(tokens.onAccent)
+          .frame(maxWidth: .infinity, minHeight: 44).background(tokens.accent, in: .capsule).padding(.top, 14)
+      }
+    }
+    .buttonStyle(PressableStyle(pressedOpacity: 0.85))
   }
 }
 
