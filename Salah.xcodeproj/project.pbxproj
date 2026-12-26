@@ -230,6 +230,7 @@
 		6F71FD18F054DB49B03C3363 /* AiReportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AF81DA0DE92A2B9F55EB65 /* AiReportButton.swift */; };
 		6FDF22D2F0CAF6A505E8666B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1321C431D8179FF7AC36B0A /* SettingsView.swift */; };
 		6FFFF7F4AB255FF31D8DC1C2 /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
+		709C0F23EF1718F6234FAD08 /* PrayerSymbols.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9651C218E631D10C866F7F6C /* PrayerSymbols.xcassets */; };
 		70B4855988D8A93E16D99B78 /* DailyInspirationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9572439A490C31896F211CB6 /* DailyInspirationCard.swift */; };
 		70C48EF8F217A59084A46802 /* SalahMomentAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAA8A1696003A86FD66F49D /* SalahMomentAttributes.swift */; };
 		7159EDE818BC986073CA5C94 /* CustomPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84563EC40DA058D8DEF072D /* CustomPalette.swift */; };
@@ -963,6 +964,7 @@
 		949BAB68AF535780DFB055BE /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9572439A490C31896F211CB6 /* DailyInspirationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyInspirationCard.swift; sourceTree = "<group>"; };
 		95944AE1A4D9DC2E8DA7659A /* WatchSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSample.swift; sourceTree = "<group>"; };
+		9651C218E631D10C866F7F6C /* PrayerSymbols.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = PrayerSymbols.xcassets; sourceTree = "<group>"; };
 		967E4AF5CC19C06E4E7E4294 /* SurahDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurahDetailView.swift; sourceTree = "<group>"; };
 		96D960F0011A8ED873BFD358 /* LearnReciteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReciteViews.swift; sourceTree = "<group>"; };
 		97EC94B518A1156C80D459CB /* AlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTests.swift; sourceTree = "<group>"; };
@@ -1809,6 +1811,7 @@
 				9CA3A50A100C125289E3F965 /* InspirationWidget.swift */,
 				824CCCB888C0B01F0FE904F8 /* MarkPrayerIntent.swift */,
 				B2C2F15890DE58488C93B75C /* PrayerIcons.generated.swift */,
+				9651C218E631D10C866F7F6C /* PrayerSymbols.xcassets */,
 				A306FA6C1AFCDB0520464F24 /* PrayerTimesWidget.swift */,
 				58B724A9FBF0A9BCCA25AF08 /* PrayerTrackerWidget.swift */,
 				D9F67CBE6ED7C4259A36CC70 /* PrayerWindow.swift */,
@@ -2715,6 +2718,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				37B9AFA83EF181B11D1CFD30 /* DhikrCountSymbols.xcassets in Resources */,
+				709C0F23EF1718F6234FAD08 /* PrayerSymbols.xcassets in Resources */,
 				21CD53D54F1797434C0E01D7 /* PrivacyInfo.xcprivacy in Resources */,
 				8A334CDB5AF00D338D2BABE9 /* UthmanicHafs.ttf in Resources */,
 			);

@@ -64,7 +64,7 @@ func dirIcon(_ name: String) -> String {
   return mirror[name] ?? name
 }
 
-/// Vakit ikonları; kaynak Shared/mobile/src/constants/prayerIcons.json (widget tarafı PrayerIcons.generated.swift elle eşlenir; Android kopyası assets/data).
+/// Vakit ikonları; kaynak Shared/mobile/src/constants/prayerIcons.json (widget çizimleri: scripts/gen-prayer-symbols.swift; Android kopyası assets/data).
 /// Anahtar olarak tracker kimliği (`fajr`), görünen ad (`İmsak`) ya da widget anahtarı (`sabah`).
 func prayerIcon(_ keyOrName: String) -> String {
   PrayerIcons.byAlias[keyOrName] ?? "time-outline"

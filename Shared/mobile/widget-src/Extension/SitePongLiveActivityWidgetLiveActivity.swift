@@ -138,7 +138,7 @@ private struct MomentBadge: View {
   var body: some View {
     ZStack {
       Circle().fill(model.badgeFill)
-      Image(systemName: model.icon)
+      iconImage(model.icon)
         .font(.system(size: size * 0.46, weight: .semibold))
         .foregroundColor(Color.gold(.dark))
     }
@@ -444,7 +444,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
 
       } compactLeading: {
         if m.expired {
-          Image(systemName: m.icon)
+          iconImage(m.icon)
             .font(.system(size: 13, weight: .semibold))
             .foregroundColor(m.tint)
         } else {
@@ -452,7 +452,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
             from: m.isSahur ? m.sahurStart : (m.state.startTimeMs > 0 ? Date(timeIntervalSince1970: m.state.startTimeMs / 1000) : nil),
             to: m.endDate, fallback: m.progress ?? 0, tint: m.tint, lineWidth: 2
           ) {
-            Image(systemName: m.isSahur ? "moon.fill" : m.icon)
+            iconImage(m.isSahur ? "moon.fill" : m.icon)
               .font(.system(size: 9, weight: .bold))
               .foregroundColor(m.tint)
           }
@@ -461,7 +461,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
 
       } compactTrailing: {
         if m.expired {
-          Image(systemName: m.icon)
+          iconImage(m.icon)
             .font(.system(size: 12, weight: .semibold))
             .foregroundColor(m.soft)
         } else if #available(iOS 27.0, *) {
@@ -475,7 +475,7 @@ struct SitePongLiveActivityWidgetLiveActivity: Widget {
           from: m.isSahur ? m.sahurStart : (m.state.startTimeMs > 0 ? Date(timeIntervalSince1970: m.state.startTimeMs / 1000) : nil),
           to: m.endDate, fallback: m.progress ?? 0, tint: m.tint, lineWidth: 2
         ) {
-          Image(systemName: m.icon)
+          iconImage(m.icon)
             .font(.system(size: 9, weight: .bold))
             .foregroundColor(m.tint)
         }

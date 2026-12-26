@@ -234,6 +234,59 @@ struct InspirationLargeView: View {
   }
 }
 
+// MARK: - En büyük boy — ayet ve meal kesilmeden sığan en büyük puntoyla
+
+struct InspirationTallView: View {
+  let entry: InspirationEntry
+  private var t: SalahTheme { entry.theme }
+  private var style: InspirationStyle { styleForType(entry.data?.type ?? "") }
+  private var arabic: String {
+    (entry.data?.arabic ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
+  /// (Arapça, meal) punto basamakları, büyükten küçüğe.
+  private static let sizes: [(CGFloat, CGFloat)] = [(34, 22), (30, 20), (27, 18), (24, 17), (22, 15), (20, 14), (18, 13)]
+
+  /// `last`: son çare; çok uzun metin sığana kadar küçülür.
+  private func block(_ arabicSize: CGFloat, _ textSize: CGFloat, last: Bool = false) -> some View {
+    VStack(alignment: .leading, spacing: 16) {
+      if !arabic.isEmpty {
+        Text(arabic)
+          .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: arabicSize, relativeTo: .title2))
+          // Yön aşağıda sağdan sola: leading = sağ kenar.
+          .multilineTextAlignment(.leading)
+          .lineSpacing(arabicSize * 0.25)
+          .minimumScaleFactor(last ? 0.6 : 1)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .environment(\.layoutDirection, .rightToLeft)
+        Rectangle().fill(t.hairline).frame(height: 1)
+      }
+      Text(entry.data?.text ?? WL.t("insp.loading"))
+        .font(.system(size: textSize))
+        .lineSpacing(textSize * 0.25)
+        .minimumScaleFactor(last ? 0.6 : 1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .foregroundColor(t.textPrimary)
+    .fixedSize(horizontal: false, vertical: !last)
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      InspirationHeader(style: style, theme: t)
+      ViewThatFits(in: .vertical) {
+        ForEach(Array(Self.sizes.enumerated()), id: \.offset) { _, s in block(s.0, s.1) }
+        block(18, 13, last: true)
+      }
+      .frame(maxHeight: .infinity)
+      SourceLine(source: entry.data?.source, style: style, theme: t, size: 14)
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .accessibilityElement(children: .combine)
+  }
+}
+
 // MARK: - Lock Screen (Accessory) Views — kilit ekranında yalnız ayet
 
 @available(iOS 16.0, *)
@@ -354,6 +407,8 @@ struct InspirationWidgetEntryView: View {
       if #available(iOS 16.0, *) { InspirationAccessoryInlineView(entry: entry) }
     case .accessoryCircular:
       if #available(iOS 16.0, *) { InspirationAccessoryCircularView(entry: entry) }
+    case _ where family.isTall:
+      InspirationTallView(entry: entry)
     default:
       InspirationMediumView(entry: entry)
     }
@@ -382,7 +437,7 @@ struct InspirationWidget: Widget {
 
 /// Home screen + (iOS 16'da) kilit ekranı accessory family'leri.
 private func inspirationSupportedFamilies() -> [WidgetFamily] {
-  var families: [WidgetFamily] = [.systemSmall, .systemMedium, .systemLarge]
+  var families = WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge])
   if #available(iOS 16.0, *) {
     families.append(contentsOf: [.accessoryRectangular, .accessoryInline, .accessoryCircular])
   }

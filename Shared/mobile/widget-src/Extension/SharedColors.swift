@@ -181,6 +181,26 @@ struct Eyebrow: View {
   }
 }
 
+// MARK: - En büyük boy
+
+extension WidgetFamily {
+  /// iPhone'un en büyük boyu (dikey, iOS 27+).
+  var isTall: Bool {
+    #if compiler(>=6.4)
+    if #available(iOS 27.0, *) { return self == .systemExtraLargePortrait }
+    #endif
+    return false
+  }
+
+  /// Verilen boylar ve sistem destekliyorsa en büyük boy.
+  static func withTall(_ families: [WidgetFamily]) -> [WidgetFamily] {
+    #if compiler(>=6.4)
+    if #available(iOS 27.0, *) { return families + [.systemExtraLargePortrait] }
+    #endif
+    return families
+  }
+}
+
 // MARK: - Components
 
 /// İnce kapsül ilerleme çubuğu.
@@ -262,7 +282,7 @@ struct PrayerBadge: View {
     let tint = accent ?? prayerAccent(key, theme)
     ZStack {
       Circle().fill(tint.opacity(theme.isDark ? 0.18 : 0.13))
-      Image(systemName: prayerIcon(key))
+      iconImage(prayerIcon(key))
         .font(.system(size: size * 0.46, weight: .semibold))
         .foregroundColor(tint)
         .widgetAccentable()
@@ -278,7 +298,9 @@ struct PrayerBadge: View {
 struct SystemThemed<Content: View>: View {
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.widgetFamily) private var family
-  let content: (SalahTheme) -> Content
+  /// false: logo arka planın ortasında değil, çemberin arkasında çizilir (`ringWatermark`).
+  var watermark = true
+  @ViewBuilder let content: (SalahTheme) -> Content
 
   var body: some View {
     if Self.isAccessory(family) {
@@ -305,7 +327,7 @@ struct SystemThemed<Content: View>: View {
       // Sistem yazı boyutuyla büyür; sabit widget alanını taşırmayacak sınırda durur.
       .dynamicTypeSize(...DynamicTypeSize.xLarge)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .salahWidgetBackground(theme)
+      .salahWidgetBackground(theme, watermark: watermark)
   }
 }
 
@@ -329,8 +351,13 @@ extension View {
 // MARK: - Widget Background
 
 extension View {
-  func salahWidgetBackground(_ theme: SalahTheme) -> some View {
-    containerBackground(for: .widget) { ZStack { theme.canvas; OrgWidgetWatermark(dark: theme.isDark) } }
+  func salahWidgetBackground(_ theme: SalahTheme, watermark: Bool = true) -> some View {
+    containerBackground(for: .widget) { ZStack { theme.canvas; if watermark { OrgWidgetWatermark(dark: theme.isDark) } } }
+  }
+
+  /// Dernek logosu çemberin tam arkasında ve ortasında; `inset`: dış kenardan halkanın iç kenarına uzaklık.
+  func ringWatermark(dark: Bool, inset: CGFloat) -> some View {
+    background { OrgRingWatermark(dark: dark, inset: inset) }
   }
 
   // Uygulama iOS 17 ve üstünü destekler: arka planı widget düzeyinde containerBackground verir.
@@ -387,13 +414,15 @@ extension View {
 
 // MARK: - Dernek logosu
 
-/// Widget arka planının en altındaki dernek filigranı. Yalnız systemSmall/Medium/Large; kilit ekranı (accessory) ailelerinde yok.
+/// Widget arka planının en altındaki dernek filigranı. Yalnız ana ekran boyları; kilit ekranı (accessory) ailelerinde yok.
 struct OrgWidgetWatermark: View {
   @Environment(\.widgetFamily) private var family
   let dark: Bool
+  /// Çemberin içinde: kutu çemberin kendisi olduğu için oranlar büyür.
+  var inRing = false
 
   var body: some View {
-    if family == .systemSmall || family == .systemMedium || family == .systemLarge,
+    if family == .systemSmall || family == .systemMedium || family == .systemLarge || family.isTall,
       let source = OrgLogoShared.watermarkSource(surface: dark ? .widgetDark : .widgetLight, dark: dark) {
       let look = source.look
       let plate = look.plateTone(for: source.tone)
@@ -407,9 +436,30 @@ struct OrgWidgetWatermark: View {
         case .auto, .off: return .gray(invert: orgWatermarkInverts(darkSurface: darkBackground, tone: source.tone))
         }
       }()
+      let ring: CGFloat = look.size == .s ? 0.75 : look.size == .l ? 1 : 0.9
       OrgWatermark(
-        image: source.image, style: .center(widthFraction: look.widgetWidthFraction, heightFraction: look.widgetHeightFraction),
+        image: source.image,
+        style: .center(widthFraction: inRing ? ring : look.widgetWidthFraction, heightFraction: inRing ? ring : look.widgetHeightFraction),
         treatment: treatment, opacity: look.opacity, lightPlate: plate.map { $0 == .light })
+    }
+  }
+}
+
+/// Çemberli widget'larda filigran: çemberle aynı merkezde. Renkli olmayan kiplerde (tonlu, StandBy) sistem arka planı
+/// kaldırır; logo da ön planda boyanmasın diye çizilmez.
+private struct OrgRingWatermark: View {
+  @Environment(\.widgetRenderingMode) private var mode
+  let dark: Bool
+  let inset: CGFloat
+
+  var body: some View {
+    if mode == .fullColor {
+      GeometryReader { geo in
+        let side = max(0, min(geo.size.width, geo.size.height) - inset * 2)
+        OrgWidgetWatermark(dark: dark, inRing: true)
+          .frame(width: side, height: side)
+          .position(x: geo.size.width / 2, y: geo.size.height / 2)
+      }
     }
   }
 }

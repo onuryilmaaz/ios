@@ -72,6 +72,7 @@ private struct DayRingSmallView: View {
     if let data = entry.data, let ring = RingData(imsak: data.imsak, gunes: data.gunes, ogle: data.ogle, ikindi: data.ikindi, aksam: data.aksam, yatsi: data.yatsi), let w = entry.window {
       ZStack {
         RingView(ring: ring, now: entry.date, dark: theme.isDark, canvas: theme.canvas, lineWidth: 11)
+          .ringWatermark(dark: theme.isDark, inset: 11 + 6)
         Countdown(window: w, theme: theme, size: 20)
           .frame(maxWidth: 92)
       }
@@ -92,6 +93,7 @@ private struct DayRingMediumView: View {
     if let data = entry.data, let ring = RingData(imsak: data.imsak, gunes: data.gunes, ogle: data.ogle, ikindi: data.ikindi, aksam: data.aksam, yatsi: data.yatsi), let w = entry.window {
       HStack(spacing: 14) {
         RingView(ring: ring, now: entry.date, dark: theme.isDark, canvas: theme.canvas, lineWidth: 12)
+          .ringWatermark(dark: theme.isDark, inset: 12 + 6)
           .aspectRatio(1, contentMode: .fit)
         VStack(alignment: .leading, spacing: 8) {
           Countdown(window: w, theme: theme, size: 30, centered: false)
@@ -139,6 +141,7 @@ private struct DayRingLargeView: View {
           let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
           ZStack {
             RingView(ring: ring, now: entry.date, dark: theme.isDark, canvas: theme.canvas, lineWidth: 16)
+              .ringWatermark(dark: theme.isDark, inset: 16 + 6)
               .frame(width: ringSize, height: ringSize)
               .position(center)
             Countdown(window: w, theme: theme, size: 34)
@@ -184,6 +187,65 @@ private struct DayRingLargeView: View {
   }
 }
 
+/// En büyük boy: geniş çember, altında ikonlu altı vakit.
+struct DayRingTallView: View {
+  let entry: DayRingEntry
+  let theme: SalahTheme
+
+  var body: some View {
+    if let data = entry.data, let ring = RingData(imsak: data.imsak, gunes: data.gunes, ogle: data.ogle, ikindi: data.ikindi, aksam: data.aksam, yatsi: data.yatsi), let w = entry.window {
+      let current = ring.segment(at: ringMinutes(of: entry.date))
+      let slots = [("imsak", "sabah", data.imsak), ("gunes", "gunes", data.gunes), ("ogle", "ogle", data.ogle),
+        ("ikindi", "ikindi", data.ikindi), ("aksam", "aksam", data.aksam), ("yatsi", "yatsi", data.yatsi)]
+      VStack(spacing: 14) {
+        ZStack {
+          RingView(ring: ring, now: entry.date, dark: theme.isDark, canvas: theme.canvas, lineWidth: 18)
+            .ringWatermark(dark: theme.isDark, inset: 18 + 6)
+            .aspectRatio(1, contentMode: .fit)
+          Countdown(window: w, theme: theme, size: 42)
+            .frame(maxWidth: 190)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+          ForEach(slots, id: \.0) { key, icon, time in
+            let active = current?.rawValue == key || (current == .night && key == "yatsi")
+            VStack(spacing: 3) {
+              iconImage(prayerIcon(icon)).font(.system(size: 15, weight: .semibold)).frame(height: 18)
+              Text(WL.prayer(key)).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
+              Text(time).font(.system(size: 15, weight: .semibold)).monospacedDigit()
+            }
+            .foregroundColor(active ? Color.gold(theme) : theme.textSecondary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(
+              active ? Color.gold(theme).opacity(theme.isDark ? 0.16 : 0.12) : theme.fill,
+              in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+          }
+        }
+
+        HStack(spacing: 6) {
+          Text(w.footnote)
+            .font(.caption.weight(.medium))
+            .foregroundColor(theme.textSecondary)
+          Spacer(minLength: 0)
+          RoundedRectangle(cornerRadius: 2)
+            .fill(Color(red: 0.863, green: 0.149, blue: 0.149))
+            .frame(width: 14, height: 3)
+          Text(WL.t("ring.forbidden"))
+            .font(.caption2)
+            .foregroundColor(theme.textTertiary)
+        }
+      }
+      .padding(18)
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel("\(w.headline) \(w.endTime). \(w.footnote)")
+    } else {
+      Image(systemName: "circle.dashed").font(.title).foregroundColor(theme.textTertiary)
+    }
+  }
+}
+
 struct DayRingWidgetEntryView: View {
   @Environment(\.widgetFamily) private var family
   let entry: DayRingEntry
@@ -193,6 +255,7 @@ struct DayRingWidgetEntryView: View {
     switch family {
     case .systemMedium: DayRingMediumView(entry: entry, theme: theme)
     case .systemLarge: DayRingLargeView(entry: entry, theme: theme)
+    case _ where family.isTall: DayRingTallView(entry: entry, theme: theme)
     default: DayRingSmallView(entry: entry, theme: theme)
     }
   }
@@ -203,7 +266,8 @@ struct DayRingWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: DayRingProvider()) { entry in
-      SystemThemed { theme in
+      // Çember çizilemiyorsa (vakit yok) logo her zamanki yerinde.
+      SystemThemed(watermark: entry.window == nil) { theme in
         DayRingWidgetEntryView(entry: entry, theme: theme)
       }
       .widgetURL(URL(string: "salah://home"))
@@ -211,6 +275,6 @@ struct DayRingWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("ring.name"))
     .description(WL.t("ring.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

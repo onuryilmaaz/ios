@@ -35,21 +35,51 @@ private struct GoalTile: View {
   let url: String
   let theme: SalahTheme
   var highlight = false
+  /// En büyük boy: aynı kart, büyük punto.
+  var tall = false
+  /// Büyük boy: simge ve yazılar solda, değer sağda tek satır.
+  var row = false
 
   var body: some View {
+    if row { rowBody } else { cardBody }
+  }
+
+  private var rowBody: some View {
+    Link(destination: URL(string: url)!) {
+      HStack(spacing: 12) {
+        Image(systemName: icon).font(.system(size: 20, weight: .semibold))
+          .foregroundColor(highlight ? Color.gold(theme) : Color.brand(theme)).widgetAccentable()
+          .frame(width: 30)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(title).font(.headline).foregroundColor(theme.textPrimary)
+          Text(detail).font(.footnote).foregroundColor(theme.textSecondary)
+        }
+        .lineLimit(1).minimumScaleFactor(0.8)
+        Spacer(minLength: 6)
+        Text(value).font(.system(size: 28, weight: .semibold)).monospacedDigit().foregroundColor(theme.textPrimary)
+          .lineLimit(1).minimumScaleFactor(0.5)
+      }
+      .padding(.horizontal, 14)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(theme.fill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+    .accessibilityElement(children: .combine)
+  }
+
+  private var cardBody: some View {
     Link(destination: URL(string: url)!) {
       VStack(alignment: .leading, spacing: 3) {
-        Image(systemName: icon).font(.system(size: 14, weight: .semibold))
+        Image(systemName: icon).font(.system(size: tall ? 24 : 14, weight: .semibold))
           .foregroundColor(highlight ? Color.gold(theme) : Color.brand(theme)).widgetAccentable()
         Spacer(minLength: 0)
-        Text(value).font(.system(size: 22, weight: .semibold)).monospacedDigit().foregroundColor(theme.textPrimary)
+        Text(value).font(.system(size: tall ? 40 : 22, weight: .semibold)).monospacedDigit().foregroundColor(theme.textPrimary)
           .lineLimit(1).minimumScaleFactor(0.6)
-        Text(title).font(.caption2.weight(.semibold)).foregroundColor(theme.textSecondary).lineLimit(1)
-        Text(detail).font(.caption2).foregroundColor(theme.textTertiary).lineLimit(1).minimumScaleFactor(0.8)
+        Text(title).font((tall ? Font.headline : .caption2).weight(.semibold)).foregroundColor(theme.textSecondary).lineLimit(1)
+        Text(detail).font(tall ? .subheadline : .caption2).foregroundColor(theme.textTertiary).lineLimit(1).minimumScaleFactor(0.8)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      .padding(10)
-      .background(theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+      .padding(tall ? 16 : 10)
+      .background(theme.fill, in: RoundedRectangle(cornerRadius: tall ? 20 : 14, style: .continuous))
     }
     .accessibilityElement(children: .combine)
   }
@@ -74,6 +104,25 @@ private func teheccudTile(_ s: GoalsShared.Snapshot, _ t: SalahTheme) -> GoalTil
     url: "salah://tracker/nafile", theme: t, highlight: today)
 }
 
+/// Büyük ve en büyük boy: hedefler alt alta.
+struct GoalsTallTiles: View {
+  let snapshot: GoalsShared.Snapshot
+  let theme: SalahTheme
+  var tall = true
+
+  private var tiles: [GoalTile] {
+    [kazaTile(snapshot, theme), hifzTile(snapshot, theme), teheccudTile(snapshot, theme)].compactMap { tile in
+      guard var tile else { return nil }
+      if tall { tile.tall = true } else { tile.row = true }
+      return tile
+    }
+  }
+
+  var body: some View {
+    VStack(spacing: 10) { ForEach(Array(tiles.enumerated()), id: \.offset) { _, tile in tile } }
+  }
+}
+
 struct GoalsWidgetEntryView: View {
   @Environment(\.widgetFamily) var family
   let entry: GoalsEntry
@@ -86,11 +135,13 @@ struct GoalsWidgetEntryView: View {
       Eyebrow(text: WL.t("goalsW.name"), color: t.textSecondary)
       if family == .systemSmall {
         VStack(spacing: 6) { ForEach(Array(tiles.prefix(2).enumerated()), id: \.offset) { _, tile in tile } }
+      } else if family == .systemLarge || family.isTall {
+        GoalsTallTiles(snapshot: s, theme: t, tall: family.isTall)
       } else {
         HStack(spacing: 8) { ForEach(Array(tiles.enumerated()), id: \.offset) { _, tile in tile } }
       }
     }
-    .padding(12)
+    .padding(family.isTall ? 18 : family == .systemLarge ? 16 : 12)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 }
@@ -108,6 +159,6 @@ struct GoalsWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("goalsW.name"))
     .description(WL.t("goalsW.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

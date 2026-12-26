@@ -173,6 +173,61 @@ struct DailyReadingLargeView: View {
   }
 }
 
+/// En büyük boy: günün Esması, ayeti ve duası bir arada; metinler kesilmeden sığan en büyük puntoyla.
+struct DailyReadingTallView: View {
+  let entry: DailyReadingEntry
+  private var t: SalahTheme { entry.theme }
+
+  /// (ayet, dua) punto basamakları, büyükten küçüğe.
+  private static let sizes: [(CGFloat, CGFloat)] = [(19, 16), (17, 15), (16, 14), (15, 13), (14, 12), (13, 11)]
+
+  /// `last`: son çare; çok uzun metin satır sınırıyla kırpılır.
+  private func block(_ verseSize: CGFloat, _ duaSize: CGFloat, last: Bool = false) -> some View {
+    VStack(alignment: .leading, spacing: 10) {
+      if let esma = entry.day?.esma {
+        DailyHeader(label: WL.t("dr.esma"), icon: "sparkles", theme: t)
+        VStack(spacing: 4) {
+          Text(esma.arabic).font(.system(size: 40, weight: .semibold)).foregroundColor(t.textPrimary)
+            .lineLimit(1).minimumScaleFactor(0.5)
+            .environment(\.layoutDirection, .rightToLeft)
+          Text(esma.name).font(.system(size: 16, weight: .semibold)).foregroundColor(t.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
+          if !esma.meaning.isEmpty {
+            Text(esma.meaning).font(.system(size: 13)).foregroundColor(t.textSecondary).lineLimit(2).multilineTextAlignment(.center)
+          }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        Rectangle().fill(t.hairline).frame(height: 1).padding(.vertical, 2)
+      }
+      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t)
+      if let verse = entry.day?.verse {
+        Text(verse.text).font(.system(size: verseSize)).foregroundColor(t.textPrimary).lineSpacing(verseSize * 0.2)
+          .lineLimit(last ? 10 : nil).fixedSize(horizontal: false, vertical: true)
+        readingSource(verse.source, theme: t, size: 12)
+      } else {
+        Text(WL.t("dr.empty")).font(.footnote).foregroundColor(t.textSecondary)
+      }
+      if let dua = entry.day?.dua {
+        Rectangle().fill(t.hairline).frame(height: 1).padding(.vertical, 2)
+        DailyHeader(label: WL.t("dr.dua"), icon: "hands.sparkles.fill", theme: t)
+        Text(dua.title).font(.system(size: 15, weight: .semibold)).foregroundColor(t.textPrimary).lineLimit(2)
+        Text(dua.text).font(.system(size: duaSize)).foregroundColor(t.textPrimary).lineSpacing(duaSize * 0.18)
+          .fixedSize(horizontal: false, vertical: !last)
+      }
+    }
+  }
+
+  var body: some View {
+    ViewThatFits(in: .vertical) {
+      ForEach(Array(Self.sizes.enumerated()), id: \.offset) { _, s in block(s.0, s.1) }
+      block(13, 11, last: true)
+    }
+    .padding(18)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .accessibilityElement(children: .combine)
+  }
+}
+
 struct DailyReadingWidgetEntryView: View {
   @Environment(\.widgetFamily) var family
   let entry: DailyReadingEntry
@@ -181,6 +236,7 @@ struct DailyReadingWidgetEntryView: View {
     switch family {
     case .systemSmall: DailyReadingSmallView(entry: entry)
     case .systemLarge: DailyReadingLargeView(entry: entry)
+    case _ where family.isTall: DailyReadingTallView(entry: entry)
     default: DailyReadingMediumView(entry: entry)
     }
   }
@@ -200,6 +256,6 @@ struct DailyReadingWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("dr.name"))
     .description(WL.t("dr.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

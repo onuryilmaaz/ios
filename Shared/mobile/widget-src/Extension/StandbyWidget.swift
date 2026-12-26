@@ -86,7 +86,7 @@ struct StandbySystemSmallView: View {
       } else if let s = state {
         VStack(alignment: .leading, spacing: 0) {
           HStack(spacing: 5) {
-            Image(systemName: prayerIcon(s.key))
+            iconImage(prayerIcon(s.key))
               .font(.system(size: 11, weight: .semibold))
             Text(s.headline)
               .font(.system(size: 12, weight: .semibold))
@@ -141,7 +141,7 @@ struct StandbyAccessoryRectView: View {
       if let s = state {
         VStack(alignment: .leading, spacing: 1) {
           HStack(spacing: 4) {
-            Image(systemName: prayerIcon(s.key))
+            iconImage(prayerIcon(s.key))
               .font(.system(size: 10, weight: .semibold))
             Text(s.headline)
               .font(.system(size: 13, weight: .semibold))

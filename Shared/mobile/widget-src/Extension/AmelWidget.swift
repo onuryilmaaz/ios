@@ -132,6 +132,62 @@ struct AmelMediumView: View {
   }
 }
 
+// MARK: - Büyük ve en büyük boy — her amel bir satır, dokununca kayıt ekranı
+
+struct AmelTallView: View {
+  let entry: AmelEntry
+  /// Büyük boyda aynı satırlar, küçük ölçülerle.
+  var tall = true
+  private var t: SalahTheme { entry.theme }
+  private var active: Set<String> { Set(entry.data?.types ?? []) }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: tall ? 12 : 6) {
+      HStack(alignment: .firstTextBaseline) {
+        Eyebrow(text: WL.t("amelW.title"), color: t.textSecondary)
+        Spacer()
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+          Text("\(active.count)").font(.widgetHero(tall ? 44 : 26)).foregroundColor(t.textPrimary)
+          Text("/\(allAmelTypes.count)").font(.system(size: tall ? 18 : 13, weight: .semibold)).foregroundColor(t.textTertiary)
+        }
+      }
+      VStack(spacing: tall ? 6 : 4) { ForEach(allAmelTypes, id: \.self) { row($0) } }
+    }
+    .padding(tall ? 18 : 16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+
+  private func row(_ type: String) -> some View {
+    let on = active.contains(type)
+    return Link(destination: URL(string: "salah://tracker/\(type)")!) {
+      HStack(spacing: 12) {
+        ZStack {
+          Circle().fill(on ? amelAccent(type, t) : t.fill)
+          Image(systemName: amelIcon(for: type))
+            .font(.system(size: tall ? 15 : 12, weight: .semibold))
+            .foregroundColor(on ? (t.isDark ? Color.black.opacity(0.85) : .white) : t.textTertiary)
+        }
+        .frame(width: tall ? 38 : 28, height: tall ? 38 : 28)
+        .widgetAccentable()
+        Text(amelLabel(for: type))
+          .font(.system(tall ? .body : .subheadline, design: .default, weight: on ? .semibold : .regular))
+          .foregroundColor(on ? t.textPrimary : t.textSecondary)
+        Spacer(minLength: 8)
+        Image(systemName: on ? "checkmark" : "plus")
+          .font(.system(size: 14, weight: .semibold))
+          .foregroundColor(on ? Color.brand(t) : t.textTertiary)
+      }
+      .lineLimit(1)
+      .minimumScaleFactor(0.8)
+      .padding(.horizontal, 10)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .background(t.fill.opacity(0.6), in: RoundedRectangle(cornerRadius: tall ? 16 : 12, style: .continuous))
+    }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(amelLabel(for: type)), \(on ? WL.t("amelW.logged") : WL.t("amelW.notLogged"))")
+  }
+}
+
 // MARK: - Entry View
 
 struct AmelWidgetEntryView: View {
@@ -142,6 +198,10 @@ struct AmelWidgetEntryView: View {
     switch family {
     case .systemSmall:
       AmelSmallView(entry: entry)
+    case .systemLarge:
+      AmelTallView(entry: entry, tall: false)
+    case _ where family.isTall:
+      AmelTallView(entry: entry)
     default:
       AmelMediumView(entry: entry)
     }
@@ -164,6 +224,6 @@ struct AmelWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("amelW.name"))
     .description(WL.t("amelW.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

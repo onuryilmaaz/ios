@@ -188,6 +188,10 @@ struct PrayerCircleView: View {
   let isAvailable: Bool
   let isKaza: Bool
   let theme: SalahTheme
+  /// Dolu ise satır düzeni (en büyük boy): daire, ad ve durum, sağda vakit.
+  var rowTime: String? = nil
+  /// Büyük boyun alçak satırları: daire küçülür.
+  var compact = false
 
   var body: some View {
     // Widget'ta allowsHitTesting dikkate alınmaz: işaretlenemeyen vakit düğme olarak hiç çizilmez,
@@ -208,43 +212,75 @@ struct PrayerCircleView: View {
     }
   }
 
-  private var content: some View {
+  private var circle: some View {
     let tint = isKaza ? kazaAccent(theme) : Color.brand(theme)
-    return VStack(spacing: 6) {
-      ZStack {
-        if isDone {
-          // Kılındı: dolu daire + onay (kaza: uyarı tonu)
-          Circle().fill(tint)
-          Image(systemName: isKaza ? "clock.arrow.circlepath" : "checkmark")
-            .font(.system(size: 17, weight: .bold))
-            .foregroundColor(theme.isDark ? Color.black.opacity(0.85) : .white)
-        } else if isAvailable {
-          // Vakit girdi, kılınmadı: dokunmaya davet eden halka
-          // (uygulamadaki gibi altın halka)
-          Circle().fill(Color.gold(theme).opacity(theme.isDark ? 0.14 : 0.10))
-          Circle().strokeBorder(Color.gold(theme), lineWidth: 1.6)
-          Image(systemName: prayerIcon(prayer.id))
-            .font(.system(size: 16, weight: .semibold))
-            .foregroundColor(Color.gold(theme))
-        } else {
-          // Vakit girmedi: pasif
-          Circle().fill(theme.fill)
-          Image(systemName: prayerIcon(prayer.id))
-            .font(.system(size: 15, weight: .medium))
-            .foregroundColor(theme.textTertiary)
+    return ZStack {
+      if isDone {
+        // Kılındı: dolu daire + onay (kaza: uyarı tonu)
+        Circle().fill(tint)
+        Image(systemName: isKaza ? "clock.arrow.circlepath" : "checkmark")
+          .font(.system(size: 17, weight: .bold))
+          .foregroundColor(theme.isDark ? Color.black.opacity(0.85) : .white)
+      } else if isAvailable {
+        // Vakit girdi, kılınmadı: dokunmaya davet eden halka
+        // (uygulamadaki gibi altın halka)
+        Circle().fill(Color.gold(theme).opacity(theme.isDark ? 0.14 : 0.10))
+        Circle().strokeBorder(Color.gold(theme), lineWidth: 1.6)
+        iconImage(prayerIcon(prayer.id))
+          .font(.system(size: 16, weight: .semibold))
+          .foregroundColor(Color.gold(theme))
+      } else {
+        // Vakit girmedi: pasif
+        Circle().fill(theme.fill)
+        iconImage(prayerIcon(prayer.id))
+          .font(.system(size: 15, weight: .medium))
+          .foregroundColor(theme.textTertiary)
+      }
+    }
+    .frame(width: 44, height: 44)
+    .widgetAccentable()
+  }
+
+  @ViewBuilder private var content: some View {
+    Group {
+      if let rowTime {
+        HStack(spacing: compact ? 12 : 14) {
+          circle
+            .scaleEffect(compact ? 0.8 : 1)
+            .frame(width: compact ? 36 : 44, height: compact ? 36 : 44)
+          VStack(alignment: .leading, spacing: compact ? 0 : 2) {
+            Text(prayer.label)
+              .font(.system(compact ? .subheadline : .body, design: .default, weight: .semibold))
+              .foregroundColor(isAvailable || isDone ? theme.textPrimary : theme.textTertiary)
+            Text(statusText)
+              .font(compact ? .caption2 : .caption)
+              .foregroundColor(isKaza ? kazaAccent(theme) : isDone ? Color.brand(theme) : theme.textTertiary)
+          }
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+          Spacer(minLength: 8)
+          Text(rowTime)
+            .font(.system(compact ? .subheadline : .body, design: .default, weight: .medium))
+            .monospacedDigit()
+            .foregroundColor(isAvailable || isDone ? theme.textSecondary : theme.textTertiary)
+        }
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(theme.fill.opacity(0.6), in: RoundedRectangle(cornerRadius: compact ? 14 : 18, style: .continuous))
+      } else {
+        VStack(spacing: 6) {
+          circle
+
+          Text(prayer.label)
+            .font(.system(.caption, design: .default, weight: isAvailable || isDone ? .semibold : .regular))
+            .foregroundColor(isAvailable || isDone ? theme.textPrimary : theme.textTertiary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
         }
       }
-      .frame(width: 44, height: 44)
-      .widgetAccentable()
-
-      Text(prayer.label)
-        .font(.system(.caption, design: .default, weight: isAvailable || isDone ? .semibold : .regular))
-        .foregroundColor(isAvailable || isDone ? theme.textPrimary : theme.textTertiary)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(prayer.label), \(statusText)")
+    .accessibilityLabel([prayer.label, rowTime, statusText].compactMap { $0 }.joined(separator: ", "))
     .accessibilityHint(!isDone && isAvailable ? WL.t("tracker.markHint") : "")
   }
 
@@ -293,6 +329,54 @@ struct PrayerTrackerMediumView: View {
   }
 }
 
+// MARK: - Büyük ve en büyük boy — her vakit bir satır, dokununca işaretlenir
+
+struct PrayerTrackerTallView: View {
+  let entry: PrayerTrackerEntry
+  /// Büyük boyda aynı satırlar, küçük ölçülerle.
+  var tall = true
+  private var t: SalahTheme { entry.theme }
+
+  private func time(_ id: String) -> String {
+    guard let w = entry.widget else { return "" }
+    return ["sabah": w.imsak, "ogle": w.ogle, "ikindi": w.ikindi, "aksam": w.aksam, "yatsi": w.yatsi][id] ?? ""
+  }
+
+  var body: some View {
+    let s = TrackerState(entry)
+    VStack(alignment: .leading, spacing: tall ? 14 : 8) {
+      HStack(alignment: .firstTextBaseline) {
+        VStack(alignment: .leading, spacing: 3) {
+          Eyebrow(text: WL.t("tracker.title"), color: t.textSecondary)
+          Text(s.subtitle)
+            .font(.headline)
+            .foregroundColor(s.count == 5 ? Color.brand(t) : t.textPrimary)
+            .lineLimit(1).minimumScaleFactor(0.8)
+        }
+        Spacer()
+        CountLabel(count: s.count, theme: t, size: tall ? 48 : 32)
+      }
+      ProgressCapsule(progress: Double(s.count) / 5, tint: Color.brand(t), track: t.fill, height: tall ? 6 : 4)
+        .accessibilityHidden(true)
+      VStack(spacing: tall ? 8 : 5) {
+        ForEach(allPrayers, id: \.id) { prayer in
+          PrayerCircleView(
+            prayer: prayer,
+            isDone: s.isDone(prayer.id),
+            isAvailable: isPrayerAvailable(prayer, widget: entry.widget, at: entry.date),
+            isKaza: s.isKaza(prayer.id),
+            theme: t,
+            rowTime: time(prayer.id),
+            compact: !tall
+          )
+        }
+      }
+    }
+    .padding(tall ? 18 : 16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+}
+
 // MARK: - Entry View
 
 struct PrayerTrackerWidgetEntryView: View {
@@ -303,6 +387,10 @@ struct PrayerTrackerWidgetEntryView: View {
     switch family {
     case .systemSmall:
       PrayerTrackerSmallView(entry: entry)
+    case .systemLarge:
+      PrayerTrackerTallView(entry: entry, tall: false)
+    case _ where family.isTall:
+      PrayerTrackerTallView(entry: entry)
     default:
       PrayerTrackerMediumView(entry: entry)
     }
@@ -390,7 +478,7 @@ struct TrackerLockView: View {
         .widgetAccentable()
     } else {
       // Kılınmayan vakit kendi ikonuyla: hangisinin kaldığı bir bakışta görünür.
-      Image(systemName: prayerIcon(id))
+      iconImage(prayerIcon(id))
         .font(.system(size: 15, weight: .medium))
         .foregroundStyle(.secondary)
         .frame(height: 22)
@@ -431,6 +519,6 @@ struct PrayerTrackerWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("tracker.title"))
     .description(WL.t("tracker.desc.large"))
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

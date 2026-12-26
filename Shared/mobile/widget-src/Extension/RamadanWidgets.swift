@@ -43,7 +43,7 @@ struct RamadanState {
   /// Widget galerisi için örnek gün.
   static func gallerySample(at now: Date) -> RamadanState {
     let today = PrayerZone.calendar.startOfDay(for: now)
-    let rows = (5...11).map { d in
+    let rows = (5...17).map { d in
       RamadanDayRow(
         day: d, date: PrayerZone.calendar.date(byAdding: .day, value: d - 5, to: today) ?? today,
         imsak: String(format: "05:%02d", 50 - d), iftar: String(format: "18:%02d", 20 + d))
@@ -316,6 +316,75 @@ struct FastTodayIntent: AppIntent {
   }
 }
 
+/// Büyük ve en büyük boy: ay, sayaç, imsak ve iftar, işaretleme düğmesi ve ayın bütün günleri.
+struct RamadanFastTallView: View {
+  let entry: RamadanEntry
+  let theme: SalahTheme
+  /// Büyük boyda aynı içerik, küçük ölçülerle.
+  var tall = true
+
+  var body: some View {
+    if let state = entry.state {
+      VStack(alignment: .leading, spacing: 0) {
+        HStack(alignment: .top) {
+          VStack(alignment: .leading, spacing: 2) {
+            Text(WL.t("ramadanW.day", "\(state.day)")).font(.system(size: tall ? 17 : 15, weight: .semibold)).foregroundColor(Color.gold(theme))
+            Text(WL.t("ramadanW.count", "\(state.count)", "\(state.total)")).font(.system(size: 13)).foregroundColor(theme.textSecondary)
+          }
+          .lineLimit(1).minimumScaleFactor(0.8)
+          Spacer(minLength: 8)
+          RamadanMoon(day: state.day, size: tall ? 64 : 44, disc: theme.fill, lit: Color.gold(theme))
+        }
+        Spacer(minLength: 4)
+        Text(untilLabel(state)).font(.system(size: 13)).foregroundColor(theme.textSecondary).lineLimit(1)
+        RamadanClock(state: state, date: entry.date, size: tall ? 56 : 44, color: theme.textPrimary)
+        HStack(spacing: 8) {
+          time(WL.t("ramadanW.imsak"), state.imsak, color: theme.textPrimary)
+          time(WL.t("ramadanW.iftar"), state.iftar, color: Color.gold(theme))
+          Button(intent: FastTodayIntent()) {
+            Image(systemName: state.fastedToday ? "checkmark" : "plus")
+              .font(.system(size: tall ? 22 : 18, weight: .semibold))
+              .foregroundColor(state.fastedToday ? onGold(theme) : Color.gold(theme))
+              .frame(width: tall ? 60 : 48, height: tall ? 60 : 48)
+              .background { if state.fastedToday { Circle().fill(Color.gold(theme)) } else { Circle().strokeBorder(Color.gold(theme), lineWidth: 1.5) } }
+          }
+          .buttonStyle(.plain)
+        }
+        .padding(.top, tall ? 10 : 6)
+        Spacer(minLength: 8)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: tall ? 6 : 2), count: tall ? 6 : 10), spacing: tall ? 8 : 5) {
+          ForEach(1...max(1, state.total), id: \.self) { i in
+            let fasted = state.fastedDays.contains(i)
+            Text("\(i)")
+              .font(.system(size: tall ? 13 : 11, weight: fasted || i == state.day ? .semibold : .regular)).monospacedDigit()
+              .foregroundColor(fasted ? onGold(theme) : i == state.day ? Color.gold(theme) : theme.textSecondary)
+              .frame(width: tall ? 34 : 25, height: tall ? 34 : 25)
+              .background {
+                Circle().fill(fasted ? Color.gold(theme) : theme.fill)
+                if i == state.day && !fasted { Circle().strokeBorder(Color.gold(theme), lineWidth: 1.5) }
+              }
+          }
+        }
+        .accessibilityHidden(true)
+      }
+      .padding(tall ? 18 : 16)
+    } else {
+      RamadanEmptyView(theme: theme)
+    }
+  }
+
+  private func time(_ label: String, _ value: String, color: Color) -> some View {
+    VStack(alignment: .leading, spacing: 1) {
+      Text(label).font(.system(size: 12)).foregroundColor(theme.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+      Text(value).font(.system(size: tall ? 20 : 17, weight: .medium)).monospacedDigit().foregroundColor(color)
+    }
+    .padding(.horizontal, 12)
+    .frame(maxWidth: .infinity, minHeight: tall ? 60 : 48, alignment: .leading)
+    .background(theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    .accessibilityElement(children: .combine)
+  }
+}
+
 // MARK: - İmsakiye
 
 /// Tarihler seçilen yerin saat diliminde yazılır (satır tarihleri oranın gece yarısıdır).
@@ -350,6 +419,8 @@ struct RamadanTableListView: View {
   let entry: RamadanEntry
   let theme: SalahTheme
   let count: Int
+  /// Az gün kaldıysa satırlar bundan fazla uzamaz.
+  var maxRow: CGFloat = .infinity
 
   var body: some View {
     if let state = entry.state {
@@ -379,10 +450,11 @@ struct RamadanTableListView: View {
             .monospacedDigit()
             .foregroundColor(on ? onGold(theme) : theme.textPrimary)
             .padding(.horizontal, 8)
-            .frame(maxHeight: .infinity)
+            .frame(maxHeight: maxRow)
             .background(on ? Color.gold(theme) : .clear, in: RoundedRectangle(cornerRadius: 12))
           }
         }
+        if maxRow < .infinity { Spacer(minLength: 0) }
       }
       .padding(15)
     } else {
@@ -442,7 +514,7 @@ struct RamadanFastWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("ramadanW.fast.name"))
     .description(WL.t("ramadanW.fast.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }
 
@@ -452,7 +524,13 @@ private struct RamadanFastEntryView: View {
   let theme: SalahTheme
 
   var body: some View {
-    if family == .systemSmall { RamadanFastSmallView(entry: entry, theme: theme) } else { RamadanFastMediumView(entry: entry, theme: theme) }
+    if family == .systemSmall {
+      RamadanFastSmallView(entry: entry, theme: theme)
+    } else if family == .systemLarge || family.isTall {
+      RamadanFastTallView(entry: entry, theme: theme, tall: family.isTall)
+    } else {
+      RamadanFastMediumView(entry: entry, theme: theme)
+    }
   }
 }
 
@@ -465,7 +543,7 @@ struct RamadanTimetableWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("ramadanW.table.name"))
     .description(WL.t("ramadanW.table.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }
 
@@ -478,6 +556,7 @@ private struct RamadanTableEntryView: View {
     switch family {
     case .systemSmall: RamadanTableSmallView(entry: entry, theme: theme)
     case .systemMedium: RamadanTableListView(entry: entry, theme: theme, count: 3)
+    case _ where family.isTall: RamadanTableListView(entry: entry, theme: theme, count: 13, maxRow: 44)
     default: RamadanTableListView(entry: entry, theme: theme, count: 7)
     }
   }

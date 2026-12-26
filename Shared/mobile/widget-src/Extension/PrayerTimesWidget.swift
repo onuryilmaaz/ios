@@ -358,17 +358,18 @@ struct PrayerTimesLargeView: View {
 private struct LargeSlotRow: View {
   let slot: PrayerSlot
   let theme: SalahTheme
+  var tall = false
 
   var body: some View {
     let tint = prayerAccent(slot.id, theme)
     let dim = (slot.isPast || slot.isMarker) && !slot.isActive
     HStack(spacing: 12) {
-      Image(systemName: prayerIcon(slot.id))
-        .font(.system(size: 14, weight: .semibold))
+      iconImage(prayerIcon(slot.id))
+        .font(.system(size: tall ? 18 : 14, weight: .semibold))
         .foregroundColor(slot.isActive ? tint : dim ? theme.textTertiary : theme.textSecondary)
-        .frame(width: 22)
+        .frame(width: tall ? 28 : 22)
       Text(slot.label)
-        .font(.system(.subheadline, design: .default, weight: slot.isActive ? .semibold : .regular))
+        .font(.system(tall ? .body : .subheadline, design: .default, weight: slot.isActive ? .semibold : .regular))
         .foregroundColor(slot.isActive ? theme.textPrimary : dim ? theme.textTertiary : theme.textPrimary)
       Spacer()
       if slot.isPrayed {
@@ -385,19 +386,62 @@ private struct LargeSlotRow: View {
           .background(Capsule().fill(tint.opacity(theme.isDark ? 0.18 : 0.12)))
       }
       Text(slot.time)
-        .font(.system(.subheadline, design: .default, weight: slot.isActive ? .semibold : .regular))
+        .font(.system(tall ? .body : .subheadline, design: .default, weight: slot.isActive ? .semibold : .regular))
         .monospacedDigit()
         .foregroundColor(slot.isActive ? theme.textPrimary : dim ? theme.textTertiary : theme.textSecondary)
-        .frame(width: 46, alignment: .trailing)
+        .frame(width: tall ? 54 : 46, alignment: .trailing)
     }
     .padding(.horizontal, 10)
     // Satırlar kalan yüksekliği paylaşır: küçük iPhone'da taşmaz, büyükte altta boşluk kalmaz.
-    .frame(minHeight: 26, maxHeight: 44)
+    .frame(minHeight: 26, maxHeight: tall ? 60 : 44)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(slotAccessibilityLabel(slot))
     .background(
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
+      RoundedRectangle(cornerRadius: tall ? 14 : 10, style: .continuous)
         .fill(slot.isActive ? tint.opacity(theme.isDark ? 0.12 : 0.08) : Color.clear))
+  }
+}
+
+// MARK: - En büyük boy — büyük sayaç, gün şeridi, ferah vakit satırları
+
+struct PrayerTimesTallView: View {
+  let entry: PrayerTimesEntry
+  private var t: SalahTheme { entry.theme }
+
+  var body: some View {
+    if let w = entry.window {
+      let tint = prayerAccent(w.key, t)
+      VStack(alignment: .leading, spacing: 0) {
+        HStack {
+          PrayerBadge(key: w.key, theme: t, size: 44)
+            .accessibilityHidden(true)
+          Spacer()
+          if #available(iOS 26.0, *) {
+            AlarmButton(next: nextAlarmDate(after: entry.date), theme: t, size: 40)
+          }
+        }
+        VStack(alignment: .leading, spacing: 10) {
+          CountdownBlock(window: w, theme: t, size: 56)
+          WindowFooter(window: w, now: entry.date, theme: t)
+        }
+        .accessibilityElement(children: .combine)
+        .padding(.top, 12)
+
+        DayRail(data: entry.data, now: entry.date, tint: tint, theme: t)
+          .padding(.top, 18)
+          .padding(.bottom, 12)
+
+        VStack(spacing: 2) {
+          ForEach(buildDaySlots(entry: entry), id: \.id) { slot in
+            LargeSlotRow(slot: slot, theme: t, tall: true)
+          }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.large)
+      }
+      .padding(18)
+    } else {
+      EmptyPrayerState(theme: t)
+    }
   }
 }
 
@@ -413,6 +457,8 @@ struct PrayerTimesWidgetEntryView: View {
       PrayerTimesSmallView(entry: entry)
     case .systemLarge:
       PrayerTimesLargeView(entry: entry)
+    case _ where family.isTall:
+      PrayerTimesTallView(entry: entry)
     default:
       PrayerTimesMediumView(entry: entry)
     }
@@ -433,10 +479,10 @@ struct NextPrayerLockView: View {
       switch family {
       case .accessoryCircular:
         Gauge(value: w.progress(at: entry.date) ?? 0) {
-          Image(systemName: prayerIcon(w.key))
+          iconImage(prayerIcon(w.key))
         } currentValueLabel: {
           VStack(spacing: 0) {
-            Image(systemName: prayerIcon(w.key))
+            iconImage(prayerIcon(w.key))
               .font(.system(size: 13, weight: .semibold))
             Text(w.endTime)
               .font(.system(size: 11, weight: .semibold).monospacedDigit())
@@ -454,7 +500,7 @@ struct NextPrayerLockView: View {
         Label {
           Text("\(nextName) \(w.endTime)")
         } icon: {
-          Image(systemName: prayerIcon(w.key))
+          iconImage(prayerIcon(w.key))
         }
       }
     } else {
@@ -537,6 +583,6 @@ struct PrayerTimesWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("times.list.name"))
     .description(WL.t("times.list.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]))
   }
 }

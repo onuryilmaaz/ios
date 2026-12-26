@@ -1,15 +1,15 @@
-// BU DOSYA ÜRETİLDİ, elle düzenleme. Kaynak: src/constants/prayerIcons.json
-// Yeniden üretmek için: node scripts/gen-prayer-icons.js
+import SwiftUI
 
-/// Vaktin SF Symbol ikonu (anahtar: prayerKeyFromName çıktısı).
+/// Vaktin ikon adı (anahtar: prayerKeyFromName çıktısı). Uygulamadaki çizimlerin aynısı:
+/// PrayerSymbols.xcassets, `swift scripts/gen-prayer-symbols.swift` ile SalahIcons.json'dan üretilir.
 func prayerIcon(_ key: String) -> String {
   switch key {
-  case "sabah": return "sun.haze.fill"
-  case "gunes": return "sunrise.fill"
-  case "ogle": return "sun.max.fill"
-  case "ikindi": return "sun.min.fill"
-  case "aksam": return "sunset.fill"
-  case "yatsi": return "moon.stars.fill"
+  case "sabah", "gunes", "ogle", "ikindi", "aksam", "yatsi": return "prayer-" + key
   default: return "clock.fill"
   }
+}
+
+/// `prayerIcon` sonucu ya da SF Symbol adı; vakit çizimleri uzantının kendi sembolüdür.
+func iconImage(_ name: String) -> Image {
+  name.hasPrefix("prayer-") ? Image(name) : Image(systemName: name)
 }

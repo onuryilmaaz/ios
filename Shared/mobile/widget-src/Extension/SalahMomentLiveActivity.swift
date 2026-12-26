@@ -23,7 +23,7 @@ private struct MomentRoundBadge: View {
   var body: some View {
     ZStack {
       Circle().fill(MomentColor.badge)
-      Image(systemName: icon)
+      iconImage(icon)
         .font(.system(size: size * 0.46, weight: .semibold))
         .foregroundColor(MomentColor.gold)
     }
@@ -215,7 +215,7 @@ struct SalahMomentLiveActivity: Widget {
           .padding(.bottom, 4)
         }
       } compactLeading: {
-        Image(systemName: icon(kind, s))
+        iconImage(icon(kind, s))
           .font(.system(size: 13, weight: .semibold))
           .foregroundColor(MomentColor.gold)
       } compactTrailing: {
@@ -233,7 +233,7 @@ struct SalahMomentLiveActivity: Widget {
           Circle().trim(from: 0, to: max(0.02, progress(kind, s)))
             .stroke(MomentColor.gold, style: StrokeStyle(lineWidth: 2, lineCap: .round))
             .rotationEffect(.degrees(-90))
-          Image(systemName: icon(kind, s))
+          iconImage(icon(kind, s))
             .font(.system(size: 9, weight: .bold)).foregroundColor(MomentColor.gold)
         }
       }

@@ -60,6 +60,9 @@ struct DhikrEntry: TimelineEntry {
   let date: Date
   let state: DhikrShared.State
   let theme: SalahTheme
+
+  /// Tesbihat bitti: halka yerine tamamlandı görünümü.
+  var finished: Bool { state.mode != "free" && state.tesbihat.done }
 }
 
 struct DhikrProvider: TimelineProvider {
@@ -101,6 +104,7 @@ private struct DhikrRing: View {
       }
     }
     .frame(width: size, height: size)
+    .ringWatermark(dark: theme.isDark, inset: lineWidth / 2 + 2)
   }
 }
 
@@ -209,6 +213,111 @@ struct DhikrMediumView: View {
   }
 }
 
+/// Büyük: üst satırda bugünkü sayı ve geri al, altında zikrin metni ve halka.
+@available(iOS 17.0, *)
+struct DhikrLargeView: View {
+  let entry: DhikrEntry
+  var body: some View {
+    let t = entry.theme
+    let c = entry.state.current
+    VStack(spacing: 6) {
+      HStack(spacing: 8) {
+        Eyebrow(text: entry.state.mode == "free" ? WL.t("dhikrW.eyebrow") : WL.t("dhikrW.tesbihat"), color: t.textSecondary)
+        Spacer(minLength: 0)
+        Text(WL.t("dhikrW.today", String(entry.state.todayCount(entry.date))))
+          .font(.caption.weight(.medium)).foregroundColor(t.textSecondary).monospacedDigit().lineLimit(1)
+        if !entry.finished {
+          Button(intent: DhikrUndoIntent()) {
+            Image(systemName: "arrow.uturn.backward").font(.system(size: 14, weight: .semibold)).foregroundColor(t.textSecondary)
+              .frame(width: 34, height: 34).background(t.fill, in: Circle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel(WL.t("dhikrW.undo"))
+        }
+      }
+      if entry.finished {
+        DhikrDoneView(theme: t).frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        Button(intent: DhikrTapIntent()) {
+          VStack(spacing: 4) {
+            if let arabic = DhikrShared.arabic[c.id] {
+              Text(arabic)
+                .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: c.id == "tesbihatClosing" ? 16 : 28, relativeTo: .title2))
+                .foregroundColor(t.textPrimary).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
+                .environment(\.layoutDirection, .rightToLeft)
+            }
+            Text(dhikrName(c.id, entry.state))
+              .font(.system(.subheadline, weight: .semibold)).foregroundColor(Color.brand(t)).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 4)
+            DhikrRing(count: c.count, target: c.target, theme: t, size: 178, lineWidth: 13)
+            Spacer(minLength: 0)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id, entry.state), String(c.count)))
+      }
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+}
+
+/// En büyük boy: üstte zikrin metni, ortada büyük halka (dokununca sayar).
+@available(iOS 17.0, *)
+struct DhikrTallView: View {
+  let entry: DhikrEntry
+  var body: some View {
+    let t = entry.theme
+    let c = entry.state.current
+    let done = entry.state.mode != "free" && entry.state.tesbihat.done
+    VStack(spacing: 10) {
+      Eyebrow(text: entry.state.mode == "free" ? WL.t("dhikrW.eyebrow") : WL.t("dhikrW.tesbihat"), color: t.textSecondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+      if done {
+        DhikrDoneView(theme: t).frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        Button(intent: DhikrTapIntent()) {
+          VStack(spacing: 8) {
+            Spacer(minLength: 0)
+            if let arabic = DhikrShared.arabic[c.id] {
+              Text(arabic)
+                .font(.custom("KFGQPCHAFSUthmanicScript-Regula", size: c.id == "tesbihatClosing" ? 22 : 38, relativeTo: .title))
+                .foregroundColor(t.textPrimary).lineLimit(4).minimumScaleFactor(0.6).multilineTextAlignment(.center)
+                .environment(\.layoutDirection, .rightToLeft)
+            }
+            Text(dhikrName(c.id, entry.state))
+              .font(.system(.title3, weight: .semibold)).foregroundColor(Color.brand(t)).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
+            Spacer(minLength: 0)
+            DhikrRing(count: c.count, target: c.target, theme: t, size: 240, lineWidth: 16)
+            Spacer(minLength: 0)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(WL.t("dhikrW.tapA11y", dhikrName(c.id, entry.state), String(c.count)))
+      }
+      HStack(spacing: 8) {
+        Text(WL.t("dhikrW.today", String(entry.state.todayCount(entry.date))))
+          .font(.subheadline.weight(.medium)).foregroundColor(t.textSecondary).monospacedDigit()
+        Spacer(minLength: 0)
+        if !done {
+          Button(intent: DhikrUndoIntent()) {
+            Image(systemName: "arrow.uturn.backward").font(.system(size: 17, weight: .semibold)).foregroundColor(t.textSecondary)
+              .frame(width: 44, height: 44).background(t.fill, in: Circle())
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel(WL.t("dhikrW.undo"))
+        }
+      }
+    }
+    .padding(18)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+}
+
 /// Kilit ekranı: halka ve sayı; dokununca sayar.
 @available(iOS 17.0, *)
 struct DhikrCircularView: View {
@@ -237,6 +346,8 @@ struct DhikrWidgetEntryView: View {
     switch family {
     case .accessoryCircular: DhikrCircularView(entry: entry)
     case .systemMedium: DhikrMediumView(entry: entry)
+    case .systemLarge: DhikrLargeView(entry: entry)
+    case _ where family.isTall: DhikrTallView(entry: entry)
     default: DhikrSmallView(entry: entry)
     }
   }
@@ -248,7 +359,7 @@ struct DhikrWidget: Widget {
 
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: DhikrProvider()) { entry in
-      SystemThemed { theme in
+      SystemThemed(watermark: entry.finished) { theme in
         DhikrWidgetEntryView(entry: DhikrEntry(date: entry.date, state: entry.state, theme: theme))
       }
       .widgetURL(URL(string: "salah://zikir"))
@@ -256,6 +367,6 @@ struct DhikrWidget: Widget {
     .contentMarginsDisabled()
     .configurationDisplayName(WL.t("dhikrW.name"))
     .description(WL.t("dhikrW.desc"))
-    .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular])
+    .supportedFamilies(WidgetFamily.withTall([.systemSmall, .systemMedium, .systemLarge]) + [.accessoryCircular])
   }
 }
