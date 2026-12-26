@@ -126,7 +126,8 @@ final class QuranReadingStore {
   }
 
   static let defaultFavorites = [36, 56, 67]
-  static let favoriteLimit = 6
+  /// Üst sınır yalnız sure sayısıdır.
+  static let favoriteLimit = 114
   func setReciter(_ id: String) {
     guard QuranReciters.isAllowed(id) else { return }
     reciter = id

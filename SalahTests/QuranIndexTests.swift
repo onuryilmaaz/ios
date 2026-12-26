@@ -59,5 +59,9 @@ struct QuranIndexTests {
     #expect(store.favoriteSurahs == [18, 1] && store.reciter == "ea.husary")
     let empty = QuranReadingStore(get: { _ in nil }, write: { _, _ in })
     #expect(empty.favoriteSurahs == [36, 56, 67] && empty.reciter == "ar.alafasy")
+    // Altıdan fazla sure eklenebilir ve yeniden açılışta korunur.
+    var saved: [String: String] = [:]
+    QuranReadingStore(get: { saved[$0] }, write: { saved[$0] = $1 }).setFavorites(Array(1...9))
+    #expect(QuranReadingStore(get: { saved[$0] }, write: { _, _ in }).favoriteSurahs == Array(1...9))
   }
 }

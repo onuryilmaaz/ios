@@ -240,9 +240,9 @@ struct SurahBrowserView: View {
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("quranHome.editFavorites"))
       }
       LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible())], spacing: 10.5) {
-        ForEach(0..<QuranReadingStore.favoriteLimit, id: \.self) { slot in
-          if slot < list.count { favoriteBox(list[slot]) } else { addBox }
-        }
+        ForEach(list, id: \.self) { favoriteBox($0) }
+        // Listenin sonunda her zaman bir ekleme kutusu.
+        if list.count < QuranReadingStore.favoriteLimit { addBox }
       }
     }
   }
