@@ -1,8 +1,8 @@
 {
   "content" : {
     "diyanet-elifba" : {
-      "sha256" : "321583902ddac2ca7a6f4e2511024e67eec6bfb2cf59f08ece183e8c4d754119",
-      "size" : 1359013,
+      "sha256" : "507ed30168bf8f653cd865fb49a73184e021e06a95b212045049c9ae440a7e14",
+      "size" : 1361411,
       "version" : 1
     },
     "learn-attributions" : {
@@ -11,7 +11,7 @@
       "version" : 1
     },
     "learn-quran-words" : {
-      "sha256" : "c8577863b166c45e6627aed262796b767d269c60fe12274e550fa78ff3894dc4",
+      "sha256" : "5ac5894dc83b7aa8de738c15fd630a71d6721b608f107404224dce694e7ec20c",
       "size" : 1330222,
       "version" : 1
     },

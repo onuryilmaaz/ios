@@ -1151,6 +1151,7 @@ def cmd_extract():
     json.dump(col.sounds, open(SOUND_LIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("ders icerigi kullanilmayan:", unused)
     print("benzersiz ses yolu:", len(col.sounds))
+    print("SONRA calistir: python3 ios/scripts/fix-learn-audio.py (karsilastirma sesleri)")
 
 
 def strip_sounds(node, bad):

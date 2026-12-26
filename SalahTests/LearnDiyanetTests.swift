@@ -320,7 +320,27 @@ struct LearnDiyanetBuilderTests {
     #expect(LearnDiyanetBuilder.tile(emptyRaw, id: "e", language: "tr").content == .speaker)
 
     let silent = try LearnDiyanetBuilder.board(ref("kesranin-uzatilmasi/karsilastirma", .elifba), language: "tr").groups.flatMap(\.rows).flatMap(\.tiles)
-    #expect(silent.contains { $0.audio == nil })
+    #expect(silent.allSatisfy { $0.audio != nil || $0.header })
+  }
+
+  /// Karşılaştırmada her biçim kendi kaydını çalar; kelime sesi kelimenin sırasındaki dosyadır.
+  @Test func audioMatchesWhatIsShown() throws {
+    for id in ["fethanin-uzatilmasi", "fetha-tenvin", "kesranin-uzatilmasi", "kesranin-tenvini", "dammenin-uzatilmasi", "dammenin-tenvini"] {
+      let pool = LearnDiyanetBuilder.candidates(try ref("\(id)/karsilastirma", .elifba))
+      #expect(pool.count >= 56, "\(id)")
+      #expect(Set(pool.map(\.sound)).count == pool.count, "\(id)")
+      #expect(!pool.contains { $0.sound.contains("karsilastirma") })
+    }
+    let url = try #require(Bundle.main.url(forResource: "learn-quran-words", withExtension: "json"))
+    let root = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+    let verses = try #require(root["verses"] as? [String: [[String: Any]]])
+    for (key, words) in verses {
+      let ref = key.split(separator: ":").compactMap { Int($0) }
+      for word in words {
+        guard let audio = word["audio"] as? String, let position = word["position"] as? Int else { continue }
+        #expect(audio == String(format: "learnwords/%03d_%03d_%03d.mp3", ref[0], ref[1], position))
+      }
+    }
   }
 
   @Test func allDiyanetImagesExistInBundleAndRichTextParses() throws {

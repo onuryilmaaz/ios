@@ -143,11 +143,14 @@ enum LearnDiyanetBuilder {
       .listenRepeat(.init(id: "\(ref.id).rec", prompt: t("learn.rec.prompt"), arabic: first.arabic, audio: .diyanet(first.sound)))
     ]
     guard pool.count >= minPool else { return steps }
+    // Bu iki derste kayıt kelimeyi değil harflerinin adlarını okur.
+    let spelled = ["harfler/sekilleri", "harfler/pekistirme"].contains(ref.id)
     var rng = LearnRandom(seed: ref.id)
     for (n, item) in pool.shuffled(using: &rng).prefix(min(maxQuestions, pool.count)).enumerated() {
-      let others = pool.filter { $0.arabic != item.arabic }.map { LearnChoiceOption(text: nil, arabic: $0.arabic) }
+      // Aynı kayda bağlı karo (harf ve adı) şık olmaz: iki doğru cevap oluşurdu.
+      let others = pool.filter { $0.arabic != item.arabic && $0.sound != item.sound }.map { LearnChoiceOption(text: nil, arabic: $0.arabic) }
       if let step = LearnChoices.make(
-        id: "\(ref.id).q\(n + 1)", prompt: t("learn.diyanet.qHear"), audio: .diyanet(item.sound), autoplay: true,
+        id: "\(ref.id).q\(n + 1)", prompt: t(spelled ? "learn.diyanet.qSpell" : "learn.diyanet.qHear"), audio: .diyanet(item.sound), autoplay: true,
         right: LearnChoiceOption(text: nil, arabic: item.arabic), primary: others)
       {
         steps.append(.choice(step))

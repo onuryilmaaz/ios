@@ -2733,7 +2733,23 @@
             }
            ]
           }
-         ]
+         ],
+         "preNote": {
+          "tr": "Bu derste kelimeler harf harf okunur: ses, kelimedeki harflerin adlarını sırayla söyler.",
+          "en": "In this lesson words are spelled out: the audio says the names of the letters in order.",
+          "ar": "في هذا الدرس تُقرأ الكلمات حرفًا حرفًا: يذكر الصوت أسماء الحروف بالترتيب.",
+          "de": "In dieser Lektion werden die Wörter buchstabiert: Der Ton nennt die Namen der Buchstaben der Reihe nach.",
+          "fr": "Dans cette leçon, les mots sont épelés : l'audio donne le nom des lettres dans l'ordre.",
+          "id": "Di pelajaran ini kata dieja huruf demi huruf: audio menyebut nama huruf secara berurutan.",
+          "ur": "اس سبق میں الفاظ حرف بہ حرف پڑھے جاتے ہیں: آواز حروف کے نام ترتیب سے بتاتی ہے۔",
+          "ru": "В этом уроке слова читаются по буквам: в записи по порядку звучат названия букв.",
+          "es": "En esta lección las palabras se deletrean: el audio dice los nombres de las letras en orden.",
+          "it": "In questa lezione le parole vengono compitate: l'audio pronuncia i nomi delle lettere in ordine.",
+          "ms": "Dalam pelajaran ini perkataan dieja huruf demi huruf: audio menyebut nama huruf mengikut urutan.",
+          "bn": "এই পাঠে শব্দগুলো অক্ষর ধরে পড়া হয়: অডিওতে অক্ষরগুলোর নাম পরপর বলা হয়।",
+          "hi": "इस पाठ में शब्द अक्षर-अक्षर पढ़े जाते हैं: ऑडियो अक्षरों के नाम क्रम से बताता है।",
+          "th": "บทเรียนนี้อ่านคำทีละตัวอักษร: เสียงจะบอกชื่อตัวอักษรตามลำดับ"
+         }
         },
         {
          "type": "group-buttons",
@@ -3628,7 +3644,23 @@
             }
            ]
           }
-         ]
+         ],
+         "preNote": {
+          "tr": "Bu derste kelimeler harf harf okunur: ses, kelimedeki harflerin adlarını sırayla söyler.",
+          "en": "In this lesson words are spelled out: the audio says the names of the letters in order.",
+          "ar": "في هذا الدرس تُقرأ الكلمات حرفًا حرفًا: يذكر الصوت أسماء الحروف بالترتيب.",
+          "de": "In dieser Lektion werden die Wörter buchstabiert: Der Ton nennt die Namen der Buchstaben der Reihe nach.",
+          "fr": "Dans cette leçon, les mots sont épelés : l'audio donne le nom des lettres dans l'ordre.",
+          "id": "Di pelajaran ini kata dieja huruf demi huruf: audio menyebut nama huruf secara berurutan.",
+          "ur": "اس سبق میں الفاظ حرف بہ حرف پڑھے جاتے ہیں: آواز حروف کے نام ترتیب سے بتاتی ہے۔",
+          "ru": "В этом уроке слова читаются по буквам: в записи по порядку звучат названия букв.",
+          "es": "En esta lección las palabras se deletrean: el audio dice los nombres de las letras en orden.",
+          "it": "In questa lezione le parole vengono compitate: l'audio pronuncia i nomi delle lettere in ordine.",
+          "ms": "Dalam pelajaran ini perkataan dieja huruf demi huruf: audio menyebut nama huruf mengikut urutan.",
+          "bn": "এই পাঠে শব্দগুলো অক্ষর ধরে পড়া হয়: অডিওতে অক্ষরগুলোর নাম পরপর বলা হয়।",
+          "hi": "इस पाठ में शब्द अक्षर-अक्षर पढ़े जाते हैं: ऑडियो अक्षरों के नाम क्रम से बताता है।",
+          "th": "บทเรียนนี้อ่านคำทีละตัวอักษร: เสียงจะบอกชื่อตัวอักษรตามลำดับ"
+         }
         }
        ]
       }
@@ -4808,35 +4840,35 @@
            "tiles": [
             {
              "ar": "اَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -4847,35 +4879,35 @@
            "tiles": [
             {
              "ar": "اٰ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "بَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "تَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ثَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "جَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -4886,35 +4918,35 @@
            "tiles": [
             {
              "ar": "حَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "زَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "سَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -4926,35 +4958,35 @@
            "tiles": [
             {
              "ar": "حَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "دَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "زَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "سَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -4966,35 +4998,35 @@
            "tiles": [
             {
              "ar": "شَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "عَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "فَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "كَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "لَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -5005,35 +5037,35 @@
            "tiles": [
             {
              "ar": "شَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "عَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "فَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "كَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "لَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -5044,35 +5076,35 @@
            "tiles": [
             {
              "ar": "مَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "نَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "هَـ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "وَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "ىَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
@@ -5084,35 +5116,35 @@
            "tiles": [
             {
              "ar": "مَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "نَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "هَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "وَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "يَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
@@ -5146,28 +5178,28 @@
            "tiles": [
             {
              "ar": "خَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_25.m4a",
              "header": false,
              "sibName": "harf_k0_0",
              "sibNo": 0
             },
             {
              "ar": "رَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_26.m4a",
              "header": false,
              "sibName": "harf_k0_1",
              "sibNo": 0
             },
             {
              "ar": "غَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_27.m4a",
              "header": false,
              "sibName": "harf_k0_2",
              "sibNo": 0
             },
             {
              "ar": "قَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_28.m4a",
              "header": false,
              "sibName": "harf_k0_3",
              "sibNo": 0
@@ -5178,28 +5210,28 @@
            "tiles": [
             {
              "ar": "خَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_k0_0",
              "sibNo": 1
             },
             {
              "ar": "رَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_k0_1",
              "sibNo": 1
             },
             {
              "ar": "غَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_k0_2",
              "sibNo": 1
             },
             {
              "ar": "قَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_k0_3",
              "sibNo": 1
@@ -5210,28 +5242,28 @@
            "tiles": [
             {
              "ar": "صَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_30.m4a",
              "header": false,
              "sibName": "harf_k1_0",
              "sibNo": 0
             },
             {
              "ar": "ضَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_31.m4a",
              "header": false,
              "sibName": "harf_k1_1",
              "sibNo": 0
             },
             {
              "ar": "طَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_32.m4a",
              "header": false,
              "sibName": "harf_k1_2",
              "sibNo": 0
             },
             {
              "ar": "ظَ",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_33.m4a",
              "header": false,
              "sibName": "harf_k1_3",
              "sibNo": 0
@@ -5243,28 +5275,28 @@
            "tiles": [
             {
              "ar": "صَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_k1_0",
              "sibNo": 1
             },
             {
              "ar": "ضَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_k1_1",
              "sibNo": 1
             },
             {
              "ar": "طَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_k1_2",
              "sibNo": 1
             },
             {
              "ar": "ظَا",
-             "sound": "diyanet/elifba/fethanin-uzatilmasi/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_k1_3",
              "sibNo": 1
@@ -5967,35 +5999,35 @@
            "tiles": [
             {
              "ar": "اَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -6006,35 +6038,35 @@
            "tiles": [
             {
              "ar": "اٰ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "بَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "تَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ثَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "جَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -6045,35 +6077,35 @@
            "tiles": [
             {
              "ar": "اً",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 2
             },
             {
              "ar": "بًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 2
             },
             {
              "ar": "تًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 2
             },
             {
              "ar": "ثًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 2
             },
             {
              "ar": "جًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 2
@@ -6084,35 +6116,35 @@
            "tiles": [
             {
              "ar": "حَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "زَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "سَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -6124,35 +6156,35 @@
            "tiles": [
             {
              "ar": "حَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "دَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "زَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "سَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -6164,35 +6196,35 @@
            "tiles": [
             {
              "ar": "حًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 2
             },
             {
              "ar": "دًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 2
             },
             {
              "ar": "ذًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 2
             },
             {
              "ar": "زًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 2
             },
             {
              "ar": "سًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 2
@@ -6204,35 +6236,35 @@
            "tiles": [
             {
              "ar": "شَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "عَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "فَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "كَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "لَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -6243,35 +6275,35 @@
            "tiles": [
             {
              "ar": "شَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "عَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "فَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "كَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "لَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -6282,35 +6314,35 @@
            "tiles": [
             {
              "ar": "شًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 2
             },
             {
              "ar": "عًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 2
             },
             {
              "ar": "فًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 2
             },
             {
              "ar": "كًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 2
             },
             {
              "ar": "لاً",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 2
@@ -6321,35 +6353,35 @@
            "tiles": [
             {
              "ar": "مَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "نَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "هَـ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "وَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "ىَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
@@ -6361,35 +6393,35 @@
            "tiles": [
             {
              "ar": "مَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "نَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "هَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "وَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "يَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
@@ -6401,35 +6433,35 @@
            "tiles": [
             {
              "ar": "مًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 2
             },
             {
              "ar": "نًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 2
             },
             {
              "ar": "هًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 2
             },
             {
              "ar": "وًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 2
             },
             {
              "ar": "يًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 2
@@ -6463,28 +6495,28 @@
            "tiles": [
             {
              "ar": "خَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_25.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 0
             },
             {
              "ar": "رَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_26.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 0
             },
             {
              "ar": "غَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_27.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 0
             },
             {
              "ar": "قَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_28.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 0
@@ -6496,28 +6528,28 @@
            "tiles": [
             {
              "ar": "خَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 1
             },
             {
              "ar": "رَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 1
             },
             {
              "ar": "غَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 1
             },
             {
              "ar": "قَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 1
@@ -6529,28 +6561,28 @@
            "tiles": [
             {
              "ar": "خًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_21.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 2
             },
             {
              "ar": "رًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 2
             },
             {
              "ar": "غًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 2
             },
             {
              "ar": "قًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 2
@@ -6562,28 +6594,28 @@
            "tiles": [
             {
              "ar": "صَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_30.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 0
             },
             {
              "ar": "ضَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_31.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 0
             },
             {
              "ar": "طَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_32.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 0
             },
             {
              "ar": "ظَ",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/fetha/fetha/btn_33.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 0
@@ -6594,28 +6626,28 @@
            "tiles": [
             {
              "ar": "صَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 1
             },
             {
              "ar": "ضَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 1
             },
             {
              "ar": "طَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 1
             },
             {
              "ar": "ظَا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/fethanin-uzatilmasi/fethanin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 1
@@ -6626,28 +6658,28 @@
            "tiles": [
             {
              "ar": "صًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 2
             },
             {
              "ar": "ضًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 2
             },
             {
              "ar": "طًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 2
             },
             {
              "ar": "ظًا",
-             "sound": "diyanet/elifba/fetha-tenvin/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/fetha-tenvin/fetha-tenvin/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 2
@@ -7716,35 +7748,35 @@
            "tiles": [
             {
              "ar": "اِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -7755,35 +7787,35 @@
            "tiles": [
             {
              "ar": "ا۪",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "ب۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "ت۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ث۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "ج۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -7794,35 +7826,35 @@
            "tiles": [
             {
              "ar": "حِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "رِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "زِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -7833,35 +7865,35 @@
            "tiles": [
             {
              "ar": "ح۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "د۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذ۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "ر۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "ز۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -7872,35 +7904,35 @@
            "tiles": [
             {
              "ar": "سِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "شِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "عِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "فِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "كِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -7911,35 +7943,35 @@
            "tiles": [
             {
              "ar": "س۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "ش۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "ع۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "ف۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "ك۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -7950,42 +7982,42 @@
            "tiles": [
             {
              "ar": "لِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "مِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "نِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "هِـ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "وِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
             },
             {
              "ar": "ىِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_21.m4a",
              "header": false,
              "sibName": "harf_3_5",
              "sibNo": 0
@@ -7996,42 +8028,42 @@
            "tiles": [
             {
              "ar": "ل۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "م۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "ن۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "ه۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "و۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
             },
             {
              "ar": "ي۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_3_5",
              "sibNo": 1
@@ -8064,21 +8096,21 @@
            "tiles": [
             {
              "ar": "خِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 0
             },
             {
              "ar": "غِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 0
             },
             {
              "ar": "قِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 0
@@ -8089,21 +8121,21 @@
            "tiles": [
             {
              "ar": "خ۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 1
             },
             {
              "ar": "غ۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 1
             },
             {
              "ar": "ق۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 1
@@ -8114,28 +8146,28 @@
            "tiles": [
             {
              "ar": "صِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 0
             },
             {
              "ar": "ضِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 0
             },
             {
              "ar": "طِ",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 0
             },
             {
              "ar": "ظِ",
-             "sound": null,
+             "sound": "diyanet/elifba/kesra/kesra/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 0
@@ -8146,28 +8178,28 @@
            "tiles": [
             {
              "ar": "ص۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 1
             },
             {
              "ar": "ض۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 1
             },
             {
              "ar": "ط۪ى",
-             "sound": "diyanet/elifba/kesranin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 1
             },
             {
              "ar": "ظ۪ى",
-             "sound": null,
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 1
@@ -8807,35 +8839,35 @@
            "tiles": [
             {
              "ar": "اِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -8846,35 +8878,35 @@
            "tiles": [
             {
              "ar": "ا۪",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "ب۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "ت۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ث۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "ج۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -8885,35 +8917,35 @@
            "tiles": [
             {
              "ar": "اٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 2
             },
             {
              "ar": "بٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 2
             },
             {
              "ar": "تٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 2
             },
             {
              "ar": "ثٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 2
             },
             {
              "ar": "جٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 2
@@ -8924,35 +8956,35 @@
            "tiles": [
             {
              "ar": "حِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "رِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "زِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -8964,35 +8996,35 @@
            "tiles": [
             {
              "ar": "ح۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "د۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذ۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "ر۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "ز۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -9004,35 +9036,35 @@
            "tiles": [
             {
              "ar": "حٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 2
             },
             {
              "ar": "دٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 2
             },
             {
              "ar": "ذٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 2
             },
             {
              "ar": "رٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 2
             },
             {
              "ar": "زٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 2
@@ -9044,35 +9076,35 @@
            "tiles": [
             {
              "ar": "سِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "شِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "عِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "فِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "كِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -9083,35 +9115,35 @@
            "tiles": [
             {
              "ar": "س۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "ش۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "ع۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "ف۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "ك۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -9122,35 +9154,35 @@
            "tiles": [
             {
              "ar": "سٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 2
             },
             {
              "ar": "شٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 2
             },
             {
              "ar": "عٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 2
             },
             {
              "ar": "فٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 2
             },
             {
              "ar": "كٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 2
@@ -9161,42 +9193,42 @@
            "tiles": [
             {
              "ar": "لِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "مِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "نِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "هِـ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "وِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
             },
             {
              "ar": "ىِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_21.m4a",
              "header": false,
              "sibName": "harf_3_5",
              "sibNo": 0
@@ -9207,42 +9239,42 @@
            "tiles": [
             {
              "ar": "ل۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "م۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "ن۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "ه۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "و۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
             },
             {
              "ar": "ي۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_3_5",
              "sibNo": 1
@@ -9253,42 +9285,42 @@
            "tiles": [
             {
              "ar": "لٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 2
             },
             {
              "ar": "مٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 2
             },
             {
              "ar": "نٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 2
             },
             {
              "ar": "هٍـ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 2
             },
             {
              "ar": "وٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 2
             },
             {
              "ar": "ىٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_21.m4a",
              "header": false,
              "sibName": "harf_3_5",
              "sibNo": 2
@@ -9321,21 +9353,21 @@
            "tiles": [
             {
              "ar": "خِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 0
             },
             {
              "ar": "غِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 0
             },
             {
              "ar": "قِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 0
@@ -9346,21 +9378,21 @@
            "tiles": [
             {
              "ar": "خ۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 1
             },
             {
              "ar": "غ۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 1
             },
             {
              "ar": "ق۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 1
@@ -9371,21 +9403,21 @@
            "tiles": [
             {
              "ar": "خٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 2
             },
             {
              "ar": "غٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 2
             },
             {
              "ar": "قٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 2
@@ -9396,28 +9428,28 @@
            "tiles": [
             {
              "ar": "صِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 0
             },
             {
              "ar": "ضِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 0
             },
             {
              "ar": "طِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 0
             },
             {
              "ar": "ظِ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/kesra/kesra/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 0
@@ -9428,28 +9460,28 @@
            "tiles": [
             {
              "ar": "ص۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 1
             },
             {
              "ar": "ض۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 1
             },
             {
              "ar": "ط۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 1
             },
             {
              "ar": "ظ۪ى",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 1
@@ -9460,28 +9492,28 @@
            "tiles": [
             {
              "ar": "صٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 2
             },
             {
              "ar": "ضٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 2
             },
             {
              "ar": "طٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 2
             },
             {
              "ar": "ظٍ",
-             "sound": "diyanet/elifba/kesranin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/kesranin-tenvini/kesranin-tenvini/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 2
@@ -10482,35 +10514,35 @@
            "tiles": [
             {
              "ar": "اُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -10521,35 +10553,35 @@
            "tiles": [
             {
              "ar": "اُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "بُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "تُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ثُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "جُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -10560,35 +10592,35 @@
            "tiles": [
             {
              "ar": "حُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "زُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "سُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -10600,35 +10632,35 @@
            "tiles": [
             {
              "ar": "حُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "دُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "زُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "سُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -10640,35 +10672,35 @@
            "tiles": [
             {
              "ar": "شُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "عُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "فُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "كُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "لُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -10679,35 +10711,35 @@
            "tiles": [
             {
              "ar": "شُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "عُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "فُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "كُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "لُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -10718,35 +10750,35 @@
            "tiles": [
             {
              "ar": "مُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "نُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "هُـ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "وُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "ىُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
@@ -10758,35 +10790,35 @@
            "tiles": [
             {
              "ar": "مُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "نُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "هُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "وُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "يُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
@@ -10820,28 +10852,28 @@
            "tiles": [
             {
              "ar": "خُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_21.m4a",
              "header": false,
              "sibName": "harf_k0_0",
              "sibNo": 0
             },
             {
              "ar": "رُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_22.m4a",
              "header": false,
              "sibName": "harf_k0_1",
              "sibNo": 0
             },
             {
              "ar": "غُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_23.m4a",
              "header": false,
              "sibName": "harf_k0_2",
              "sibNo": 0
             },
             {
              "ar": "قُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_24.m4a",
              "header": false,
              "sibName": "harf_k0_3",
              "sibNo": 0
@@ -10852,28 +10884,28 @@
            "tiles": [
             {
              "ar": "خُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_k0_0",
              "sibNo": 1
             },
             {
              "ar": "رُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_k0_1",
              "sibNo": 1
             },
             {
              "ar": "غُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_k0_2",
              "sibNo": 1
             },
             {
              "ar": "قُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_k0_3",
              "sibNo": 1
@@ -10884,28 +10916,28 @@
            "tiles": [
             {
              "ar": "صُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_25.m4a",
              "header": false,
              "sibName": "harf_k1_0",
              "sibNo": 0
             },
             {
              "ar": "ضُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_26.m4a",
              "header": false,
              "sibName": "harf_k1_1",
              "sibNo": 0
             },
             {
              "ar": "طُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_27.m4a",
              "header": false,
              "sibName": "harf_k1_2",
              "sibNo": 0
             },
             {
              "ar": "ظُ",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_28.m4a",
              "header": false,
              "sibName": "harf_k1_3",
              "sibNo": 0
@@ -10917,28 +10949,28 @@
            "tiles": [
             {
              "ar": "صُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_k1_0",
              "sibNo": 1
             },
             {
              "ar": "ضُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_k1_1",
              "sibNo": 1
             },
             {
              "ar": "طُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_k1_2",
              "sibNo": 1
             },
             {
              "ar": "ظُو",
-             "sound": "diyanet/elifba/dammenin-uzatilmasi/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_k1_3",
              "sibNo": 1
@@ -11467,35 +11499,35 @@
            "tiles": [
             {
              "ar": "اُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 0
             },
             {
              "ar": "بُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 0
             },
             {
              "ar": "تُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 0
             },
             {
              "ar": "ثُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 0
             },
             {
              "ar": "جُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 0
@@ -11506,35 +11538,35 @@
            "tiles": [
             {
              "ar": "اُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 1
             },
             {
              "ar": "بُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 1
             },
             {
              "ar": "تُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 1
             },
             {
              "ar": "ثُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 1
             },
             {
              "ar": "جُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 1
@@ -11545,35 +11577,35 @@
            "tiles": [
             {
              "ar": "اٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_1.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_1.m4a",
              "header": false,
              "sibName": "harf_0_0",
              "sibNo": 2
             },
             {
              "ar": "بٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_2.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_2.m4a",
              "header": false,
              "sibName": "harf_0_1",
              "sibNo": 2
             },
             {
              "ar": "تٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_3.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_3.m4a",
              "header": false,
              "sibName": "harf_0_2",
              "sibNo": 2
             },
             {
              "ar": "ثٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_4.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_4.m4a",
              "header": false,
              "sibName": "harf_0_3",
              "sibNo": 2
             },
             {
              "ar": "جٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_5.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_5.m4a",
              "header": false,
              "sibName": "harf_0_4",
              "sibNo": 2
@@ -11584,35 +11616,35 @@
            "tiles": [
             {
              "ar": "حُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 0
             },
             {
              "ar": "دُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 0
             },
             {
              "ar": "ذُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 0
             },
             {
              "ar": "زُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 0
             },
             {
              "ar": "سُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 0
@@ -11624,35 +11656,35 @@
            "tiles": [
             {
              "ar": "حُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 1
             },
             {
              "ar": "دُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 1
             },
             {
              "ar": "ذُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 1
             },
             {
              "ar": "زُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 1
             },
             {
              "ar": "سُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 1
@@ -11664,35 +11696,35 @@
            "tiles": [
             {
              "ar": "حٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_6.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_6.m4a",
              "header": false,
              "sibName": "harf_1_0",
              "sibNo": 2
             },
             {
              "ar": "دٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_7.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_7.m4a",
              "header": false,
              "sibName": "harf_1_1",
              "sibNo": 2
             },
             {
              "ar": "ذٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_8.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_8.m4a",
              "header": false,
              "sibName": "harf_1_2",
              "sibNo": 2
             },
             {
              "ar": "زٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_9.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_9.m4a",
              "header": false,
              "sibName": "harf_1_3",
              "sibNo": 2
             },
             {
              "ar": "سٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_10.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_10.m4a",
              "header": false,
              "sibName": "harf_1_4",
              "sibNo": 2
@@ -11704,35 +11736,35 @@
            "tiles": [
             {
              "ar": "شُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 0
             },
             {
              "ar": "عُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 0
             },
             {
              "ar": "فُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 0
             },
             {
              "ar": "كُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 0
             },
             {
              "ar": "لُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 0
@@ -11743,35 +11775,35 @@
            "tiles": [
             {
              "ar": "شُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 1
             },
             {
              "ar": "عُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 1
             },
             {
              "ar": "فُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 1
             },
             {
              "ar": "كُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 1
             },
             {
              "ar": "لُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 1
@@ -11782,35 +11814,35 @@
            "tiles": [
             {
              "ar": "شٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_11.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_11.m4a",
              "header": false,
              "sibName": "harf_2_0",
              "sibNo": 2
             },
             {
              "ar": "عٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_12.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_12.m4a",
              "header": false,
              "sibName": "harf_2_1",
              "sibNo": 2
             },
             {
              "ar": "فٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_13.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_13.m4a",
              "header": false,
              "sibName": "harf_2_2",
              "sibNo": 2
             },
             {
              "ar": "كٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_14.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_14.m4a",
              "header": false,
              "sibName": "harf_2_3",
              "sibNo": 2
             },
             {
              "ar": "لٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_15.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_15.m4a",
              "header": false,
              "sibName": "harf_2_4",
              "sibNo": 2
@@ -11821,35 +11853,35 @@
            "tiles": [
             {
              "ar": "مُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 0
             },
             {
              "ar": "نُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 0
             },
             {
              "ar": "هُـ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 0
             },
             {
              "ar": "وُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 0
             },
             {
              "ar": "ىُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 0
@@ -11861,35 +11893,35 @@
            "tiles": [
             {
              "ar": "مُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 1
             },
             {
              "ar": "نُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 1
             },
             {
              "ar": "هُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 1
             },
             {
              "ar": "وُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 1
             },
             {
              "ar": "يُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 1
@@ -11901,35 +11933,35 @@
            "tiles": [
             {
              "ar": "مٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_16.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_16.m4a",
              "header": false,
              "sibName": "harf_3_0",
              "sibNo": 2
             },
             {
              "ar": "نٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_17.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_17.m4a",
              "header": false,
              "sibName": "harf_3_1",
              "sibNo": 2
             },
             {
              "ar": "هٌـ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_18.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_18.m4a",
              "header": false,
              "sibName": "harf_3_2",
              "sibNo": 2
             },
             {
              "ar": "وٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_19.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_19.m4a",
              "header": false,
              "sibName": "harf_3_3",
              "sibNo": 2
             },
             {
              "ar": "ىٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_20.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_20.m4a",
              "header": false,
              "sibName": "harf_3_4",
              "sibNo": 2
@@ -11963,28 +11995,28 @@
            "tiles": [
             {
              "ar": "خُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_21.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 0
             },
             {
              "ar": "رُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 0
             },
             {
              "ar": "غُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 0
             },
             {
              "ar": "قُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 0
@@ -11996,28 +12028,28 @@
            "tiles": [
             {
              "ar": "خُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_21.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 1
             },
             {
              "ar": "رُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 1
             },
             {
              "ar": "غُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 1
             },
             {
              "ar": "قُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 1
@@ -12029,28 +12061,28 @@
            "tiles": [
             {
              "ar": "خٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_21.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_21.m4a",
              "header": false,
              "sibName": "harf_4_0",
              "sibNo": 2
             },
             {
              "ar": "رٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_22.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_22.m4a",
              "header": false,
              "sibName": "harf_4_1",
              "sibNo": 2
             },
             {
              "ar": "غٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_23.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_23.m4a",
              "header": false,
              "sibName": "harf_4_2",
              "sibNo": 2
             },
             {
              "ar": "قٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_24.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_24.m4a",
              "header": false,
              "sibName": "harf_4_3",
              "sibNo": 2
@@ -12062,28 +12094,28 @@
            "tiles": [
             {
              "ar": "صُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 0
             },
             {
              "ar": "ضُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 0
             },
             {
              "ar": "طُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 0
             },
             {
              "ar": "ظُ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/damme/damme/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 0
@@ -12094,28 +12126,28 @@
            "tiles": [
             {
              "ar": "صُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 1
             },
             {
              "ar": "ضُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 1
             },
             {
              "ar": "طُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 1
             },
             {
              "ar": "ظُو",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/dammenin-uzatilmasi/dammenin-uzatilmasi/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 1
@@ -12126,28 +12158,28 @@
            "tiles": [
             {
              "ar": "صٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_25.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_25.m4a",
              "header": false,
              "sibName": "harf_5_0",
              "sibNo": 2
             },
             {
              "ar": "ضٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_26.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_26.m4a",
              "header": false,
              "sibName": "harf_5_1",
              "sibNo": 2
             },
             {
              "ar": "طٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_27.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_27.m4a",
              "header": false,
              "sibName": "harf_5_2",
              "sibNo": 2
             },
             {
              "ar": "ظٌ",
-             "sound": "diyanet/elifba/dammenin-tenvini/karsilastirma/btn_28.m4a",
+             "sound": "diyanet/elifba/dammenin-tenvini/dammenin-tenvini/btn_28.m4a",
              "header": false,
              "sibName": "harf_5_3",
              "sibNo": 2
