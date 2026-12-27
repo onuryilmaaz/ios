@@ -119,17 +119,18 @@ func learnMarkdown(_ text: String) -> AttributedString {
 func learnMarkedArabic(_ marked: String, size: Double, color: Color, accent: Color) -> AttributedString {
   var out = AttributedString()
   var inside = false
-  var buffer = ""
+  var buffer = String.UnicodeScalarView()
   func flush() {
     guard !buffer.isEmpty else { return }
-    var piece = AttributedString(QuranFont.text(buffer))
+    var piece = AttributedString(QuranFont.text(String(buffer)))
     piece.font = .custom(QuranFont.name, size: size)
     piece.foregroundColor = inside ? accent : color
     out.append(piece)
-    buffer = ""
+    buffer.removeAll()
   }
-  for character in marked {
-    if character == "{" { flush(); inside = true } else if character == "}" { flush(); inside = false } else { buffer.append(character) }
+  // Karakter değil skaler: hareke ya da birleştirici `{` işaretine yapışınca tek karakter sayılır ve parantez ekranda görünürdü.
+  for scalar in marked.unicodeScalars {
+    if scalar == "{" { flush(); inside = true } else if scalar == "}" { flush(); inside = false } else { buffer.append(scalar) }
   }
   flush()
   return out

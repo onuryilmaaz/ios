@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import Salah
@@ -273,6 +274,75 @@ struct DiyanetPackStoreTests {
 struct LearnDiyanetBuilderTests {
   private func ref(_ id: String, _ section: LearnSection) throws -> DiyanetLessonRef {
     try #require(LearnDiyanetPlan.ref(id, section: section))
+  }
+
+  /// İşaret parantezleri ekrana çıkmaz; hareke parantezden hemen sonra gelse de (İdğam dersleri).
+  @Test func markedArabicNeverShowsBraces() throws {
+    var seen = 0
+    for section in [LearnSection.elifba, .tajweed] {
+      for ref in LearnDiyanetPlan.lessons(section) {
+        for marked in ref.tiles.compactMap(\.arMarked) where marked.contains("{") || marked.unicodeScalars.contains("{") {
+          let shown = learnMarkedArabic(marked, size: 20, color: .black, accent: .green)
+          #expect(!shown.unicodeScalars.contains { $0 == "{" || $0 == "}" }, "\(ref.id): \(marked)")
+          #expect(shown.runs.count > 0)
+          seen += 1
+        }
+      }
+    }
+    #expect(seen > 100)
+  }
+
+  /// Hiçbir metin İngilizcede Türkçeye düşmez; mushaf işaretlerinin açıklaması 14 dilde var.
+  @Test func everyTextIsTranslated() throws {
+    let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: #require(Bundle.main.url(forResource: "diyanet-elifba", withExtension: "json"))))
+    var tables = 0
+    func walk(_ value: Any) {
+      if let map = value as? [String: Any] {
+        if let tr = map["tr"] as? String, !tr.isEmpty {
+          tables += 1
+          for language in AppLanguage.allCases { #expect((map[language.rawValue] as? String)?.isEmpty == false, "\(language.rawValue): \(tr)") }
+        }
+        map.values.forEach(walk)
+      } else if let list = value as? [Any] { list.forEach(walk) }
+    }
+    walk(raw)
+    #expect(tables > 400)
+  }
+
+  @Test func turkishLengthMarkIsDrawnAsSmallWaw() {
+    #expect(QuranFont.text("\u{062F}\u{064E}\u{0627}\u{0648}\u{064F}\u{06EB}\u{062F}").unicodeScalars.contains("\u{06E5}"))
+  }
+
+  /// "Yazılışı / Okunuşu" satırının iki karosu aynı okunur: aynı soruda ikisi birden şık olmaz.
+  @Test func writtenAndSpokenPairIsNeverInOneQuestion() throws {
+    var checked = 0
+    for ref in LearnDiyanetPlan.lessons(.tajweed) {
+      let rows = LearnDiyanetBuilder.pairRows(ref)
+      guard !rows.isEmpty else { continue }
+      let row = Dictionary(LearnDiyanetBuilder.candidates(ref).map { ($0.arabic, rows[$0.index]) }, uniquingKeysWith: { a, _ in a })
+      for case .choice(let choice) in LearnDiyanetBuilder.exercise(ref) {
+        let answer = choice.options[choice.correct].arabic ?? ""
+        let same = choice.options.filter { row[$0.arabic ?? ""] == row[answer] }
+        #expect(same.count == 1, "\(ref.id): \(answer)")
+        checked += 1
+      }
+    }
+    #expect(checked > 20)
+  }
+
+  /// Şıklar aynı türden: harflerin arasında tek kelime durursa cevap biçiminden belli olur.
+  @Test func optionsDoNotRevealTheAnswerByShape() throws {
+    for id in ["harfler/sekilleri", "harfler/pekistirme"] {
+      let steps = try LearnDiyanetBuilder.exercise(ref(id, .elifba))
+      let choices = steps.compactMap { step -> LearnChoiceStep? in if case .choice(let c) = step { c } else { nil } }
+      #expect(choices.count >= 4)
+      for choice in choices {
+        #expect(choice.options.allSatisfy { LearnDiyanetBuilder.letterCount($0.arabic ?? "") > 1 })
+        #expect(Set(choice.options.map { LearnDiyanetBuilder.isWord($0.arabic ?? "") }).count == 1)
+      }
+    }
+    #expect(LearnDiyanetBuilder.letterCount("هـ") == 1)
+    #expect(LearnDiyanetBuilder.letterCount("بَ") == 1)
   }
 
   @Test func boardKeepsHeadersMarkedLettersAndRhythm() throws {

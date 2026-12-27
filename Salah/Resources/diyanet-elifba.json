@@ -26,7 +26,8 @@
       "ms": "Prakata",
       "bn": "মুখবন্ধ",
       "hi": "प्राक्कथन",
-      "th": "คำนำ"
+      "th": "คำนำ",
+      "en": "Foreword"
      },
      "lessons": [
       {
@@ -46,7 +47,8 @@
         "ms": "Prakata",
         "bn": "মুখবন্ধ",
         "hi": "प्राक्कथन",
-        "th": "คำนำ"
+        "th": "คำนำ",
+        "en": "Foreword"
        },
        "titleSound": "diyanet/onsoz/baslik.m4a",
        "groups": [
@@ -64,7 +66,8 @@
           "ms": "Segala puji bagi Tuhan kita yang memimpin manusia dengan kitab-kitab yang diturunkan-Nya; selawat dan salam ke atas para nabi yang mempertemukan manusia dengan kitab-kitab itu dan ke atas Nabi kita.",
           "bn": "আমাদের রবের জন্য সকল প্রশংসা, যিনি তাঁর অবতীর্ণ কিতাবের মাধ্যমে মানবতার হাত ধরেন; সেই নবীদের প্রতি দরুদ ও সালাম, যাঁরা মানবতাকে কিতাবের সঙ্গে মিলিয়েছেন, এবং আমাদের নবীর প্রতি।",
           "hi": "हमारे रब के लिए हम्द है, जो अपनी उतारी हुई किताबों के ज़रिये इंसानियत का हाथ थामता है; उन नबियों पर दरूद और सलाम हो जिन्होंने इंसानियत को किताबों से मिलाया, और हमारे नबी पर।",
-          "th": "ขอสรรเสริญพระเจ้าของเราผู้ทรงจูงมือมนุษยชาติด้วยคัมภีร์ที่พระองค์ทรงประทานลงมา ขอความสันติและพรจงมีแด่บรรดานบีผู้ทำให้มนุษยชาติได้พบกับคัมภีร์ และแด่ท่านนบีของเรา"
+          "th": "ขอสรรเสริญพระเจ้าของเราผู้ทรงจูงมือมนุษยชาติด้วยคัมภีร์ที่พระองค์ทรงประทานลงมา ขอความสันติและพรจงมีแด่บรรดานบีผู้ทำให้มนุษยชาติได้พบกับคัมภีร์ และแด่ท่านนบีของเรา",
+          "en": "Praise be to our Lord, who takes humanity by the hand through the books He has sent down; blessings and peace be upon our Prophet and upon all the prophets who brought those books to humanity."
          },
          "preNoteSound": "diyanet/onsoz/paragraf_1.m4a",
          "rows": []
@@ -83,7 +86,8 @@
           "ms": "Beriman kepada kitab-kitab menjadi punca pelbagai tanggungjawab dalam dunia keimanan kita. Tanggungjawab yang utama ialah membaca Al-Quran.",
           "bn": "কিতাবসমূহের প্রতি ঈমান আনা আমাদের বিশ্বাসজগতে নানা দায়িত্বের উৎস। এই দায়িত্বগুলোর মধ্যে প্রথম দায়িত্ব হলো পবিত্র কুরআন পাঠ করা।",
           "hi": "किताबों पर ईमान लाना हमारी आस्था की दुनिया में अलग-अलग ज़िम्मेदारियों का स्रोत है। इन ज़िम्मेदारियों में सबसे पहली ज़िम्मेदारी क़ुरआन करीम पढ़ना है।",
-          "th": "การศรัทธาต่อคัมภีร์เป็นที่มาของหน้าที่ต่าง ๆ ในโลกแห่งความเชื่อของเรา และหน้าที่ข้อแรกคือการอ่านอัลกุรอานอันทรงเกียรติ"
+          "th": "การศรัทธาต่อคัมภีร์เป็นที่มาของหน้าที่ต่าง ๆ ในโลกแห่งความเชื่อของเรา และหน้าที่ข้อแรกคือการอ่านอัลกุรอานอันทรงเกียรติ",
+          "en": "Belief in the books gives rise to several responsibilities in our life of faith. The first of these is reading the Noble Qur'an."
          },
          "preNoteSound": "diyanet/onsoz/paragraf_2.m4a",
          "rows": []
@@ -102,7 +106,8 @@
           "ms": "Beberapa tahun kebelakangan ini kelihatan bahawa keinginan dan usaha untuk mempelajari Al-Quran di negara kita semakin meningkat. Terutamanya dengan kemasukan mata pelajaran Al-Quran sebagai pelajaran pilihan di sekolah kita, keperluan terhadap karya yang bermutu dan sistematik untuk membimbing proses ini bertambah lagi. Karya yang kami sediakan ini bertujuan menjawab keperluan tersebut dengan baik.",
           "bn": "সাম্প্রতিক বছরগুলোতে আমাদের দেশে পবিত্র কুরআন শেখার আগ্রহ ও প্রচেষ্টা বেড়েছে বলে লক্ষ করা যায়। বিশেষ করে আমাদের বিদ্যালয়গুলোতে পবিত্র কুরআন বিষয়টি ঐচ্ছিক বিষয় হিসেবে যুক্ত হওয়ায় এই প্রক্রিয়ার পথপ্রদর্শক মানসম্পন্ন ও সুশৃঙ্খল কাজের প্রয়োজন আরও বেড়েছে। আমাদের প্রস্তুত করা এই কাজ সেই প্রয়োজনের সঠিক উত্তর দিতে চায়।",
           "hi": "हाल के वर्षों में हमारे देश में क़ुरआन करीम सीखने की चाह और कोशिशों में बढ़ोतरी दिखाई देती है। ख़ास तौर पर हमारे स्कूलों में क़ुरआन करीम के विषय का वैकल्पिक विषय के रूप में शामिल होना इस प्रक्रिया का मार्गदर्शन करने वाले स्तरीय और व्यवस्थित कामों की ज़रूरत को और बढ़ा गया है। हमारा तैयार किया हुआ यह काम इसी ज़रूरत का सही जवाब देने का इरादा रखता है।",
-          "th": "ในช่วงไม่กี่ปีที่ผ่านมา ประเทศของเรามีความปรารถนาและความพยายามในการเรียนอัลกุรอานเพิ่มขึ้นอย่างเห็นได้ชัด โดยเฉพาะการที่วิชาอัลกุรอานอยู่ในโรงเรียนของเราเป็นวิชาเลือก ยิ่งทำให้ต้องการผลงานที่มีคุณภาพและเป็นระบบเพื่อนำทางกระบวนการนี้มากขึ้น ผลงานที่เราจัดทำนี้มุ่งตอบสนองความต้องการดังกล่าวอย่างถูกต้อง"
+          "th": "ในช่วงไม่กี่ปีที่ผ่านมา ประเทศของเรามีความปรารถนาและความพยายามในการเรียนอัลกุรอานเพิ่มขึ้นอย่างเห็นได้ชัด โดยเฉพาะการที่วิชาอัลกุรอานอยู่ในโรงเรียนของเราเป็นวิชาเลือก ยิ่งทำให้ต้องการผลงานที่มีคุณภาพและเป็นระบบเพื่อนำทางกระบวนการนี้มากขึ้น ผลงานที่เราจัดทำนี้มุ่งตอบสนองความต้องการดังกล่าวอย่างถูกต้อง",
+          "en": "In recent years the wish to learn the Noble Qur'an, and the effort put into it, have clearly grown in our country. The Qur'an being offered as an elective subject in schools has further increased the need for sound, systematic material to guide this process. This work aims to answer that need well."
          },
          "preNoteSound": "diyanet/onsoz/paragraf_3.m4a",
          "rows": []
@@ -121,7 +126,8 @@
           "ms": "Seperti dalam setiap kegiatan pengajaran, proses mempelajari Al-Quran juga mesti mengandungi tiga prinsip yang tidak boleh ditinggalkan: pengetahuan yang betul, kaedah yang betul dan amalan yang betul. Kebenaran pengetahuan menjamin kesihatan tingkah laku dan kemahiran yang diperoleh; kebenaran kaedah memudahkan pemerolehan dan penerimaan pengetahuan; kebenaran amalan pula membolehkan pengetahuan lebih cepat menjadi tingkah laku. Karya yang berada di tangan anda ini disediakan berdasarkan ketiga-tiga prinsip ini.",
           "bn": "প্রতিটি শিক্ষাকার্যক্রমের মতো পবিত্র কুরআন শেখার প্রক্রিয়াতেও তিনটি অপরিহার্য নীতি থাকা উচিত: সঠিক জ্ঞান, সঠিক পদ্ধতি এবং সঠিক চর্চা। জ্ঞানের সঠিকতা অর্জিত আচরণ ও দক্ষতার সুস্থতা নিশ্চিত করে; পদ্ধতির সঠিকতা জ্ঞান অর্জন ও গ্রহণ সহজ করে; চর্চার সঠিকতা জ্ঞানকে আরও দ্রুত আচরণে রূপান্তরিত করে। আপনার হাতে থাকা এই কাজ এই তিন নীতির ভিত্তিতে প্রস্তুত করা হয়েছে।",
           "hi": "हर शिक्षण गतिविधि की तरह क़ुरआन करीम सीखने की प्रक्रिया में भी तीन अनिवार्य सिद्धांत होने चाहिए: सही जानकारी, सही तरीक़ा और सही अमल। जानकारी की सच्चाई प्राप्त होने वाले व्यवहार और कौशल की सेहत सुनिश्चित करती है; तरीक़े की सच्चाई जानकारी पाने और उसे स्वीकार करने को आसान बनाती है; अमल की सच्चाई जानकारी को ज़्यादा तेज़ी से व्यवहार में बदलना संभव बनाती है। आपके हाथ में मौजूद यह काम इन्हीं तीन सिद्धांतों के आधार पर तैयार किया गया है।",
-          "th": "เช่นเดียวกับกิจกรรมการสอนทุกอย่าง กระบวนการเรียนอัลกุรอานต้องมีหลักการที่ขาดไม่ได้สามประการ คือ ความรู้ที่ถูกต้อง วิธีการที่ถูกต้อง และการปฏิบัติที่ถูกต้อง ความถูกต้องของความรู้ทำให้พฤติกรรมและทักษะที่ได้รับมีความสมบูรณ์ ความถูกต้องของวิธีการทำให้การได้มาและการยอมรับความรู้ง่ายขึ้น ความถูกต้องของการปฏิบัติทำให้ความรู้ถูกเปลี่ยนเป็นพฤติกรรมได้เร็วขึ้น ผลงานที่อยู่ในมือท่านนี้จัดทำขึ้นบนหลักการสามประการนี้"
+          "th": "เช่นเดียวกับกิจกรรมการสอนทุกอย่าง กระบวนการเรียนอัลกุรอานต้องมีหลักการที่ขาดไม่ได้สามประการ คือ ความรู้ที่ถูกต้อง วิธีการที่ถูกต้อง และการปฏิบัติที่ถูกต้อง ความถูกต้องของความรู้ทำให้พฤติกรรมและทักษะที่ได้รับมีความสมบูรณ์ ความถูกต้องของวิธีการทำให้การได้มาและการยอมรับความรู้ง่ายขึ้น ความถูกต้องของการปฏิบัติทำให้ความรู้ถูกเปลี่ยนเป็นพฤติกรรมได้เร็วขึ้น ผลงานที่อยู่ในมือท่านนี้จัดทำขึ้นบนหลักการสามประการนี้",
+          "en": "Like every teaching activity, learning the Noble Qur'an must rest on three essential principles: correct knowledge, correct method and correct practice. Correct knowledge makes the skill to be gained sound; correct method makes knowledge easier to acquire and accept; correct practice turns knowledge into skill more quickly. This work was prepared on the basis of these three principles."
          },
          "preNoteSound": "diyanet/onsoz/paragraf_4.m4a",
          "rows": []
@@ -140,7 +146,8 @@
           "ms": "Selepas penilaian di atas, kami ingin menarik perhatian kepada garis panduan pelaksanaan bagi karya kami yang bertajuk “Saya Belajar Al-Quran”.",
           "bn": "উপরের মূল্যায়নের পর আমরা আমাদের «আমি কুরআন শিখছি» নামের কাজের প্রয়োগনীতির দিকে মনোযোগ আকর্ষণ করতে চাই।",
           "hi": "उपरोक्त मूल्यांकन के बाद हम अपने काम «मैं क़ुरआन सीख रहा हूँ» से जुड़े अमल के उसूलों की ओर ध्यान दिलाना चाहते हैं।",
-          "th": "หลังจากการประเมินข้างต้น เราขอเรียกความสนใจต่อหลักการปฏิบัติของผลงานของเราที่ชื่อ “ฉันเรียนอัลกุรอาน”"
+          "th": "หลังจากการประเมินข้างต้น เราขอเรียกความสนใจต่อหลักการปฏิบัติของผลงานของเราที่ชื่อ “ฉันเรียนอัลกุรอาน”",
+          "en": "Following the points above, we would like to draw attention to the principles for using our work \"I Am Learning the Qur'an\"."
          },
          "preNoteSound": "diyanet/onsoz/paragraf_5.m4a",
          "rows": []
@@ -159,7 +166,8 @@
           "ms": "GARIS PANDUAN PELAKSANAAN",
           "bn": "প্রয়োগনীতি",
           "hi": "अमल के उसूल",
-          "th": "หลักการปฏิบัติ"
+          "th": "หลักการปฏิบัติ",
+          "en": "PRINCIPLES OF PRACTICE"
          },
          "preNoteSound": "diyanet/onsoz/uygulamaesaslari.m4a",
          "rows": []
@@ -178,7 +186,8 @@
           "ms": "Pengajaran Al-Quran ialah proses yang dijalankan di bawah bimbingan pakar. Oleh itu:",
           "bn": "কুরআন শিক্ষা একজন বিশেষজ্ঞের নির্দেশনায় পরিচালিত প্রক্রিয়া। এ থেকেই:",
           "hi": "क़ुरआन की तालीम विशेषज्ञ के मार्गदर्शन में चलने वाली प्रक्रिया है। इसी आधार पर:",
-          "th": "การสอนอัลกุรอานเป็นกระบวนการที่ดำเนินการภายใต้การแนะนำของผู้เชี่ยวชาญ ดังนั้น"
+          "th": "การสอนอัลกุรอานเป็นกระบวนการที่ดำเนินการภายใต้การแนะนำของผู้เชี่ยวชาญ ดังนั้น",
+          "en": "Teaching the Qur'an is a process to be carried out under the guidance of an expert. Accordingly:"
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama.m4a",
          "rows": []
@@ -197,7 +206,8 @@
           "ms": "1. Sepanjang pembelajaran, perlu ditekankan bahawa kemahiran membaca Al-Quran mudah diperoleh; jangan menggunakan ungkapan yang bertentangan.",
           "bn": "1. কাজের সময় জোর দিয়ে বলা উচিত যে কুরআন পড়ার দক্ষতা সহজেই অর্জন করা যায়; এর বিপরীত কথা বলা উচিত নয়।",
           "hi": "1. पूरे काम के दौरान इस बात पर ज़ोर दिया जाए कि क़ुरआन पढ़ने का कौशल आसानी से हासिल हो सकता है; इसके उलट बातें न कही जाएँ।",
-          "th": "1. ตลอดการเรียนควรเน้นว่าทักษะการอ่านอัลกุรอานได้มาอย่างง่ายดาย และไม่ควรใช้ถ้อยคำที่ตรงข้ามกัน"
+          "th": "1. ตลอดการเรียนควรเน้นว่าทักษะการอ่านอัลกุรอานได้มาอย่างง่ายดาย และไม่ควรใช้ถ้อยคำที่ตรงข้ามกัน",
+          "en": "1. Throughout the work, it should be stressed that the skill of reading the Qur'an can be gained easily; statements to the contrary should be avoided."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_1.m4a",
          "rows": []
@@ -216,7 +226,8 @@
           "ms": "2. Dalam pengajaran, elakkan ungkapan harian yang tidak baku (dalam bahasa Turki contohnya “üstün, esre, ötre, asar, çeker, durak”); gunakan istilah bidang itu sendiri (fathah, kasrah, dammah, mad, waqaf dan sebagainya).",
           "bn": "2. শিক্ষাদানে তুরস্কের আঞ্চলিক কথ্য শব্দ (যেমন «üstün, esre, ötre, asar, çeker, durak») বিশেষভাবে এড়িয়ে চলা উচিত; এর পরিবর্তে এই বিষয়ের নিজস্ব পরিভাষা (ফাতহা, কাসরা, দাম্মা, মাদ, ওয়াক্‌ফ ইত্যাদি) ব্যবহার করা উচিত।",
           "hi": "2. तालीम में तुर्की के आम बोलचाल के शब्दों (जैसे «üstün, esre, ötre, asar, çeker, durak») से ख़ास तौर पर बचा जाए; उनकी जगह इस विषय के अपने पारिभाषिक शब्द (फ़तहा, कसरा, ज़म्मा, मद्द, वक़्फ़ आदि) इस्तेमाल किए जाएँ।",
-          "th": "2. ในการสอนควรหลีกเลี่ยงถ้อยคำภาษาพูดโดยเฉพาะ (เช่นในภาษาตุรกี “üstün, esre, ötre, asar, çeker, durak”) และควรใช้ศัพท์เฉพาะของวิชานี้แทน (ฟัตหะฮ์ กัสเราะฮ์ ฎ็อมมะฮ์ มัด วักฟ์ ฯลฯ)"
+          "th": "2. ในการสอนควรหลีกเลี่ยงถ้อยคำภาษาพูดโดยเฉพาะ (เช่นในภาษาตุรกี “üstün, esre, ötre, asar, çeker, durak”) และควรใช้ศัพท์เฉพาะของวิชานี้แทน (ฟัตหะฮ์ กัสเราะฮ์ ฎ็อมมะฮ์ มัด วักฟ์ ฯลฯ)",
+          "en": "2. In teaching, local terms (üstün, esre, ötre, asar, çeker, durak and so on) should be avoided in particular; the field's own terms (fatḥah, kesra, damme, madd, waqf and so on) should be used instead."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_2.m4a",
          "rows": []
@@ -235,7 +246,8 @@
           "ms": "3. Sepanjang proses, elakkan tergesa-gesa (ingin segera membaca Al-Quran) dan biarkan pelajar merasai kenikmatan belajar Al-Quran.",
           "bn": "3. পুরো প্রক্রিয়ায় তাড়াহুড়া (যত দ্রুত সম্ভব কুরআন পড়তে চলে যাওয়ার চেষ্টা) থেকে বিরত থাকা উচিত এবং শিক্ষার্থীকে কুরআন শেখার আনন্দ অনুভব করতে দেওয়া উচিত।",
           "hi": "3. पूरी प्रक्रिया में जल्दबाज़ी (जल्द से जल्द क़ुरआन पढ़ने पर आ जाने) से बचा जाए और सीखने वाले को क़ुरआन सीखने का आनंद महसूस करने दिया जाए।",
-          "th": "3. ตลอดกระบวนการควรหลีกเลี่ยงความรีบร้อน (การอยากข้ามไปอ่านอัลกุรอานให้เร็วที่สุด) และให้ผู้เรียนได้สัมผัสความสุขของการเรียนอัลกุรอาน"
+          "th": "3. ตลอดกระบวนการควรหลีกเลี่ยงความรีบร้อน (การอยากข้ามไปอ่านอัลกุรอานให้เร็วที่สุด) และให้ผู้เรียนได้สัมผัสความสุขของการเรียนอัลกุรอาน",
+          "en": "3. Haste (moving on to reading the Qur'an as soon as possible) should be avoided throughout; the learner should be allowed to enjoy learning the Qur'an."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_3.m4a",
          "rows": []
@@ -254,7 +266,8 @@
           "ms": "4. Pembelajaran mesti sistematik dan topik yang saling berkaitan dibincangkan bersama. (Fathah – Pemanjangan fathah – Tanwin fathah dan sebagainya)",
           "bn": "4. কাজ সুশৃঙ্খল হওয়া উচিত এবং পরস্পর সম্পর্কিত বিষয়গুলো একসঙ্গে পড়ানো উচিত। (যবর - যবর টেনে পড়া - যবরের তানউইন ইত্যাদি)",
           "hi": "4. काम व्यवस्थित होना चाहिए और आपस में जुड़े विषय एक साथ पढ़ाए जाने चाहिए। (ज़बर - ज़बर को खींचना - ज़बर का तनवीन आदि)",
-          "th": "4. การเรียนควรเป็นระบบ และหัวข้อที่เกี่ยวข้องกันควรเรียนไปด้วยกัน (ฟัตหะฮ์ - การลากเสียงฟัตหะฮ์ - ตันวีนของฟัตหะฮ์ ฯลฯ)"
+          "th": "4. การเรียนควรเป็นระบบ และหัวข้อที่เกี่ยวข้องกันควรเรียนไปด้วยกัน (ฟัตหะฮ์ - การลากเสียงฟัตหะฮ์ - ตันวีนของฟัตหะฮ์ ฯลฯ)",
+          "en": "4. The work should be systematic, and related topics should be covered together. (Fatḥah - Lengthened fatḥah - Fatḥah tanwīn and so on)"
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_4.m4a",
          "rows": []
@@ -273,7 +286,8 @@
           "ms": "5. Perhatikan sifat peribadi dalam pembelajaran; pelajar tidak boleh diadu sesama mereka.",
           "bn": "5. শেখার ব্যক্তিগত বৈশিষ্ট্য মাথায় রাখা উচিত; শিক্ষার্থীদের নিজেদের মধ্যে প্রতিযোগিতায় নামানো উচিত নয়।",
           "hi": "5. सीखने की व्यक्तिगत प्रकृति को ध्यान में रखा जाए, विद्यार्थियों को आपस में प्रतिस्पर्धा में न डाला जाए।",
-          "th": "5. ควรคำนึงถึงความเป็นรายบุคคลของการเรียนรู้ และไม่ควรให้ผู้เรียนแข่งขันกันเอง"
+          "th": "5. ควรคำนึงถึงความเป็นรายบุคคลของการเรียนรู้ และไม่ควรให้ผู้เรียนแข่งขันกันเอง",
+          "en": "5. It should be kept in mind that learning is individual; students should not be made to compete with one another."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_5.m4a",
          "rows": []
@@ -292,7 +306,8 @@
           "ms": "6. Dengan memerhatikan sikap asal tilawah Al-Quran, latihan dilakukan secara berirama. Kaedah berirama ialah “menggunakan suara secara berkesan dan berhasil dengan memerhatikan nada, keharmonian, ukuran dan lagunya”. Contoh-contoh yang banyak dalam buku ini perlu dilatih bersama pelajar dengan kaedah ini.",
           "bn": "6. কুরআন তিলাওয়াতের মৌলিক ধরন মাথায় রেখে অনুশীলন ছন্দোবদ্ধ পদ্ধতিতে করা উচিত। ছন্দোবদ্ধ পদ্ধতি হলো «স্বর, সামঞ্জস্য, পরিমাপ ও সুরের দিকে নজর রেখে কণ্ঠকে কার্যকর ও ফলপ্রসূভাবে ব্যবহার করা»। বইয়ে থাকা প্রচুর উদাহরণ শিক্ষার্থীদের সঙ্গে এই পদ্ধতিতে অনুশীলন করা উচিত।",
           "hi": "6. क़ुरआन की तिलावत के असल अंदाज़ को ध्यान में रखते हुए अभ्यास लयबद्ध तरीक़े से किया जाए। लयबद्ध तरीक़ा यह है कि «स्वर, सामंजस्य, माप और राग का ध्यान रखते हुए आवाज़ को प्रभावी और उपयोगी ढंग से इस्तेमाल किया जाए»। किताब में मौजूद बहुत सारे उदाहरणों का अभ्यास विद्यार्थियों के साथ इसी तरीक़े से किया जाए।",
-          "th": "6. โดยคำนึงถึงลีลาดั้งเดิมของการตะลาวะฮ์อัลกุรอาน ควรฝึกด้วยวิธีเป็นจังหวะ วิธีเป็นจังหวะคือ “การใช้เสียงอย่างมีประสิทธิภาพและเกิดผล โดยใส่ใจต่อระดับเสียง ความกลมกลืน ขนาด และทำนอง” ตัวอย่างมากมายในหนังสือควรฝึกกับผู้เรียนด้วยวิธีนี้"
+          "th": "6. โดยคำนึงถึงลีลาดั้งเดิมของการตะลาวะฮ์อัลกุรอาน ควรฝึกด้วยวิธีเป็นจังหวะ วิธีเป็นจังหวะคือ “การใช้เสียงอย่างมีประสิทธิภาพและเกิดผล โดยใส่ใจต่อระดับเสียง ความกลมกลืน ขนาด และทำนอง” ตัวอย่างมากมายในหนังสือควรฝึกกับผู้เรียนด้วยวิธีนี้",
+          "en": "6. Respecting the distinctive manner of Qur'an recitation, the work should follow the rhythmic method. The rhythmic method means \"using the voice effectively and efficiently, with attention to its tone, harmony, measure and melody\". The many examples in the book should be practised with students in this way."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_6.m4a",
          "rows": []
@@ -311,7 +326,8 @@
           "ms": "Kami memohon kepada Allah Yang Maha Tinggi agar karya kami memberi sumbangan positif kepada proses mempelajari Al-Quran dan membimbing kepada persahabatan yang kekal dengan Al-Quran, serta kami doakan kejayaan buat para pelajar dan pengajar kami.",
           "bn": "আমরা মহান আল্লাহর কাছে প্রার্থনা করি, আমাদের এই কাজ যেন কুরআন শেখার প্রক্রিয়ায় ইতিবাচক অবদান রাখে এবং কুরআনের সঙ্গে স্থায়ী বন্ধুত্বের পথ দেখায়; আর আমাদের শিক্ষার্থী ও শিক্ষকদের সাফল্য কামনা করি।",
           "hi": "हम अल्लाह तआला से दुआ करते हैं कि हमारा यह काम क़ुरआन सीखने की प्रक्रिया में सकारात्मक योगदान दे और क़ुरआन के साथ स्थायी दोस्ती की राह दिखाए, और अपने विद्यार्थियों और शिक्षकों के लिए कामयाबी की कामना करते हैं।",
-          "th": "เราขอต่อพระเจ้าผู้สูงสุดให้ผลงานของเรามีส่วนช่วยทางบวกต่อกระบวนการเรียนอัลกุรอาน และนำไปสู่มิตรภาพที่ยั่งยืนกับอัลกุรอาน และขออวยพรให้ผู้เรียนและผู้สอนของเราประสบความสำเร็จ"
+          "th": "เราขอต่อพระเจ้าผู้สูงสุดให้ผลงานของเรามีส่วนช่วยทางบวกต่อกระบวนการเรียนอัลกุรอาน และนำไปสู่มิตรภาพที่ยั่งยืนกับอัลกุรอาน และขออวยพรให้ผู้เรียนและผู้สอนของเราประสบความสำเร็จ",
+          "en": "We pray that Allah Almighty makes this work a positive contribution to learning the Qur'an and a guide to a lasting friendship with it, and we wish our students and teachers success."
          },
          "preNoteSound": "diyanet/onsoz/esaslari_aciklama_son.m4a",
          "rows": []
@@ -337,7 +353,8 @@
       "ms": "Pengenalan",
       "bn": "ভূমিকা",
       "hi": "भूमिका",
-      "th": "บทนำ"
+      "th": "บทนำ",
+      "en": "Introduction"
      },
      "lessons": [
       {
@@ -357,7 +374,8 @@
         "ms": "Pengenalan",
         "bn": "ভূমিকা",
         "hi": "भूमिका",
-        "th": "บทนำ"
+        "th": "บทนำ",
+        "en": "Introduction"
        },
        "titleSound": "diyanet/giris/giris.m4a",
        "groups": [
@@ -375,7 +393,8 @@
           "ms": "“Allah telah menurunkan perkataan yang paling baik.”\n[Az-Zumar, 39/23]",
           "bn": "«আল্লাহ সর্বোত্তম বাণী অবতীর্ণ করেছেন।»\n[আয-যুমার, 39/23]",
           "hi": "«अल्लाह ने सबसे बेहतरीन कलाम उतारा।»\n[अज़-ज़ुमर, 39/23]",
-          "th": "“อัลลอฮ์ทรงประทานถ้อยคำที่ดีที่สุดลงมา”\n[อัซ-ซุมัร, 39/23]"
+          "th": "“อัลลอฮ์ทรงประทานถ้อยคำที่ดีที่สุดลงมา”\n[อัซ-ซุมัร, 39/23]",
+          "en": "\"Allah has sent down the best of speech.\"\n[Zumar, 39/23]"
          },
          "preNoteSound": "diyanet/giris/btn_1.m4a",
          "rows": []
@@ -394,7 +413,8 @@
           "ms": "Membaca Al-Quran bermakna mendengar perkataan yang paling indah. Oleh itu, membaca Al-Quran bagi seorang mukmin ialah salah satu usaha yang paling mudah, paling menyenangkan dan paling menenangkan.",
           "bn": "কুরআন পড়া মানে সর্বোত্তম বাণীতে কান দেওয়া। তাই কুরআন পড়া একজন মুমিনের জন্য সবচেয়ে সহজ, সবচেয়ে আনন্দদায়ক ও সবচেয়ে প্রশান্তিদায়ক প্রচেষ্টাগুলোর একটি।",
           "hi": "क़ुरआन पढ़ना सबसे ख़ूबसूरत कलाम पर कान लगाना है। इसलिए क़ुरआन पढ़ना एक मोमिन के लिए सबसे आसान, सबसे सुखद और सबसे सुकून देने वाली कोशिशों में से एक है।",
-          "th": "การอ่านอัลกุรอานคือการตั้งใจฟังถ้อยคำที่ไพเราะที่สุด ดังนั้นการอ่านอัลกุรอานจึงเป็นความพยายามที่ง่าย น่ายินดี และสงบที่สุดอย่างหนึ่งสำหรับผู้ศรัทธา"
+          "th": "การอ่านอัลกุรอานคือการตั้งใจฟังถ้อยคำที่ไพเราะที่สุด ดังนั้นการอ่านอัลกุรอานจึงเป็นความพยายามที่ง่าย น่ายินดี และสงบที่สุดอย่างหนึ่งสำหรับผู้ศรัทธา",
+          "en": "To read the Qur'an is to listen to the most beautiful of words. For a believer, then, reading the Qur'an is one of the easiest, most enjoyable and most peaceful of efforts."
          },
          "preNoteSound": "diyanet/giris/btn_2.m4a",
          "rows": []
@@ -413,7 +433,8 @@
           "ms": "“Sesungguhnya Kami telah memudahkan Al-Quran ini untuk diambil pengajaran.”\n[Al-Qamar, 54/17]",
           "bn": "«আমি এই কুরআনকে উপদেশ গ্রহণের জন্য অত্যন্ত সহজ করে দিয়েছি।»\n[আল-কামার, 54/17]",
           "hi": "«हमने इस क़ुरआन को नसीहत हासिल करने के लिए बहुत आसान कर दिया है।»\n[अल-क़मर, 54/17]",
-          "th": "“แท้จริงเราได้ทำให้อัลกุรอานนี้ง่ายอย่างยิ่งเพื่อให้ใคร่ครวญ”\n[อัล-เกาะมัร, 54/17]"
+          "th": "“แท้จริงเราได้ทำให้อัลกุรอานนี้ง่ายอย่างยิ่งเพื่อให้ใคร่ครวญ”\n[อัล-เกาะมัร, 54/17]",
+          "en": "\"We have made this Qur'an very easy, so that people may take heed.\"\n[Qamar, 54/17]"
          },
          "preNoteSound": "diyanet/giris/btn_3.m4a",
          "rows": []
@@ -432,7 +453,8 @@
           "ms": "Kitab kita mudah dan juga memudahkan. Tentu sahaja perjalanan belajar Al-Quran kita memerlukan usaha dan kerja keras. Namun usaha dan kerja keras itu tidak boleh dikatakan sukar, kerana Tuhan kita telah memudahkan kitab ini.",
           "bn": "আমাদের কিতাব সহজও এবং সহজকারীও। অবশ্যই কুরআন শেখার আমাদের যাত্রায় চেষ্টা ও পরিশ্রম দরকার। কিন্তু এই চেষ্টা ও পরিশ্রমকে কঠিন বলা যায় না, কারণ আমাদের রব এই কিতাবকে সহজ করে দিয়েছেন।",
           "hi": "हमारी किताब आसान भी है और आसान करने वाली भी। बेशक क़ुरआन सीखने का हमारा सफ़र कोशिश और मेहनत माँगता है। लेकिन इन कोशिशों और मेहनत को मुश्किल नहीं कहा जा सकता, क्योंकि हमारे रब ने इस किताब को आसान बना दिया है।",
-          "th": "คัมภีร์ของเราทั้งง่ายและทำให้ง่าย แน่นอนว่าการเดินทางเรียนอัลกุรอานของเราต้องอาศัยความพยายามและการทำงาน แต่ความพยายามและการทำงานนี้ไม่อาจเรียกว่ายาก เพราะพระเจ้าของเราทรงทำให้คัมภีร์นี้ง่ายแล้ว"
+          "th": "คัมภีร์ของเราทั้งง่ายและทำให้ง่าย แน่นอนว่าการเดินทางเรียนอัลกุรอานของเราต้องอาศัยความพยายามและการทำงาน แต่ความพยายามและการทำงานนี้ไม่อาจเรียกว่ายาก เพราะพระเจ้าของเราทรงทำให้คัมภีร์นี้ง่ายแล้ว",
+          "en": "Our Book is both easy and makes things easy. Our journey of learning the Qur'an does of course call for effort and study. But this effort cannot be called hard, because our Lord has made this Book easy."
          },
          "preNoteSound": "diyanet/giris/btn_4.m4a",
          "rows": []
@@ -451,7 +473,8 @@
           "ms": "ISTI'ADHAH",
           "bn": "ইসতিআযা",
           "hi": "इस्तिआज़ा",
-          "th": "อิสติอาซะฮ์"
+          "th": "อิสติอาซะฮ์",
+          "en": "ISTIʿĀDHAH"
          },
          "preNoteSound": "diyanet/giris/istiaze.m4a",
          "rows": []
@@ -470,7 +493,8 @@
           "ms": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n“Apabila engkau membaca Al-Quran, mohonlah perlindungan kepada Allah daripada syaitan yang direjam.”\n[An-Nahl, 16/98]",
           "bn": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n«যখন তুমি কুরআন পড়ো, তখন বিতাড়িত শয়তান থেকে আল্লাহর কাছে আশ্রয় চাও।»\n[আন-নাহল, 16/98]",
           "hi": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n«जब तुम क़ुरआन पढ़ो तो धिक्कारे हुए शैतान से अल्लाह की पनाह माँगो।»\n[अन-नहल, 16/98]",
-          "th": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n“เมื่อเจ้าอ่านอัลกุรอาน จงขอความคุ้มครองต่ออัลลอฮ์จากชัยฎอนที่ถูกสาป”\n[อัน-นะห์ล, 16/98]"
+          "th": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n“เมื่อเจ้าอ่านอัลกุรอาน จงขอความคุ้มครองต่ออัลลอฮ์จากชัยฎอนที่ถูกสาป”\n[อัน-นะห์ล, 16/98]",
+          "en": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n\n\"When you read the Qur'an, seek refuge in Allah from the accursed Satan.\"\n[Nahl, 16/98]"
          },
          "preNoteSound": "diyanet/giris/istiaze_1.m4a",
          "rows": []
@@ -489,7 +513,8 @@
           "ms": "Kita memulakan bacaan Al-Quran dengan isti'adhah, iaitu dengan mengucapkan “A'udhu billahi minash-shaitanir-rajim”. Dengan isti'adhah kita menyatakan bahawa kita berlindung kepada Allah daripada syaitan yang direjam.",
           "bn": "আমরা কুরআন পড়া শুরু করি ইসতিআযা দিয়ে, অর্থাৎ «আউযুবিল্লাহি মিনাশ-শাইতানির-রাজীম» বলে। ইসতিআযার মাধ্যমে আমরা প্রকাশ করি যে বিতাড়িত শয়তান থেকে আমরা আল্লাহর আশ্রয় চাই।",
           "hi": "हम क़ुरआन पढ़ने की शुरुआत इस्तिआज़ा से करते हैं, यानी «अऊज़ु बिल्लाहि मिनश-शैतानिर-रजीम» कहकर। इस्तिआज़ा से हम ज़ाहिर करते हैं कि हम धिक्कारे हुए शैतान से अल्लाह की पनाह माँगते हैं।",
-          "th": "เราเริ่มอ่านอัลกุรอานด้วยอิสติอาซะฮ์ คือกล่าวว่า “อะอูซุบิลลาฮิ มินัช-ชัยฎอนิร-รอญีม” ด้วยอิสติอาซะฮ์เราแสดงว่าเราขอความคุ้มครองต่ออัลลอฮ์จากชัยฎอนที่ถูกสาป"
+          "th": "เราเริ่มอ่านอัลกุรอานด้วยอิสติอาซะฮ์ คือกล่าวว่า “อะอูซุบิลลาฮิ มินัช-ชัยฎอนิร-รอญีม” ด้วยอิสติอาซะฮ์เราแสดงว่าเราขอความคุ้มครองต่ออัลลอฮ์จากชัยฎอนที่ถูกสาป",
+          "en": "We begin reading the Qur'an with the istiʿādhah, that is, by saying \"aʿūdhu billāhi mina'sh-shayṭāni'r-rajīm\". With it we declare that we \"seek refuge in Allah from the accursed Satan\"."
          },
          "preNoteSound": "diyanet/giris/istiaze_2.m4a",
          "rows": []
@@ -508,7 +533,8 @@
           "ms": "BASMALAH",
           "bn": "বিসমিল্লাহ",
           "hi": "बिस्मिल्लाह",
-          "th": "บัสมะละฮ์"
+          "th": "บัสมะละฮ์",
+          "en": "BASMALAH"
          },
          "preNoteSound": "diyanet/giris/besmele.m4a",
          "rows": []
@@ -527,7 +553,8 @@
           "ms": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n“Dengan nama Allah Yang Maha Pengasih, lagi Maha Penyayang.”\n[Al-Fatihah, 1/1]",
           "bn": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n«পরম করুণাময়, অতি দয়ালু আল্লাহর নামে।»\n[আল-ফাতিহা, 1/1]",
           "hi": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n«अल्लाह के नाम से जो बड़ा मेहरबान, निहायत रहम वाला है।»\n[अल-फ़ातिहा, 1/1]",
-          "th": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n“ด้วยพระนามของอัลลอฮ์ ผู้ทรงเมตตากรุณา ผู้ทรงปรานี”\n[อัล-ฟาติหะฮ์, 1/1]"
+          "th": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n“ด้วยพระนามของอัลลอฮ์ ผู้ทรงเมตตากรุณา ผู้ทรงปรานี”\n[อัล-ฟาติหะฮ์, 1/1]",
+          "en": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\n\n\"In the name of Allah, the Most Gracious, the Most Merciful.\"\n[Fatihah, 1/1]"
          },
          "preNoteSound": "diyanet/giris/besmele_1.m4a",
          "rows": []
@@ -546,7 +573,8 @@
           "ms": "Nabi kita (saw.) menganjurkan agar setiap pekerjaan yang baik dan penting dimulakan dengan basmalah, iaitu dengan menyebut nama Allah.",
           "bn": "আমাদের নবী (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম) প্রতিটি ভালো ও গুরুত্বপূর্ণ কাজ বিসমিল্লাহ দিয়ে, অর্থাৎ আল্লাহর নাম স্মরণ করে শুরু করতে পরামর্শ দিয়েছেন।",
           "hi": "हमारे नबी (सल्लल्लाहु अलैहि व सल्लम) हर अच्छे और अहम काम की शुरुआत बिस्मिल्लाह से, यानी अल्लाह का नाम लेकर, करने की नसीहत फ़रमाते हैं।",
-          "th": "ท่านนบีของเรา (ศ็อลลัลลอฮุอะลัยฮิวะสัลลัม) แนะนำให้เราเริ่มทุกการงานที่ดีและสำคัญด้วยบัสมะละฮ์ คือการเอ่ยพระนามของอัลลอฮ์"
+          "th": "ท่านนบีของเรา (ศ็อลลัลลอฮุอะลัยฮิวะสัลลัม) แนะนำให้เราเริ่มทุกการงานที่ดีและสำคัญด้วยบัสมะละฮ์ คือการเอ่ยพระนามของอัลลอฮ์",
+          "en": "Our Prophet (peace and blessings be upon him) advises us to begin every good and important work with the basmalah, that is, by mentioning the name of Allah."
          },
          "preNoteSound": "diyanet/giris/besmele_2.m4a",
          "rows": []
@@ -565,7 +593,8 @@
           "ms": "Mengucapkan basmalah, dalam erti tertentu, ialah memohon pertolongan Allah dalam pekerjaan kita.",
           "bn": "বিসমিল্লাহ বলা এক অর্থে আমাদের কাজে আল্লাহর সাহায্য চাওয়া।",
           "hi": "बिस्मिल्लाह कहना एक तरह से अपने कामों में अल्लाह की मदद माँगना है।",
-          "th": "การกล่าวบัสมะละฮ์ในแง่หนึ่งคือการขอความช่วยเหลือจากอัลลอฮ์ในการงานของเรา"
+          "th": "การกล่าวบัสมะละฮ์ในแง่หนึ่งคือการขอความช่วยเหลือจากอัลลอฮ์ในการงานของเรา",
+          "en": "Saying the basmalah is, in a sense, asking for Allah's help in what we do."
          },
          "preNoteSound": "diyanet/giris/besmele_3.m4a",
          "rows": []
@@ -584,7 +613,8 @@
           "ms": "APA YANG KITA BACA?",
           "bn": "আমরা কী পড়ি?",
           "hi": "हम क्या पढ़ते हैं?",
-          "th": "เราอ่านอะไร"
+          "th": "เราอ่านอะไร",
+          "en": "WHAT ARE WE READING?"
          },
          "preNoteSound": "diyanet/giris/neokuyoruz.m4a",
          "rows": []
@@ -603,7 +633,8 @@
           "ms": "“Sesungguhnya Al-Quran ini ialah suatu kemuliaan bagimu dan bagi kaummu.”\n[Az-Zukhruf, 43/44]",
           "bn": "«এই কুরআন তোমার জন্য এবং তোমার জাতির জন্য এক মর্যাদা।»\n[আয-যুখরুফ, 43/44]",
           "hi": "«यह क़ुरआन तुम्हारे लिए और तुम्हारी क़ौम के लिए बड़े सम्मान का कारण है।»\n[अज़-ज़ुख़रुफ़, 43/44]",
-          "th": "“แท้จริงนี้คือเกียรติยศแก่เจ้าและแก่หมู่ชนของเจ้า”\n[อัซ-ซุครุฟ, 43/44]"
+          "th": "“แท้จริงนี้คือเกียรติยศแก่เจ้าและแก่หมู่ชนของเจ้า”\n[อัซ-ซุครุฟ, 43/44]",
+          "en": "\"This Qur'an is a source of honour both for you and for the people who are with you and follow your way.\"\n[Zukhruf, 43/44]"
          },
          "preNoteSound": "diyanet/giris/neokuyoruz_1.m4a",
          "rows": []
@@ -622,7 +653,8 @@
           "ms": "Kitab kita yang menjadi langkah pertama untuk membaca, iaitu Al-Quran, ialah sumber iman, ibadah dan akhlak kita.",
           "bn": "আমাদের কিতাব, যা দিয়ে আমরা পড়ার প্রথম পদক্ষেপ নিই, সেই পবিত্র কুরআন আমাদের ঈমান, ইবাদত ও চরিত্রের উৎস।",
           "hi": "हमारी किताब, जिससे हम पढ़ने की ओर पहला क़दम उठाते हैं, यानी क़ुरआन करीम, हमारे ईमान, हमारी इबादत और हमारे अख़लाक़ का स्रोत है।",
-          "th": "คัมภีร์ของเราที่เราก้าวแรกไปสู่การอ่านด้วย คืออัลกุรอานอันทรงเกียรติ เป็นที่มาของความศรัทธา การทำอิบาดะฮ์ และจริยธรรมของเรา"
+          "th": "คัมภีร์ของเราที่เราก้าวแรกไปสู่การอ่านด้วย คืออัลกุรอานอันทรงเกียรติ เป็นที่มาของความศรัทธา การทำอิบาดะฮ์ และจริยธรรมของเรา",
+          "en": "The Noble Qur'an, the Book we are taking our first step towards reading, is the source of our faith, our worship and our character."
          },
          "preNoteSound": "diyanet/giris/neokuyoruz_2.m4a",
          "rows": []
@@ -641,7 +673,8 @@
           "ms": "Pada masa yang sama ia ialah bahasa ibadah kita. Maksudnya, dalam solat kita membaca bahagian-bahagian daripada Al-Quran.",
           "bn": "একই সঙ্গে তা আমাদের ইবাদতের ভাষা। অর্থাৎ আমরা নামাযে কুরআনের অংশবিশেষ পড়ি।",
           "hi": "साथ ही यह हमारी इबादत की ज़बान है। यानी हम अपनी नमाज़ में क़ुरआन के हिस्से पढ़ते हैं।",
-          "th": "พร้อมกันนั้นยังเป็นภาษาแห่งอิบาดะฮ์ของเรา กล่าวคือในละหมาดเราอ่านบางตอนจากอัลกุรอาน"
+          "th": "พร้อมกันนั้นยังเป็นภาษาแห่งอิบาดะฮ์ของเรา กล่าวคือในละหมาดเราอ่านบางตอนจากอัลกุรอาน",
+          "en": "It is also the language of our worship: we recite passages from the Qur'an in our prayers."
          },
          "preNoteSound": "diyanet/giris/neokuyoruz_3.m4a",
          "rows": []
@@ -660,7 +693,8 @@
           "ms": "Untuk mengetahui tanggungjawab kita kepada Allah, kepada manusia dan kepada semua makhluk, sumber pertama yang kita rujuk ialah Al-Quran.",
           "bn": "আল্লাহ, মানুষ ও সকল সৃষ্টির প্রতি আমাদের দায়িত্ব জানার জন্য আমরা প্রথমে যে উৎসের দিকে তাকাই, তা কুরআন।",
           "hi": "अल्लाह, इंसानों और तमाम मख़लूक़ के प्रति अपनी ज़िम्मेदारियाँ जानने के लिए हम सबसे पहले जिस स्रोत की ओर देखते हैं वह क़ुरआन है।",
-          "th": "เพื่อเรียนรู้หน้าที่ของเราต่ออัลลอฮ์ ต่อมนุษย์ และต่อสรรพสิ่งทั้งปวง แหล่งแรกที่เรามองคืออัลกุรอาน"
+          "th": "เพื่อเรียนรู้หน้าที่ของเราต่ออัลลอฮ์ ต่อมนุษย์ และต่อสรรพสิ่งทั้งปวง แหล่งแรกที่เรามองคืออัลกุรอาน",
+          "en": "The Qur'an is the first source we turn to in order to learn our responsibilities towards Allah, people and all beings."
          },
          "preNoteSound": "diyanet/giris/neokuyoruz_4.m4a",
          "rows": []
@@ -679,7 +713,8 @@
           "ms": "MENGAPA KITA MEMBACA?",
           "bn": "আমরা কেন পড়ি?",
           "hi": "हम क्यों पढ़ते हैं?",
-          "th": "เราอ่านไปทำไม"
+          "th": "เราอ่านไปทำไม",
+          "en": "WHY DO WE READ?"
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz.m4a",
          "rows": []
@@ -698,7 +733,8 @@
           "ms": "“Sesungguhnya Al-Quran ini memberi petunjuk ke jalan yang paling lurus dan paling baik.”\n[Al-Isra, 17/9]",
           "bn": "«এই কুরআন মানুষকে সবচেয়ে সোজা ও সুন্দর পথের দিকে পরিচালিত করে।»\n[আল-ইসরা, 17/9]",
           "hi": "«यह क़ुरआन लोगों को सबसे सीधे और बेहतरीन रास्ते की ओर ले जाता है।»\n[अल-इसरा, 17/9]",
-          "th": "“แท้จริงอัลกุรอานนี้นำมนุษย์ไปสู่ทางที่เที่ยงตรงและงดงามที่สุด”\n[อัล-อิสรออ์, 17/9]"
+          "th": "“แท้จริงอัลกุรอานนี้นำมนุษย์ไปสู่ทางที่เที่ยงตรงและงดงามที่สุด”\n[อัล-อิสรออ์, 17/9]",
+          "en": "\"This Qur'an guides people to the straightest and best way.\"\n[Isra, 17/9]"
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz_1.m4a",
          "rows": []
@@ -717,7 +753,8 @@
           "ms": "Tujuan paling umum membaca Al-Quran ialah menjadi insan yang baik.",
           "bn": "কুরআন পড়ার সবচেয়ে সাধারণ উদ্দেশ্য একজন ভালো মানুষ হওয়া।",
           "hi": "क़ुरआन पढ़ने का सबसे आम मक़सद एक अच्छा इंसान बनना है।",
-          "th": "จุดประสงค์ทั่วไปที่สุดของการอ่านอัลกุรอานคือการเป็นคนดี"
+          "th": "จุดประสงค์ทั่วไปที่สุดของการอ่านอัลกุรอานคือการเป็นคนดี",
+          "en": "The most general aim of reading the Qur'an is to become a good person."
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz_2.m4a",
          "rows": []
@@ -736,7 +773,8 @@
           "ms": "Insan yang baik ialah orang yang merasai kasih sayang, hormat dan tanggungjawab yang mendalam, sama ada kepada Pencipta mahupun kepada yang dicipta.",
           "bn": "ভালো মানুষ তিনি, যিনি স্রষ্টার প্রতিও এবং সৃষ্টির প্রতিও গভীর ভালোবাসা, সম্মান ও দায়িত্ব অনুভব করেন।",
           "hi": "अच्छा इंसान वह है जो ख़ालिक़ के प्रति भी और मख़लूक़ के प्रति भी गहरा प्रेम, सम्मान और ज़िम्मेदारी महसूस करे।",
-          "th": "คนดีคือผู้ที่รู้สึกรัก เคารพ และรับผิดชอบอย่างลึกซึ้งทั้งต่อพระผู้สร้างและต่อสิ่งที่ถูกสร้าง"
+          "th": "คนดีคือผู้ที่รู้สึกรัก เคารพ และรับผิดชอบอย่างลึกซึ้งทั้งต่อพระผู้สร้างและต่อสิ่งที่ถูกสร้าง",
+          "en": "A good person feels deep love, respect and responsibility towards both the Creator and His creation."
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz_3.m4a",
          "rows": []
@@ -755,7 +793,8 @@
           "ms": "Al-Quran mengajar kita nilai Pencipta kita, nilai manusia dan juga tanggungjawab kita.",
           "bn": "কুরআন আমাদের শেখায় আমাদের স্রষ্টার মূল্য, মানুষের মূল্য এবং আমাদের দায়িত্ব।",
           "hi": "क़ुरआन हमें हमारे ख़ालिक़ की क़द्र, इंसान की क़द्र और हमारी ज़िम्मेदारियाँ सिखाता है।",
-          "th": "อัลกุรอานสอนเราทั้งคุณค่าของพระผู้สร้างของเรา คุณค่าของมนุษย์ และหน้าที่ของเรา"
+          "th": "อัลกุรอานสอนเราทั้งคุณค่าของพระผู้สร้างของเรา คุณค่าของมนุษย์ และหน้าที่ของเรา",
+          "en": "The Qur'an teaches us the worth of our Creator, the worth of the human being and our responsibilities."
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz_4.m4a",
          "rows": []
@@ -774,7 +813,8 @@
           "ms": "Maka membaca Al-Quran bermakna mengetahui, menyedari dan berusaha menjadi individu yang berakhlak.",
           "bn": "অতএব কুরআন পড়া মানে জানা, সচেতন হওয়া এবং চরিত্রবান মানুষ হওয়ার চেষ্টায় থাকা।",
           "hi": "अतः क़ुरआन पढ़ने का मतलब है जानना, जागरूक होना और अख़लाक़ वाला इंसान बनने की कोशिश में रहना।",
-          "th": "ดังนั้นการอ่านอัลกุรอานจึงหมายถึงการรู้ การตื่นรู้ และการพยายามเป็นบุคคลที่มีจริยธรรม"
+          "th": "ดังนั้นการอ่านอัลกุรอานจึงหมายถึงการรู้ การตื่นรู้ และการพยายามเป็นบุคคลที่มีจริยธรรม",
+          "en": "To read the Qur'an, then, is to know, to become aware and to strive to be a person of good character."
          },
          "preNoteSound": "diyanet/giris/nicinokuyoruz_5.m4a",
          "rows": []
@@ -793,7 +833,8 @@
           "ms": "Ya Tuhan kami!\nMasa untuk bertemu dengan Al-Quran telah tiba.\nJadikanlah pertemuan kami dengan Al-Quran menyenangkan dan menenangkan bagi kami.\nBerilah kami kejayaan dalam usaha mempelajari Al-Quran.\nJadikanlah kami sahabat abadi Al-Quran!\nAmin!",
           "bn": "হে আমাদের রব!\nকুরআনের সঙ্গে আমাদের মিলিত হওয়ার সময় এসেছে।\nকুরআনের সঙ্গে আমাদের সাক্ষাৎকে আমাদের জন্য আনন্দময় ও প্রশান্তিময় করে দাও।\nকুরআন শেখার আমাদের প্রচেষ্টায় আমাদের সফল করো।\nআমাদের কুরআনের চিরন্তন বন্ধুদের অন্তর্ভুক্ত করো!\nআমীন!",
           "hi": "ऐ हमारे रब!\nक़ुरआन से मिलने का हमारा वक़्त आ गया है।\nक़ुरआन से हमारी मुलाक़ात को हमारे लिए सुखद और सुकून भरी बना दे।\nक़ुरआन सीखने की हमारी कोशिशों में हमें कामयाबी दे।\nहमें क़ुरआन के हमेशा के दोस्तों में शामिल कर दे!\nआमीन!",
-          "th": "ข้าแต่พระเจ้าของเรา\nถึงเวลาที่เราจะได้พบกับอัลกุรอานแล้ว\nขอทรงทำให้การพบกับอัลกุรอานของเราเป็นสุขและสงบ\nขอทรงให้เราประสบความสำเร็จในความพยายามเรียนอัลกุรอาน\nขอทรงให้เราเป็นมิตรชั่วนิรันดร์ของอัลกุรอาน\nอามีน"
+          "th": "ข้าแต่พระเจ้าของเรา\nถึงเวลาที่เราจะได้พบกับอัลกุรอานแล้ว\nขอทรงทำให้การพบกับอัลกุรอานของเราเป็นสุขและสงบ\nขอทรงให้เราประสบความสำเร็จในความพยายามเรียนอัลกุรอาน\nขอทรงให้เราเป็นมิตรชั่วนิรันดร์ของอัลกุรอาน\nอามีน",
+          "en": "Our Lord!\nThe time has come for us to meet the Qur'an.\nMake our meeting with the Qur'an joyful and peaceful for us.\nGrant us success in our efforts to learn the Qur'an.\nMake us lasting friends of the Qur'an!\nAmin!"
          },
          "preNoteSound": "diyanet/giris/dua.m4a",
          "rows": []
@@ -931,7 +972,8 @@
           "ms": "( لا ) yang dalam sesetengah buku alif-ba ditunjukkan sebagai satu huruf bukanlah huruf tersendiri, tetapi bentuk tulisan yang terdiri daripada huruf ( ل ) dan ( ا ).",
           "bn": "কিছু আলিফ-বা বইয়ে একটি বর্ণ হিসেবে দেখানো ( لا ) কোনো স্বতন্ত্র বর্ণ নয়, বরং ( ل ) ও ( ا ) বর্ণ দিয়ে গঠিত একটি লেখার রূপ।",
           "hi": "कुछ अलिफ़-बा की किताबों में एक अक्षर के रूप में दिखाया जाने वाला ( لا ) कोई अलग अक्षर नहीं है, बल्कि ( ل ) और ( ا ) अक्षरों से बनने वाला लिखने का एक रूप है।",
-          "th": "( لا ) ที่ในหนังสืออลิฟ-บาบางเล่มแสดงเป็นตัวอักษรตัวหนึ่ง ไม่ใช่ตัวอักษรเดี่ยว แต่เป็นรูปแบบการเขียนที่ประกอบด้วยตัวอักษร ( ل ) และ ( ا )"
+          "th": "( لا ) ที่ในหนังสืออลิฟ-บาบางเล่มแสดงเป็นตัวอักษรตัวหนึ่ง ไม่ใช่ตัวอักษรเดี่ยว แต่เป็นรูปแบบการเขียนที่ประกอบด้วยตัวอักษร ( ل ) และ ( ا )",
+          "en": "( لا ), shown as a letter in some alphabet books, is not a separate letter; it is a written form made up of the letters ( ل ) and ( ا )."
          },
          "noteSound": "diyanet/elifba/harfler/harfler/aciklama.m4a",
          "ritmik": "diyanet/elifba/harfler/harfler/harfler_ritmik.m4a",
@@ -1648,7 +1690,8 @@
           "ms": "Huruf Bunyi Nipis",
           "bn": "চিকন ধ্বনির বর্ণ",
           "hi": "बारीक ध्वनि वाले अक्षर",
-          "th": "ตัวอักษรเสียงบาง"
+          "th": "ตัวอักษรเสียงบาง",
+          "en": "Thin letters"
          },
          "titleSound": "diyanet/elifba/harfler/sesleri/aciklama.m4a",
          "ritmik": "diyanet/elifba/harfler/sesleri/ince_ritmik.m4a",
@@ -1790,7 +1833,8 @@
           "ms": "Huruf Bunyi Tebal",
           "bn": "মোটা ধ্বনির বর্ণ",
           "hi": "मोटी ध्वनि वाले अक्षर",
-          "th": "ตัวอักษรเสียงหนัก"
+          "th": "ตัวอักษรเสียงหนัก",
+          "en": "Thick letters"
          },
          "titleSound": "diyanet/elifba/harfler/sesleri/aciklama2.m4a",
          "ritmik": "diyanet/elifba/harfler/sesleri/kalin_ritmik.m4a",
@@ -1896,7 +1940,8 @@
           "ms": "Huruf Bunyi Nipis",
           "bn": "চিকন ধ্বনির বর্ণ",
           "hi": "बारीक ध्वनि वाले अक्षर",
-          "th": "ตัวอักษรเสียงบาง"
+          "th": "ตัวอักษรเสียงบาง",
+          "en": "Thin letters"
          },
          "titleSound": "diyanet/elifba/harfler/sekilleri/aciklama2.m4a",
          "rows": [
@@ -1916,7 +1961,8 @@
               "ms": "Huruf",
               "bn": "বর্ণ",
               "hi": "अक्षर",
-              "th": "ตัวอักษร"
+              "th": "ตัวอักษร",
+              "en": "Letter"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/harf.m4a",
@@ -1938,7 +1984,8 @@
               "ms": "Di Awal Perkataan",
               "bn": "শব্দের শুরুতে",
               "hi": "शब्द की शुरुआत में",
-              "th": "ที่ต้นคำ"
+              "th": "ที่ต้นคำ",
+              "en": "At the start of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/basinda.m4a",
@@ -1961,7 +2008,8 @@
               "ms": "Di Tengah Perkataan",
               "bn": "শব্দের মাঝে",
               "hi": "शब्द के बीच में",
-              "th": "ที่กลางคำ"
+              "th": "ที่กลางคำ",
+              "en": "In the middle of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/ortasinda.m4a",
@@ -1984,7 +2032,8 @@
               "ms": "Di Akhir Perkataan",
               "bn": "শব্দের শেষে",
               "hi": "शब्द के अंत में",
-              "th": "ที่ท้ายคำ"
+              "th": "ที่ท้ายคำ",
+              "en": "At the end of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/sonunda.m4a",
@@ -2766,7 +2815,8 @@
           "ms": "Huruf Bunyi Tebal",
           "bn": "মোটা ধ্বনির বর্ণ",
           "hi": "मोटी ध्वनि वाले अक्षर",
-          "th": "ตัวอักษรเสียงหนัก"
+          "th": "ตัวอักษรเสียงหนัก",
+          "en": "Thick letters"
          },
          "titleSound": "diyanet/elifba/harfler/sekilleri/aciklama3.m4a",
          "rows": [
@@ -2786,7 +2836,8 @@
               "ms": "Huruf",
               "bn": "বর্ণ",
               "hi": "अक्षर",
-              "th": "ตัวอักษร"
+              "th": "ตัวอักษร",
+              "en": "Letter"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/harf.m4a",
@@ -2808,7 +2859,8 @@
               "ms": "Di Awal Perkataan",
               "bn": "শব্দের শুরুতে",
               "hi": "शब्द की शुरुआत में",
-              "th": "ที่ต้นคำ"
+              "th": "ที่ต้นคำ",
+              "en": "At the start of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/basinda.m4a",
@@ -2831,7 +2883,8 @@
               "ms": "Di Tengah Perkataan",
               "bn": "শব্দের মাঝে",
               "hi": "शब्द के बीच में",
-              "th": "ที่กลางคำ"
+              "th": "ที่กลางคำ",
+              "en": "In the middle of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/ortasinda.m4a",
@@ -2854,7 +2907,8 @@
               "ms": "Di Akhir Perkataan",
               "bn": "শব্দের শেষে",
               "hi": "शब्द के अंत में",
-              "th": "ที่ท้ายคำ"
+              "th": "ที่ท้ายคำ",
+              "en": "At the end of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/sonunda.m4a",
@@ -3107,7 +3161,8 @@
           "ms": "Huruf Interdental",
           "bn": "দাঁতের ফাঁকে উচ্চারিত বর্ণ",
           "hi": "दाँतों के बीच बोले जाने वाले अक्षर",
-          "th": "ตัวอักษรที่ออกเสียงระหว่างฟัน"
+          "th": "ตัวอักษรที่ออกเสียงระหว่างฟัน",
+          "en": "Interdental letters"
          },
          "titleSound": "diyanet/elifba/harfler/sekilleri/peltek.m4a",
          "preNote": {
@@ -3123,7 +3178,8 @@
           "ms": "Dalam bahasa Arab, huruf dibahagikan kepada tebal dan nipis. Tiga daripada huruf ini disebut secara interdental (lidah di antara gigi). Dua huruf interdental berbunyi nipis dan satu berbunyi tebal.\n\nPelajarilah huruf interdental bersama pakar.",
           "bn": "আরবিতে বর্ণগুলো মোটা ও চিকন, এই দুই ভাগে বিভক্ত। এই বর্ণগুলোর তিনটি জিহ্বা দাঁতের মাঝে রেখে উচ্চারিত হয়। এর দুটি চিকন ও একটি মোটা ধ্বনির।\n\nএই বর্ণগুলো বিশেষজ্ঞের সঙ্গে শিখুন।",
           "hi": "अरबी में अक्षर मोटे और बारीक में बँटे होते हैं। इनमें से तीन अक्षर ज़बान को दाँतों के बीच रखकर बोले जाते हैं। इनमें से दो बारीक और एक मोटी ध्वनि वाला है।\n\nइन अक्षरों को विशेषज्ञ के साथ सीखें।",
-          "th": "ในภาษาอาหรับ ตัวอักษรแบ่งเป็นเสียงหนักและเสียงบาง ตัวอักษรสามตัวในนี้ออกเสียงโดยวางลิ้นไว้ระหว่างฟัน สองตัวเป็นเสียงบางและหนึ่งตัวเป็นเสียงหนัก\n\nจงเรียนตัวอักษรที่ออกเสียงระหว่างฟันกับผู้เชี่ยวชาญ"
+          "th": "ในภาษาอาหรับ ตัวอักษรแบ่งเป็นเสียงหนักและเสียงบาง ตัวอักษรสามตัวในนี้ออกเสียงโดยวางลิ้นไว้ระหว่างฟัน สองตัวเป็นเสียงบางและหนึ่งตัวเป็นเสียงหนัก\n\nจงเรียนตัวอักษรที่ออกเสียงระหว่างฟันกับผู้เชี่ยวชาญ",
+          "en": "In Arabic, letters are divided into thick and thin. Three of these letters are interdental, pronounced with the tip of the tongue between the teeth. Two of the interdental letters are thin and one is thick.\n\nLearn the interdental letters with an expert."
          },
          "preNoteSound": "diyanet/elifba/harfler/sekilleri/peltekaciklama.m4a",
          "rows": [
@@ -3143,7 +3199,8 @@
               "ms": "Huruf",
               "bn": "বর্ণ",
               "hi": "अक्षर",
-              "th": "ตัวอักษร"
+              "th": "ตัวอักษร",
+              "en": "Letter"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/harf.m4a",
@@ -3165,7 +3222,8 @@
               "ms": "Di Awal Perkataan",
               "bn": "শব্দের শুরুতে",
               "hi": "शब्द की शुरुआत में",
-              "th": "ที่ต้นคำ"
+              "th": "ที่ต้นคำ",
+              "en": "At the start of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/basinda.m4a",
@@ -3188,7 +3246,8 @@
               "ms": "Di Tengah Perkataan",
               "bn": "শব্দের মাঝে",
               "hi": "शब्द के बीच में",
-              "th": "ที่กลางคำ"
+              "th": "ที่กลางคำ",
+              "en": "In the middle of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/ortasinda.m4a",
@@ -3211,7 +3270,8 @@
               "ms": "Di Akhir Perkataan",
               "bn": "শব্দের শেষে",
               "hi": "शब्द के अंत में",
-              "th": "ที่ท้ายคำ"
+              "th": "ที่ท้ายคำ",
+              "en": "At the end of a word"
              },
              "ar": "",
              "sound": "diyanet/elifba/harfler/sekilleri/sonunda.m4a",
@@ -7143,7 +7203,8 @@
           "ms": "Semasa membaca huruf tebal dengan bunyi “i”, jagalah agar sifat tebal huruf itu tidak hilang.",
           "bn": "মোটা বর্ণ \"i\" ধ্বনিতে পড়ার সময় বর্ণের মোটা ভাব যেন নষ্ট না হয় সেদিকে খেয়াল রাখুন।",
           "hi": "मोटे अक्षरों को \"i\" की ध्वनि से पढ़ते समय अक्षर की मोटाई की ख़ासियत न बिगड़े, इसका ध्यान रखें।",
-          "th": "เมื่ออ่านตัวอักษรเสียงหนักด้วยเสียง “i” จงระวังอย่าให้ลักษณะความหนักของตัวอักษรเสียไป"
+          "th": "เมื่ออ่านตัวอักษรเสียงหนักด้วยเสียง “i” จงระวังอย่าให้ลักษณะความหนักของตัวอักษรเสียไป",
+          "en": "When reading the thick letters with the \"i\" sound, take care not to lose the thickness of the letter."
          },
          "rows": [
           {
@@ -7466,7 +7527,8 @@
           "ms": "Bacalah huruf berkasrah berikut mula-mula satu demi satu, kemudian dalam kumpulan lima secara berirama, dengan dipanjangkan.",
           "bn": "নিচের যেরযুক্ত বর্ণগুলো প্রথমে একটি একটি করে, তারপর পাঁচটি পাঁচটির দলে ছন্দোবদ্ধভাবে, টেনে পড়ুন।",
           "hi": "नीचे के ज़ेर वाले अक्षरों को पहले एक-एक करके, फिर पाँच-पाँच के समूहों में लयबद्ध ढंग से, खींचकर पढ़ें।",
-          "th": "จงอ่านตัวอักษรที่มีกัสเราะฮ์ต่อไปนี้ทีละตัวก่อน แล้วอ่านเป็นกลุ่มละห้าตัวอย่างเป็นจังหวะ โดยลากเสียง"
+          "th": "จงอ่านตัวอักษรที่มีกัสเราะฮ์ต่อไปนี้ทีละตัวก่อน แล้วอ่านเป็นกลุ่มละห้าตัวอย่างเป็นจังหวะ โดยลากเสียง",
+          "en": "Read the following letters with kesra one by one first, then rhythmically in groups of five, lengthening them."
          },
          "preNoteSound": "diyanet/elifba/kesranin-uzatilmasi/kesranin-uzatilmasi/aciklama_2.m4a",
          "rows": []
@@ -13589,7 +13651,8 @@
     "ms": "Walaupun tidak tertulis dalam teks Al-Quran, beberapa kaedah diterapkan semasa membaca. Penerapan ini dipanggil “tajwid”. Penerapan tajwid memudahkan dan memperindah bacaan Al-Quran.\n\nDalam bahagian ini kita akan melihat kaedah-kaedah itu beserta contoh penerapannya.",
     "bn": "কুরআনের পাঠে না থাকলেও পড়ার সময় কিছু নিয়ম প্রয়োগ করা হয়। এই প্রয়োগগুলোকে \"তাজবিদ\" বলা হয়। তাজবিদের প্রয়োগ কুরআন পড়াকে সহজ ও সুন্দর করে।\n\nএই ভাগে আমরা এই নিয়মগুলো ও প্রয়োগের উদাহরণ দেখব।",
     "hi": "क़ुरआन के पाठ में न होने के बावजूद पढ़ते समय कुछ नियम लागू किए जाते हैं। इन अभ्यासों को \"तजवीद\" कहते हैं। तजवीद के अभ्यास क़ुरआन पढ़ने को आसान और ख़ूबसूरत बनाते हैं।\n\nइस भाग में हम इन नियमों और अभ्यास के उदाहरणों को देखेंगे।",
-    "th": "แม้จะไม่ได้เขียนอยู่ในตัวบทอัลกุรอาน แต่ขณะอ่านจะมีการใช้กฎบางข้อ การปฏิบัติเหล่านี้เรียกว่า “ตัจญ์วีด” การปฏิบัติตัจญ์วีดทำให้การอ่านอัลกุรอานง่ายและไพเราะขึ้น\n\nในภาคนี้เราจะได้เห็นกฎเหล่านี้และตัวอย่างการปฏิบัติ"
+    "th": "แม้จะไม่ได้เขียนอยู่ในตัวบทอัลกุรอาน แต่ขณะอ่านจะมีการใช้กฎบางข้อ การปฏิบัติเหล่านี้เรียกว่า “ตัจญ์วีด” การปฏิบัติตัจญ์วีดทำให้การอ่านอัลกุรอานง่ายและไพเราะขึ้น\n\nในภาคนี้เราจะได้เห็นกฎเหล่านี้และตัวอย่างการปฏิบัติ",
+    "en": "Some rules are applied while reading although they are not written in the text of the Qur'an. Applying them is called \"tajwīd\". Tajwīd makes reading the Qur'an easier and more beautiful.\n\nIn this section we will see these rules and examples of them."
    },
    "chapters": [
     {
@@ -14039,7 +14102,8 @@
           "ms": "Jika huruf selepas dhamir bersukun atau bersyaddah, “Ha” tidak dipanjangkan, walaupun huruf sebelumnya berbaris.\n\nDengan memerhatikan kaedah ini, bacalah huruf “Ha” pada contoh “tanpa memanjangkan”.",
           "bn": "যমীরের পরের বর্ণ সুকুনযুক্ত বা তাশদীদযুক্ত হলে আগের বর্ণ হরকতযুক্ত হলেও \"হা\" টানা হয় না।\n\nনিয়মের দিকে খেয়াল রেখে উদাহরণগুলোর \"হা\" বর্ণ \"না টেনে\" পড়ুন।",
           "hi": "अगर ज़मीर के बाद आने वाला अक्षर सुकून या शद्दा वाला हो तो पिछला अक्षर हरकत वाला होने पर भी \"हा\" नहीं खींचा जाता।\n\nनियम पर ध्यान देते हुए उदाहरणों के \"हा\" अक्षरों को \"खींचे बिना\" पढ़ें।",
-          "th": "หากตัวอักษรหลังสรรพนามมีสุกูนหรือชัดดะฮ์ “ฮา” จะไม่ลากเสียง แม้ตัวอักษรก่อนหน้าจะมีสระ\n\nจงอ่านตัวอักษร “ฮา” ในตัวอย่างโดยสังเกตกฎข้อนี้ “โดยไม่ลากเสียง”"
+          "th": "หากตัวอักษรหลังสรรพนามมีสุกูนหรือชัดดะฮ์ “ฮา” จะไม่ลากเสียง แม้ตัวอักษรก่อนหน้าจะมีสระ\n\nจงอ่านตัวอักษร “ฮา” ในตัวอย่างโดยสังเกตกฎข้อนี้ “โดยไม่ลากเสียง”",
+          "en": "If the letter after the pronoun has sukūn or shaddah, the letter \"hā\" is not lengthened, even if the letter before it is vowelled.\n\nKeeping the rule in mind, read the \"hā\" letters in the examples \"without lengthening\"."
          },
          "preNoteSound": "diyanet/tecvid/zamir/uzatilmadigi-konumlar/aciklama2.m4a",
          "rows": [
@@ -14355,7 +14419,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/yazilisi.m4a",
@@ -14377,7 +14442,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/okunusu.m4a",
@@ -14566,7 +14632,8 @@
           "ms": "Jika huruf terakhir ialah “Ta marbutah” ( ة ), Ta bertukar menjadi Ha ( ه ) dan dibaca sukun.",
           "bn": "শেষ বর্ণ যদি \"গোলাকার তা\" ( ة ) হয়, তাহলে তা \"হা\" ( ه ) বর্ণে পরিণত হয় এবং সুকুন দেওয়া হয়।",
           "hi": "अगर आख़िरी अक्षर \"गोल ता\" ( ة ) हो तो ता, हा ( ه ) में बदल जाती है और उस पर सुकून किया जाता है।",
-          "th": "หากตัวอักษรตัวสุดท้ายคือ “ตามัรบูเฏาะฮ์ (ตาปิด)” ( ة ) ตาจะกลายเป็นฮา ( ه ) และอ่านด้วยสุกูน"
+          "th": "หากตัวอักษรตัวสุดท้ายคือ “ตามัรบูเฏาะฮ์ (ตาปิด)” ( ة ) ตาจะกลายเป็นฮา ( ه ) และอ่านด้วยสุกูน",
+          "en": "If the last letter is a \"closed tā\" ( ة ), the letter tā turns into the letter hā ( ه ) and is read with sukūn."
          },
          "preNoteSound": "diyanet/tecvid/vakf/kurallari/aciklama_2.m4a",
          "rows": [
@@ -14586,7 +14653,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/yazilisi.m4a",
@@ -14608,7 +14676,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/okunusu.m4a",
@@ -14689,7 +14758,8 @@
           "ms": "Jika baris terakhir ialah dua fathah, tanwin bertukar menjadi fathah dan dipanjangkan.",
           "bn": "শেষ হরকত যদি দুই যবর হয়, তাহলে তানউইন যবরে পরিণত হয় এবং টেনে পড়া হয়।",
           "hi": "अगर आख़िरी हरकत दो ज़बर हो तो तनवीन ज़बर में बदल जाता है और खींचा जाता है।",
-          "th": "หากสระตัวสุดท้ายคือฟัตหะฮ์สองตัว ตันวีนจะกลายเป็นฟัตหะฮ์และลากเสียง"
+          "th": "หากสระตัวสุดท้ายคือฟัตหะฮ์สองตัว ตันวีนจะกลายเป็นฟัตหะฮ์และลากเสียง",
+          "en": "If the last vowel is a double fatḥah, the tanwīn turns into a fatḥah and is lengthened."
          },
          "preNoteSound": "diyanet/tecvid/vakf/kurallari/aciklama_3.m4a",
          "rows": [
@@ -14709,7 +14779,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/yazilisi.m4a",
@@ -14731,7 +14802,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/vakf/kurallari/okunusu.m4a",
@@ -14829,7 +14901,8 @@
           "ms": "Jika huruf terakhir ialah huruf mad, ia diwaqafkan seperti yang tertulis. Dalam hal ini perlu dijaga supaya huruf yang diwaqafkan tidak dipanjangkan berlebihan.",
           "bn": "শেষ বর্ণ যদি মাদের বর্ণ হয়, তাহলে যেভাবে লেখা আছে সেভাবেই ওয়াক্‌ফ করা হয়। এ ক্ষেত্রে ওয়াক্‌ফ করা বর্ণকে বেশি না টানার দিকে খেয়াল রাখা উচিত।",
           "hi": "अगर आख़िरी अक्षर मद्द का अक्षर हो तो जैसा लिखा है वैसा ही वक़्फ़ किया जाता है। इस स्थिति में वक़्फ़ किए जाने वाले अक्षर को ज़्यादा न खींचने का ध्यान रखना चाहिए।",
-          "th": "หากตัวอักษรตัวสุดท้ายเป็นตัวอักษรมัด จะหยุดตามที่เขียน ในกรณีนี้ต้องระวังอย่าลากเสียงตัวอักษรที่หยุดมากเกินไป"
+          "th": "หากตัวอักษรตัวสุดท้ายเป็นตัวอักษรมัด จะหยุดตามที่เขียน ในกรณีนี้ต้องระวังอย่าลากเสียงตัวอักษรที่หยุดมากเกินไป",
+          "en": "If the last letter is a madd letter, stop on it as it is written. Take care not to lengthen that letter too much."
          },
          "preNoteSound": "diyanet/tecvid/vakf/kurallari/aciklama_4.m4a",
          "rows": [
@@ -14959,7 +15032,8 @@
           "ms": "Ra Dibaca Tebal",
           "bn": "রা মোটা পড়া",
           "hi": "रा का मोटा पढ़ा जाना",
-          "th": "การอ่านรอเสียงหนัก"
+          "th": "การอ่านรอเสียงหนัก",
+          "en": "When rā is read thick"
          },
          "titleSound": "diyanet/tecvid/ra-harfi/ra-harfi/baslik_2.m4a",
          "preNote": {
@@ -14975,7 +15049,8 @@
           "ms": "Apabila barisnya fathah atau dammah ( رَ ـــــ رُ )",
           "bn": "যখন তার হরকত যবর বা পেশ হয় ( رَ ـــــ رُ )",
           "hi": "जब उसकी हरकत ज़बर या पेश हो ( رَ ـــــ رُ )",
-          "th": "เมื่อสระของมันคือฟัตหะฮ์หรือฎ็อมมะฮ์ ( رَ ـــــ رُ )"
+          "th": "เมื่อสระของมันคือฟัตหะฮ์หรือฎ็อมมะฮ์ ( رَ ـــــ رُ )",
+          "en": "When its vowel is fatḥah or damme ( رَ ـــــ رُ )"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_2.m4a",
          "rows": [
@@ -15043,7 +15118,8 @@
           "ms": "Apabila Ra sendiri bersukun dan baris huruf sebelumnya fathah atau dammah",
           "bn": "যখন সে নিজে সুকুনযুক্ত এবং আগের বর্ণের হরকত যবর বা পেশ",
           "hi": "जब वह ख़ुद सुकून वाला हो और पिछले अक्षर की हरकत ज़बर या पेश हो",
-          "th": "เมื่อตัวมันเองมีสุกูน และสระของตัวอักษรก่อนหน้าคือฟัตหะฮ์หรือฎ็อมมะฮ์"
+          "th": "เมื่อตัวมันเองมีสุกูน และสระของตัวอักษรก่อนหน้าคือฟัตหะฮ์หรือฎ็อมมะฮ์",
+          "en": "When it has sukūn and the vowel of the letter before it is fatḥah or damme"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_3.m4a",
          "rows": [
@@ -15111,7 +15187,8 @@
           "ms": "Apabila Ra dan huruf sebelumnya sama-sama sukun, dan baris huruf sebelum kedua-duanya fathah atau dammah",
           "bn": "যখন রা ও তার আগের বর্ণ সাকিন এবং তাদের আগের বর্ণের হরকত যবর বা পেশ",
           "hi": "जब रा और उससे पिछला अक्षर साकिन हों और उनसे पहले अक्षर की हरकत ज़बर या पेश हो",
-          "th": "เมื่อรอและตัวอักษรก่อนหน้าเป็นสาคิน และสระของตัวอักษรก่อนหน้านั้นอีกคือฟัตหะฮ์หรือฎ็อมมะฮ์"
+          "th": "เมื่อรอและตัวอักษรก่อนหน้าเป็นสาคิน และสระของตัวอักษรก่อนหน้านั้นอีกคือฟัตหะฮ์หรือฎ็อมมะฮ์",
+          "en": "When rā and the letter before it are quiescent, and the vowel of the letter before those is fatḥah or damme"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_4.m4a",
          "note": {
@@ -15127,7 +15204,8 @@
           "ms": "(Seperti kelihatan pada contoh di atas, keadaan ini hanya berlaku pada perkataan yang diwaqafkan.)",
           "bn": "(ওপরের উদাহরণগুলোতে দেখা যায়, এই অবস্থা শুধু যেসব শব্দে ওয়াক্‌ফ করা হয় সেগুলোতেই ঘটে।)",
           "hi": "(जैसा कि ऊपर के उदाहरणों में दिखता है, यह स्थिति सिर्फ़ उन शब्दों में बनती है जिन पर वक़्फ़ किया जाता है।)",
-          "th": "(ดังที่เห็นในตัวอย่างข้างต้น กรณีนี้เกิดขึ้นเฉพาะในคำที่หยุดเท่านั้น)"
+          "th": "(ดังที่เห็นในตัวอย่างข้างต้น กรณีนี้เกิดขึ้นเฉพาะในคำที่หยุดเท่านั้น)",
+          "en": "(As the examples above show, this occurs only in words on which you stop.)"
          },
          "noteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_5.m4a",
          "rows": [
@@ -15227,7 +15305,8 @@
           "ms": "Ra Dibaca Nipis",
           "bn": "রা চিকন পড়া",
           "hi": "रा का बारीक पढ़ा जाना",
-          "th": "การอ่านรอเสียงบาง"
+          "th": "การอ่านรอเสียงบาง",
+          "en": "When rā is read thin"
          },
          "titleSound": "diyanet/tecvid/ra-harfi/ra-harfi/baslik_3.m4a",
          "preNote": {
@@ -15243,7 +15322,8 @@
           "ms": "Apabila barisnya kasrah ( رِ )",
           "bn": "যখন তার হরকত যের হয় ( رِ )",
           "hi": "जब उसकी हरकत ज़ेर हो ( رِ )",
-          "th": "เมื่อสระของมันคือกัสเราะฮ์ ( رِ )"
+          "th": "เมื่อสระของมันคือกัสเราะฮ์ ( رِ )",
+          "en": "When its vowel is kesra ( رِ )"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_6.m4a",
          "rows": [
@@ -15311,7 +15391,8 @@
           "ms": "Apabila Ra sendiri sukun dan huruf sebelumnya berkasrah",
           "bn": "যখন সে নিজে সাকিন এবং আগের বর্ণ যেরযুক্ত",
           "hi": "जब वह ख़ुद साकिन हो और पिछला अक्षर ज़ेर वाला हो",
-          "th": "เมื่อตัวมันเองเป็นสาคิน และตัวอักษรก่อนหน้ามีกัสเราะฮ์"
+          "th": "เมื่อตัวมันเองเป็นสาคิน และตัวอักษรก่อนหน้ามีกัสเราะฮ์",
+          "en": "When it is quiescent and the letter before it has kesra"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_7.m4a",
          "rows": [
@@ -15379,7 +15460,8 @@
           "ms": "Apabila Ra dan huruf sebelumnya sama-sama sukun, dan baris huruf sebelum kedua-duanya kasrah",
           "bn": "যখন রা ও তার আগের বর্ণ সাকিন এবং তাদের আগের বর্ণের হরকত যের",
           "hi": "जब रा और उससे पिछला अक्षर साकिन हों और उनसे पहले अक्षर की हरकत ज़ेर हो",
-          "th": "เมื่อรอและตัวอักษรก่อนหน้าเป็นสาคิน และสระของตัวอักษรก่อนหน้านั้นอีกคือกัสเราะฮ์"
+          "th": "เมื่อรอและตัวอักษรก่อนหน้าเป็นสาคิน และสระของตัวอักษรก่อนหน้านั้นอีกคือกัสเราะฮ์",
+          "en": "When rā and the letter before it are quiescent, and the vowel of the letter before those is kesra"
          },
          "preNoteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_8.m4a",
          "note": {
@@ -15395,7 +15477,8 @@
           "ms": "(Seperti kelihatan pada contoh di atas, keadaan ini berlaku pada perkataan yang diwaqafkan.)",
           "bn": "(ওপরের উদাহরণগুলোতে দেখা যায়, এই অবস্থা যেসব শব্দে ওয়াক্‌ফ করা হয় সেগুলোতে ঘটে।)",
           "hi": "(जैसा कि ऊपर के उदाहरणों में दिखता है, यह स्थिति उन शब्दों में बनती है जिन पर वक़्फ़ किया जाता है।)",
-          "th": "(ดังที่เห็นในตัวอย่างข้างต้น กรณีนี้เกิดขึ้นในคำที่หยุด)"
+          "th": "(ดังที่เห็นในตัวอย่างข้างต้น กรณีนี้เกิดขึ้นในคำที่หยุด)",
+          "en": "(As the examples above show, this occurs in words on which you stop.)"
          },
          "noteSound": "diyanet/tecvid/ra-harfi/ra-harfi/aciklama_9.m4a",
          "rows": [
@@ -15633,7 +15716,8 @@
           "ms": "Dibaca Tebal",
           "bn": "মোটা পড়া",
           "hi": "मोटा पढ़ा जाना",
-          "th": "การอ่านเสียงหนัก"
+          "th": "การอ่านเสียงหนัก",
+          "en": "Read thick"
          },
          "titleSound": "diyanet/tecvid/lafzatullahin-lami/lafzatullahin-lami/baslik_2.m4a",
          "preNote": {
@@ -15649,7 +15733,8 @@
           "ms": "Apabila baris sebelumnya fathah atau dammah",
           "bn": "যখন আগের হরকত যবর বা পেশ হয়",
           "hi": "जब पिछली हरकत ज़बर या पेश हो",
-          "th": "เมื่อสระก่อนหน้าคือฟัตหะฮ์หรือฎ็อมมะฮ์"
+          "th": "เมื่อสระก่อนหน้าคือฟัตหะฮ์หรือฎ็อมมะฮ์",
+          "en": "When the vowel before it is fatḥah or damme"
          },
          "preNoteSound": "diyanet/tecvid/lafzatullahin-lami/lafzatullahin-lami/aciklama_2.m4a",
          "rows": [
@@ -15757,7 +15842,8 @@
           "ms": "Dibaca Nipis",
           "bn": "চিকন পড়া",
           "hi": "बारीक पढ़ा जाना",
-          "th": "การอ่านเสียงบาง"
+          "th": "การอ่านเสียงบาง",
+          "en": "Read thin"
          },
          "titleSound": "diyanet/tecvid/lafzatullahin-lami/lafzatullahin-lami/baslik_3.m4a",
          "preNote": {
@@ -15773,7 +15859,8 @@
           "ms": "Apabila baris sebelumnya kasrah",
           "bn": "যখন আগের হরকত যের হয়",
           "hi": "जब पिछली हरकत ज़ेर हो",
-          "th": "เมื่อสระก่อนหน้าคือกัสเราะฮ์"
+          "th": "เมื่อสระก่อนหน้าคือกัสเราะฮ์",
+          "en": "When the vowel before it is kesra"
          },
          "preNoteSound": "diyanet/tecvid/lafzatullahin-lami/lafzatullahin-lami/aciklama_3.m4a",
          "rows": [
@@ -16046,7 +16133,8 @@
           "ms": "Huruf yang Menyebabkan Ikhfa",
           "bn": "ইখফার কারণ হওয়া বর্ণ",
           "hi": "इख़्फ़ा का कारण बनने वाले अक्षर",
-          "th": "ตัวอักษรที่ทำให้เกิดอิคฟาอ์"
+          "th": "ตัวอักษรที่ทำให้เกิดอิคฟาอ์",
+          "en": "Letters that cause ikhfāʾ"
          },
          "titleSound": "diyanet/tecvid/ihfa-izhar/ihfa/baslik_2.m4a",
          "rows": [
@@ -16153,7 +16241,8 @@
           "ms": "Bacalah contoh berikut dengan memerhatikan penerapan ikhfa.",
           "bn": "নিচের উদাহরণগুলো ইখফার প্রয়োগের দিকে খেয়াল রেখে পড়ুন।",
           "hi": "नीचे के उदाहरणों को इख़्फ़ा के अमल पर ध्यान देते हुए पढ़ें।",
-          "th": "จงอ่านตัวอย่างต่อไปนี้โดยสังเกตการปฏิบัติอิคฟาอ์"
+          "th": "จงอ่านตัวอย่างต่อไปนี้โดยสังเกตการปฏิบัติอิคฟาอ์",
+          "en": "Read the following examples, paying attention to ikhfāʾ."
          },
          "preNoteSound": "diyanet/tecvid/ihfa-izhar/ihfa/aciklama_2.m4a",
          "rows": [
@@ -16324,7 +16413,8 @@
           "ms": "Huruf yang menyebabkan izhar:",
           "bn": "ইযহারের কারণ হওয়া বর্ণ:",
           "hi": "इज़हार का कारण बनने वाले अक्षर:",
-          "th": "ตัวอักษรที่ทำให้เกิดอิซฮาร"
+          "th": "ตัวอักษรที่ทำให้เกิดอิซฮาร",
+          "en": "Letters that cause izhār:"
          },
          "titleSound": "diyanet/tecvid/ihfa-izhar/izhar/baslik_2.m4a",
          "rows": [
@@ -16382,7 +16472,8 @@
           "ms": "Bacalah contoh berikut dengan bimbingan pakar.",
           "bn": "নিচের উদাহরণগুলো বিশেষজ্ঞের নির্দেশনায় পড়ুন।",
           "hi": "नीचे के उदाहरणों को विशेषज्ञ के मार्गदर्शन में पढ़ें।",
-          "th": "จงอ่านตัวอย่างต่อไปนี้ภายใต้การแนะนำของผู้เชี่ยวชาญ"
+          "th": "จงอ่านตัวอย่างต่อไปนี้ภายใต้การแนะนำของผู้เชี่ยวชาญ",
+          "en": "Read the following examples with the guidance of an expert."
          },
          "preNoteSound": "diyanet/tecvid/ihfa-izhar/izhar/aciklama_2.m4a",
          "rows": [
@@ -16630,7 +16721,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-bila-gunne/idgami-bila-gunne/yazilisi.m4a",
@@ -16652,7 +16744,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-bila-gunne/idgami-bila-gunne/okunsu.m4a",
@@ -16978,7 +17071,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-meal-gunne/idgami-meal-gunne/yazilsi.m4a",
@@ -17000,7 +17094,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-meal-gunne/idgami-meal-gunne/okunusu.m4a",
@@ -17134,7 +17229,8 @@
           "ms": "Pada idgham dengan huruf ( ى ــ و ), rongga hidung mesti aktif dan bunyi ghunnah tidak boleh dilupakan. Latihlah penerapan ini, yang cara bacaannya tidak dapat diungkapkan dengan tulisan, pada contoh berikut bersama pembimbing.",
           "bn": "( ى ــ و ) বর্ণ দিয়ে করা ইদগামে নাক সক্রিয় থাকতে হবে এবং গুন্নার ধ্বনি ভুলে গেলে চলবে না। এই প্রয়োগের পড়ার ধরন লেখায় প্রকাশ করা যায় না, তাই পথপ্রদর্শকের সঙ্গে নিচের উদাহরণগুলোতে অনুশীলন করুন।",
           "hi": "( ى ــ و ) अक्षरों के साथ किए जाने वाले इदग़ाम में नाक सक्रिय होनी चाहिए और ग़ुन्ने की ध्वनि नहीं भूलनी चाहिए। इस अमल का पढ़ना लिखकर बयान नहीं हो सकता, इसलिए मार्गदर्शक के साथ नीचे के उदाहरणों में अभ्यास करें।",
-          "th": "ในอิดฆอมด้วยตัวอักษร ( ى ــ و ) โพรงจมูกต้องทำงานและห้ามลืมเสียงฆุนนะฮ์ การปฏิบัตินี้ไม่อาจแสดงวิธีอ่านด้วยตัวเขียนได้ จงฝึกในตัวอย่างต่อไปนี้กับผู้นำ"
+          "th": "ในอิดฆอมด้วยตัวอักษร ( ى ــ و ) โพรงจมูกต้องทำงานและห้ามลืมเสียงฆุนนะฮ์ การปฏิบัตินี้ไม่อาจแสดงวิธีอ่านด้วยตัวเขียนได้ จงฝึกในตัวอย่างต่อไปนี้กับผู้นำ",
+          "en": "In idghām with the letters ( ى ــ و ) the nasal passage must be active and the ghunnah must not be forgotten. This cannot be shown in writing, so practise it in the examples below with a guide."
          },
          "preNoteSound": "diyanet/tecvid/idgami-meal-gunne/idgami-meal-gunne/aciklama_2.m4a",
          "rows": [
@@ -17454,7 +17550,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-misleyn-meal-gunne/idgami-misleyn-meal-gunne/yazilisi.m4a",
@@ -17476,7 +17573,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-misleyn-meal-gunne/idgami-misleyn-meal-gunne/okunusu.m4a",
@@ -17821,7 +17919,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/iklab-ihfai-sefevviyye/iklab/yazilisi.m4a",
@@ -17843,7 +17942,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/iklab-ihfai-sefevviyye/iklab/okunusu.m4a",
@@ -18232,7 +18332,7 @@
      },
      "description": {
       "tr": "Nûn ve Mîm harfinin dışında kalan harfler kendi cinsleriyle, ayrı kelimelerde birincisi cezimli, ikincisi harekeli olarak bir araya geldiğinde \"İdğâm-ı Misleyn Bilâ Ğunne\" yapılır. Bu uygulamada birinci harf okunmazken, ikinci harf şeddeliymiş gibi okunur.\n\nAşağıdaki örnekleri inceleyiniz ve okuyunuz.",
-      "en": "When two identical letters meet across a boundary—the first quiescent, the second vowelled—**idghām mislayn bilā ghunnah** applies: the first is not pronounced and the second is read as if doubled.\n\nStudy and read the examples.",
+      "en": "When two identical letters meet across a boundary, the first quiescent, the second vowelled, **idghām mislayn bilā ghunnah** applies: the first is not pronounced and the second is read as if doubled.\n\nStudy and read the examples.",
       "ar": "إذا اجتمعت حروف غير النون والميم مع مثيلاتها في كلمتين منفصلتين، الأول ساكن والثاني متحرك، يُطبَّق «إدغام المثلين بلا غنة». وفي هذا التطبيق لا يُقرأ الحرف الأول، بينما يُقرأ الحرف الثاني كأنه مشدد.\n\nادرس الأمثلة الآتية واقرأها.",
       "de": "Treffen andere Buchstaben als Nun und Mim mit ihresgleichen in getrennten Wörtern aufeinander, der erste mit Sukun, der zweite mit Vokal, wird „Idgham mislayn bila Ghunna“ angewendet. Dabei wird der erste Buchstabe nicht gelesen, der zweite wird gelesen, als hätte er eine Schadda.\n\nUntersuche und lies die folgenden Beispiele.",
       "fr": "Quand des lettres autres que Nun et Mim se rencontrent avec leurs semblables dans des mots séparés, la première avec sukun et la seconde vocalisée, on fait l'« idgham mislayn bila ghunna ». Dans cette application, la première lettre n'est pas lue, tandis que la seconde est lue comme si elle portait une shadda.\n\nÉtudie et lis les exemples suivants.",
@@ -18269,7 +18369,7 @@
        },
        "description": {
         "tr": "Nûn ve Mîm harfinin dışında kalan harfler kendi cinsleriyle, ayrı kelimelerde birincisi cezimli, ikincisi harekeli olarak bir araya geldiğinde \"İdğâm-ı Misleyn Bilâ Ğunne\" yapılır. Bu uygulamada birinci harf okunmazken, ikinci harf şeddeliymiş gibi okunur.\n\nAşağıdaki örnekleri inceleyiniz ve okuyunuz.",
-        "en": "When two identical letters meet across a boundary—the first quiescent, the second vowelled—**idghām mislayn bilā ghunnah** applies: the first is not pronounced and the second is read as if doubled.\n\nStudy and read the examples.",
+        "en": "When two identical letters meet across a boundary, the first quiescent, the second vowelled, **idghām mislayn bilā ghunnah** applies: the first is not pronounced and the second is read as if doubled.\n\nStudy and read the examples.",
         "ar": "إذا اجتمعت حروف غير النون والميم مع مثيلاتها في كلمتين منفصلتين، الأول ساكن والثاني متحرك، يُطبَّق «إدغام المثلين بلا غنة». وفي هذا التطبيق لا يُقرأ الحرف الأول، بينما يُقرأ الحرف الثاني كأنه مشدد.\n\nادرس الأمثلة الآتية واقرأها.",
         "de": "Treffen andere Buchstaben als Nun und Mim mit ihresgleichen in getrennten Wörtern aufeinander, der erste mit Sukun, der zweite mit Vokal, wird „Idgham mislayn bila Ghunna“ angewendet. Dabei wird der erste Buchstabe nicht gelesen, der zweite wird gelesen, als hätte er eine Schadda.\n\nUntersuche und lies die folgenden Beispiele.",
         "fr": "Quand des lettres autres que Nun et Mim se rencontrent avec leurs semblables dans des mots séparés, la première avec sukun et la seconde vocalisée, on fait l'« idgham mislayn bila ghunna ». Dans cette application, la première lettre n'est pas lue, tandis que la seconde est lue comme si elle portait une shadda.\n\nÉtudie et lis les exemples suivants.",
@@ -18305,7 +18405,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-misleyn-bila-gunne/idgami-misleyn-bila-gunne/yazilisi.m4a",
@@ -18327,7 +18428,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-misleyn-bila-gunne/idgami-misleyn-bila-gunne/okunusu.m4a",
@@ -18636,7 +18738,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutekaribeyn/yazilisi.m4a",
@@ -18658,7 +18761,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutekaribeyn/okunusu.m4a",
@@ -18799,7 +18903,8 @@
           "ms": "Pada contoh idgham mutajanisain berikut, idgham dimulakan dengan bunyi huruf ط dan diakhiri dengan bunyi huruf ت. Kerana idgham, qalqalah tidak dilakukan.",
           "bn": "নিচের ইদগাম মুতাজানিসাইনের উদাহরণগুলোতে ইদগাম ط বর্ণের ধ্বনি দিয়ে শুরু হয় এবং ت বর্ণের ধ্বনিতে শেষ হয়। ইদগামের কারণে কলকলা করা হয় না।",
           "hi": "नीचे के इदग़ाम मुतजानिसैन के उदाहरणों में इदग़ाम ط अक्षर की ध्वनि से शुरू किया जाता है और ت अक्षर की ध्वनि पर ख़त्म किया जाता है। इदग़ाम के कारण क़लक़ला नहीं किया जाता।",
-          "th": "ในตัวอย่างอิดฆอมมุตะญานิสัยน์ต่อไปนี้ จะเริ่มอิดฆอมด้วยเสียงของตัวอักษร ط และจบด้วยเสียงของตัวอักษร ت เพราะอิดฆอมจึงไม่ทำเกาะลเกาะละฮ์"
+          "th": "ในตัวอย่างอิดฆอมมุตะญานิสัยน์ต่อไปนี้ จะเริ่มอิดฆอมด้วยเสียงของตัวอักษร ط และจบด้วยเสียงของตัวอักษร ت เพราะอิดฆอมจึงไม่ทำเกาะลเกาะละฮ์",
+          "en": "In the following examples of idghām al-mutajānisayn, the idghām begins with the sound of the letter ط and ends with the sound of the letter ت. Because of the idghām, qalqalah is not applied."
          },
          "noteSound": "diyanet/tecvid/idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutecaniseyn/aciklama_2.m4a",
          "rows": [
@@ -18819,7 +18924,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutecaniseyn/yazilisi.m4a",
@@ -18841,7 +18947,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/idgami-mutekaribeyn-idgami-mütecaniseyn/idgami-mutecaniseyn/okunusu.m4a",
@@ -19097,7 +19204,7 @@
       "th": "เกาะลเกาะละฮ์"
      },
      "description": {
-      "tr": "(ب — ج — د — ط — ق) harfleri kelimenin ortasında veya sonunda cezimli olarak okunduğunda harfin sesinde titretme yapılır. Bu titretmeye Kalkale denir.\n\nAşağıdaki kalkale örneklerini uzman eşliğinde inceleyiniz ve okuyunuz.",
+      "tr": "(ب - ج - د - ط - ق) harfleri kelimenin ortasında veya sonunda cezimli olarak okunduğunda harfin sesinde titretme yapılır. Bu titretmeye Kalkale denir.\n\nAşağıdaki kalkale örneklerini uzman eşliğinde inceleyiniz ve okuyunuz.",
       "en": "Letters **bā, jīm, dāl, ṭā, qāf** in the middle or end of a word may show **qalqalah** (a light “bounce”) when read with sukūn.\n\nStudy the qalqalah samples with the instructor.",
       "ar": "إذا قُرئت الحروف (ب - ج - د - ط - ق) ساكنة في وسط الكلمة أو آخرها، يُحدَث اهتزاز في صوت الحرف. ويسمى هذا الاهتزاز القلقلة.\n\nادرس أمثلة القلقلة الآتية واقرأها بإرشاد مختص.",
       "de": "Werden die Buchstaben (ب - ج - د - ط - ق) in der Mitte oder am Ende eines Wortes mit Sukun gelesen, wird der Laut des Buchstabens zum Schwingen gebracht. Dieses Schwingen nennt man Qalqala.\n\nUntersuche und lies die folgenden Qalqala-Beispiele unter fachkundiger Anleitung.",
@@ -19134,7 +19241,7 @@
         "th": "เกาะลเกาะละฮ์"
        },
        "description": {
-        "tr": "(ب — ج — د — ط — ق) harfleri kelimenin ortasında veya sonunda cezimli olarak okunduğunda harfin sesinde titretme yapılır. Bu titretmeye Kalkale denir.\n\nAşağıdaki kalkale örneklerini uzman eşliğinde inceleyiniz ve okuyunuz.",
+        "tr": "(ب - ج - د - ط - ق) harfleri kelimenin ortasında veya sonunda cezimli olarak okunduğunda harfin sesinde titretme yapılır. Bu titretmeye Kalkale denir.\n\nAşağıdaki kalkale örneklerini uzman eşliğinde inceleyiniz ve okuyunuz.",
         "en": "Letters **bā, jīm, dāl, ṭā, qāf** in the middle or end of a word may show **qalqalah** (a light “bounce”) when read with sukūn.\n\nStudy the qalqalah samples with the instructor.",
         "ar": "إذا قُرئت الحروف (ب - ج - د - ط - ق) ساكنة في وسط الكلمة أو آخرها، يُحدَث اهتزاز في صوت الحرف. ويسمى هذا الاهتزاز القلقلة.\n\nادرس أمثلة القلقلة الآتية واقرأها بإرشاد مختص.",
         "de": "Werden die Buchstaben (ب - ج - د - ط - ق) in der Mitte oder am Ende eines Wortes mit Sukun gelesen, wird der Laut des Buchstabens zum Schwingen gebracht. Dieses Schwingen nennt man Qalqala.\n\nUntersuche und lies die folgenden Qalqala-Beispiele unter fachkundiger Anleitung.",
@@ -19642,7 +19749,8 @@
           "ms": "Huruf Mad",
           "bn": "হরফে মাদ",
           "hi": "हर्फ़-ए-मद्द",
-          "th": "ฮัรฟ์มัด (ตัวอักษรมัด)"
+          "th": "ฮัรฟ์มัด (ตัวอักษรมัด)",
+          "en": "Madd letters"
          },
          "titleSound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/baslik_2.m4a",
          "rows": [
@@ -19662,7 +19770,8 @@
               "ms": "Ya Sukun Selepas Kasrah",
               "bn": "যেরের পর হরকতহীন ইয়া",
               "hi": "ज़ेर के बाद बिना हरकत का या",
-              "th": "ยาที่ไม่มีสระหลังกัสเราะฮ์"
+              "th": "ยาที่ไม่มีสระหลังกัสเราะฮ์",
+              "en": "Yā without a vowel, preceded by kesra"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/kesrali.m4a",
@@ -19685,7 +19794,8 @@
               "ms": "Wau Sukun Selepas Dammah",
               "bn": "পেশের পর হরকতহীন ওয়াও",
               "hi": "पेश के बाद बिना हरकत का वाव",
-              "th": "วาวที่ไม่มีสระหลังฎ็อมมะฮ์"
+              "th": "วาวที่ไม่มีสระหลังฎ็อมมะฮ์",
+              "en": "Wāw without a vowel, preceded by damme"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/dammeli.m4a",
@@ -19708,7 +19818,8 @@
               "ms": "Alif Sukun Selepas Fathah",
               "bn": "যবরের পর হরকতহীন আলিফ",
               "hi": "ज़बर के बाद बिना हरकत का अलिफ़",
-              "th": "อลิฟที่ไม่มีสระหลังฟัตหะฮ์"
+              "th": "อลิฟที่ไม่มีสระหลังฟัตหะฮ์",
+              "en": "Alif without a vowel, preceded by fatḥah"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/fethali.m4a",
@@ -19763,7 +19874,8 @@
           "ms": "Sebab Mad",
           "bn": "সাবাবে মাদ",
           "hi": "सबब-ए-मद्द",
-          "th": "สะบับมัด (เหตุของมัด)"
+          "th": "สะบับมัด (เหตุของมัด)",
+          "en": "Causes of madd"
          },
          "titleSound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/baslik_3.m4a",
          "preNote": {
@@ -19779,7 +19891,8 @@
           "ms": "Ini ialah unsur-unsur yang menuntut pemanjangan lebih daripada mad asli. Pelajari unsur-unsur yang ditunjukkan dalam jadual berikut bersama pembimbing.",
           "bn": "এগুলো সেই উপাদান, যা স্বাভাবিক টানার চেয়ে বেশি টানা আবশ্যক করে। নিচের ছকে দেখানো এই উপাদানগুলো পথপ্রদর্শকের সঙ্গে দেখুন।",
           "hi": "ये वे तत्व हैं जो प्राकृतिक खिंचाव से ज़्यादा खींचना ज़रूरी बनाते हैं। नीचे की तालिका में दिखाए गए इन तत्वों को मार्गदर्शक के साथ देखें।",
-          "th": "คือองค์ประกอบที่ต้องลากเสียงมากกว่าการลากเสียงตามธรรมชาติ จงศึกษาองค์ประกอบที่แสดงในตารางต่อไปนี้กับผู้นำ"
+          "th": "คือองค์ประกอบที่ต้องลากเสียงมากกว่าการลากเสียงตามธรรมชาติ จงศึกษาองค์ประกอบที่แสดงในตารางต่อไปนี้กับผู้นำ",
+          "en": "These are the elements that require lengthening beyond the natural length. Study the ones shown in the table below with a guide."
          },
          "preNoteSound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/aciklama_2.m4a",
          "rows": [
@@ -19799,7 +19912,8 @@
               "ms": "Sukun 'Arid (Baris yang Bertukar Menjadi Sukun)",
               "bn": "সুকুনে আরিয (সুকুনে পরিণত হওয়া হরকত)",
               "hi": "सुकून-ए-आरिज़ (सुकून में बदलने वाली हरकतें)",
-              "th": "สุกูนอาริฎ (สระที่กลายเป็นสุกูน)"
+              "th": "สุกูนอาริฎ (สระที่กลายเป็นสุกูน)",
+              "en": "Sukūn ʿāriḍ (vowels that turn into sukūn)"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/sukunu_ariz.m4a",
@@ -19822,7 +19936,8 @@
               "ms": "Syaddah",
               "bn": "তাশদীদ",
               "hi": "शद्दा",
-              "th": "ชัดดะฮ์"
+              "th": "ชัดดะฮ์",
+              "en": "Shaddah"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/sedde.m4a",
@@ -19845,7 +19960,8 @@
               "ms": "Sukun",
               "bn": "সুকুন",
               "hi": "सुकून",
-              "th": "สุกูน"
+              "th": "สุกูน",
+              "en": "Sukūn"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/cezm.m4a",
@@ -19868,7 +19984,8 @@
               "ms": "Hamzah",
               "bn": "হামযা",
               "hi": "हमज़ा",
-              "th": "ฮัมซะฮ์"
+              "th": "ฮัมซะฮ์",
+              "en": "Hamzah"
              },
              "ar": "",
              "sound": "diyanet/tecvid/meddi-tabii-muttasil-munfasil/meddi-tabii-muttasil-munfasil/hemze.m4a",
@@ -20344,7 +20461,8 @@
           "ms": "Contoh lain Mad Lazim diberikan pada tajuk Huruf Muqatta'ah.",
           "bn": "মাদ্দে লাযিমের অন্যান্য উদাহরণ হুরূফে মুকাত্তাআত শিরোনামে দেওয়া হয়েছে।",
           "hi": "मद्द-ए-लाज़िम के दूसरे उदाहरण हुरूफ़-ए-मुक़त्तआत शीर्षक के अंतर्गत दिए गए हैं।",
-          "th": "ตัวอย่างอื่นของมัดลาซิมอยู่ในหัวข้อฮุรูฟมุก็อฏเฏาะอะฮ์"
+          "th": "ตัวอย่างอื่นของมัดลาซิมอยู่ในหัวข้อฮุรูฟมุก็อฏเฏาะอะฮ์",
+          "en": "Other examples of al-madd al-lāzim are given under Ḥurūf muqaṭṭaʿah."
          },
          "noteSound": "diyanet/tecvid/meddi-lazim-ariz-lin/meddi-lazim/not.m4a",
          "rows": [
@@ -20894,7 +21012,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/yazilisi.m4a",
@@ -20916,7 +21035,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/okunusu.m4a",
@@ -20938,7 +21058,8 @@
               "ms": "Penerangan",
               "bn": "ব্যাখ্যা",
               "hi": "व्याख्या",
-              "th": "คำอธิบาย"
+              "th": "คำอธิบาย",
+              "en": "Explanation"
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/aciklama_3.m4a",
@@ -20977,7 +21098,8 @@
               "ms": "Alif tidak dipanjangkan; Lam dipanjangkan (Mad Lazim). Mim dipanjangkan (Mad Lazim). Selain itu, bunyi ditahan pada huruf Mim. (Idgham Mithlain Bi Ghunnah)",
               "bn": "আলিফ টানা হয় না; লাম টানা হয় (মাদ্দে লাযিম)। মীম টানা হয় (মাদ্দে লাযিম)। এছাড়া মীম বর্ণে ধ্বনি ধরে রাখা হয়। (ইদগাম মিসলাইন মাআল গুন্না)",
               "hi": "अलिफ़ नहीं खींचा जाता; लाम खींचा जाता है (मद्द-ए-लाज़िम)। मीम खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा मीम अक्षर पर ध्वनि रोकी जाती है। (इदग़ाम मिस्लैन मअल-ग़ुन्ना)",
-              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์)"
+              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์)",
+              "en": "Alif is not lengthened. Lām is lengthened (al-madd al-lāzim). Mīm is lengthened (al-madd al-lāzim). The mīm is also held (idghām mislayn maʿal-ghunnah)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_3.m4a",
@@ -21014,7 +21136,8 @@
               "ms": "Alif tidak dipanjangkan; Lam dipanjangkan (Mad Lazim). Mim dipanjangkan (Mad Lazim). Selain itu, bunyi ditahan pada huruf Mim. (Idgham Mithlain Bi Ghunnah). Sad dipanjangkan (Mad Lazim). Selain itu, qalqalah dilakukan pada huruf Dal.",
               "bn": "আলিফ টানা হয় না; লাম টানা হয় (মাদ্দে লাযিম)। মীম টানা হয় (মাদ্দে লাযিম)। এছাড়া মীম বর্ণে ধ্বনি ধরে রাখা হয়। (ইদগাম মিসলাইন মাআল গুন্না)। ছোয়াদ টানা হয় (মাদ্দে লাযিম)। এছাড়া দাল বর্ণে কলকলা করা হয়।",
               "hi": "अलिफ़ नहीं खींचा जाता; लाम खींचा जाता है (मद्द-ए-लाज़िम)। मीम खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा मीम अक्षर पर ध्वनि रोकी जाती है। (इदग़ाम मिस्लैन मअल-ग़ुन्ना)। साद खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा दाल अक्षर पर क़लक़ला किया जाता है।",
-              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์) ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล"
+              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์) ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล",
+              "en": "Alif is not lengthened. Lām is lengthened (al-madd al-lāzim). Mīm is lengthened (al-madd al-lāzim). The mīm is also held (idghām mislayn maʿal-ghunnah). Ṣād is lengthened (al-madd al-lāzim). Qalqalah is also applied to the letter dāl."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_6.m4a",
@@ -21051,7 +21174,8 @@
               "ms": "Alif tidak dipanjangkan; Lam dipanjangkan (Mad Lazim). Ra dipanjangkan (Mad Tabi'i)",
               "bn": "আলিফ টানা হয় না; লাম টানা হয় (মাদ্দে লাযিম)। রা টানা হয় (মাদ্দে তাবিয়ী)",
               "hi": "अलिफ़ नहीं खींचा जाता; लाम खींचा जाता है (मद्द-ए-लाज़िम)। रा खींचा जाता है (मद्द-ए-तबीई)",
-              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) รอลากเสียง (มัดฏอบีอี)"
+              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) รอลากเสียง (มัดฏอบีอี)",
+              "en": "Alif is not lengthened. Lām is lengthened (al-madd al-lāzim). Rā is lengthened (al-madd aṭ-ṭabīʿī)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_9.m4a",
@@ -21088,7 +21212,8 @@
               "ms": "Alif tidak dipanjangkan; Lam dipanjangkan (Mad Lazim). Mim dipanjangkan (Mad Lazim). Selain itu, bunyi ditahan pada huruf Mim. (Idgham Mithlain Bi Ghunnah) Ra dipanjangkan (Mad Tabi'i)",
               "bn": "আলিফ টানা হয় না; লাম টানা হয় (মাদ্দে লাযিম)। মীম টানা হয় (মাদ্দে লাযিম)। এছাড়া মীম বর্ণে ধ্বনি ধরে রাখা হয়। (ইদগাম মিসলাইন মাআল গুন্না) রা টানা হয় (মাদ্দে তাবিয়ী)",
               "hi": "अलिफ़ नहीं खींचा जाता; लाम खींचा जाता है (मद्द-ए-लाज़िम)। मीम खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा मीम अक्षर पर ध्वनि रोकी जाती है। (इदग़ाम मिस्लैन मअल-ग़ुन्ना) रा खींचा जाता है (मद्द-ए-तबीई)",
-              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์) รอลากเสียง (มัดฏอบีอี)"
+              "th": "อลิฟไม่ลากเสียง ลามลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมิสละยน์มะอัลฆุนนะฮ์) รอลากเสียง (มัดฏอบีอี)",
+              "en": "Alif is not lengthened. Lām is lengthened (al-madd al-lāzim). Mīm is lengthened (al-madd al-lāzim). The mīm is also held (idghām mislayn maʿal-ghunnah). Rā is lengthened (al-madd aṭ-ṭabīʿī)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_12.m4a",
@@ -21125,7 +21250,8 @@
               "ms": "Kaf dipanjangkan (Mad Lazim). Ha dan Ya dipanjangkan (Mad Tabi'i). 'Ain dipanjangkan (Mad Lin). Selain itu, bunyi Nun ditahan (Ikhfa). Sad dipanjangkan (Mad Lazim). Selain itu, qalqalah dilakukan pada huruf Dal.",
               "bn": "কাফ টানা হয় (মাদ্দে লাযিম)। হা ও ইয়া টানা হয় (মাদ্দে তাবিয়ী)। আইন টানা হয় (মাদ্দে লীন)। এছাড়া নূনের ধ্বনিতে ধরে রাখা হয় (ইখফা)। ছোয়াদ টানা হয় (মাদ্দে লাযিম)। এছাড়া দাল বর্ণে কলকলা করা হয়।",
               "hi": "काफ़ खींचा जाता है (मद्द-ए-लाज़िम)। हा और या खींचे जाते हैं (मद्द-ए-तबीई)। ऐन खींचा जाता है (मद्द-ए-लीन)। इसके अलावा नून की ध्वनि पर रोक की जाती है (इख़्फ़ा)। साद खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा दाल अक्षर पर क़लक़ला किया जाता है।",
-              "th": "กาฟลากเสียง (มัดลาซิม) ฮาและยาลากเสียง (มัดฏอบีอี) อัยน์ลากเสียง (มัดลีน) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล"
+              "th": "กาฟลากเสียง (มัดลาซิม) ฮาและยาลากเสียง (มัดฏอบีอี) อัยน์ลากเสียง (มัดลีน) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล",
+              "en": "Kāf is lengthened (al-madd al-lāzim). Hā and yā are lengthened (al-madd aṭ-ṭabīʿī). ʿAyn is lengthened (al-madd al-līn). The nūn sound is also held (ikhfāʾ). Ṣād is lengthened (al-madd al-lāzim). Qalqalah is also applied to the letter dāl."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_15.m4a",
@@ -21162,7 +21288,8 @@
               "ms": "Kedua-dua huruf dipanjangkan (Mad Tabi'i).",
               "bn": "দুটি বর্ণই টানা হয় (মাদ্দে তাবিয়ী)।",
               "hi": "दोनों अक्षर खींचे जाते हैं (मद्द-ए-तबीई)।",
-              "th": "ตัวอักษรทั้งสองลากเสียง (มัดฏอบีอี)"
+              "th": "ตัวอักษรทั้งสองลากเสียง (มัดฏอบีอี)",
+              "en": "Both letters are lengthened (al-madd aṭ-ṭabīʿī)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_18.m4a",
@@ -21199,7 +21326,8 @@
               "ms": "Ta dipanjangkan (Mad Tabi'i). Sin dipanjangkan (Mad Lazim). Mim dipanjangkan (Mad Lazim). Selain itu, bunyi ditahan pada huruf Mim. (Idgham Bi Ghunnah)",
               "bn": "তোয়া টানা হয় (মাদ্দে তাবিয়ী)। সীন টানা হয় (মাদ্দে লাযিম)। মীম টানা হয় (মাদ্দে লাযিম)। এছাড়া মীম বর্ণে ধ্বনি ধরে রাখা হয়। (ইদগাম মাআল গুন্না)",
               "hi": "ता खींचा जाता है (मद्द-ए-तबीई)। सीन खींचा जाता है (मद्द-ए-लाज़िम)। मीम खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा मीम अक्षर पर ध्वनि रोकी जाती है। (इदग़ाम मअल-ग़ुन्ना)",
-              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมะอัลฆุนนะฮ์)"
+              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม) มีมลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงที่ตัวอักษรมีม (อิดฆอมมะอัลฆุนนะฮ์)",
+              "en": "Ṭā is lengthened (al-madd aṭ-ṭabīʿī). Sīn is lengthened (al-madd al-lāzim). Mīm is lengthened (al-madd al-lāzim). The mīm is also held (idghām maʿal-ghunnah)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_21.m4a",
@@ -21236,7 +21364,8 @@
               "ms": "Ta dipanjangkan (Mad Tabi'i). Sin dipanjangkan (Mad Lazim).",
               "bn": "তোয়া টানা হয় (মাদ্দে তাবিয়ী)। সীন টানা হয় (মাদ্দে লাযিম)।",
               "hi": "ता खींचा जाता है (मद्द-ए-तबीई)। सीन खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)"
+              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)",
+              "en": "Ṭā is lengthened (al-madd aṭ-ṭabīʿī). Sīn is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_24.m4a",
@@ -21273,7 +21402,8 @@
               "ms": "Ta dipanjangkan (Mad Tabi'i). Sin dipanjangkan (Mad Lazim).",
               "bn": "তোয়া টানা হয় (মাদ্দে তাবিয়ী)। সীন টানা হয় (মাদ্দে লাযিম)।",
               "hi": "ता खींचा जाता है (मद्द-ए-तबीई)। सीन खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)"
+              "th": "ตอลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)",
+              "en": "Ṭā is lengthened (al-madd aṭ-ṭabīʿī). Sīn is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_27.m4a",
@@ -21310,7 +21440,8 @@
               "ms": "Ya dipanjangkan (Mad Tabi'i). Sin dipanjangkan (Mad Lazim).",
               "bn": "ইয়া টানা হয় (মাদ্দে তাবিয়ী)। সীন টানা হয় (মাদ্দে লাযিম)।",
               "hi": "या खींचा जाता है (मद्द-ए-तबीई)। सीन खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "ยาลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)"
+              "th": "ยาลากเสียง (มัดฏอบีอี) สีนลากเสียง (มัดลาซิม)",
+              "en": "Yā is lengthened (al-madd aṭ-ṭabīʿī). Sīn is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_30.m4a",
@@ -21347,7 +21478,8 @@
               "ms": "Sad dipanjangkan (Mad Lazim). Selain itu, qalqalah dilakukan pada huruf Dal dan bacaan diteruskan tanpa berhenti.",
               "bn": "ছোয়াদ টানা হয় (মাদ্দে লাযিম)। এছাড়া দাল বর্ণে কলকলা করা হয় এবং ওয়াক্‌ফ না করে তিলাওয়াত চালিয়ে যাওয়া হয়।",
               "hi": "साद खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा दाल अक्षर पर क़लक़ला किया जाता है और वक़्फ़ किए बिना तिलावत जारी रखी जाती है।",
-              "th": "ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล และอ่านต่อโดยไม่หยุด"
+              "th": "ซอดลากเสียง (มัดลาซิม) นอกจากนี้ทำเกาะลเกาะละฮ์ที่ตัวอักษรดาล และอ่านต่อโดยไม่หยุด",
+              "en": "Ṣād is lengthened (al-madd al-lāzim). Qalqalah is also applied to the letter dāl, and the recitation continues without stopping."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_33.m4a",
@@ -21384,7 +21516,8 @@
               "ms": "Ha dipanjangkan (Mad Tabi'i). Mim dipanjangkan (Mad Lazim).",
               "bn": "হা টানা হয় (মাদ্দে তাবিয়ী)। মীম টানা হয় (মাদ্দে লাযিম)।",
               "hi": "हा खींचा जाता है (मद्द-ए-तबीई)। मीम खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "ฮาลากเสียง (มัดฏอบีอี) มีมลากเสียง (มัดลาซิม)"
+              "th": "ฮาลากเสียง (มัดฏอบีอี) มีมลากเสียง (มัดลาซิม)",
+              "en": "Ḥā is lengthened (al-madd aṭ-ṭabīʿī). Mīm is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_36.m4a",
@@ -21421,7 +21554,8 @@
               "ms": "'Ain dipanjangkan (Mad Lin). Selain itu, bunyi Nun ditahan (Ikhfa). Sin dipanjangkan (Mad Lazim). Selain itu, bunyi Nun ditahan (Ikhfa). Qaf dipanjangkan (Mad Lazim).",
               "bn": "আইন টানা হয় (মাদ্দে লীন)। এছাড়া নূনের ধ্বনিতে ধরে রাখা হয় (ইখফা)। সীন টানা হয় (মাদ্দে লাযিম)। এছাড়া নূনের ধ্বনিতে ধরে রাখা হয় (ইখফা)। ক্বাফ টানা হয় (মাদ্দে লাযিম)।",
               "hi": "ऐन खींचा जाता है (मद्द-ए-लीन)। इसके अलावा नून की ध्वनि पर रोक की जाती है (इख़्फ़ा)। सीन खींचा जाता है (मद्द-ए-लाज़िम)। इसके अलावा नून की ध्वनि पर रोक की जाती है (इख़्फ़ा)। क़ाफ़ खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "อัยน์ลากเสียง (มัดลีน) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) สีนลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) ก็อฟลากเสียง (มัดลาซิม)"
+              "th": "อัยน์ลากเสียง (มัดลีน) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) สีนลากเสียง (มัดลาซิม) นอกจากนี้ยังค้างเสียงนูน (อิคฟาอ์) ก็อฟลากเสียง (มัดลาซิม)",
+              "en": "ʿAyn is lengthened (al-madd al-līn). The nūn sound is also held (ikhfāʾ). Sīn is lengthened (al-madd al-lāzim). The nūn sound is also held (ikhfāʾ). Qāf is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_39.m4a",
@@ -21458,7 +21592,8 @@
               "ms": "Qaf dipanjangkan (Mad Lazim).",
               "bn": "ক্বাফ টানা হয় (মাদ্দে লাযিম)।",
               "hi": "क़ाफ़ खींचा जाता है (मद्द-ए-लाज़िम)।",
-              "th": "ก็อฟลากเสียง (มัดลาซิม)"
+              "th": "ก็อฟลากเสียง (มัดลาซิม)",
+              "en": "Qāf is lengthened (al-madd al-lāzim)."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_42.m4a",
@@ -21495,7 +21630,8 @@
               "ms": "Nun dipanjangkan (Mad Lazim). Bacaan diteruskan tanpa berhenti dengan izhar.",
               "bn": "নূন টানা হয় (মাদ্দে লাযিম)। ওয়াক্‌ফ না করে ইযহার করে তিলাওয়াত চালিয়ে যাওয়া হয়।",
               "hi": "नून खींचा जाता है (मद्द-ए-लाज़िम)। वक़्फ़ किए बिना इज़हार करके तिलावत जारी रखी जाती है।",
-              "th": "นูนลากเสียง (มัดลาซิม) อ่านต่อโดยไม่หยุดพร้อมทำอิซฮาร"
+              "th": "นูนลากเสียง (มัดลาซิม) อ่านต่อโดยไม่หยุดพร้อมทำอิซฮาร",
+              "en": "Nūn is lengthened (al-madd al-lāzim). The recitation continues with izhār, without stopping."
              },
              "ar": "",
              "sound": "diyanet/tecvid/hurufu-mukattaa/hurufu-mukattaa/btn_45.m4a",
@@ -21605,7 +21741,8 @@
               "ms": "Penulisan",
               "bn": "লিখন",
               "hi": "लिखावट",
-              "th": "การเขียน"
+              "th": "การเขียน",
+              "en": "Written"
              },
              "ar": "",
              "sound": "diyanet/tecvid/tenvinli-kelimelerden-gecis/tenvinli-kelimelerden-gecis/yazilisi.m4a",
@@ -21627,7 +21764,8 @@
               "ms": "Sebutan",
               "bn": "উচ্চারণ",
               "hi": "पढ़ने का रूप",
-              "th": "การอ่านออกเสียง"
+              "th": "การอ่านออกเสียง",
+              "en": "Read as"
              },
              "ar": "",
              "sound": "diyanet/tecvid/tenvinli-kelimelerden-gecis/tenvinli-kelimelerden-gecis/okunusu.m4a",
@@ -23324,88 +23462,233 @@
           "ms": "Tanda di Atas Ayat",
           "bn": "আয়াতের ওপরের চিহ্ন",
           "hi": "आयतों के ऊपर के निशान",
-          "th": "เครื่องหมายเหนืออายะฮ์"
+          "th": "เครื่องหมายเหนืออายะฮ์",
+          "en": "Signs above the verses"
          },
          "titleSound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/baslik_2.m4a",
          "rows": [
           {
            "tiles": [
             {
-             "ar": "م — Vakfetme zorunluluğunu ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_1.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "م: Vakfetme zorunluluğunu ifade eder.",
+              "en": "م: Shows that stopping is obligatory.",
+              "ar": "م: تدل على وجوب الوقف.",
+              "de": "م: Zeigt an, dass das Anhalten verpflichtend ist.",
+              "fr": "م: Indique que l'arrêt est obligatoire.",
+              "id": "م: Menyatakan bahwa wajib berhenti (waqaf).",
+              "ur": "م: وقف کے لازم ہونے کو ظاہر کرتی ہے۔",
+              "ru": "م: Означает, что остановка обязательна.",
+              "es": "م: Indica que es obligatorio hacer waqf.",
+              "it": "م: Indica che la pausa è obbligatoria.",
+              "ms": "م: Menyatakan bahawa wajib berhenti (waqaf).",
+              "bn": "م: ওয়াক্‌ফ করা আবশ্যক বোঝায়।",
+              "hi": "م: वक़्फ़ करना अनिवार्य है, यह दर्शाता है।",
+              "th": "م: บ่งบอกว่าจำเป็นต้องหยุด"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ط — Vakf yapılacağını ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_2.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ط: Vakf yapılacağını ifade eder.",
+              "en": "ط: Shows that you stop here.",
+              "ar": "ط: تدل على أنه يُوقف هنا.",
+              "de": "ط: Zeigt an, dass hier angehalten wird.",
+              "fr": "ط: Indique que l'on s'arrête ici.",
+              "id": "ط: Menyatakan bahwa di sini dilakukan waqaf.",
+              "ur": "ط: یہاں وقف کیے جانے کو ظاہر کرتی ہے۔",
+              "ru": "ط: Означает, что здесь делается остановка.",
+              "es": "ط: Indica que aquí se hace waqf.",
+              "it": "ط: Indica che qui ci si ferma.",
+              "ms": "ط: Menyatakan bahawa di sini dilakukan waqaf.",
+              "bn": "ط: এখানে ওয়াক্‌ফ করা হবে, তা বোঝায়।",
+              "hi": "ط: यहाँ वक़्फ़ किया जाता है, यह दर्शाता है।",
+              "th": "ط: บ่งบอกว่าให้หยุดที่นี่"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ج — Vakf yapılacağını ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_3.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ج: Vakf yapılacağını ifade eder.",
+              "en": "ج: Shows that you stop here.",
+              "ar": "ج: تدل على أنه يُوقف هنا.",
+              "de": "ج: Zeigt an, dass hier angehalten wird.",
+              "fr": "ج: Indique que l'on s'arrête ici.",
+              "id": "ج: Menyatakan bahwa di sini dilakukan waqaf.",
+              "ur": "ج: یہاں وقف کیے جانے کو ظاہر کرتی ہے۔",
+              "ru": "ج: Означает, что здесь делается остановка.",
+              "es": "ج: Indica que aquí se hace waqf.",
+              "it": "ج: Indica che qui ci si ferma.",
+              "ms": "ج: Menyatakan bahawa di sini dilakukan waqaf.",
+              "bn": "ج: এখানে ওয়াক্‌ফ করা হবে, তা বোঝায়।",
+              "hi": "ج: यहाँ वक़्फ़ किया जाता है, यह दर्शाता है।",
+              "th": "ج: บ่งบอกว่าให้หยุดที่นี่"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ز — Vakf yapılabileceğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_4.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ز: Vakf yapılabileceğini ifade eder.",
+              "en": "ز: Shows that you may stop here.",
+              "ar": "ز: تدل على أنه يمكن الوقف هنا.",
+              "de": "ز: Zeigt an, dass hier angehalten werden kann.",
+              "fr": "ز: Indique que l'on peut s'arrêter ici.",
+              "id": "ز: Menyatakan bahwa di sini boleh waqaf.",
+              "ur": "ز: یہاں وقف کیا جا سکتا ہے، اسے ظاہر کرتی ہے۔",
+              "ru": "ز: Означает, что здесь можно остановиться.",
+              "es": "ز: Indica que aquí se puede hacer waqf.",
+              "it": "ز: Indica che qui ci si può fermare.",
+              "ms": "ز: Menyatakan bahawa di sini boleh waqaf.",
+              "bn": "ز: এখানে ওয়াক্‌ফ করা যায়, তা বোঝায়।",
+              "hi": "ز: यहाँ वक़्फ़ किया जा सकता है, यह दर्शाता है।",
+              "th": "ز: บ่งบอกว่าหยุดที่นี่ได้"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ص — Vakf yapılabileceğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_5.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ص: Vakf yapılabileceğini ifade eder.",
+              "en": "ص: Shows that you may stop here.",
+              "ar": "ص: تدل على أنه يمكن الوقف هنا.",
+              "de": "ص: Zeigt an, dass hier angehalten werden kann.",
+              "fr": "ص: Indique que l'on peut s'arrêter ici.",
+              "id": "ص: Menyatakan bahwa di sini boleh waqaf.",
+              "ur": "ص: یہاں وقف کیا جا سکتا ہے، اسے ظاہر کرتی ہے۔",
+              "ru": "ص: Означает, что здесь можно остановиться.",
+              "es": "ص: Indica que aquí se puede hacer waqf.",
+              "it": "ص: Indica che qui ci si può fermare.",
+              "ms": "ص: Menyatakan bahawa di sini boleh waqaf.",
+              "bn": "ص: এখানে ওয়াক্‌ফ করা যায়, তা বোঝায়।",
+              "hi": "ص: यहाँ वक़्फ़ किया जा सकता है, यह दर्शाता है।",
+              "th": "ص: บ่งบอกว่าหยุดที่นี่ได้"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ق — Vakf yapılabileceğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_6.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ق: Vakf yapılabileceğini ifade eder.",
+              "en": "ق: Shows that you may stop here.",
+              "ar": "ق: تدل على أنه يمكن الوقف هنا.",
+              "de": "ق: Zeigt an, dass hier angehalten werden kann.",
+              "fr": "ق: Indique que l'on peut s'arrêter ici.",
+              "id": "ق: Menyatakan bahwa di sini boleh waqaf.",
+              "ur": "ق: یہاں وقف کیا جا سکتا ہے، اسے ظاہر کرتی ہے۔",
+              "ru": "ق: Означает, что здесь можно остановиться.",
+              "es": "ق: Indica que aquí se puede hacer waqf.",
+              "it": "ق: Indica che qui ci si può fermare.",
+              "ms": "ق: Menyatakan bahawa di sini boleh waqaf.",
+              "bn": "ق: এখানে ওয়াক্‌ফ করা যায়, তা বোঝায়।",
+              "hi": "ق: यहाँ वक़्फ़ किया जा सकता है, यह दर्शाता है।",
+              "th": "ق: บ่งบอกว่าหยุดที่นี่ได้"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "ع — Vakf yapılması gerektiğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_7.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ع: Vakf yapılması gerektiğini ifade eder.",
+              "en": "ع: Shows that you should stop here.",
+              "ar": "ع: تدل على أنه ينبغي الوقف هنا.",
+              "de": "ع: Zeigt an, dass hier angehalten werden soll.",
+              "fr": "ع: Indique qu'il faut s'arrêter ici.",
+              "id": "ع: Menyatakan bahwa di sini perlu waqaf.",
+              "ur": "ع: یہاں وقف کرنا چاہیے، اسے ظاہر کرتی ہے۔",
+              "ru": "ع: Означает, что здесь следует остановиться.",
+              "es": "ع: Indica que aquí se debe hacer waqf.",
+              "it": "ع: Indica che qui ci si deve fermare.",
+              "ms": "ع: Menyatakan bahawa di sini perlu waqaf.",
+              "bn": "ع: এখানে ওয়াক্‌ফ করা উচিত, তা বোঝায়।",
+              "hi": "ع: यहाँ वक़्फ़ करना चाहिए, यह दर्शाता है।",
+              "th": "ع: บ่งบอกว่าควรหยุดที่นี่"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "لا — Vakf yapılamayacağını ifade eder. Vakıf yapılırsa geriden tekrar alınmasının gerekliliğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_8.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "لا: Vakf yapılamayacağını ifade eder. Vakıf yapılırsa geriden tekrar alınmasının gerekliliğini ifade eder.",
+              "en": "لا: Shows that you do not stop here. If you do stop, go back a little and repeat.",
+              "ar": "لا: تدل على أنه لا يُوقف هنا. وإن وُقف فيجب الرجوع إلى ما قبله وإعادته.",
+              "de": "لا: Zeigt an, dass hier nicht angehalten wird. Hält man doch an, muss man etwas zurückgehen und wiederholen.",
+              "fr": "لا: Indique que l'on ne s'arrête pas ici. Si l'on s'arrête, il faut reprendre un peu avant.",
+              "id": "لا: Menyatakan bahwa di sini tidak boleh waqaf. Jika berhenti, bacaan harus diulang dari sebelumnya.",
+              "ur": "لا: یہاں وقف نہ کیے جانے کو ظاہر کرتی ہے۔ اگر وقف ہو جائے تو پیچھے سے دوبارہ پڑھنا ضروری ہے۔",
+              "ru": "لا: Означает, что здесь не останавливаются. Если остановка сделана, нужно вернуться немного назад и повторить.",
+              "es": "لا: Indica que aquí no se hace waqf. Si uno se detiene, debe retroceder un poco y repetir.",
+              "it": "لا: Indica che qui non ci si ferma. Se ci si ferma, bisogna tornare un po' indietro e ripetere.",
+              "ms": "لا: Menyatakan bahawa di sini tidak boleh waqaf. Jika berhenti, bacaan perlu diulang dari sebelumnya.",
+              "bn": "لا: এখানে ওয়াক্‌ফ করা যায় না, তা বোঝায়। ওয়াক্‌ফ করলে একটু পেছন থেকে আবার পড়তে হবে।",
+              "hi": "لا: यहाँ वक़्फ़ नहीं किया जाता, यह दर्शाता है। यदि रुक जाएँ तो थोड़ा पीछे से दोबारा पढ़ना ज़रूरी है।",
+              "th": "لا: บ่งบอกว่าหยุดที่นี่ไม่ได้ หากหยุดต้องย้อนกลับไปอ่านซ้ำ"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "قف — Vakf yapılabileceğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_9.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "قف: Vakf yapılabileceğini ifade eder.",
+              "en": "قف: Shows that you may stop here.",
+              "ar": "قف: تدل على أنه يمكن الوقف هنا.",
+              "de": "قف: Zeigt an, dass hier angehalten werden kann.",
+              "fr": "قف: Indique que l'on peut s'arrêter ici.",
+              "id": "قف: Menyatakan bahwa di sini boleh waqaf.",
+              "ur": "قف: یہاں وقف کیا جا سکتا ہے، اسے ظاہر کرتی ہے۔",
+              "ru": "قف: Означает, что здесь можно остановиться.",
+              "es": "قف: Indica que aquí se puede hacer waqf.",
+              "it": "قف: Indica che qui ci si può fermare.",
+              "ms": "قف: Menyatakan bahawa di sini boleh waqaf.",
+              "bn": "قف: এখানে ওয়াক্‌ফ করা যায়, তা বোঝায়।",
+              "hi": "قف: यहाँ वक़्फ़ किया जा सकता है, यह दर्शाता है।",
+              "th": "قف: บ่งบอกว่าหยุดที่นี่ได้"
+             }
             }
            ]
           },
@@ -23413,19 +23696,20 @@
            "tiles": [
             {
              "text": {
-              "tr": "⁞ — Peş peşe gelen üç noktadan birinde vakfedileceğini ifade eder.",
-              "ar": "⁞ - تدل على أنه يُوقف عند إحدى النقاط الثلاث المتتالية.",
-              "de": "⁞ - Zeigt an, dass an einem von drei aufeinanderfolgenden Punkten angehalten wird.",
-              "fr": "⁞ - Indique que l'on s'arrête à l'un des trois points qui se suivent.",
-              "id": "⁞ - Menyatakan bahwa berhenti pada salah satu dari tiga titik yang berurutan.",
-              "ur": "⁞ - ایک کے بعد ایک آنے والے تین نقطوں میں سے کسی ایک پر وقف کرنے کو ظاہر کرتی ہے۔",
-              "ru": "⁞ - Означает, что остановка делается на одной из трёх идущих подряд точек.",
-              "es": "⁞ - Indica que se hace waqf en uno de los tres puntos seguidos.",
-              "it": "⁞ - Indica che ci si ferma su uno dei tre punti consecutivi.",
-              "ms": "⁞ - Menyatakan bahawa berhenti pada salah satu daripada tiga titik yang berturutan.",
-              "bn": "⁞ - পরপর আসা তিনটি বিন্দুর যেকোনো একটিতে ওয়াক্‌ফ করা হবে, তা বোঝায়।",
-              "hi": "⁞ - लगातार आने वाले तीन बिंदुओं में से किसी एक पर वक़्फ़ करने को दर्शाता है।",
-              "th": "⁞ - บ่งบอกว่าจะหยุดที่จุดใดจุดหนึ่งในสามจุดที่ต่อเนื่องกัน"
+              "tr": "⁞: Peş peşe gelen üç noktadan birinde vakfedileceğini ifade eder.",
+              "ar": "⁞: تدل على أنه يُوقف عند إحدى النقاط الثلاث المتتالية.",
+              "de": "⁞: Zeigt an, dass an einem von drei aufeinanderfolgenden Punkten angehalten wird.",
+              "fr": "⁞: Indique que l'on s'arrête à l'un des trois points qui se suivent.",
+              "id": "⁞: Menyatakan bahwa berhenti pada salah satu dari tiga titik yang berurutan.",
+              "ur": "⁞: ایک کے بعد ایک آنے والے تین نقطوں میں سے کسی ایک پر وقف کرنے کو ظاہر کرتی ہے۔",
+              "ru": "⁞: Означает, что остановка делается на одной из трёх идущих подряд точек.",
+              "es": "⁞: Indica que se hace waqf en uno de los tres puntos seguidos.",
+              "it": "⁞: Indica che ci si ferma su uno dei tre punti consecutivi.",
+              "ms": "⁞: Menyatakan bahawa berhenti pada salah satu daripada tiga titik yang berturutan.",
+              "bn": "⁞: পরপর আসা তিনটি বিন্দুর যেকোনো একটিতে ওয়াক্‌ফ করা হবে, তা বোঝায়।",
+              "hi": "⁞: लगातार आने वाले तीन बिंदुओं में से किसी एक पर वक़्फ़ करने को दर्शाता है।",
+              "th": "⁞: บ่งบอกว่าจะหยุดที่จุดใดจุดหนึ่งในสามจุดที่ต่อเนื่องกัน",
+              "en": "⁞: Shows that you stop at one of the consecutive sets of three dots."
              },
              "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_10.m4a",
@@ -23437,9 +23721,25 @@
           {
            "tiles": [
             {
-             "ar": "ٱ — Elif harfinin okunmayacağını ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_11.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "ٱ: Elif harfinin okunmayacağını ifade eder.",
+              "en": "ٱ: Shows that the letter alif is not pronounced.",
+              "ar": "ٱ: تدل على أن حرف الألف لا يُقرأ.",
+              "de": "ٱ: Zeigt an, dass der Buchstabe Alif nicht gelesen wird.",
+              "fr": "ٱ: Indique que la lettre alif ne se lit pas.",
+              "id": "ٱ: Menyatakan bahwa huruf alif tidak dibaca.",
+              "ur": "ٱ: الف کے نہ پڑھے جانے کو ظاہر کرتی ہے۔",
+              "ru": "ٱ: Означает, что буква алиф не читается.",
+              "es": "ٱ: Indica que la letra alif no se lee.",
+              "it": "ٱ: Indica che la lettera alif non si legge.",
+              "ms": "ٱ: Menyatakan bahawa huruf alif tidak dibaca.",
+              "bn": "ٱ: আলিফ বর্ণটি পড়া হবে না, তা বোঝায়।",
+              "hi": "ٱ: अलिफ़ अक्षर नहीं पढ़ा जाता, यह दर्शाता है।",
+              "th": "ٱ: บ่งบอกว่าไม่อ่านออกเสียงตัวอักษรอะลิฟ"
+             }
             }
            ]
           }
@@ -23459,43 +23759,108 @@
           "ms": "Tanda di Bawah Ayat",
           "bn": "আয়াতের নিচের চিহ্ন",
           "hi": "आयतों के नीचे के निशान",
-          "th": "เครื่องหมายใต้อายะฮ์"
+          "th": "เครื่องหมายใต้อายะฮ์",
+          "en": "Signs below the verses"
          },
          "titleSound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/baslik_3.m4a",
          "rows": [
           {
            "tiles": [
             {
-             "ar": "مد — Bulunduğu harfin uzatılarak okunması gerektiğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_12.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "مد: Bulunduğu harfin uzatılarak okunması gerektiğini ifade eder.",
+              "en": "مد: Shows that the letter it marks is read with lengthening.",
+              "ar": "مد: تدل على أن الحرف الذي هي عليه يُقرأ بالمد.",
+              "de": "مد: Zeigt an, dass der Buchstabe, bei dem es steht, gedehnt gelesen wird.",
+              "fr": "مد: Indique que la lettre qui le porte se lit avec allongement.",
+              "id": "مد: Menyatakan bahwa huruf yang ditandainya dibaca panjang.",
+              "ur": "مد: جس حرف پر ہو اسے کھینچ کر پڑھنے کو ظاہر کرتی ہے۔",
+              "ru": "مد: Означает, что отмеченная буква читается протяжно.",
+              "es": "مد: Indica que la letra que lo lleva se lee alargada.",
+              "it": "مد: Indica che la lettera su cui si trova va letta allungata.",
+              "ms": "مد: Menyatakan bahawa huruf yang ditandainya dibaca panjang.",
+              "bn": "مد: যে বর্ণে থাকে তা টেনে পড়তে হবে, তা বোঝায়।",
+              "hi": "مد: जिस अक्षर पर हो उसे खींचकर पढ़ना चाहिए, यह दर्शाता है।",
+              "th": "مد: บ่งบอกว่าต้องอ่านตัวอักษรที่มีเครื่องหมายนี้ให้ยาว"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "قصر — Bulunduğu harfin uzatılmaması gerektiğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_13.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "قصر: Bulunduğu harfin uzatılmaması gerektiğini ifade eder.",
+              "en": "قصر: Shows that the letter it marks is not lengthened.",
+              "ar": "قصر: تدل على أن الحرف الذي هي عليه لا يُمَد.",
+              "de": "قصر: Zeigt an, dass der Buchstabe, bei dem es steht, nicht gedehnt wird.",
+              "fr": "قصر: Indique que la lettre qui le porte ne s'allonge pas.",
+              "id": "قصر: Menyatakan bahwa huruf yang ditandainya tidak dipanjangkan.",
+              "ur": "قصر: جس حرف پر ہو اسے نہ کھینچنے کو ظاہر کرتی ہے۔",
+              "ru": "قصر: Означает, что отмеченная буква не протягивается.",
+              "es": "قصر: Indica que la letra que lo lleva no se alarga.",
+              "it": "قصر: Indica che la lettera su cui si trova non va allungata.",
+              "ms": "قصر: Menyatakan bahawa huruf yang ditandainya tidak dipanjangkan.",
+              "bn": "قصر: যে বর্ণে থাকে তা টানা যাবে না, তা বোঝায়।",
+              "hi": "قصر: जिस अक्षर पर हो उसे खींचना नहीं चाहिए, यह दर्शाता है।",
+              "th": "قصر: บ่งบอกว่าไม่ต้องอ่านตัวอักษรที่มีเครื่องหมายนี้ให้ยาว"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "قطع — Hemze harfinin altında bulunur ve harfin okunması gerektiğini ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_14.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "قطع: Hemze harfinin altında bulunur ve harfin okunması gerektiğini ifade eder.",
+              "en": "قطع: Appears below the letter hamzah and shows that the letter must be pronounced.",
+              "ar": "قطع: توجد تحت حرف الهمزة وتدل على أن الحرف يجب أن يُقرأ.",
+              "de": "قطع: Steht unter dem Buchstaben Hamza und zeigt an, dass der Buchstabe gelesen werden muss.",
+              "fr": "قطع: Se trouve sous la lettre hamza et indique que la lettre doit être lue.",
+              "id": "قطع: Terdapat di bawah huruf hamzah dan menyatakan bahwa huruf itu harus dibaca.",
+              "ur": "قطع: ہمزہ کے نیچے ہوتی ہے اور حرف کو پڑھنے کی ضرورت ظاہر کرتی ہے۔",
+              "ru": "قطع: Стоит под буквой хамза и означает, что букву нужно читать.",
+              "es": "قطع: Aparece bajo la letra hamza e indica que la letra debe leerse.",
+              "it": "قطع: Si trova sotto la lettera hamza e indica che la lettera va letta.",
+              "ms": "قطع: Terdapat di bawah huruf hamzah dan menyatakan bahawa huruf itu mesti dibaca.",
+              "bn": "قطع: হামযা বর্ণের নিচে থাকে এবং বর্ণটি পড়তে হবে, তা বোঝায়।",
+              "hi": "قطع: हम्ज़ा अक्षर के नीचे होता है और दर्शाता है कि अक्षर को पढ़ना ज़रूरी है।",
+              "th": "قطع: อยู่ใต้ตัวอักษรฮัมซะฮ์ และบ่งบอกว่าต้องอ่านออกเสียงตัวอักษรนั้น"
+             }
             }
            ]
           },
           {
            "tiles": [
             {
-             "ar": "س — Sâd harfinin altında bulunur ve bu harfin Sîn sesiyle okunabileceğini de ifade eder.",
+             "ar": "",
              "sound": "diyanet/tecvid/mushaflarda-yer-alan-isaretler/mushaflarda-yer-alan-isaretler/btn_15.m4a",
-             "header": false
+             "header": false,
+             "text": {
+              "tr": "س: Sâd harfinin altında bulunur ve bu harfin Sîn sesiyle okunabileceğini de ifade eder.",
+              "en": "س: Appears below the letter ṣād and shows that this letter may also be read with the sound of sīn.",
+              "ar": "س: توجد تحت حرف الصاد وتدل على أن هذا الحرف يجوز أن يُقرأ بصوت السين أيضًا.",
+              "de": "س: Steht unter dem Buchstaben Sad und zeigt an, dass dieser Buchstabe auch mit dem Laut Sin gelesen werden kann.",
+              "fr": "س: Se trouve sous la lettre sad et indique que cette lettre peut aussi se lire avec le son sin.",
+              "id": "س: Terdapat di bawah huruf shad dan menyatakan bahwa huruf ini boleh juga dibaca dengan bunyi sin.",
+              "ur": "س: صاد کے نیچے ہوتی ہے اور ظاہر کرتی ہے کہ یہ حرف سین کی آواز سے بھی پڑھا جا سکتا ہے۔",
+              "ru": "س: Стоит под буквой сад и означает, что эту букву можно читать и со звуком син.",
+              "es": "س: Aparece bajo la letra sad e indica que esta letra también puede leerse con el sonido de sin.",
+              "it": "س: Si trova sotto la lettera sad e indica che questa lettera può essere letta anche con il suono di sin.",
+              "ms": "س: Terdapat di bawah huruf sad dan menyatakan bahawa huruf ini boleh juga dibaca dengan bunyi sin.",
+              "bn": "س: সোয়াদ বর্ণের নিচে থাকে এবং এই বর্ণটি সীন ধ্বনিতেও পড়া যায়, তা বোঝায়।",
+              "hi": "س: साद अक्षर के नीचे होता है और दर्शाता है कि यह अक्षर सीन की आवाज़ से भी पढ़ा जा सकता है।",
+              "th": "س: อยู่ใต้ตัวอักษรศอด และบ่งบอกว่าอ่านตัวอักษรนี้ด้วยเสียงซีนได้ด้วย"
+             }
             }
            ]
           }
@@ -23562,7 +23927,8 @@
           "ms": "Segala puji bagi Allah, Tuhan sekalian alam, Yang Maha Pengasih lagi Maha Penyayang, satu-satunya Penguasa hari pembalasan. Semoga seluruh doa dan salam tercurah kepada Nabi kita (saw.), teladan terbaik bagi kita.",
           "bn": "সব ধরনের প্রশংসা আল্লাহর, যিনি সমগ্র জগতের রব, রহমান ও রহীম এবং বিচার দিবসের একমাত্র মালিক। সব দোয়া ও সালাম আমাদের জন্য সর্বোত্তম আদর্শ আমাদের নবীর (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম) প্রতি।",
           "hi": "हर तरह की हम्द अल्लाह के लिए है जो तमाम जहानों का रब, रहमान और रहीम और क़यामत के दिन का अकेला मालिक है। तमाम दुआएँ और सलाम हमारे लिए बेहतरीन नमूना हमारे नबी (सल्लल्लाहु अलैहि व सल्लम) पर हों।",
-          "th": "การสรรเสริญทุกอย่างเป็นของอัลลอฮ์ พระเจ้าแห่งสากลโลก ผู้ทรงเมตตากรุณา ผู้ทรงปรานี ผู้ทรงเป็นเจ้าของเพียงหนึ่งเดียวแห่งวันตัดสิน ขอดุอาอ์และความสันติทั้งปวงจงมีแด่ท่านนบีของเรา (ศ็อลลัลลอฮุอะลัยฮิวะสัลลัม) แบบอย่างที่ดีที่สุดสำหรับเรา"
+          "th": "การสรรเสริญทุกอย่างเป็นของอัลลอฮ์ พระเจ้าแห่งสากลโลก ผู้ทรงเมตตากรุณา ผู้ทรงปรานี ผู้ทรงเป็นเจ้าของเพียงหนึ่งเดียวแห่งวันตัดสิน ขอดุอาอ์และความสันติทั้งปวงจงมีแด่ท่านนบีของเรา (ศ็อลลัลลอฮุอะลัยฮิวะสัลลัม) แบบอย่างที่ดีที่สุดสำหรับเรา",
+          "en": "All praise belongs to Allah, the Most Gracious, the Most Merciful, Lord of the worlds and sole Master of the Day of Judgement. May all blessings and peace be upon our Prophet, the finest example for us."
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_0.m4a",
          "rows": []
@@ -23581,7 +23947,8 @@
           "ms": "Ya Tuhan kami! Kami beriman kepada-Mu, ampunilah dosa kami dan lindungilah kami daripada neraka; maafkanlah sikap melampau kami, kurniakanlah kami kekuatan dan tolonglah kami menentang orang kafir; pada hari perhitungan, ampunilah kami, kedua ibu bapa kami dan semua mukmin yang bertaubat dan mengikuti jalan yang Engkau tunjukkan; tempatkanlah zuriat dan keturunan kami di syurga yang Engkau janjikan. Penuhilah hidup kami dengan cahaya Islam.",
           "bn": "হে আমাদের রব! আমরা তোমার প্রতি ঈমান এনেছি, আমাদের গুনাহ ক্ষমা করো এবং আমাদের জাহান্নাম থেকে রক্ষা করো; আমাদের সীমালঙ্ঘন মাফ করো, আমাদের শক্তি দাও এবং কাফিরদের বিরুদ্ধে আমাদের সাহায্য করো; হিসাবের দিন আমাদের, আমাদের পিতামাতাকে এবং তওবা করে তোমার দেখানো পথে চলা সব মুমিনকে ক্ষমা করো; আমাদের সন্তান ও বংশধরদের তুমি যে জান্নাতের ওয়াদা করেছ সেখানে প্রবেশ করাও। ইসলামের নূরে আমাদের জীবন ভরে দাও।",
           "hi": "ऐ हमारे रब! हम तुझ पर ईमान लाए, हमारे गुनाह बख़्श दे और हमें जहन्नम से बचा; हमारी ज़्यादतियाँ माफ़ फ़रमा, हमें ताक़त दे और काफ़िरों के मुक़ाबले में हमारी मदद फ़रमा; हिसाब के दिन हमें, हमारे माँ-बाप को और उन तमाम मोमिनों को बख़्श दे जिन्होंने तौबा करके तेरे दिखाए रास्ते की पैरवी की; हमारी औलाद और नस्ल को उस जन्नत में दाख़िल फ़रमा जिसका तूने वादा किया है। इस्लाम के नूर से हमारी ज़िंदगी भर दे।",
-          "th": "ข้าแต่พระเจ้าของเรา เราศรัทธาต่อพระองค์ ขอทรงอภัยบาปของเราและปกป้องเราจากไฟนรก ขอทรงอภัยความเกินเลยของเรา ประทานกำลังแก่เรา และช่วยเราต่อต้านผู้ปฏิเสธศรัทธา ในวันแห่งการชำระบัญชี ขอทรงอภัยแก่เรา บิดามารดาของเรา และผู้ศรัทธาทั้งปวงที่สำนึกผิดและเดินตามทางที่พระองค์ทรงชี้ ขอทรงให้เชื้อสายและลูกหลานของเราอยู่ในสวรรค์ที่พระองค์ทรงสัญญาไว้ ขอทรงเติมชีวิตของเราด้วยแสงสว่างแห่งอิสลาม"
+          "th": "ข้าแต่พระเจ้าของเรา เราศรัทธาต่อพระองค์ ขอทรงอภัยบาปของเราและปกป้องเราจากไฟนรก ขอทรงอภัยความเกินเลยของเรา ประทานกำลังแก่เรา และช่วยเราต่อต้านผู้ปฏิเสธศรัทธา ในวันแห่งการชำระบัญชี ขอทรงอภัยแก่เรา บิดามารดาของเรา และผู้ศรัทธาทั้งปวงที่สำนึกผิดและเดินตามทางที่พระองค์ทรงชี้ ขอทรงให้เชื้อสายและลูกหลานของเราอยู่ในสวรรค์ที่พระองค์ทรงสัญญาไว้ ขอทรงเติมชีวิตของเราด้วยแสงสว่างแห่งอิสลาม",
+          "en": "Our Lord! We have believed in You; forgive our sins and protect us from Hell. Pardon our excesses, give us strength and help us against the disbelievers. On the Day of Reckoning forgive us, our parents, all believers, and those who repent and follow the way You have shown. Admit our families and descendants to the Paradise You have promised. Fill our lives with the light of Islam."
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_1.m4a",
          "rows": []
@@ -23600,7 +23967,8 @@
           "ms": "Ya Tuhan kami! Hanya kepada-Mu kami beribadah dan hanya kepada-Mu kami memohon pertolongan. Janganlah Engkau pisahkan kami daripada jalan para nabi, para syuhada dan tokoh teladan yang Engkau kurniakan nikmat dunia dan akhirat. Lindungilah kami daripada terjerumus ke jalan orang yang Engkau cap dengan kehinaan. Berilah kami kebaikan di dunia dan di akhirat. Janganlah Engkau hukum kami jika kami terlupa atau tersilap sehingga terkeluar daripada perintah-Mu. Setelah kami berada di jalan yang lurus, peliharalah hati kami daripada penyimpangan. Janganlah Engkau memalukan kami pada hari ketika semua orang dibangkitkan, ketika hanya orang yang datang dengan hati yang bersih beroleh manfaat, dan ketika harta, kekayaan dan keluarga tidak berguna.",
           "bn": "হে আমাদের রব! আমরা শুধু তোমারই ইবাদত করি এবং শুধু তোমারই কাছে সাহায্য চাই। তুমি যাঁদের দুনিয়া ও আখিরাতের নিয়ামত দিয়েছ, সেই নবী, শহীদ ও আদর্শ ব্যক্তিত্বদের পথ থেকে আমাদের আলাদা কোরো না। যাদের ওপর তুমি লাঞ্ছনার ছাপ মেরেছ, তাদের পথে পড়া থেকে আমাদের রক্ষা করো। আমাদের দুনিয়া ও আখিরাতে কল্যাণ দাও। ভুলে বা ভুল করে আমরা তোমার আদেশের বাইরে চলে গেলে আমাদের শাস্তি দিয়ো না। সোজা পথে আসার পর আমাদের হৃদয়কে বিচ্যুতি থেকে রক্ষা করো। যেদিন সবাইকে জীবিত করা হবে, যেদিন শুধু সে-ই উপকার পাবে যে পবিত্র হৃদয় নিয়ে আসবে, আর যেদিন সম্পদ, ধন ও পরিবার কোনো কাজে আসবে না, সেদিন আমাদের লজ্জিত কোরো না।",
           "hi": "ऐ हमारे रब! हम सिर्फ़ तेरी ही इबादत करते हैं और सिर्फ़ तुझी से मदद माँगते हैं। हमें उन नबियों, शहीदों और नमूना शख़्सियतों के रास्ते से जुदा न कर जिन्हें तूने दुनिया और आख़िरत की नेमत दी। जिन पर तूने ज़िल्लत की मुहर लगाई उनके रास्ते में पड़ने से हमें बचा। हमें दुनिया और आख़िरत में भलाई दे। भूलकर या ग़लती से हम तेरे हुक्म से बाहर निकल जाएँ तो हमें सज़ा न दे। सीधे रास्ते पर आने के बाद हमारे दिलों को टेढ़ेपन से बचा। हमें उस दिन रुसवा न कर जिस दिन सबको ज़िंदा किया जाएगा, जिस दिन सिर्फ़ वही फ़ायदा पाएगा जो पाक दिल लेकर आए, और जिस दिन न माल न दौलत न घरवाले काम आएँगे।",
-          "th": "ข้าแต่พระเจ้าของเรา เราเคารพภักดีต่อพระองค์เท่านั้น และขอความช่วยเหลือจากพระองค์เท่านั้น ขออย่าทรงแยกเราจากทางของบรรดานบี ผู้เสียสละชีพ และบุคคลต้นแบบที่พระองค์ทรงประทานความโปรดปรานทั้งโลกนี้และโลกหน้า ขอทรงปกป้องเราจากการตกไปสู่ทางของผู้ที่พระองค์ทรงประทับตราแห่งความต่ำต้อย ขอทรงประทานความดีในโลกนี้และโลกหน้าแก่เรา หากเราหลงลืมหรือผิดพลาดจนออกนอกคำบัญชาของพระองค์ ขออย่าทรงลงโทษเรา หลังจากที่เราเดินบนทางที่เที่ยงตรงแล้ว ขอทรงปกป้องหัวใจของเราจากการหันเห ขออย่าทรงทำให้เราอับอายในวันที่ทุกคนจะถูกให้ฟื้นคืนชีพ วันที่มีเพียงผู้ที่มาพร้อมหัวใจบริสุทธิ์เท่านั้นที่ได้ประโยชน์ และวันที่ทรัพย์สมบัติและครอบครัวไม่เป็นประโยชน์"
+          "th": "ข้าแต่พระเจ้าของเรา เราเคารพภักดีต่อพระองค์เท่านั้น และขอความช่วยเหลือจากพระองค์เท่านั้น ขออย่าทรงแยกเราจากทางของบรรดานบี ผู้เสียสละชีพ และบุคคลต้นแบบที่พระองค์ทรงประทานความโปรดปรานทั้งโลกนี้และโลกหน้า ขอทรงปกป้องเราจากการตกไปสู่ทางของผู้ที่พระองค์ทรงประทับตราแห่งความต่ำต้อย ขอทรงประทานความดีในโลกนี้และโลกหน้าแก่เรา หากเราหลงลืมหรือผิดพลาดจนออกนอกคำบัญชาของพระองค์ ขออย่าทรงลงโทษเรา หลังจากที่เราเดินบนทางที่เที่ยงตรงแล้ว ขอทรงปกป้องหัวใจของเราจากการหันเห ขออย่าทรงทำให้เราอับอายในวันที่ทุกคนจะถูกให้ฟื้นคืนชีพ วันที่มีเพียงผู้ที่มาพร้อมหัวใจบริสุทธิ์เท่านั้นที่ได้ประโยชน์ และวันที่ทรัพย์สมบัติและครอบครัวไม่เป็นประโยชน์",
+          "en": "Our Lord! You alone we worship and You alone we ask for help. Do not part us from the way of the prophets, the martyrs and the exemplary people to whom You gave the blessings of this world and the Hereafter. Protect us from falling into the way of those You have marked with disgrace. Give us good in this world and in the Hereafter. If we go against Your command by forgetting or by mistake, do not punish us. After we have entered the right path, keep our hearts from straying. Do not disgrace us on the Day when everyone will be raised, when wealth, property and family will be of no use and only those who come with a pure heart will benefit."
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_2.m4a",
          "rows": []
@@ -23619,7 +23987,8 @@
           "ms": "Ya Tuhan kami! Kami beriman kepada perintah-perintah-Mu dan mengikuti jalan Nabi kami. Jadikanlah kami antara orang yang menjadi saksi kebenaran. Kurniakanlah kepada kami kematian sebagai Muslim dan masuk syurga bersama orang yang soleh. Berilah ketenangan dalam hati kami dan permudahkanlah urusan kami. Kurniakanlah kepada kami kemampuan bersyukur atas nikmat yang Engkau berikan dan melakukan amal baik yang Engkau redai. Janganlah Engkau tinggalkan dendam dalam hati kami terhadap saudara mukmin kami.",
           "bn": "হে আমাদের রব! আমরা তোমার আদেশসমূহের প্রতি ঈমান এনেছি এবং আমাদের নবীর পথ অনুসরণ করেছি। আমাদের সত্যের সাক্ষীদের অন্তর্ভুক্ত করো। আমাদের এই দুনিয়া থেকে মুসলিম হয়ে বিদায় নেওয়ার এবং নেককারদের সঙ্গে জান্নাতে প্রবেশ করার তাওফীক দাও। আমাদের হৃদয়ে প্রশান্তি দাও এবং আমাদের কাজ সহজ করে দাও। তোমার দেওয়া নিয়ামতের শুকরিয়া আদায় করার এবং তুমি যে ভালো কাজে সন্তুষ্ট হও তা করার তাওফীক দাও। আমাদের হৃদয়ে আমাদের মুমিন ভাইদের প্রতি কোনো বিদ্বেষ রেখো না।",
           "hi": "ऐ हमारे रब! हम तेरे हुक्मों पर ईमान लाए और हमारे नबी के रास्ते पर चले। हमें हक़ की गवाही देने वालों में शामिल फ़रमा। हमें इस दुनिया से मुसलमान होकर रुख़सत होने और नेक लोगों के साथ जन्नत में दाख़िल होने की तौफ़ीक़ दे। हमारे दिलों में इत्मीनान डाल दे और हमारे काम आसान कर दे। तेरी दी हुई नेमतों का शुक्र अदा करने और वे नेक काम करने की तौफ़ीक़ दे जिनसे तू राज़ी हो। हमारे दिलों में हमारे मोमिन भाइयों के प्रति कोई कीना न रहने दे।",
-          "th": "ข้าแต่พระเจ้าของเรา เราศรัทธาต่อคำบัญชาของพระองค์ และเดินตามทางของท่านนบีของเรา ขอทรงให้เราอยู่ในหมู่ผู้เป็นพยานต่อความจริง ขอทรงประทานให้เราจากโลกนี้ไปในฐานะมุสลิมและเข้าสวรรค์ในหมู่คนดี ขอทรงประทานความสงบแก่หัวใจของเราและทำให้กิจการของเราง่าย ขอทรงประทานให้เรารู้จักขอบคุณต่อความโปรดปรานที่พระองค์ประทาน และทำความดีที่พระองค์ทรงพอพระทัย ขออย่าทรงให้มีความแค้นเคืองในหัวใจของเราต่อพี่น้องผู้ศรัทธาของเรา"
+          "th": "ข้าแต่พระเจ้าของเรา เราศรัทธาต่อคำบัญชาของพระองค์ และเดินตามทางของท่านนบีของเรา ขอทรงให้เราอยู่ในหมู่ผู้เป็นพยานต่อความจริง ขอทรงประทานให้เราจากโลกนี้ไปในฐานะมุสลิมและเข้าสวรรค์ในหมู่คนดี ขอทรงประทานความสงบแก่หัวใจของเราและทำให้กิจการของเราง่าย ขอทรงประทานให้เรารู้จักขอบคุณต่อความโปรดปรานที่พระองค์ประทาน และทำความดีที่พระองค์ทรงพอพระทัย ขออย่าทรงให้มีความแค้นเคืองในหัวใจของเราต่อพี่น้องผู้ศรัทธาของเรา",
+          "en": "Our Lord! We have believed in Your commands and followed the way of our Prophet. Make us among those who bear witness to the truth. Grant that we leave this world as Muslims and enter Paradise among the good. Give us peace of heart and make our affairs easy. Grant that we give thanks for the blessings You have given and do good deeds that please You. Leave no grudge in our hearts towards our believing brothers and sisters."
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_3.m4a",
          "rows": []
@@ -23638,7 +24007,8 @@
           "ms": "Ya Tuhan kami! Kami berlindung kepada-Mu daripada tipu daya syaitan, daripada kehadirannya di sisi kami, dan daripada kejahatan para pendengki dan tukang sihir. Ya Tuhan kami! Jadikanlah zuriat kami termasuk kaum Muslimin, orang yang mendirikan solat, dan orang yang baik di dua dunia.",
           "bn": "হে আমাদের রব! আমরা শয়তানের ফাঁদ থেকে, আমাদের কাছে তার উপস্থিতি থেকে, হিংসুক ও জাদুকরদের অনিষ্ট থেকে তোমার আশ্রয় চাই। হে আমাদের রব! আমাদের বংশধরদের মুসলিমদের, নামায কায়েমকারীদের এবং উভয় জগতে কল্যাণপ্রাপ্তদের অন্তর্ভুক্ত করো।",
           "hi": "ऐ हमारे रब! हम शैतान के जालों से, उसके अपने पास मौजूद होने से, हसद करने वालों और जादूगरों के शर से तेरी पनाह माँगते हैं। ऐ हमारे रब! हमारी नस्ल को मुसलमानों में, नमाज़ क़ायम करने वालों में और दोनों जहानों में भलाई वालों में शामिल फ़रमा।",
-          "th": "ข้าแต่พระเจ้าของเรา เราขอความคุ้มครองต่อพระองค์จากกลอุบายของชัยฎอน จากการที่มันอยู่ข้างเรา จากความชั่วร้ายของผู้อิจฉาและหมอผี ข้าแต่พระเจ้าของเรา ขอทรงให้เชื้อสายของเราอยู่ในหมู่มุสลิม ผู้ดำรงละหมาด และผู้ที่ดีในสองโลก"
+          "th": "ข้าแต่พระเจ้าของเรา เราขอความคุ้มครองต่อพระองค์จากกลอุบายของชัยฎอน จากการที่มันอยู่ข้างเรา จากความชั่วร้ายของผู้อิจฉาและหมอผี ข้าแต่พระเจ้าของเรา ขอทรงให้เชื้อสายของเราอยู่ในหมู่มุสลิม ผู้ดำรงละหมาด และผู้ที่ดีในสองโลก",
+          "en": "Our Lord! We seek refuge in You from the traps of Satan and from his presence beside us, and from the evil of the envious and of sorcerers. Our Lord! Make our descendants Muslims, people who keep up the prayer and people who are good in both worlds."
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_4.m4a",
          "rows": []
@@ -23657,7 +24027,8 @@
           "ms": "Ya Tuhan kami! Kami berdoa kepada-Mu dengan merendah diri dan ikhlas. Perkenankanlah doa kami. AMIN!",
           "bn": "হে আমাদের রব! আমরা কাকুতিমিনতি করে ও আন্তরিকতার সঙ্গে তোমার কাছে দোয়া করছি। আমাদের দোয়া কবুল করো। আমীন!",
           "hi": "ऐ हमारे रब! हम आजिज़ी और इख़लास के साथ तुझसे दुआ करते हैं। हमारी दुआओं को क़बूल फ़रमा। आमीन!",
-          "th": "ข้าแต่พระเจ้าของเรา เราวิงวอนต่อพระองค์ด้วยความนอบน้อมและจริงใจ ขอทรงตอบรับดุอาอ์ของเรา อามีน"
+          "th": "ข้าแต่พระเจ้าของเรา เราวิงวอนต่อพระองค์ด้วยความนอบน้อมและจริงใจ ขอทรงตอบรับดุอาอ์ของเรา อามีน",
+          "en": "Our Lord! We pray to You, pleading and sincere. Accept our prayers. AMIN!"
          },
          "preNoteSound": "diyanet/sonsoz/aciklama_5.m4a",
          "rows": []

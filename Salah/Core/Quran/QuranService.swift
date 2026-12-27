@@ -166,10 +166,17 @@ enum QuranFont {
 
   /// Ardışık tenvin (U+08F0–08F2) fontta yok; karşılığı olan düz tenvine eşlenir.
   static func text(_ s: String) -> String {
-    String(
-      String.UnicodeScalarView(
-        s.unicodeScalars.map { scalar in
-          (0x08F0...0x08F2).contains(scalar.value) ? Unicode.Scalar(scalar.value - 0x08F0 + 0x064B)! : scalar
-        }))
+    var out = String.UnicodeScalarView(), base: UInt32 = 0
+    for scalar in s.unicodeScalars {
+      switch scalar.value {
+      case 0x08F0...0x08F2: out.append(Unicode.Scalar(scalar.value - 0x08F0 + 0x064B)!)
+      // Fontta U+06EB yerine yuvarlak çizilir. Türk imlâsında vavın üstünde "uzat" demektir (küçük vav), başka harfte nokta (U+06EC).
+      case 0x06EB: out.append([0x0648, 0x0624].contains(base) ? "\u{06E5}" : "\u{06EC}")
+      default:
+        if (0x0621...0x064A).contains(scalar.value) { base = scalar.value }
+        out.append(scalar)
+      }
+    }
+    return String(out)
   }
 }

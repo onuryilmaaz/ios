@@ -191,7 +191,7 @@ struct LearnStart: View {
             Text(title).font(.callout.weight(.semibold)).foregroundStyle(look.ink)
           }
           Spacer()
-          Ionicon("arrow-forward", size: 19, color: look.ink)
+          Ionicon(dirIcon("arrow-forward"), size: 19, color: look.ink)
         }.frame(minHeight: 46)
       }.buttonStyle(PressableStyle())
     }
@@ -212,7 +212,7 @@ struct LearnStart: View {
           Text(body).font(.subheadline).lineSpacing(2).foregroundStyle(dark ? look.heroInk.opacity(0.88) : look.tabInk)
           HStack(spacing: 6) {
             Text(detail).font(.footnote.bold()).foregroundStyle(accent)
-            Ionicon("arrow-forward", size: 16, color: accent)
+            Ionicon(dirIcon("arrow-forward"), size: 16, color: accent)
           }.padding(.top, 5)
         }.frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
         LearnLottie(name: "learn_entry_" + id, onDark: dark).frame(width: 112, height: 112)

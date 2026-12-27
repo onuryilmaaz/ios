@@ -141,7 +141,7 @@ struct LearnLessonResultView: View {
           .background(look.hero, in: .rect(cornerRadius: 24))
           .overlay(RoundedRectangle(cornerRadius: 24).stroke(look.gold, lineWidth: 1.5))
           HStack(spacing: 10.5) {
-            stat(t("learn.resultScore"), "\(Int((result.ratio * 100).rounded()))%")
+            stat(t("learn.resultScore"), LearnCourseCard.percentText(result.ratio))
             stat(t("learn.resultTime"), t("learn.resultTimeValue", ["min": seconds / 60, "sec": seconds % 60]))
           }
         }.padding(16)

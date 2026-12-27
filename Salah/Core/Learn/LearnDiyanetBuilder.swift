@@ -134,6 +134,27 @@ enum LearnDiyanetBuilder {
     return out
   }
 
+  /// Yazıdaki harf sayısı (hareke ve uzatma çizgisi sayılmaz).
+  static func letterCount(_ arabic: String) -> Int {
+    arabic.unicodeScalars.filter { (0x0621...0x064A).contains($0.value) && $0.value != 0x0640 || (0x0671...0x06D3).contains($0.value) }.count
+  }
+
+  /// Kelime mi, tek harf ya da hece mi: şıklar aynı türden seçilir, yoksa doğru cevap biçiminden belli olur.
+  static func isWord(_ arabic: String) -> Bool { letterCount(arabic) >= 3 }
+
+  /// "Yazılışı / Okunuşu" tablolarında satırın iki karosu (düz sıra -> satır numarası): idğamda ikisi de aynı okunur, aynı soruda şık olmaz.
+  static func pairRows(_ ref: DiyanetLessonRef) -> [Int: Int] {
+    guard ref.tiles.contains(where: { $0.header == true && $0.text?["tr"] == "Okunuşu" }) else { return [:] }
+    var out: [Int: Int] = [:], index = 0
+    for (r, row) in (ref.lesson.groups ?? []).flatMap({ $0.rows ?? [] }).enumerated() {
+      for tile in row.tiles {
+        if tile.header != true { out[index] = r }
+        index += 1
+      }
+    }
+    return out
+  }
+
   /// Alt ders sonu: bir kaydet-karşılaştır (ilk sesli karo) ve 4 ile 8 arası "Duyduğun hangisi?" sorusu. Yeterli sesli karo yoksa soru yok;
   /// en az bir sesli karo varsa yalnız kaydet-karşılaştır.
   static func exercise(_ ref: DiyanetLessonRef) -> [LearnStep] {
@@ -145,13 +166,20 @@ enum LearnDiyanetBuilder {
     guard pool.count >= minPool else { return steps }
     // Bu iki derste kayıt kelimeyi değil harflerinin adlarını okur.
     let spelled = ["harfler/sekilleri", "harfler/pekistirme"].contains(ref.id)
+    // Tek harfe "hangi kelime?" diye sorulmaz.
+    let words = pool.filter { letterCount($0.arabic) > 1 }
+    let asked = spelled && words.count >= minPool ? words : pool
+    let pairs = pairRows(ref)
     var rng = LearnRandom(seed: ref.id)
-    for (n, item) in pool.shuffled(using: &rng).prefix(min(maxQuestions, pool.count)).enumerated() {
+    for (n, item) in asked.shuffled(using: &rng).prefix(min(maxQuestions, asked.count)).enumerated() {
       // Aynı kayda bağlı karo (harf ve adı) şık olmaz: iki doğru cevap oluşurdu.
-      let others = pool.filter { $0.arabic != item.arabic && $0.sound != item.sound }.map { LearnChoiceOption(text: nil, arabic: $0.arabic) }
+      let others = asked.filter { $0.arabic != item.arabic && $0.sound != item.sound && (pairs[$0.index] == nil || pairs[$0.index] != pairs[item.index]) }
+      let option = { (c: Candidate) in LearnChoiceOption(text: nil, arabic: c.arabic) }
+      let same = others.filter { isWord($0.arabic) == isWord(item.arabic) }.map(option)
+      let rest = others.filter { isWord($0.arabic) != isWord(item.arabic) }.map(option)
       if let step = LearnChoices.make(
         id: "\(ref.id).q\(n + 1)", prompt: t(spelled ? "learn.diyanet.qSpell" : "learn.diyanet.qHear"), audio: .diyanet(item.sound), autoplay: true,
-        right: LearnChoiceOption(text: nil, arabic: item.arabic), primary: others)
+        right: LearnChoiceOption(text: nil, arabic: item.arabic), primary: same, secondary: rest)
       {
         steps.append(.choice(step))
       }
