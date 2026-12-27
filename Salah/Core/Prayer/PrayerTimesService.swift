@@ -73,10 +73,44 @@ enum PrayerTimesService {
 
   static func withFallback(_ days: [PrayerDay], districtId: String) -> [PrayerDay] {
     let today = PrayerZone.calendar.startOfDay(for: now())
-    guard days.first?.localDay != today, let c = coordinates(districtId) else { return days }
-    return (0..<fallbackDays).compactMap { offset in
-      PrayerZone.calendar.date(byAdding: .day, value: offset, to: today).flatMap { PrayerCalc.day($0, at: c) }
+    var out = days
+    if days.first?.localDay != today, let c = coordinates(districtId) ?? gpsCoordinates(districtId) {
+      out = (0..<fallbackDays).compactMap { offset in
+        PrayerZone.calendar.date(byAdding: .day, value: offset, to: today).flatMap { PrayerCalc.day($0, at: c) }
+      }
     }
+    return applyGPS(out, districtId: districtId)
+  }
+
+  /// GPS noktası bu kadar uzaktaysa vakitler şehirden değil noktadan hesaplanır.
+  static let gpsThresholdKm = 30.0
+
+  /// Seçili ilçenin vakitleri noktadan hesaplanacaksa nokta; ilçenin Diyanet vakitleri geçerliyse nil.
+  static func gpsCoordinates(_ districtId: String) -> PrayerCalc.Coordinates? {
+    let source = Locations.prayerDistrictId(districtId)
+    guard let point = Locations.gpsPoint, Locations.prayerDistrictId(point.districtId) == source,
+      let city = coordinates(source) ?? Locations.bundledCoordinates(source),
+      LocationWatch.distanceKm(city.lat, city.lon, point.lat, point.lon) > gpsThresholdKm
+    else { return nil }
+    return .init(lat: point.lat, lon: point.lon)
+  }
+
+  /// Saatleri GPS noktasından hesaplar; tarih ve Hicri alanlar Diyanet gününden kalır. Hesaplanamayan gün (yüksek enlem)
+  /// olduğu gibi döner. Sonuç asla diske yazılmaz.
+  static func applyGPS(_ days: [PrayerDay], districtId: String) -> [PrayerDay] {
+    guard let c = gpsCoordinates(districtId) else { return days }
+    return days.map { day in
+      guard let date = day.localDay, let computed = PrayerCalc.day(date, at: c) else { return day }
+      var out = day
+      out.times = computed.times
+      return out
+    }
+  }
+
+  /// Nokta değişti: bellekteki sonuçlar atılır.
+  static func gpsChanged() {
+    tomorrowMemo = nil
+    loading = [:]
   }
 
   private static func loadDays(districtId: String) async -> [PrayerDay] {
@@ -130,11 +164,11 @@ enum PrayerTimesService {
     let sourceId = Locations.prayerDistrictId(districtId)
     let key = "@salah_imsakiye_v1_\(sourceId)_\(window.hijriYear)"
     let keep = window.hijriYear != RamadanPlan.previewHijriYear
-    if keep, let saved = LocalStore.decode([PrayerDay].self, key), saved.count >= 29 { return saved }
+    if keep, let saved = LocalStore.decode([PrayerDay].self, key), saved.count >= 29 { return applyGPS(saved, districtId: sourceId) }
     guard !DebugLaunch.isIsolated, let year = await fetch(districtId: sourceId, range: "yearly") else { throw URLError(.cannotLoadFromNetwork) }
     let days = RamadanPlan.imsakiye(year, window: window, calendar: PrayerZone.calendar)
     if keep, days.count >= 29 { LocalStore.encode(days, for: key) }
-    return days
+    return applyGPS(days, districtId: sourceId)
   }
 
   /// Önbellekteki bugün ve sonraki günler (ağa çıkmaz; widget'lar için).

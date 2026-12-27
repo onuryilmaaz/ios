@@ -37,6 +37,7 @@ struct SalahApp: App {
           await DebugSession.run()
           Task { await WidgetSync.activate() }
           LiveActivityStarter.shared.listen()
+          TimeFormatStore.shared.refresh()
           Task { await SyncStatus.shared.syncNow() }
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await DhikrSync.shared.sync(.open) }
@@ -53,6 +54,7 @@ struct SalahApp: App {
         .onChange(of: scenePhase) { _, phase in
           if phase == .active {
             AppColorStore.shared.refresh()
+            TimeFormatStore.shared.refresh()
             UsageStore.shared.record("app.open")
             DhikrStore.shared.reload()
             GoalsWidgetSync.publish()

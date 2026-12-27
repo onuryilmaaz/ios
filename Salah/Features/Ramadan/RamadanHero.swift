@@ -96,8 +96,8 @@ struct RamadanHero: View {
       if let times = today?.times {
         HStack(spacing: 21) {
           // İftardan sonra geri sayım yarının sahurunda: saat de onun.
-          slot("ramadan.sahur", countdown?.kind == .sahur ? formatHHMM(countdown!.target) : times["imsak"] ?? "")
-          slot("ramadan.iftar", times["aksam"] ?? "")
+          slot("ramadan.sahur", countdown?.kind == .sahur ? placeClockText(countdown!.target) : clockText(times["imsak"] ?? ""))
+          slot("ramadan.iftar", clockText(times["aksam"] ?? ""))
         }
         Text(nextPrayer(times, now: now))
           .font(.system(size: 13)).foregroundStyle(.white.opacity(0.72)).tabularNumbers().padding(.top, 5)
@@ -163,7 +163,7 @@ struct RamadanHero: View {
         } label: {
           HStack(spacing: 3.5) {
             Ionicon(next == nil ? "alarm-outline" : "alarm", size: 12, color: next == nil ? .white.opacity(0.75) : tint.accent)
-            Text(next.map { formatHHMM($0.fireAt) } ?? t("alarm.quick.pill"))
+            Text(next.map { placeClockText($0.fireAt) } ?? t("alarm.quick.pill"))
               .font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.85)).tabularNumbers()
           }
           .padding(.horizontal, 8.75).padding(.vertical, 3.5)
@@ -179,7 +179,7 @@ struct RamadanHero: View {
   private func nextPrayer(_ times: PrayerTimes, now: Date) -> String {
     let w = PrayerWindow.compute(times, completed: GamificationStore.shared.stats?.today_prayers ?? [], now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let name = w.mode == .current ? w.nextPrayer : w.prayerName
-    return t("ramadan.nextPrayer", ["prayer": prayerLabel(name), "time": formatHHMM(w.end)])
+    return t("ramadan.nextPrayer", ["prayer": prayerLabel(name), "time": placeClockText(w.end)])
   }
 
   private func slot(_ key: String, _ time: String) -> some View {
@@ -496,7 +496,7 @@ struct IftarMomentView: View {
           .accessibilityLabel(t("common.close"))
         }
         RamadanMoonView(day: day, size: 96, disc: tint.surface, lit: tint.accent)
-        Text(t("iftarMoment.adhan", ["time": today?.times["aksam"] ?? ""]))
+        Text(t("iftarMoment.adhan", ["time": clockText(today?.times["aksam"] ?? "")]))
           .font(.system(size: 15, weight: .semibold)).foregroundStyle(tint.accent).tabularNumbers().padding(.top, 14)
         Text(t("iftarMoment.title")).font(.system(size: 32, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center).padding(.top, 7)
         Text(t("iftarMoment.accept")).font(.system(size: 16)).foregroundStyle(.white.opacity(0.85)).padding(.top, 6)

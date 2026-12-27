@@ -467,7 +467,7 @@ struct MaintenanceView: View {
   private func message(_ language: String) -> String {
     let body = AppControlLogic.text(maintenance.body, language: language)
     guard let raw = maintenance.endsAt, let end = AppControlLogic.date(raw) else { return body }
-    let time = end.formatted(.dateTime.day().month(.abbreviated).hour().minute().locale(Localizer.shared.locale))
+    let time = end.formatted(.dateTime.day().month(.abbreviated).locale(Localizer.shared.locale)) + " " + clockText(end)
     return body + "\n\n" + t("maintenance.until", ["time": time])
   }
 }

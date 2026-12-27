@@ -8,7 +8,8 @@ struct PrayerHistoryView: View {
 
   private var days: [Date] {
     let today = Calendar.current.startOfDay(for: Date())
-    return (0..<14).compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: today) }
+    // Eskiden yeniye: eski solda, bugün sağda (sağdan sola dillerde kendiliğinden ayna).
+    return (0..<14).reversed().compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: today) }
   }
 
   var body: some View {
@@ -48,6 +49,7 @@ struct PrayerHistoryView: View {
   }
 
   private var dateStrip: some View {
+    ScrollViewReader { proxy in
     ScrollView(.horizontal) {
       HStack(spacing: 7) {
         let weekdays = Localizer.shared.list("common.weekdaysShort")
@@ -83,9 +85,13 @@ struct PrayerHistoryView: View {
       .padding(.horizontal, 16)
     }
     .scrollIndicators(.hidden)
+    // Açılışta sona (bugüne) kaydırılmış.
+    .defaultScrollAnchor(.trailing)
+    .onAppear { proxy.scrollTo(days.last, anchor: .trailing) }
     .padding(.vertical, 7)
     .background(tokens.surface)
     .overlay(alignment: .bottom) { Rectangle().fill(tokens.line).frame(height: 1) }
+    }
   }
 
   private var header: some View {

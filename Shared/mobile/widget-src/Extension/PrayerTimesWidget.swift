@@ -201,7 +201,7 @@ private struct AlarmButton: View {
         }
         .frame(width: size, height: size)
         if let next {
-          Text(next, format: .dateTime.hour().minute())
+          Text(WL.clock(formatClock(next), marker: false))
             .font(.system(size: size * 0.42, weight: .semibold))
             .monospacedDigit()
             .foregroundColor(tint)
@@ -209,7 +209,7 @@ private struct AlarmButton: View {
       }
     }
     .accessibilityLabel(
-      next.map { WL.t("alarmW.next", $0.formatted(date: .omitted, time: .shortened)) } ?? WL.t("alarmW.open"))
+      next.map { WL.t("alarmW.next", WL.clock(formatClock($0))) } ?? WL.t("alarmW.open"))
   }
 }
 
@@ -281,8 +281,13 @@ struct PrayerTimesMediumView: View {
   }
 }
 
+private func formatClock(_ date: Date) -> String {
+  let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+  return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+}
+
 private func slotAccessibilityLabel(_ slot: PrayerSlot) -> String {
-  var parts = ["\(slot.label) \(slot.time)"]
+  var parts = ["\(slot.label) \(WL.clock(slot.time))"]
   if slot.isActive { parts.append(WL.t("window.nowLower")) }
   if slot.isPrayed { parts.append(WL.t("window.prayed")) }
   return parts.joined(separator: ", ")
@@ -310,7 +315,7 @@ private struct CompactSlotRow: View {
           .font(.system(size: 9, weight: .bold))
           .foregroundColor(Color.brand(theme))
       }
-      Text(slot.time)
+      Text(WL.clock(slot.time, marker: false))
         .font(.system(.footnote, design: .default, weight: slot.isActive ? .semibold : .regular))
         .monospacedDigit()
         .foregroundColor(slot.isActive ? tint : slot.isPast ? theme.textTertiary : theme.textSecondary)
@@ -385,7 +390,7 @@ private struct LargeSlotRow: View {
           .padding(.vertical, 3)
           .background(Capsule().fill(tint.opacity(theme.isDark ? 0.18 : 0.12)))
       }
-      Text(slot.time)
+      Text(WL.clock(slot.time, marker: false))
         .font(.system(tall ? .body : .subheadline, design: .default, weight: slot.isActive ? .semibold : .regular))
         .monospacedDigit()
         .foregroundColor(slot.isActive ? theme.textPrimary : dim ? theme.textTertiary : theme.textSecondary)
@@ -484,7 +489,7 @@ struct NextPrayerLockView: View {
           VStack(spacing: 0) {
             iconImage(prayerIcon(w.key))
               .font(.system(size: 13, weight: .semibold))
-            Text(w.endTime)
+            Text(w.shortEndTime)
               .font(.system(size: 11, weight: .semibold).monospacedDigit())
               .lineLimit(1)
               .minimumScaleFactor(0.7)

@@ -1671,7 +1671,9 @@
       "notSelected": "Belum ada lokasi",
       "permission": "Perlu izin",
       "prayerLocation": "Lokasi waktu salat",
-      "section": "Lokasi"
+      "section": "Lokasi",
+      "gpsNote": "Waktu dihitung dari lokasi GPS Anda",
+      "near": "Dekat {{city}}"
     },
     "mute": {
       "15m": "15 menit",
@@ -1746,6 +1748,17 @@
       "light": "Terang",
       "system": "Tema ponsel",
       "title": "Tema widget"
+    },
+    "timeFormat": {
+      "title": "Format waktu",
+      "auto": "Otomatis (setelan perangkat)",
+      "24": "24 jam",
+      "12": "12 jam (AM/PM)"
+    },
+    "vibrate": {
+      "title": "Getar saja",
+      "sub": "Notifikasi salat dan azan tidak bersuara, ponsel bergetar. Getaran bergantung pada setelan Bunyi & Haptik.",
+      "note": "Getaran bergantung pada setelan Bunyi & Haptik."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "Ganti penghitung?",
     "calcReplaceMessage": "Angka hasil hitungan akan menggantikan penghitung Anda saat ini.",
     "cardTotal": "{{count}} salat qada",
-    "cardEmpty": "Hitung salat qada Anda"
+    "cardEmpty": "Hitung salat qada Anda",
+    "editTitle": "{{prayer}}: jumlah qada",
+    "editHint": "Ketuk untuk mengetik jumlah"
   },
   "dhikr": {
     "title": "Penghitung zikir",

@@ -85,8 +85,8 @@ enum OrgFormat {
     let formatter = DateFormatter()
     formatter.locale = Localizer.shared.locale
     formatter.dateStyle = .medium
-    formatter.timeStyle = time ? .short : .none
-    return formatter.string(from: date)
+    formatter.timeStyle = .none
+    return time ? formatter.string(from: date) + " " + clockText(date) : formatter.string(from: date)
   }
 
   /// "İlçe, İl" (Android ile aynı sıra); tamamı büyük harfse uygulama diline göre baş harfler büyütülür.

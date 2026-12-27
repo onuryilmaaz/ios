@@ -71,7 +71,7 @@ struct DuaJournalView: View {
       if let r = entry.reminder {
         HStack(spacing: 5.25) {
           Ionicon("notifications-outline", size: 13, color: tokens.accent)
-          Text(t("duaJournal.reminderSummary", ["days": AlarmText.repeatText(r.days), "time": String(format: "%02d:%02d", r.hour, r.minute)]))
+          Text(t("duaJournal.reminderSummary", ["days": AlarmText.repeatText(r.days), "time": clockText(String(format: "%02d:%02d", r.hour, r.minute))]))
             .font(.system(size: 12, weight: .medium)).foregroundStyle(tokens.accent).tabularNumbers()
         }
       }
@@ -130,7 +130,7 @@ private struct DuaJournalForm: View {
 
         if remind {
           HStack(spacing: 14) {
-            TimeStepper(value: $reminder.hour, max: 24, step: 1, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
+            TimeStepper(value: $reminder.hour, max: 24, step: 1, isHour: true, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
             Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.inkFaint)
             TimeStepper(value: $reminder.minute, max: 60, step: 5, up: t("alarm.custom.minuteUp"), down: t("alarm.custom.minuteDown"))
           }

@@ -220,7 +220,7 @@ nonisolated struct AlarmSettings: Codable, Equatable, Sendable {
   var tahajjud: Tahajjud
   var sahur: Sahur
   var custom: [Custom]
-  /// adhan | default | soft | beep
+  /// adhan | default | soft | beep | vibrate (yalnız titreşim)
   var sound: String
   /// Vakit alarmında ikinci düğme: mark (Kıldım) | snooze (Ertele).
   var secondary: String
@@ -265,7 +265,7 @@ nonisolated struct AlarmSettings: Codable, Equatable, Sendable {
     let s = (try? c.decodeIfPresent(String.self, forKey: .sound)) ?? d.sound
     // Kaldırılan "chime" sesi "soft"a taşınır.
     let migrated = s == "chime" ? "soft" : s
-    sound = migrated == "adhan" || migrated == "default" || AlarmPlan.tones.contains(migrated) ? migrated : d.sound
+    sound = migrated == "adhan" || migrated == "default" || migrated == "vibrate" || AlarmPlan.tones.contains(migrated) ? migrated : d.sound
     secondary = (try? c.decodeIfPresent(String.self, forKey: .secondary)) ?? d.secondary
     snoozeMinutes = (try? c.decodeIfPresent(Int.self, forKey: .snoozeMinutes)) ?? d.snoozeMinutes
   }

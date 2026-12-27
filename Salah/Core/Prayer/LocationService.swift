@@ -19,7 +19,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
   }
 
   /// İzin ister, konumu alır, ili ve o ilin varsayılan ilçesini döndürür.
-  func detectDistrict() async throws -> (state: Locations.State, district: Locations.District) {
+  func detectDistrict() async throws -> Locations.Found {
     var status = manager.authorizationStatus
     if status == .notDetermined {
       status = await withCheckedContinuation { continuation in
@@ -58,7 +58,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
   }
 
   /// Koordinat → il ve ilçe; bulunamazsa nil.
-  func resolve(_ location: CLLocation) async -> (state: Locations.State, district: Locations.District)? {
+  func resolve(_ location: CLLocation) async -> Locations.Found? {
+    let lat = location.coordinate.latitude, lon = location.coordinate.longitude
     let placemarks = try? await CLGeocoder().reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "tr_TR"))
     // Yurtdışı: Diyanet'in o ülkedeki şehir/eyalet listesinden.
     if let pm = placemarks?.first, let iso = pm.isoCountryCode, iso != "TR" {
@@ -70,16 +71,18 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         marks.insert(local, at: 0)
       }
       let names = marks.flatMap { [$0.locality, $0.subAdministrativeArea, $0.administrativeArea] }.compactMap { $0 }
-      return Locations.foreignMatch(iso: iso, names: names)
+      return Locations.locate(iso: iso, names: names, lat: lat, lon: lon)
     }
-    guard let place = placemarks?.first,
-      let region = place.administrativeArea ?? place.locality,
+    // Ters kodlama boş ya da çevrimdışı: koordinata en yakın yurt dışı şehri (Türkiye kutusu içinde değil).
+    guard let place = placemarks?.first else { return Locations.locate(iso: nil, names: [], lat: lat, lon: lon) }
+    guard let region = place.administrativeArea ?? place.locality,
       let state = Locations.state(matching: region),
       let district = Locations.turkishDistrict(ofState: state._id, matching: [place.subAdministrativeArea, place.locality].compactMap { $0 })
     else {
-      return nil
+      // Ülke kodu yoksa (TR denmediyse) en yakın şehre düş.
+      return place.isoCountryCode == nil ? Locations.locate(iso: nil, names: [], lat: lat, lon: lon) : nil
     }
-    return (state, district)
+    return Locations.Found(state: state, district: district)
   }
 
   /// Ülkenin yerel dili (DE → de_DE); bulunamazsa ülkedeki ilk dil.

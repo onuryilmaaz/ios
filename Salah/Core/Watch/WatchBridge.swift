@@ -122,6 +122,7 @@ enum WatchStateBuilder {
       days: days(),
       ramadan: ramadan(now),
       qibla: QiblaPlace.current(),
+      use12h: TimeFormatStore.shared.twelve,
       updatedAt: Int(now.timeIntervalSince1970 * 1000))
   }
 }

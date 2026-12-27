@@ -1,3 +1,4 @@
+import AudioToolbox
 import AVFoundation
 import SwiftUI
 
@@ -14,7 +15,7 @@ struct AlarmsView: View {
   private static let tahajjudOffsets = [0, 15, 30, 60]
   private static let sahurMinutes = [30, 45, 60, 90]
   private static let snoozeMinutes = [5, 10, 15]
-  private static let soundOptions = ["adhan"] + AlarmPlan.tones + ["default"]
+  private static let soundOptions = ["adhan"] + AlarmPlan.tones + ["default", "vibrate"]
 
   var body: some View {
     let store = AlarmStore.shared
@@ -226,7 +227,7 @@ struct AlarmsView: View {
     let active = c.enabled && (!c.days.isEmpty || (c.onceAtDate ?? .distantPast) > Date())
     return HStack {
       VStack(alignment: .leading, spacing: 1.75) {
-        Text(String(format: "%02d:%02d", c.hour, c.minute))
+        Text(clockText(String(format: "%02d:%02d", c.hour, c.minute)))
           .font(.system(size: 28, weight: .semibold))
           .foregroundStyle(c.enabled ? tokens.textPrimary : (tokens.inkFaint))
           .tabularNumbers()
@@ -262,6 +263,9 @@ struct AlarmsView: View {
             }
           }
           Text(t("alarm.options.soundInfo")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          if s.sound == "vibrate" {
+            Text(t("settings.vibrate.note")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+          }
         }
         VStack(alignment: .leading, spacing: 7) {
           FieldLabel(t("alarm.options.secondary"))
@@ -363,6 +367,7 @@ enum AlarmText {
     switch s {
     case "adhan": t("alarm.options.adhan")
     case "default": t("alarm.options.system")
+    case "vibrate": t("settings.vibrate.title")
     default: t("alarm.options.tone.\(s)")
     }
   }
@@ -383,7 +388,7 @@ enum AlarmText {
   }
 
   static func time(_ date: Date) -> String {
-    date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Localizer.shared.locale))
+    clockText(date)
   }
 
   /// "Bugün 05:30" / "Yarın 05:30" / "Pazartesi 3 Kasım 05:30".
@@ -646,7 +651,7 @@ private struct CustomAlarmForm: View {
           .font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
 
         HStack(spacing: 14) {
-          TimeStepper(value: $draft.hour, max: 24, step: 1, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
+          TimeStepper(value: $draft.hour, max: 24, step: 1, isHour: true, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
           Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.inkFaint)
           TimeStepper(value: $draft.minute, max: 60, step: 5, up: t("alarm.custom.minuteUp"), down: t("alarm.custom.minuteDown"))
         }
@@ -690,13 +695,20 @@ struct TimeStepper: View {
   @Binding var value: Int
   let max: Int
   let step: Int
+  var isHour = false
   let up: String
   let down: String
 
   var body: some View {
+    let twelve = isHour && TimeFormatStore.shared.twelve
     VStack(spacing: 7) {
       button("chevron-up", up) { value = (value + step + max) % max }
-      Text(String(format: "%02d", value)).font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+      Text(twelve ? String(value % 12 == 0 ? 12 : value % 12) : String(format: "%02d", value))
+        .font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+      if twelve {
+        Text(ClockText.marker(am: value < 12, language: Localizer.shared.language.rawValue))
+          .font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textSecondary)
+      }
       button("chevron-down", down) { value = (value - step + max) % max }
     }
   }
@@ -721,6 +733,10 @@ enum AlarmSoundPreview {
 
   static func play(_ sound: String) {
     stop()
+    if sound == "vibrate" {
+      AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+      return
+    }
     let file = sound == "adhan" ? "notif_ezan" : AlarmPlan.toneSounds[sound].map { String($0.dropLast(4)) }
     guard let file, let url = Bundle.main.url(forResource: file, withExtension: "caf") else { return }
     try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])

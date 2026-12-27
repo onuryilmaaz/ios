@@ -15,6 +15,8 @@ private let prayerKeys: [String: String] = [
 
 /// "Öğle" / "dhuhr" / "ogle" → seçili dildeki ad. Bilinmeyen değer olduğu gibi döner.
 func prayerLabel(_ nameOrId: String) -> String {
-  guard let key = prayerKeys[nameOrId] else { return nameOrId }
+  guard var key = prayerKeys[nameOrId] else { return nameOrId }
+  // Türkçe dışında İmsak vakti sabah namazının adıyla yazılır; Ramazan/sahur metinleri `t("prayers.imsak")` kullanır.
+  if key == "imsak", Localizer.shared.language != .tr { key = "sabah" }
   return t("prayers.\(key)")
 }

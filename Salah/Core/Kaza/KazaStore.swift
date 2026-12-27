@@ -15,6 +15,18 @@ enum KazaPlan {
     visiblePrayers(witr: witr).reduce(0) { $0 + (counts[$1] ?? 0) }
   }
 
+  /// Elle yazılan sayı: her yazı sisteminin rakamı (Arap, Hint, Bengal ...) kabul edilir; 0...max.
+  static func parseCount(_ text: String) -> Int? {
+    let trimmed = text.trimmingCharacters(in: .whitespaces)
+    guard !trimmed.isEmpty, trimmed.count <= 6 else { return nil }
+    var value = 0
+    for c in trimmed {
+      guard let digit = c.wholeNumberValue, (0...9).contains(digit) else { return nil }
+      value = value * 10 + digit
+    }
+    return value <= max ? value : nil
+  }
+
   /// Her gün her vakitten `perDay` kaza kılınırsa borcun biteceği gün (en büyük sayaca göre). Borç yoksa nil.
   static func finishDate(_ counts: [String: Int], witr: Bool, perDay: Int, from: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date? {
     let largest = visiblePrayers(witr: witr).map { counts[$0] ?? 0 }.max() ?? 0

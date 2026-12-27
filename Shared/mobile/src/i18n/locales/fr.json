@@ -1671,7 +1671,9 @@
       "notSelected": "Aucun lieu choisi",
       "permission": "Autorisation requise",
       "prayerLocation": "Lieu des horaires de prière",
-      "section": "Lieu"
+      "section": "Lieu",
+      "gpsNote": "Horaires calculés d’après votre position GPS",
+      "near": "Près de {{city}}"
     },
     "mute": {
       "15m": "15 minutes",
@@ -1746,6 +1748,17 @@
       "light": "Clair",
       "system": "Thème du téléphone",
       "title": "Thème des widgets"
+    },
+    "timeFormat": {
+      "title": "Format de l’heure",
+      "auto": "Automatique (réglage de l’appareil)",
+      "24": "24 heures",
+      "12": "12 heures (AM/PM)"
+    },
+    "vibrate": {
+      "title": "Vibreur uniquement",
+      "sub": "Les notifications de prière et l’adhan sont muets, le téléphone vibre. La vibration dépend des réglages Sons et vibrations.",
+      "note": "La vibration dépend des réglages Sons et vibrations."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "Remplacer les compteurs ?",
     "calcReplaceMessage": "Les nombres calculés remplaceront vos compteurs actuels.",
     "cardTotal": "{{count}} prières à rattraper",
-    "cardEmpty": "Calculez vos prières à rattraper"
+    "cardEmpty": "Calculez vos prières à rattraper",
+    "editTitle": "{{prayer}} : nombre à rattraper",
+    "editHint": "Touchez pour saisir le nombre"
   },
   "dhikr": {
     "title": "Compteur de dhikr",

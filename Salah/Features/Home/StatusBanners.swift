@@ -9,7 +9,7 @@ struct ForbiddenTimeBanner: View {
     TimelineView(.periodic(from: .now, by: 1)) { context in
       if let times, let active = ForbiddenWindow.active(times, now: context.date) {
         let remaining = Self.format(active.end.timeIntervalSince(context.date))
-        let end = formatHHMM(active.end)
+        let end = placeClockText(active.end)
         BannerRow(icon: "hand-left-outline", iconColor: tokens.danger, iconBackground: tokens.isDark ? Color(hex: 0xef4444).opacity(0.15) : Color(hex: 0xfef2f2)) {
           Text(t(active.labelKey))
             .font(.system(size: 15, weight: .semibold))

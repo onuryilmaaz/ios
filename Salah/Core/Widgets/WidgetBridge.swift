@@ -27,6 +27,13 @@ enum WidgetBridge {
     WidgetCenter.shared.reloadAllTimelines()
   }
 
+  /// Çözülmüş saat biçimi (WidgetL10n.swift `WL.clock` okur).
+  static func setTimeFormat(twelve: Bool) {
+    guard let ud = defaults, ud.object(forKey: ClockText.sharedKey) as? Bool != twelve else { return }
+    ud.set(twelve, forKey: ClockText.sharedKey)
+    WidgetCenter.shared.reloadAllTimelines()
+  }
+
   /// Widget teması (SharedData.swift `WidgetThemeChoice` okur); widget'lar hemen yeniden çizilir.
   static func setWidgetTheme(_ raw: String) {
     guard let ud = defaults, ud.string(forKey: widgetThemeKey) != raw else { return }
@@ -411,7 +418,7 @@ enum PrayerLiveActivity {
       // İçerik değişmezse sistem güncellemeyi yok sayabilir: ilerleme başlangıcı 1 ms kaydırılır.
       s.startTimeMs += 1
       let title = t("liveAlert.title", ["prayer": prayerLabel(s.prayerName)])
-      let body = t("liveAlert.body", ["next": prayerLabel(s.nextPrayer), "time": formatHHMM(Date(timeIntervalSince1970: s.endTimeMs / 1000))])
+      let body = t("liveAlert.body", ["next": prayerLabel(s.nextPrayer), "time": placeClockText(Date(timeIntervalSince1970: s.endTimeMs / 1000))])
       print("[LiveAlert] gönderiliyor: \(title) / \(body) durum=\(activity.activityState)")
       let alert = AlertConfiguration(title: LocalizedStringResource(stringLiteral: title), body: LocalizedStringResource(stringLiteral: body), sound: .default)
       await activity.update(ActivityContent(state: s, staleDate: activity.content.staleDate), alertConfiguration: alert)
@@ -450,8 +457,8 @@ enum PrayerLiveActivity {
       default: prayerLabel(name)
       }
     }
-    let title = t("liveAlert.title", ["prayer": entered == "Sahur" ? prayerLabel("İmsak") : label(entered)])
-    let body = t("liveAlert.body", ["next": label(upcoming), "time": formatHHMM(end)])
+    let title = t("liveAlert.title", ["prayer": entered == "Sahur" ? t("prayers.imsak") : label(entered)])
+    let body = t("liveAlert.body", ["next": label(upcoming), "time": placeClockText(end)])
     return (title, body)
   }
 

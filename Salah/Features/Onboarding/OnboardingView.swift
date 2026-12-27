@@ -396,7 +396,7 @@ struct OnboardingView: View {
     }
     do {
       let found = try await LocationService.shared.detectDistrict()
-      Locations.select(stateId: found.state._id, districtId: found.district._id, source: "auto")
+      Locations.select(stateId: found.state._id, districtId: found.district._id, source: "auto", gps: found.gps)
       Haptics.notify(.success)
       locationAllowed = true
       granted.insert(.location)

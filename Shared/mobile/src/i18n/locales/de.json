@@ -1671,7 +1671,9 @@
       "notSelected": "Kein Standort gewählt",
       "permission": "Berechtigung erforderlich",
       "prayerLocation": "Standort für Gebetszeiten",
-      "section": "Standort"
+      "section": "Standort",
+      "gpsNote": "Zeiten werden nach deinem GPS-Standort berechnet",
+      "near": "Nahe {{city}}"
     },
     "mute": {
       "15m": "15 Minuten",
@@ -1746,6 +1748,17 @@
       "light": "Hell",
       "system": "Telefondesign",
       "title": "Widget-Design"
+    },
+    "timeFormat": {
+      "title": "Zeitformat",
+      "auto": "Automatisch (Geräteeinstellung)",
+      "24": "24 Stunden",
+      "12": "12 Stunden (AM/PM)"
+    },
+    "vibrate": {
+      "title": "Nur Vibration",
+      "sub": "Gebetsmitteilungen und Adhan sind stumm, das Telefon vibriert. Die Vibration hängt von den Einstellungen unter „Töne & Haptik“ ab.",
+      "note": "Die Vibration hängt von den Einstellungen unter „Töne & Haptik“ ab."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "Zähler ersetzen?",
     "calcReplaceMessage": "Die berechneten Zahlen ersetzen deine aktuellen Zähler.",
     "cardTotal": "{{count}} Qada-Gebete",
-    "cardEmpty": "Berechne deine Qada-Gebete"
+    "cardEmpty": "Berechne deine Qada-Gebete",
+    "editTitle": "{{prayer}}: Anzahl Nachholgebete",
+    "editHint": "Tippen, um die Zahl einzugeben"
   },
   "dhikr": {
     "title": "Dhikr-Zähler",

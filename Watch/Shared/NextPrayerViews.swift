@@ -27,6 +27,7 @@ struct NextPrayerEntry: TimelineEntry {
   /// Veri yoksa, bugün için gün yoksa ya da saat dilimi uyuşmuyorsa boş giriş: yanlış vakit gösterilmez.
   static func make(state: WatchState, at date: Date) -> NextPrayerEntry {
     WL.languageOverride = state.language
+    WL.hour12Override = state.use12h
     switch WatchLogic.health(state, now: date) {
     case .noToday, .timeZoneMismatch: return .empty(date)
     case .ok, .stale: break
@@ -35,7 +36,7 @@ struct NextPrayerEntry: TimelineEntry {
     return NextPrayerEntry(
       date: date, hasData: true, name: WL.prayer(next.key),
       remaining: WL.remaining(minutes: WatchLogic.remainingMinutes(until: next.at, from: date.addingTimeInterval(1))),
-      time: formatHHMM(next.at), progress: next.progress(at: date),
+      time: WL.clock(formatHHMM(next.at), marker: false), progress: next.progress(at: date),
       icon: prayerIcon(WatchLogic.iconKey(next.key)), rtl: WatchLogic.isRTL(state.language),
       ring: state.times(on: date).flatMap {
         RingData(imsak: $0.imsak, gunes: $0.gunes, ogle: $0.ogle, ikindi: $0.ikindi, aksam: $0.aksam, yatsi: $0.yatsi)

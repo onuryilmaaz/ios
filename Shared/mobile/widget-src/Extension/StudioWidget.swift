@@ -40,7 +40,7 @@ struct StudioProvider:TimelineProvider {
     let win=computePrayerWindow(data:w,completed:done,at:date)
     var c=StudioContent(text:ud?.dictionary(forKey:"studio.facts") as? [String:String] ?? [:],end:win?.endDate)
     if let w {
-      c.text["times"]=[w.imsak,w.ogle,w.ikindi,w.aksam,w.yatsi].joined(separator:"   ")
+      c.text["times"]=[w.imsak,w.ogle,w.ikindi,w.aksam,w.yatsi].map { WL.clock($0,marker:false) }.joined(separator:"   ")
       let now=PrayerZone.calendar.dateComponents([.hour,.minute],from:date)
       let time=String(format:"%02d:%02d",now.hour ?? 0,now.minute ?? 0)
       c.phase=time<w.imsak || time>=w.yatsi ? "night" : time<w.gunes ? "blue" : time<w.ogle ? "mint" : time<w.ikindi ? "emerald" : time<w.aksam ? "gold":"sunset"
@@ -56,7 +56,7 @@ struct StudioProvider:TimelineProvider {
     c.text["verse"]=reading?.verse?.text
     c.text["dua"]=reading?.dua?.text
     c.text["esma"]=reading?.esma.map { $0.name+" · "+$0.meaning }
-    c.text["ramadan"]=RamadanState.make(at:date).map { WL.t("studioWidget.ramadanDay",String($0.day),$0.iftar) } ?? WL.t("studioWidget.ramadanOff")
+    c.text["ramadan"]=RamadanState.make(at:date).map { WL.t("studioWidget.ramadanDay",String($0.day),WL.clock($0.iftar)) } ?? WL.t("studioWidget.ramadanOff")
     c.text["dhikr"]=WL.t("studioWidget.dhikrToday",String(DhikrShared.rolled(DhikrShared.load() ?? DhikrShared.State()).today))
     return StudioEntry(date:date,design:design,content:c)
   }

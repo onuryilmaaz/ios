@@ -30,7 +30,7 @@ private func isExpired(endTimeMs: Double) -> Bool {
 
 private func hhmm(_ ms: Double) -> String {
   let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: ms / 1000))
-  return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+  return WL.clock(String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0))
 }
 
 /// Görünümün ihtiyaç duyduğu her şey tek yerde (kilit ekranı ve ada aynı modeli kullanır).
@@ -81,6 +81,11 @@ private struct LAModel {
   }
   var endDate: Date { Date(timeIntervalSince1970: state.endTimeMs / 1000) }
   var endTime: String { hhmm(state.endTimeMs) }
+  /// Dar ada köşesi: işaretsiz ("5:12").
+  var compactEndTime: String {
+    let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: endDate)
+    return WL.clock(String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0), marker: false)
+  }
 
   /// İftar çubuğunun başı (imsak): kartta verilmişse o, yoksa bugünün imsak saati, o da yoksa 13 saat önce.
   var imsakMs: Double {
@@ -110,7 +115,7 @@ private struct LAModel {
   }
   /// Sahur kartının alt satırı: "Sahur bitişi 05:12 · Güneş 06:41" (güneş yoksa yalnız sahur bitişi).
   var sahurLine: String {
-    if let g = sunriseText { return WL.t("moment.sahurSun", endTime, g) }
+    if let g = sunriseText { return WL.t("moment.sahurSun", endTime, WL.clock(g)) }
     return WL.t("moment.sahurEnd", endTime)
   }
   var progress: Double? { entered ? 1 : prayerProgress(state) }
@@ -242,7 +247,7 @@ private struct CompactTrailing: View {
     let end = max(now, model.endDate)
     Group {
       if end.timeIntervalSince(now) > 3600 && model.state.compactCountdown != true {
-        Text(model.endTime)
+        Text(model.compactEndTime)
       } else {
         Text(timerInterval: now...end, countsDown: true, showsHours: end.timeIntervalSince(now) > 3600)
           .multilineTextAlignment(.trailing)

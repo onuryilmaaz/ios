@@ -23,6 +23,7 @@ enum WatchNotifier {
     guard enabled, let state else { return }
     guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
     WL.languageOverride = state.language
+    WL.hour12Override = state.use12h
     let cal = Calendar.current
     let now = Date()
     // Sabah, Öğle, İkindi, Akşam, Yatsı girişi (Güneş vakit girişi değildir).

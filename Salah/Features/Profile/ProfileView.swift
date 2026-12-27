@@ -264,7 +264,7 @@ struct ProfileView: View {
     let online = NetworkMonitor.shared.isOnline
     let pending = status.pending
     let last = status.lastSyncedAt.map {
-      t("offline.lastSync", ["time": $0.formatted(.dateTime.day().month().hour().minute().locale(Localizer.shared.locale))])
+      t("offline.lastSync", ["time": $0.formatted(.dateTime.day().month().locale(Localizer.shared.locale)) + " " + clockText($0)])
     }
     return VStack(alignment: .leading, spacing: 0) {
       HStack(spacing: 12) {

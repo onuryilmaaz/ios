@@ -116,7 +116,7 @@ struct MainView: View {
         .minimumScaleFactor(0.5)
       // Küçük ya da kare ekranda saat satırı gizlenir; ana iki satır küçülmez.
       if WKInterfaceDevice.current().screenBounds.width >= 184 {
-        Text(formatHHMM(next.at))
+        Text(WL.clock(formatHHMM(next.at)))
           .font(.system(size: max(12, side * 0.08), weight: .medium).monospacedDigit())
           .foregroundStyle(ambient ? Color.white.opacity(0.7) : theme.accent)
       }

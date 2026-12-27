@@ -164,7 +164,7 @@ enum SiriPrayer {
     // Kılınanlardan bağımsız: soru vaktin kendisi.
     let w = PrayerWindow.compute(times, completed: [], now: now, tomorrow: PrayerTimesService.tomorrowTimes(now: now))
     let vars: [String: any CustomStringConvertible] = [
-      "prayer": prayerLabel(w.prayerName), "time": formatHHMM(w.end), "remaining": remaining(from: now, to: w.end),
+      "prayer": prayerLabel(w.prayerName), "time": placeClockText(w.end), "remaining": remaining(from: now, to: w.end),
     ]
     return t(w.mode == .current ? "siri.next.current" : "siri.next.upcoming", vars)
   }
@@ -181,7 +181,7 @@ enum SiriPrayer {
     else {
       // Güneş–Öğle arası.
       let next = w.mode == .current ? w.nextPrayer : w.prayerName
-      return t("siri.mark.none", ["prayer": prayerLabel(next), "time": formatHHMM(w.end)])
+      return t("siri.mark.none", ["prayer": prayerLabel(next), "time": placeClockText(w.end)])
     }
 
     let store = GamificationStore.shared

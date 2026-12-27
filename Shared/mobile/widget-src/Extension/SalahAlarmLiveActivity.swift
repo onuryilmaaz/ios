@@ -64,7 +64,7 @@ struct SalahAlarmLiveActivity: Widget {
       let left = max(0, paused.totalCountdownDuration - paused.previouslyElapsedDuration)
       Text(Duration.seconds(left).formatted(.time(pattern: .minuteSecond)))
     case .alert(let alert):
-      Text(String(format: "%02d:%02d", alert.time.hour, alert.time.minute))
+      Text(WL.clock(String(format: "%02d:%02d", alert.time.hour, alert.time.minute)))
     @unknown default:
       EmptyView()
     }

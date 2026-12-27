@@ -101,8 +101,8 @@ struct ZakatView: View {
     if let raw = RamadanConfigStore.shared.config.goldPriceAt, let parsed = parser.date(from: raw) { when = parsed }
     let formatter = DateFormatter()
     formatter.locale = Localizer.shared.locale
-    formatter.dateFormat = "dd.MM HH:mm"
-    return t("zakat.goldPriceAuto", ["time": formatter.string(from: when)])
+    formatter.dateFormat = "dd.MM"
+    return t("zakat.goldPriceAuto", ["time": formatter.string(from: when) + " " + clockText(when)])
   }
 
   private var tabs: some View {

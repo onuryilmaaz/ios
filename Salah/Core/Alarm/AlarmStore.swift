@@ -203,6 +203,7 @@ final class AlarmStore {
       switch settings.sound {
       case "adhan": isPrayer && prayerKey != "gunes" ? "alarm_\(prayerKey).caf" : ""
       case "default": ""
+      case "vibrate": NotificationPreferences.silentSound
       default: AlarmPlan.toneSounds[settings.sound] ?? ""
       }
     return AlarmKitBridge.Spec(

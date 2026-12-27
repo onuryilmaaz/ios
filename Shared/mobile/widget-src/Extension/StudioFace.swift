@@ -163,14 +163,14 @@ struct StudioContent {
     let asr=t("prayers.ikindi")
     #endif
     let zone=TimeZone(secondsFromGMT:0)!
-    return StudioContent(text:["prayer":asr+" · 16:42","timer":"01:24:36","times":"05:12   13:08   16:42   19:31   21:00",
+    return StudioContent(text:["prayer":asr+" · "+WL.clock("16:42"),"timer":"01:24:36","times":["05:12","13:08","16:42","19:31","21:00"].map { WL.clock($0,marker:false) }.joined(separator:"   "),
       "tracker":studioTracker([true,true,false,false,false]),"city":tr ? "İstanbul" : "Istanbul",
       "date":studioDate("dMMMMEEEE",Date(timeIntervalSince1970:1_747_047_600),zone),
       "hijri":studioDate("dMMMM",Date(timeIntervalSince1970:1_736_942_400),zone,hijri:true),
       "reading":studioText("readingVerse",[("surah",tr ? "Bakara" : rtl ? "البقرة" : "Al-Baqarah"),("verse","35")]),
       "goals":studioText("leftToday",[("count","3")]),"streak":studioText("streakDays",[("count","12")]),
       "esma":tr ? "Er-Rahmân" : rtl ? "الرحمن" : "Ar-Rahman","verse":studioText("sampleVerse"),"dua":studioText("sampleDua"),
-      "dhikr":studioText("dhikrToday",[("count","33")]),"ramadan":studioText("sampleIftar",[("time","19:31")])])
+      "dhikr":studioText("dhikrToday",[("count","33")]),"ramadan":studioText("sampleIftar",[("time",WL.clock("19:31"))])])
   }
 }
 struct StudioFace:View {

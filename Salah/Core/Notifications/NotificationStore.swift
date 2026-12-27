@@ -220,6 +220,8 @@ final class NotificationStore {
     [
       p.signature,
       Locations.selectedDistrictId,
+      Locations.gpsPoint.map { "\($0.lat),\($0.lon)" } ?? "",
+      TimeFormatStore.shared.twelve ? "12h" : "24h",
       Localizer.shared.language.rawValue,
       TimeZone.current.identifier,
       PrayerZone.zone.identifier,
@@ -265,6 +267,7 @@ final class NotificationStore {
     LocalStore.encode(p.offsets, for: "PRAYER_NOTIFICATION_OFFSETS")
     LocalStore.encode(p.prayerEnabled, for: "PRAYER_NOTIFICATION_EACH")
     LocalStore.encode(p.adhanEnabled, for: "ADHAN_PRAYERS_V2")
+    LocalStore.set(String(p.vibrateOnly), for: NotificationPreferences.vibrateOnlyKey)
     LocalStore.set(String(p.inspiration), for: "REMINDER_ENABLED")
     LocalStore.encode(p.inspirationTopics, for: "INSPIRATION_TOPICS")
     LocalStore.set(p.inspirationFrequency.rawValue, for: "INSPIRATION_FREQUENCY")

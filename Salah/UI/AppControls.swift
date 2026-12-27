@@ -425,7 +425,7 @@ struct AppTimePicker: View {
   @State private var open = false
 
   var body: some View {
-    PickerField(text: AppCalendarKit.formatter("jmm").string(from: selection), icon: "time-outline") { open = true }
+    PickerField(text: clockText(selection, zone: AppCalendarKit.calendar.timeZone), icon: "time-outline") { open = true }
       .sheet(isPresented: $open) {
         AppTimeSheet(selection: $selection)
           .presentationDetents([.height(380)])
@@ -451,7 +451,7 @@ private struct AppTimeSheet: View {
     VStack(spacing: 18) {
       Spacer(minLength: 0)
       HStack(spacing: 14) {
-        TimeStepper(value: $hour, max: 24, step: 1, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
+        TimeStepper(value: $hour, max: 24, step: 1, isHour: true, up: t("alarm.custom.hourUp"), down: t("alarm.custom.hourDown"))
         Text(verbatim: ":").font(.system(size: 48, weight: .bold)).foregroundStyle(tokens.inkMuted)
         TimeStepper(value: $minute, max: 60, step: 5, up: t("alarm.custom.minuteUp"), down: t("alarm.custom.minuteDown"))
       }.environment(\.layoutDirection, .leftToRight)

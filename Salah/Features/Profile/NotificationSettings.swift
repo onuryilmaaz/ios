@@ -34,6 +34,8 @@ extension SettingsView {
           prayerChips(adhan: false)
         }
         .padding(.horizontal, 14).padding(.vertical, 10.5)
+        row("phone-portrait-outline", t("settings.vibrate.title"), sub: t("settings.vibrate.sub"), last: true,
+            toggle: preferenceBinding(\.vibrateOnly))
       }
     }
     .id("notifications")
@@ -45,6 +47,7 @@ extension SettingsView {
         optionLabel("settings.adhan.which")
         prayerChips(adhan: true)
       }.padding(.horizontal, 14).padding(.vertical, 10.5)
+        .disabled(prefs.enabled && prefs.vibrateOnly).opacity(prefs.enabled && prefs.vibrateOnly ? 0.4 : 1)
       if AuthStore.shared.user?.roles?.contains("admin") == true {
         row("flask-outline", t("settings.adhan.test"), sub: t("settings.adhan.testSub"), chevron: true, last: true) { testAdhan() }
       }
@@ -55,7 +58,7 @@ extension SettingsView {
       TimelineView(.periodic(from: .now, by: 60)) { context in
         if let until = prefs.muteUntil, until > context.date {
           row("notifications-off-outline", t("settings.mute.activeLabel", ["time": muteRemaining(until, now: context.date)]),
-              sub: t("settings.mute.resumesAt", ["date": until.formatted(.dateTime.year().month(.abbreviated).day().hour().minute().locale(Localizer.shared.locale))]))
+              sub: t("settings.mute.resumesAt", ["date": until.formatted(.dateTime.year().month(.abbreviated).day().locale(Localizer.shared.locale)) + " " + clockText(until)]))
           row("close-circle-outline", t("settings.mute.turnOff"), sub: t("settings.mute.turnOffSub"), chevron: true, last: true) {
             store.unmute()
             Toast.success(t("mute.enabled"), t("mute.enabledMessage"))
@@ -347,7 +350,7 @@ struct NoticeHistorySheet: View {
             VStack(alignment: .leading, spacing: 7) {
               HStack(spacing: 7) {
                 Ionicon(icons[item.group], size: 16, color: tokens.accent)
-                Text(item.date.formatted(date: .abbreviated, time: .shortened)).font(.system(size: 12)).foregroundStyle(tokens.accent)
+                Text(item.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(Localizer.shared.locale)) + " " + clockText(item.date)).font(.system(size: 12)).foregroundStyle(tokens.accent)
               }
               if !item.title.isEmpty { Text(item.title).font(.system(size: 16, weight: .semibold)).foregroundStyle(tokens.textPrimary) }
               if !item.body.isEmpty { Text(item.body).font(.system(size: 14)).lineSpacing(5).foregroundStyle(tokens.textPrimary) }

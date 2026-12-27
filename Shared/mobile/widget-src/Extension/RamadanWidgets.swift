@@ -339,8 +339,8 @@ struct RamadanFastTallView: View {
         Text(untilLabel(state)).font(.system(size: 13)).foregroundColor(theme.textSecondary).lineLimit(1)
         RamadanClock(state: state, date: entry.date, size: tall ? 56 : 44, color: theme.textPrimary)
         HStack(spacing: 8) {
-          time(WL.t("ramadanW.imsak"), state.imsak, color: theme.textPrimary)
-          time(WL.t("ramadanW.iftar"), state.iftar, color: Color.gold(theme))
+          time(WL.t("ramadanW.imsak"), WL.clock(state.imsak, marker: false), color: theme.textPrimary)
+          time(WL.t("ramadanW.iftar"), WL.clock(state.iftar, marker: false), color: Color.gold(theme))
           Button(intent: FastTodayIntent()) {
             Image(systemName: state.fastedToday ? "checkmark" : "plus")
               .font(.system(size: tall ? 22 : 18, weight: .semibold))
@@ -403,9 +403,9 @@ struct RamadanTableSmallView: View {
           .font(.system(size: 12, weight: .semibold)).foregroundColor(Color.gold(theme)).lineLimit(1)
         Spacer(minLength: 0)
         Text(WL.t("ramadanW.imsak")).font(.system(size: 12)).foregroundColor(theme.textSecondary)
-        Text(state.rows.first?.imsak ?? state.imsak).font(.system(size: 26, weight: .light)).monospacedDigit().foregroundColor(theme.textPrimary)
+        Text(WL.clock(state.rows.first?.imsak ?? state.imsak, marker: false)).font(.system(size: 26, weight: .light)).monospacedDigit().foregroundColor(theme.textPrimary)
         Text(WL.t("ramadanW.iftar")).font(.system(size: 12)).foregroundColor(Color.gold(theme)).padding(.top, 5)
-        Text(state.iftar).font(.system(size: 26, weight: .medium)).monospacedDigit().foregroundColor(Color.gold(theme))
+        Text(WL.clock(state.iftar, marker: false)).font(.system(size: 26, weight: .medium)).monospacedDigit().foregroundColor(Color.gold(theme))
       }
       .padding(15)
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -443,8 +443,8 @@ struct RamadanTableListView: View {
               Text(row.date.formatted(placeDateStyle.day().month(.abbreviated).weekday(.abbreviated)))
                 .lineLimit(1).minimumScaleFactor(0.8)
               Spacer(minLength: 6)
-              Text(row.imsak).frame(width: 48, alignment: .trailing)
-              Text(row.iftar).frame(width: 48, alignment: .trailing)
+              Text(WL.clock(row.imsak, marker: false)).frame(width: 48, alignment: .trailing)
+              Text(WL.clock(row.iftar, marker: false)).frame(width: 48, alignment: .trailing)
             }
             .font(.system(size: 13.5, weight: on ? .semibold : .regular))
             .monospacedDigit()
@@ -486,7 +486,7 @@ struct RamadanLockView: View {
               Text(timerInterval: entry.date...target, countsDown: true).font(.system(size: 22, weight: .medium)).monospacedDigit().lineLimit(1)
               Text(formatClock(target)).font(.system(size: 13)).foregroundStyle(.secondary).monospacedDigit()
             } else {
-              Text(state.iftar).font(.system(size: 22, weight: .medium)).monospacedDigit()
+              Text(WL.clock(state.iftar)).font(.system(size: 22, weight: .medium)).monospacedDigit()
             }
           }
         }
@@ -499,7 +499,7 @@ struct RamadanLockView: View {
 
   private func formatClock(_ date: Date) -> String {
     let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
-    return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+    return WL.clock(String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0))
   }
 }
 

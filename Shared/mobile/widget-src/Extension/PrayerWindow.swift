@@ -19,7 +19,9 @@ struct PrayerWindowState {
   let prayerName: String   // "Öğle"
   let startDate: Date?     // current modda vaktin giriş anı (ilerleme için)
   let endDate: Date        // current: çıkış anı, upcoming: giriş anı
-  let endTime: String      // endDate'in "HH:mm" hali
+  let endTime: String      // endDate'in ekranda görünen saati (12/24)
+  /// İşaretsiz hali ("5:12"); dar yuvalar için.
+  var shortEndTime: String { WL.clock(wallClock(endDate), marker: false) }
   let nextPrayer: String   // endDate'ten sonra gelen vakit/sınır adı
 
   /// Sayacın üstündeki tek cümle (uygulamadaki ana sayfa ile aynı):
@@ -81,7 +83,7 @@ func computePrayerWindow(data: WidgetData?, completed: [String], at now: Date) -
   } else if now < ogle {
     return PrayerWindowState(
       mode: .upcoming, prayerName: "Öğle", startDate: nil,
-      endDate: ogle, endTime: hhmm(ogle), nextPrayer: "İkindi")
+      endDate: ogle, endTime: WL.clock(hhmm(ogle)), nextPrayer: "İkindi")
   } else if now < ikindi {
     window = ("ogle", "Öğle", ogle, ikindi, "İkindi")
   } else if now < aksam {
@@ -104,10 +106,15 @@ func computePrayerWindow(data: WidgetData?, completed: [String], at now: Date) -
     }
     return PrayerWindowState(
       mode: .upcoming, prayerName: upcoming.name, startDate: nil,
-      endDate: upcoming.at, endTime: hhmm(upcoming.at), nextPrayer: upcoming.next)
+      endDate: upcoming.at, endTime: WL.clock(hhmm(upcoming.at)), nextPrayer: upcoming.next)
   }
 
   return PrayerWindowState(
     mode: .current, prayerName: window.name, startDate: window.start,
-    endDate: window.end, endTime: hhmm(window.end), nextPrayer: window.next)
+    endDate: window.end, endTime: WL.clock(hhmm(window.end)), nextPrayer: window.next)
+}
+
+private func wallClock(_ date: Date) -> String {
+  let c = PrayerZone.calendar.dateComponents([.hour, .minute], from: date)
+  return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
 }

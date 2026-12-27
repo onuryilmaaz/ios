@@ -111,7 +111,7 @@ struct PrayerTrackerCard: View {
     let isUpcoming = state == .upcoming
     let isCurrent = state == .current
     let isExpired = state == .expired
-    let time = times?[prayer.timeKey] ?? "--:--"
+    let time = clockText(times?[prayer.timeKey] ?? "--:--", marker: false)
     let showKazaLabel = isKaza || (isExpired && !isTracked)
 
     let status =

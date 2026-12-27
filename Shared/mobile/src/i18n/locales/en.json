@@ -1689,7 +1689,9 @@
       "notSelected": "No location selected",
       "permission": "Permission required",
       "prayerLocation": "Prayer times location",
-      "section": "Location"
+      "section": "Location",
+      "gpsNote": "Times are calculated from your GPS location",
+      "near": "Near {{city}}"
     },
     "mute": {
       "15m": "15 minutes",
@@ -1764,6 +1766,17 @@
       "light": "Light",
       "system": "Phone theme",
       "title": "Widget theme"
+    },
+    "timeFormat": {
+      "title": "Time format",
+      "auto": "Automatic (device setting)",
+      "24": "24-hour",
+      "12": "12-hour (AM/PM)"
+    },
+    "vibrate": {
+      "title": "Vibrate only",
+      "sub": "Prayer notifications and the adhan make no sound; the phone vibrates. Vibration depends on your Sounds & Haptics settings.",
+      "note": "Vibration depends on your Sounds & Haptics settings."
     }
   },
   "share": {
@@ -2526,7 +2539,9 @@
     "calcReplaceTitle": "Replace counters?",
     "calcReplaceMessage": "The calculated numbers will replace your current counters.",
     "cardTotal": "{{count}} qada prayers",
-    "cardEmpty": "Calculate your qada prayers"
+    "cardEmpty": "Calculate your qada prayers",
+    "editTitle": "{{prayer}}: make-up count",
+    "editHint": "Tap to type the number"
   },
   "dhikr": {
     "title": "Dhikr counter",

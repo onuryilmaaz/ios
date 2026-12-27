@@ -4,7 +4,7 @@ import UIKit
 
 enum AdhanTiming {
   static func allowed(key: String, preferences: NotificationPreferences, now: Date, lastKey: String?, lastDate: Date?) -> Bool {
-    guard key != "gunes", preferences.adhanEnabled[key] == true, !preferences.isMuted(at: now) else { return false }
+    guard key != "gunes", preferences.adhanEnabled[key] == true, !preferences.vibrateOnly, !preferences.isMuted(at: now) else { return false }
     return key != lastKey || lastDate.map { now.timeIntervalSince($0) >= 90 } ?? true
   }
 

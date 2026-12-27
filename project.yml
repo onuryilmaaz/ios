@@ -84,6 +84,8 @@ targets:
         buildPhase: resources
       - path: Shared/mobile/src/constants/location-timezones.json
         buildPhase: resources
+      - path: Shared/mobile/src/constants/world-location-coords.json
+        buildPhase: resources
       - path: Shared/mobile/src/data/surahNamesEn.json
         buildPhase: resources
       - path: Shared/mobile/assets/data/hadiths_v2.db
@@ -109,6 +111,9 @@ targets:
       - path: Shared/mobile/assets/sounds/tone_soft.caf
         buildPhase: resources
       - path: Shared/mobile/assets/sounds/tone_beep.caf
+        buildPhase: resources
+      # Yalnız titreşim: sessiz ses dosyası.
+      - path: Shared/mobile/assets/sounds/silent.caf
         buildPhase: resources
       - path: Shared/mobile/assets/sounds/notif_ezan.caf
         buildPhase: resources
@@ -280,6 +285,8 @@ targets:
       - path: Shared/mobile/widget-src/SalahAlarmMetadata.swift
       # Seçilen yerin saat dilimi (uygulama App Group'a yazar; Watch ile aynı dosya).
       - path: Shared/WatchCore/PrayerZone.swift
+      # 12/24 saat yazımı (uygulama ve Watch ile aynı dosya).
+      - path: Shared/WatchCore/ClockText.swift
       - path: Shared/mobile/assets/fonts/UthmanicHafs.ttf
         buildPhase: resources
       - path: Widgets/PrivacyInfo.xcprivacy

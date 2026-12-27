@@ -122,6 +122,7 @@ private struct KazaCounterRow: View {
   let count: Int
 
   private var label: String { prayer == "witr" ? t("kaza.witr") : prayerLabel(prayer) }
+  @State private var editing = false
 
   var body: some View {
     HStack(spacing: 10.5) {
@@ -131,12 +132,28 @@ private struct KazaCounterRow: View {
       Text(label).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary)
         .frame(maxWidth: .infinity, alignment: .leading)
       button("remove", a11y: t("kaza.decrease", ["prayer": label]), enabled: count > 0, delta: -1)
-      Text("\(count)").font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
-        .frame(minWidth: 44)
-        .accessibilityLabel(t("kaza.countA11y", ["prayer": label, "count": count]))
+      Button {
+        Haptics.impact(.light)
+        editing = true
+      } label: {
+        Text("\(count)").font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
+          .frame(minWidth: 44)
+          .padding(.horizontal, 6).padding(.vertical, 7)
+          .overlay(Capsule().stroke(tokens.line, lineWidth: 1))
+          .contentShape(.capsule)
+      }
+      .buttonStyle(PressableStyle())
+      .accessibilityLabel(t("kaza.countA11y", ["prayer": label, "count": count]))
+      .accessibilityHint(t("kaza.editHint"))
       button("add", a11y: t("kaza.increase", ["prayer": label]), enabled: count < KazaPlan.max, delta: 1)
     }
     .padding(.horizontal, 14).padding(.vertical, 10.5)
+    .sheet(isPresented: $editing) {
+      KazaCountSheet(prayer: prayer, label: label, count: count)
+        .environment(\.tokens, tokens)
+        .presentationDetents([.height(250)])
+        .presentationDragIndicator(.visible)
+    }
   }
 
   private func button(_ icon: String, a11y: String, enabled: Bool, delta: Int) -> some View {
@@ -151,6 +168,45 @@ private struct KazaCounterRow: View {
     .buttonStyle(PressableStyle())
     .disabled(!enabled).opacity(enabled ? 1 : 0.4)
     .accessibilityLabel(a11y)
+  }
+}
+
+/// Sayacı elle yazma: yalnız o vaktin sayısı kaydedilir.
+private struct KazaCountSheet: View {
+  @Environment(\.tokens) private var tokens
+  @Environment(\.dismiss) private var dismiss
+  let prayer: String
+  let label: String
+  @State private var text: String
+
+  init(prayer: String, label: String, count: Int) {
+    self.prayer = prayer
+    self.label = label
+    _text = State(initialValue: String(count))
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text(t("kaza.editTitle", ["prayer": label])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
+      InputField(placeholder: "0", text: $text, keyboard: .numberPad, maxLength: 6, autofocus: true)
+      HStack(spacing: 10) {
+        AppButton(title: t("common.cancel"), variant: .secondary) {
+          Haptics.impact(.light)
+          dismiss()
+        }
+        AppButton(title: t("common.save")) {
+          guard let value = KazaPlan.parseCount(text) else { return }
+          Haptics.impact(.medium)
+          Task { await KazaStore.shared.setCounts([prayer: value]) }
+          dismiss()
+        }
+        .disabled(KazaPlan.parseCount(text) == nil)
+      }
+    }
+    .padding(16).padding(.top, 8)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .background(tokens.canvas.ignoresSafeArea())
+    .presentationBackground(tokens.canvas)
   }
 }
 

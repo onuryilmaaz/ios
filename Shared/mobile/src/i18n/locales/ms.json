@@ -1671,7 +1671,9 @@
       "notSelected": "Tiada lokasi dipilih",
       "permission": "Kebenaran diperlukan",
       "prayerLocation": "Lokasi waktu solat",
-      "section": "Lokasi"
+      "section": "Lokasi",
+      "gpsNote": "Waktu dikira daripada lokasi GPS anda",
+      "near": "Berhampiran {{city}}"
     },
     "mute": {
       "15m": "15 minit",
@@ -1746,6 +1748,17 @@
       "light": "Cerah",
       "system": "Tema telefon",
       "title": "Tema widget"
+    },
+    "timeFormat": {
+      "title": "Format masa",
+      "auto": "Automatik (tetapan peranti)",
+      "24": "24 jam",
+      "12": "12 jam (PG/PTG)"
+    },
+    "vibrate": {
+      "title": "Getaran sahaja",
+      "sub": "Pemberitahuan solat dan azan tidak berbunyi, telefon bergetar. Getaran bergantung pada tetapan Bunyi & Haptik.",
+      "note": "Getaran bergantung pada tetapan Bunyi & Haptik."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "Gantikan pengira?",
     "calcReplaceMessage": "Angka yang dikira akan menggantikan pengira semasa anda.",
     "cardTotal": "{{count}} solat qada",
-    "cardEmpty": "Kira solat qada anda"
+    "cardEmpty": "Kira solat qada anda",
+    "editTitle": "{{prayer}}: bilangan qada",
+    "editHint": "Ketik untuk menaip bilangan"
   },
   "dhikr": {
     "title": "Pengira zikir",

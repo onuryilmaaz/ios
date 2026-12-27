@@ -1671,7 +1671,9 @@
       "notSelected": "Sin ubicación seleccionada",
       "permission": "Permiso necesario",
       "prayerLocation": "Ubicación de horarios de oración",
-      "section": "Ubicación"
+      "section": "Ubicación",
+      "gpsNote": "Los horarios se calculan según tu ubicación GPS",
+      "near": "Cerca de {{city}}"
     },
     "mute": {
       "15m": "15 minutos",
@@ -1746,6 +1748,17 @@
       "light": "Claro",
       "system": "Tema del teléfono",
       "title": "Tema del widget"
+    },
+    "timeFormat": {
+      "title": "Formato de hora",
+      "auto": "Automático (ajuste del dispositivo)",
+      "24": "24 horas",
+      "12": "12 horas (a. m./p. m.)"
+    },
+    "vibrate": {
+      "title": "Solo vibración",
+      "sub": "Las notificaciones de oración y el adhan no suenan; el teléfono vibra. La vibración depende de los ajustes de Sonidos y vibraciones.",
+      "note": "La vibración depende de los ajustes de Sonidos y vibraciones."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "¿Reemplazar contadores?",
     "calcReplaceMessage": "Los números calculados reemplazarán tus contadores actuales.",
     "cardTotal": "{{count}} oraciones qada",
-    "cardEmpty": "Calcula tus oraciones qada"
+    "cardEmpty": "Calcula tus oraciones qada",
+    "editTitle": "{{prayer}}: cantidad a recuperar",
+    "editHint": "Toca para escribir el número"
   },
   "dhikr": {
     "title": "Contador de dhikr",

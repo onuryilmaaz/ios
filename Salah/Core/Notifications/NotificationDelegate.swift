@@ -28,6 +28,7 @@ struct NotificationPayload: Sendable {
   let type: String
   let prayerKey: String
   let adhanSound: Bool
+  let vibrate: Bool
   let body: String
   let subtitle: String
   let arabic: String
@@ -42,6 +43,7 @@ struct NotificationPayload: Sendable {
     type = info["type"] as? String ?? ""
     prayerKey = info["prayerKey"] as? String ?? ""
     adhanSound = info["adhanSound"] as? Bool ?? false
+    vibrate = info["vibrate"] as? Bool ?? false
     body = info["body"] as? String ?? ""
     subtitle = info["subtitle"] as? String ?? ""
     arabic = info["arabic"] as? String ?? ""
@@ -103,7 +105,8 @@ final class SalahNotificationDelegate: NSObject, UNUserNotificationCenterDelegat
       MainActor.assumeIsolated {
         if NotificationStore.shared.preferences.isMuted() { return completionHandler([]) }
         if let entry { NoticeHistory.shared.merge([entry]) }
-        let plays = payload.type == "prayer_time" && payload.adhanSound && AdhanPlayer.shared.play(payload.prayerKey)
+        // Yalnız titreşimde sessiz dosya .sound ile sunulur (titreşim), ezan çalınmaz.
+        let plays = payload.type == "prayer_time" && payload.adhanSound && !payload.vibrate && AdhanPlayer.shared.play(payload.prayerKey)
         // Tam ezan çalınmıyorsa (ör. ses dosyası okunamadıysa) kısa sesi koru.
         completionHandler(plays ? [.banner, .list] : [.banner, .list, .sound])
       }

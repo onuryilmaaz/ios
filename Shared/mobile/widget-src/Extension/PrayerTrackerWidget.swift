@@ -259,7 +259,7 @@ struct PrayerCircleView: View {
           .lineLimit(1)
           .minimumScaleFactor(0.8)
           Spacer(minLength: 8)
-          Text(rowTime)
+          Text(WL.clock(rowTime, marker: false))
             .font(.system(compact ? .subheadline : .body, design: .default, weight: .medium))
             .monospacedDigit()
             .foregroundColor(isAvailable || isDone ? theme.textSecondary : theme.textTertiary)
@@ -280,7 +280,7 @@ struct PrayerCircleView: View {
       }
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel([prayer.label, rowTime, statusText].compactMap { $0 }.joined(separator: ", "))
+    .accessibilityLabel([prayer.label, rowTime.map { WL.clock($0) }, statusText].compactMap { $0 }.joined(separator: ", "))
     .accessibilityHint(!isDone && isAvailable ? WL.t("tracker.markHint") : "")
   }
 

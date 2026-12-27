@@ -33,12 +33,14 @@ final class WatchModel {
       let sample = WatchSample.make(now: Date().addingTimeInterval(clockOffset))
       state = sample
       WL.languageOverride = sample.language
+      WL.hour12Override = sample.use12h
       tasbih.applyDebugLaunch()
       return
     }
     #endif
     state = WatchStore.loadState()
     WL.languageOverride = state?.language ?? Self.systemLanguage
+    WL.hour12Override = state?.use12h
     client.onState = { [weak self] data in self?.receive(data) }
     client.onWatermark = { [weak self] data, opacity, size in self?.receiveWatermark(data, opacity: opacity, size: size) }
     client.onDhikr = { [weak self] data in self?.tasbih.receive(data) }
@@ -92,6 +94,7 @@ final class WatchModel {
     state = new
     new.applyPrayerZone()
     WL.languageOverride = new.language
+    WL.hour12Override = new.use12h
     WatchStore.saveState(new)
     WidgetCenter.shared.reloadAllTimelines()
     refreshNotifications()

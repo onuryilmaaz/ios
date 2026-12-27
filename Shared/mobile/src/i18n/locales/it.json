@@ -1671,7 +1671,9 @@
       "notSelected": "Nessuna posizione selezionata",
       "permission": "Autorizzazione richiesta",
       "prayerLocation": "Posizione per gli orari di preghiera",
-      "section": "Posizione"
+      "section": "Posizione",
+      "gpsNote": "Gli orari sono calcolati dalla tua posizione GPS",
+      "near": "Vicino a {{city}}"
     },
     "mute": {
       "15m": "15 minuti",
@@ -1746,6 +1748,17 @@
       "light": "Chiaro",
       "system": "Tema del telefono",
       "title": "Tema widget"
+    },
+    "timeFormat": {
+      "title": "Formato orario",
+      "auto": "Automatico (impostazione del dispositivo)",
+      "24": "24 ore",
+      "12": "12 ore (AM/PM)"
+    },
+    "vibrate": {
+      "title": "Solo vibrazione",
+      "sub": "Le notifiche di preghiera e l’adhan non suonano, il telefono vibra. La vibrazione dipende dalle impostazioni Suoni e feedback aptico.",
+      "note": "La vibrazione dipende dalle impostazioni Suoni e feedback aptico."
     }
   },
   "share": {
@@ -2657,7 +2670,9 @@
     "calcReplaceTitle": "Sostituire i contatori?",
     "calcReplaceMessage": "I numeri calcolati sostituiranno i tuoi contatori attuali.",
     "cardTotal": "{{count}} preghiere qada",
-    "cardEmpty": "Calcola le tue preghiere qada"
+    "cardEmpty": "Calcola le tue preghiere qada",
+    "editTitle": "{{prayer}}: numero da recuperare",
+    "editHint": "Tocca per digitare il numero"
   },
   "dhikr": {
     "title": "Contatore dhikr",

@@ -154,7 +154,7 @@ private struct DayRingLargeView: View {
                 VStack(spacing: 0) {
                   Text(WL.prayer(Self.labelKeys[i]))
                     .font(.system(size: 11, weight: .semibold))
-                  Text(times[i])
+                  Text(WL.clock(times[i], marker: false))
                     .font(.system(size: 11, weight: .medium).monospacedDigit())
                 }
                 .foregroundColor(active ? Color.gold(theme) : theme.textSecondary)
@@ -213,7 +213,7 @@ struct DayRingTallView: View {
             VStack(spacing: 3) {
               iconImage(prayerIcon(icon)).font(.system(size: 15, weight: .semibold)).frame(height: 18)
               Text(WL.prayer(key)).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
-              Text(time).font(.system(size: 15, weight: .semibold)).monospacedDigit()
+              Text(WL.clock(time, marker: false)).font(.system(size: 15, weight: .semibold)).monospacedDigit()
             }
             .foregroundColor(active ? Color.gold(theme) : theme.textSecondary)
             .frame(maxWidth: .infinity)

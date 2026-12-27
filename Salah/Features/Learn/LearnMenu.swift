@@ -98,7 +98,7 @@ struct LearnMenuSheet: View {
 
   private var reminderValue: String {
     let r = NotificationStore.shared.preferences.learn
-    return r.enabled ? String(format: "%02d:%02d", r.hour, r.minute) : t("prayerLock.off")
+    return r.enabled ? clockText(String(format: "%02d:%02d", r.hour, r.minute)) : t("prayerLock.off")
   }
 
   // MARK: Parçalar

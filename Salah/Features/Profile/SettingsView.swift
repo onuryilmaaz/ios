@@ -87,8 +87,6 @@ struct SettingsView: View {
   @ViewBuilder
   private var homeSections: some View {
     let l10n = Localizer.shared
-    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
-    let districtName = Locations.district(Locations.selectedDistrictId)?.name
     let showOzelGun = OzelGunStore.shared.gender == "kadin" || OzelGunStore.shared.isActive
     let showOrgs = OrganizationStore.shared.enabled
     let alarmsOn = AlarmStore.shared.supported && AppControlStore.shared.isOn("alarms")
@@ -97,7 +95,7 @@ struct SettingsView: View {
     group(anchor: "settings.general") {
       row(
         "location-outline", t("settings.location.section"),
-        sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
+        sub: locationText,
         chevron: true, last: false
       ) {
         HomeNavigation.shared.path.append(.settingsLocation)
@@ -106,8 +104,10 @@ struct SettingsView: View {
       row(
         "language-outline", t("settings.language.title"),
         sub: l10n.preference == .system ? "\(t("settings.language.system")) (\(current))" : current,
-        chevron: true, last: !showOzelGun && !showOrgs
+        chevron: true, last: false
       ) { chooseLanguage() }
+      row("time-outline", t("settings.timeFormat.title"), sub: t("settings.timeFormat.\(TimeFormatStore.shared.preference.rawValue)"), chevron: true,
+          last: !showOzelGun && !showOrgs) { chooseTimeFormat() }
       if showOzelGun {
         row("heart-outline", t("settings.personal.ozelGun"), sub: t(OzelGunStore.shared.isActive ? "settings.personal.ozelGunActive" : "settings.personal.ozelGunSub"), chevron: true, last: !showOrgs) {
           HomeNavigation.shared.path.append(.ozelGun)
@@ -188,16 +188,25 @@ struct SettingsView: View {
     }
   }
 
+  /// "İl, İlçe". Vakitler GPS noktasından hesaplanıyorsa şehir "… yakını" diye gösterilir.
+  private var locationText: String {
+    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
+    var districtName = Locations.district(Locations.selectedDistrictId)?.name
+    if PrayerTimesService.gpsCoordinates(Locations.selectedDistrictId) != nil, let name = districtName {
+      districtName = t("settings.location.near", ["city": name])
+    }
+    return stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected")
+  }
+
   // MARK: - Alt sayfalar
 
   @ViewBuilder
   private var locationSections: some View {
-    let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
-    let districtName = Locations.district(Locations.selectedDistrictId)?.name
+    let usesGPS = PrayerTimesService.gpsCoordinates(Locations.selectedDistrictId) != nil
     group {
       row(
         "location-outline", t("settings.location.prayerLocation"),
-        sub: stateName.map { s in districtName.map { "\(s), \($0)" } ?? s } ?? districtName ?? t("settings.location.notSelected"),
+        sub: locationText + (usesGPS ? "\n" + t("settings.location.gpsNote") : ""),
         chevron: true
       ) {
         HomeNavigation.shared.path.append(.location)
@@ -295,7 +304,7 @@ struct SettingsView: View {
     do {
       let found = try await LocationService.shared.detectDistrict()
       // Kullanıcı "konumumu bul"a bastı: bilinçli seçim, 'manual'.
-      Locations.select(stateId: found.state._id, districtId: found.district._id, source: "manual")
+      Locations.select(stateId: found.state._id, districtId: found.district._id, source: "manual", gps: found.gps)
     } catch LocationService.Failure.denied {
       AppAlert.warning(t("settings.location.permission"), t("settings.location.denied"))
     } catch LocationService.Failure.notRecognized {
@@ -306,6 +315,13 @@ struct SettingsView: View {
   }
 
   private func chooseLanguage() { choosingLanguage = true }
+
+  private func chooseTimeFormat() {
+    let options = TimeFormatStore.Preference.allCases.map { value in
+      AppAlert.Button(text: t("settings.timeFormat.\(value.rawValue)")) { TimeFormatStore.shared.set(value) }
+    }
+    AppAlert.show(.confirm, t("settings.timeFormat.title"), nil, buttons: options + [.init(text: t("common.cancel"), style: .cancel)])
+  }
 
   private func chooseWidgetTheme() {
     let options = WidgetTheme.allCases.map { theme in

@@ -20,10 +20,15 @@ struct NotificationPreferences: Equatable, Sendable {
   static let defaultPrayers = Dictionary(uniqueKeysWithValues: prayers.map { ($0, $0 != "gunes") })
   /// Ezan sesi isteğe bağlı: kullanıcı açana kadar vakit bildirimi varsayılan sesle gelir.
   static let defaultAdhan = Dictionary(uniqueKeysWithValues: prayers.map { ($0, false) })
+  static let vibrateOnlyKey = "@salah_prayer_vibrate_only_v1"
+  /// Sessiz ses dosyası: iOS bildirimde titreşimi ancak bir ses varken yapar.
+  nonisolated static let silentSound = "silent.caf"
   var enabled = false
   var offsets = [0]
   var prayerEnabled = defaultPrayers
   var adhanEnabled = defaultAdhan
+  /// "Yalnız titreşim" (`@salah_prayer_vibrate_only_v1`): vakit bildirimi ve ezan sesi çalmaz, telefon titrer.
+  var vibrateOnly = false
   var inspiration = true
   /// Seçili ilham konuları (`topics.json` kimlikleri). Boşsa bugünkü davranış: karışık ayet ve hadis.
   var inspirationTopics: [String] = []
@@ -49,6 +54,7 @@ struct NotificationPreferences: Equatable, Sendable {
     value.offsets = decodeOffsets(get("PRAYER_NOTIFICATION_OFFSETS"), legacy: get("PRAYER_NOTIFICATION_OFFSET"))
     value.prayerEnabled.merge(decode([String: Bool].self, get("PRAYER_NOTIFICATION_EACH")) ?? [:]) { _, new in new }
     value.adhanEnabled.merge(decode([String: Bool].self, get("ADHAN_PRAYERS_V2")) ?? [:]) { _, new in new }
+    value.vibrateOnly = get(vibrateOnlyKey) == "true"
     value.inspiration = get("REMINDER_ENABLED").map { $0 == "true" } ?? true
     value.inspirationTopics = decode([String].self, get("INSPIRATION_TOPICS")).map(TopicCatalog.valid) ?? []
     value.inspirationFrequency = get("INSPIRATION_FREQUENCY").flatMap(InspirationFrequency.init(rawValue:)) ?? .every2h

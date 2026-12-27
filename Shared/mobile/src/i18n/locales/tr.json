@@ -1689,7 +1689,9 @@
       "notSelected": "Konum seçilmedi",
       "permission": "İzin Gerekli",
       "prayerLocation": "Namaz Vakti Konumu",
-      "section": "Konum"
+      "section": "Konum",
+      "gpsNote": "Vakitler GPS konumuna göre hesaplanıyor",
+      "near": "{{city}} yakını"
     },
     "mute": {
       "15m": "15 dakika",
@@ -1764,6 +1766,17 @@
       "light": "Aydınlık",
       "system": "Telefon teması",
       "title": "Widget teması"
+    },
+    "timeFormat": {
+      "title": "Saat biçimi",
+      "auto": "Otomatik (cihaz ayarı)",
+      "24": "24 saat",
+      "12": "12 saat (ÖÖ/ÖS)"
+    },
+    "vibrate": {
+      "title": "Yalnız titreşim",
+      "sub": "Vakit bildirimi ve ezan sesi çalmaz, telefon titrer. Titreşim, telefonun Ses ve Dokunuş ayarlarına bağlıdır.",
+      "note": "Titreşim, telefonun Ses ve Dokunuş ayarlarına bağlıdır."
     }
   },
   "share": {
@@ -2526,7 +2539,9 @@
     "calcReplaceTitle": "Sayaçlar değişsin mi?",
     "calcReplaceMessage": "Hesaplanan sayılar mevcut sayaçların yerine yazılacak.",
     "cardTotal": "{{count}} kaza namazı",
-    "cardEmpty": "Kaza borcunu hesapla"
+    "cardEmpty": "Kaza borcunu hesapla",
+    "editTitle": "{{prayer}}: kaza sayısı",
+    "editHint": "Sayıyı elle yazmak için dokun"
   },
   "dhikr": {
     "title": "Zikirmatik",

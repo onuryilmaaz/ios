@@ -22,6 +22,23 @@ enum WL {
     #endif
   }
 
+  /// Saat uygulaması saat biçimini durum paketinden verir (App Group yok).
+  nonisolated(unsafe) static var hour12Override: Bool?
+
+  static var uses12Hour: Bool {
+    if let forced = hour12Override { return forced }
+    #if os(watchOS)
+    return false
+    #else
+    return UserDefaults(suiteName: appGroupID)?.bool(forKey: ClockText.sharedKey) ?? false
+    #endif
+  }
+
+  /// "HH:mm" → uygulamada seçili biçimde görünen saat. Dar yerlerde `marker: false`.
+  static func clock(_ hhmm: String, marker: Bool = true) -> String {
+    ClockText.format(hhmm, twelve: uses12Hour, language: lang, marker: marker)
+  }
+
   private static var index: Int { languages.firstIndex(of: lang) ?? 0 }
 
   /// `%@` yer tutucuları sırayla `args` ile doldurulur.
@@ -46,7 +63,8 @@ enum WL {
   static func prayer(_ nameOrKey: String) -> String {
     let n = nameOrKey.lowercased(with: Locale(identifier: "tr_TR"))
     let key: String
-    if n.contains("imsak") { key = "imsak" }
+    // Türkçe dışında İmsak vakti sabah namazının adıyla yazılır (Ramazan metinleri `ramadanW.imsak`).
+    if n.contains("imsak") { key = lang == "tr" ? "imsak" : "sabah" }
     else if n.contains("sabah") || n.contains("fajr") { key = "sabah" }
     else if n.contains("güneş") || n.contains("gunes") { key = "gunes" }
     else if n.contains("öğle") || n.contains("ogle") { key = "ogle" }

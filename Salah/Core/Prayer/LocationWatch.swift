@@ -83,8 +83,9 @@ enum LocationWatch {
     let lat = location.coordinate.latitude
     let lon = location.coordinate.longitude
     guard needsResolve(LocalStore.decode(Resolved.self, lastResolvedKey), lat: lat, lon: lon, currentDistrictId: currentId),
-      let (state, district) = await service.resolve(location)
+      let found = await service.resolve(location)
     else { return }
+    let (state, district) = (found.state, found.district)
     LocalStore.encode(Resolved(lat: lat, lon: lon, districtId: district._id), for: lastResolvedKey)
 
     guard LocalStore.string("trip.origin") == nil else { return }
@@ -92,28 +93,45 @@ enum LocationWatch {
       currentDistrictId: currentId, resolvedDistrictId: district._id,
       source: LocalStore.string(Locations.sourceKey), declinedDistrictId: LocalStore.string(declinedDistrictKey)
     ) {
-    case .none: break
+    case .none:
+      // İlçe aynı: GPS noktası yerinden oynadıysa yenilenir, artık adıyla bulunuyorsa silinir.
+      guard currentId == district._id else { break }
+      let stored = Locations.gpsPoint.flatMap { $0.districtId == district._id ? $0 : nil }
+      switch pointAction(stored: stored, found: found.gps, source: LocalStore.string(Locations.sourceKey)) {
+      case .keep: break
+      case .save: Locations.setGPSPoint(found.gps, districtId: district._id); LocationChanges.shared.nonce += 1
+      case .clear: Locations.setGPSPoint(nil, districtId: district._id); LocationChanges.shared.nonce += 1
+      }
     case .silentUpdate:
-      apply(stateId: state._id, districtId: district._id, source: "auto")
+      apply(stateId: state._id, districtId: district._id, source: "auto", gps: found.gps)
       Toast.info(t("location.updatedTitle"), t("location.updatedBody", ["name": Locations.displayName(state.name)]))
     case .ask:
-      ask(currentId: currentId, next: state, district: district)
+      ask(currentId: currentId, next: state, district: district, gps: found.gps)
     }
   }
 
-  private static func apply(stateId: String, districtId: String, source: String) {
-    Locations.select(stateId: stateId, districtId: districtId, source: source)
+  enum PointAction: Equatable { case keep, save, clear }
+
+  /// Aynı ilçede GPS noktası: 25 km'den fazla oynadıysa (ya da otomatik seçimde henüz yoksa) kaydedilir.
+  nonisolated static func pointAction(stored: Locations.GPSPoint?, found: PrayerCalc.Coordinates?, source: String?) -> PointAction {
+    guard let found else { return stored == nil ? .keep : .clear }
+    guard let stored else { return source == "auto" ? .save : .keep }
+    return distanceKm(stored.lat, stored.lon, found.lat, found.lon) > minMoveKm ? .save : .keep
+  }
+
+  private static func apply(stateId: String, districtId: String, source: String, gps: PrayerCalc.Coordinates?) {
+    Locations.select(stateId: stateId, districtId: districtId, source: source, gps: gps)
     LocalStore.set(nil, for: declinedDistrictKey)
   }
 
-  private static func ask(currentId: String?, next: Locations.State, district: Locations.District) {
+  private static func ask(currentId: String?, next: Locations.State, district: Locations.District, gps: PrayerCalc.Coordinates?) {
     let currentName = (currentId.flatMap { Locations.district($0)?.name } ?? Locations.selectedStateId.flatMap { Locations.state($0)?.name })
       .map(Locations.displayName) ?? t("location.currentFallback")
     let nextName = Locations.displayName(next.name)
     AppAlert.show(.confirm, t("location.changedTitle"), t("location.changedBody", ["current": currentName, "next": nextName]), buttons: [
       .init(text: t("location.keep"), style: .cancel) { LocalStore.set(district._id, for: declinedDistrictKey) },
       .init(text: t("location.update")) {
-        apply(stateId: next._id, districtId: district._id, source: "manual")
+        apply(stateId: next._id, districtId: district._id, source: "manual", gps: gps)
         Toast.success(t("location.updated"), t("location.updatedBody", ["name": nextName]))
       },
     ])

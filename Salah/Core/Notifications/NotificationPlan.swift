@@ -9,6 +9,8 @@ struct PlannedNotification: Equatable, Sendable {
   var prayerKey: String = ""
   var offset: Int = 0
   var adhan = false
+  /// "Yalnız titreşim": vakit bildirimi sessiz dosyayla gelir.
+  var vibrate = false
   var dayID = ""
   var when = ""
   var title = ""
@@ -114,7 +116,7 @@ enum NotificationPlan {
           guard date > cutoff else { continue }
           plan.append(.init(id: "prayer.\(Int(exact.timeIntervalSince1970)).\(key).\(offset)", date: date,
                             kind: offset == 0 ? .prayerTime : .prayerReminder, prayerKey: key, offset: offset,
-                            adhan: offset == 0 && key != "gunes" && p.adhanEnabled[key] == true))
+                            adhan: offset == 0 && key != "gunes" && p.adhanEnabled[key] == true && !p.vibrateOnly, vibrate: p.vibrateOnly))
         }
       }
     }

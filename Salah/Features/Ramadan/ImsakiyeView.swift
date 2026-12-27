@@ -55,8 +55,8 @@ struct ImsakiyeView: View {
       Text(t("imsakiye.todayLine", ["date": date, "place": Locations.selectedDisplayName]))
         .font(.system(size: 13)).foregroundStyle(.white.opacity(0.8)).padding(.top, 12)
       HStack(spacing: 10) {
-        tile(t("prayers.imsak"), times?["imsak"] ?? "--:--", background: tint.surface, ink: .white)
-        tile(t("ramadan.iftar"), times?["aksam"] ?? "--:--", background: tint.accent, ink: tint.hero)
+        tile(t("prayers.imsak"), clockText(times?["imsak"] ?? "--:--"), background: tint.surface, ink: .white)
+        tile(t("ramadan.iftar"), clockText(times?["aksam"] ?? "--:--"), background: tint.accent, ink: tint.hero)
       }
       .padding(.top, 9)
       if let left = RamadanPlan.kadirDaysLeft(window, now: now, calendar: calendar) {
@@ -120,7 +120,7 @@ struct ImsakiyeView: View {
           LazyVStack(spacing: 0) {
             ForEach(Array(days.enumerated()), id: \.offset) { index, day in
               let local = day.localDay ?? .distantPast
-              row(moon: index + 1, day: "\(index + 1)", date: dateText(local), imsak: day.times["imsak"] ?? "", iftar: day.times["aksam"] ?? "",
+              row(moon: index + 1, day: "\(index + 1)", date: dateText(local), imsak: clockText(day.times["imsak"] ?? "", marker: false), iftar: clockText(day.times["aksam"] ?? "", marker: false),
                   header: false, today: local == today, past: local < today)
                 .id(index)
             }
@@ -192,7 +192,7 @@ struct ImsakiyeShareSheet: View {
 
   var body: some View {
     let fallback = ([t("imsakiye.shareTitle", ["place": place])] + days.enumerated().map { i, d in
-      "\(i + 1). \(d.localDay.map(dateText) ?? "")  \(d.times["imsak"] ?? "")  \(d.times["aksam"] ?? "")"
+      "\(i + 1). \(d.localDay.map(dateText) ?? "")  \(clockText(d.times["imsak"] ?? ""))  \(clockText(d.times["aksam"] ?? ""))"
     }).joined(separator: "\n")
     ShareImageSheet(fallbackText: fallback, cardColor: tint.hero) {
       ShareCardHeader(label: nil)
@@ -202,8 +202,8 @@ struct ImsakiyeShareSheet: View {
       GoldDivider().padding(.vertical, 15)
       if let i = todayIndex {
         HStack(spacing: 8) {
-          tile(t("prayers.imsak"), days[i].times["imsak"] ?? "", background: tint.surface, ink: .white)
-          tile(t("ramadan.iftar"), days[i].times["aksam"] ?? "", background: tint.accent, ink: tint.hero)
+          tile(t("prayers.imsak"), clockText(clockText(days[i].times["imsak"] ?? "", marker: false)), background: tint.surface, ink: .white)
+          tile(t("ramadan.iftar"), clockText(clockText(days[i].times["aksam"] ?? "", marker: false)), background: tint.accent, ink: tint.hero)
         }
         .padding(.bottom, 14)
       }
@@ -243,8 +243,8 @@ struct ImsakiyeShareSheet: View {
           Text("\(i + 1)").frame(width: 15, alignment: .leading)
           Text(days[i].localDay.map(dateText) ?? "").font(.system(size: 10, weight: on ? .semibold : .regular)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(on ? tint.hero : .white.opacity(0.72))
-          Text(days[i].times["imsak"] ?? "").frame(width: 34, alignment: .trailing)
-          Text(days[i].times["aksam"] ?? "").frame(width: 34, alignment: .trailing)
+          Text(clockText(days[i].times["imsak"] ?? "", marker: false)).frame(width: 34, alignment: .trailing)
+          Text(clockText(days[i].times["aksam"] ?? "", marker: false)).frame(width: 34, alignment: .trailing)
         }
         .font(.system(size: 11, weight: on ? .semibold : .regular))
         .foregroundStyle(on ? tint.hero : .white)

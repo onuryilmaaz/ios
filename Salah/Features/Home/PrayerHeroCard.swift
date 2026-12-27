@@ -53,7 +53,7 @@ struct PrayerHeroCard: View {
           } label: {
             HStack(spacing: 3.5) {
               Ionicon(next == nil ? "alarm-outline" : "alarm", size: 12, color: next == nil ? .white.opacity(0.75) : goldOnDark)
-              Text(next.map { formatHHMM($0.fireAt) } ?? t("alarm.quick.pill"))
+              Text(next.map { placeClockText($0.fireAt) } ?? t("alarm.quick.pill"))
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white.opacity(0.8))
                 .tabularNumbers()
@@ -101,8 +101,8 @@ struct PrayerHeroCard: View {
           }
           Text(
             window.mode == .current
-              ? "\(prayerLabel(window.nextPrayer)) \(formatHHMM(window.end))"
-              : t("home.hero.entry", ["time": formatHHMM(window.end)])
+              ? "\(prayerLabel(window.nextPrayer)) \(placeClockText(window.end))"
+              : t("home.hero.entry", ["time": placeClockText(window.end)])
           )
           .font(.system(size: 13))
           .foregroundStyle(.white.opacity(0.7))
@@ -142,7 +142,7 @@ struct PrayerHeroCard: View {
       } else if let today {
         ForEach(items, id: \.key) { item in
           let active = item.label == highlighted
-          let time = today.times[item.key] ?? "--:--"
+          let time = clockText(today.times[item.key] ?? "--:--", marker: false)
           let alarms = AlarmStore.shared
           let alarmOn = alarms.supported && alarms.authorized && alarms.settings.prayers[item.key]?.enabled == true
           Button {
@@ -259,13 +259,13 @@ private struct TimeDetail: View {
           Spacer()
           CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
         }
-        Text(prayerLabel(key) + "   " + (today?.times[key] ?? "--:--")).font(.largeTitle.bold()).foregroundStyle(colors.accent)
+        Text(prayerLabel(key) + "   " + clockText(today?.times[key] ?? "--:--")).font(.largeTitle.bold()).foregroundStyle(colors.accent)
         ForEach(Array(days.dropFirst().prefix(3).indices), id: \.self) { i in
           if let date = days[i].localDay {
             HStack {
               Text(date, format: .dateTime.weekday().day().month()).environment(\.timeZone, PrayerZone.calendar.timeZone)
               Spacer()
-              Text(days[i].times[key] ?? "--:--").monospacedDigit().bold()
+              Text(clockText(days[i].times[key] ?? "--:--")).monospacedDigit().bold()
             }
           }
         }

@@ -55,15 +55,18 @@ nonisolated struct WatchState: Codable, Equatable, Sendable {
   var ramadan: Ramadan?
   /// Kıble açısı; hesaplanamadıysa ya da eski paketlerde nil.
   var qibla: Qibla?
+  /// Telefonda çözülmüş saat biçimi 12 saat mi; eski paketlerde nil (24 saat).
+  var use12h: Bool?
   /// Epoch milisaniye.
   var updatedAt: Int
 
   init(
     version: Int = WatchState.currentVersion, language: String, appColor: AppColorInfo, district: String,
-    timeZone: String?, days: [Day], ramadan: Ramadan? = nil, qibla: Qibla? = nil, updatedAt: Int
+    timeZone: String?, days: [Day], ramadan: Ramadan? = nil, qibla: Qibla? = nil, use12h: Bool? = nil, updatedAt: Int
   ) {
     self.ramadan = ramadan
     self.qibla = qibla
+    self.use12h = use12h
     self.version = version
     self.language = language
     self.appColor = appColor

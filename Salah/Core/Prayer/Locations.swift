@@ -39,6 +39,78 @@ enum Locations {
 
   static let turkeyId = "2"
 
+  /// Konumdan ad eşlenemeyip en yakın şehir seçildiğinde kaydedilen GPS noktası (Android ile aynı anahtar ve biçim).
+  nonisolated struct GPSPoint: Codable, Equatable, Sendable {
+    let districtId: String
+    let lat: Double
+    let lon: Double
+  }
+
+  static let gpsPointKey = "@salah_gps_point_v1"
+
+  static var gpsPoint: GPSPoint? { LocalStore.decode(GPSPoint.self, gpsPointKey) }
+
+  /// Koordinat 2 ondalıkla saklanır (yaklaşık 1 km); nil noktayı siler.
+  static func setGPSPoint(_ coordinates: PrayerCalc.Coordinates?, districtId: String) {
+    if let c = coordinates {
+      func round2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
+      LocalStore.encode(GPSPoint(districtId: districtId, lat: round2(c.lat), lon: round2(c.lon)), for: gpsPointKey)
+    } else {
+      LocalStore.set(nil, for: gpsPointKey)
+    }
+    PrayerTimesService.gpsChanged()
+  }
+
+  /// Ters coğrafi kodlamanın sonucu. `gps` yalnız en yakın şehirle bulunduysa doludur.
+  struct Found {
+    let state: State
+    let district: District
+    var gps: PrayerCalc.Coordinates? = nil
+  }
+
+  /// Yurt dışı ya da ülkesi bilinmeyen konum: önce ad eşleşmesi, tutmazsa koordinata en yakın şehir.
+  static func locate(iso: String?, names: [String], lat: Double, lon: Double) -> Found? {
+    if let iso, let match = foreignMatch(iso: iso, names: names) { return Found(state: match.state, district: match.district) }
+    guard let near = nearest(lat: lat, lon: lon, iso: iso) else { return nil }
+    return Found(state: near.state, district: near.district, gps: .init(lat: lat, lon: lon))
+  }
+
+  /// Türkiye olabilecek konum (ülkesi bilinmiyorsa burada yurt dışı şehri seçilmez).
+  static func insideTurkeyBox(lat: Double, lon: Double) -> Bool {
+    (35.8...42.2).contains(lat) && (25.6...44.9).contains(lon)
+  }
+
+  /// Ülke biliniyorsa önce o ülkede 100 km içindeki en yakın şehir; yoksa ülkeye bakmadan 300 km içindeki.
+  static func nearest(lat: Double, lon: Double, iso: String?) -> (state: State, district: District)? {
+    if iso == nil, insideTurkeyBox(lat: lat, lon: lon) { return nil }
+    var states: Set<String> = []
+    if let iso {
+      for country in world.countries where (country.geo ?? country.iso) == iso {
+        states.formUnion(self.states(ofCountry: country.id).map(\._id))
+      }
+    }
+    var inCountry: (District, Double)?
+    var anywhere: (District, Double)?
+    for (id, c) in worldCoordinates {
+      let km = LocationWatch.distanceKm(lat, lon, c.lat, c.lon)
+      // Uzak adaylar için sözlük araması yapılmaz.
+      guard km <= 300, let district = world.districtsById[id] else { continue }
+      if km < anywhere?.1 ?? .infinity { anywhere = (district, km) }
+      if km <= 100, states.contains(district.state_id), km < inCountry?.1 ?? .infinity { inCountry = (district, km) }
+    }
+    guard let district = (inCountry ?? anywhere)?.0, let s = state(district.state_id) else { return nil }
+    return (s, district)
+  }
+
+  /// İlçenin paketteki koordinatı (yalnız yurt dışı şehirleri).
+  static func bundledCoordinates(_ districtId: String) -> PrayerCalc.Coordinates? { worldCoordinates[districtId] }
+
+  private static let worldCoordinates: [String: PrayerCalc.Coordinates] = {
+    (load([String: [Double]].self, "world-location-coords") ?? [:]).compactMapValues {
+      $0.count == 2 ? PrayerCalc.Coordinates(lat: $0[0], lon: $0[1]) : nil
+    }
+  }()
+
   static let districtIdKey = "SELECTED_DISTRICT_ID"
   static let stateIdKey = "SELECTED_STATE_ID"
   static let sourceKey = "SELECTED_DISTRICT_SOURCE"
@@ -160,13 +232,15 @@ enum Locations {
 
   /// Seçimi kaydeder (RN ile aynı anahtarlar) ve ekranlara yeniden okuma sinyali verir.
   /// - Parameter source: "manual" (kullanıcı seçti) ya da "auto" (konumdan bulundu).
-  static func select(stateId: String, districtId: String, source: String) {
+  static func select(stateId: String, districtId: String, source: String, gps: PrayerCalc.Coordinates? = nil) {
     if LocationWatch.isManualChange(previousDistrictId: LocalStore.string(districtIdKey), districtId: districtId, source: source) {
       LocationWatch.resetAfterManualChange()
     }
     LocalStore.set(stateId, for: stateIdKey)
     LocalStore.set(districtId, for: districtIdKey)
     LocalStore.set(source, for: sourceKey)
+    // Elle ya da adıyla seçilen ilçede GPS noktası kalmaz.
+    setGPSPoint(gps, districtId: districtId)
     LocationTimeZone.districtChanged()
     LocationChanges.shared.nonce += 1
     Task { @MainActor in await PresenceStore.shared.sync() }
