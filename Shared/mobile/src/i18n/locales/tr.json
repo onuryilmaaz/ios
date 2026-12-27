@@ -680,6 +680,8 @@
     ]
   },
   "history": {
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
     "count": "{{count}}/5 namaz",
     "actionFailed": "İşlem başarısız.",
     "fivePrayers": "Beş vakit",

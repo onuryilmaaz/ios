@@ -202,8 +202,8 @@ struct ImsakiyeShareSheet: View {
       GoldDivider().padding(.vertical, 15)
       if let i = todayIndex {
         HStack(spacing: 8) {
-          tile(t("prayers.imsak"), clockText(clockText(days[i].times["imsak"] ?? "", marker: false)), background: tint.surface, ink: .white)
-          tile(t("ramadan.iftar"), clockText(clockText(days[i].times["aksam"] ?? "", marker: false)), background: tint.accent, ink: tint.hero)
+          tile(t("prayers.imsak"), clockText(days[i].times["imsak"] ?? ""), background: tint.surface, ink: .white)
+          tile(t("ramadan.iftar"), clockText(days[i].times["aksam"] ?? ""), background: tint.accent, ink: tint.hero)
         }
         .padding(.bottom, 14)
       }

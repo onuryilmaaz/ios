@@ -6,16 +6,10 @@ struct PrayerHistoryView: View {
   @State private var selected = Calendar.current.startOfDay(for: Date())
   @State private var done: Set<String> = []
 
-  private var days: [Date] {
-    let today = Calendar.current.startOfDay(for: Date())
-    // Eskiden yeniye: eski solda, bugün sağda (sağdan sola dillerde kendiliğinden ayna).
-    return (0..<14).reversed().compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: today) }
-  }
-
   var body: some View {
     VStack(spacing: 0) {
       StandardHeader(title: t("history.title"))
-      dateStrip.tourAnchor("history.days")
+      DayStrip(selected: selected) { selected = $0 }.tourAnchor("history.days")
       ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 16) {
@@ -45,52 +39,6 @@ struct PrayerHistoryView: View {
       await TourStore.shared.startIfNeeded(.history) {
         TourStore.shared.anchors["history.days"] != nil && HomeNavigation.shared.path.last == .history
       }
-    }
-  }
-
-  private var dateStrip: some View {
-    ScrollViewReader { proxy in
-    ScrollView(.horizontal) {
-      HStack(spacing: 7) {
-        let weekdays = Localizer.shared.list("common.weekdaysShort")
-        ForEach(days, id: \.self) { d in
-          let isSelected = d == selected
-          let isToday = Calendar.current.isDateInToday(d)
-          // common.weekdaysShort Pazartesi'den başlar; weekday Pazar=1.
-          let idx = (Calendar.current.component(.weekday, from: d) + 5) % 7
-          Button {
-            Haptics.impact(.light)
-            selected = d
-          } label: {
-            VStack(spacing: 1.75) {
-              Text(weekdays.indices.contains(idx) ? weekdays[idx] : "")
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(isSelected ? tokens.pick(Accent.s100, Accent.s100, styled: tokens.onAccent) : tokens.textSecondary)
-              Text("\(Calendar.current.component(.day, from: d))")
-                .font(.system(size: 15.75, weight: .semibold))
-                .foregroundStyle(isSelected ? .white : tokens.textPrimary)
-                .tabularNumbers()
-              Circle()
-                .fill(isToday && !isSelected ? tokens.accentMid : .clear)
-                .frame(width: 3.5, height: 3.5)
-            }
-            .frame(width: 49)
-            .padding(.vertical, 8.75)
-            .background(isSelected ? (tokens.accentFill) : (tokens.pick(Forest.s900, Forest.s100, styled: tokens.fill)), in: .rect(cornerRadius: 14))
-          }
-          .buttonStyle(PressableStyle())
-          .accessibilityAddTraits(isSelected ? .isSelected : [])
-        }
-      }
-      .padding(.horizontal, 16)
-    }
-    .scrollIndicators(.hidden)
-    // Açılışta sona (bugüne) kaydırılmış.
-    .defaultScrollAnchor(.trailing)
-    .onAppear { proxy.scrollTo(days.last, anchor: .trailing) }
-    .padding(.vertical, 7)
-    .background(tokens.surface)
-    .overlay(alignment: .bottom) { Rectangle().fill(tokens.line).frame(height: 1) }
     }
   }
 

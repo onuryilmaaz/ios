@@ -79,16 +79,21 @@ private struct TrackerContents: View {
   @State private var yearSummary = false
   /// Namaz geçmişinden seçilen gün.
   @State private var selectedDay: DaySelection? = DebugLaunch.day.map(DaySelection.init)
+  /// Şeritte seçili geçmiş gün; nil bugün.
+  @State private var pastDay: Date?
+  @State private var pastDone: Set<String> = []
+  @State private var pastLogs: [TrackerLog] = []
 
   var body: some View {
     let visibleLogs = AuthStore.shared.isAuthenticated ? TrackerStore.shared.todayLogs : GuestJournal.shared.logs(localDateString())
     let insights = InsightsStore.shared
     VStack(spacing: 0) {
       StandardHeader(title: t("tracker.title"), showBackButton: false) { ProfileButton() }
+      DayStrip(selected: pastDay ?? Calendar.current.startOfDay(for: Date())) { select($0) }
       ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 0) {
-          hero(visibleLogs)
+          hero(pastDay == nil ? visibleLogs : pastLogs, day: pastDay ?? Date())
             .tourAnchor("tracker.hero")
             .padding(.bottom, 14)
 
@@ -99,53 +104,57 @@ private struct TrackerContents: View {
           LibraryAction(icon: enabled ? "lock-closed-outline" : "lock-open-outline", label: t("toolsHub.lock"), selected: enabled, action: toggle)
           LibraryAction(icon: "calendar-outline", label: t("toolsHub.compare") + " · " + t("toolsHub.diary")) { calendarOpen = true }
             .padding(.vertical, 12)
-          if let id = AuthStore.shared.user?.id, !insights.unavailable {
-            let key = "tracker.goal." + String(describing: id)
-            GoalBoard(storage: key, open: open).id(key)
-          }
-
-          GroupedCard {
-            ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
-              if i > 0 { RowDivider(leading: 68) }
-              ActivityRow(type: type, logs: visibleLogs) { open(type) }
+          if let pastDay {
+            DayDetailContent(day: pastDay, done: $pastDone, logs: $pastLogs)
+          } else {
+            if let id = AuthStore.shared.user?.id, !insights.unavailable {
+              let key = "tracker.goal." + String(describing: id)
+              GoalBoard(storage: key, open: open).id(key)
             }
-          }
-          .tourAnchor("tracker.activities")
 
-          if !visibleLogs.isEmpty {
-            SectionLabel(t("tracker.todayEntries")).padding(.top, 21)
             GroupedCard {
-              ForEach(Array(visibleLogs.enumerated()), id: \.element.id) { i, log in
-                if i > 0 { RowDivider() }
-                LogRow(log: log)
+              ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
+                if i > 0 { RowDivider(leading: 68) }
+                ActivityRow(type: type, logs: visibleLogs) { open(type) }
               }
             }
-          }
+            .tourAnchor("tracker.activities")
 
-          if AuthStore.shared.isAuthenticated && !insights.unavailable {
-            SectionLabel(t("insights.section")).padding(.top, 21).id("insights")
-            VStack(spacing: 14) {
-              RecapCard().tourAnchor("tracker.insights")
-              if YearSummaryStore.available {
-                YearSummaryEntryCard(locked: PlusFeature.insights.locked) {
-                  PlusFlow.shared.require(.insights) { yearSummary = true }
-                }.tourAnchor("tracker.year")
-              }
-              if PlusFeature.insights.locked {
-                PlusInsightsCard()
-              } else {
-                HeatmapCard { date in
-                  guard let day = parseLocalDate(date) else { return }
-                  Haptics.impact(.light)
-                  selectedDay = DaySelection(day: day)
+            if !visibleLogs.isEmpty {
+              SectionLabel(t("tracker.todayEntries")).padding(.top, 21)
+              GroupedCard {
+                ForEach(Array(visibleLogs.enumerated()), id: \.element.id) { i, log in
+                  if i > 0 { RowDivider() }
+                  LogRow(log: log)
                 }
-                .tourAnchor("tracker.heatmap")
-                HatimCard().tourAnchor("tracker.hatim")
               }
             }
-            // Üyelik gelince ya da eksik veri varsa istatistikler istenir.
-            .task(id: PlusFeature.insights.locked) {
-              if PlusFeature.insights.required && !PlusFeature.insights.locked && insights.history == nil { await insights.fetchAll() }
+
+            if AuthStore.shared.isAuthenticated && !insights.unavailable {
+              SectionLabel(t("insights.section")).padding(.top, 21).id("insights")
+              VStack(spacing: 14) {
+                RecapCard().tourAnchor("tracker.insights")
+                if YearSummaryStore.available {
+                  YearSummaryEntryCard(locked: PlusFeature.insights.locked) {
+                    PlusFlow.shared.require(.insights) { yearSummary = true }
+                  }.tourAnchor("tracker.year")
+                }
+                if PlusFeature.insights.locked {
+                  PlusInsightsCard()
+                } else {
+                  HeatmapCard { date in
+                    guard let day = parseLocalDate(date) else { return }
+                    Haptics.impact(.light)
+                    selectedDay = DaySelection(day: day)
+                  }
+                  .tourAnchor("tracker.heatmap")
+                  HatimCard().tourAnchor("tracker.hatim")
+                }
+              }
+              // Üyelik gelince ya da eksik veri varsa istatistikler istenir.
+              .task(id: PlusFeature.insights.locked) {
+                if PlusFeature.insights.required && !PlusFeature.insights.locked && insights.history == nil { await insights.fetchAll() }
+              }
             }
           }
         }
@@ -159,6 +168,7 @@ private struct TrackerContents: View {
       .task(id: AppLinks.shared.pendingInsights) {
         // salah://istatistik ile gelince istatistikler bölümüne kaydır.
         guard AppLinks.shared.pendingInsights else { return }
+        pastDay = nil
         try? await Task.sleep(for: .milliseconds(300))
         withAnimation { proxy.scrollTo("insights", anchor: .top) }
         AppLinks.shared.pendingInsights = false
@@ -175,7 +185,7 @@ private struct TrackerContents: View {
       let tour: Tour = !tours.isDone("tracker") ? .tracker : !tours.isDone("trackerNew") ? .trackerNew : .trackerNew2
       await tours.startIfNeeded(tour) {
         let anchors = TourStore.shared.anchors
-        let idle = formType == nil && selectedDay == nil && !yearSummary
+        let idle = formType == nil && selectedDay == nil && pastDay == nil && !yearSummary
         if tour.id == "trackerNew2" { return idle && !insights.unavailable && (anchors["tracker.heatmap"] != nil || anchors["tracker.hatim"] != nil) }
         return idle && anchors["tracker.activities"] != nil && (insights.unavailable || anchors["tracker.insights"] != nil)
       }
@@ -214,9 +224,18 @@ private struct TrackerContents: View {
     }
   }
 
-  private func hero(_ logs: [TrackerLog]) -> some View {
+  private func select(_ day: Date) {
+    let next = Calendar.current.isDateInToday(day) ? nil : day
+    guard next != pastDay else { return }
+    // Önceki günün kayıtları yeni günde bir an bile görünmesin.
+    pastDone = []
+    pastLogs = []
+    pastDay = next
+  }
+
+  private func hero(_ logs: [TrackerLog], day: Date) -> some View {
     let types = Set(logs.compactMap(\.type)).count
-    let date = Date().formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Localizer.shared.locale))
+    let date = day.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Localizer.shared.locale))
     return HStack(alignment: .center, spacing: 12) {
       VStack(alignment: .leading, spacing: 3.5) {
         Text(date.capitalized(with: Localizer.shared.locale))

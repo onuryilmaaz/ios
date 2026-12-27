@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "আগের দিন",
+    "nextDay": "পরের দিন",
     "count": "{{count}}/৫ ওয়াক্ত",
     "actionFailed": "কাজটি ব্যর্থ হয়েছে।",
     "fivePrayers": "পাঁচ ওয়াক্ত নামাজ",

@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
     "count": "{{count}}/5 salat",
     "actionFailed": "Tindakan gagal.",
     "fivePrayers": "Salat lima waktu",

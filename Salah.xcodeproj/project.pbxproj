@@ -435,6 +435,7 @@
 		CB06B774D43AF864F859097C /* duas.generated.json in Resources */ = {isa = PBXBuildFile; fileRef = 11D3987D4DF54340DA9F0B8D /* duas.generated.json */; };
 		CB726E03A85E137712A12EE6 /* SalahAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013F9F34E74990A7124E5055 /* SalahAlarmMetadata.swift */; };
 		CC99A8E3FF5B1868227E5E22 /* SplashSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9F2271A9AB47D6F780A695 /* SplashSequence.swift */; };
+		CCEB411E4CBBB7D82005E1A4 /* DayStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4F155329FE7905BA1A1053 /* DayStrip.swift */; };
 		CD82579CE4A157752677C5AA /* WeekDays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596DBB86F7A06F42E1220229 /* WeekDays.swift */; };
 		CDF43D8365DF92A99BC18101 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A10DADA2CD1A6810F90ACDB /* LocationService.swift */; };
 		CE107EB4CC46754A4284A786 /* DuaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E34AC73DEA9E769C17A9A5 /* DuaView.swift */; };
@@ -452,6 +453,7 @@
 		D1E548110C006AB4E7B15E24 /* learn-tajweed.json in Resources */ = {isa = PBXBuildFile; fileRef = DD3A747DCFF2C14F576F3706 /* learn-tajweed.json */; };
 		D1F4E4F28C58696880F2DBF2 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = D9A731ADE68CFBC52F9348C6 /* AppShortcuts.strings */; };
 		D20357666C658F10D992F5DA /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E6956EC5EABA8ADC523921 /* MainView.swift */; };
+		D208D9929C7B270B27CFF4BA /* DayStripTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2A0A6DB8F9A3EC0CAF39C7 /* DayStripTests.swift */; };
 		D239958D93A90D494C3532AD /* Ezkar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4846010ACB99E006A8073743 /* Ezkar.swift */; };
 		D28C8E805385BF8A474EAAC9 /* EzkarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606188A370D2BE7389F6CF3D /* EzkarTests.swift */; };
 		D2EAB8DEC2AD52A0519DD9C1 /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E598ACB7A64E51F4B44C2B /* NotificationViewController.swift */; };
@@ -713,6 +715,7 @@
 		1B303FF6E6DE9A5915F177A0 /* FastingReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingReminderTests.swift; sourceTree = "<group>"; };
 		1B5F6636C355E381B5C7D6BA /* LocationTimeZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTimeZone.swift; sourceTree = "<group>"; };
 		1D29E10A4F2F0F79664E67EB /* StorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageTests.swift; sourceTree = "<group>"; };
+		1D4F155329FE7905BA1A1053 /* DayStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayStrip.swift; sourceTree = "<group>"; };
 		1D6EFBF89CA397890C6D3A2B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1E4764465130CB92CB13A034 /* notif_ezan_aksam.caf */ = {isa = PBXFileReference; path = notif_ezan_aksam.caf; sourceTree = "<group>"; };
 		1E6277DB6750B44092F98739 /* tone_beep.caf */ = {isa = PBXFileReference; path = tone_beep.caf; sourceTree = "<group>"; };
@@ -943,6 +946,7 @@
 		7B8F2AFF3A9E81A42582CC4D /* LearnComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnComponents.swift; sourceTree = "<group>"; };
 		7BAB7059ED05D044162B1E4E /* YearSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearSummaryView.swift; sourceTree = "<group>"; };
 		7BCA015CE1BCCE1F44D19125 /* FastingReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingReminder.swift; sourceTree = "<group>"; };
+		7C2A0A6DB8F9A3EC0CAF39C7 /* DayStripTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayStripTests.swift; sourceTree = "<group>"; };
 		7DBC64AC9936F5EC2E6C6C51 /* LearnMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnMemory.swift; sourceTree = "<group>"; };
 		7DC1E0ED6B1B54C94FEB09A8 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
 		7DE69FE39EE1A9141D673491 /* UsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStore.swift; sourceTree = "<group>"; };
@@ -1289,6 +1293,7 @@
 				A759521CAF531B7C7D760B6F /* align-vectors.json */,
 				0D0CFBA6575003A4807D4B5A /* AppColorTests.swift */,
 				7EFD1F0FA7914AE23FC531A4 /* AppLinksTests.swift */,
+				7C2A0A6DB8F9A3EC0CAF39C7 /* DayStripTests.swift */,
 				62E91D622923CC6425524A58 /* DhikrSyncTests.swift */,
 				C2C23A58212D17F75A654924 /* DhikrTests.swift */,
 				B2CC6B58AD65D6A1AF54DDE2 /* DuaTests.swift */,
@@ -1485,6 +1490,7 @@
 				9572439A490C31896F211CB6 /* DailyInspirationCard.swift */,
 				6D808BC502F0F1358B83456B /* DayPrayerList.swift */,
 				C493D346437B47D853EF6AC1 /* DayRingCard.swift */,
+				1D4F155329FE7905BA1A1053 /* DayStrip.swift */,
 				4F3BF1D9A370C141ED8BDD62 /* DiscoverCard.swift */,
 				321727F6662E6F3112FA9B47 /* HijriCalendarView.swift */,
 				2AEAD843C9B58C537901CA59 /* HomeHeader.swift */,
@@ -2958,6 +2964,7 @@
 				DBBA4336E96227BAE6200818 /* AlarmTests.swift in Sources */,
 				BC48C533917CDC97CA6865EF /* AppColorTests.swift in Sources */,
 				8DD542F1C9F4A11AE75F21CC /* AppLinksTests.swift in Sources */,
+				D208D9929C7B270B27CFF4BA /* DayStripTests.swift in Sources */,
 				E405FA6E6558E54159B76CE9 /* DhikrSyncTests.swift in Sources */,
 				D0E8C163145B208AE38A8D9C /* DhikrTests.swift in Sources */,
 				9839719482BB449259188D7B /* DuaTests.swift in Sources */,
@@ -3066,6 +3073,7 @@
 				13EF0DB752A13B239E90B890 /* DayDetailView.swift in Sources */,
 				E3C435CEC7F0E33F19E32B3E /* DayPrayerList.swift in Sources */,
 				93A55E43414EA7EABCDD8191 /* DayRingCard.swift in Sources */,
+				CCEB411E4CBBB7D82005E1A4 /* DayStrip.swift in Sources */,
 				27CB8EEF6AC1C0C863031913 /* DebugSession.swift in Sources */,
 				5AE9D1DEC1AE3C9D6C0B62AC /* DhikrCustomSheets.swift in Sources */,
 				152791062E1A4D5C90059A04 /* DhikrShared.swift in Sources */,

@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "पिछला दिन",
+    "nextDay": "अगला दिन",
     "count": "{{count}}/5 नमाज़ें",
     "actionFailed": "कार्रवाई विफल रही।",
     "fivePrayers": "पांच वक़्त की नमाज़ें",

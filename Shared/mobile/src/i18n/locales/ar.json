@@ -680,6 +680,8 @@
     ]
   },
   "history": {
+    "previousDay": "اليوم السابق",
+    "nextDay": "اليوم التالي",
     "count": "{{count}}/5 صلوات",
     "actionFailed": "فشلت العملية.",
     "fivePrayers": "الصلوات الخمس",

@@ -9,70 +9,21 @@ struct DayDetailView: View {
 
   @State private var done: Set<String> = []
   @State private var logs: [TrackerLog] = []
-  /// Yükleme sürerken silinen kayıtlar eski yanıtla geri gelmesin.
-  @State private var removed: Set<String> = []
-  @State private var formType: ActivityType?
-  /// Gün sayfası açıkken bir şey değişti: kapanınca istatistikler yenilenir.
-  @State private var changed = false
 
   private var isToday: Bool { Calendar.current.isDateInToday(day) }
-  private var date: String { localDateString(day) }
 
   var body: some View {
     VStack(spacing: 0) {
       header
       ScrollView {
-        VStack(alignment: .leading, spacing: 0) {
-          SectionLabel(t("history.fivePrayers"))
-          DayPrayerList(day: day, done: $done) { changed = true }
-
-          SectionLabel(t("tracker.day.worship")).padding(.top, 21)
-          GroupedCard {
-            ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
-              if i > 0 { RowDivider(leading: 68) }
-              ActivityRow(type: type, logs: logs) {
-                Haptics.impact(.light)
-                formType = type
-              }
-            }
-          }
-
-          if !logs.isEmpty {
-            SectionLabel(t("tracker.day.entries")).padding(.top, 21)
-            GroupedCard {
-              ForEach(Array(logs.enumerated()), id: \.element.id) { i, log in
-                if i > 0 { RowDivider() }
-                LogRow(log: log) { await delete(log) }
-              }
-            }
-          }
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 7)
-        .padding(.bottom, 32)
+        DayDetailContent(day: day, done: $done, logs: $logs)
+          .padding(.horizontal, 16)
+          .padding(.top, 7)
+          .padding(.bottom, 32)
       }
       .scrollIndicators(.hidden)
     }
     .learnBackground()
-    .task(id: date) { await load() }
-    .onDisappear {
-      guard changed else { return }
-      Task {
-        await InsightsStore.shared.fetchAll()
-        if isToday { await TrackerStore.shared.fetchTodayLogs() }
-      }
-    }
-    .sheet(item: $formType) { type in
-      LogFormView(type: type, day: day, onSaved: { log in
-        changed = true
-        if log.date == date { logs.append(log) }
-      }) { formType = nil }
-        .presentationDetents([.fraction(0.8), .fraction(0.9), .large])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(tokens.surface)
-        .presentationCornerRadius(24)
-        .environment(\.tokens, tokens)
-    }
   }
 
   private var header: some View {
@@ -106,6 +57,70 @@ struct DayDetailView: View {
     .padding(.top, 24)
     .padding(.bottom, 7)
   }
+}
+
+/// Günün içeriği: beş vakit, ibadet ekleme ve o günün kayıtları. Gün sayfası ve İbadet Defteri'nin gün şeridi birlikte kullanır.
+struct DayDetailContent: View {
+  @Environment(\.tokens) private var tokens
+  let day: Date
+  @Binding var done: Set<String>
+  @Binding var logs: [TrackerLog]
+
+  /// Yükleme sürerken silinen kayıtlar eski yanıtla geri gelmesin.
+  @State private var removed: Set<String> = []
+  @State private var formType: ActivityType?
+  /// Gün açıkken bir şey değişti: kapanınca istatistikler yenilenir.
+  @State private var changed = false
+
+  private var isToday: Bool { Calendar.current.isDateInToday(day) }
+  private var date: String { localDateString(day) }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      SectionLabel(t("history.fivePrayers"))
+      DayPrayerList(day: day, done: $done) { changed = true }
+
+      SectionLabel(t("tracker.day.worship")).padding(.top, 21)
+      GroupedCard {
+        ForEach(Array(ActivityType.allCases.enumerated()), id: \.element) { i, type in
+          if i > 0 { RowDivider(leading: 68) }
+          ActivityRow(type: type, logs: logs) {
+            Haptics.impact(.light)
+            formType = type
+          }
+        }
+      }
+
+      if !logs.isEmpty {
+        SectionLabel(t("tracker.day.entries")).padding(.top, 21)
+        GroupedCard {
+          ForEach(Array(logs.enumerated()), id: \.element.id) { i, log in
+            if i > 0 { RowDivider() }
+            LogRow(log: log) { await delete(log) }
+          }
+        }
+      }
+    }
+    .task(id: date) { await load() }
+    .onDisappear {
+      guard changed else { return }
+      Task {
+        await InsightsStore.shared.fetchAll()
+        if isToday { await TrackerStore.shared.fetchTodayLogs() }
+      }
+    }
+    .sheet(item: $formType) { type in
+      LogFormView(type: type, day: day, onSaved: { log in
+        changed = true
+        if log.date == date { logs.append(log) }
+      }) { formType = nil }
+        .presentationDetents([.fraction(0.8), .fraction(0.9), .large])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(tokens.surface)
+        .presentationCornerRadius(24)
+        .environment(\.tokens, tokens)
+    }
+  }
 
   private func load() async {
     guard AuthStore.shared.isAuthenticated else { logs=GuestJournal.shared.logs(date); return }
@@ -124,7 +139,7 @@ struct DayDetailView: View {
     show()
     // Eski sunucuda bu uç yok: liste boş kalır, ekleme yine çalışır.
     guard let res = try? await APIClient.shared.get("/tracker/by-date/\(date)", as: Response.self), res.success,
-      date == self.date, AuthStore.shared.user?.id == owner
+      !Task.isCancelled, AuthStore.shared.user?.id == owner
     else { return }
     DayCache.shared.setLogs((res.data ?? []).filter { !removed.contains($0.id) }, day: date, owner: owner)
     show()

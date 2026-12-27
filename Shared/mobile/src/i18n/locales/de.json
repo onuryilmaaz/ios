@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
     "count": "{{count}}/5 Gebete",
     "actionFailed": "Aktion fehlgeschlagen.",
     "fivePrayers": "Fünf tägliche Gebete",

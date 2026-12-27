@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "پچھلا دن",
+    "nextDay": "اگلا دن",
     "count": "{{count}}/5 نمازیں",
     "actionFailed": "عمل ناکام رہا۔",
     "fivePrayers": "پانچ وقت کی نمازیں",

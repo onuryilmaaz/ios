@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "Día anterior",
+    "nextDay": "Día siguiente",
     "count": "{{count}}/5 oraciones",
     "actionFailed": "Error en la acción.",
     "fivePrayers": "Las cinco oraciones diarias",

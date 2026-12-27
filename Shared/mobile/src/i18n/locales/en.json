@@ -680,6 +680,8 @@
     ]
   },
   "history": {
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
     "count": "{{count}}/5 prayers",
     "actionFailed": "Action failed.",
     "fivePrayers": "Five daily prayers",
@@ -2540,7 +2542,7 @@
     "calcReplaceMessage": "The calculated numbers will replace your current counters.",
     "cardTotal": "{{count}} qada prayers",
     "cardEmpty": "Calculate your qada prayers",
-    "editTitle": "{{prayer}}: make-up count",
+    "editTitle": "{{prayer}}: qada count",
     "editHint": "Tap to type the number"
   },
   "dhikr": {

@@ -177,18 +177,14 @@ private struct KazaCountSheet: View {
   @Environment(\.dismiss) private var dismiss
   let prayer: String
   let label: String
-  @State private var text: String
-
-  init(prayer: String, label: String, count: Int) {
-    self.prayer = prayer
-    self.label = label
-    _text = State(initialValue: String(count))
-  }
+  let count: Int
+  /// Boş açılır (şimdiki sayı ipucunda): yazılan sayı eskisinin başına eklenmesin.
+  @State private var text = ""
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text(t("kaza.editTitle", ["prayer": label])).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-      InputField(placeholder: "0", text: $text, keyboard: .numberPad, maxLength: 6, autofocus: true)
+      InputField(placeholder: "\(count)", text: $text, keyboard: .numberPad, maxLength: 6, autofocus: true)
       HStack(spacing: 10) {
         AppButton(title: t("common.cancel"), variant: .secondary) {
           Haptics.impact(.light)

@@ -688,6 +688,8 @@
     ]
   },
   "history": {
+    "previousDay": "วันก่อนหน้า",
+    "nextDay": "วันถัดไป",
     "count": "{{count}}/5 เวลา",
     "actionFailed": "ดำเนินการไม่สำเร็จ",
     "fivePrayers": "ละหมาด 5 เวลา",

@@ -162,7 +162,7 @@ struct SettingsView: View {
       SectionLabel(t("community.social"), decorated: false).padding(.leading, 10.5)
       group {
         ForEach(Array(social.enumerated()), id: \.element.url) { index, link in
-          row("link-outline", link.label, trailing: "open-outline", last: index == social.count - 1) {
+          row(link.icon, link.label, trailing: "open-outline", last: index == social.count - 1) {
             openURL(link.url)
           }
         }
@@ -246,12 +246,17 @@ struct SettingsView: View {
       .padding(.bottom, 21)
   }
 
-  private var socialLinks: [(label: String, url: URL)] {
-    [("instagram", "Instagram"), ("x", "X"), ("facebook", "Facebook"),
-     ("youtube", "YouTube"), ("tiktok", "TikTok"), ("telegram", "Telegram")].compactMap { key, label in
+  /// Web sitesi satırında Ionicon yerine uygulamanın hilalli simgesi (tek renk) çizilir.
+  private static let appIcon = "app-icon"
+
+  /// Panelden gelen bağlantılar. Telegram'ın Ionicons'ta logosu yok, kâğıt uçak kullanılır.
+  private var socialLinks: [(icon: String, label: String, url: URL)] {
+    [("website", t("orgs.contactWebsite"), Self.appIcon), ("instagram", "Instagram", "logo-instagram"), ("x", "X", "logo-x"),
+     ("facebook", "Facebook", "logo-facebook"), ("youtube", "YouTube", "logo-youtube"), ("tiktok", "TikTok", "logo-tiktok"),
+     ("telegram", "Telegram", "paper-plane-outline")].compactMap { key, label, icon in
       guard let raw = AppControlStore.shared.snapshot.socialLinks?[key], let url = URL(string: raw),
         url.scheme == "https", url.host != nil else { return nil }
-      return (label, url)
+      return (icon, label, url)
     }
   }
 
@@ -263,15 +268,28 @@ struct SettingsView: View {
     let teal = tokens.accent
     let subColor = tokens.inkFaint
     let content = HStack(spacing: 0) {
-      PlainMenuIcon(icon: icon)
-        .padding(.trailing, 10.5)
+      Group {
+        if icon == Self.appIcon {
+          Image("AppIconMark").resizable().scaledToFit()
+            .foregroundStyle(teal)
+            .frame(width: 20, height: 20)
+            .frame(width: 31.5, height: 31.5)
+            .background(tokens.accentSoft, in: .circle)
+            .accessibilityHidden(true)
+        } else {
+          PlainMenuIcon(icon: icon)
+        }
+      }
+      .padding(.trailing, 10.5)
       VStack(alignment: .leading, spacing: 1.75) {
         Text(label).font(.system(size: 16, weight: .medium)).foregroundStyle(tokens.textPrimary)
         if let sub { Text(sub).font(.system(size: 13)).foregroundStyle(tokens.textSecondary) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       if let toggle {
-        Toggle(label, isOn: toggle).labelsHidden().toggleStyle(AppToggleStyle()).padding(.leading, 12)
+        // AppToggleStyle etiketi `labelsHidden` olsa da çizer: etiket satırda zaten var.
+        Toggle("", isOn: toggle).labelsHidden().toggleStyle(AppToggleStyle()).padding(.leading, 12)
+          .accessibilityLabel(label)
       } else if let trailing {
         Ionicon(trailing, size: 16, color: trailing == "sync-outline" ? teal : subColor)
       } else if chevron {
