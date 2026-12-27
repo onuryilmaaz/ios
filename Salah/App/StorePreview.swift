@@ -15,7 +15,17 @@ enum StorePreview {
     func day(_ offset: Int) -> String { localDateString(cal.date(byAdding: .day, value: offset, to: today) ?? today) }
 
     var stats = GamificationStore.Stats()
-    stats.today_prayers = ["fajr", "dhuhr"]
+    // Seçili şehrin vakitlerine göre: yalnız girmiş vakitler kılınmış görünür, alarm imsaktan 15 dk sonradır.
+    let times = PrayerTimesService.cachedDays(districtId: Locations.selectedDistrictId).first?.times
+    func at(_ hhmm: String, _ base: Date) -> Date? {
+      let p = hhmm.split(separator: ":").compactMap { Int($0) }
+      return p.count == 2 ? PrayerZone.calendar.date(bySettingHour: p[0], minute: p[1], second: 0, of: base) : nil
+    }
+    let entered = times.map { t in
+      [("fajr", t.imsak), ("dhuhr", t.ogle), ("asr", t.ikindi), ("maghrib", t.aksam), ("isha", t.yatsi)]
+        .filter { at($0.1, today).map { $0 <= today } ?? false }.map(\.0)
+    } ?? []
+    stats.today_prayers = entered.isEmpty ? ["fajr", "dhuhr"] : entered
     stats.kaza_prayers = ["fajr"]
     stats.current_streak = 12
     stats.highest_streak = 30
@@ -107,7 +117,12 @@ enum StorePreview {
       .init(id: "preview2", hour: 22, minute: 0, days: [], onceAt: nil, label: "", enabled: true),
     ]
     var next = cal.date(byAdding: .day, value: 1, to: today) ?? today
-    next = cal.date(bySettingHour: 5, minute: 56, second: 0, of: next) ?? next
+    next = times.flatMap { t in
+      // Alarm ekranı cihaz saatini gösterir; örnek, şehrin imsakıyla aynı saati göstersin diye cihaz takvimiyle kurulur.
+      let p = t.imsak.split(separator: ":").compactMap { Int($0) }
+      return p.count == 2 ? cal.date(bySettingHour: p[0], minute: p[1], second: 0, of: next) : nil
+    }?.addingTimeInterval(15 * 60)
+      ?? cal.date(bySettingHour: 5, minute: 56, second: 0, of: next) ?? next
     AlarmStore.shared.preview(alarms, next: (next, t("alarm.title.after", ["prayer": prayerLabel("imsak"), "min": 15])))
   }
 }

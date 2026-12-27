@@ -5,10 +5,10 @@ import WidgetKit
 /// Seçilen yerin saat dilimi. Diyanet vakitleri ("HH:mm") o yerin yerel saatidir; hesaplar cihazın değil bu saat
 /// diliminin takvimiyle yapılır (`PrayerZone`). Kullanıcının GPS'i kullanılmaz.
 ///
-/// Çözüm sırası (yurtdışı): önbellekteki çözülmüş zone → eyalet tablosu → ülkenin ana zone'u → cihaz saat dilimi.
-/// Türkiye her zaman Europe/Istanbul. Çok dilimli ülkede (Rusya, Brezilya, Avustralya...) ilçe seçilince bir kez
-/// `CLGeocoder` ile ilçenin zone'u bulunur ve ilçe kimliği başına saklanır; ağ yoksa ülkenin ana zone'u kullanılır
-/// ve sonraki açılışta yeniden denenir. Veri: `location-timezones.json` (`scripts/gen-location-timezones.py`).
+/// Çözüm sırası (yurtdışı): ilçe tablosu → önbellekteki çözülmüş zone → eyalet tablosu → ülkenin ana zone'u → cihaz.
+/// Türkiye her zaman Europe/Istanbul. Çok dilimli ülkelerin (Rusya, Brezilya, Avustralya...) bütün ilçeleri tablodadır;
+/// tabloda olmayan ilçe seçilirse bir kez `CLGeocoder` ile zone'u bulunur ve ilçe kimliği başına saklanır; ağ yoksa
+/// ülkenin ana zone'u kullanılır ve sonraki açılışta yeniden denenir. Veri: `location-timezones.json` (`scripts/gen-location-timezones.py`).
 enum LocationTimeZone {
   struct Entry: Decodable, Equatable, Sendable {
     let zone: String
@@ -20,13 +20,14 @@ enum LocationTimeZone {
     let turkey: String
     let countries: [String: String]
     let states: [String: String]
+    let districts: [String: String]
     let multi: [String: [Entry]]
 
-    static let empty = Table(turkey: "Europe/Istanbul", countries: [:], states: [:], multi: [:])
+    static let empty = Table(turkey: "Europe/Istanbul", countries: [:], states: [:], districts: [:], multi: [:])
   }
 
-  /// İlçe kimliği başına çözülmüş zone kimliği (geocoder sonucu).
-  static let cachePrefix = "@salah_district_tz_v1_"
+  /// İlçe kimliği başına çözülmüş zone kimliği (geocoder sonucu). v1 kayıtları yanlış olabilir, okunmaz.
+  static let cachePrefix = "@salah_district_tz_v2_"
 
   static let table: Table = {
     guard let url = Bundle.main.url(forResource: "location-timezones", withExtension: "json"),
@@ -42,21 +43,25 @@ enum LocationTimeZone {
     let district = Locations.district(districtId)
     let state = district.flatMap { Locations.state($0.state_id) }
     let id = zoneID(
-      countryId: state?.countryId, stateId: state?._id,
+      countryId: state?.countryId, stateId: state?._id, districtId: districtId,
       resolved: LocalStore.string(cachePrefix + districtId), table: table)
     return id.flatMap { TimeZone(identifier: $0) } ?? .current
   }
 
   /// Saf çözüm (testler tabloyu verir). Ülke bilinmiyorsa nil (çağıran cihaz saat dilimine düşer).
-  static func zoneID(countryId: String?, stateId: String?, resolved: String?, table: Table) -> String? {
+  static func zoneID(
+    countryId: String?, stateId: String?, districtId: String? = nil, resolved: String?, table: Table
+  ) -> String? {
     guard let countryId else { return nil }
     if countryId == Locations.turkeyId { return table.turkey }
+    if let districtId, let z = table.districts[districtId], TimeZone(identifier: z) != nil { return z }
     if let resolved, TimeZone(identifier: resolved) != nil { return resolved }
     if let stateId, let z = table.states[stateId] { return z }
     return table.countries[countryId]
   }
 
-  /// Koordinata en yakın "multi" zone'u (büyük daire uzaklığı).
+  /// Koordinata en yakın "multi" zone'u (büyük daire uzaklığı). Yalnız tahmindir: sınır bölgelerinde yanılır (Kazan'a en
+  /// yakın zone Ulyanovsk'tur ama Kazan Moskova saatini kullanır). İlçe tablosunda olmayan yerler için son çaredir.
   static func nearestZone(lat: Double, lon: Double, in entries: [Entry]) -> String? {
     entries.min { distance(lat, lon, $0.lat, $0.lon) < distance(lat, lon, $1.lat, $1.lon) }?.zone
   }
@@ -67,10 +72,11 @@ enum LocationTimeZone {
     return a * a + cos(lat1 * r) * cos(lat2 * r) * b * b
   }
 
-  /// Geocoder gerekir mi: yurtdışında, çok dilimli ülkede, eyalet tablosu yok, henüz çözülmemiş.
+  /// Geocoder gerekir mi: yurtdışında, çok dilimli ülkede, ilçe ve eyalet tablosunda yok, henüz çözülmemiş.
   static func needsGeocode(districtId: String, table: Table = table) -> Bool {
     guard let district = Locations.district(districtId), let state = Locations.state(district.state_id),
-      state.countryId != Locations.turkeyId, table.multi[state.countryId] != nil, table.states[state._id] == nil
+      state.countryId != Locations.turkeyId, table.districts[districtId] == nil,
+      table.multi[state.countryId] != nil, table.states[state._id] == nil
     else { return false }
     return LocalStore.string(cachePrefix + districtId) == nil
   }

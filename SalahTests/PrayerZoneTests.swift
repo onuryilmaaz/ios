@@ -135,6 +135,59 @@ struct PrayerZoneTests {
     #expect(LocationTimeZone.zoneID(countryId: nil, stateId: nil, resolved: nil, table: table) == nil)
   }
 
+  /// Hatanın nedeni: Kazan'a en yakın zone.tab noktası Ulyanovsk (UTC+4); tablo Moskova saatini (UTC+3) verir.
+  @Test func kazanNearestZoneGuessIsWrongButDistrictTableIsRight() throws {
+    let table = LocationTimeZone.table
+    let entries = try #require(table.multi["207"])
+    #expect(LocationTimeZone.nearestZone(lat: 55.79, lon: 49.12, in: entries) == "Europe/Ulyanovsk")
+    #expect(LocationTimeZone.zone(forDistrict: "16132").identifier == "Europe/Moscow")
+    // Önbellekteki yanlış zone tabloyu ezemez; geocoder da çağrılmaz.
+    #expect(
+      LocationTimeZone.zoneID(
+        countryId: "207", stateId: "805", districtId: "16132", resolved: "Europe/Ulyanovsk", table: table) == "Europe/Moscow")
+    #expect(!LocationTimeZone.needsGeocode(districtId: "16132"))
+    #expect(LocationTimeZone.cachePrefix == "@salah_district_tz_v2_")
+  }
+
+  @Test(arguments: [
+    ("16132", 3), ("16137", 4), ("33353", 3),  // Kazan, Samara, Grozny
+    ("8983", -7), ("8733", -6), ("8971", -5),  // El Paso, Pensacola, Knoxville
+    ("12064", -3), ("12053", -4), ("12100", -5),  // Goiania, Campo Grande, Rio Branco
+  ])
+  func borderDistrictsUseTheirOfficialOffset(district: String, hours: Int) {
+    let zone = LocationTimeZone.zone(forDistrict: district)
+    #expect(zone.secondsFromGMT(for: utc("2026-12-27T09:00:00Z")) == hours * 3600)
+  }
+
+  @Test func everyDistrictZoneIsValidAndMultiZoneCountriesAreCovered() {
+    let table = LocationTimeZone.table
+    #expect(table.districts.values.allSatisfy { TimeZone(identifier: $0) != nil })
+    for country in table.multi.keys {
+      for state in Locations.states(ofCountry: country) {
+        #expect(Locations.districts(ofState: state._id).allSatisfy { table.districts[$0._id] != nil })
+      }
+    }
+  }
+
+  /// Cihaz Moskova'da, Kazan seçili: İmsak 05:52 + 15 dk alarmı 06:07'de çalar (eskiden 05:07).
+  @Test func kazanAlarmAndCountdownUsePlaceTime() {
+    let moscow = PrayerZone.calendar(in: TimeZone(identifier: "Europe/Moscow")!)
+    let kazan = LocationTimeZone.zone(forDistrict: "16132")
+    var settings = AlarmSettings.defaults
+    settings.prayers["imsak"] = .init(enabled: true, offset: 15)
+    let day = AlarmPlan.Day(
+      date: "2026-12-28T00:00:00.000Z",
+      times: ["imsak": "05:52", "gunes": "08:10", "ogle": "11:50", "ikindi": "13:20", "aksam": "15:20", "yatsi": "17:20"],
+      hijriMonth: nil)
+    let plan = AlarmPlan.build(
+      days: [day], settings: settings, now: utc("2026-12-27T21:00:00Z"), horizonDays: 1, calendar: moscow,
+      prayerCalendar: PrayerZone.calendar(in: kazan))
+    #expect(plan.map(\.fireAt) == [utc("2026-12-28T03:07:00Z")])
+    // Geri sayım: Moskova saatiyle 05:00'te imsaka 52 dakika.
+    let now = utc("2026-12-28T02:00:00Z")
+    #expect(timeOn("05:52", now, zone: kazan).timeIntervalSince(now) == 52 * 60)
+  }
+
   @Test func districtZone() throws {
     #expect(LocationTimeZone.zone(forDistrict: PrayerTimesService.defaultDistrictId).identifier == "Europe/Istanbul")
     let de = try #require(Locations.countries.first { $0.iso == "DE" })

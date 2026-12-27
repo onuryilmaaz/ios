@@ -22,7 +22,8 @@ struct SalahApp: App {
       AppRoot()
         .task {
           guard !DebugLaunch.isIsolated else { return }
-          LocationTimeZone.apply()
+          // Kayıtlı zone tabloyla düzeldiyse (eski sürümün yanlış kaydı) bildirim ve alarmlar yeniden planlanır.
+          if LocationTimeZone.apply() { LocationChanges.shared.nonce += 1 }
           _ = NetworkMonitor.shared
           WatchBridge.shared.activate()
           OfflineQueue.shared.onFlushed = { count in
