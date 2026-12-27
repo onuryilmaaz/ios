@@ -9,19 +9,24 @@ struct HomeDiscoverCard: View {
     let module: String
     let icon: String
     let title: String
-    let route: HomeRoute
+    let route: HomeRoute?
   }
 
   /// Panelden kapatılan kutucuk gösterilmez; hepsi kapalıysa kart da yok.
   static var items: [Item] {
-    ([
+    var entries: [Item] = [
       .init(id: "ezkar", module: "ezkar", icon: "salah-ezkar", title: t("ezkar.title"), route: .ezkar(nil)),
       .init(id: "daily", module: "daily_reading", icon: "salah-daily", title: t("discover.daily"), route: .dailyReading),
       .init(id: "topics", module: "topics", icon: "grid-outline", title: t("discover.topics"), route: .topics),
       .init(id: "stories", module: "stories", icon: "salah-stories", title: t("discover.stories"), route: .stories),
       .init(id: "wallpaper", module: "wallpapers", icon: "image-outline", title: t("discover.wallpapers"), route: .wallpaper(nil)),
       .init(id: "greetings", module: "greetings", icon: "gift-outline", title: t("discover.greetings"), route: .greetings),
-    ] as [Item]).filter { AppControlStore.shared.isOn($0.module) }
+    ]
+    if !AuthStore.shared.isAuthenticated {
+      let title = t("tabs.learn") + (PlusFeature.academy.required ? " · Plus" : "")
+      entries.insert(Item(id: "learn", module: "learn", icon: "school-outline", title: title, route: nil), at: 0)
+    }
+    return entries.filter { AppControlStore.shared.isOn($0.module) }
   }
 
   static func suggestion(at time: String, times: PrayerTimes) -> String {
@@ -51,7 +56,11 @@ struct HomeDiscoverCard: View {
         ScrollView(.horizontal) {
           HStack(spacing: 10.5) {
             ForEach(items) { item in
-              Button { Haptics.impact(.light); open(item.route) } label: {
+              Button {
+                Haptics.impact(.light)
+                if let route = item.route { open(route) }
+                else { AuthFlow.shared.present() }
+              } label: {
                 HStack(spacing: 10.5) {
                   AppSeal(icon: item.icon)
                   Text(item.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)

@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Alt sekmeler. RN: navigation/UserNavigator.tsx (iOS'ta native UITabBar, SF Symbols).
-/// Kur'an ve Öğren misafire açıktır; İbadet ve Sor giriş ister, misafirde tam ekran giriş seçenekleri açılır.
+/// Misafirler Ana Sayfa, Kur'an ve İbadet sekmelerini kullanabilir.
 struct RootView: View {
   @Environment(\.tokens) private var tokens
 
   enum Tab: Hashable {
     case home, quran, learn, tracker, assistant
 
-    var requiresAuthentication: Bool { self == .assistant }
+    var requiresAuthentication: Bool { self == .learn || self == .assistant }
   }
 
   @State private var tab: Tab = DebugLaunch.tab ?? .home
@@ -16,6 +16,15 @@ struct RootView: View {
   @Environment(\.scenePhase) private var scenePhase
   /// Yılbaşından sonra (1 Ocak 10.00) girişli kullanıcıya bir kez kendiliğinden açılan yıl özeti.
   @State private var yearStory: Int?
+
+  private func showsTab(_ item: Tab) -> Bool {
+    guard !item.requiresAuthentication || AuthStore.shared.isAuthenticated || DebugLaunch.tab == item else { return false }
+    switch item {
+    case .learn: return AppControlStore.shared.isOn("learn")
+    case .assistant: return AppControlStore.shared.isOn("assistant")
+    default: return true
+    }
+  }
 
   private var canRequestReview: Bool {
     scenePhase == .active && tab == .home && HomeNavigation.shared.path.isEmpty &&
@@ -136,9 +145,8 @@ struct RootView: View {
       if next == .home, HomeNavigation.shared.path.isEmpty { Task { await LocationWatch.check() } }
       if next == .learn { Task { await LearnSync.shared.sync(.open) } }
     }
-    // Sekme açıkken `learn` modülü kapanırsa Ana Sayfa'ya geçilir.
-    .onChange(of: AppControlStore.shared.isOn("learn")) { _, on in
-      if !on, tab == .learn { tab = .home }
+    .onChange(of: showsTab(tab), initial: true) { _, visible in
+      if !visible { tab = .home }
     }
     .onChange(of: NotificationNavigation.shared.homeRequest) {
       TourStore.shared.cancel()
@@ -165,7 +173,7 @@ struct RootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .quran { listeningBar } }
         .tabItem { Label(t("tabs.quran"), systemImage: "book.fill") }
         .tag(Tab.quran)
-      if AppControlStore.shared.isOn("learn") {
+      if showsTab(.learn) {
         PlusGate(.academy) { LearnTabView() }.readableScreen()
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .learn { listeningBar } }
           .tabItem { Label(t("tabs.learn"), systemImage: "graduationcap.fill") }
@@ -175,10 +183,12 @@ struct RootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .tracker { listeningBar } }
         .tabItem { Label(t("tabs.tracker"), systemImage: "chart.bar.fill") }
         .tag(Tab.tracker)
-      ModuleGated("assistant") { PlusGate(.assistant) { AssistantView() } }.readableScreen()
-        .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .assistant { listeningBar } }
-        .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
-        .tag(Tab.assistant)
+      if showsTab(.assistant) {
+        PlusGate(.assistant) { AssistantView() }.readableScreen()
+          .safeAreaInset(edge: .bottom, spacing: 0) { if tab == .assistant { listeningBar } }
+          .tabItem { Label(t("tabs.assistant"), systemImage: "sparkles") }
+          .tag(Tab.assistant)
+      }
     }
     // RN: aktif #1f7356 / koyu #2e8a6a
     .tint(tabTint)
@@ -236,7 +246,8 @@ struct RootView: View {
       AuthFlow.shared.present()
       return
     }
-    let feature: PlusFeature? = next == .learn ? .academy : next == .assistant && AppControlStore.shared.isOn("assistant") ? .assistant : nil
+    guard showsTab(next) else { return }
+    let feature: PlusFeature? = next == .learn ? .academy : next == .assistant ? .assistant : nil
     if let feature, feature.locked {
       PlusFlow.shared.require(feature) { select(next, then: then) }
       return

@@ -4,9 +4,12 @@ import Testing
 
 @MainActor
 struct TrackerTextTests {
+  @Test func guestTabs() {
+    let tabs: [RootView.Tab] = [.home, .quran, .learn, .tracker, .assistant]
+    #expect(tabs.filter { !$0.requiresAuthentication } == [.home, .quran, .tracker])
+  }
+
   @Test func guestJournalSurvivesRestartAndIsolatesOwners() {
-    #expect(!RootView.Tab.tracker.requiresAuthentication)
-    #expect(RootView.Tab.assistant.requiresAuthentication)
     let key=UUID().uuidString
     defer { LocalStore.remove(key) }
     let journal=GuestJournal(key:key)
