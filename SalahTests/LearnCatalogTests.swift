@@ -413,16 +413,18 @@ struct PrayerGuideTests {
   }
 
   @Test func bundledPilot() {
-    let guides = PrayerGuide.guides
+    let guides = PrayerGuide.source
     let schools = ["hanafi", "shafii", "maliki", "hanbali"]
     #expect(PrayerGuide.schools.map(\.school) == schools)
-    #expect(Set(guides.map { $0.progressKey("user") }).count == 56)
+    #expect(Set(guides.map { $0.progressKey("user") }).count == 53)
     #expect(guides.first { $0.id == "sabah" }?.progressKey("user") == "user.sabah.v2")
     for school in schools {
       let all = guides.filter { $0.school == school }
       let group = all.filter { !$0.id.hasSuffix("_sunnet") && $0.id != "vitir" }
       let four = school == "hanafi" ? 4 : 2
-      #expect(all.filter { $0.id.hasSuffix("_sunnet") }.compactMap(\.rakats) == [2, four, 2, four, 2, four, 2])
+      // Mâlikî'de yatsının iki sünneti, Hanbelî'de ilk sünneti yok.
+      let sunnah = school == "maliki" ? [2, 2, 2, 2, 2] : school == "hanbali" ? [2, 2, 2, 2, 2, 2] : [2, four, 2, four, 2, four, 2]
+      #expect(all.filter { $0.id.hasSuffix("_sunnet") }.compactMap(\.rakats) == sunnah)
       let witr = all.first { $0.id == "vitir" }
       #expect(witr?.rakats == 3)
       let titles = witr?.steps.filter { $0.rakat == 3 }.map(\.title) ?? []
@@ -467,7 +469,8 @@ struct PrayerGuideTests {
           #expect(clip.hasPrefix("muhammet-yolcu-"))
           #expect(Bundle.main.url(forResource: clip, withExtension: "mp3", subdirectory: "prayer-voice") == nil)
         }
-        #expect((step.female != nil) == (step.audio != alternate.audio))
+        #expect((step.female != nil || step.alternateBody != nil) == (step.audio != alternate.audio))
+        if step.rakat != nil, let body = step.alternateBody { #expect(alternate.body.hasPrefix(body)) }
         #expect(Bundle.main.url(forResource: alternate.diagram, withExtension: "json", subdirectory: "lottie") != nil)
         if step.male != nil {
           #expect(alternate.narration != step.presented(woman: false).narration)
@@ -485,7 +488,7 @@ extension PrayerGuideTests {
       let url = try #require(Bundle.main.url(forResource: "learn_prayer_flow_" + variant, withExtension: "json", subdirectory: "lottie"))
       let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
       let end = try #require(json["op"] as? Int)
-      for step in PrayerGuide.guides.flatMap(\.steps) {
+      for step in PrayerGuide.source.flatMap(\.steps) {
         if let start = step.motion {
           #expect(start >= 0 && start % 92 == 0 && start + 90 < end)
         }
@@ -495,9 +498,77 @@ extension PrayerGuideTests {
 }
 
 @MainActor
+struct AcademyTests {
+  @Test func textFallbacks() {
+    let tr = AcademyText(language: .tr, table: ["Niyet": "x", "@m.d.0": "x"])
+    #expect(tr.text("Niyet") == "Niyet" && tr.value("@r.d.0", "okunuş") == "okunuş")
+    #expect(tr.meaning(lesson: "d", line: 0, "anlam", dua: true) == "anlam")
+    let en = AcademyText(language: .en, table: ["Niyet": "Intention", "Boş": "", "@r.d.0": "reading", "anlam": "meaning", "@m.d.1": "own"])
+    #expect(en.text("Niyet") == "Intention" && en.text("Yok") == "Yok" && en.text("Boş") == "Boş")
+    #expect(en.value("@r.d.0", "okunuş") == "reading" && en.value("@r.d.1", "okunuş") == "" && en.value("@w.a.mp3", "kelime") == "")
+    #expect(en.meaning(lesson: "d", line: 1, "anlam", dua: true) == "own")
+    #expect(en.meaning(lesson: "d", line: 0, "anlam", dua: true) == "meaning")
+    #expect(en.meaning(lesson: "d", line: 0, "anlam", dua: false) == "")
+    #expect(en.meaning(lesson: "d", line: 0, "yok", dua: true) == "")
+  }
+
+  @Test func hadithLinksFollowLanguage() {
+    let url = "https://hadeethenc.com/tr/browse/hadith/4560"
+    #expect(AcademyText.localizedURL(url, language: .tr) == url)
+    #expect(AcademyText.localizedURL(url, language: .de) == "https://hadeethenc.com/de/browse/hadith/4560")
+    #expect(AcademyText.localizedURL(url, language: .it) == "https://hadeethenc.com/en/browse/hadith/4560")
+    #expect(AcademyText.localizedURL("https://islamansiklopedisi.org.tr/namaz", language: .en) == "https://islamansiklopedisi.org.tr/namaz")
+  }
+
+  @Test func translationKeepsArabicAndAudio() throws {
+    let text = AcademyText(language: .ar, table: [:])
+    let lesson = try #require(MemoryLesson.source.first)
+    let translated = lesson.translated(text)
+    #expect(translated.title == lesson.title && translated.lines.map(\.arabic) == lesson.lines.map(\.arabic))
+    #expect(translated.lines.allSatisfy { $0.reading.isEmpty && $0.meaning.isEmpty && ($0.words ?? []).allSatisfy { $0.meaning.isEmpty } })
+    let guide = try #require(PrayerGuide.source.first)
+    #expect(guide.translated(text).steps.map(\.body) == guide.steps.map(\.body))
+  }
+
+  @Test func silentClock() {
+    #expect(SilentClock.duration(for: "kısa") == 5)
+    #expect(SilentClock.duration(for: String(repeating: "a", count: 140)) == 10)
+    let start = Date(timeIntervalSinceReferenceDate: 0)
+    var clock = SilentClock(duration: 10, now: start)
+    #expect(clock.elapsed(at: start + 4) == 4 && clock.remaining(at: start + 4) == 6)
+    clock.pause(at: start + 4)
+    #expect(clock.elapsed(at: start + 100) == 4)
+    clock.resume(at: start + 100)
+    #expect(clock.elapsed(at: start + 102) == 6)
+    clock.setSpeed(2, at: start + 102)
+    #expect(clock.elapsed(at: start + 103) == 8 && clock.remaining(at: start + 103) == 1)
+    #expect(clock.elapsed(at: start + 200) == 10 && clock.remaining(at: start + 200) == 0)
+    let seeked = SilentClock(duration: 10, fraction: 0.5, paused: true, now: start)
+    #expect(seeked.elapsed(at: start + 9) == 5)
+  }
+
+  @Test(.enabled(if: ["en", "ar", "de", "fr", "id", "ur", "ru", "es", "it", "ms", "bn", "hi", "th"].contains {
+    Bundle.main.url(forResource: "learn-academy-" + $0, withExtension: "json") != nil
+  }))
+  func guideTextsAreTranslated() {
+    let texts = Set(PrayerGuide.source.flatMap { guide in
+      [guide.title, guide.question, guide.schoolName] + guide.options
+        + guide.steps.flatMap { [$0.title, $0.body, $0.male, $0.female, $0.alternateBody].compactMap { $0 } }
+    })
+    for language in AppLanguage.allCases where language != .tr {
+      let table = AcademyText.load(language)
+      #expect(table != nil, "learn-academy-\(language.rawValue).json yok ya da çözülemiyor")
+      guard let table else { continue }
+      let missing = texts.filter { (table[$0] ?? "").isEmpty }
+      #expect(missing.isEmpty, "\(language.rawValue): \(missing.count) eksik, ör. \(missing.sorted().prefix(3))")
+    }
+  }
+}
+
+@MainActor
 struct LearnMemoryTests {
   @Test func memoryLessonChoices() {
-    let bank = MemoryLesson.all.filter { $0.surah != nil && $0.lines.count >= 3 }
+    let bank = MemoryLesson.source.filter { $0.surah != nil && $0.lines.count >= 3 }
     #expect(bank.count == 11)
     for lesson in bank {
       for index in lesson.lines.indices {
@@ -509,8 +580,8 @@ struct LearnMemoryTests {
   }
 
   @Test func relatedLessons() {
-    let ids = Set(MemoryLesson.all.map(\.id))
-    let steps = PrayerGuide.guides.flatMap(\.steps)
+    let ids = Set(MemoryLesson.source.map(\.id))
+    let steps = PrayerGuide.source.flatMap(\.steps)
     #expect(Set(steps.flatMap { $0.study ?? [] }).count == 14)
     for step in steps {
       let links = step.study ?? []
@@ -520,7 +591,7 @@ struct LearnMemoryTests {
   }
 
   @Test func contentAndQuestions() {
-    let lessons = MemoryLesson.all
+    let lessons = MemoryLesson.source
     #expect(Set(lessons.map(\.id)).count == 24)
     #expect(lessons.compactMap(\.surah).sorted() == [1] + Array(105...114))
     #expect(lessons.first?.lines.count == 7)
@@ -548,7 +619,7 @@ struct LearnMemoryTests {
   }
 
   @Test func resumeIsScopedAndBounded() throws {
-    let lesson = try #require(MemoryLesson.all.first)
+    let lesson = try #require(MemoryLesson.source.first)
     let key = "memory-test-" + UUID().uuidString
     defer { LocalStore.remove(key + ".memory.last", key + ".memory." + lesson.id) }
     lesson.save(key, 4)

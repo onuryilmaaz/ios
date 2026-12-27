@@ -5,7 +5,7 @@
     "steps": [
       {
         "title": "Niyet",
-        "body": "Kollar dirseklerin üstüne kadar sıvanır. \"Niyet ettim Allah rızası için abdest almaya\" diye niyet edilir, eûzü-besmele çekilir.",
+        "body": "Kollar dirseklerin üstüne kadar sıvanır. \"Niyet ettim Allah rızası için abdest almaya\" diye niyet edilir, besmele çekilir.",
         "diagram": "learn_prayer_arms",
         "narration": "Kollarını dirseklerinin üstüne kadar sıva. Abdest almaya niyet et ve besmele çek."
       },
@@ -59,19 +59,19 @@
       },
       {
         "title": "Boynu meshetmek",
-        "body": "Elleri yeniden ıslatmadan, kalan üçer parmağın dış yüzüyle boyun meshedilir.",
+        "body": "Elleri yeniden ıslatmadan, kalan üçer parmağın dış yüzüyle boynun arkası meshedilir.",
         "diagram": "learn_prayer_neck",
-        "narration": "Ellerini yeniden ıslatmadan, kalan üçer parmağının dışıyla boynunu meshet."
+        "narration": "Ellerini yeniden ıslatmadan, kalan üçer parmağının dışıyla boynunun arkasını meshet."
       },
       {
         "title": "Sağ ayağı yıkamak",
-        "body": "Sağ ayak topukla birlikte üç kez yıkanır. Parmak uçlarından başlanır, parmak araları sol elin serçe parmağıyla temizlenir.",
+        "body": "Sağ ayak, topuk ve aşık kemikleri dâhil üç kez yıkanır. Parmak uçlarından başlanır, parmak araları sol elin serçe parmağıyla temizlenir.",
         "diagram": "learn_prayer_feet",
-        "narration": "Sağ ayağını topuğunla birlikte üç kez yıka. Parmak aralarını temizle."
+        "narration": "Sağ ayağını, topuğun ve aşık kemiklerinle birlikte üç kez yıka. Parmak aralarını temizle."
       },
       {
         "title": "Sol ayağı yıkamak",
-        "body": "Sol ayak da topukla birlikte aynı şekilde üç kez yıkanır. Abdestten sonra kelime-i şehadet getirilir.",
+        "body": "Sol ayak da topuk ve aşık kemikleri dâhil aynı şekilde üç kez yıkanır. Abdestten sonra kelime-i şehadet getirilir.",
         "diagram": "learn_prayer_feet",
         "narration": "Sol ayağını da aynı şekilde üç kez yıka. Ardından kelime-i şehadet getir."
       }
@@ -115,16 +115,16 @@
     },
     "rise": {
       "title": "Rükûdan kalkış",
-      "body": "\"Semiallâhu limen hamideh\" diyerek doğrulunur, ayakta \"Rabbenâ lekel-hamd\" denir.",
+      "body": "\"Semiallâhu limen hamideh\" diyerek doğrulunur. Ayakta bir an durulur ve \"Rabbenâ lekel-hamd\" denir.",
       "diagram": "learn_prayer_rise",
-      "narration": "Rükûdan doğrulurken ve ayakta, ekranda gösterilen sözleri sırasıyla söyle."
+      "narration": "Rükûdan doğrulurken ve ayakta, ekranda gösterilen sözleri söyle. Secdeye geçmeden önce ayakta bir an dur."
     },
     "sujud": {
       "title": "Secde",
       "body": "\"Allâhu ekber\" diyerek secdeye varılır. Önce dizler, sonra eller, sonra alın ve burun yere konur. Baş iki elin arasında olur, burnun kenarlarına bakılır ve üç kez \"Sübhâne rabbiyel-a'lâ\" denir. Ayaklar yerden kaldırılmaz.",
       "diagram": "learn_prayer_sujud",
       "narration": "Tekbir getirerek secdeye var. Dizlerini, ellerini, alnını ve burnunu yere koy. Dirseklerini yerden ve gövdenden uzak tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle.",
-      "alternateNarration": "Tekbir getirerek secdeye var. Dizlerini, ellerini, alnını ve burnunu yere koy. Kollarını gövdene, karnını uyluklarına yakın tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle."
+      "alternateNarration": "Tekbir getirerek secdeye var. Dizlerini, ellerini, alnını ve burnunu yere koy. Kollarını gövdene, karnını uyluklarına yakın tut. Dirseklerini yere koy. Secde tesbihini üç kez söyle."
     },
     "sit": {
       "title": "İki secde arası oturuş",
@@ -138,7 +138,7 @@
       "body": "\"Allâhu ekber\" diyerek ikinci kez secdeye varılır ve üç kez \"Sübhâne rabbiyel-a'lâ\" denir.",
       "diagram": "learn_prayer_sujud",
       "narration": "Tekbir getirerek ikinci kez secdeye var. Dirseklerini yerden ve gövdenden uzak tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle.",
-      "alternateNarration": "Tekbir getirerek ikinci kez secdeye var. Kollarını gövdene, karnını uyluklarına yakın tut. Ayak parmaklarını kıbleye yönelt. Secde tesbihini üç kez söyle."
+      "alternateNarration": "Tekbir getirerek ikinci kez secdeye var. Kollarını gövdene, karnını uyluklarına yakın tut. Dirseklerini yere koy. Secde tesbihini üç kez söyle."
     },
     "up": {
       "title": "Ayağa kalkış",

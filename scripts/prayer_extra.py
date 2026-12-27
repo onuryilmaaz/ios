@@ -17,17 +17,41 @@ EXTRAS = {
 }
 
 
+# These schools name no separate prayer here. Maliki practice after isha is shaf' and witr.
+ABSENT = {("maliki", "yatsi"), ("maliki", "yatsi_son"), ("hanbali", "yatsi")}
+
+# The Maliki school calls these recommended prayers without a fixed length. Fajr has its own rank.
+MALIKI = {
+    "sabah": ("Fecir namazı (reğîbe)", "sabahın farzından önceki iki rekât fecir namazını"),
+    "ogle": ("Öğle öncesi nâfile", "öğle namazından önce iki rekât nâfile namaz"),
+    "ogle_son": ("Öğle sonrası nâfile", "öğle namazından sonra iki rekât nâfile namaz"),
+    "ikindi": ("İkindi öncesi nâfile", "ikindi namazından önce iki rekât nâfile namaz"),
+    "aksam": ("Akşam sonrası nâfile", "akşam namazından sonra iki rekât nâfile namaz"),
+}
+
+
+def has_extra(identifier, school):
+    return (school, identifier) not in ABSENT
+
+
 def extra(identifier, school, lesson):
     title, intent, when = EXTRAS[identifier]
     hanafi = school == "hanafi"
     count = 4 if hanafi and identifier in ("ogle", "ikindi", "yatsi") else 2
-    if not hanafi and identifier in ("ikindi", "yatsi"):
-        time = "İkindi" if identifier == "ikindi" else "Yatsı"
-        title = time + " öncesi nâfile"
-        intent = time.lower() + " öncesinde iki rekât nâfile namaz"
+    # Asr has four units before it in the Shafii and Hanbali schools, prayed in pairs.
+    paired = identifier == "ikindi" and school in ("shafii", "hanbali")
+    if school == "maliki":
+        title, intent = MALIKI[identifier]
+    elif paired:
+        title, intent = "İkindi öncesi sünnet", "ikindi öncesi sünnetin iki rekâtını"
+    elif not hanafi and identifier == "yatsi":
+        title, intent = "Yatsı öncesi nâfile", "yatsı öncesinde iki rekât nâfile namaz"
     guide = lesson(identifier + "_sunnet", title, count, school, voluntary=True)
     steps = guide["steps"]
-    instruction(steps[0], f"Kıbleye dön. Allah rızası için {intent} kılmaya kalbinden niyet et. Tekbir alırken bu niyeti koru.")
+    opening = "İkindiden önce ikişer ikişer dört rekât kılınır. " if paired else ""
+    instruction(steps[0], opening + f"Kıbleye dön. Allah rızası için {intent} kılmaya kalbinden niyet et. Tekbir alırken bu niyeti koru.")
+    if paired:
+        steps[-1]["body"] += " Aynı şekilde iki rekât daha kıl."
     if count == 4 and identifier != "ogle":
         for step in steps:
             if step["title"] == "İlk oturuş":
@@ -70,7 +94,7 @@ def witr(school, lesson):
     opening = "Yatsıdan sonra kıbleye dön. Allah rızası için "
     instruction(steps[0], opening + ("vitirden önce iki rekât şef‘ namazı" if school == "maliki" else "vitrin ilk iki rekâtını") + " kılmaya niyet et.")
     final = lesson("vitir", "", 1, school, voluntary=True)["steps"]
-    instruction(final[0], "İki rekâtı selamla tamamladın. Kısa bir ara ver. Ayağa kalkıp Allah rızası için bir rekât vitir namazı kılmaya niyet et.")
+    instruction(final[0], "İki rekâtı selamla tamamladın. Şimdi ayağa kalk. Allah rızası için bir rekât vitir namazı kılmaya niyet et.")
     for s in final:
         s["rakat"] = 3
     for s in steps + final:
@@ -79,9 +103,9 @@ def witr(school, lesson):
     for s in final:
         steps.append(s)
         if s["title"] == "Rükûdan kalkış" and school != "maliki":
-            words = "Ellerini göğüs hizasında açıp kunut duasını oku."
+            words = "Rükûdan doğruldun. Ayakta, ellerini göğüs hizasında açıp kunut duasını oku."
             if school == "shafii":
-                words = "Ramazan ayının ikinci yarısındaysan ellerini açıp kunut duasını oku. Diğer günlerde kunut okumadan secdeye geç."
+                words = "Rükûdan doğruldun. Ramazan ayının ikinci yarısındaysan ayakta ellerini açıp kunut duasını oku. Diğer günlerde kunut okumadan secdeye geç."
                 diagram = "rise"
             else:
                 words += " Duadan sonra ellerini yüzüne sür."

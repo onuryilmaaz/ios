@@ -5,7 +5,7 @@ https://dijital.diyanet.gov.tr/File/Download?id=394&path=namaz_ilmihali.pdf#page
 from pathlib import Path
 import json
 import hashlib
-from prayer_extra import EXTRAS, extra, witr
+from prayer_extra import EXTRAS, extra, has_extra, witr
 from prayer_schools import SCHOOLS, ablution, adapt, qunut, quiz
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ notes = {
     "bow": ("Sırt ve baş aynı hizada tutulur. Parmaklar açılarak dizler kavranır.",
             "Dizler hafifçe bükülür. Eller parmaklar bitişik hâlde dizlere konur. Sırt hafif eğimli kalır."),
     "sujud": ("Dirsekler yerden ve gövdeden uzak tutulur. Ayak parmakları kıbleye yönelir.",
-              "Kollar gövdeye, karın uyluklara yakın tutulur. Ayak parmakları kıbleye yönelir."),
+              "Kollar gövdeye, karın uyluklara yakın tutulur. Dirsekler yere konur."),
     "sit": ("Sol ayak üzerine oturulur. Sağ ayak dik, parmak uçları kıbleye dönük tutulur.",
             "Ayaklar sağ tarafa uzatılıp yan yatırılarak oturulur."),
 }
@@ -65,12 +65,12 @@ for school, title in SCHOOLS.items():
     courses = [ablution(source["abdest"], school)]
     for identifier, name, total in [("sabah", "sabah", 2), ("ogle", "öğle", 4), ("ikindi", "İkindi", 4),
                                     ("aksam", "akşam", 3), ("yatsi", "yatsı", 4)]:
-        if EXTRAS[identifier][2] == "önce":
+        if EXTRAS[identifier][2] == "önce" and has_extra(identifier, school):
             courses.append(extra(identifier, school, lesson))
         courses.append(lesson(identifier, name, total, school))
         if EXTRAS[identifier][2] == "sonra":
             courses.append(extra(identifier, school, lesson))
-        if identifier + "_son" in EXTRAS:
+        if identifier + "_son" in EXTRAS and has_extra(identifier + "_son", school):
             courses.append(extra(identifier + "_son", school, lesson))
     courses.append(witr(school, lesson))
     for course in courses:

@@ -17,12 +17,44 @@ struct MemoryLesson: Decodable, Identifiable {
   let id, title, note: String
   let surah: Int?
   let lines: [Line]
-  var unit: String { surah == nil ? "bölüm" : "ayet" }
 
-  static let all: [MemoryLesson] = LearnCatalog.load([MemoryLesson].self, "learn-memory-tr") ?? []
+  /// Birime göre anahtar: sûrede ayet (`verse*`), duada bölüm (`part*`).
+  func label(_ verse: String, _ part: String, _ vars: [String: any CustomStringConvertible] = [:]) -> String {
+    t("academy." + (surah == nil ? part : verse), vars)
+  }
+
+  /// Okunuş ve anlamlar çeviride yoksa boş kalır; Arapça ve ses aynıdır.
+  func translated(_ text: AcademyText) -> MemoryLesson {
+    MemoryLesson(
+      id: id, title: text.text(title), note: text.text(note), surah: surah,
+      lines: lines.enumerated().map { index, line in
+        Line(
+          arabic: line.arabic, reading: text.value("@r.\(id).\(index)", line.reading),
+          meaning: text.meaning(lesson: id, line: index, line.meaning, dua: surah == nil), audio: line.audio, start: line.start, end: line.end,
+          words: line.words?.map {
+            Word(text: $0.text, meaning: text.value("@w." + $0.audio, $0.meaning), audio: $0.audio, start: $0.start, end: $0.end)
+          })
+      })
+  }
+
+  /// Paketteki Türkçe veri.
+  static let source: [MemoryLesson] = LearnCatalog.load([MemoryLesson].self, "learn-memory-tr") ?? []
+
+  private static var cached: (language: AppLanguage, lessons: [MemoryLesson])?
+
+  /// Seçili dilde dersler; dil değişince yeniden kurulur.
+  static var all: [MemoryLesson] {
+    let text = AcademyText.current
+    if let cached, cached.language == text.language { return cached.lessons }
+    let lessons = text.language == .tr ? source : source.map { $0.translated(text) }
+    cached = (text.language, lessons)
+    return lessons
+  }
 
   func meaning(_ index: Int) -> String {
     let text = lines[index].meaning
+    // Sûre gruplaması yalnız Türkçede; öbür dillerde anlam ayet ayettir.
+    guard Localizer.shared.language == .tr else { return text }
     let range = lines.indices.filter { lines[$0].meaning == text }
     guard surah != nil, let first = range.first, let last = range.last, first < last else { return text }
     return t("shortStudy.group", ["first": first + 1, "last": last + 1]) + "\n" + text
@@ -88,7 +120,7 @@ private final class MemorySound {
     LearnAudioPlayer.shared.stop()
     QuranAudioPlayer.shared.stop()
     playing = true
-    label = "Hazırlanıyor…"
+    label = t("academy.preparing")
     playback = Task {
       defer { if !Task.isCancelled { playing = false; player = nil } }
       do {
@@ -98,7 +130,8 @@ private final class MemorySound {
         for pass in 1...repeats {
           for (i, line) in lines.enumerated() {
             try Task.checkCancellation()
-            label = repeats > 1 ? "Durdur · \(pass) / \(repeats)" : lines.count > 1 ? "Durdur · \(i+1) / \(lines.count)" : "Durdur"
+            label = repeats > 1 ? t("academy.stopCount", ["n": pass, "count": repeats])
+              : lines.count > 1 ? t("academy.stopCount", ["n": i + 1, "count": lines.count]) : t("academy.stop")
             let file = try await local(word?.audio ?? line.audio)
             try Task.checkCancellation()
             if lines.count > 1 { passageIndex = i }
@@ -132,12 +165,12 @@ struct LearnStart: View {
   private var resume: (String, String)? {
     let previous = LocalStore.string(storage)
     if previous == "memory", let last = lessons.first(where: { $0.id == LocalStore.string(storage + ".memory.last") }), !last.done(storage) {
-      return ("memory", "\(last.title) · \(last.cursor(storage)+1). \(last.unit)")
+      return ("memory", last.title + " · " + last.label("versePosition", "partPosition", ["n": last.cursor(storage) + 1, "count": last.lines.count]))
     }
     if previous == "prayer", let last = guides.first(where: { $0.id == LocalStore.string(storage + ".last." + $0.school) }) {
       return ("prayer", "\(last.title) · \(last.schoolName)")
     }
-    return previous == "quran" ? ("quran", "Kur’an öğren") : nil
+    return previous == "quran" ? ("quran", t("academy.quranTitle")) : nil
   }
 
   var body: some View {
@@ -148,13 +181,13 @@ struct LearnStart: View {
       + extra.filter { LocalStore.string(storage + ".purity." + school + "." + $0) == "1" }.count
     let count = guides.count + extra.count
     let memoryDone = lessons.filter { $0.done(storage) }.count
-    Text("Bugün ne çalışmak istersin?").font(.title3.bold()).foregroundStyle(look.ink)
+    Text(t("academy.todayQuestion")).font(.title3.bold()).foregroundStyle(look.ink)
     if let (id, title) = resume {
       Button { choose(id, true) } label: {
         HStack(spacing: 10) {
           Ionicon("play-circle", size: 32, color: look.done)
           VStack(alignment: .leading, spacing: 2) {
-            Text("Kaldığın yer").font(.footnote).foregroundStyle(look.muted)
+            Text(t("academy.resume")).font(.footnote).foregroundStyle(look.muted)
             Text(title).font(.callout.weight(.semibold)).foregroundStyle(look.ink)
           }
           Spacer()
@@ -162,11 +195,11 @@ struct LearnStart: View {
         }.frame(minHeight: 46)
       }.buttonStyle(PressableStyle())
     }
-    entry("quran", "Kur’an öğren", "Harflerden başlayıp tecvid ve okuyuşla ilerle.", done > 0 ? "\(done) ders tamamlandı" : "Elif-Ba ile başla")
-    entry("prayer", "Namaz kılmayı öğren", "Abdestten vitre, hareketleri adım adım izle.",
-          prayerDone > 0 ? "\(prayerDone) / \(count) ders" : "\(count) ders · 4 mezhep")
-    entry("memory", "Dua ve sûre ezberle", "Dinle, sesini kaydet ve ezberini sına.",
-          memoryDone > 0 ? "\(memoryDone) / \(lessons.count) tamamlandı" : "11 sûre · 13 dua ve zikir")
+    entry("quran", t("academy.quranTitle"), t("academy.quranBody"), done > 0 ? t("academy.lessonsDone", ["count": done]) : t("academy.quranStart"))
+    entry("prayer", t("academy.prayerTitle"), t("academy.prayerBody"),
+          prayerDone > 0 ? t("academy.prayerProgress", ["done": prayerDone, "count": count]) : t("academy.prayerCount", ["count": count]))
+    entry("memory", t("academy.memoryTitle"), t("academy.memoryBody"),
+          memoryDone > 0 ? t("academy.memoryProgress", ["done": memoryDone, "count": lessons.count]) : t("academy.memoryCount"))
   }
 
   private func entry(_ id: String, _ title: String, _ body: String, _ detail: String) -> some View {
@@ -195,26 +228,27 @@ struct MemoryScreen: View {
   let storage: String
   let linkedLesson: String?
   let close: () -> Void
-  @State private var active: MemoryLesson?
+  @State private var activeID: String?
   @State private var tab = 0
   private var lessons: [MemoryLesson] { MemoryLesson.all }
   private var look: LearnLook { tokens.learn }
+  private var active: MemoryLesson? { lessons.first { $0.id == activeID } }
 
   init(storage: String, linkedLesson: String?, resume: Bool, close: @escaping () -> Void) {
     self.storage = storage
     self.linkedLesson = linkedLesson
     self.close = close
     let initial = linkedLesson ?? (resume ? LocalStore.string(storage + ".memory.last") : nil)
-    _active = State(initialValue: MemoryLesson.all.first { $0.id == initial })
+    _activeID = State(initialValue: initial)
   }
 
   private func back() {
-    if active == nil || linkedLesson != nil { close() } else { active = nil }
+    if active == nil || linkedLesson != nil { close() } else { activeID = nil }
   }
 
   var body: some View {
     VStack(spacing: 0) {
-      StandardHeader(title: active?.title ?? "Ezber", learn: true, onBack: back)
+      StandardHeader(title: active?.title ?? t("academy.memoryShort"), learn: true, onBack: back)
       if let active {
         if active.surah != nil { LearnAudioStrip(section: .tajweed) }
         MemoryPractice(lesson: active, storage: storage, linked: linkedLesson != nil, close: back)
@@ -230,18 +264,19 @@ struct MemoryScreen: View {
     let last = lessons.first { $0.id == LocalStore.string(storage + ".memory.last") }
     let list = lessons.filter { tab == 0 ? $0.surah != nil : tab == 1 ? $0.surah == nil : $0.done(storage) }
     return VStack(alignment: .leading, spacing: 13) {
-      Text("Dua ve sûre ezberle").font(.title.bold()).foregroundStyle(look.ink)
-      Text("\(done) / \(lessons.count) ders tamamlandı").foregroundStyle(look.muted)
+      Text(t("academy.memoryTitle")).font(.title.bold()).foregroundStyle(look.ink)
+      Text(t("academy.memoryLessons", ["done": done, "count": lessons.count])).foregroundStyle(look.muted)
       ProgressView(value: Double(done), total: Double(max(1, lessons.count))).tint(look.done)
       if let last, !last.done(storage) {
-        LearnButton(title: "Devam et · \(last.title)") { active = last }
+        LearnButton(title: t("academy.continueWith", ["title": last.title])) { activeID = last.id }
       }
-      MemoryTabs(labels: ["Sûreler", "Dualar", "Tekrar"], selected: tab) { tab = $0 }
-      if list.isEmpty { Text("Sınavını tamamladığın dersler burada birikir.").foregroundStyle(look.muted) }
+      MemoryTabs(labels: [t("academy.tabSurahs"), t("academy.tabDuas"), t("academy.tabReview")], selected: tab) { tab = $0 }
+      if list.isEmpty { Text(t("academy.reviewEmpty")).foregroundStyle(look.muted) }
       ForEach(list) { item in
         let cursor = item.cursor(storage)
-        let status = item.done(storage) ? "Tekrar çalış" : cursor > 0 ? "\(cursor+1). \(item.unit) · Devam et" : "\(item.lines.count) \(item.unit)"
-        Button { active = item } label: {
+        let status = item.done(storage) ? t("academy.studyAgain") : cursor > 0 ? item.label("verseResume", "partResume", ["n": cursor + 1])
+          : item.label("verseCount", "partCount", ["count": item.lines.count])
+        Button { activeID = item.id } label: {
           HStack {
             VStack(alignment: .leading, spacing: 6) {
               Text(item.title + " · " + status).font(.headline).foregroundStyle(look.ink)
@@ -253,7 +288,7 @@ struct MemoryScreen: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(look.gold.opacity(0.5)))
         }.buttonStyle(PressableStyle())
       }
-      Text("Sûre ve dua sesleri Diyanet’ten, kelime sesleri Salah’ın Kur’an arşivinden gelir. Türkçe okunuş yardımcıdır. Dua örnekleri uzman incelemesi bekliyor.").font(.footnote).foregroundStyle(look.muted)
+      Text(t("academy.memorySources")).font(.footnote).foregroundStyle(look.muted)
     }
   }
 }
@@ -327,25 +362,26 @@ private struct MemoryPractice: View {
             completed
           } else {
             Text(lesson.note).font(.subheadline).foregroundStyle(look.muted)
-            MemoryTabs(labels: ["Öğren", "Ezberden", "Sınav"], selected: mode) { selected in
+            MemoryTabs(labels: [t("academy.tabLearn"), t("academy.tabRecall"), t("academy.tabExam")], selected: mode) { selected in
               guard mode != selected else { return }
               if selected == 2 { mistakes = 0 }
               move(mode == 2 || selected == 2 ? 0 : index, selected)
             }
-            Text(mode == 2 ? "Soru \(index+1) / \(count)" : "\(index+1). \(lesson.unit) / \(count)")
+            Text(mode == 2 ? t("academy.questionPosition", ["n": index + 1, "count": count])
+                 : lesson.label("versePosition", "partPosition", ["n": index + 1, "count": count]))
               .font(.headline).foregroundStyle(look.done)
             ProgressView(value: Double(index+1), total: Double(count)).tint(look.done)
             if mode == 1 {
-              LearnListenRepeatCard(step: .init(id: "\(lesson.id).\(index)", prompt: "Metne bakmadan oku. Kaydını dinleyip metni kontrol et.", arabic: "", audio: nil))
-              Text("En fazla 15 saniye. Kayıt cihazında kalır ve bu adımdan çıkınca silinir.").font(.footnote).foregroundStyle(look.muted)
-              action(reveal ? "Metni gizle" : "Metni göster") { reveal.toggle() }
+              LearnListenRepeatCard(step: .init(id: "\(lesson.id).\(index)", prompt: t("academy.recallPrompt"), arabic: "", audio: nil))
+              Text(t("academy.recordNote")).font(.footnote).foregroundStyle(look.muted)
+              action(t(reveal ? "academy.hideText" : "academy.showText")) { reveal.toggle() }
             }
-            if mode == 2 { Text("Son kelimeyi bul").font(.title3.bold()).foregroundStyle(look.ink) }
+            if mode == 2 { Text(t("academy.findLastWord")).font(.title3.bold()).foregroundStyle(look.ink) }
             if mode != 1 || reveal { passage }
             if mode == 0 { listening }
             if mode == 2 { quiz }
             if mode != 2 || correct { next }
-            if mode != 2 && index > 0 { action("Önceki \(lesson.unit)") { move(index-1) } }
+            if mode != 2 && index > 0 { action(lesson.label("previousVerse", "previousPart")) { move(index-1) } }
           }
         }.padding(.horizontal, 16).padding(.bottom, 94)
       }.id("\(mode)-\(mode == 0 ? 0 : index)")
@@ -367,8 +403,8 @@ private struct MemoryPractice: View {
     VStack(alignment: .leading, spacing: 14) {
       LearnArabic(text: mode == 2 && !correct ? line.prompt : line.arabic, size: 31, color: look.ink)
       if mode != 2 || correct {
-        Text(line.reading).font(.body.weight(.semibold)).foregroundStyle(look.ink).lineSpacing(3)
-        Text(lesson.meaning(index)).font(.subheadline).foregroundStyle(look.tabInk).lineSpacing(3)
+        if !line.reading.isEmpty { Text(line.reading).font(.body.weight(.semibold)).foregroundStyle(look.ink).lineSpacing(3) }
+        if !line.meaning.isEmpty { Text(lesson.meaning(index)).font(.subheadline).foregroundStyle(look.tabInk).lineSpacing(3) }
       }
     }.padding(18).background(look.card, in: .rect(cornerRadius: 22))
   }
@@ -376,18 +412,18 @@ private struct MemoryPractice: View {
   @ViewBuilder private var listening: some View {
     if ready {
       HStack(spacing: 10) {
-          LearnButton(title: sound.playing ? sound.label : repeats == 1 ? "Dinle" : "\(repeats) kez dinle") {
+          LearnButton(title: sound.playing ? sound.label : repeats == 1 ? t("academy.listen") : t("academy.listenTimes", ["count": repeats])) {
             if sound.playing { sound.stop() } else { sound.play([line], repeats: repeats) }
           }
-          action("Tekrar · \(repeats)×") { repeats = repeats == 1 ? 3 : repeats == 3 ? 5 : 1 }
+          action(t("academy.repeatTimes", ["count": repeats])) { repeats = repeats == 1 ? 3 : repeats == 3 ? 5 : 1 }
         }
-      if count > 1 { action("Tümünü dinle") { sound.play(lesson.lines) } }
+      if count > 1 { action(t("academy.listenAll")) { sound.play(lesson.lines) } }
     } else {
-      Text("Ayetleri dinlemek için yukarıdan Tecvid seslerini indir.").foregroundStyle(look.muted)
+      Text(t("academy.needTajweedPack")).foregroundStyle(look.muted)
     }
-    if sound.failed { Text("Ses açılamadı. Bağlantını kontrol edip tekrar dene.").foregroundStyle(look.muted) }
+    if sound.failed { Text(t("academy.audioFailed")).foregroundStyle(look.muted) }
     if let words = line.words {
-      Text("Kelime kelime").font(.headline).foregroundStyle(look.ink)
+      Text(t("academy.wordByWord")).font(.headline).foregroundStyle(look.ink)
       FlowLayout(spacing: 6) {
         ForEach(words.indices, id: \.self) { i in
           let part = words[i]
@@ -401,7 +437,7 @@ private struct MemoryPractice: View {
           }.buttonStyle(PressableStyle())
         }
       }.environment(\.layoutDirection, .rightToLeft).frame(maxWidth: .infinity, alignment: .trailing)
-      if let word { Text(word.meaning).foregroundStyle(look.ink) }
+      if let word, !word.meaning.isEmpty { Text(word.meaning).foregroundStyle(look.ink) }
     }
   }
 
@@ -419,12 +455,13 @@ private struct MemoryPractice: View {
           .overlay(RoundedRectangle(cornerRadius: 16).stroke(selected ? look.gold : look.lock))
       }.buttonStyle(PressableStyle()).disabled(correct)
     }
-    if picked != nil { Text(correct ? "Doğru!" : "Bir kez daha dene.").foregroundStyle(look.ink).bold() }
+    if picked != nil { Text(t(correct ? "academy.correct" : "academy.tryOnceMore")).foregroundStyle(look.ink).bold() }
   }
 
   private var next: some View {
     let last = index + 1 == count
-    let title = last ? ["Ezberden oku", "Sınava başla", "Sonucu gör"][mode] : mode == 2 ? "Sonraki soru" : "Sonraki \(lesson.unit)"
+    let title = last ? t(["academy.toRecall", "academy.toExam", "academy.toResult"][mode])
+      : mode == 2 ? t("academy.nextQuestion") : lesson.label("nextVerse", "nextPart")
     return LearnButton(title: title) {
       if last {
         if mode == 2 { LocalStore.set("1", for: "\(storage).memory.\(lesson.id).done") }
@@ -436,10 +473,10 @@ private struct MemoryPractice: View {
 
   @ViewBuilder private var completed: some View {
     LearnLottie(name: "learn_lesson_done").frame(width: 112, height: 112).frame(maxWidth: .infinity)
-    Text("Dersi tamamladın").font(.title.bold()).foregroundStyle(look.ink)
-    Text("\(count) soruyu doğru yanıtladın. " + (mistakes == 0 ? "Hepsi ilk denemede!" : "\(mistakes) yanlış denemen oldu.")).foregroundStyle(look.tabInk)
-    LearnButton(title: linked ? "Namaza dön" : "Ezber listesine dön", action: close)
-    action("Baştan çalış") { move(0, 0) }
+    Text(t("academy.lessonDone")).font(.title.bold()).foregroundStyle(look.ink)
+    Text(t(mistakes == 0 ? "academy.examPerfect" : "academy.examMistakes", ["count": count, "mistakes": mistakes])).foregroundStyle(look.tabInk)
+    LearnButton(title: t(linked ? "academy.backToPrayer" : "academy.backToMemory"), action: close)
+    action(t("academy.restart")) { move(0, 0) }
   }
 
   private func action(_ text: String, _ tap: @escaping () -> Void) -> some View {
@@ -455,7 +492,7 @@ struct RelatedMemory: View {
 
   var body: some View {
     let look = tokens.learn
-    Text("Ezber çalış").font(.subheadline.weight(.semibold)).foregroundStyle(look.muted)
+    Text(t("academy.memorize")).font(.subheadline.weight(.semibold)).foregroundStyle(look.muted)
     FlowLayout(spacing: 8) {
       ForEach(ids, id: \.self) { id in
         if let lesson = MemoryLesson.all.first(where: { $0.id == id }) {

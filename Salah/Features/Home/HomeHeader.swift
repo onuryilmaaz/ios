@@ -212,7 +212,7 @@ struct SalahFinder: View {
         NotificationCenter.default.post(name: Notification.Name("salah.find.tab"), object: tab.1)
       })
     }
-    if Localizer.shared.language == .tr && AuthStore.shared.user?.roles?.contains("admin") == true && AppControlStore.shared.isOn("learn") &&
+    if AuthStore.shared.user?.roles?.contains("admin") == true && AppControlStore.shared.isOn("learn") &&
         (matches("toolsHub.library", q) || ShelfItem.all.contains { !$0.guide && $0.matches(q) }) {
       result.append(Entry(id: "toolsHub.library", icon: "library-outline", label: t("toolsHub.library")) {
         Directory.record("toolsHub.library")
@@ -280,8 +280,9 @@ struct SalahFinder: View {
 private struct ShelfItem: Equatable {
   let group, title, body, source, url: String
   var guide: Bool { ["Hazırlık", "Dualar", "Diğer namazlar"].contains(group) }
+  /// Kayıtlar Türkçe tutulur (grup karşılaştırmaları ham veriyle); ekran ve arama seçili dili kullanır.
   func matches(_ q: String) -> Bool {
-    q.isEmpty || QuranSearch.normalize([group, title, body, source].joined(separator: " ")).contains(q)
+    q.isEmpty || QuranSearch.normalize([group, title, body, source].map(AcademyText.text).joined(separator: " ")).contains(q)
   }
   static let all = [
     ShelfItem(group: "Hadisler", title: "Niyet", body: "Ameller niyetlere göredir.", source: "Sahih · Müslim 1907 · HadeethEnc", url: "https://hadeethenc.com/tr/browse/hadith/4560"),
@@ -309,6 +310,7 @@ private struct ShelfItem: Equatable {
     ShelfItem(group: "Sözlük", title: "Ka‘de", body: "Namazda teşehhüt için oturma.", source: "TDV · Namaz", url: "https://islamansiklopedisi.org.tr/namaz"),
     ShelfItem(group: "Sözlük", title: "Rekât", body: "Kıyam, rükû ve secdeler gibi bölümlerden oluşan namaz birimi.", source: "TDV · Namaz", url: "https://islamansiklopedisi.org.tr/namaz"),
     ShelfItem(group: "Hazırlık", title: "Namaza başlamadan", body: "Vaktin girdiğini kontrol et. Gerekiyorsa gusül veya abdest al. Bedeninin, giysinin ve namaz kılacağın yerin temizliğini kontrol et. Örtünme şartına dikkat et, kıbleye dön ve kılacağın namaza niyet et.", source: "TDV · Namaz", url: "https://islamansiklopedisi.org.tr/namaz"),
+    ShelfItem(group: "Hazırlık", title: "Sesli ve gizli okuma", body: "Öğle ve ikindi namazında Fâtiha ve sûre gizli okunur. Sabah namazında, akşam ve yatsının ilk iki rekâtında tek başına kılan erkek sesli okuyabilir. Kadın, yabancı erkeklerin duyacağı yerde sesini yükseltmez. Gizli okurken de dilini oynat ve kelimeleri tam söyle. Ayrıntılar mezhebe göre değişir.", source: "TDV · Namaz", url: "https://islamansiklopedisi.org.tr/namaz"),
     ShelfItem(group: "Hazırlık", title: "Cemaatle namaz", body: "Safta yerini al ve imama uymaya niyet et. İmamın başlama tekbirinden sonra tekbir al. Rükû ve secdeye imamdan önce gitme. Kıraat ayrıntıları mezhebe göre değişir.", source: "TDV · Namaz", url: "https://islamansiklopedisi.org.tr/namaz"),
     ShelfItem(group: "Hazırlık", title: "Sık yapılan hatalar", body: "Rükûdan kalkınca hemen secdeye gitme. Önce tam doğrul. İki secde arasında oturmadan ikinci secdeye geçme. Her harekette bedeninin sakinleşmesine zaman tanı.", source: "TDV · Ta‘dîl-i Erkân", url: "https://islamansiklopedisi.org.tr/tadil-i-erkan"),
     ShelfItem(group: "Dualar", title: "Ayakta", body: "Hanefî örneğinde başlangıç tekbirinden sonra Sübhâneke okunur. Kıraate geçerken ilk rekâtta eûzü ve besmele çekilir.", source: "Diyanet · Namaz", url: "https://yayin.diyanet.gov.tr/File/Download?id=3102&path=3102_1.pdf"),
@@ -329,7 +331,8 @@ struct ResourceShelf: View {
   @Environment(\.dismiss) private var dismiss
   let guide: Bool
   @State private var search: String
-  @State private var group = "Tümü"
+  /// Boş: tümü.
+  @State private var group = ""
   init(guide: Bool = false, initial: String = "") {
     self.guide = guide
     _search = State(initialValue: initial)
@@ -339,20 +342,20 @@ struct ResourceShelf: View {
     let daily = all.filter { $0.group == "Günlük sünnetler" }
     let pick = daily.isEmpty ? nil : daily[(Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1) % daily.count]
     let q = QuranSearch.normalize(search)
-    let results = all.filter { (group == "Tümü" || $0.group == group) && $0.matches(q) }
+    let results = all.filter { (group.isEmpty || $0.group == group) && $0.matches(q) }
       .sorted { $0 == pick && $1 != pick }
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text(guide ? "Namaz rehberi" : "Kütüphane").font(.title2.bold())
+        Text(t(guide ? "academy.guide" : "academy.library")).font(.title2.bold())
         Spacer()
         CircleIconButton(icon: "close", accessibilityLabel: t("common.close")) { dismiss() }
       }
-      Text("Hoca kontrolü bekleyen önizleme").font(.footnote).foregroundStyle(colors.textSecondary)
-      TextField("Konuda veya metinde ara", text: $search).padding().background(colors.surface, in: Capsule())
+      Text(t("academy.preview")).font(.footnote).foregroundStyle(colors.textSecondary)
+      TextField(t("academy.shelfSearch"), text: $search).padding().background(colors.surface, in: Capsule())
       ScrollView(.horizontal, showsIndicators: false) {
         HStack {
-          ForEach((["Tümü"] + all.map(\.group)).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { name in
-            Button(name) { group = name }.padding(.horizontal, 14).frame(minHeight: 46)
+          ForEach(([""] + all.map(\.group)).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { name in
+            Button(name.isEmpty ? t("academy.all") : AcademyText.text(name)) { group = name }.padding(.horizontal, 14).frame(minHeight: 46)
               .foregroundStyle(group == name ? colors.accent : colors.textSecondary)
               .background(group == name ? colors.accent.opacity(0.13) : colors.surface, in: Capsule())
           }
@@ -360,14 +363,14 @@ struct ResourceShelf: View {
       }
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 12) {
-          if results.isEmpty { Text("Sonuç bulunamadı") }
+          if results.isEmpty { Text(t("academy.noResults")) }
           ForEach(results, id: \.title) { entry in
             VStack(alignment: .leading, spacing: 8) {
-              Text(entry == pick ? "Bugünün sünneti" : entry.group).font(.footnote).foregroundStyle(colors.accent)
-              Text(entry.title).font(.headline)
-              Text(entry.body).lineSpacing(4)
-              if let url = URL(string: entry.url) {
-                Link(entry.source + " ↗", destination: url).font(.subheadline).foregroundStyle(colors.accent).frame(minHeight: 44)
+              Text(entry == pick ? t("academy.todaySunnah") : AcademyText.text(entry.group)).font(.footnote).foregroundStyle(colors.accent)
+              Text(AcademyText.text(entry.title)).font(.headline)
+              Text(AcademyText.text(entry.body)).lineSpacing(4)
+              if let url = URL(string: AcademyText.localizedURL(entry.url, language: Localizer.shared.language)) {
+                Link(AcademyText.text(entry.source) + " ↗", destination: url).font(.subheadline).foregroundStyle(colors.accent).frame(minHeight: 44)
               }
             }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(colors.surface, in: RoundedRectangle(cornerRadius: 18))
           }
