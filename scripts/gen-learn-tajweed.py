@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kur'an Öğren / Tecvid verisi -> ios/Salah/Resources/learn-tajweed.json (+ store/kayit/HOCA-KONTROL-TECVID.md)
+"""Kur'an Öğren / Tecvid verisi -> ios/Salah/Resources/learn-tajweed.json (+ store/3-uretim-dosyalari/kayit/HOCA-KONTROL-TECVID.md)
 
 Kaynaklar (scratchpad-learn/kaynak/ altında, depoya girmez):
   cpfair/output/tajweed.hafs.uthmani-pause-sajdah.json   cpfair/quran-tajweed (CC BY 4.0)
@@ -701,7 +701,7 @@ def write_hoca(rules_out):
           " lâzım `madda_necessary` (API çıktısından doğrulandı). Uygulamadaki renk açıklamaları buna göre.",
           "- İzhar, lâm-ı kameriyye ve Lafzatullah kalın/ince örnekleri veri kaynağında etiketsiz; metinden"
           " türetildi, örnek ayetlerin hocaca gözden geçirilmesi iyi olur.", ""]
-    path = os.path.join(ROOT, "store", "kayit", "HOCA-KONTROL-TECVID.md")
+    path = os.path.join(ROOT, "store", "3-uretim-dosyalari", "kayit", "HOCA-KONTROL-TECVID.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write("\n".join(L))
 
