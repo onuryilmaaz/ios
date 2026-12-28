@@ -137,6 +137,7 @@ final class AuthStore {
     InsightsStore.shared.reset()
     isAuthenticated = false
     RamadanStore.shared.reset()
+    FastStore.shared.reset()
     HatimPlanStore.shared.reset()
     KazaStore.shared.reset()
     GoalsWidgetSync.reset()

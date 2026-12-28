@@ -83,6 +83,12 @@ final class RamadanStore {
     await sync(force: true)
   }
 
+  /// Sayaç hemen değişir (arka arkaya işaretlerde güncel değer okunur), eşitleme arkadan.
+  func adjustKaza(_ delta: Int) {
+    save(ledger.addingKaza(delta))
+    Task { await sync(force: true) }
+  }
+
   /// Teravih, İbadet'teki bugünkü teravih nafile kaydıyla eşleşir (oruçtaki gibi).
   func isMarked(_ kind: String, day: String, hijriYear: Int) -> Bool {
     ledger.markDays(hijriYear, kind: kind).contains(day) || (kind == Self.teravihKind && Self.teravihLog(day) != nil)

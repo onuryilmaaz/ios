@@ -634,6 +634,7 @@ enum DebugLaunch {
       case "imsakiye": return .imsakiye
       case "hatim": return .hatimPlan
       case "oruc": return .fastJournal
+      case "fasting": return .fasting
       case "zekat": return .zakat
       case "gruplar": return .hatimGroups
       case "grup": return .hatimGroup("sample")

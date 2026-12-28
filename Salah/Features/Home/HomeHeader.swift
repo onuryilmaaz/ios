@@ -148,6 +148,7 @@ enum Directory {
     ("dhikr.title", .dhikr, "repeat-outline"),
     ("kaza.title", .kaza, "time-outline"),
     ("zakat.title", .zakat, "calculator-outline"),
+    ("activities.fasting.label", .fasting, ActivityType.fasting.activitySymbol),
     ("profile.title", .profile, "person-outline"),
   ]
   static var storage: String { "salah.recent." + (AuthStore.shared.user?.id ?? "guest") }

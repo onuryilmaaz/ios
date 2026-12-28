@@ -3890,6 +3890,15 @@
     "noResults": "Tidak ada hasil ditemukan",
     "todaySunnah": "Sunnah hari ini"
   },
+  "fasting": {
+    "today": "Apakah kamu berpuasa hari ini?",
+    "done": "Puasamu hari ini selesai",
+    "hint": "Ketuk hari yang sudah lewat di kalender untuk menandainya.",
+    "monthCount": "{{count}} hari puasa",
+    "kazaHint": "Menandai puasa qadha mengurangi satu hari dari penghitung.",
+    "upcoming": "Hari puasa berikutnya",
+    "reminders": "Pengingat puasa"
+  },
   "notifPrompt": {
     "enableTitle": "Notifikasi salat nonaktif",
     "enableMessage": "Ponselmu mengizinkan notifikasi, tetapi di aplikasi masih nonaktif. Mau diberi tahu saat waktu salat tiba?",

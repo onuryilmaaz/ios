@@ -21,6 +21,7 @@ struct HomeDiscoverCard: View {
       .init(id: "stories", module: "stories", icon: "salah-stories", title: t("discover.stories"), route: .stories),
       .init(id: "wallpaper", module: "wallpapers", icon: "image-outline", title: t("discover.wallpapers"), route: .wallpaper(nil)),
       .init(id: "greetings", module: "greetings", icon: "gift-outline", title: t("discover.greetings"), route: .greetings),
+      .init(id: "fasting", module: "fasting", icon: ActivityType.fasting.activitySymbol, title: t("activities.fasting.label"), route: .fasting),
     ]
     if !AuthStore.shared.isAuthenticated {
       let title = t("tabs.learn") + (PlusFeature.academy.required ? " · Plus" : "")
@@ -35,6 +36,13 @@ struct HomeDiscoverCard: View {
     return time < times.ikindi ? "daily" : "topics"
   }
 
+  /// Önerilen öne alınır; Recep ve Şaban'da Oruç hepsinden önce gelir.
+  static func order(_ ids: [String], first: String?, hijriMonth: Int) -> [String] {
+    let sorted = ids.sorted { $0 == first && $1 != first }
+    guard hijriMonth == 7 || hijriMonth == 8, sorted.contains("fasting") else { return sorted }
+    return ["fasting"] + sorted.filter { $0 != "fasting" }
+  }
+
   static var available: Bool { !items.isEmpty }
 
   var times: PrayerTimes? = nil
@@ -44,12 +52,13 @@ struct HomeDiscoverCard: View {
     TimelineView(.everyMinute) { context in
       let friday = PrayerZone.calendar.component(.weekday, from: context.date) == 6
       let first = friday ? "greetings" : times.map { Self.suggestion(at: formatHHMM(context.date), times: $0) }
-      content(first: first)
+      content(first: first, hijriMonth: ReligiousCalendarService.cached().hijri(context.date).month)
     }
   }
 
-  @ViewBuilder private func content(first: String?) -> some View {
-    let items = Self.items.sorted { $0.id == first && $1.id != first }
+  @ViewBuilder private func content(first: String?, hijriMonth: Int) -> some View {
+    let all = Self.items
+    let items = Self.order(all.map(\.id), first: first, hijriMonth: hijriMonth).compactMap { id in all.first { $0.id == id } }
     if !items.isEmpty {
       VStack(alignment: .leading, spacing: 7) {
         SectionLabel(t("discover.title")).padding(.horizontal, 17)

@@ -3726,6 +3726,15 @@
     "noResults": "Sonuç bulunamadı",
     "todaySunnah": "Bugünün sünneti"
   },
+  "fasting": {
+    "today": "Bugün oruçlu musun?",
+    "done": "Bugünkü orucun tamam",
+    "hint": "Geçmiş bir günü işaretlemek için takvimde o güne dokun.",
+    "monthCount": "{{count}} gün oruç",
+    "kazaHint": "Kaza orucu işaretleyince sayaçtan bir gün düşer.",
+    "upcoming": "Yaklaşan oruç günleri",
+    "reminders": "Oruç hatırlatmaları"
+  },
   "notifPrompt": {
     "enableTitle": "Vakit bildirimleri kapalı",
     "enableMessage": "Telefonun izin veriyor ama uygulamada bildirimler kapalı. Vakit girince haber vermemizi ister misin?",

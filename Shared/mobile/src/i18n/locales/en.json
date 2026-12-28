@@ -3726,6 +3726,15 @@
     "noResults": "No results found",
     "todaySunnah": "Today's sunnah"
   },
+  "fasting": {
+    "today": "Are you fasting today?",
+    "done": "Today's fast is complete",
+    "hint": "Tap a past day on the calendar to mark it.",
+    "monthCount": "{{count}} days fasted",
+    "kazaHint": "Marking a make-up fast takes one day off the counter.",
+    "upcoming": "Upcoming fasting days",
+    "reminders": "Fasting reminders"
+  },
   "notifPrompt": {
     "enableTitle": "Prayer alerts are off",
     "enableMessage": "Your phone allows notifications, but they are off in the app. Would you like to be notified at prayer times?",

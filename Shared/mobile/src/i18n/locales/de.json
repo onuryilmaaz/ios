@@ -3890,6 +3890,15 @@
     "noResults": "Keine Ergebnisse gefunden",
     "todaySunnah": "Sunna des Tages"
   },
+  "fasting": {
+    "today": "Fastest du heute?",
+    "done": "Dein heutiges Fasten ist vollendet",
+    "hint": "Tippe im Kalender auf einen vergangenen Tag, um ihn zu markieren.",
+    "monthCount": "{{count}} Fastentage",
+    "kazaHint": "Ein nachgeholter Fastentag wird vom Zähler abgezogen.",
+    "upcoming": "Kommende Fastentage",
+    "reminders": "Fasten-Erinnerungen"
+  },
   "notifPrompt": {
     "enableTitle": "Gebetszeit-Hinweise sind aus",
     "enableMessage": "Dein Telefon erlaubt Mitteilungen, in der App sind sie aber ausgeschaltet. Möchtest du zu den Gebetszeiten benachrichtigt werden?",

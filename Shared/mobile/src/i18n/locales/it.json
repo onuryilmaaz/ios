@@ -3890,6 +3890,15 @@
     "noResults": "Nessun risultato trovato",
     "todaySunnah": "Sunna di oggi"
   },
+  "fasting": {
+    "today": "Stai digiunando oggi?",
+    "done": "Il digiuno di oggi è completo",
+    "hint": "Tocca un giorno passato nel calendario per segnarlo.",
+    "monthCount": "Giorni di digiuno: {{count}}",
+    "kazaHint": "Segnando un digiuno di recupero si toglie un giorno dal contatore.",
+    "upcoming": "Prossimi giorni di digiuno",
+    "reminders": "Promemoria del digiuno"
+  },
   "notifPrompt": {
     "enableTitle": "Avvisi di preghiera disattivati",
     "enableMessage": "Il telefono consente le notifiche, ma nell'app sono disattivate. Vuoi essere avvisato all'ora della preghiera?",

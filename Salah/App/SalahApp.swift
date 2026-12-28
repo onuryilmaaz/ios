@@ -39,6 +39,7 @@ struct SalahApp: App {
           LiveActivityStarter.shared.listen()
           TimeFormatStore.shared.refresh()
           Task { await SyncStatus.shared.syncNow() }
+          Task { await FastStore.shared.refresh() }
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await DhikrSync.shared.sync(.open) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
@@ -69,6 +70,7 @@ struct SalahApp: App {
             Task { await NotificationOptIn.shared.refresh() }
             Task { await PushStore.shared.sync() }
             Task { await SyncStatus.shared.syncNow() }
+            Task { await FastStore.shared.refresh() }
             Task { await AdhanPlayer.shared.activate() }
             Task { await WidgetSync.activate() }
             Task { await LiveActivityStarter.shared.send() }
@@ -101,6 +103,7 @@ struct SalahApp: App {
           // Misafirken cihazda biriken Öğren ilerlemesi girişte hesaba eklenir.
           Task { await LearnSync.shared.sync(.change) }
           Task { await SyncStatus.shared.syncNow() }
+          Task { await FastStore.shared.refresh() }
           Task { await WidgetSync.activate() }
         }
         .onChange(of: AuthStore.shared.user?.id) {

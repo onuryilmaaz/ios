@@ -3890,6 +3890,15 @@
     "noResults": "No se encontraron resultados",
     "todaySunnah": "Sunnah de hoy"
   },
+  "fasting": {
+    "today": "¿Estás ayunando hoy?",
+    "done": "Tu ayuno de hoy está completo",
+    "hint": "Toca un día pasado del calendario para marcarlo.",
+    "monthCount": "Días de ayuno: {{count}}",
+    "kazaHint": "Al marcar un ayuno de recuperación se resta un día del contador.",
+    "upcoming": "Próximos días de ayuno",
+    "reminders": "Recordatorios de ayuno"
+  },
   "notifPrompt": {
     "enableTitle": "Avisos de oración desactivados",
     "enableMessage": "Tu teléfono permite las notificaciones, pero están desactivadas en la aplicación. ¿Quieres que te avisemos a la hora de la oración?",

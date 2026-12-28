@@ -3890,6 +3890,15 @@
     "noResults": "Aucun résultat trouvé",
     "todaySunnah": "Sunna du jour"
   },
+  "fasting": {
+    "today": "Jeûnes-tu aujourd'hui ?",
+    "done": "Ton jeûne du jour est terminé",
+    "hint": "Touche un jour passé du calendrier pour le marquer.",
+    "monthCount": "Jours jeûnés : {{count}}",
+    "kazaHint": "Marquer un jeûne de rattrapage retire un jour du compteur.",
+    "upcoming": "Prochains jours de jeûne",
+    "reminders": "Rappels de jeûne"
+  },
   "notifPrompt": {
     "enableTitle": "Alertes de prière désactivées",
     "enableMessage": "Votre téléphone autorise les notifications, mais elles sont désactivées dans l'application. Voulez-vous être averti aux heures de prière ?",

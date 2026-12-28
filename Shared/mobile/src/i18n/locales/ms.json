@@ -3890,6 +3890,15 @@
     "noResults": "Tiada hasil ditemui",
     "todaySunnah": "Sunnah hari ini"
   },
+  "fasting": {
+    "today": "Adakah anda berpuasa hari ini?",
+    "done": "Puasa anda hari ini selesai",
+    "hint": "Ketik hari lepas dalam kalendar untuk menandakannya.",
+    "monthCount": "{{count}} hari puasa",
+    "kazaHint": "Menanda puasa qada mengurangkan satu hari daripada kiraan.",
+    "upcoming": "Hari puasa akan datang",
+    "reminders": "Peringatan puasa"
+  },
   "notifPrompt": {
     "enableTitle": "Pemberitahuan solat dimatikan",
     "enableMessage": "Telefon anda membenarkan pemberitahuan, tetapi ia dimatikan dalam aplikasi. Mahu dimaklumkan apabila masuk waktu solat?",

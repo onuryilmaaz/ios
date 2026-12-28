@@ -37,6 +37,7 @@ enum HomeRoute: Hashable {
   case imsakiye
   case hatimPlan
   case fastJournal
+  case fasting
   case zakat
   case hatimGroups
   case hatimGroup(String)
@@ -80,6 +81,7 @@ enum HomeRoute: Hashable {
     case .hutbe: "hutbe"
     case .alarms: "alarms"
     case .imsakiye, .fastJournal: "ramadan"
+    case .fasting: "fasting"
     case .zakat: "zakat"
     case .hatimPlan: "hatim_plan"
     case .hatimGroups, .hatimGroup: "hatim_groups"
@@ -169,6 +171,7 @@ enum HomeRoute: Hashable {
     case .imsakiye: ImsakiyeView()
     case .hatimPlan: HatimPlanView()
     case .fastJournal: FastJournalView()
+    case .fasting: FastingView()
     case .zakat: ZakatView()
     case .hatimGroups: HatimGroupsView()
     case .hatimGroup(let id): HatimGroupView(id: id)

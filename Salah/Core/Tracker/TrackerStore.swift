@@ -119,18 +119,26 @@ final class TrackerStore {
   }
 
   func delete(_ id: String) async throws {
-    guard let owner=AuthStore.shared.user?.id else { GuestJournal.shared.remove(id); return }
+    guard let owner=AuthStore.shared.user?.id else {
+      GuestJournal.shared.remove(id)
+      FastStore.shared.recordDeleted([id])
+      return
+    }
     let previous = todayLogs
+    // Oruç işareti de kalkar; kuyruktayken kayıt geçici kimliğiyle saklanmıştır.
+    let ids = [id, previous.first { $0.id == id }?.client_ref].compactMap { $0 }
     set(todayLogs.filter { $0.id != id }, date: logsDate)
 
     if isOffline(id) {
       DayCache.shared.removeLog(id, owner: owner)
       guard AppControlStore.shared.supports("trackerOperations") else {
         OfflineQueue.shared.remove(clientRef: id)
+        FastStore.shared.recordDeleted(ids)
         return
       }
       OfflineQueue.shared.enqueue(method: "delete", url: "/tracker/by-client-ref/\(id)", body: nil, clientRef: id, replacingClientRef: true)
       await OfflineQueue.shared.flush()
+      FastStore.shared.recordDeleted(ids)
       return
     }
     do {
@@ -138,6 +146,7 @@ final class TrackerStore {
         try await APIClient.shared.send("DELETE", "/tracker/\(id)")
       }
       DayCache.shared.removeLog(id, owner: owner)
+      FastStore.shared.recordDeleted(ids)
     } catch {
       guard AuthStore.shared.user?.id == owner else { return }
       if !(error is CancellationError) { set(previous, date: logsDate) }
