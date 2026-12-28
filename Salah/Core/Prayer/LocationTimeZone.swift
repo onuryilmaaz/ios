@@ -40,6 +40,7 @@ enum LocationTimeZone {
 
   /// Seçili ilçenin saat dilimi.
   static func zone(forDistrict districtId: String) -> TimeZone {
+    if districtId == Locations.gpsId { return .current }
     let district = Locations.district(districtId)
     let state = district.flatMap { Locations.state($0.state_id) }
     let id = zoneID(

@@ -424,6 +424,7 @@ struct OnboardingView: View {
       notificationsAllowed = true
       granted.insert(.notifications)
       UsageStore.shared.record("onboarding.notifications.granted")
+      NotificationOptIn.shared.askAdhan()
     } else {
       Haptics.notify(.warning)
       UsageStore.shared.record("onboarding.notifications.denied")

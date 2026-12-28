@@ -41,6 +41,14 @@ struct LocationWatchTests {
     #expect(Locations.foreignMatch(iso: "CY", names: ["Λευκωσία"])?.district._id == "15158")
   }
 
+  @Test func failedSilentGeocodeKeepsCityUntilMovement() {
+    let saved = Locations.GPSPoint(districtId: "9509", lat: 37.55, lon: 44.26)
+    #expect(LocationWatch.keepCity("9509", "gps", saved, 37.546, 44.258))
+    #expect(!LocationWatch.keepCity("9509", "gps", saved, 38.0, 44.26))
+    #expect(!LocationWatch.keepCity("9509", "9507", saved, 37.55, 44.26))
+    #expect(!LocationWatch.keepCity("9507", "gps", saved, 37.55, 44.26))
+  }
+
   @Test func manualChangeDetection() {
     #expect(LocationWatch.isManualChange(previousDistrictId: "1", districtId: "2", source: "manual"))
     #expect(LocationWatch.isManualChange(previousDistrictId: nil, districtId: "2", source: "manual"))

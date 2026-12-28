@@ -37,6 +37,14 @@ enum Locations {
     }
   }
 
+  static let gpsId = "gps"
+  static let gpsDistrict = District(_id: gpsId, name: "GPS", name_en: "GPS", state_id: gpsId)
+  static func standalone(lat: Double, lon: Double) -> Found? {
+    guard (-90...90).contains(lat), (-180...180).contains(lon) else { return nil }
+    let state = State(_id: gpsId, name: "GPS", name_en: "GPS", country_id: gpsId)
+    return Found(state: state, district: gpsDistrict, gps: .init(lat: lat, lon: lon))
+  }
+
   static let turkeyId = "2"
 
   /// Konumdan ad eşlenemeyip en yakın şehir seçildiğinde kaydedilen GPS noktası (Android ile aynı anahtar ve biçim).
@@ -70,8 +78,21 @@ enum Locations {
 
   /// Yurt dışı ya da ülkesi bilinmeyen konum: önce ad eşleşmesi, tutmazsa koordinata en yakın şehir.
   static func locate(iso: String?, names: [String], lat: Double, lon: Double) -> Found? {
-    if let iso, let match = foreignMatch(iso: iso, names: names) { return Found(state: match.state, district: match.district) }
-    guard let near = nearest(lat: lat, lon: lon, iso: iso) else { return nil }
+    guard (-90...90).contains(lat), (-180...180).contains(lon) else { return nil }
+    if let iso, let match = foreignMatch(iso: iso, names: names) {
+      guard let c = bundledCoordinates(match.district._id) else {
+        return Found(state: match.state, district: match.district, gps: .init(lat: lat, lon: lon))
+      }
+      if LocationWatch.distanceKm(lat, lon, c.lat, c.lon) <= PrayerTimesService.gpsThresholdKm {
+        return Found(state: match.state, district: match.district)
+      }
+    }
+    guard let near = nearest(lat: lat, lon: lon, iso: iso),
+      let c = bundledCoordinates(near.district._id),
+      LocationWatch.distanceKm(lat, lon, c.lat, c.lon) <= PrayerTimesService.gpsThresholdKm
+    else { return standalone(lat: lat, lon: lon) }
+    let country = country(near.state.countryId)
+    if let iso, (country?.geo ?? country?.iso) != iso { return standalone(lat: lat, lon: lon) }
     return Found(state: near.state, district: near.district, gps: .init(lat: lat, lon: lon))
   }
 
@@ -137,7 +158,7 @@ enum Locations {
   }
 
   static func district(_ id: String) -> District? {
-    districts.first { $0._id == id } ?? world.districtsById[id]
+    id == gpsId ? gpsDistrict : districts.first { $0._id == id } ?? world.districtsById[id]
   }
 
   static func prayerDistrictId(_ id: String) -> String {
@@ -249,6 +270,7 @@ enum Locations {
   /// Türkiye verisi büyük harfle gelir ("KOCAELİ"); Türkçe kurallarına göre "Kocaeli" yapar.
   /// Yurtdışı adları dosyada zaten düzgün yazılı ("Berlin"); onlara dokunulmaz.
   static func displayName(_ raw: String) -> String {
+    if raw == "GPS" { return raw }
     if raw.contains(where: \.isLowercase) { return raw }
     let tr = Locale(identifier: "tr_TR")
     return raw.lowercased(with: tr)

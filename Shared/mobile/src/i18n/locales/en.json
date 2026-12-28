@@ -1336,7 +1336,7 @@
     "allowNotifications": "Turn On Notifications",
     "continue": "Continue",
     "location": {
-      "desc": "We need your location for accurate prayer times. Allow it and we'll find your city automatically, or choose it manually later.",
+      "desc": "Choose your city manually or use GPS for prayer times. If no city is found, your approximate location is sent to İmsakiyem.",
       "title": "Set Your Location"
     },
     "next": "Next",
@@ -1682,7 +1682,7 @@
     },
     "location": {
       "auto": "Detect automatically",
-      "autoSub": "Find your city automatically with GPS",
+      "autoSub": "If no city is found, your approximate location is sent to İmsakiyem.",
       "denied": "Location permission was not granted.",
       "detecting": "Getting location…",
       "failed": "Couldn't get your location.",
@@ -1692,6 +1692,8 @@
       "permission": "Permission required",
       "prayerLocation": "Prayer times location",
       "section": "Location",
+      "polarNote": "When solar events are missing, times are estimated using 45° latitude.",
+      "egyptMethod": "Egyptian calculation method",
       "gpsNote": "Times are calculated from your GPS location",
       "near": "Near {{city}}"
     },
@@ -3723,5 +3725,13 @@
     "shelfSearch": "Search by topic or text",
     "noResults": "No results found",
     "todaySunnah": "Today's sunnah"
+  },
+  "notifPrompt": {
+    "enableTitle": "Prayer alerts are off",
+    "enableMessage": "Your phone allows notifications, but they are off in the app. Would you like to be notified at prayer times?",
+    "adhanTitle": "Which sound at prayer time?",
+    "adhanMessage": "You can change this in Settings at any time.",
+    "adhanYes": "Adhan",
+    "adhanNo": "Default sound"
   }
 }

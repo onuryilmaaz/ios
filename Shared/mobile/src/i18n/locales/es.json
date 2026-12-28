@@ -1315,7 +1315,7 @@
     "allowNotifications": "Activar notificaciones",
     "continue": "Continuar",
     "location": {
-      "desc": "Necesitamos tu ubicación para horarios de oración precisos. Permítela y detectaremos tu ciudad automáticamente, o elígela manualmente después.",
+      "desc": "Elige tu ciudad o usa el GPS para los horarios de oración. Si no se encuentra la ciudad, se envía tu ubicación aproximada a İmsakiyem.",
       "title": "Configura tu ubicación"
     },
     "next": "Siguiente",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Detectar automáticamente",
-      "autoSub": "Encuentra tu ciudad automáticamente con GPS",
+      "autoSub": "Si no se encuentra la ciudad, se envía tu ubicación aproximada a İmsakiyem.",
       "denied": "No se concedió el permiso de ubicación.",
       "detecting": "Obteniendo ubicación…",
       "failed": "No se pudo obtener tu ubicación.",
@@ -1674,6 +1674,8 @@
       "permission": "Permiso necesario",
       "prayerLocation": "Ubicación de horarios de oración",
       "section": "Ubicación",
+      "polarNote": "Si faltan fenómenos solares, se estiman las horas con la latitud de 45°.",
+      "egyptMethod": "Método de cálculo egipcio",
       "gpsNote": "Los horarios se calculan según tu ubicación GPS",
       "near": "Cerca de {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "Buscar en tema o texto",
     "noResults": "No se encontraron resultados",
     "todaySunnah": "Sunnah de hoy"
+  },
+  "notifPrompt": {
+    "enableTitle": "Avisos de oración desactivados",
+    "enableMessage": "Tu teléfono permite las notificaciones, pero están desactivadas en la aplicación. ¿Quieres que te avisemos a la hora de la oración?",
+    "adhanTitle": "¿Qué sonido a la hora de la oración?",
+    "adhanMessage": "Puedes cambiarlo en Ajustes cuando quieras.",
+    "adhanYes": "Adhan",
+    "adhanNo": "Normal"
   }
 }

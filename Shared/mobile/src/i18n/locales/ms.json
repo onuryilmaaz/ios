@@ -1315,7 +1315,7 @@
     "allowNotifications": "Aktifkan Pemberitahuan",
     "continue": "Teruskan",
     "location": {
-      "desc": "Kami memerlukan lokasi anda untuk waktu solat yang tepat. Benarkan untuk mengesan bandar anda secara automatik, atau pilih secara manual kemudian.",
+      "desc": "Pilih bandar secara manual atau gunakan GPS untuk waktu solat. Jika bandar tidak ditemui, anggaran lokasi anda dihantar kepada İmsakiyem.",
       "title": "Tetapkan Lokasi Anda"
     },
     "next": "Seterusnya",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Kesan secara automatik",
-      "autoSub": "Cari bandar anda secara automatik menggunakan GPS",
+      "autoSub": "Jika bandar tidak ditemui, anggaran lokasi anda dihantar kepada İmsakiyem.",
       "denied": "Kebenaran lokasi tidak diberikan.",
       "detecting": "Mendapatkan lokasi…",
       "failed": "Tidak dapat mendapatkan lokasi anda.",
@@ -1674,6 +1674,8 @@
       "permission": "Kebenaran diperlukan",
       "prayerLocation": "Lokasi waktu solat",
       "section": "Lokasi",
+      "polarNote": "Jika fenomena matahari tidak berlaku, waktu dianggarkan berdasarkan latitud 45°.",
+      "egyptMethod": "Kaedah pengiraan Mesir",
       "gpsNote": "Waktu dikira daripada lokasi GPS anda",
       "near": "Berhampiran {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "Cari dalam topik atau teks",
     "noResults": "Tiada hasil ditemui",
     "todaySunnah": "Sunnah hari ini"
+  },
+  "notifPrompt": {
+    "enableTitle": "Pemberitahuan solat dimatikan",
+    "enableMessage": "Telefon anda membenarkan pemberitahuan, tetapi ia dimatikan dalam aplikasi. Mahu dimaklumkan apabila masuk waktu solat?",
+    "adhanTitle": "Bunyi apa apabila masuk waktu?",
+    "adhanMessage": "Anda boleh menukarnya di Tetapan pada bila-bila masa.",
+    "adhanYes": "Bunyi azan",
+    "adhanNo": "Bunyi biasa"
   }
 }

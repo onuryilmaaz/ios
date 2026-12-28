@@ -36,8 +36,18 @@ enum PrayerCalc {
     return (dec, eqt)
   }
 
+  enum Method { case diyanet, regional, egyptian }
+
+  // Ortak takvim bölgeleri. Android PrayerCalc ile aynı liste.
+  private static let regionalZones: Set<String> = [
+    "Europe/London", "Europe/Berlin", "Europe/Amsterdam",
+    "Europe/Stockholm", "Europe/Paris", "Europe/Rome",
+    "Europe/Zurich", "America/New_York", "America/Chicago",
+    "America/Los_Angeles", "America/Toronto",
+  ]
+
   /// Verilen gün için vakitler (yerel saat, saat cinsinden). `tz`: o günün UTC farkı (saat).
-  static func hours(year: Int, month: Int, day: Int, at c: Coordinates, tz: Double) -> [String: Double]? {
+  static func hours(year: Int, month: Int, day: Int, at c: Coordinates, tz: Double, estimatePolar: Bool = false, method: Method = .diyanet) -> [String: Double]? {
     let (dec, eqt) = sun(julian(year, month, day) - c.lon / 360 + 0.5)
     let noon = 12 + tz - c.lon / 15 - eqt
     func hourAngle(below angle: Double) -> Double? {
@@ -46,9 +56,30 @@ enum PrayerCalc {
       return acos(cosH) / rad / 15
     }
     let asrAltitude = atan(1 / (1 + tan(abs(c.lat - dec) * rad))) / rad
-    guard let fajr = hourAngle(below: 18), let rise = hourAngle(below: 0.833), let isha = hourAngle(below: 17),
-      let asr = hourAngle(below: -asrAltitude)
-    else { return nil }
+    let ishaDegrees = method == .egyptian ? 17.5 : (method == .regional ? 16.0 : 17.0)
+    var fajrAngle = hourAngle(below: method == .egyptian ? 19.5 : 18)
+    var ishaAngle = hourAngle(below: ishaDegrees)
+    if method == .regional, let initial = ishaAngle {
+      let (evening, equation) = sun(julian(year, month, day) - c.lon / 360 + 0.5 + initial / 24)
+      let v = (sin(-ishaDegrees * rad) - sin(c.lat * rad) * sin(evening * rad)) / (cos(c.lat * rad) * cos(evening * rad))
+      ishaAngle = (-1...1).contains(v) ? acos(v) / rad / 15 + eqt - equation : nil
+    }
+    let sunrise = hourAngle(below: 0.833), afternoon = hourAngle(below: -asrAltitude)
+    // Yalnız takvimsiz günler. Alacakaranlık yoksa 45° gecesinin oranını, kutup gününde tüm referans günü kullan.
+    if estimatePolar, abs(c.lat) > 45, sunrise == nil || afternoon == nil || fajrAngle == nil || ishaAngle == nil {
+      let ref = Coordinates(lat: c.lat < 0 ? -45 : 45, lon: c.lon)
+      guard let h = hours(year: year, month: month, day: day, at: ref, tz: tz, method: method) else { return nil }
+      guard let r = sunrise, r < 11.75, afternoon != nil else { return h }
+      let refRise = noon - h["gunes"]! - (method == .egyptian ? 0.0 : 7.0 / 60)
+      let ratio = (12 - r) / (12 - refRise)
+      fajrAngle = fajrAngle ?? r + (noon - h["imsak"]! - refRise) * ratio
+      ishaAngle = ishaAngle ?? r + (h["yatsi"]! - noon - refRise) * ratio
+    }
+    guard let fajr = fajrAngle, let rise = sunrise, let isha = ishaAngle, let asr = afternoon else { return nil }
+    if method == .egyptian {
+      return ["imsak": noon - fajr, "gunes": noon - rise, "ogle": noon,
+              "ikindi": noon + asr, "aksam": noon + rise, "yatsi": noon + isha]
+    }
     return [
       "imsak": noon - fajr, "gunes": noon - rise - 7.0 / 60, "ogle": noon + 5.0 / 60,
       "ikindi": noon + asr + 4.0 / 60, "aksam": noon + rise + 7.0 / 60, "yatsi": noon + isha,
@@ -62,11 +93,12 @@ enum PrayerCalc {
   }
 
   /// Hesaplanmış gün (Diyanet biçiminde; Hicri tarih yok).
-  static func day(_ date: Date, at c: Coordinates, calendar: Calendar = PrayerZone.calendar) -> PrayerDay? {
+  static func day(_ date: Date, at c: Coordinates, calendar: Calendar = PrayerZone.calendar, estimatePolar: Bool = false, egyptian: Bool = false) -> PrayerDay? {
     let parts = calendar.dateComponents([.year, .month, .day], from: date)
     guard let y = parts.year, let m = parts.month, let d = parts.day else { return nil }
     let tz = Double((calendar.timeZone).secondsFromGMT(for: calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? date)) / 3600
-    guard let h = hours(year: y, month: m, day: d, at: c, tz: tz) else { return nil }
+    let method: Method = egyptian ? .egyptian : (regionalZones.contains(calendar.timeZone.identifier) ? .regional : .diyanet)
+    guard let h = hours(year: y, month: m, day: d, at: c, tz: tz, estimatePolar: estimatePolar, method: method) else { return nil }
     let times = PrayerTimes(imsak: clock(h["imsak"]!), gunes: clock(h["gunes"]!), ogle: clock(h["ogle"]!),
       ikindi: clock(h["ikindi"]!), aksam: clock(h["aksam"]!), yatsi: clock(h["yatsi"]!))
     return PrayerDay(date: String(format: "%04d-%02d-%02dT00:00:00.000Z", y, m, d), times: times)

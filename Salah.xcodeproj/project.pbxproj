@@ -173,6 +173,7 @@
 		48B4524844C38992061CAEBC /* KazaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F1CAD18414848ED28E22B9B /* KazaView.swift */; };
 		48BFCC2AADDACF05A0F2C357 /* DayCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2C59FE6397CEABBF82B698 /* DayCache.swift */; };
 		48C54A91321D0A432EF76C8F /* QuickActionsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D0591C168649C03FD6ED81 /* QuickActionsCard.swift */; };
+		499969B00602EB83BAEDB68A /* NotificationOptInTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D595EA9CC4C81A0206D15DFB /* NotificationOptInTests.swift */; };
 		4BA9CC21A2CDF20816A61428 /* all-districts.json in Resources */ = {isa = PBXBuildFile; fileRef = 32AA8A562E388B3E9E51D654 /* all-districts.json */; };
 		4C4BA108EA75490B54E2BA4A /* QiblaPlace.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8EC8F97083E0FB3BC9CF50C /* QiblaPlace.swift */; };
 		4C5EB69509D0BB8340E22748 /* KazaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52C4DEFD342DBFD2339DF24 /* KazaTests.swift */; };
@@ -185,6 +186,7 @@
 		4ED53560EABA8695520CFDA9 /* HatimGroups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3A7BC79FD2962AE3508EBC /* HatimGroups.swift */; };
 		4F2D1B743E4A0202162DEDC5 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B7C4C2472AC37333DE2E9B /* SplashView.swift */; };
 		4F5030B0733BC27B1A4DBFC8 /* AccountViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FA6D9A84871248597B484E /* AccountViews.swift */; };
+		4FB3C1CDA2BD4634EE8ED088 /* NotificationOptIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178611BDC06F3E238BF8DD6E /* NotificationOptIn.swift */; };
 		507C631D9F03D088A65D1CE7 /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8CAB68C3781F61282003FC /* WidgetTheme.swift */; };
 		50BD843B6C5012B5D6E3C4B9 /* AdminViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994A2A9589D57C2CB33116B0 /* AdminViews.swift */; };
 		50C2D5A2CB6ED6CF904E1023 /* hadiths_v2.db in Resources */ = {isa = PBXBuildFile; fileRef = 2743EF87A3C0A3EDB6136EAF /* hadiths_v2.db */; };
@@ -697,6 +699,7 @@
 		16FBC93511EF15F7A310E87C /* AlertDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertDialog.swift; sourceTree = "<group>"; };
 		170B9C0E40FB3326E2BD7508 /* mushaf-pages.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mushaf-pages.json"; sourceTree = "<group>"; };
 		1714C59CE6CC51DE58F4F100 /* LearnReadingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnReadingPage.swift; sourceTree = "<group>"; };
+		178611BDC06F3E238BF8DD6E /* NotificationOptIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationOptIn.swift; sourceTree = "<group>"; };
 		17C37DCC93F864C45B5477ED /* LegacyAsyncStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyAsyncStorage.swift; sourceTree = "<group>"; };
 		17E32964FC8BAE6412B4F547 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		17F2709216511F2466B203CF /* VerseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseDetailView.swift; sourceTree = "<group>"; };
@@ -1152,6 +1155,7 @@
 		D406F2D9E60D30E62307EA7C /* SVGPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPath.swift; sourceTree = "<group>"; };
 		D496B3539DC7A0C8FDD1696A /* HomeLayoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeLayoutView.swift; sourceTree = "<group>"; };
 		D4E10BC1F8302CD8A869F15D /* StorePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorePreview.swift; sourceTree = "<group>"; };
+		D595EA9CC4C81A0206D15DFB /* NotificationOptInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationOptInTests.swift; sourceTree = "<group>"; };
 		D625A5AF193F17EE5001F3FD /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		D6DDB00A862AD4AD9D9A90B7 /* mushaf-marks.generated.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mushaf-marks.generated.json"; sourceTree = "<group>"; };
 		D7176A80764BA313EB3D8F1D /* TopicsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicsView.swift; sourceTree = "<group>"; };
@@ -1321,6 +1325,7 @@
 				888E6A69D9AD07B07F3B2C9E /* MigrationUpgradeTests.swift */,
 				25351DF45178A351522A83E3 /* MissedPrayerTests.swift */,
 				B6ABDDDCB2025479C3C1B3FD /* MushafListeningTests.swift */,
+				D595EA9CC4C81A0206D15DFB /* NotificationOptInTests.swift */,
 				D2ACD3A5177559FE66B1C3E1 /* NotificationTests.swift */,
 				3C43AC78DB17B8F86BAE6320 /* OfflineQueueTests.swift */,
 				87BF5CF784E8C08642A17A24 /* OneTimeCodeTests.swift */,
@@ -2272,6 +2277,7 @@
 				7BCA015CE1BCCE1F44D19125 /* FastingReminder.swift */,
 				E69A7BC9D6A5123AA117379B /* NotificationDelegate.swift */,
 				8EBFCEC669D095B620D55326 /* NotificationDelivery.swift */,
+				178611BDC06F3E238BF8DD6E /* NotificationOptIn.swift */,
 				91D1D9078FBFABBFF3C959EB /* NotificationPlan.swift */,
 				5D21B9D2CD2FCF2314C55344 /* NotificationPreferences.swift */,
 				00A4055A5CA4DDC236E86213 /* NotificationStore.swift */,
@@ -2992,6 +2998,7 @@
 				1DA71B996E4D8E702AE7A5BE /* MigrationUpgradeTests.swift in Sources */,
 				8837029B12B6B5B684628039 /* MissedPrayerTests.swift in Sources */,
 				01391D11E5CD4F7D921F6238 /* MushafListeningTests.swift in Sources */,
+				499969B00602EB83BAEDB68A /* NotificationOptInTests.swift in Sources */,
 				4553E42F48DE61BCFCADE4CC /* NotificationTests.swift in Sources */,
 				776DD7A2F1ED77F28650C49E /* OfflineQueueTests.swift in Sources */,
 				677EC1294CA3F1F18D6B37AC /* OneTimeCodeTests.swift in Sources */,
@@ -3197,6 +3204,7 @@
 				9F5751913E2DA8C255D03909 /* MushafWordCard.swift in Sources */,
 				451DD608A395E31757B0683D /* NotificationDelegate.swift in Sources */,
 				9CC4FBE6A0173BAFB6EA4A09 /* NotificationDelivery.swift in Sources */,
+				4FB3C1CDA2BD4634EE8ED088 /* NotificationOptIn.swift in Sources */,
 				37CC9C6945DAB59B49F497BF /* NotificationPlan.swift in Sources */,
 				B5EACFC9B9F2BC1194F11C66 /* NotificationPreferences.swift in Sources */,
 				38117289E68B64BD6646D893 /* NotificationSettings.swift in Sources */,
@@ -3742,7 +3750,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = T9F78GA3Y9;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -3986,7 +3994,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = T9F78GA3Y9;
 				ENABLE_NS_ASSERTIONS = NO;

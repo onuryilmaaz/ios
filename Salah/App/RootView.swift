@@ -65,6 +65,13 @@ struct RootView: View {
       guard !Task.isCancelled, canRequestReview else { return }
       await StoreReview.homeVisited()
     }
+    // Bildirim soruları ana sayfa boşken gelir (eski kullanıcıya "açalım mı?", yeni izinde ezan sesi).
+    .task(id: NoticePromptTrigger(ready: canRequestReview, prompt: NotificationOptIn.shared.prompt)) {
+      guard canRequestReview, NotificationOptIn.shared.prompt != nil else { return }
+      try? await Task.sleep(for: .milliseconds(1500))
+      guard !Task.isCancelled, canRequestReview else { return }
+      NotificationOptIn.shared.present()
+    }
     .onReceive(NotificationCenter.default.publisher(for: Notification.Name("salah.find.tab"))) { note in
       if let next = note.object as? Tab { select(next) }
     }
@@ -743,6 +750,8 @@ private struct YearStoryTrigger: Equatable {
   let active: Bool
   let signedIn: Bool
 }
+
+private struct NoticePromptTrigger: Equatable { let ready: Bool; let prompt: NotificationOptIn.Prompt? }
 
 /// Turu engelleyen yüzeyleri TourStore'a bildirir (yıl özeti) ve dış yüzeyler (bakım, güncelleme, ezan) açılınca sürmekte olan turu iptal eder.
 private struct TourGate: ViewModifier {

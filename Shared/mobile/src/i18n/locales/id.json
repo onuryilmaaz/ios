@@ -1315,7 +1315,7 @@
     "allowNotifications": "Aktifkan Notifikasi",
     "continue": "Lanjutkan",
     "location": {
-      "desc": "Kami memerlukan lokasi Anda untuk waktu salat yang akurat. Izinkan dan kami akan menemukan kota Anda secara otomatis, atau pilih secara manual nanti.",
+      "desc": "Pilih kota secara manual atau gunakan GPS untuk jadwal salat. Jika kota tidak ditemukan, perkiraan lokasimu dikirim ke İmsakiyem.",
       "title": "Atur Lokasi Anda"
     },
     "next": "Berikutnya",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Deteksi otomatis",
-      "autoSub": "Temukan kota Anda secara otomatis dengan GPS",
+      "autoSub": "Jika kota tidak ditemukan, perkiraan lokasimu dikirim ke İmsakiyem.",
       "denied": "Izin lokasi tidak diberikan.",
       "detecting": "Mendapatkan lokasi…",
       "failed": "Lokasi Anda tidak dapat diperoleh.",
@@ -1674,6 +1674,8 @@
       "permission": "Perlu izin",
       "prayerLocation": "Lokasi waktu salat",
       "section": "Lokasi",
+      "polarNote": "Jika fenomena matahari tidak terjadi, waktu diperkirakan berdasarkan lintang 45°.",
+      "egyptMethod": "Metode perhitungan Mesir",
       "gpsNote": "Waktu dihitung dari lokasi GPS Anda",
       "near": "Dekat {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "Cari topik atau teks",
     "noResults": "Tidak ada hasil ditemukan",
     "todaySunnah": "Sunnah hari ini"
+  },
+  "notifPrompt": {
+    "enableTitle": "Notifikasi salat nonaktif",
+    "enableMessage": "Ponselmu mengizinkan notifikasi, tetapi di aplikasi masih nonaktif. Mau diberi tahu saat waktu salat tiba?",
+    "adhanTitle": "Suara apa saat waktu salat?",
+    "adhanMessage": "Kamu bisa mengubahnya kapan saja di Pengaturan.",
+    "adhanYes": "Suara azan",
+    "adhanNo": "Suara biasa"
   }
 }

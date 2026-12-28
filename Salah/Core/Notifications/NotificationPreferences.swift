@@ -32,7 +32,7 @@ struct NotificationPreferences: Equatable, Sendable {
   var inspiration = true
   /// Seçili ilham konuları (`topics.json` kimlikleri). Boşsa bugünkü davranış: karışık ayet ve hadis.
   var inspirationTopics: [String] = []
-  var inspirationFrequency = InspirationFrequency.every2h
+  var inspirationFrequency = InspirationFrequency.daily
   var religiousDays = true
   var friday = true
   /// Kılınmamış vakit hatırlatması: en az kılınan iki vakit, vakit çıkmadan önce.
@@ -57,7 +57,7 @@ struct NotificationPreferences: Equatable, Sendable {
     value.vibrateOnly = get(vibrateOnlyKey) == "true"
     value.inspiration = get("REMINDER_ENABLED").map { $0 == "true" } ?? true
     value.inspirationTopics = decode([String].self, get("INSPIRATION_TOPICS")).map(TopicCatalog.valid) ?? []
-    value.inspirationFrequency = get("INSPIRATION_FREQUENCY").flatMap(InspirationFrequency.init(rawValue:)) ?? .every2h
+    value.inspirationFrequency = get("INSPIRATION_FREQUENCY").flatMap(InspirationFrequency.init(rawValue:)) ?? .daily
     value.religiousDays = get("RELIGIOUS_DAY_NOTIFICATIONS_ENABLED").map { $0 == "true" } ?? true
     value.friday = get("CUMA_REMINDER_ENABLED").map { $0 == "true" } ?? true
     value.missed = get("MISSED_PRAYER_REMINDER_ENABLED").map { $0 == "true" } ?? true

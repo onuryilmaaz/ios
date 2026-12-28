@@ -44,6 +44,7 @@ struct SalahApp: App {
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
           await AdhanPlayer.shared.activate()
           Task { await LocationTimeZone.resolveIfNeeded() }
+          await NotificationOptIn.shared.refresh()
           // Önce alarmlar: tam vaktinde alarm olan vakitte bildirim atlanır.
           await AlarmStore.shared.sync()
           await NotificationStore.shared.reschedule()
@@ -65,6 +66,7 @@ struct SalahApp: App {
             Task { await PresenceStore.shared.sync() }
           }
           if phase == .active, !DebugLaunch.isIsolated {
+            Task { await NotificationOptIn.shared.refresh() }
             Task { await PushStore.shared.sync() }
             Task { await SyncStatus.shared.syncNow() }
             Task { await AdhanPlayer.shared.activate() }

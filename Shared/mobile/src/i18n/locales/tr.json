@@ -1336,7 +1336,7 @@
     "allowNotifications": "Bildirimleri aç",
     "continue": "Devam Et",
     "location": {
-      "desc": "Konumunu kullanarak şehrini bulalım. İstersen daha sonra elle de seçebilirsin.",
+      "desc": "Namaz vakitleri için şehrini elle seçebilir veya GPS kullanabilirsin. Şehir bulunamazsa yaklaşık konumun İmsakiyem’e gönderilir.",
       "title": "Şehrinin namaz vakitleri"
     },
     "next": "Başlayalım",
@@ -1682,7 +1682,7 @@
     },
     "location": {
       "auto": "Otomatik Algıla",
-      "autoSub": "GPS ile şehrini otomatik bul",
+      "autoSub": "Şehir bulunamazsa yaklaşık konumun İmsakiyem’e gönderilir.",
       "denied": "Konum izni verilmedi.",
       "detecting": "Konum alınıyor…",
       "failed": "Konum alınamadı.",
@@ -1692,6 +1692,8 @@
       "permission": "İzin Gerekli",
       "prayerLocation": "Namaz Vakti Konumu",
       "section": "Konum",
+      "polarNote": "Güneş hareketleriyle belirlenemeyen vakitler 45° enlemine göre tahmin edilir.",
+      "egyptMethod": "Mısır hesaplama yöntemi",
       "gpsNote": "Vakitler GPS konumuna göre hesaplanıyor",
       "near": "{{city}} yakını"
     },
@@ -3723,5 +3725,13 @@
     "shelfSearch": "Konuda veya metinde ara",
     "noResults": "Sonuç bulunamadı",
     "todaySunnah": "Bugünün sünneti"
+  },
+  "notifPrompt": {
+    "enableTitle": "Vakit bildirimleri kapalı",
+    "enableMessage": "Telefonun izin veriyor ama uygulamada bildirimler kapalı. Vakit girince haber vermemizi ister misin?",
+    "adhanTitle": "Vakit girince hangi ses çalsın?",
+    "adhanMessage": "Seçimini Ayarlar'dan istediğin zaman değiştirebilirsin.",
+    "adhanYes": "Ezan sesi",
+    "adhanNo": "Normal ses"
   }
 }

@@ -1315,7 +1315,7 @@
     "allowNotifications": "Attiva notifiche",
     "continue": "Continua",
     "location": {
-      "desc": "Ci serve la tua posizione per calcolare con precisione gli orari di preghiera. Consentila per trovare la tua città automaticamente, oppure sceglila manualmente in seguito.",
+      "desc": "Scegli la città o usa il GPS per gli orari di preghiera. Se la città non viene trovata, la tua posizione approssimativa viene inviata a İmsakiyem.",
       "title": "Imposta la tua posizione"
     },
     "next": "Avanti",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Rileva automaticamente",
-      "autoSub": "Trova automaticamente la tua città con il GPS",
+      "autoSub": "Se la città non viene trovata, la tua posizione approssimativa viene inviata a İmsakiyem.",
       "denied": "Autorizzazione alla posizione non concessa.",
       "detecting": "Rilevamento posizione…",
       "failed": "Impossibile ottenere la tua posizione.",
@@ -1674,6 +1674,8 @@
       "permission": "Autorizzazione richiesta",
       "prayerLocation": "Posizione per gli orari di preghiera",
       "section": "Posizione",
+      "polarNote": "In assenza di riferimenti solari, gli orari sono stimati usando il 45° parallelo.",
+      "egyptMethod": "Metodo di calcolo egiziano",
       "gpsNote": "Gli orari sono calcolati dalla tua posizione GPS",
       "near": "Vicino a {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "Cerca nell'argomento o nel testo",
     "noResults": "Nessun risultato trovato",
     "todaySunnah": "Sunna di oggi"
+  },
+  "notifPrompt": {
+    "enableTitle": "Avvisi di preghiera disattivati",
+    "enableMessage": "Il telefono consente le notifiche, ma nell'app sono disattivate. Vuoi essere avvisato all'ora della preghiera?",
+    "adhanTitle": "Quale suono all'ora della preghiera?",
+    "adhanMessage": "Puoi cambiarlo in qualsiasi momento nelle impostazioni.",
+    "adhanYes": "Adhan",
+    "adhanNo": "Normale"
   }
 }

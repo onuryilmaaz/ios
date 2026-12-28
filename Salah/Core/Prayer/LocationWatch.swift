@@ -44,6 +44,13 @@ enum LocationWatch {
     return moved || currentDistrictId != prev.districtId
   }
 
+  // A failed silent geocode must not replace a recently matched city at the same point.
+  static func keepCity(_ current: String?, _ resolved: String, _ stored: Locations.GPSPoint?, _ lat: Double, _ lon: Double) -> Bool {
+    guard let current, current != Locations.gpsId, resolved == Locations.gpsId,
+      let stored, stored.districtId == current else { return false }
+    return distanceKm(stored.lat, stored.lon, lat, lon) < minMoveKm
+  }
+
   /// Kaynağı bilinmeyen eski kurulumlar elle seçilmiş sayılır (RN `getDistrictSource`).
   nonisolated static func decide(currentDistrictId: String?, resolvedDistrictId: String, source: String?, declinedDistrictId: String?) -> Action {
     if currentDistrictId == resolvedDistrictId { return .none }
@@ -86,6 +93,8 @@ enum LocationWatch {
       let found = await service.resolve(location)
     else { return }
     let (state, district) = (found.state, found.district)
+    guard LocalStore.string(Locations.districtIdKey) == currentId,
+      !keepCity(currentId, district._id, Locations.gpsPoint, lat, lon) else { return }
     LocalStore.encode(Resolved(lat: lat, lon: lon, districtId: district._id), for: lastResolvedKey)
 
     guard LocalStore.string("trip.origin") == nil else { return }
@@ -99,13 +108,16 @@ enum LocationWatch {
       let stored = Locations.gpsPoint.flatMap { $0.districtId == district._id ? $0 : nil }
       switch pointAction(stored: stored, found: found.gps, source: LocalStore.string(Locations.sourceKey)) {
       case .keep: break
-      case .save: Locations.setGPSPoint(found.gps, districtId: district._id); LocationChanges.shared.nonce += 1
+      case .save: Locations.select(stateId: state._id, districtId: district._id, source: LocalStore.string(Locations.sourceKey) ?? "manual", gps: found.gps)
       case .clear: Locations.setGPSPoint(nil, districtId: district._id); LocationChanges.shared.nonce += 1
       }
     case .silentUpdate:
       apply(stateId: state._id, districtId: district._id, source: "auto", gps: found.gps)
       Toast.info(t("location.updatedTitle"), t("location.updatedBody", ["name": Locations.displayName(state.name)]))
     case .ask:
+      await waitForNoAlert()
+      // Beklerken ilçe değiştiyse öneri eskidi.
+      guard LocalStore.string(Locations.districtIdKey) == currentId else { return }
       ask(currentId: currentId, next: state, district: district, gps: found.gps)
     }
   }
@@ -117,6 +129,15 @@ enum LocationWatch {
     guard let found else { return stored == nil ? .keep : .clear }
     guard let stored else { return source == "auto" ? .save : .keep }
     return distanceKm(stored.lat, stored.lon, found.lat, found.lon) > minMoveKm ? .save : .keep
+  }
+
+  /// Yeni uyarı ekrandakinin yerine geçer: açık soru (ör. bildirim) yanıtlanıp ardından yenisi gelmeyene dek bekler.
+  private static func waitForNoAlert() async {
+    var quiet = 0
+    while quiet < 5, !Task.isCancelled {
+      quiet = AlertCenter.shared.current == nil ? quiet + 1 : 0
+      try? await Task.sleep(for: .milliseconds(300))
+    }
   }
 
   private static func apply(stateId: String, districtId: String, source: String, gps: PrayerCalc.Coordinates?) {

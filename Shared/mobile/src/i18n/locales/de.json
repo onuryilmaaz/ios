@@ -1315,7 +1315,7 @@
     "allowNotifications": "Benachrichtigungen einschalten",
     "continue": "Weiter",
     "location": {
-      "desc": "Für genaue Gebetszeiten brauchen wir deinen Standort. Erlaube ihn und wir finden deine Stadt automatisch, oder wähle sie später selbst.",
+      "desc": "Wähle für die Gebetszeiten deine Stadt selbst oder nutze GPS. Wird keine Stadt gefunden, erhält İmsakiyem deinen ungefähren Standort.",
       "title": "Standort festlegen"
     },
     "next": "Weiter",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Automatisch erkennen",
-      "autoSub": "Deine Stadt automatisch per GPS finden",
+      "autoSub": "Wird keine Stadt gefunden, erhält İmsakiyem deinen ungefähren Standort.",
       "denied": "Die Standortberechtigung wurde nicht erteilt.",
       "detecting": "Standort wird ermittelt…",
       "failed": "Dein Standort konnte nicht ermittelt werden.",
@@ -1674,6 +1674,8 @@
       "permission": "Berechtigung erforderlich",
       "prayerLocation": "Standort für Gebetszeiten",
       "section": "Standort",
+      "polarNote": "Fehlen Sonnenereignisse, werden Zeiten anhand des 45. Breitengrads geschätzt.",
+      "egyptMethod": "Ägyptische Berechnungsmethode",
       "gpsNote": "Zeiten werden nach deinem GPS-Standort berechnet",
       "near": "Nahe {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "In Themen oder Texten suchen",
     "noResults": "Keine Ergebnisse gefunden",
     "todaySunnah": "Sunna des Tages"
+  },
+  "notifPrompt": {
+    "enableTitle": "Gebetszeit-Hinweise sind aus",
+    "enableMessage": "Dein Telefon erlaubt Mitteilungen, in der App sind sie aber ausgeschaltet. Möchtest du zu den Gebetszeiten benachrichtigt werden?",
+    "adhanTitle": "Welcher Ton zur Gebetszeit?",
+    "adhanMessage": "Du kannst das jederzeit in den Einstellungen ändern.",
+    "adhanYes": "Adhan",
+    "adhanNo": "Standardton"
   }
 }

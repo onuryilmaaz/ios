@@ -190,6 +190,10 @@ struct SettingsView: View {
 
   /// "İl, İlçe". Vakitler GPS noktasından hesaplanıyorsa şehir "… yakını" diye gösterilir.
   private var locationText: String {
+    if Locations.selectedDistrictId == Locations.gpsId {
+      let high = abs(Locations.gpsPoint?.lat ?? 0) > 45
+      return "GPS · " + TimeZone.current.identifier + (high ? "\n" + t("settings.location.polarNote") : "")
+    }
     let stateName = Locations.selectedStateId.flatMap { Locations.state($0) }?.name
     var districtName = Locations.district(Locations.selectedDistrictId)?.name
     if PrayerTimesService.gpsCoordinates(Locations.selectedDistrictId) != nil, let name = districtName {
@@ -202,6 +206,7 @@ struct SettingsView: View {
 
   @ViewBuilder
   private var locationSections: some View {
+    let showEgypt = PrayerTimesService.supportsEgyptian(Locations.selectedDistrictId)
     let usesGPS = PrayerTimesService.gpsCoordinates(Locations.selectedDistrictId) != nil
     group {
       row(
@@ -211,9 +216,14 @@ struct SettingsView: View {
       ) {
         HomeNavigation.shared.path.append(.location)
       }
-      row("navigate-outline", t("settings.location.auto"), sub: t(detecting ? "settings.location.detecting" : "settings.location.autoSub"), trailing: detecting ? "sync-outline" : nil, chevron: !detecting, last: true) {
+      row("navigate-outline", t("settings.location.auto"), sub: t(detecting ? "settings.location.detecting" : "settings.location.autoSub"), trailing: detecting ? "sync-outline" : nil, chevron: !detecting, last: !showEgypt) {
         guard !detecting else { return }
         Task { await autoDetect() }
+      }
+      if showEgypt {
+        row("time-outline", t("settings.location.egyptMethod"),
+            sub: t("prayers.sabah") + " 19.5° · " + t("prayers.yatsi") + " 17.5°",
+            last: true, toggle: Binding(get: { PrayerTimesService.egyptianEnabled }, set: { PrayerTimesService.egyptianEnabled = $0 }))
       }
     }
   }

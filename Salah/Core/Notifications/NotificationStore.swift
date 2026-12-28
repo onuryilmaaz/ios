@@ -38,6 +38,7 @@ final class NotificationStore {
     loadCalendar: @escaping () async -> ReligiousCalendar = { await ReligiousCalendarService.load() },
     persists: Bool = true
   ) {
+    if persists, !DebugLaunch.isIsolated { NotificationOptIn.keepLegacyFrequency() }
     self.preferences = preferences ?? NotificationPreferences.read()
     self.delivery = delivery
     self.now = now
@@ -61,6 +62,7 @@ final class NotificationStore {
       } catch { lastError = String(describing: error); return false }
       permission = .allowed
     }
+    if persists { NotificationOptIn.remember(enabled) }
     update { $0.enabled = enabled }
     // İçerik indirme sürerken ana anahtar kapatılabilsin; update planlamayı başlatır.
     return true

@@ -1315,7 +1315,7 @@
     "allowNotifications": "Activer les notifications",
     "continue": "Continuer",
     "location": {
-      "desc": "Nous avons besoin de votre position pour des horaires de prière exacts. Autorisez-la et nous trouverons votre ville automatiquement, ou choisissez-la plus tard manuellement.",
+      "desc": "Choisis ta ville ou utilise le GPS pour les horaires de prière. Si aucune ville n’est trouvée, ta position approximative est envoyée à İmsakiyem.",
       "title": "Définissez votre lieu"
     },
     "next": "Suivant",
@@ -1664,7 +1664,7 @@
     },
     "location": {
       "auto": "Détecter automatiquement",
-      "autoSub": "Trouvez votre ville automatiquement par GPS",
+      "autoSub": "Si aucune ville n’est trouvée, ta position approximative est envoyée à İmsakiyem.",
       "denied": "L'autorisation de localisation n'a pas été accordée.",
       "detecting": "Localisation…",
       "failed": "Impossible d'obtenir votre position.",
@@ -1674,6 +1674,8 @@
       "permission": "Autorisation requise",
       "prayerLocation": "Lieu des horaires de prière",
       "section": "Lieu",
+      "polarNote": "En l’absence de repères solaires, les horaires sont estimés à partir du 45e parallèle.",
+      "egyptMethod": "Méthode de calcul égyptienne",
       "gpsNote": "Horaires calculés d’après votre position GPS",
       "near": "Près de {{city}}"
     },
@@ -3887,5 +3889,13 @@
     "shelfSearch": "Rechercher un sujet ou un texte",
     "noResults": "Aucun résultat trouvé",
     "todaySunnah": "Sunna du jour"
+  },
+  "notifPrompt": {
+    "enableTitle": "Alertes de prière désactivées",
+    "enableMessage": "Votre téléphone autorise les notifications, mais elles sont désactivées dans l'application. Voulez-vous être averti aux heures de prière ?",
+    "adhanTitle": "Quel son à l'heure de la prière ?",
+    "adhanMessage": "Vous pouvez changer ce choix à tout moment dans les réglages.",
+    "adhanYes": "Adhan",
+    "adhanNo": "Son normal"
   }
 }

@@ -40,6 +40,11 @@ enum PrayerTimesService {
   private static var loading: [String: Task<[PrayerDay], Never>] = [:]
   static func upcomingDays(districtId: String) async -> [PrayerDay] {
     let sourceId = Locations.prayerDistrictId(districtId)
+    if sourceId == Locations.gpsId {
+      let days = withFallback([], districtId: sourceId)
+      if Locations.selectedDistrictId == sourceId { publishImsaks(days) }
+      return days
+    }
     if let pending = loading[sourceId] { return await pending.value }
     let task = Task { @MainActor in
       let days = withFallback(await loadDays(districtId: sourceId), districtId: sourceId)
@@ -73,13 +78,46 @@ enum PrayerTimesService {
 
   static func withFallback(_ days: [PrayerDay], districtId: String) -> [PrayerDay] {
     let today = PrayerZone.calendar.startOfDay(for: now())
-    var out = days
-    if days.first?.localDay != today, let c = coordinates(districtId) ?? gpsCoordinates(districtId) {
-      out = (0..<fallbackDays).compactMap { offset in
-        PrayerZone.calendar.date(byAdding: .day, value: offset, to: today).flatMap { PrayerCalc.day($0, at: c) }
+    if days.count < fallbackDays || days.first?.localDay != today ||
+      days[fallbackDays - 1].localDay != PrayerZone.calendar.date(byAdding: .day, value: fallbackDays - 1, to: today) {
+      let local = localDays(districtId, start: today, count: fallbackDays)
+      if days.isEmpty { return local }
+      if !local.isEmpty {
+        let existing = Set(days.compactMap(\.localDay))
+        let missing = local.filter { day in day.localDay.map { !existing.contains($0) } ?? false }
+        return applyGPS(days + missing, districtId: districtId).sorted { $0.date < $1.date }
       }
     }
-    return applyGPS(out, districtId: districtId)
+    return applyGPS(days, districtId: districtId)
+  }
+
+  static var egyptianEnabled: Bool {
+    get { LocalStore.string("@salah_egypt_method") == "1" }
+    set {
+      LocalStore.set(newValue ? "1" : nil, for: "@salah_egypt_method")
+      gpsChanged()
+      publishImsaks()
+      LocationChanges.shared.nonce += 1
+    }
+  }
+
+  static func supportsEgyptian(_ id: String) -> Bool {
+    if id == Locations.gpsId { return PrayerZone.zone.identifier == "Africa/Cairo" }
+    guard let d = Locations.district(id), Locations.state(d.state_id)?.countryId == "189" else { return false }
+    return Locations.bundledCoordinates(id) != nil || coordinates(id) != nil || Locations.gpsPoint?.districtId == id
+  }
+
+  private static func localDays(_ id: String, start: Date, count: Int) -> [PrayerDay] {
+    let gps = Locations.gpsPoint.flatMap { p in
+      p.districtId == id ? PrayerCalc.Coordinates(lat: p.lat, lon: p.lon) : nil
+    }
+    guard let c = gps ?? Locations.bundledCoordinates(id) ?? coordinates(id) else { return [] }
+    let egyptian = egyptianEnabled && supportsEgyptian(id)
+    return (0..<count).compactMap { offset in
+      PrayerZone.calendar.date(byAdding: .day, value: offset, to: start).flatMap {
+        PrayerCalc.day($0, at: c, estimatePolar: true, egyptian: egyptian)
+      }
+    }
   }
 
   /// GPS noktası bu kadar uzaktaysa vakitler şehirden değil noktadan hesaplanır.
@@ -88,8 +126,11 @@ enum PrayerTimesService {
   /// Seçili ilçenin vakitleri noktadan hesaplanacaksa nokta; ilçenin Diyanet vakitleri geçerliyse nil.
   static func gpsCoordinates(_ districtId: String) -> PrayerCalc.Coordinates? {
     let source = Locations.prayerDistrictId(districtId)
-    guard let point = Locations.gpsPoint, Locations.prayerDistrictId(point.districtId) == source,
-      let city = coordinates(source) ?? Locations.bundledCoordinates(source),
+    guard let point = Locations.gpsPoint, Locations.prayerDistrictId(point.districtId) == source else { return nil }
+    if source == Locations.gpsId || (egyptianEnabled && supportsEgyptian(source)) { return .init(lat: point.lat, lon: point.lon) }
+    if let district = Locations.district(point.districtId), Locations.state(district.state_id)?.countryId == Locations.turkeyId { return nil }
+    guard
+      let city = Locations.bundledCoordinates(source) ?? coordinates(source),
       LocationWatch.distanceKm(city.lat, city.lon, point.lat, point.lon) > gpsThresholdKm
     else { return nil }
     return .init(lat: point.lat, lon: point.lon)
@@ -98,9 +139,11 @@ enum PrayerTimesService {
   /// Saatleri GPS noktasından hesaplar; tarih ve Hicri alanlar Diyanet gününden kalır. Hesaplanamayan gün (yüksek enlem)
   /// olduğu gibi döner. Sonuç asla diske yazılmaz.
   static func applyGPS(_ days: [PrayerDay], districtId: String) -> [PrayerDay] {
-    guard let c = gpsCoordinates(districtId) else { return days }
+    let egyptian = egyptianEnabled && supportsEgyptian(districtId)
+    let city = egyptian ? Locations.bundledCoordinates(districtId) ?? coordinates(districtId) : nil
+    guard let c = gpsCoordinates(districtId) ?? city else { return days }
     return days.map { day in
-      guard let date = day.localDay, let computed = PrayerCalc.day(date, at: c) else { return day }
+      guard let date = day.localDay, let computed = PrayerCalc.day(date, at: c, egyptian: egyptian) else { return day }
       var out = day
       out.times = computed.times
       return out
@@ -142,7 +185,7 @@ enum PrayerTimesService {
   /// ezanvakti.imsakiyem.com. İkisi de aynı JSON biçimini döner.
   private static func fetch(districtId: String, range: String) async -> [PrayerDay]? {
     let sources = [
-      URL(string: APIClient.shared.baseURL.absoluteString + "/prayer/times/\(districtId)/\(range)"),
+      URL(string: APIClient.shared.baseURL.absoluteString + "/prayer/times/\(districtId)/\(range)?startDate=\(PrayerZone.dayKey(now()))"),
       baseURL.appendingPathComponent("prayer-times/\(districtId)/\(range)"),
     ].compactMap { $0 }
     for url in sources {
@@ -162,11 +205,18 @@ enum PrayerTimesService {
   /// kapsadığından Ocak'tan önce gelecek Ramazan için boş dönebilir.
   static func imsakiye(districtId: String, window: RamadanWindow) async throws -> [PrayerDay] {
     let sourceId = Locations.prayerDistrictId(districtId)
+    func local() throws -> [PrayerDay] {
+      let days = localDays(sourceId, start: window.start, count: window.days)
+      guard !days.isEmpty else { throw URLError(.cannotLoadFromNetwork) }
+      return days
+    }
+    if sourceId == Locations.gpsId { return try local() }
     let key = "@salah_imsakiye_v1_\(sourceId)_\(window.hijriYear)"
     let keep = window.hijriYear != RamadanPlan.previewHijriYear
     if keep, let saved = LocalStore.decode([PrayerDay].self, key), saved.count >= 29 { return applyGPS(saved, districtId: sourceId) }
-    guard !DebugLaunch.isIsolated, let year = await fetch(districtId: sourceId, range: "yearly") else { throw URLError(.cannotLoadFromNetwork) }
+    guard !DebugLaunch.isIsolated, let year = await fetch(districtId: sourceId, range: "yearly") else { return try local() }
     let days = RamadanPlan.imsakiye(year, window: window, calendar: PrayerZone.calendar)
+    if days.isEmpty { return try local() }
     if keep, days.count >= 29 { LocalStore.encode(days, for: key) }
     return applyGPS(days, districtId: sourceId)
   }
@@ -193,7 +243,7 @@ enum PrayerTimesService {
   static func today(districtId: String) async -> PrayerDay? {
     let days = await upcomingDays(districtId: districtId)
     let today = PrayerZone.calendar.startOfDay(for: now())
-    return days.first { $0.localDay == today } ?? days.first
+    return days.first { $0.localDay == today }
   }
 
   // MARK: - Cache

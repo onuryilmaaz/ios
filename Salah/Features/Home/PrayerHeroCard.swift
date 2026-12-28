@@ -281,8 +281,10 @@ private struct TimeDetail: View {
         Text(t("toolsHub.travel")).font(.headline).foregroundStyle(colors.textSecondary)
         if let origin = LocalStore.string("trip.origin")?.components(separatedBy: "|"), origin.count == 3 {
           LibraryAction(icon: "location-outline", label: t("toolsHub.restore") + " · " + (Locations.district(origin[1])?.name ?? "")) {
-            Locations.select(stateId: origin[0], districtId: origin[1], source: origin[2])
-            LocalStore.remove("trip.origin")
+            let point = LocalStore.decode(Locations.GPSPoint.self, "trip.gps")
+            let gps = point.flatMap { $0.districtId == origin[1] ? PrayerCalc.Coordinates(lat: $0.lat, lon: $0.lon) : nil }
+            Locations.select(stateId: origin[0], districtId: origin[1], source: origin[2], gps: gps)
+            LocalStore.remove("trip.origin", "trip.gps")
             dismiss()
           }
         } else {

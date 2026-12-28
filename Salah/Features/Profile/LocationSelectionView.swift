@@ -9,7 +9,7 @@ struct LocationSelectionView: View {
   @State private var countryId: String = Locations.selectedCountryId
   @State private var stateId: String? = Locations.selectedStateId
   @State private var districtId: String? = LocalStore.string(Locations.districtIdKey)
-  @State private var step: Step = Locations.selectedStateId == nil ? .state : .district
+  @State private var step: Step = Locations.selectedDistrictId == Locations.gpsId ? .country : (Locations.selectedStateId == nil ? .state : .district)
   @State private var query = ""
 
   private enum Step { case country, state, district }
@@ -193,6 +193,7 @@ struct LocationSelectionView: View {
          note: region.map(Locations.displayName)) {
       let previous = Locations.selectedDistrictId
       if travel, district._id != previous, let state = Locations.selectedStateId ?? Locations.district(previous)?.state_id {
+        LocalStore.set(LocalStore.string(Locations.gpsPointKey), for: "trip.gps")
         LocalStore.set([state, previous, LocalStore.string(Locations.sourceKey) ?? "manual"].joined(separator: "|"), for: "trip.origin")
       }
       Locations.select(stateId: district.state_id, districtId: district._id, source: "manual")

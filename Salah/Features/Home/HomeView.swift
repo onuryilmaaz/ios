@@ -10,12 +10,14 @@ final class HomeModel {
 
   func load() async {
     let districtId = Locations.selectedDistrictId
+    let revision = LocationChanges.shared.nonce
     locationName = Locations.selectedDisplayName
+    today = PrayerTimesService.cachedDays(districtId: districtId).first { $0.localDay == PrayerZone.calendar.startOfDay(for: Date()) }
     if today == nil { isLoading = true }
     defer { isLoading = false }
     let day = await PrayerTimesService.today(districtId: districtId)
-    guard Locations.selectedDistrictId == districtId else { return }
-    if let day { today = day }
+    guard Locations.selectedDistrictId == districtId, revision == LocationChanges.shared.nonce else { return }
+    today = day
     WidgetSync.updatePrayer(today?.times)
     // Kilit ekranı ilham widget'ı kart gizliyken de dolsun (kart görünürse kendisi yazar).
     if inspirationFilledOn != localDateString(),
