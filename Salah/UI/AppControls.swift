@@ -126,10 +126,9 @@ struct AppSlider: View {
           .offset(x: sign * fraction * span)
       }
       .frame(maxHeight: .infinity)
-      .contentShape(.rect)
-      .gesture(
-        DragGesture(minimumDistance: 0).onChanged { drag in
-          let x = direction == .rightToLeft ? width - drag.location.x : drag.location.x
+      .overlay(
+        HorizontalTouchArea { location in
+          let x = direction == .rightToLeft ? width - location : location
           let f = min(1, max(0, (x - thumb / 2) / span))
           var next = range.lowerBound + f * (range.upperBound - range.lowerBound)
           if let step, step > 0 {
@@ -157,6 +156,49 @@ struct AppSlider: View {
     let span = range.upperBound - range.lowerBound
     guard span > 0 else { return 0 }
     return CGFloat(min(1, max(0, (v - range.lowerBound) / span)))
+  }
+}
+
+/// Kaydırıcının dokunma alanı: dokunma ve yatay sürükleme. Dikey hareket sayfaya kalır, değer değişmez
+/// (SwiftUI `DragGesture` yön ayırmaz ve sayfa kaydırmasını yutar).
+private struct HorizontalTouchArea: UIViewRepresentable {
+  /// Parmağın soldan uzaklığı (pt).
+  var onTouch: (CGFloat) -> Void
+
+  func makeCoordinator() -> Coordinator { Coordinator(onTouch: onTouch) }
+
+  func makeUIView(context: Context) -> UIView {
+    let view = UIView()
+    view.semanticContentAttribute = .forceLeftToRight
+    let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pan(_:)))
+    pan.maximumNumberOfTouches = 1
+    pan.delegate = context.coordinator
+    view.addGestureRecognizer(pan)
+    view.addGestureRecognizer(UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tap(_:))))
+    return view
+  }
+
+  func updateUIView(_ view: UIView, context: Context) { context.coordinator.onTouch = onTouch }
+
+  final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+    var onTouch: (CGFloat) -> Void
+    init(onTouch: @escaping (CGFloat) -> Void) { self.onTouch = onTouch }
+
+    @objc func pan(_ gesture: UIPanGestureRecognizer) {
+      guard gesture.state == .began || gesture.state == .changed else { return }
+      onTouch(gesture.location(in: gesture.view).x)
+    }
+    @objc func tap(_ gesture: UITapGestureRecognizer) { onTouch(gesture.location(in: gesture.view).x) }
+
+    func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+      guard let pan = gesture as? UIPanGestureRecognizer else { return true }
+      let move = pan.translation(in: pan.view)
+      return abs(move.x) > abs(move.y)
+    }
+    /// Sayfa kaydırması ve geri kaydırma, bu hareketin yatay olmadığı anlaşılınca başlar.
+    func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+      gesture is UIPanGestureRecognizer && other is UIPanGestureRecognizer
+    }
   }
 }
 

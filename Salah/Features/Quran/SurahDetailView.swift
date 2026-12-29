@@ -391,7 +391,7 @@ struct SurahDetailView: View {
       VStack(alignment: .leading, spacing: 3.5) {
         if settings.showArabic {
           if let text = verse.transcription, !text.isEmpty {
-            Text(text).font(.system(size: 24 * arabicScale)).lineSpacing(26 * arabicScale).foregroundStyle(p.primary)
+            Text(text).font(.system(size: 24 * meal)).lineSpacing(26 * meal).foregroundStyle(p.primary)
           }
           if wordMode(settings), let words = model.words[verse.verse_number], !words.isEmpty {
             wordGrid(words, verse: verse, scale: arabicScale, palette: p).padding(.vertical, 4)
