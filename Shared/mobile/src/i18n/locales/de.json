@@ -1530,7 +1530,11 @@
     "holdUpright": "Halte das Handy aufrecht und schwenke die Kamera umher",
     "cameraDenied": "Kein Kamerazugriff. Erlaube ihn in den Einstellungen, um die Qibla-Richtung in der Kamera zu sehen.",
     "cameraUnavailable": "Kamera nicht verfügbar.",
-    "openSettings": "Einstellungen öffnen"
+    "openSettings": "Einstellungen öffnen",
+    "calibrateTitle": "Kompass muss kalibriert werden",
+    "calibrateBody": "Bewege das Handy mehrmals in Form einer 8. Halte es von Magnethüllen und Metallgegenständen fern.",
+    "approximate": "Die Qibla liegt ungefähr in dieser Richtung",
+    "magneticNorth": "Der geografische Norden ist nicht verfügbar, die Richtung kann um einige Grad abweichen. Aktiviere die Kompasskalibrierung in den Einstellungen unter den Systemdiensten der Ortungsdienste."
   },
   "quran": {
     "clearSearch": "Suche löschen",

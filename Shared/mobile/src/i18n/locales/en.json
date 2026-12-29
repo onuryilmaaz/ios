@@ -1548,7 +1548,11 @@
     "holdUpright": "Hold your phone upright and look around with the camera",
     "cameraDenied": "Camera access is off. Allow it in Settings to see the Qibla direction through the camera.",
     "cameraUnavailable": "Camera isn't available.",
-    "openSettings": "Open Settings"
+    "openSettings": "Open Settings",
+    "calibrateTitle": "Compass needs calibration",
+    "calibrateBody": "Move your phone in a figure 8 a few times. Keep it away from magnetic cases and metal objects.",
+    "approximate": "The Qibla is roughly this way",
+    "magneticNorth": "True north is unavailable, so the direction may be off by a few degrees. Turn on compass calibration in Settings, under Location Services system services."
   },
   "quran": {
     "clearSearch": "Clear search",

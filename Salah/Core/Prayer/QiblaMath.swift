@@ -1,5 +1,38 @@
 import Foundation
 
+enum QiblaQuality { case good, uncalibrated, magneticNorth }
+
+/// Telefonun duruşu. Dünya: x kuzey, y batı, z yukarı.
+struct QiblaAttitude {
+  struct Axis {
+    let north, west, up: Double
+    var reversed: Axis { .init(north: -north, west: -west, up: -up) }
+    /// Eksen dikeye yakınsa yatay bir yönü yoktur.
+    var heading: Double? {
+      abs(up) <= 0.85 ? QiblaMath.normalize(atan2(-west, north) * 180 / .pi) : nil
+    }
+  }
+  /// Ekranın üst kenarı olan cihaz ekseni.
+  enum TopEdge { case y, minusY, x, minusX }
+
+  /// Ekranın üst kenarı ve arka kamera.
+  let top, camera: Axis
+
+  /// x, y, z: cihaz eksenlerinin dünya karşılığı (dönüş matrisinin satırları).
+  init(x: Axis, y: Axis, z: Axis, topEdge: TopEdge) {
+    switch topEdge {
+    case .y: top = y
+    case .minusY: top = y.reversed
+    case .x: top = x
+    case .minusX: top = x.reversed
+    }
+    camera = z.reversed
+  }
+
+  /// Düzken üst kenar, dik tutulurken arka kamera.
+  func heading(upright: Bool) -> Double? { (upright ? camera : top).heading }
+}
+
 /// RN qibla.service.ts ile aynı Kâbe koordinatları ve başlangıç doğrultusu.
 enum QiblaMath {
   static let latitude = 21.422487
@@ -38,6 +71,17 @@ enum QiblaMath {
     return nil
   }
 
+  /// Histerezis: 30° üstünde ayar ister, 25° ve altında düzelir.
+  static func quality(previous: QiblaQuality, trueHeading: Double, accuracy: Double) -> QiblaQuality {
+    if accuracy > (previous == .uncalibrated ? 25 : 30) { return .uncalibrated }
+    return trueHeading.isFinite && trueHeading >= 0 ? .good : .magneticNorth
+  }
+
+  /// Histerezis: üst kenarın yukarı bileşeni 0.75 üstünde dik, 0.65 altında düz.
+  static func upright(previous: Bool, topUp: Double) -> Bool {
+    previous ? topUp >= 0.65 : topUp > 0.75
+  }
+
   struct Alignment: Equatable {
     let delta: Double
     var aligned: Bool { abs(delta) < 5 }
@@ -49,12 +93,14 @@ enum QiblaMath {
     enum Event: Equatable { case selection, success }
     private var previousZone = 0
     private var wasAligned = false
-    mutating func update(_ alignment: Alignment) -> [Event] {
+    /// reliable değilse success bekler; ölçüm düzelince hâlâ hizalıysa gelir.
+    mutating func update(_ alignment: Alignment, reliable: Bool = true) -> [Event] {
+      let aligned = alignment.aligned && reliable
       var events: [Event] = []
       if alignment.zone > previousZone { events.append(.selection) }
-      if alignment.aligned && !wasAligned { events.append(.success) }
+      if aligned && !wasAligned { events.append(.success) }
       previousZone = alignment.zone
-      wasAligned = alignment.aligned
+      wasAligned = aligned
       return events
     }
   }

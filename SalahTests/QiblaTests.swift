@@ -169,4 +169,134 @@ struct QiblaLifecycleTests {
     #expect(store.state == .ready)
     store.stop()
   }
+
+  @Test func needleReachesTargetAfterEventsStop() async throws {
+    let sensor = FakeQiblaSensor()
+    let store = QiblaStore(sensor: sensor, timeoutAfter: nil, feedback: { _ in })
+    store.start()
+    sensor.location()
+    sensor.heading(350)
+    sensor.heading(80)
+    #expect(store.heading == 350)
+    try await wait { abs(store.heading - 440) < 1e-9 }
+    #expect(abs(store.heading - 440) < 1e-9)
+    store.stop()
+  }
+
+  @Test func uncalibratedCompassIsNeverAlignedAndSucceedsOnceAfterRecovery() {
+    let sensor = FakeQiblaSensor()
+    var events: [QiblaMath.Feedback.Event] = []
+    let store = QiblaStore(sensor: sensor, timeoutAfter: nil, feedback: { events.append($0) })
+    store.start()
+    sensor.location()
+    sensor.heading(151.62058989805803, accuracy: 45)
+    #expect(store.state == .ready && store.quality == .uncalibrated)
+    #expect(store.alignment.aligned && !store.aligned && !events.contains(.success))
+    sensor.heading(151.62058989805803, accuracy: 28)
+    #expect(store.quality == .uncalibrated && !events.contains(.success))
+    sensor.heading(151.62058989805803, accuracy: 20)
+    sensor.heading(151.62058989805803, accuracy: 20)
+    #expect(store.aligned && events.filter { $0 == .success }.count == 1)
+    store.stop()
+  }
+
+  @Test func qualityUsesHysteresisAndReportsMagneticNorth() {
+    func quality(_ previous: QiblaQuality, _ accuracy: Double, trueHeading: Double = 10) -> QiblaQuality {
+      QiblaMath.quality(previous: previous, trueHeading: trueHeading, accuracy: accuracy)
+    }
+    #expect(quality(.good, 28) == .good)
+    #expect(quality(.good, 30) == .good)
+    #expect(quality(.good, 31) == .uncalibrated)
+    #expect(quality(.uncalibrated, 26) == .uncalibrated)
+    #expect(quality(.uncalibrated, 25) == .good)
+    #expect(quality(.good, 5, trueHeading: -1) == .magneticNorth)
+    #expect(quality(.good, 45, trueHeading: -1) == .uncalibrated)
+
+    let sensor = FakeQiblaSensor()
+    let store = QiblaStore(sensor: sensor, timeoutAfter: nil, feedback: { _ in })
+    store.start()
+    sensor.location()
+    sensor.send(.heading(trueHeading: -1, magneticHeading: 151.62058989805803, accuracy: 1))
+    #expect(store.quality == .magneticNorth && !store.aligned)
+    store.stop()
+    store.start()
+    #expect(store.quality == .good)
+    store.stop()
+  }
+
+  @Test(arguments: [0.0, 90, 180, 270]) func attitudeGivesSameDirectionFlatAndUpright(direction: Double) throws {
+    for pitch in [0.0, 45, 60, 90] {
+      let pose = attitude(direction, pitch: pitch)
+      let upright = QiblaMath.upright(previous: false, topUp: pose.top.up)
+      #expect(upright == (pitch >= 60))
+      let value = try #require(pose.heading(upright: upright))
+      #expect(abs(QiblaMath.delta(bearing: direction, heading: value)) < 1e-9)
+    }
+  }
+
+  @Test func uprightUsesHysteresis() {
+    #expect(!QiblaMath.upright(previous: false, topUp: 0.7))
+    #expect(!QiblaMath.upright(previous: false, topUp: 0.75))
+    #expect(QiblaMath.upright(previous: false, topUp: 0.76))
+    #expect(QiblaMath.upright(previous: true, topUp: 0.7))
+    #expect(QiblaMath.upright(previous: true, topUp: 0.65))
+    #expect(!QiblaMath.upright(previous: true, topUp: 0.64))
+  }
+
+  @Test func switchesToCameraAxisWithoutJumpingAndBack() async throws {
+    let sensor = FakeQiblaSensor()
+    let store = QiblaStore(sensor: sensor, timeoutAfter: nil, feedback: { _ in })
+    store.start()
+    sensor.location()
+    sensor.heading(10)
+    sensor.send(.attitude(attitude(90, pitch: 90), trueNorth: true))
+    #expect(store.heading == 10 && store.quality == .good)
+    try await wait { abs(store.heading - 90) < 1e-9 }
+    #expect(abs(store.heading - 90) < 1e-9)
+    sensor.send(.attitude(attitude(10, pitch: 0), trueNorth: true))
+    try await wait { abs(store.heading - 10) < 1e-9 }
+    #expect(abs(store.heading - 10) < 1e-9)
+    store.stop()
+  }
+
+  @Test func badQualityBlocksAlignmentWhileUpright() async throws {
+    let sensor = FakeQiblaSensor()
+    var events: [QiblaMath.Feedback.Event] = []
+    let store = QiblaStore(sensor: sensor, timeoutAfter: nil, feedback: { events.append($0) })
+    let bearing = 151.62058989805803
+    store.start()
+    sensor.location()
+    sensor.heading(bearing, accuracy: 45)
+    sensor.send(.attitude(attitude(bearing, pitch: 90), trueNorth: true))
+    #expect(store.quality == .uncalibrated && !store.aligned && !events.contains(.success))
+    store.stop()
+    store.start()
+    sensor.location()
+    sensor.heading(0)
+    sensor.send(.attitude(attitude(bearing, pitch: 90), trueNorth: false))
+    try await wait { store.alignment.aligned }
+    #expect(store.quality == .magneticNorth && !store.aligned && !events.contains(.success))
+    // Kamera görünümünde telefon düze yakın olsa da aynı kural.
+    store.setCamera(true)
+    sensor.send(.attitude(attitude(bearing, pitch: 45), trueNorth: false))
+    #expect(store.quality == .magneticNorth && !store.aligned && store.cameraUpright)
+    sensor.send(.attitude(attitude(bearing, pitch: 0), trueNorth: false))
+    #expect(!store.cameraUpright)
+    store.setCamera(false)
+    store.stop()
+  }
+
+  /// Kuzeyden `direction` dereceye bakan, üst kenarı `pitch` derece kaldırılmış telefon.
+  private func attitude(_ direction: Double, pitch: Double) -> QiblaAttitude {
+    let d = direction * .pi / 180, p = pitch * .pi / 180
+    return QiblaAttitude(
+      x: .init(north: -sin(d), west: -cos(d), up: 0),
+      y: .init(north: cos(p) * cos(d), west: -cos(p) * sin(d), up: sin(p)),
+      z: .init(north: -sin(p) * cos(d), west: sin(p) * sin(d), up: cos(p)),
+      topEdge: .y)
+  }
+
+  private func wait(_ done: () -> Bool) async throws {
+    for _ in 0..<500 where !done() { try await Task.sleep(for: .milliseconds(10)) }
+  }
 }

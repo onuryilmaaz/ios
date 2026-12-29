@@ -1530,7 +1530,11 @@
     "holdUpright": "Pegang telefon secara menegak dan halakan kamera ke sekeliling",
     "cameraDenied": "Akses kamera dimatikan. Benarkannya dalam Tetapan untuk melihat arah Kiblat melalui kamera.",
     "cameraUnavailable": "Kamera tidak tersedia.",
-    "openSettings": "Buka Tetapan"
+    "openSettings": "Buka Tetapan",
+    "calibrateTitle": "Kompas perlu ditentukur",
+    "calibrateBody": "Gerakkan telefon membentuk angka 8 beberapa kali. Jauhkan daripada sarung bermagnet dan objek logam.",
+    "approximate": "Kiblat lebih kurang ke arah ini",
+    "magneticNorth": "Utara benar tidak tersedia, arah mungkin tersasar beberapa darjah. Hidupkan penentukuran kompas dalam Tetapan, di bawah perkhidmatan sistem Perkhidmatan Lokasi."
   },
   "quran": {
     "clearSearch": "Kosongkan carian",

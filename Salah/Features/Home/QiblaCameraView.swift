@@ -1,5 +1,4 @@
 @preconcurrency import AVFoundation
-import CoreMotion
 import SwiftUI
 
 /// Kamera izni: ilk dokunuşta sorar, reddedilmişse Ayarlar'a yönlendirir.
@@ -15,33 +14,6 @@ enum QiblaCameraAccess {
       return false
     }
   }
-}
-
-/// Telefon dik tutulurken arka kameranın baktığı yön (gerçek kuzeyden saat yönünde derece).
-/// CLHeading ekranın üst kenarını ölçer; kamera görünümünde gereken arka kameranın ekseni.
-@MainActor @Observable
-final class QiblaCameraHeading {
-  private(set) var upright = true
-  @ObservationIgnored private let motion = CMMotionManager()
-  @ObservationIgnored var onHeading: ((Double) -> Void)?
-
-  func start() {
-    guard motion.isDeviceMotionAvailable, !motion.isDeviceMotionActive else { return }
-    let frames = CMMotionManager.availableAttitudeReferenceFrames()
-    let frame: CMAttitudeReferenceFrame = frames.contains(.xTrueNorthZVertical) ? .xTrueNorthZVertical : .xMagneticNorthZVertical
-    motion.deviceMotionUpdateInterval = 1 / 30
-    motion.startDeviceMotionUpdates(using: frame, to: .main) { [weak self] data, _ in
-      guard let self, let m = data?.attitude.rotationMatrix else { return }
-      // Satırlar cihaz eksenlerinin dünya karşılığı; kamera -z yönüne bakar. Dünya: x kuzey, y batı, z yukarı.
-      let north = -m.m31, west = -m.m32, up = -m.m33
-      let flat = abs(up) > 0.85
-      if self.upright == flat { self.upright = !flat }
-      guard !flat else { return }
-      self.onHeading?(QiblaMath.normalize(atan2(-west, north) * 180 / .pi))
-    }
-  }
-
-  func stop() { motion.stopDeviceMotionUpdates() }
 }
 
 /// Arka kamera önizlemesi. Görüş açısı, Kâbe işaretinin ekrandaki yerini hesaplamak için dışarı verilir.
@@ -116,7 +88,6 @@ struct QiblaCameraView: View {
   let theme: QiblaTheme
   // Gövde her pusula okumasında yeniden kurulur; oturum yalnız ilk açılışta oluşur.
   @State private var camera: QiblaCameraSession?
-  @State private var heading: QiblaCameraHeading?
   private var store: QiblaStore { .shared }
 
   var body: some View {
@@ -124,7 +95,7 @@ struct QiblaCameraView: View {
       let width = geometry.size.width, height = geometry.size.height
       let alignment = store.alignment
       let half = camera?.halfTangent(width: width, height: height) ?? tan(25 * .pi / 180)
-      let upright = heading?.upright ?? true
+      let upright = store.cameraUpright
       let offset = abs(alignment.delta) < 89 ? tan(alignment.delta * .pi / 180) / half * width / 2 : .infinity * (alignment.delta < 0 ? -1 : 1)
       let visible = abs(offset) < width / 2 - 36
       ZStack {
@@ -140,7 +111,7 @@ struct QiblaCameraView: View {
           .accessibilityHidden(true)
         if store.state == .ready && upright {
           if visible {
-            marker(aligned: alignment.aligned)
+            marker(aligned: store.aligned)
               .offset(x: offset)
               .animation(reduceMotion ? nil : .interactiveSpring(response: 0.25), value: offset)
           } else {
@@ -168,17 +139,13 @@ struct QiblaCameraView: View {
     .background(Color.black)
     .onAppear {
       let session = camera ?? QiblaCameraSession()
-      let motion = heading ?? QiblaCameraHeading()
       camera = session
-      heading = motion
-      motion.onHeading = { store.setCameraHeading($0) }
-      motion.start()
+      store.setCamera(true)
       session.start()
     }
     .onDisappear {
-      heading?.stop()
       camera?.stop()
-      store.setCameraHeading(nil)
+      store.setCamera(false)
     }
   }
 

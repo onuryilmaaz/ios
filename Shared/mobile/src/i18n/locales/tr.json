@@ -1548,7 +1548,11 @@
     "holdUpright": "Telefonu dik tutup kamerayı çevrende gezdir",
     "cameraDenied": "Kamera izni verilmedi. Kâbe yönünü kamerada görmek için Ayarlar'dan izin verebilirsin.",
     "cameraUnavailable": "Kamera kullanılamıyor.",
-    "openSettings": "Ayarları aç"
+    "openSettings": "Ayarları aç",
+    "calibrateTitle": "Pusula ayar istiyor",
+    "calibrateBody": "Telefonu havada 8 çizerek birkaç kez çevir. Mıknatıslı kılıf ve metal eşyalardan uzak tut.",
+    "approximate": "Kıble yaklaşık bu yönde",
+    "magneticNorth": "Gerçek kuzey alınamadı, yön birkaç derece sapabilir. Ayarlar'da konum servislerinin sistem hizmetlerinden pusula ayarını aç."
   },
   "quran": {
     "clearSearch": "Aramayı temizle",

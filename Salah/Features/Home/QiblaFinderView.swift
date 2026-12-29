@@ -17,7 +17,12 @@ struct QiblaFinderView: View {
         header
         if showsCamera {
           Spacer()
-          if store.state == .ready { direction(store.alignment).padding(.horizontal, 21).padding(.bottom, 24) }
+          if store.state == .ready {
+            if store.quality != .good {
+              QiblaWarningCard(theme: theme, quality: store.quality).frame(maxWidth: 420).padding(.horizontal, 21).padding(.bottom, 10)
+            }
+            direction(store.alignment).padding(.horizontal, 21).padding(.bottom, 24)
+          }
         } else {
           content
         }
@@ -109,13 +114,10 @@ struct QiblaFinderView: View {
       // Geniş yatay ekran (Duo açık): kadran solda, açı ve seçiciler sağda.
       if geometry.size.width >= ReadableLayout.splitMinWidth && geometry.size.width > geometry.size.height {
         HStack(spacing: 28) {
-          QiblaDial(size: min(geometry.size.height * 0.86, 400), theme: theme, heading: store.heading, alignment: alignment)
+          QiblaDial(size: min(geometry.size.height * 0.86, 400), theme: theme, heading: store.heading, alignment: alignment, aligned: store.aligned)
             .tourAnchor("qibla.dial")
           VStack(spacing: 21) {
-            VStack(spacing: 2) {
-              Text(t("qibla.angle")).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
-              Text("\(Int(store.bearing.rounded()))°").font(.system(size: 60, weight: .light)).monospacedDigit().foregroundStyle(theme.accent)
-            }
+            angleHeader
             direction(alignment)
             picker
           }
@@ -126,12 +128,9 @@ struct QiblaFinderView: View {
       ScrollViewReader { proxy in
       ScrollView {
         VStack(spacing: 0) {
-          VStack(spacing: 2) {
-            Text(t("qibla.angle")).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
-            Text("\(Int(store.bearing.rounded()))°").font(.system(size: 60, weight: .light)).monospacedDigit().foregroundStyle(theme.accent)
-          }.padding(.top, 8)
+          angleHeader.padding(.horizontal, 21).padding(.top, 8)
           Spacer(minLength: 14)
-          QiblaDial(size: size, theme: theme, heading: store.heading, alignment: alignment)
+          QiblaDial(size: size, theme: theme, heading: store.heading, alignment: alignment, aligned: store.aligned)
             .tourAnchor("qibla.dial")
           Spacer(minLength: 14)
           direction(alignment).padding(.horizontal, 21)
@@ -143,13 +142,29 @@ struct QiblaFinderView: View {
     }
   }
 
+  /// Uyarı kartı başlığın yerine geçer; gizli başlık yüksekliği tutar, kadran zıplamaz.
+  private var angleHeader: some View {
+    let good = store.quality == .good
+    return ZStack {
+      VStack(spacing: 2) {
+        Text(t("qibla.angle")).font(.system(size: 13, weight: .medium)).foregroundStyle(theme.muted)
+        Text("\(Int(store.bearing.rounded()))°").font(.system(size: 60, weight: .light)).monospacedDigit().foregroundStyle(theme.accent)
+      }
+      .opacity(good ? 1 : 0)
+      .accessibilityHidden(!good)
+      if !good { QiblaWarningCard(theme: theme, quality: store.quality) }
+    }
+  }
+
   private func direction(_ alignment: QiblaMath.Alignment) -> some View {
-    let aligned = alignment.aligned
+    let aligned = store.aligned
+    // Sapma küçük ama pusula güvenilmez: yalnız "yaklaşık" denir.
+    let approximate = alignment.aligned && !aligned
     let ink = aligned ? theme.onAccent : theme.ink
     return HStack(spacing: 7) {
-      Ionicon(aligned ? "checkmark-circle" : alignment.delta > 0 ? "arrow-redo-outline" : "arrow-undo-outline",
+      Ionicon(approximate ? "compass-outline" : aligned ? "checkmark-circle" : alignment.delta > 0 ? "arrow-redo-outline" : "arrow-undo-outline",
         size: aligned ? 18 : 17, color: ink)
-      Text(t(aligned ? "qibla.aligned" : alignment.delta > 0 ? "qibla.turnRight" : "qibla.turnLeft", ["deg": Int(abs(alignment.delta).rounded())]))
+      Text(t(approximate ? "qibla.approximate" : aligned ? "qibla.aligned" : alignment.delta > 0 ? "qibla.turnRight" : "qibla.turnLeft", ["deg": Int(abs(alignment.delta).rounded())]))
         .font(.system(size: 15, weight: .bold)).monospacedDigit().foregroundStyle(ink)
         .multilineTextAlignment(.center)
     }.padding(.horizontal, 22).frame(minHeight: 52)
@@ -323,14 +338,15 @@ private struct QiblaDial: View {
   let theme: QiblaTheme
   let heading: Double
   let alignment: QiblaMath.Alignment
+  let aligned: Bool
   private var scale: Double { size / 320 }
 
   var body: some View {
     ZStack {
       Circle().fill(theme.surface)
-      Circle().stroke(alignment.aligned ? theme.accent : theme.idleRim, lineWidth: 2)
+      Circle().stroke(aligned ? theme.accent : theme.idleRim, lineWidth: 2)
       QiblaMotif(theme: theme).rotationEffect(.degrees(-heading))
-      if theme.motif == .mihrab { QiblaArch(theme: theme, aligned: alignment.aligned) }
+      if theme.motif == .mihrab { QiblaArch(theme: theme, aligned: aligned) }
       ForEach(Array(["n", "e", "s", "w"].enumerated()), id: \.offset) { index, key in
         let point = dialPoint(theme.cardinalRadius * scale, Double(index) * 90 - heading)
         Text(t("qibla.\(key)")).font(.system(size: index == 0 ? 16 : 15, weight: index == 0 ? .bold : .semibold))
@@ -348,12 +364,12 @@ private struct QiblaDial: View {
       .rotationEffect(.degrees(alignment.delta))
       .offset(y: theme.centerOffset * scale)
 
-      if alignment.aligned && !reduceMotion && DebugLaunch.qibla == nil {
+      if aligned && !reduceMotion && DebugLaunch.qibla == nil {
         QiblaPulse(radius: theme.centerRadius * scale, color: theme.accent).offset(y: theme.centerOffset * scale)
       }
       center
-        .scaleEffect(alignment.aligned && !reduceMotion ? 1.08 : 1)
-        .animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.6), value: alignment.aligned)
+        .scaleEffect(aligned && !reduceMotion ? 1.08 : 1)
+        .animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.6), value: aligned)
         .offset(y: theme.centerOffset * scale)
     }
     .frame(width: size, height: size)
@@ -361,7 +377,7 @@ private struct QiblaDial: View {
     .environment(\.layoutDirection, .leftToRight)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(t("qibla.title"))
-    .accessibilityValue(t(alignment.aligned ? "qibla.aligned" : alignment.delta > 0 ? "qibla.turnRight" : "qibla.turnLeft", ["deg": Int(abs(alignment.delta).rounded())]))
+    .accessibilityValue(t(aligned ? "qibla.aligned" : alignment.aligned ? "qibla.approximate" : alignment.delta > 0 ? "qibla.turnRight" : "qibla.turnLeft", ["deg": Int(abs(alignment.delta).rounded())]))
   }
 
   private var kaaba: some View {
@@ -376,7 +392,6 @@ private struct QiblaDial: View {
 
   private var center: some View {
     let radius = theme.centerRadius * scale
-    let aligned = alignment.aligned
     return ZStack {
       Circle().fill(theme.background)
       if theme.isLight { Circle().stroke(theme.idleRim, lineWidth: 1) }
@@ -403,5 +418,60 @@ private struct QiblaPulse: View {
         }
       }
     }.allowsHitTesting(false).accessibilityHidden(true)
+  }
+}
+
+/// Pusula güvenilmezken gösterilen uyarı: ayar hareketi ya da gerçek kuzey notu.
+private struct QiblaWarningCard: View {
+  let theme: QiblaTheme
+  let quality: QiblaQuality
+
+  var body: some View {
+    let calibrate = quality == .uncalibrated
+    HStack(spacing: 14) {
+      if calibrate {
+        QiblaFigureEight(theme: theme)
+      } else {
+        Ionicon("warning-outline", size: 28, color: theme.accent)
+      }
+      VStack(alignment: .leading, spacing: 3) {
+        if calibrate {
+          Text(t("qibla.calibrateTitle")).font(.system(size: 15, weight: .semibold)).foregroundStyle(theme.ink)
+        }
+        Text(t(calibrate ? "qibla.calibrateBody" : "qibla.magneticNorth")).font(.system(size: 13)).foregroundStyle(theme.muted)
+      }
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .padding(14)
+    .background(theme.surface, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).strokeBorder(theme.idleRim, lineWidth: 1))
+    .accessibilityElement(children: .combine)
+  }
+}
+
+/// 8 çizen yol ve üstünde dolaşan telefon.
+private struct QiblaFigureEight: View {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  let theme: QiblaTheme
+
+  var body: some View {
+    TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { timeline in
+      let progress = reduceMotion ? 0.12 : timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.4) / 2.4
+      Canvas { context, size in
+        let point = { (turn: Double) in
+          let angle = turn * 2 * .pi
+          return CGPoint(x: size.width / 2 + sin(angle) * (size.width / 2 - 7), y: size.height / 2 + sin(angle * 2) * (size.height / 2 - 10))
+        }
+        var path = Path()
+        path.addLines((0...64).map { point(Double($0) / 64) })
+        context.stroke(path, with: .color(theme.accent.opacity(0.45)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+        let center = point(progress)
+        let phone = Path(roundedRect: CGRect(x: center.x - 5.5, y: center.y - 9, width: 11, height: 18), cornerRadius: 3)
+        context.fill(phone, with: .color(theme.accent))
+      }
+    }
+    .frame(width: 68, height: 48)
+    .accessibilityHidden(true)
   }
 }

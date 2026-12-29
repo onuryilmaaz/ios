@@ -155,6 +155,8 @@ private let innerRadius: CGFloat = 14
 
 private extension View {
   func adminCard() -> some View { modifier(AdminCardStyle()) }
+  /// Satır satır çizilen kartın bir dilimi.
+  func adminCardSegment(first: Bool, last: Bool) -> some View { modifier(AdminCardSegmentStyle(first: first, last: last)) }
 }
 
 private struct AdminCardStyle: ViewModifier {
@@ -163,6 +165,21 @@ private struct AdminCardStyle: ViewModifier {
     content
       .background(tokens.surface, in: .rect(cornerRadius: cardRadius))
       .overlay(RoundedRectangle(cornerRadius: cardRadius).stroke(tokens.line, lineWidth: 1))
+  }
+}
+
+private struct AdminCardSegmentStyle: ViewModifier {
+  @Environment(\.tokens) private var tokens
+  let first: Bool
+  let last: Bool
+  func body(content: Content) -> some View {
+    let top = first ? cardRadius : 0, bottom = last ? cardRadius : 0
+    let shape = UnevenRoundedRectangle(topLeadingRadius: top, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: top)
+    content
+      .background(tokens.surface, in: shape)
+      // Ara dilimlerde üst/alt çizgi taşırılıp kırpılır; yalnız yanlar kalır.
+      .overlay { shape.strokeBorder(tokens.line, lineWidth: 1).padding(.top, first ? 0 : -2).padding(.bottom, last ? 0 : -2) }
+      .clipped()
   }
 }
 
@@ -249,7 +266,7 @@ private struct AdminAvatar: View {
     let premium = user.isPremium == true
     ZStack {
       if let url = user.avatarUrl, let u = URL(string: url) {
-        RemoteImage(url: u) { Color.clear }
+        RemoteImage(url: u, maxPixel: size * 3) { Color.clear }
           .frame(width: size, height: size)
           .clipShape(.circle)
       } else {
@@ -527,17 +544,15 @@ struct AdminUsersView: View {
 
       ScrollView {
         LazyVStack(spacing: 0) {
-          if !store.users.isEmpty {
+          // Satırlar doğrudan LazyVStack'te: yalnız görünenler çizilir.
+          ForEach(Array(store.users.enumerated()), id: \.element.id) { index, user in
+            let last = index == store.users.count - 1
             VStack(spacing: 0) {
-              ForEach(Array(store.users.enumerated()), id: \.element.id) { index, user in
-                row(user)
-                  .onAppear { if user.id == store.users.last?.id { Task { await store.load(append: true) } } }
-                if index < store.users.count - 1 {
-                  Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 76)
-                }
-              }
+              row(user)
+              if !last { Rectangle().fill(tokens.line).frame(height: 1).padding(.leading, 76) }
             }
-            .adminCard()
+            .adminCardSegment(first: index == 0, last: last)
+            .onAppear { if index >= store.users.count - 5 { Task { await store.load(append: true) } } }
           }
           if store.loading || store.loadingMore { ProgressView().tint(tokens.accent).padding(.vertical, 14) }
           if store.users.isEmpty && !store.loading {
@@ -1002,12 +1017,20 @@ struct AdminUserDetailView: View {
 extension ISO8601DateFormatter {
   /// Kesirli saniyeli ya da saniyesiz ISO tarih.
   static func lenient(_ s: String) -> Date? {
+    fractional.date(from: s) ?? whole.date(from: s)
+  }
+
+  // Satır başına biçimlendirici yaratılmaz; ayarlandıktan sonra değişmez, yalnız okunur.
+  private nonisolated(unsafe) static let fractional: ISO8601DateFormatter = {
     let f = ISO8601DateFormatter()
     f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    if let d = f.date(from: s) { return d }
+    return f
+  }()
+  private nonisolated(unsafe) static let whole: ISO8601DateFormatter = {
+    let f = ISO8601DateFormatter()
     f.formatOptions = [.withInternetDateTime]
-    return f.date(from: s)
-  }
+    return f
+  }()
 }
 
 // MARK: - Roller

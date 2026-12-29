@@ -1530,7 +1530,11 @@
     "holdUpright": "Pegang ponsel tegak dan arahkan kamera ke sekitar",
     "cameraDenied": "Akses kamera nonaktif. Izinkan di Pengaturan untuk melihat arah kiblat lewat kamera.",
     "cameraUnavailable": "Kamera tidak tersedia.",
-    "openSettings": "Buka Pengaturan"
+    "openSettings": "Buka Pengaturan",
+    "calibrateTitle": "Kompas perlu dikalibrasi",
+    "calibrateBody": "Gerakkan ponsel membentuk angka 8 beberapa kali. Jauhkan dari casing magnetik dan benda logam.",
+    "approximate": "Kiblat kira-kira ke arah ini",
+    "magneticNorth": "Utara sejati tidak tersedia, arah bisa meleset beberapa derajat. Aktifkan kalibrasi kompas di Pengaturan, pada layanan sistem Layanan Lokasi."
   },
   "quran": {
     "clearSearch": "Hapus pencarian",

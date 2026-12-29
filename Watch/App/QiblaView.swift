@@ -7,7 +7,7 @@ import WatchKit
 @Observable
 final class WatchCompass: NSObject, CLLocationManagerDelegate {
   private let manager = CLLocationManager()
-  /// Yumuşatılmış yön (kuzeyden derece); henüz ölçüm yoksa nil.
+  /// Saatin yönü (kuzeyden derece); henüz ölçüm yoksa nil.
   private(set) var heading: Double?
   private(set) var denied = false
   let available = CLLocationManager.headingAvailable()
@@ -17,7 +17,8 @@ final class WatchCompass: NSObject, CLLocationManagerDelegate {
     super.init()
     manager.delegate = self
     manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-    manager.headingFilter = 2
+    manager.headingFilter = kCLHeadingFilterNone
+    manager.distanceFilter = 100
   }
 
   func start() {
@@ -62,14 +63,16 @@ final class WatchCompass: NSObject, CLLocationManagerDelegate {
     let (t, m, a) = (newHeading.trueHeading, newHeading.magneticHeading, newHeading.headingAccuracy)
     Task { @MainActor in
       guard let value = QiblaMath.heading(trueHeading: t, magneticHeading: m, accuracy: a) else { return }
-      self.heading = self.heading.map { QiblaMath.normalize(QiblaMath.smooth(previous: $0, next: value)) } ?? value
+      // Yumuşatma yok: olay kesilince ibre yarı yolda kalmasın.
+      self.heading = value
     }
   }
 
   nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-    // Yalnız gerçek kuzey düzeltmesi için gerekir; ilk konumdan sonra durdurulur (pil).
-    Task { @MainActor in manager.stopUpdatingLocation() }
+    // Gerçek kuzey güncel konum ister; ekran kapanınca stop() durdurur.
   }
+
+  nonisolated func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool { true }
 
   nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 }

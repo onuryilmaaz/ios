@@ -1530,7 +1530,11 @@
     "holdUpright": "Sostén el teléfono en vertical y mira alrededor con la cámara",
     "cameraDenied": "El acceso a la cámara está desactivado. Permítelo en Ajustes para ver la dirección de la Qibla con la cámara.",
     "cameraUnavailable": "La cámara no está disponible.",
-    "openSettings": "Abrir Ajustes"
+    "openSettings": "Abrir Ajustes",
+    "calibrateTitle": "La brújula necesita calibración",
+    "calibrateBody": "Mueve el teléfono en forma de 8 varias veces. Aléjalo de fundas magnéticas y objetos metálicos.",
+    "approximate": "La Qibla está aproximadamente en esta dirección",
+    "magneticNorth": "El norte geográfico no está disponible y la dirección puede desviarse unos grados. Activa la calibración de la brújula en Ajustes, en los servicios del sistema de Localización."
   },
   "quran": {
     "clearSearch": "Limpiar búsqueda",

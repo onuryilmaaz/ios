@@ -1530,7 +1530,11 @@
     "holdUpright": "Tenez votre téléphone droit et regardez autour de vous avec la caméra",
     "cameraDenied": "L'accès à la caméra est désactivé. Autorisez-le dans Réglages pour voir la direction de la Qibla à travers la caméra.",
     "cameraUnavailable": "Caméra indisponible.",
-    "openSettings": "Ouvrir les réglages"
+    "openSettings": "Ouvrir les réglages",
+    "calibrateTitle": "La boussole doit être calibrée",
+    "calibrateBody": "Faites plusieurs fois un 8 dans l'air avec votre téléphone. Éloignez-le des coques magnétiques et des objets métalliques.",
+    "approximate": "La Qibla est à peu près dans cette direction",
+    "magneticNorth": "Le nord géographique est indisponible, la direction peut dévier de quelques degrés. Activez l'étalonnage de la boussole dans les réglages, parmi les services système du service de localisation."
   },
   "quran": {
     "clearSearch": "Effacer la recherche",
