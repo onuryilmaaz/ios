@@ -39,10 +39,13 @@ struct QuranReadingSettings: Codable, Equatable {
   var fontSize: QuranFontSize = .md
   var translationScale = 1.0
   var arabicScale = 1.0
+  /// Latin harfli okunuş.
+  var latinScale = 1.0
   var translationAlign: QuranTextAlign = .start
   var arabicAlign: QuranArabicAlign = .end
   var showTranslation = true
   var showArabic = true
+  var showLatin = true
   var keepScreenOn = false
   var readingTheme: QuranReadingTheme = .light
   var layoutMode: QuranLayout = .verses
@@ -57,16 +60,24 @@ struct QuranReadingSettings: Codable, Equatable {
     let legacy = fontSize.scale
     translationScale = Self.clamp((try? c.decode(Double.self, forKey: .translationScale)) ?? legacy)
     arabicScale = Self.clamp((try? c.decode(Double.self, forKey: .arabicScale)) ?? legacy)
+    // Eski kayıtta yok: Latin yazı mealin boyutunu ve Arapça anahtarını izlerdi.
+    latinScale = Self.clamp((try? c.decode(Double.self, forKey: .latinScale)) ?? translationScale)
     translationAlign = (try? c.decode(QuranTextAlign.self, forKey: .translationAlign)) ?? .start
     arabicAlign = (try? c.decode(QuranArabicAlign.self, forKey: .arabicAlign)) ?? .end
     showTranslation = (try? c.decode(Bool.self, forKey: .showTranslation)) ?? true
     showArabic = (try? c.decode(Bool.self, forKey: .showArabic)) ?? true
-    if !showTranslation && !showArabic { showTranslation = true }
+    showLatin = (try? c.decode(Bool.self, forKey: .showLatin)) ?? showArabic
+    if !showTranslation && !showArabic && !showLatin { showTranslation = true }
     keepScreenOn = (try? c.decode(Bool.self, forKey: .keepScreenOn)) ?? false
     readingTheme = (try? c.decode(QuranReadingTheme.self, forKey: .readingTheme)) ?? .light
     layoutMode = (try? c.decode(QuranLayout.self, forKey: .layoutMode)) ?? .verses
     tajweed = (try? c.decode(Bool.self, forKey: .tajweed)) ?? false
     wordByWord = (try? c.decode(Bool.self, forKey: .wordByWord)) ?? false
+  }
+  /// Yazıyı açar ya da kapatır; görünen son yazı kapanmaz. `hasLatin`: bu metnin Latin okunuşu var mı.
+  mutating func toggle(_ text: WritableKeyPath<Self, Bool>, hasLatin: Bool) {
+    self[keyPath: text].toggle()
+    if !showTranslation && !showArabic && !(hasLatin && showLatin) { self[keyPath: text].toggle() }
   }
   static func clamp(_ value: Double) -> Double { min(scaleRange.upperBound, max(scaleRange.lowerBound, value)) }
 }

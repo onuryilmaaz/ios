@@ -258,22 +258,28 @@ struct SurahDetailView: View {
 
   // MARK: Alt çubuk
 
+  private var hasLatin: Bool { model.verses.contains { !($0.transcription ?? "").isEmpty } }
+
   private func bottomBar(_ settings: QuranReadingSettings) -> some View {
-    VStack(spacing: 6) {
+    let hasLatin = hasLatin
+    return VStack(spacing: 6) {
       if audio.state != .idle || audio.failed { playerRow }
       HStack(spacing: 4) {
-        barButton("book-outline", t("mushaf.title")) {
+        barButton("book-outline", t("mushaf.title"), iconOnly: hasLatin) {
           nav(QuranIndex.shared.page(of: currentID, playingNumber ?? topVisible))
         }
         barToggle(t("quranDetail.translation"), on: settings.showTranslation) {
-          guard !(settings.showTranslation && !settings.showArabic) else { return }
-          QuranReadingStore.shared.updateSettings { $0.showTranslation.toggle() }
+          QuranReadingStore.shared.updateSettings { $0.toggle(\.showTranslation, hasLatin: hasLatin) }
         }
         barToggle(t("quranDetail.arabic"), on: settings.showArabic) {
-          guard !(settings.showArabic && !settings.showTranslation) else { return }
-          QuranReadingStore.shared.updateSettings { $0.showArabic.toggle() }
+          QuranReadingStore.shared.updateSettings { $0.toggle(\.showArabic, hasLatin: hasLatin) }
         }
-        barButton(audio.state == .playing ? "pause" : "play", t(audio.state == .playing ? "surah.pause" : "quranDetail.listen"), accent: true) { listen() }
+        if hasLatin {
+          barToggle(t("quranDetail.latin"), on: settings.showLatin) {
+            QuranReadingStore.shared.updateSettings { $0.toggle(\.showLatin, hasLatin: true) }
+          }
+        }
+        barButton(audio.state == .playing ? "pause" : "play", t(audio.state == .playing ? "surah.pause" : "quranDetail.listen"), accent: true, iconOnly: hasLatin) { listen() }
       }.padding(5).background(tokens.surface, in: .capsule).overlay(Capsule().stroke(tokens.line, lineWidth: 1))
     }
   }
@@ -289,15 +295,15 @@ struct SurahDetailView: View {
     } else { audio.toggle() }
   }
 
-  private func barButton(_ icon: String, _ title: String, accent: Bool = false, action: @escaping () -> Void) -> some View {
+  private func barButton(_ icon: String, _ title: String, accent: Bool = false, iconOnly: Bool = false, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       HStack(spacing: 5) {
         if audio.state == .loading && accent { AppSpinner(size: 14, color: tokens.onAccent) }
         else { Ionicon(icon, size: 15, color: accent ? tokens.onAccent : tokens.accent) }
-        Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? tokens.onAccent : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7)
-      }.padding(.horizontal, 6).frame(maxWidth: .infinity).frame(height: 40)
+        if !iconOnly { Text(title).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(accent ? tokens.onAccent : tokens.textPrimary).lineLimit(1).minimumScaleFactor(0.7) }
+      }.padding(.horizontal, 6).frame(minWidth: 44, maxWidth: iconOnly ? 44 : .infinity).frame(height: 40)
         .background(accent ? tokens.accentFill : .clear, in: .capsule)
-    }.buttonStyle(PressableStyle())
+    }.buttonStyle(PressableStyle()).accessibilityLabel(title)
   }
 
   private func barToggle(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
@@ -367,6 +373,10 @@ struct SurahDetailView: View {
     let active = audio.verses.indices.contains(audio.activeIndex) && audio.verses[audio.activeIndex].id == verse.id
     let arabicScale = settings.arabicScale
     let meal = settings.translationScale
+    let latin = settings.showLatin ? verse.transcription.flatMap { $0.isEmpty ? nil : $0 } : nil
+    // Yalnız Latin açıkken okunuşu olmayan ayet boş kalmasın.
+    let showArabic = settings.showArabic || (latin == nil && !settings.showTranslation)
+    let script = showArabic || latin != nil
     let marked = QuranBookmarkStore.shared.contains(currentID, verse.verse_number)
     let noted = QuranNoteStore.shared.has(currentID, verse.verse_number)
     let center = settings.translationAlign == .center
@@ -389,10 +399,10 @@ struct SurahDetailView: View {
       }.padding(.horizontal, 24).padding(.vertical, 12).background(active ? p.accent.opacity(0.1) : p.canvas)
       Rectangle().fill(p.line).frame(height: 1)
       VStack(alignment: .leading, spacing: 3.5) {
-        if settings.showArabic {
-          if let text = verse.transcription, !text.isEmpty {
-            Text(text).font(.system(size: 24 * meal)).lineSpacing(26 * meal).foregroundStyle(p.primary)
-          }
+        if let latin {
+          Text(latin).font(.system(size: 24 * settings.latinScale)).lineSpacing(26 * settings.latinScale).foregroundStyle(p.primary)
+        }
+        if showArabic {
           if wordMode(settings), let words = model.words[verse.verse_number], !words.isEmpty {
             wordGrid(words, verse: verse, scale: arabicScale, palette: p).padding(.vertical, 4)
           } else {
@@ -400,13 +410,13 @@ struct SurahDetailView: View {
                             size: 22 * arabicScale, centered: settings.arabicAlign == .center).padding(.vertical, 4)
           }
         }
-        if settings.showArabic && settings.showTranslation { Rectangle().fill(p.line).frame(height: 1).padding(.vertical, 7) }
+        if script && settings.showTranslation { Rectangle().fill(p.line).frame(height: 1).padding(.vertical, 7) }
         if settings.showTranslation {
-          let text = settings.showArabic ? "\"\(verse.translation.text)\"" : "\(verse.verse_number). \(verse.translation.text)"
-          Text(text).font(settings.showArabic ? .system(size: 16 * meal, weight: .medium).italic() : .system(size: 16 * meal)).lineSpacing(12 * meal)
-            .foregroundStyle(active ? p.accent : (settings.showArabic ? p.secondary : p.primary))
+          let text = script ? "\"\(verse.translation.text)\"" : "\(verse.verse_number). \(verse.translation.text)"
+          Text(text).font(script ? .system(size: 16 * meal, weight: .medium).italic() : .system(size: 16 * meal)).lineSpacing(12 * meal)
+            .foregroundStyle(active ? p.accent : (script ? p.secondary : p.primary))
             .multilineTextAlignment(center ? .center : .leading).frame(maxWidth: .infinity, alignment: center ? .center : .leading)
-            .padding(.vertical, settings.showArabic ? 0 : 6)
+            .padding(.vertical, script ? 0 : 6)
         }
       }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.vertical, 4)
     }

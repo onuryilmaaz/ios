@@ -91,6 +91,14 @@ struct QuranSettingsView: View {
       Text(QuranFont.text(QuranScripture.basmala)).font(.custom(QuranFont.name, size: 24 * s.arabicScale)).foregroundStyle(look.ink)
         .frame(maxWidth: .infinity, alignment: s.arabicAlign == .center ? .center : .leading).environment(\.layoutDirection, .rightToLeft)
         .padding(12).background(look.canvas, in: .rect(cornerRadius: 14))
+      // Arapça arayüzde Latin okunuş gösterilmez.
+      if Localizer.shared.language != .ar {
+        heading(t("quranSettings.latinSize")).padding(.top, 4)
+        slider(s.latinScale) { v in update { $0.latinScale = v } }
+        Text(preview?.transcription.flatMap { $0.isEmpty ? nil : $0 } ?? "Bismillâhirrahmânirrahîm").font(.system(size: 24 * s.latinScale)).foregroundStyle(look.ink)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(12).background(look.canvas, in: .rect(cornerRadius: 14))
+      }
     }
   }
 

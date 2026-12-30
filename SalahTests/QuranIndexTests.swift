@@ -52,6 +52,24 @@ struct QuranIndexTests {
     notes.set(1, 1, text: "   ")
     #expect(notes.items.isEmpty && saved["QURAN_NOTES_V1"] == "[]")
   }
+  @Test func latinIsSeparateFromArabic() {
+    let old = [#"{"showArabic":false,"translationScale":1.3,"arabicScale":0.9}"#]
+    let store = QuranReadingStore(get: { $0 == "QURAN_SETTINGS_V2" ? old[0] : nil }, write: { _, _ in })
+    #expect(!store.settings.showLatin && store.settings.latinScale == 1.3)
+    store.updateSettings { $0.translationScale = 0.8 }
+    #expect(store.settings.latinScale == 1.3)
+    store.updateSettings { $0.toggle(\.showArabic, hasLatin: true) }
+    #expect(store.settings.showArabic && !store.settings.showLatin)
+    store.updateSettings { $0.toggle(\.showLatin, hasLatin: true) }
+    store.updateSettings { $0.toggle(\.showArabic, hasLatin: true) }
+    store.updateSettings { $0.toggle(\.showTranslation, hasLatin: true) }
+    store.updateSettings { $0.toggle(\.showLatin, hasLatin: true) } // Son yazı kapanmaz.
+    #expect(store.settings.showLatin && !store.settings.showArabic && !store.settings.showTranslation)
+    var meal = QuranReadingSettings()
+    meal.showArabic = false
+    meal.toggle(\.showTranslation, hasLatin: false) // Okunuş yoksa Latin sayılmaz.
+    #expect(meal.showTranslation)
+  }
   @Test func settingsMigrateAndFavorites() {
     let entries = ["QURAN_SETTINGS_V2": #"{"fontSize":"lg"}"#, "QURAN_FAVORITE_SURAHS": "[18,18,200,1]", "QURAN_RECITER": "ea.husary"]
     let store = QuranReadingStore(get: { entries[$0] }, write: { _, _ in })
