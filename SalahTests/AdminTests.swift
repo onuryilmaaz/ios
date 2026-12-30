@@ -23,6 +23,17 @@ struct AdminTests {
     }
   }
 
+  @Test func flagNeedsTwoLetterCountryCode() throws {
+    func flag(_ country: String) throws -> String? {
+      try AdminAPI.decodeUser(Data(#"{"id":"u","email":"u@example.invalid","country":\#(country)}"#.utf8)).flag
+    }
+    #expect(try flag(#""TR""#) == "🇹🇷")
+    #expect(try flag(#""de""#) == "🇩🇪")
+    #expect(try flag(#""Kudüs""#) == nil)
+    #expect(try flag("null") == nil)
+    #expect(user("a").flag == nil)
+  }
+
   @Test func malformedRolesAreAnErrorInsteadOfEmptySuccess() {
     #expect(throws: (any Error).self) { try AdminAPI.decodeRoles(Data(#"{"unexpected":[]}"#.utf8)) }
   }

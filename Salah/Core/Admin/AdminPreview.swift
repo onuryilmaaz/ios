@@ -10,7 +10,7 @@ enum AdminPreview {
       ["id": "o1", "name": "Örnek Dernek", "logoUrl": NSNull(), "role": "teacher", "status": "active", "joinedAt": "2026-12-12T09:00:00Z"],
       ["id": "o2", "name": "Yardım Derneği", "logoUrl": NSNull(), "role": "member", "status": "pending", "joinedAt": "2026-12-10T09:00:00Z"]]
     let user: [String: Any] = ["organizations": orgs, "id": "preview-user", "email": "preview@example.invalid", "username": "ornek",
-      "firstName": "Örnek", "lastName": "Kullanıcı", "roles": ["user", "editor"], "isActive": true, "isPremium": true, "createdAt": "2026-12-12T09:00:00Z",
+      "firstName": "Örnek", "lastName": "Kullanıcı", "roles": ["user", "editor"], "isActive": true, "isPremium": true, "country": "TR", "createdAt": "2026-12-12T09:00:00Z",
       "premiumUntil": "2027-10-18T00:00:00Z"]
     let value: Any
     if path == "/admin/dashboard" {
@@ -30,7 +30,7 @@ enum AdminPreview {
       let matches = search.isEmpty || "Örnek Kullanıcı ornek preview@example.invalid".localizedCaseInsensitiveContains(search)
       let org = URLComponents(string: "https://preview.invalid" + path)?.queryItems?.first { $0.name == "org" }?.value
       let guest: [String: Any] = ["organizations": [[String: Any]](), "id": "preview-guest", "email": "misafir@example.invalid", "username": "misafir",
-        "firstName": "Misafir", "lastName": "Kişi", "roles": ["user"], "isActive": false, "isPremium": false, "createdAt": "2026-11-20T09:00:00Z"]
+        "firstName": "Misafir", "lastName": "Kişi", "roles": ["user"], "isActive": false, "isPremium": false, "country": "DE", "createdAt": "2026-11-20T09:00:00Z"]
       let guestMatches = (search.isEmpty || "Misafir Kişi misafir misafir@example.invalid".localizedCaseInsensitiveContains(search)) && (org == nil || org == "" || org == "none")
       var shown = user
       if org == "none" { shown["organizations"] = [[String: Any]]() }

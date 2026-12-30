@@ -16,6 +16,14 @@ struct AdminUser: Decodable, Identifiable, Equatable {
   var avatarUrl: String?
   var organizations: [AdminUserOrg]?
   var createdAt: String?
+  /// ISO kodu ya da ad; bildirim kaydı olmayan hesapta boş.
+  var country: String?
+
+  /// İki harfli ülke kodunun bayrağı; kod değilse nil.
+  var flag: String? {
+    guard let code = country?.uppercased(), code.utf8.count == 2, code.utf8.allSatisfy({ (65...90).contains($0) }) else { return nil }
+    return String(String.UnicodeScalarView(code.unicodeScalars.compactMap { Unicode.Scalar(0x1F1E6 + $0.value - 65) }))
+  }
 }
 
 struct AdminUserOrg: Decodable, Identifiable, Equatable {
@@ -253,6 +261,19 @@ private func initials(_ user: AdminUser) -> String {
 private func fullName(_ user: AdminUser) -> String {
   let name = [user.firstName, user.lastName].compactMap { $0 }.joined(separator: " ").trimmingCharacters(in: .whitespaces)
   return name.isEmpty ? "İsimsiz Kullanıcı" : name
+}
+
+/// Hesabın ülke bayrağı; ülke bilinmiyorsa hiçbir şey.
+private struct CountryFlag: View {
+  let user: AdminUser
+  let size: CGFloat
+
+  var body: some View {
+    if let flag = user.flag, let code = user.country {
+      Text(flag).font(.system(size: size)).fixedSize()
+        .accessibilityLabel(Locale(identifier: "tr_TR").localizedString(forRegionCode: code) ?? code)
+    }
+  }
 }
 
 /// Profil fotoğrafı ya da baş harfler; premiumda gold halka.
@@ -617,6 +638,7 @@ struct AdminUsersView: View {
         VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 7) {
             Text(fullName(user)).font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.textPrimary).lineLimit(1)
+            CountryFlag(user: user, size: 15)
             if user.isActive != true { AdminChip(text: "Pasif", style: .danger) }
           }
           Text(user.username.map { "@\($0)" } ?? user.email)
@@ -713,7 +735,10 @@ struct AdminUserDetailView: View {
     let shownRoles = (user.roles ?? []).filter { $0 != "user" }
     return VStack(spacing: 6) {
       AdminAvatar(user: user, size: 72, onHero: true).padding(.bottom, 8)
-      Text(fullName(user)).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center)
+      HStack(spacing: 8) {
+        Text(fullName(user)).font(.system(size: 20, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center)
+        CountryFlag(user: user, size: 20)
+      }
       Text(user.email).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
       FlowLayout(spacing: 6) {
         heroChip(inactive ? "Pasif" : "Aktif", bg: inactive ? Color(hex: 0xdc2626).opacity(0.25) : .white.opacity(0.14), fg: .white)
