@@ -461,7 +461,7 @@ struct StudioEditor:View {
     let top=VStack(spacing:8) {
       sizes(value)
       canvas(value).frame(maxHeight:wide ? .infinity : max(80,min(space.height*0.34,360)))
-        .background { StudioOrnament(progress:1).frame(width:300,height:300).opacity(0.16).allowsHitTesting(false) }
+        .background { StudioHalo().frame(width:420,height:420).opacity(0.5).allowsHitTesting(false) }
       warnings(value)
     }
     let bottom=VStack(spacing:8) {

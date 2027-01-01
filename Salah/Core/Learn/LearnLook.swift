@@ -26,38 +26,38 @@ struct LearnLook {
 
   private var studio: Bool { style == .studio }
 
-  var canvas: Color { studio ? PlusInk.night : isDark ? Forest.nightCanvas : Color(hex: 0xf7f3e8) }
+  var canvas: Color { studio ? StudioInk.night : isDark ? Forest.nightCanvas : Color(hex: 0xf7f3e8) }
   var pattern: Color { isDark ? Gold.s300 : Gold.s500 }
   var patternOpacity: Double { isDark ? 0.07 : 0.09 }
-  var ink: Color { studio ? PlusInk.ivory : isDark ? Forest.s50 : Forest.s900 }
-  var muted: Color { studio ? PlusInk.quiet : isDark ? Forest.s400 : Color(hex: 0x7c7466) }
-  var hero: Color { studio ? PlusInk.night : Accent.s900 }
+  var ink: Color { studio ? StudioInk.ivory : isDark ? Forest.s50 : Forest.s900 }
+  var muted: Color { studio ? StudioInk.quiet : isDark ? Forest.s400 : Color(hex: 0x7c7466) }
+  var hero: Color { studio ? StudioInk.night : Accent.s900 }
   /// Kur'an sekmesi hero kartı (Android ile aynı: accent-800).
-  var quranHero: Color { studio ? Color(hex: 0x0b3733) : Accent.s800 }
+  var quranHero: Color { studio ? StudioInk.card : Accent.s800 }
   var heroInk: Color { Gold.s100 }
-  var gold: Color { studio ? PlusInk.gold : isDark ? Gold.s300 : Gold.s500 }
+  var gold: Color { studio ? StudioInk.gold : isDark ? Gold.s300 : Gold.s500 }
   var goldLight: Color { Gold.s300 }
-  var done: Color { isDark ? Accent.s500 : Accent.s600 }
-  var doneInk: Color { Gold.s50 }
-  var current: Color { isDark ? Forest.nightCard : Gold.s50 }
-  var lock: Color { isDark ? Forest.s800 : Color(hex: 0xe4ddcd) }
-  var lockInk: Color { isDark ? Forest.s600 : Color(hex: 0xa39a88) }
+  var done: Color { studio ? StudioInk.gold : isDark ? Accent.s500 : Accent.s600 }
+  var doneInk: Color { studio ? StudioInk.night : Gold.s50 }
+  var current: Color { studio ? StudioInk.card : isDark ? Forest.nightCard : Gold.s50 }
+  var lock: Color { studio ? StudioInk.fill : isDark ? Forest.s800 : Color(hex: 0xe4ddcd) }
+  var lockInk: Color { studio ? StudioInk.quiet.opacity(0.7) : isDark ? Forest.s600 : Color(hex: 0xa39a88) }
   var pathRest: Color { gold.opacity(0.55) }
-  var chip: Color { isDark ? Forest.s800 : Color(hex: 0xefe7d4) }
+  var chip: Color { studio ? StudioInk.chip : isDark ? Forest.s800 : Color(hex: 0xefe7d4) }
   var tab: Color { chip }
-  var tabSelected: Color { isDark ? Gold.s300 : hero }
-  var tabSelectedInk: Color { isDark ? Accent.s900 : heroInk }
-  var tabInk: Color { isDark ? Forest.s200 : Color(hex: 0x4a4438) }
+  var tabSelected: Color { studio ? StudioInk.gold : isDark ? Gold.s300 : hero }
+  var tabSelectedInk: Color { studio ? StudioInk.night : isDark ? Accent.s900 : heroInk }
+  var tabInk: Color { studio ? StudioInk.ivory : isDark ? Forest.s200 : Color(hex: 0x4a4438) }
   /// Öğren içi vurgu: uygulama vurgusu.
-  var accent: Color { studio ? PlusInk.gold : isDark ? Accent.s400 : Accent.s600 }
-  var onAccent: Color { studio ? PlusInk.night : isDark ? Forest.s950 : .white }
-  var accentSoft: Color { studio ? Color(hex: 0x17544b) : isDark ? Forest.s800 : Accent.s50 }
-  var card: Color { isDark ? Forest.nightCard : .white }
-  var line: Color { isDark ? Forest.s800 : Forest.s200 }
+  var accent: Color { studio ? StudioInk.gold : isDark ? Accent.s400 : Accent.s600 }
+  var onAccent: Color { studio ? StudioInk.night : isDark ? Forest.s950 : .white }
+  var accentSoft: Color { studio ? StudioInk.chip : isDark ? Forest.s800 : Accent.s50 }
+  var card: Color { studio ? StudioInk.card : isDark ? Forest.nightCard : .white }
+  var line: Color { studio ? StudioInk.chip : isDark ? Forest.s800 : Forest.s200 }
   /// Kur'an gezinme ekranlarının kart zemini ve kenarı: krem/koyu zümrüt, altın %40 kenar.
-  var quranCard: Color { studio ? Color(hex: 0x0b3733) : isDark ? Forest.nightCard : Color(hex: 0xfffdf7) }
-  var quranLine: Color { studio ? PlusInk.gold.opacity(0.24) : isDark ? Gold.s300.opacity(0.22) : Gold.s500.opacity(0.4) }
-  var fill: Color { studio ? Color(hex: 0x114a42) : isDark ? Forest.s800 : Forest.s100 }
+  var quranCard: Color { studio ? StudioInk.card : isDark ? Forest.nightCard : Color(hex: 0xfffdf7) }
+  var quranLine: Color { studio ? StudioInk.gold.opacity(0.24) : isDark ? Gold.s300.opacity(0.22) : Gold.s500.opacity(0.4) }
+  var fill: Color { studio ? StudioInk.fill : isDark ? Forest.s800 : Forest.s100 }
 }
 
 extension Tokens {

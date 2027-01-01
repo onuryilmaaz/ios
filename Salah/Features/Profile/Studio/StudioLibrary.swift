@@ -22,7 +22,7 @@ struct StudioLibrary:View {
   @State private var picked:(()->Void)?
   @State private var renaming:StudioDesign?
 
-  /// 0 boş, 1 yıldız çizilir, 2 tasarımlar açılır, 3 başlık, 4 yerine oturdu.
+  /// 0 boş, 1 hilal doğar, 2 tasarımlar açılır, 3 başlık, 4 yerine oturdu.
   @State private var stage=0
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   /// Sahnenin tamamı uygulama açılışı başına bir kez; sonra kısası.
@@ -44,7 +44,7 @@ struct StudioLibrary:View {
     func wait(_ seconds:Double) async->Bool { (try? await Task.sleep(for:.seconds(full ? seconds : seconds*0.35))) != nil && stage<4 }
     guard await wait(0.25) else { return }
     step(1,.easeInOut(duration:full ? 1.1 : 0.5))
-    guard await wait(0.6) else { return }
+    guard await wait(1.15) else { return }
     Haptics.impact(.light)
     step(2,.spring(response:0.75,dampingFraction:0.72))
     guard await wait(0.5) else { return }
@@ -104,7 +104,7 @@ struct StudioLibrary:View {
   private func section(_ title:String)->some View {
     HStack(spacing:10) {
       Text(title).font(.system(size:19,weight:.semibold,design:.serif)).foregroundStyle(colors.textPrimary).accessibilityAddTraits(.isHeader)
-      Rectangle().fill(colors.gold.opacity(0.3)).frame(height:1)
+      LinearGradient(colors:[colors.gold.opacity(0.55),.clear],startPoint:.leading,endPoint:.trailing).frame(height:1)
     }.padding(.top,6)
   }
   private func options(_ item:StudioDesign)->[AppOption<String>] {
@@ -138,8 +138,7 @@ struct StudioLibrary:View {
           Ionicon("ellipsis-horizontal",size:20,color:colors.accent).frame(width:44,height:44).contentShape(Rectangle())
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("studio.options")+", "+item.name)
       }
-    }.padding(8).background(colors.surface,in:RoundedRectangle(cornerRadius:22))
-      .overlay { RoundedRectangle(cornerRadius:22).strokeBorder(first ? colors.gold : colors.line) }
+    }.padding(8).studioCard(strong:first)
   }
 }
 
@@ -195,8 +194,7 @@ struct StudioTemplateGrid:View {
           VStack(spacing:6) {
             StudioFrame(design:list[i].design,height:nil,size:"medium")
             Text(list[i].name).font(.footnote.weight(.semibold)).lineLimit(1)
-          }.padding(8).frame(maxWidth:.infinity).background(colors.surface,in:RoundedRectangle(cornerRadius:22))
-            .overlay { RoundedRectangle(cornerRadius:22).strokeBorder(colors.line) }
+          }.padding(8).frame(maxWidth:.infinity).studioCard()
         }.buttonStyle(PressableStyle())
       }
     }
