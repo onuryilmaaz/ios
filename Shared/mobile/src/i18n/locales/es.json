@@ -1083,6 +1083,7 @@
     "close": "Cerrar"
   },
   "studio": {
+    "pickHint": "Cada widget puede mostrar un diseño distinto: mantén pulsado el widget, toca Editar widget y elige un diseño.",
     "aiChange": "Cambiar este",
     "aiPick": "Elige uno",
     "aiMissing": "Parte de la información pedida no está en el widget; se usaron los elementos más parecidos.",

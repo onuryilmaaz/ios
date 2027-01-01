@@ -12,19 +12,22 @@ private func studioIndex()->[StudioIndexEntry] {
 struct StudioDesignEntity: AppEntity {
   static var typeDisplayRepresentation:TypeDisplayRepresentation="studioConfig.design"
   static var defaultQuery=StudioDesignQuery()
-  /// Boş: varsayılan (ilk uygun tasarım).
+  /// Boş: seçim yapılmamış (eski widget); ilk tasarım gösterilir. Listede ayrı satır olarak çıkmaz.
   var id:String
   var name:String
   var displayRepresentation:DisplayRepresentation {
-    id.isEmpty ? DisplayRepresentation(title:"studioConfig.default") : DisplayRepresentation(title:"\(name)")
+    let first=id.isEmpty ? studioIndex().first : nil,name=first?.name ?? name
+    let image=UserDefaults(suiteName:appGroupID)?.data(forKey:StudioStore.thumbKey(first?.id ?? id))
+      .map { DisplayRepresentation.Image(data:$0) }
+    return name.isEmpty ? DisplayRepresentation(title:"studioConfig.default",image:image) : DisplayRepresentation(title:"\(name)",image:image)
   }
   static var standard:StudioDesignEntity { StudioDesignEntity(id:"",name:"") }
 }
 struct StudioDesignQuery: EntityQuery {
-  private var all:[StudioDesignEntity] { [.standard]+studioIndex().map { StudioDesignEntity(id:$0.id,name:$0.name) } }
-  func entities(for identifiers:[String]) async throws->[StudioDesignEntity] { all.filter { identifiers.contains($0.id) } }
+  private var all:[StudioDesignEntity] { studioIndex().map { StudioDesignEntity(id:$0.id,name:$0.name) } }
+  func entities(for identifiers:[String]) async throws->[StudioDesignEntity] { ([.standard]+all).filter { identifiers.contains($0.id) } }
   func suggestedEntities() async throws->[StudioDesignEntity] { all }
-  func defaultResult() async->StudioDesignEntity? { .standard }
+  func defaultResult() async->StudioDesignEntity? { all.first ?? .standard }
 }
 struct StudioConfigurationIntent: WidgetConfigurationIntent {
   static var title:LocalizedStringResource="studioConfig.title"

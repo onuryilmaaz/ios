@@ -1083,6 +1083,7 @@
     "close": "Schließen"
   },
   "studio": {
+    "pickHint": "Jedes Widget kann ein anderes Design zeigen: Widget gedrückt halten, „Widget bearbeiten“ antippen und Design wählen.",
     "aiChange": "Dieses ändern",
     "aiPick": "Wähle eines",
     "aiMissing": "Einige gewünschte Angaben gibt es im Widget nicht; die ähnlichsten Elemente wurden verwendet.",

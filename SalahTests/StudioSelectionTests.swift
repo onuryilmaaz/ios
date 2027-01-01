@@ -1,4 +1,5 @@
 import Testing
+import UIKit
 import Foundation
 @testable import Salah
 
@@ -44,5 +45,12 @@ struct StudioSelectionTests {
     let keys=["studio.design.a","studio.design.b","studio.active","studio.index","other"]
     #expect(StudioStore.staleKeys(keys,ids:["a"])==["studio.design.b"])
     #expect(StudioStore.staleKeys(keys,ids:[])==["studio.design.a","studio.design.b"])
+    #expect(StudioStore.staleKeys(["studio.thumb.a","studio.thumb.b","studio.design.a"],ids:["a"])==["studio.thumb.b"])
+  }
+  @MainActor @Test func thumbnailIsSmallAndDrawn() throws {
+    for item in StudioPieces.templates(StudioPolicy()) {
+      let data=try #require(studioThumbnail(item.design)),image=try #require(UIImage(data:data))
+      #expect(image.size.width>150 && image.size.width<220 && data.count>1500 && data.count<120_000)
+    }
   }
 }

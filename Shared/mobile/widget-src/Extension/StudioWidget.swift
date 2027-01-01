@@ -163,7 +163,12 @@ private struct StudioDisplay:View {
   }
 }
 struct StudioWidget:Widget {
+  /// iOS 18+: eklenince tasarım seçimi kendiliğinden açılır. iOS 17: basılı tutup Widget'ı Düzenle.
   var body:some WidgetConfiguration {
+    if #available(iOS 18.0,*) { return configuration.promptsForUserConfiguration() }
+    else { return configuration }
+  }
+  private var configuration:some WidgetConfiguration {
     // Aynı `kind`: daha önce eklenmiş widget'lar kalır, seçimleri boş (varsayılan) olur.
     AppIntentConfiguration(kind:"SalahStudio",intent:StudioConfigurationIntent.self,provider:StudioProvider()) { e in
       StudioDisplay(entry:e)

@@ -3,6 +3,8 @@ import SwiftUI
 /// Uygulamanın tek görünümü: Tezhip (uygulama vurgu skalası + altın, krem kâğıt). Eski kayıtlı "cini" değeri yok sayılır.
 enum LearnLookStyle: String, CaseIterable, Sendable {
   case tezhip
+  /// Salah Studio: Plus ekranlarının gece zümrüdü ve altını; tema ve uygulama renginden bağımsız.
+  case studio
 }
 
 @Observable
@@ -22,16 +24,18 @@ struct LearnLook {
     self.isDark = isDark
   }
 
-  var canvas: Color { isDark ? Forest.nightCanvas : Color(hex: 0xf7f3e8) }
+  private var studio: Bool { style == .studio }
+
+  var canvas: Color { studio ? PlusInk.night : isDark ? Forest.nightCanvas : Color(hex: 0xf7f3e8) }
   var pattern: Color { isDark ? Gold.s300 : Gold.s500 }
   var patternOpacity: Double { isDark ? 0.07 : 0.09 }
-  var ink: Color { isDark ? Forest.s50 : Forest.s900 }
-  var muted: Color { isDark ? Forest.s400 : Color(hex: 0x7c7466) }
-  var hero: Color { Accent.s900 }
+  var ink: Color { studio ? PlusInk.ivory : isDark ? Forest.s50 : Forest.s900 }
+  var muted: Color { studio ? PlusInk.quiet : isDark ? Forest.s400 : Color(hex: 0x7c7466) }
+  var hero: Color { studio ? PlusInk.night : Accent.s900 }
   /// Kur'an sekmesi hero kartı (Android ile aynı: accent-800).
-  var quranHero: Color { Accent.s800 }
+  var quranHero: Color { studio ? Color(hex: 0x0b3733) : Accent.s800 }
   var heroInk: Color { Gold.s100 }
-  var gold: Color { isDark ? Gold.s300 : Gold.s500 }
+  var gold: Color { studio ? PlusInk.gold : isDark ? Gold.s300 : Gold.s500 }
   var goldLight: Color { Gold.s300 }
   var done: Color { isDark ? Accent.s500 : Accent.s600 }
   var doneInk: Color { Gold.s50 }
@@ -45,15 +49,15 @@ struct LearnLook {
   var tabSelectedInk: Color { isDark ? Accent.s900 : heroInk }
   var tabInk: Color { isDark ? Forest.s200 : Color(hex: 0x4a4438) }
   /// Öğren içi vurgu: uygulama vurgusu.
-  var accent: Color { isDark ? Accent.s400 : Accent.s600 }
-  var onAccent: Color { isDark ? Forest.s950 : .white }
-  var accentSoft: Color { isDark ? Forest.s800 : Accent.s50 }
+  var accent: Color { studio ? PlusInk.gold : isDark ? Accent.s400 : Accent.s600 }
+  var onAccent: Color { studio ? PlusInk.night : isDark ? Forest.s950 : .white }
+  var accentSoft: Color { studio ? Color(hex: 0x17544b) : isDark ? Forest.s800 : Accent.s50 }
   var card: Color { isDark ? Forest.nightCard : .white }
   var line: Color { isDark ? Forest.s800 : Forest.s200 }
   /// Kur'an gezinme ekranlarının kart zemini ve kenarı: krem/koyu zümrüt, altın %40 kenar.
-  var quranCard: Color { isDark ? Forest.nightCard : Color(hex: 0xfffdf7) }
-  var quranLine: Color { isDark ? Gold.s300.opacity(0.22) : Gold.s500.opacity(0.4) }
-  var fill: Color { isDark ? Forest.s800 : Forest.s100 }
+  var quranCard: Color { studio ? Color(hex: 0x0b3733) : isDark ? Forest.nightCard : Color(hex: 0xfffdf7) }
+  var quranLine: Color { studio ? PlusInk.gold.opacity(0.24) : isDark ? Gold.s300.opacity(0.22) : Gold.s500.opacity(0.4) }
+  var fill: Color { studio ? Color(hex: 0x114a42) : isDark ? Forest.s800 : Forest.s100 }
 }
 
 extension Tokens {

@@ -283,6 +283,7 @@
 		7F3A351131E9B6619FB6A61D /* LocationWatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74488A7CF7BBF4E5496A00E4 /* LocationWatchTests.swift */; };
 		7F5F0719C942EE27D482135E /* StorePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E10BC1F8302CD8A869F15D /* StorePreview.swift */; };
 		7F683EE0F44C653ADD895E12 /* QiblaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61811AF6442FBC37C1B382F4 /* QiblaView.swift */; };
+		7F8C017F4C88860BD43270C8 /* StudioNight.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF3FC8F46184E15844299E7 /* StudioNight.swift */; };
 		7FFAB9249752ED3FFAB54164 /* DhikrShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4040564CBA4EC2CBCEB8E073 /* DhikrShared.swift */; };
 		80397C0961595C23BC53E9CF /* LearnTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */; };
 		807A7776FD616AE0A5312FBA /* FastJournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29B6124081F8EF1BA996273 /* FastJournalView.swift */; };
@@ -1219,6 +1220,7 @@
 		DAD7A863A950EB819A06C9D8 /* LearnTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnTabView.swift; sourceTree = "<group>"; };
 		DB3A1E65580039825CA9BAAB /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		DBBC69C33AB789FC5E3CC9E9 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		DBF3FC8F46184E15844299E7 /* StudioNight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioNight.swift; sourceTree = "<group>"; };
 		DD3A747DCFF2C14F576F3706 /* learn-tajweed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "learn-tajweed.json"; sourceTree = "<group>"; };
 		DDE9830CD3E9DDBD805C86BD /* Salah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Salah.entitlements; sourceTree = "<group>"; };
 		DE8E7319AD67CA3C09E0A75B /* LearnCelebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnCelebration.swift; sourceTree = "<group>"; };
@@ -2455,6 +2457,7 @@
 				7F13EA8F46EEC92AC67E8A65 /* StudioCanvasStage.swift */,
 				A3ADBCB28126494E7F2740E5 /* StudioLibrary.swift */,
 				641127C91C761E6411AB1E15 /* StudioLogic.swift */,
+				DBF3FC8F46184E15844299E7 /* StudioNight.swift */,
 				D6FA69C63EE3FBBEFC3205DF /* StudioPanels.swift */,
 				5D6362B1777A74C334EEB8A0 /* StudioPieces.swift */,
 			);
@@ -3448,6 +3451,7 @@
 				E4EF4F80B3B3491FE1C7CE5E /* StudioFace.swift in Sources */,
 				FEEE6E00DF4900E43F6CE9A6 /* StudioLibrary.swift in Sources */,
 				0144ADF581EA063D12BFBE0E /* StudioLogic.swift in Sources */,
+				7F8C017F4C88860BD43270C8 /* StudioNight.swift in Sources */,
 				D0E244D0F6F48DCF01D528D1 /* StudioPanels.swift in Sources */,
 				34D9803FBD5187E07B7E5FA9 /* StudioPieces.swift in Sources */,
 				AC27146D42977DBDA2F13CF0 /* StudioSelection.swift in Sources */,

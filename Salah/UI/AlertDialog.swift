@@ -77,7 +77,11 @@ final class AlertCenter {
 private struct AlertDialogHost: View {
   var body: some View {
     if let item = AlertCenter.shared.current {
-      AlertDialogView(item: item).id(item.id)
+      if PlusFlow.shared.studioOnTop {
+        AlertDialogView(item: item).id(item.id).environment(\.tokens, Tokens(isDark: true, style: .studio))
+      } else {
+        AlertDialogView(item: item).id(item.id)
+      }
     }
   }
 }

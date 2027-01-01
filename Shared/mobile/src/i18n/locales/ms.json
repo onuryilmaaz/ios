@@ -1083,6 +1083,7 @@
     "close": "Tutup"
   },
   "studio": {
+    "pickHint": "Setiap widget boleh memaparkan reka bentuk berbeza: sentuh lama widget, ketik Edit Widget dan pilih reka bentuk.",
     "aiChange": "Ubah yang ini",
     "aiPick": "Pilih satu",
     "aiMissing": "Sesetengah maklumat yang diminta tiada dalam widget, jadi elemen paling hampir digunakan.",

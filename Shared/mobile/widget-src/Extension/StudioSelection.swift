@@ -13,12 +13,15 @@ enum StudioStore {
   static let indexKey="studio.index"
   static let countersKey="studio.counters.v1"
   static let designPrefix="studio.design."
+  /// Widget ayarındaki tasarım listesinin küçük resmi (PNG).
+  static let thumbPrefix="studio.thumb."
   static let counterLimit=9999
   static func designKey(_ id:String)->String { designPrefix+id }
+  static func thumbKey(_ id:String)->String { thumbPrefix+id }
   /// Artık yayınlanmayan tasarımların anahtarları.
   static func staleKeys(_ existing:some Sequence<String>,ids:[String])->[String] {
-    let keep=Set(ids.map(designKey))
-    return existing.filter { $0.hasPrefix(designPrefix) && !keep.contains($0) }.sorted()
+    let keep=Set(ids.flatMap { [designKey($0),thumbKey($0)] })
+    return existing.filter { ($0.hasPrefix(designPrefix) || $0.hasPrefix(thumbPrefix)) && !keep.contains($0) }.sorted()
   }
   /// Seçili tasarım gösterilebiliyorsa kimliği; nil: varsayılan tasarım.
   /// `member`: Plus süresi geçerli. `free`: ücretsiz tasarım yayında (panel ve oturum izin veriyor).

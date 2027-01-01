@@ -1104,6 +1104,7 @@
     "close": "Close"
   },
   "studio": {
+    "pickHint": "Each widget can show a different design: touch and hold the widget, tap Edit Widget and choose a design.",
     "aiChange": "Change this one",
     "aiPick": "Pick one",
     "aiMissing": "Some requested information isn't available in the widget, so the closest pieces were used.",

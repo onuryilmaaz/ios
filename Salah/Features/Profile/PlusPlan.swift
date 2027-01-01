@@ -185,7 +185,6 @@ struct PlusEntry: View {
 }
 
 struct PlusStudioScreen: View {
-  @Environment(\.tokens) private var colors
   let id: String
   let close: () -> Void
 
@@ -194,7 +193,7 @@ struct PlusStudioScreen: View {
     let access = AppControlStore.shared.plusAccess
     StudioEditor(id:id,policy:config.studio ?? StudioPolicy(),access:PlusFeature.visibleNow && LearnPremiumState.isPremium,
       until:access?.until ?? .distantPast,exit:close,upgrade:{ PlusFlow.shared.upgrade(.studio) })
-      .foregroundStyle(colors.textPrimary).background(colors.canvas.ignoresSafeArea())
+      .studioNight()
   }
 }
 

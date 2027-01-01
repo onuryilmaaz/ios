@@ -1083,6 +1083,7 @@
     "close": "Tutup"
   },
   "studio": {
+    "pickHint": "Tiap widget bisa menampilkan desain berbeda: sentuh lama widget, ketuk Edit Widget, lalu pilih desain.",
     "aiChange": "Ubah yang ini",
     "aiPick": "Pilih satu",
     "aiMissing": "Sebagian info yang diminta tidak ada di widget, jadi dipakai elemen yang paling mirip.",

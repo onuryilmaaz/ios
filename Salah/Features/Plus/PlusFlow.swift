@@ -111,6 +111,8 @@ final class PlusFlow {
   /// Plus ekranı kapandıkça artar: altta kalan kartlar (plan satırı) yenilenir.
   private(set) var revision = 0
   @ObservationIgnored private var hosts: [PlusHost] = []
+  /// En üstteki Plus ekranı Studio: uyarılar da gece görünümünde çıkar.
+  var studioOnTop: Bool { hosts.last?.tag == "studio" }
   @ObservationIgnored private var session: PlusPaywallSession?
   @ObservationIgnored private weak var paywallHost: PlusHost?
 
@@ -185,7 +187,7 @@ final class PlusFlow {
   func openStudio() {
     require(.studio) { [weak self] in
       guard let self, let id = self.userID else { return }
-      self.show(tag: "studio", dark: false) { host in PlusStudioScreen(id: id) { self.close(host) } }
+      self.show(tag: "studio", dark: true) { host in PlusStudioScreen(id: id) { self.close(host) } }
     }
   }
 
@@ -330,7 +332,7 @@ final class PlusFlow {
     case "plus-studio":
       // İzole denemede App Group diline yazılmaz; tuval metinleri de seçilen dilde çizilsin.
       WL.languageOverride = Localizer.shared.language.rawValue
-      show(tag: "studio", dark: false) { host in
+      show(tag: "studio", dark: true) { host in
         StudioDebugScreen(mode: parts.count > 1 ? parts[1] : "list") { [weak self] in self?.close(host) }
       }
     default: break
@@ -341,7 +343,6 @@ final class PlusFlow {
 
 #if DEBUG
 private struct StudioDebugScreen: View {
-  @Environment(\.tokens) private var colors
   let mode: String
   let close: () -> Void
   /// Ağsız örnek yanıt; `ailoading` yanıtı bekletir.
@@ -362,7 +363,7 @@ private struct StudioDebugScreen: View {
   }
   var body: some View {
     StudioEditor(id: "preview-user", policy: StudioPolicy(ai: true), access: true, until: .distantFuture, exit: close, upgrade: {}, preview: mode, send: send)
-      .foregroundStyle(colors.textPrimary).background(colors.canvas.ignoresSafeArea())
+      .studioNight()
   }
 }
 #endif

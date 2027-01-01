@@ -50,7 +50,11 @@ import PhotosUI
     put("studio.active",list.first.flatMap { try? encoder.encode($0) })
     put("studio.free",plus.studioPlusOnly != false ? nil : list.first(where:{ !$0.premium }).flatMap { try? encoder.encode($0) })
     // Widget başına seçim: her tasarım kendi anahtarında, dizinde adı.
-    for design in list { put(StudioStore.designKey(design.id),try? encoder.encode(design)) }
+    for design in list {
+      let key=StudioStore.designKey(design.id),thumb=StudioStore.thumbKey(design.id),data=try? encoder.encode(design)
+      if ud.data(forKey:key) != data || ud.data(forKey:thumb)==nil { ud.set(studioThumbnail(design),forKey:thumb) }
+      put(key,data)
+    }
     put(StudioStore.indexKey,try? encoder.encode(list.map { design in
       StudioIndexEntry(id:design.id,name:design.name,premium:design.premium,
         counters:Set((design.canvas?.layouts.values.joined().filter { $0.data=="counter" } ?? []).map(\.id)).sorted())
@@ -60,6 +64,13 @@ import PhotosUI
     if ud.dictionary(forKey:"studio.facts") as? [String:String] != facts { ud.set(facts,forKey:"studio.facts");changed=true }
     if changed { WidgetCenter.shared.reloadTimelines(ofKind:"SalahStudio") }
   }
+}
+
+/// Widget ayarındaki listede görünen küçük resim: küçük boyun gerçek çizimi, örnek veriyle.
+@MainActor func studioThumbnail(_ design:StudioDesign)->Data? {
+  let renderer=ImageRenderer(content:StudioThumb(design:StudioLogic.open(design),size:"small",scale:0.4))
+  renderer.scale=3
+  return renderer.uiImage?.pngData()
 }
 
 private var studioExamples:[String] { ["aiExColor","aiExWater","aiExRamadan","aiExVerse"].map { t("studio."+$0) } }
@@ -113,6 +124,8 @@ struct StudioEditor:View {
   @State private var aiTask:Task<Void,Never>?
   @State private var initialized=false
   @State private var longest=StudioCanvasData.sample(at:Date())
+  /// Giriş sahnesi bu açılışta oynadı; düzenleyiciden dönünce yinelenmez.
+  @State private var entered=false
   @FocusState private var writing:Bool
 
   private enum Tab:Int,CaseIterable {
@@ -448,6 +461,7 @@ struct StudioEditor:View {
     let top=VStack(spacing:8) {
       sizes(value)
       canvas(value).frame(maxHeight:wide ? .infinity : max(80,min(space.height*0.34,360)))
+        .background { StudioOrnament(progress:1).frame(width:300,height:300).opacity(0.16).allowsHitTesting(false) }
       warnings(value)
     }
     let bottom=VStack(spacing:8) {
@@ -482,7 +496,8 @@ struct StudioEditor:View {
       design.id="debug-\(i)"
       return design
     })
-    guard mode != "list",let first=templates.first(where:{ $0.name==studioText("myDay") })?.design else { return }
+    StudioLibrary.debugMenu=mode=="menu"
+    guard mode != "list",mode != "menu",let first=templates.first(where:{ $0.name==studioText("myDay") })?.design else { return }
     var value=StudioSession(copy(first))
     if mode=="warn" {
       value.size="small"
@@ -506,8 +521,8 @@ struct StudioEditor:View {
   var body:some View {
     GeometryReader { geo in
       Group {
-        if let session { editor(session,geo.size) }
-        else { StudioLibrary(items:book.items,policy:policy,exit:exit,act:act) }
+        if let session { editor(session,geo.size).transition(.opacity.combined(with:.scale(scale:0.97))) }
+        else { StudioLibrary(items:book.items,policy:policy,ready:initialized,entered:$entered,exit:exit,act:act) }
       }.frame(width:geo.size.width,height:geo.size.height)
     }.onAppear(perform:start)
     .onDisappear { dropIdeas() }

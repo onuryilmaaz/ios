@@ -39,7 +39,7 @@ struct LearnOrnamentsTests {
   }
 
   @Test func lookIsTezhipOnly() {
-    #expect(LearnLookStyle.allCases == [.tezhip])
+    #expect(LearnLookStyle.allCases == [.tezhip, .studio] && LearnLookStore.shared.style == .tezhip)
     #expect(LearnLook(isDark: false).canvas != LearnLook(isDark: true).canvas)
   }
 }
