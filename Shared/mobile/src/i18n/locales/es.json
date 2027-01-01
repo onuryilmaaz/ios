@@ -3237,6 +3237,32 @@
     "stopAll": "Detener la escucha"
   },
   "learn": {
+    "read": {
+      "title": "Lección de hoy",
+      "recall": "Recordar",
+      "learn": "Aprender",
+      "read": "Leer",
+      "words": "{{count}} palabras",
+      "newWords": "{{count}} palabras nuevas",
+      "aloud": "Leer en voz alta",
+      "start": "Empezar la lección",
+      "allDone": "Has terminado todas las lecciones de lectura",
+      "qRead": "¿Cómo se lee esta palabra?",
+      "verseTitle": "Escucha y luego toca las palabras",
+      "verseHint": "Toca una palabra para ver cómo se lee",
+      "spellTitle": "Lee por sílabas y luego une",
+      "join": "Unir",
+      "matchTitle": "Une cada palabra con su lectura",
+      "matchHear": "Une cada palabra con su sonido",
+      "orderTitle": "Escucha y ordena las palabras",
+      "readTitle": "Ahora lee tú",
+      "known": "Palabras que sabes leer",
+      "tipFatha": "La fatha da a la letra el sonido «a»",
+      "tipKasra": "La kasra da a la letra el sonido «i»",
+      "tipDamma": "La damma da a la letra el sonido «u»",
+      "tipLong": "Este sonido se alarga",
+      "tipShort": "Este sonido es corto, sin alargamiento"
+    },
     "path": {
       "start": "Empezar",
       "retry": "Repetir",
@@ -3284,10 +3310,8 @@
       "hint": "La grabación solo se queda en tu dispositivo, dura como máximo 15 segundos y se borra al salir de este paso."
     },
     "word": {
-      "qMeaning": "¿Qué significa esta palabra?",
       "qHear": "Escucha y elige la palabra correcta",
-      "root": "Raíz: {{root}}",
-      "coverage": "Porcentaje de palabras de esta sura que conoces: {{percent}} %",
+      "coverage": "Palabras que sabes leer en esta sura: {{percent}} %",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Palabras frecuentes {{n}}",
       "sectionPrayer": "Suras de la oración",
@@ -3346,8 +3370,8 @@
         "sub": "Aprende las reglas de recitación con ejemplos de los versículos"
       },
       "words": {
-        "title": "Aprender las palabras",
-        "sub": "Suras de la oración y las palabras más frecuentes del Corán"
+        "title": "Leer palabra por palabra",
+        "sub": "Aprende a leer las suras de la oración y las palabras más frecuentes del Corán"
       },
       "recite": {
         "title": "Haz que escuchen tu recitación",

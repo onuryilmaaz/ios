@@ -87,6 +87,7 @@ struct LearnListenRepeatCard: View {
   @Environment(\.scenePhase) private var phase
   let step: LearnListenRepeatStep
   @State private var recorder = LearnRecorder()
+  @State private var sequence = LearnWordSequence()
   @State private var check: ReciteCheck?
   @Bindable private var modelStore = ReciteModelStore.shared
 
@@ -98,7 +99,14 @@ struct LearnListenRepeatCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      VStack(alignment: .leading, spacing: 14) {
+      if let verse = step.verse, step.isReading {
+        // Okuma dersi: ayet ortada ve büyük, kayıt altta.
+        LearnStepHeading(title: step.prompt)
+        Spacer(minLength: 0)
+        LearnVerseView(verse: verse, size: 36)
+        if !step.wordAudios.isEmpty { LearnSequenceButton(sequence: sequence, audios: step.wordAudios).frame(maxWidth: .infinity) }
+        Spacer(minLength: 0)
+      } else { VStack(alignment: .leading, spacing: 14) {
         Text(learnDirectional(step.prompt)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
         if let verse = step.verse {
           LearnVerseView(verse: verse)
@@ -109,7 +117,7 @@ struct LearnListenRepeatCard: View {
       }
       .padding(17.5).frame(maxWidth: .infinity, alignment: .leading)
       .background(tokens.learn.card, in: .rect(cornerRadius: 24))
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1))
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(tokens.learn.line, lineWidth: 1)) }
       recordCard
     }
     .onAppear { recorder.refreshPermission() }
@@ -117,7 +125,10 @@ struct LearnListenRepeatCard: View {
       if next == .active { recorder.refreshPermission() }
       if next == .background { recorder.stopRecording(); recorder.stopPlayback() }
     }
-    .onDisappear { recorder.discard() }
+    .onDisappear {
+      sequence.stop()
+      recorder.discard()
+    }
     .sheet(item: $check) { item in
       ReciteCheckSheet(target: item.target, samples: item.samples).environment(\.tokens, tokens).presentationDetents([.large]).presentationDragIndicator(.visible)
     }
@@ -138,6 +149,7 @@ struct LearnListenRepeatCard: View {
       } else {
         Button {
           Haptics.impact(.medium)
+          sequence.stop()
           if recorder.phase == .recording { recorder.stopRecording() } else { Task { await recorder.start() } }
         } label: {
           HStack(spacing: 7) {
@@ -161,7 +173,7 @@ struct LearnListenRepeatCard: View {
             .overlay(Capsule().stroke(tokens.learn.accent, lineWidth: 1))
           }.buttonStyle(PressableStyle())
         }
-        if recorder.phase == .recorded, let verse = step.verse, modelStore.isReady, AppControlStore.shared.reciteOn {
+        if recorder.phase == .recorded, step.canCheck, let verse = step.verse, modelStore.isReady, AppControlStore.shared.reciteOn {
           Button {
             Haptics.impact(.light)
             if let samples = recorder.recordedSamples(), !samples.isEmpty { check = ReciteCheck(target: verse.ref, samples: samples) } else { Toast.info(t("learn.recite.noSpeech")) }

@@ -101,6 +101,11 @@ final class LearnReviewStore {
     save(cards.map { $0.id == id ? LearnReview.rate($0, rating, today: now()) : $0 })
   }
 
+  /// Yalnız vakti gelmiş kart değerlendirilir (ders yeniden oynanınca ikinci kez işlenmez).
+  func rateIfDue(_ id: String, _ rating: LearnReview.Rating) {
+    if due().contains(where: { $0.id == id }) { rate(id, rating) }
+  }
+
   /// Sunucudan gelen birleşmiş deste yerelin yerine geçer.
   func replace(_ list: [LearnReview.Card]) {
     cards = list
@@ -131,4 +136,6 @@ struct LearnReviewCard: Equatable, Sendable {
   var answerArabic: String?
   /// Ayet kartı (tecvid): hedef sınıf vurgulu ayet ve ayet sesi.
   var verse: LearnVerse? = nil
+  /// Okunuş kartı: cevap Latin okunuş (soldan sağa); ses yalnız cevap açılınca gösterilir.
+  var isReading = false
 }

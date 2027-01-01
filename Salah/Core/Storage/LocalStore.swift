@@ -27,6 +27,14 @@ enum LocalStore {
     for key in keys { defaults.removeObject(forKey: prefix + key) }
   }
 
+  /// `prefix` ile başlayan kayıtlar; anahtarlar ön ek olmadan döner.
+  static func entries(prefix head: String) -> [String: String] {
+    let full = prefix + head
+    return defaults.dictionaryRepresentation().reduce(into: [:]) { out, item in
+      if item.key.hasPrefix(full), let value = item.value as? String { out[String(item.key.dropFirst(full.count))] = value }
+    }
+  }
+
   static func decode<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
     guard let raw = string(key), let data = raw.data(using: .utf8) else { return nil }
     return try? JSONDecoder().decode(type, from: data)

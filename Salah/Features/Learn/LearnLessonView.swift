@@ -10,6 +10,8 @@ struct LearnLessonView: View {
   var onContinue: ((LearnLessonResult) -> Void)?
   @State private var session: LearnLessonSession
   @State private var recorded = false
+  /// Ders başlamadan önce suredeki okunabilen kelime oranı.
+  @State private var coverageBefore: Double?
 
   init(lesson: LearnLesson, onContinue: ((LearnLessonResult) -> Void)? = nil) {
     self.lesson = lesson
@@ -24,9 +26,11 @@ struct LearnLessonView: View {
       if session.isFinished {
         resultView
       } else if let step = session.current {
-        ScrollView {
-          stepCard(step).padding(16)
-        }.scrollIndicators(.hidden)
+        GeometryReader { geo in
+          ScrollView {
+            stepCard(step).padding(16).frame(minHeight: geo.size.height, alignment: .top)
+          }.scrollIndicators(.hidden)
+        }
         footer
       } else {
         Spacer()
@@ -38,6 +42,7 @@ struct LearnLessonView: View {
     .learnActiveTime()
     .onAppear {
       if lesson.recordsProgress { LearnProgressStore.shared.start(lesson.section, lesson.id) }
+      if coverageBefore == nil { coverageBefore = coverage() }
       #if DEBUG
       // -SalahDebugLearnStep N [-SalahDebugLearnWrong 1]: ilk N adımı otomatik geçer (ekran görüntüsü için).
       let skip = UserDefaults.standard.integer(forKey: "SalahDebugLearnStep")
@@ -45,10 +50,12 @@ struct LearnLessonView: View {
         switch session.current {
         case .choice(let c)?: session.answer(c.correct)
         case .tapInVerse(let t)?: session.answer(t.targets.min() ?? 0)
-        default: break
+        default: session.completeStep()
         }
         session.advance()
       }
+      // -SalahDebugLearnAnswer 1: durulan soruyu da doğru cevaplar (ipucu görünümü).
+      if UserDefaults.standard.bool(forKey: "SalahDebugLearnAnswer"), case .choice(let c)? = session.current { session.answer(c.correct) }
       #endif
     }
     .onDisappear { stopAudio() }
@@ -77,11 +84,7 @@ struct LearnLessonView: View {
         Ionicon("close", size: 20, color: tokens.ink).frame(width: 35, height: 35)
           .background(tokens.learn.card, in: .circle).overlay(Circle().stroke(tokens.learn.line, lineWidth: 1))
       }.buttonStyle(PressableStyle()).accessibilityLabel(t("common.close"))
-      GeometryReader { geo in
-        Capsule().fill(tokens.learn.fill).overlay(alignment: .leading) {
-          Capsule().fill(tokens.learn.accent).frame(width: max(8, geo.size.width * session.progress))
-        }
-      }.frame(height: 8).animation(.easeInOut(duration: 0.25), value: session.progress)
+      LearnProgressBar(session: session)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(t("learn.stepOf", ["current": min(session.index + 1, session.queue.count), "total": session.queue.count]))
     }.padding(.horizontal, 16).frame(height: 56)
@@ -138,25 +141,35 @@ struct LearnLessonView: View {
   @ViewBuilder
   private func stepCard(_ step: LearnStep) -> some View {
     switch step {
+    case .info(let info) where info.arabicSize > 30 && info.title.isEmpty: wordCard(info.arabic ?? "", info).id(info.id)
     case .info(let info): infoCard(info)
-    case .choice(let choice): choiceCard(choice)
+    case .choice(let choice) where choice.grid: readingChoice(choice).id("\(choice.id)#\(session.index)")
+    case .choice(let choice): choiceCard(choice).id("\(choice.id)#\(session.index)")
     case .tapInVerse(let tap): LearnTapInVerseCard(step: tap, session: session).id(tap.id + "#\(session.index)")
     case .listenRepeat(let repeatStep): LearnListenRepeatCard(step: repeatStep).id(repeatStep.id)
     case .tileBoard(let board): LearnTileBoardCard(step: board, section: lesson.section, lessonTitle: lesson.title).id(board.id)
     case .recite: EmptyView()
+    case .verseWords(let verse): LearnVerseWordsCard(step: verse).id(verse.id)
+    case .spell(let spell): LearnSpellCard(step: spell, onDone: { session.completeStep() }).id("\(spell.id)#\(session.index)")
+    case .match(let match): LearnMatchCard(step: match, onDone: { session.completeStep() }).id("\(match.id)#\(session.index)")
+    case .order(let order): LearnOrderCard(step: order, onDone: { session.completeStep() }).id("\(order.id)#\(session.index)")
     }
+  }
+
+  /// Sık kelime: kart yok, kelime mihrapta ortada, dinle altında.
+  private func wordCard(_ arabic: String, _ info: LearnInfoStep) -> some View {
+    VStack(spacing: 24) {
+      Spacer(minLength: 0)
+      LearnMihrabWord(arabic: arabic, reading: info.reading)
+      if let audio = info.audio { LearnListenButton(audio: audio) }
+      Spacer(minLength: 0)
+    }.frame(maxWidth: .infinity)
   }
 
   private func infoCard(_ info: LearnInfoStep) -> some View {
     VStack(alignment: .leading, spacing: 14) {
-      if let arabic = info.arabic, !arabic.isEmpty, info.arabicSize > 30 {
-        // Kelime kartı: büyük Arapça üstte, anlam altında.
-        LearnArabic(text: arabic, size: info.arabicSize, color: tokens.textPrimary)
-        infoTitle(info)
-      } else {
-        infoTitle(info)
-        if let arabic = info.arabic, !arabic.isEmpty { LearnArabic(text: arabic, size: info.arabicSize, color: tokens.textPrimary) }
-      }
+      infoTitle(info)
+      if let arabic = info.arabic, !arabic.isEmpty { LearnArabic(text: arabic, size: info.arabicSize, color: tokens.textPrimary) }
       if let verse = info.verse { LearnVerseView(verse: verse) }
       if !info.text.isEmpty { Text(learnDirectional(info.text)).font(.system(size: 15)).lineSpacing(4).foregroundStyle(tokens.textPrimary) }
       if let audio = info.audio { LearnListenButton(audio: audio).frame(maxWidth: .infinity, alignment: .center) }
@@ -169,13 +182,7 @@ struct LearnLessonView: View {
   @ViewBuilder
   private func infoTitle(_ info: LearnInfoStep) -> some View {
     if !info.title.isEmpty {
-      HStack(spacing: 7) {
-        Text(learnDirectional(info.title)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
-        if let badge = info.badge {
-          Text(badge).font(.system(size: 11, weight: .bold)).foregroundStyle(tokens.textSecondary)
-            .padding(.horizontal, 7).padding(.vertical, 2.5).background(tokens.learn.fill, in: .capsule)
-        }
-      }
+      Text(learnDirectional(info.title)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary)
     }
   }
 
@@ -202,20 +209,54 @@ struct LearnLessonView: View {
     }
   }
 
+  /// Okuma sorusu: başlık üstte, kelime mihrapta (ya da büyük dinle düğmesi) ortada, dört seçenek altta.
+  private func readingChoice(_ step: LearnChoiceStep) -> some View {
+    VStack(spacing: 18) {
+      LearnStepHeading(title: step.prompt)
+      Spacer(minLength: 0)
+      if let arabic = step.arabic, !arabic.isEmpty { LearnMihrabWord(arabic: arabic) }
+      if let audio = step.audio { LearnRoundListen(audio: audio) }
+      if step.revealAudio != nil || step.tip != nil {
+        // Yer baştan ayrılır: cevaptan sonra seçenekler kaymaz.
+        VStack(spacing: 7) {
+          if let audio = step.revealAudio { LearnListenButton(audio: audio) }
+          if let tip = step.tip {
+            Text(learnDirectional(tip)).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.learn.accent).multilineTextAlignment(.center)
+          }
+        }
+        .frame(maxWidth: .infinity).opacity(session.selected == nil ? 0 : 1)
+        .allowsHitTesting(session.selected != nil).accessibilityHidden(session.selected == nil)
+      }
+      Spacer(minLength: 0)
+      LazyVGrid(columns: [GridItem(.flexible(), spacing: 10.5), GridItem(.flexible())], spacing: 10.5) {
+        ForEach(Array(step.options.enumerated()), id: \.offset) { i, option in optionButton(step, i, option) }
+      }
+    }
+    .task(id: step.id) {
+      guard step.autoplay, let audio = step.audio else { return }
+      try? await Task.sleep(for: .milliseconds(350))
+      if !Task.isCancelled { LearnAudioPlayer.shared.play(audio) }
+    }
+  }
+
   private func optionButton(_ step: LearnChoiceStep, _ i: Int, _ option: LearnChoiceOption) -> some View {
     let answered = session.selected != nil
     let isCorrect = i == step.correct, isPicked = session.selected == i
-    let border: Color = !answered ? tokens.learn.line : isCorrect ? tokens.learn.accent : isPicked ? tokens.danger : tokens.learn.line
+    let border: Color = !answered ? (step.grid ? tokens.learn.quranLine : tokens.learn.line) : isCorrect ? tokens.learn.accent : isPicked ? tokens.danger : tokens.learn.line
     return Button {
       guard !answered else { return }
       let right = session.answer(i)
       Haptics.notify(right ? .success : .error)
       if !right { LearnSounds.play(.error) }
+      if lesson.recordsProgress, let id = step.reviewCardID { LearnReviewStore.shared.rateIfDue(id, right ? .remembered : .forgot) }
+      if let audio = step.revealAudio { LearnAudioPlayer.shared.play(audio) }
     } label: {
       HStack(spacing: 10.5) {
         VStack(spacing: 3.5) {
-          if let arabic = option.arabic { LearnArabic(text: arabic, size: 24, color: tokens.textPrimary) }
-          if let text = option.text {
+          if let arabic = option.arabic { LearnArabic(text: arabic, size: step.grid ? 30 : 24, color: tokens.textPrimary) }
+          if option.latin, let text = option.text {
+            LearnReadingText(text: text, size: 17, color: tokens.textPrimary)
+          } else if let text = option.text {
             Text(text).font(.system(size: 15, weight: .medium)).foregroundStyle(tokens.textPrimary).multilineTextAlignment(.leading)
               .frame(maxWidth: .infinity, alignment: option.arabic == nil ? .leading : .center)
           }
@@ -224,7 +265,7 @@ struct LearnLessonView: View {
           Ionicon(isCorrect ? "checkmark-circle" : "close-circle", size: 22, color: isCorrect ? tokens.learn.accent : tokens.danger)
         }
       }
-      .padding(.horizontal, 17.5).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: 56)
+      .padding(.horizontal, step.grid ? 10.5 : 17.5).padding(.vertical, 14).frame(maxWidth: .infinity, minHeight: step.grid ? 76 : 56)
       .background(answered && isCorrect ? tokens.learn.accentSoft : tokens.learn.card, in: .rect(cornerRadius: 21))
       .overlay(RoundedRectangle(cornerRadius: 21).stroke(border, lineWidth: answered && (isCorrect || isPicked) ? 1.5 : 1))
     }
@@ -234,9 +275,16 @@ struct LearnLessonView: View {
 
   // MARK: - Sonuç
 
+  private func coverage() -> Double? {
+    guard lesson.recordsProgress, let group = lesson.coverageGroup else { return nil }
+    let progress = LearnProgressStore.shared
+    return LearnWordsPlan.coverage(group: group, passedLemmas: LearnWordsPlan.passedLemmas { progress.status(.words, $0) })
+  }
+
   private var resultView: some View {
     LearnLessonResultView(
       result: session.result,
+      coverage: coverageBefore.flatMap { before in session.result.passed ? coverage().map { (before, $0) } : nil },
       onRetry: {
         recorded = false
         session = LearnLessonSession(lesson: lesson)

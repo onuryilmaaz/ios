@@ -107,8 +107,8 @@ struct LearnInfoStep: Equatable, Sendable {
   var arabic: String?
   var audio: LearnAudio?
   var verse: LearnVerse? = nil
-  /// Başlığın yanında küçük etiket (kelime meali İngilizce ise "EN").
-  var badge: String? = nil
+  /// Kelime kartında Arapçanın altındaki Latin okunuş (hep soldan sağa).
+  var reading: String? = nil
   /// Arapça yazı boyutu (kelime kartında büyük).
   var arabicSize: Double = 30
 }
@@ -176,6 +176,8 @@ struct LearnTileBoardStep: Equatable, Sendable {
 struct LearnChoiceOption: Equatable, Sendable {
   var text: String?
   var arabic: String?
+  /// `text` Latin okunuş: arayüz sağdan sola da olsa soldan sağa yazılır.
+  var latin = false
 }
 
 /// Seçenekli soru: 2 ile 4 seçenek, `correct` seçenek indeksi.
@@ -189,6 +191,16 @@ struct LearnChoiceStep: Equatable, Sendable {
   var verse: LearnVerse? = nil
   /// Soru açılınca sesi kendiliğinden çal.
   var autoplay = false
+  /// Cevaplanınca çalınan ve düğmesi görünen ses (cevaptan önce gösterilmez).
+  var revealAudio: LearnAudio? = nil
+  /// Cevaptan sonra görünen ipucu satırı.
+  var tip: String? = nil
+  /// false: puana girmez ve yanlışsa sona eklenmez (hatırlama soruları).
+  var scored = true
+  /// Vakti gelmiş tekrar kartı: ilk denemenin sonucu desteye işlenir.
+  var reviewCardID: String? = nil
+  /// Seçenekler iki sütun.
+  var grid = false
 
   var isValid: Bool { (2...4).contains(options.count) && options.indices.contains(correct) }
 }
@@ -210,6 +222,12 @@ struct LearnListenRepeatStep: Equatable, Sendable {
   var arabic: String
   var audio: LearnAudio?
   var verse: LearnVerse? = nil
+  /// Kâri sesi yerine sırayla çalınan kelime sesleri (uzun ayetin parçası).
+  var wordAudios: [LearnAudio] = []
+  /// Kayıt karşılaştırması (ReciteCheck) gösterilir mi (yalnız tam ayet).
+  var canCheck = true
+  /// Okuma dersinin "Oku" adımı: kartsız, ayet büyük.
+  var isReading = false
 }
 
 /// Sonraki fazlar için ayrılmış adım türü (ekranı yok; motor bunu atlar).
@@ -227,6 +245,10 @@ enum LearnStep: Equatable, Identifiable, Sendable {
   case listenRepeat(LearnListenRepeatStep)
   case tileBoard(LearnTileBoardStep)
   case recite(LearnReciteStep)
+  case verseWords(LearnVerseWordsStep)
+  case spell(LearnSpellStep)
+  case match(LearnMatchStep)
+  case order(LearnOrderStep)
 
   var id: String {
     switch self {
@@ -236,6 +258,10 @@ enum LearnStep: Equatable, Identifiable, Sendable {
     case .tapInVerse(let s): s.id
     case .listenRepeat(let s): s.id
     case .recite(let s): s.id
+    case .verseWords(let s): s.id
+    case .spell(let s): s.id
+    case .match(let s): s.id
+    case .order(let s): s.id
     }
   }
 
@@ -246,11 +272,15 @@ enum LearnStep: Equatable, Identifiable, Sendable {
     case .choice(let s): s.isValid
     case .tapInVerse(let s): s.isValid
     case .recite: false
+    case .verseWords(let s): !s.words.isEmpty
+    case .spell(let s): !s.syllables.isEmpty
+    case .match(let s): s.words.count > 1
+    case .order(let s): s.words.count > 1
     }
   }
 
-  /// Skora giren (ilk denemede doğru sayılan) adım.
-  var isScored: Bool {
+  /// Seçenek cevaplanmadan geçilemeyen adım.
+  var isQuestion: Bool {
     switch self {
     case .choice(let s): s.isValid
     case .tapInVerse(let s): s.isValid
@@ -258,7 +288,19 @@ enum LearnStep: Equatable, Identifiable, Sendable {
     }
   }
 
-  var isQuestion: Bool { isScored }
+  /// Skora giren (ilk denemede doğru sayılan) adım.
+  var isScored: Bool {
+    if case .choice(let s) = self, !s.scored { return false }
+    return isQuestion
+  }
+
+  /// Kendi içinde bitirilmeden geçilemeyen puansız adım.
+  var needsCompletion: Bool {
+    switch self {
+    case .spell, .match, .order: true
+    default: false
+    }
+  }
 }
 
 /// Bölüm sağlayıcısının ürettiği ders: sıralı adımlar.
@@ -271,6 +313,10 @@ struct LearnLesson: Identifiable, Equatable, Sendable {
   var reviewCardIDs: [String] = []
   /// Yalnız debug örnek dersi ilerlemeye yazılmaz.
   var recordsProgress = true
+  /// Adımın aşaması (adım kimliği ile); boşsa ilerleme çubuğu tek parça.
+  var stages: [String: LearnStage] = [:]
+  /// Namaz dersi: bitişte "okuyabildiğin kelimeler" satırının suresi.
+  var coverageGroup: String? = nil
 }
 
 // MARK: - Ders kuralları
@@ -308,6 +354,8 @@ final class LearnLessonSession {
   /// Geçerli soruda seçilen seçenek (cevaplanana kadar nil).
   private(set) var selected: Int?
   private(set) var firstTry: [String: Bool] = [:]
+  /// Bitirilen hece, eşleştirme ve sıralama adımları (sıra numarası).
+  private var completed = Set<Int>()
   @ObservationIgnored private var requeued = Set<String>()
   @ObservationIgnored private let now: () -> Date
   @ObservationIgnored private let startedAt: Date
@@ -330,8 +378,20 @@ final class LearnLessonSession {
 
   var canContinue: Bool {
     guard let current else { return false }
-    if current.isScored { return selected != nil }
+    if current.isQuestion { return selected != nil }
+    if current.needsCompletion { return completed.contains(index) }
     return true
+  }
+
+  /// Puansız etkinlik bitti: "Devam" açılır.
+  func completeStep() { completed.insert(index) }
+
+  /// İlerleme çubuğunun parçaları: aşama, geçilen ve toplam adım. Adımı olmayan aşama yoktur.
+  var stageProgress: [(stage: LearnStage, done: Int, total: Int)] {
+    LearnStage.allCases.compactMap { stage in
+      let steps = queue.indices.filter { lesson.stages[queue[$0].id] == stage }
+      return steps.isEmpty ? nil : (stage, steps.filter { $0 < index }.count, steps.count)
+    }
   }
 
   /// Seçeneği (ya da dokunulan kelimenin sırasını) işaretler; doğruysa true. Cevaplanmış soruya tekrar cevap verilmez.
@@ -349,6 +409,7 @@ final class LearnLessonSession {
     default: return false
     }
     selected = option
+    guard step.isScored else { return right }
     if firstTry[step.id] == nil { firstTry[step.id] = right }
     if !right, requeued.insert(step.id).inserted { queue.append(step) }
     return right

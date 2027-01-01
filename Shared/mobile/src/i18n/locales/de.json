@@ -3237,6 +3237,32 @@
     "stopAll": "Wiedergabe beenden"
   },
   "learn": {
+    "read": {
+      "title": "Heutige Lektion",
+      "recall": "Erinnern",
+      "learn": "Lernen",
+      "read": "Lesen",
+      "words": "{{count}} Wörter",
+      "newWords": "{{count}} neue Wörter",
+      "aloud": "Laut lesen",
+      "start": "Lektion starten",
+      "allDone": "Du hast alle Leselektionen abgeschlossen",
+      "qRead": "Wie wird dieses Wort gelesen?",
+      "verseTitle": "Hör zu und tippe dann auf die Wörter",
+      "verseHint": "Tippe auf ein Wort, um seine Lesung zu sehen",
+      "spellTitle": "Erst in Silben lesen, dann verbinden",
+      "join": "Verbinden",
+      "matchTitle": "Ordne jedem Wort seine Lesung zu",
+      "matchHear": "Ordne jedem Wort seinen Klang zu",
+      "orderTitle": "Hör zu und ordne die Wörter",
+      "readTitle": "Jetzt liest du",
+      "known": "Wörter, die du lesen kannst",
+      "tipFatha": "Fatha gibt dem Buchstaben einen „a“-Laut",
+      "tipKasra": "Kasra gibt dem Buchstaben einen „i“-Laut",
+      "tipDamma": "Damma gibt dem Buchstaben einen „u“-Laut",
+      "tipLong": "Dieser Laut wird lang gelesen",
+      "tipShort": "Dieser Laut ist kurz, ohne Dehnung"
+    },
     "path": {
       "start": "Starten",
       "retry": "Wiederholen",
@@ -3284,10 +3310,8 @@
       "hint": "Die Aufnahme bleibt nur auf deinem Gerät, dauert höchstens 15 Sekunden und wird gelöscht, wenn du diesen Schritt verlässt."
     },
     "word": {
-      "qMeaning": "Was bedeutet dieses Wort?",
       "qHear": "Höre zu und wähle das richtige Wort",
-      "root": "Wurzel: {{root}}",
-      "coverage": "Anteil der Wörter dieser Sure, die du kennst: {{percent}} %",
+      "coverage": "Wörter, die du in dieser Sure lesen kannst: {{percent}} %",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Häufige Wörter {{n}}",
       "sectionPrayer": "Gebetssuren",
@@ -3346,8 +3370,8 @@
         "sub": "Lerne die Rezitationsregeln mit Beispielen aus den Versen"
       },
       "words": {
-        "title": "Wörter lernen",
-        "sub": "Gebetssuren und die häufigsten Wörter im Koran"
+        "title": "Wort für Wort lesen",
+        "sub": "Lerne, die Gebetssuren und die häufigsten Wörter im Koran zu lesen"
       },
       "recite": {
         "title": "Rezitation prüfen lassen",

@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// Kelimeler bölümü: namaz sureleri (8'erli yeni lemma dersleri), sonra sık kelimeler (10'arlı).
+/// Kelimeler bölümü (okuma kursu): namaz sureleri (8'erli yeni lemma dersleri), sonra sık kelimeler (10'arlı).
 @MainActor
 final class LearnWordsProvider: LearnSectionProvider {
   let section = LearnSection.words
-  /// Önceki derslerden çeldirici havuzuna alınacak kelime sayısı ve ne zaman gerektiği.
-  static let poolSize = 12
-  static let poolBelow = 6
+  /// Önceki derslerden çeldirici havuzuna alınacak kelime sayısı.
+  static let poolSize = 24
 
   var lessonOrder: [String] { LearnWordsPlan.order }
 
@@ -29,27 +28,26 @@ final class LearnWordsProvider: LearnSectionProvider {
     }
     guard !infos.isEmpty else { return nil }
 
-    var previous: [LearnWordKey] = []
-    if plan.words.count < Self.poolBelow {
-      previous = Array(lessons[..<index].reversed().flatMap { $0.words.reversed() }.prefix(Self.poolSize)).map(\.key)
-      for (key, info) in await LearnWordSource.infos(previous) { infos[key] = info }
-    }
+    let recall = LearnToday.recall(index: index, lessons: lessons, due: LearnReviewStore.shared.due().map(\.id))
+    let previous = Array(lessons[..<index].reversed().flatMap { $0.words.reversed() }.prefix(Self.poolSize)).map(\.key)
+    for (key, info) in await LearnWordSource.infos(previous + recall.map(\.key)) where infos[key] == nil { infos[key] = info }
 
-    var verses: [LearnWordsData.Ref: (words: [LearnWordInfo], translation: String?)] = [:]
-    if case .prayer = plan.kind {
-      for ref in plan.ayahs {
-        guard let words = await LearnWordSource.verse(s: ref.s, a: ref.a) else { continue }
-        let meal = await VerseTextCache.load(TopicRef(s: ref.s, a: ref.a))?.text
-        verses[ref] = (words, meal)
-      }
-    }
+    let parts = LearnWordsPlan.readingParts(plan, in: lessons, data: LearnCatalog.words)
+    let refs: [LearnWordsData.Ref] =
+      if case .prayer = plan.kind { parts.map(\.ref) } else { plan.words.map { .init(s: $0.s, a: $0.a, w: nil) } }
+    var verses: [LearnWordsData.Ref: [LearnWordInfo]] = [:]
+    for ref in refs where verses[ref] == nil { verses[ref] = await LearnWordSource.verse(s: ref.s, a: ref.a) }
+
     let names = LearnSurahNames.lookup(await LearnSurahNames.load())
-    return LearnWordsBuilder.lesson(plan, infos: infos, previous: previous, verses: verses, surahName: names)
+    return LearnWordsBuilder.lesson(
+      plan, infos: infos, previous: previous, recall: recall, verses: verses, parts: parts, language: Localizer.shared.language.rawValue,
+      surahName: names)
   }
 
   func reviewCard(id: String) async -> LearnReviewCard? {
     guard let key = LearnWordKey(cardID: id), let info = await LearnWordSource.info(key) else { return nil }
-    return LearnWordsBuilder.reviewCard(id: id, info: info)
+    return LearnWordsBuilder.reviewCard(
+      id: id, info: info, reading: LearnWordReading.all[LearnWordReading.key(key)], language: Localizer.shared.language.rawValue)
   }
 
   func rootView() -> AnyView { AnyView(LearnWordsListView()) }

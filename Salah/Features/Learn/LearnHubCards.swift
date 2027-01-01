@@ -127,7 +127,7 @@ struct LearnContinueCard: View {
       HStack(spacing: 12) {
         LearnLottie(name: "learn_hero", loop: true, onDark: true).frame(width: 60, height: 60)
         VStack(alignment: .leading, spacing: 5) {
-          Text(t(section.titleKey)).font(.system(size: 13, weight: .semibold)).foregroundStyle(look.goldLight).lineLimit(1)
+          Text("\(t("learn.read.title")) · \(t(section.titleKey))").font(.system(size: 13, weight: .semibold)).foregroundStyle(look.goldLight).lineLimit(1).minimumScaleFactor(0.8)
           Text(learnDirectional(next?.title ?? t(section.titleKey))).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.heroInk)
             .lineLimit(2).multilineTextAlignment(.leading)
           GeometryReader { geo in

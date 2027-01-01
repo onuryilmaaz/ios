@@ -65,13 +65,20 @@ struct LearnReviewSessionView: View {
           Text(t("learn.stepOf", ["current": index + 1, "total": cards.count])).font(.system(size: 13)).foregroundStyle(tokens.textSecondary).tabularNumbers()
           VStack(spacing: 14) {
             if let prompt = card.prompt { Text(prompt).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.textPrimary).multilineTextAlignment(.center) }
-            if let arabic = card.arabic { LearnArabic(text: arabic, size: 30, color: tokens.textPrimary) }
+            if let arabic = card.arabic {
+              if card.isReading { LearnMihrabWord(arabic: arabic) } else { LearnArabic(text: arabic, size: 30, color: tokens.textPrimary) }
+            }
             if let verse = card.verse { LearnVerseView(verse: verse) }
-            if let audio = card.audio { LearnListenButton(audio: audio) }
+            if let audio = card.audio, !card.isReading { LearnListenButton(audio: audio) }
             if revealed {
               Rectangle().fill(tokens.learn.line).frame(height: 1)
-              Text(learnDirectional(card.answer)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.learn.accent).multilineTextAlignment(.center)
+              if card.isReading {
+                if !card.answer.isEmpty { LearnReadingText(text: card.answer, size: 22) }
+              } else {
+                Text(learnDirectional(card.answer)).font(.system(size: 17, weight: .semibold)).foregroundStyle(tokens.learn.accent).multilineTextAlignment(.center)
+              }
               if let arabic = card.answerArabic { LearnArabic(text: arabic, size: 26, color: tokens.textPrimary) }
+              if let audio = card.audio, card.isReading { LearnListenButton(audio: audio) }
             }
           }
           .padding(21).frame(maxWidth: .infinity)
@@ -87,7 +94,11 @@ struct LearnReviewSessionView: View {
             rate(t("learn.rateRemembered"), .remembered, variant: .primary)
           }
         } else {
-          LearnButton(title: t("learn.showAnswer")) { Haptics.impact(.light); revealed = true }
+          LearnButton(title: t("learn.showAnswer")) {
+            Haptics.impact(.light)
+            revealed = true
+            if card.isReading, let audio = card.audio { LearnAudioPlayer.shared.play(audio) }
+          }
         }
       }.padding(.horizontal, 16).padding(.bottom, 16)
     }

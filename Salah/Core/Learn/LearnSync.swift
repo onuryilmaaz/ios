@@ -344,6 +344,10 @@ struct LearnSyncEnvironment {
   var marks: () -> (units: [String], week: String?)
   var setMarks: (_ units: [String], _ week: String) -> Void
   var showResetError: () -> Void
+  /// Ezber ve namaz rehberi kayıtları (ek -> değer); testte boş.
+  var focus: () -> [String: String] = { [:] }
+  var setFocus: ([String: String]) -> Void = { _ in }
+  var clearFocus: () -> Void = {}
 
   static let live = LearnSyncEnvironment(
     available: { !DebugLaunch.isIsolated && AuthStore.shared.isAuthenticated && AppControlStore.shared.supports("learnSync") },
@@ -358,7 +362,10 @@ struct LearnSyncEnvironment {
       LocalStore.encode(units, for: LearnUnitCelebration.key)
       LocalStore.set(week.isEmpty ? nil : week, for: LearnWeekly.key)
     },
-    showResetError: { AppAlert.error(t("common.error"), t("learn.resetFailed")) })
+    showResetError: { AppAlert.error(t("common.error"), t("learn.resetFailed")) },
+    focus: { AuthStore.shared.user.map { LearnFocusSync.read($0.id) } ?? [:] },
+    setFocus: { values in if let user = AuthStore.shared.user { LearnFocusSync.write(values, user: user.id) } },
+    clearFocus: { if let user = AuthStore.shared.user { LearnFocusSync.clear(user.id) } })
 }
 
 // MARK: - Senkron
@@ -371,7 +378,7 @@ final class LearnSync {
   static let shared = LearnSync()
   static let metaKey = "@salah_learn_sync_v1"
   /// Açılış/öne gelişte en çok bu sıklıkta (saniye).
-  nonisolated static let minInterval: TimeInterval = 300
+  nonisolated static let minInterval: TimeInterval = 60
 
   enum Trigger { case open, foreground, change, background }
 
@@ -515,7 +522,7 @@ final class LearnSync {
   private func snapshot() -> LearnSyncState {
     let marks = env.marks()
     return LearnSyncMapper.state(
-      lessons: progress.lessons, settings: progress.settings, reminder: env.reminder(), activity: progress.activity,
+      lessons: LearnFocusSync.merge(env.focus(), into: progress.lessons, today: localDateString(now())), settings: progress.settings, reminder: env.reminder(), activity: progress.activity,
       cards: review.cards, recite: recite.best, unitsCelebrated: marks.units, weekCelebrated: marks.week)
   }
 
@@ -549,6 +556,8 @@ final class LearnSync {
       failed = false
       // Gönderim sürerken yerel veri değiştiyse yanıt uygulanmaz (yeni işi ezmesin); sonraki turda birleşir. Sıfırlanmış hesapta (ignored) uygulanır.
       if res.ignored || snapshot() == sent {
+        // Hesap başka cihazda sıfırlanmış: buradaki eski ezber ve namaz kaydı da gider.
+        if res.ignored { env.clearFocus() }
         apply(res.state)
         dirty = false
       } else {
@@ -574,6 +583,8 @@ final class LearnSync {
     review.replace(LearnSyncMapper.cards(state))
     recite.replace(state.path.recite)
     env.setMarks(state.path.unitsCelebrated, state.path.weekCelebrated)
+    let focus = LearnFocusSync.updates(progress.lessons, local: env.focus())
+    if !focus.isEmpty { env.setFocus(focus) }
     if let s = state.settings {
       let r = LearnSyncMapper.reminder(s)
       if env.reminder() != r { env.setReminder(r) }
@@ -598,6 +609,7 @@ final class LearnSync {
     debounceTask?.cancel()
     guard available else {
       resetLocal()
+      env.clearFocus()
       return true
     }
     var waited = 0
@@ -611,6 +623,7 @@ final class LearnSync {
       let res = try await transport.delete()
       guard env.userID() == owner else { return false }
       resetLocal()
+      env.clearFocus()
       meta.revision = res.revision
       meta.reminder = env.reminder()
       meta.lastSyncAt = nowMs()

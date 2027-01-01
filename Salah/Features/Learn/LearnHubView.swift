@@ -103,7 +103,9 @@ struct LearnHubView: View {
     let summaries = list.map { section in LearnCourses.summary(section, units: units(section), passed: passed) }
     let columns = width < 360 ? [GridItem(.flexible())] : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())]
     return VStack(spacing: 14) {
-      if let section = continueSection, let summary = summaries.first(where: { $0.section == section }) {
+      if let today = today(summaries, passed: passed) {
+        LearnTodayCard(today: today) { startToday(today) }
+      } else if let section = continueSection, let summary = summaries.first(where: { $0.section == section }) {
         let next = LearnCourses.next(section, units: units(section), passed: passed, surahs: surahs)
         LearnContinueCard(section: section, next: next, summary: summary) { openContinue(section, next, summary) }
       }
@@ -123,6 +125,31 @@ struct LearnHubView: View {
       if LearnReviewStore.shared.dueCount > 0 {
         LearnReviewDueCard(count: LearnReviewStore.shared.dueCount) { Haptics.impact(.light); nav.path.append(.review) }
       }
+    }
+  }
+
+  /// "Bugünün dersi": gösterilmeyecekse nil (o zaman Devam kartı).
+  private func today(_ summaries: [LearnCourseSummary], passed: Set<String>) -> LearnTodayCard.Content? {
+    guard LearnToday.showsToday(preferred: prefs.section, recommended: LearnProgressStore.shared.recommendedSection, available: sections),
+      let summary = summaries.first(where: { $0.section == .words }), !summary.locked
+    else { return nil }
+    let units = units(.words)
+    guard let next = LearnCourses.next(.words, units: units, passed: passed, surahs: surahs) else { return units.isEmpty ? nil : .done }
+    let lessons = LearnWordsPlan.lessons
+    guard !next.unit.isLocked, !next.node.isLocked, case .lesson(let id) = next.node.kind, let index = lessons.firstIndex(where: { $0.id == id })
+    else { return nil }
+    let recall = LearnToday.recall(index: index, lessons: lessons, due: LearnReviewStore.shared.due().map(\.id))
+    return .lesson(id: id, title: next.title, recall: recall.count, new: lessons[index].words.count)
+  }
+
+  private func startToday(_ today: LearnTodayCard.Content) {
+    Haptics.impact(.medium)
+    switch today {
+    case .lesson(let id, _, _, _):
+      prefs.section = .words
+      nav.path.append(contentsOf: [.course(.words), .lesson(.words, id)])
+    case .done:
+      nav.path.append(.review)
     }
   }
 

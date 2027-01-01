@@ -74,6 +74,7 @@ struct MemoryLesson: Decodable, Identifiable {
   func save(_ storage: String, _ index: Int) {
     LocalStore.set(id, for: storage + ".memory.last")
     LocalStore.set(String(index), for: "\(storage).memory.\(id)")
+    LearnSync.shared.changed()
   }
 }
 
@@ -464,7 +465,10 @@ private struct MemoryPractice: View {
       : mode == 2 ? t("academy.nextQuestion") : lesson.label("nextVerse", "nextPart")
     return LearnButton(title: title) {
       if last {
-        if mode == 2 { LocalStore.set("1", for: "\(storage).memory.\(lesson.id).done") }
+        if mode == 2 {
+          LocalStore.set("1", for: "\(storage).memory.\(lesson.id).done")
+          LearnSync.shared.changed()
+        }
         if mode == 1 { mistakes = 0 }
         move(0, mode+1)
       } else { move(index+1) }

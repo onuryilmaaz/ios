@@ -106,7 +106,7 @@ struct LearnTabView: View {
     #endif
     case "learn-words": nav.path = [.course(.words)]
     case "learn-words-lesson":
-      if let id = LearnWordsPlan.order.first { nav.path = [.course(.words), .lesson(.words, id)] }
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnWordsPlan.order.first { nav.path = [.course(.words), .lesson(.words, id)] }
     default: nav.path = []
     }
   }

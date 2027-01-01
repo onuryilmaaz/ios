@@ -232,8 +232,8 @@ struct LearnSyncTests {
   @Test func throttleRules() {
     let t0 = Date(timeIntervalSince1970: 1000)
     #expect(LearnSync.shouldRun(.open, dirty: false, lastAttempt: nil, now: t0))
-    #expect(!LearnSync.shouldRun(.foreground, dirty: false, lastAttempt: t0, now: t0.addingTimeInterval(299)))
-    #expect(LearnSync.shouldRun(.foreground, dirty: false, lastAttempt: t0, now: t0.addingTimeInterval(300)))
+    #expect(!LearnSync.shouldRun(.foreground, dirty: false, lastAttempt: t0, now: t0.addingTimeInterval(59)))
+    #expect(LearnSync.shouldRun(.foreground, dirty: false, lastAttempt: t0, now: t0.addingTimeInterval(60)))
     #expect(LearnSync.shouldRun(.open, dirty: true, lastAttempt: t0, now: t0.addingTimeInterval(10)))
     #expect(!LearnSync.shouldRun(.background, dirty: false, lastAttempt: nil, now: t0))
     #expect(LearnSync.shouldRun(.background, dirty: true, lastAttempt: t0, now: t0))

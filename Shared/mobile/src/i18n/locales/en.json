@@ -3106,6 +3106,32 @@
     "stopAll": "Stop listening"
   },
   "learn": {
+    "read": {
+      "title": "Today's lesson",
+      "recall": "Recall",
+      "learn": "Learn",
+      "read": "Read",
+      "words": "{{count}} words",
+      "newWords": "{{count}} new words",
+      "aloud": "Read aloud",
+      "start": "Start lesson",
+      "allDone": "You finished all reading lessons",
+      "qRead": "How is this word read?",
+      "verseTitle": "Listen, then tap the words",
+      "verseHint": "Tap a word to see how it is read",
+      "spellTitle": "Sound it out, then join",
+      "join": "Join",
+      "matchTitle": "Match each word to its reading",
+      "matchHear": "Match each word to its sound",
+      "orderTitle": "Listen and put the words in order",
+      "readTitle": "Now you read",
+      "known": "Words you can read",
+      "tipFatha": "Fatha gives the letter an “a” sound",
+      "tipKasra": "Kasra gives the letter an “i” sound",
+      "tipDamma": "Damma gives the letter a “u” sound",
+      "tipLong": "This sound is lengthened",
+      "tipShort": "This sound is short, with no lengthening"
+    },
     "path": {
       "start": "Start",
       "retry": "Redo",
@@ -3153,10 +3179,8 @@
       "hint": "The recording stays on your device only, lasts up to 15 seconds and is deleted when you leave this step."
     },
     "word": {
-      "qMeaning": "What does this word mean?",
       "qHear": "Listen and pick the right word",
-      "root": "Root: {{root}}",
-      "coverage": "Share of this surah's words you know: {{percent}}%",
+      "coverage": "Words you can read in this surah: {{percent}}%",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Frequent words {{n}}",
       "sectionPrayer": "Prayer surahs",
@@ -3215,8 +3239,8 @@
         "sub": "Learn the recitation rules with examples from the verses"
       },
       "words": {
-        "title": "Learn the words",
-        "sub": "Prayer surahs and the most frequent words in the Qur'an"
+        "title": "Read word by word",
+        "sub": "Learn to read the prayer surahs and the most frequent words in the Qur'an"
       },
       "recite": {
         "title": "Have your recitation heard",

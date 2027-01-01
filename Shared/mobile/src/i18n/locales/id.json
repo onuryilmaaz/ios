@@ -3237,6 +3237,32 @@
     "stopAll": "Hentikan pemutaran"
   },
   "learn": {
+    "read": {
+      "title": "Pelajaran hari ini",
+      "recall": "Ingat",
+      "learn": "Belajar",
+      "read": "Baca",
+      "words": "{{count}} kata",
+      "newWords": "{{count}} kata baru",
+      "aloud": "Baca dengan suara",
+      "start": "Mulai pelajaran",
+      "allDone": "Semua pelajaran membaca sudah selesai",
+      "qRead": "Bagaimana kata ini dibaca?",
+      "verseTitle": "Dengarkan, lalu ketuk katanya",
+      "verseHint": "Ketuk kata untuk melihat cara bacanya",
+      "spellTitle": "Eja, lalu sambungkan",
+      "join": "Sambungkan",
+      "matchTitle": "Pasangkan kata dengan bacaannya",
+      "matchHear": "Pasangkan kata dengan suaranya",
+      "orderTitle": "Dengarkan dan urutkan katanya",
+      "readTitle": "Sekarang giliranmu membaca",
+      "known": "Kata yang bisa kamu baca",
+      "tipFatha": "Fathah memberi huruf bunyi “a”",
+      "tipKasra": "Kasrah memberi huruf bunyi “i”",
+      "tipDamma": "Dammah memberi huruf bunyi “u”",
+      "tipLong": "Bunyi ini dibaca panjang",
+      "tipShort": "Bunyi ini dibaca pendek, tanpa mad"
+    },
     "path": {
       "start": "Mulai",
       "retry": "Ulangi",
@@ -3284,10 +3310,8 @@
       "hint": "Rekaman hanya tersimpan di perangkatmu, berlangsung paling lama 15 detik, dan dihapus saat kamu keluar dari langkah ini."
     },
     "word": {
-      "qMeaning": "Apa arti kata ini?",
       "qHear": "Dengarkan dan pilih kata yang benar",
-      "root": "Akar kata: {{root}}",
-      "coverage": "Persentase kata surah ini yang kamu kenal: {{percent}}%",
+      "coverage": "Kata yang bisa kamu baca di surah ini: {{percent}}%",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Kata yang sering muncul {{n}}",
       "sectionPrayer": "Surah-surah salat",
@@ -3346,8 +3370,8 @@
         "sub": "Pelajari kaidah bacaan dengan contoh dari ayat-ayat"
       },
       "words": {
-        "title": "Belajar kosakata",
-        "sub": "Surah salat dan kata yang paling sering muncul di Al-Qur'an"
+        "title": "Baca kata demi kata",
+        "sub": "Belajar membaca surah salat dan kata yang paling sering muncul dalam Al-Qur'an"
       },
       "recite": {
         "title": "Perdengarkan bacaanmu",

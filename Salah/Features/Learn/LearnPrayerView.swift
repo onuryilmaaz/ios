@@ -462,6 +462,7 @@ private struct PrayerPractice: View {
     scroll.scrollTo("guide-top", anchor: .top)
     index = next
     LocalStore.set(String(next), for: key)
+    LearnSync.shared.changed()
   }
 }
 
@@ -781,6 +782,7 @@ private struct PurityStudy: View {
     }
     LearnButton(title: t("academy.finishLesson")) {
       LocalStore.set("1", for: storage + ".purity." + school + "." + kind)
+      LearnSync.shared.changed()
       close()
     }
   }

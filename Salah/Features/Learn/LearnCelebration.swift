@@ -118,6 +118,8 @@ struct LearnScoreRing: View {
 struct LearnLessonResultView: View {
   @Environment(\.tokens) private var tokens
   let result: LearnLessonResult
+  /// Namaz dersi: suredeki okunabilen kelime oranı (ders öncesi, sonrası).
+  var coverage: (before: Double, after: Double)? = nil
   var onRetry: (() -> Void)?
   let onContinue: () -> Void
   @State private var confetti = 0
@@ -140,6 +142,7 @@ struct LearnLessonResultView: View {
           .frame(maxWidth: .infinity).padding(24)
           .background(look.hero, in: .rect(cornerRadius: 24))
           .overlay(RoundedRectangle(cornerRadius: 24).stroke(look.gold, lineWidth: 1.5))
+          if let coverage { coverageRow(coverage, look) }
           HStack(spacing: 10.5) {
             stat(t("learn.resultScore"), LearnCourseCard.percentText(result.ratio))
             stat(t("learn.resultTime"), t("learn.resultTimeValue", ["min": seconds / 60, "sec": seconds % 60]))
@@ -159,6 +162,24 @@ struct LearnLessonResultView: View {
       LearnSounds.play(.success)
       confetti += 1
     }
+  }
+
+  private func coverageRow(_ coverage: (before: Double, after: Double), _ look: LearnLook) -> some View {
+    let before = LearnCourseCard.percentText(coverage.before), after = LearnCourseCard.percentText(coverage.after)
+    return VStack(spacing: 5) {
+      Text(t("learn.read.known")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
+      HStack(spacing: 10.5) {
+        Text(verbatim: before).foregroundStyle(tokens.textSecondary)
+        Ionicon(dirIcon("arrow-forward"), size: 18, color: look.gold)
+        Text(verbatim: after).foregroundStyle(tokens.textPrimary)
+      }
+      .font(.system(size: 20, weight: .bold)).tabularNumbers()
+    }
+    .frame(maxWidth: .infinity).padding(.vertical, 14)
+    .background(tokens.learn.card, in: .rect(cornerRadius: 21))
+    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.gold.opacity(0.5), lineWidth: 1))
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(t("learn.read.known")): \(before), \(after)")
   }
 
   private func stat(_ label: String, _ value: String) -> some View {

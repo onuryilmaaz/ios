@@ -3151,6 +3151,32 @@
     }
   },
   "learn": {
+    "read": {
+      "title": "Bugünün dersi",
+      "recall": "Hatırla",
+      "learn": "Öğren",
+      "read": "Oku",
+      "words": "{{count}} kelime",
+      "newWords": "{{count}} yeni kelime",
+      "aloud": "Sesli oku",
+      "start": "Derse başla",
+      "allDone": "Bütün okuma derslerini bitirdin",
+      "qRead": "Bu kelime nasıl okunur?",
+      "verseTitle": "Dinle, sonra kelimelere dokun",
+      "verseHint": "Dokunduğun kelimenin okunuşu açılır",
+      "spellTitle": "Hecele, sonra birleştir",
+      "join": "Birleştir",
+      "matchTitle": "Kelimeyi okunuşuyla eşleştir",
+      "matchHear": "Kelimeyi sesiyle eşleştir",
+      "orderTitle": "Dinle, kelimeleri sıraya koy",
+      "readTitle": "Şimdi sen oku",
+      "known": "Okuyabildiğin kelimeler",
+      "tipFatha": "Üstün, harfi “a” ya da “e” sesiyle okutur",
+      "tipKasra": "Esre, harfi “i” ya da “ı” sesiyle okutur",
+      "tipDamma": "Ötre, harfi “u” ya da “ü” sesiyle okutur",
+      "tipLong": "Burada uzatma var, ses uzun okunur",
+      "tipShort": "Burada uzatma yok, ses kısa okunur"
+    },
     "path": {
       "start": "Başla",
       "retry": "Tekrar et",
@@ -3198,10 +3224,8 @@
       "hint": "Kayıt yalnız cihazında kalır, en fazla 15 saniye sürer ve bu adımdan çıkınca silinir."
     },
     "word": {
-      "qMeaning": "Bu kelimenin anlamı nedir?",
       "qHear": "Dinle ve doğru kelimeyi seç",
-      "root": "Kök: {{root}}",
-      "coverage": "Bu surenin kelimelerinden tanıdığın: %{{percent}}",
+      "coverage": "Bu surede okuyabildiğin kelimeler: %{{percent}}",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Sık kelimeler {{n}}",
       "sectionPrayer": "Namaz sureleri",
@@ -3260,8 +3284,8 @@
         "sub": "Okuma kurallarını ayetlerden örneklerle öğren"
       },
       "words": {
-        "title": "Kelimeleri öğren",
-        "sub": "Namaz sureleri ve Kur'an'da en sık geçen kelimeler"
+        "title": "Kelime kelime oku",
+        "sub": "Namaz sureleri ve Kur'an'da en sık geçen kelimeleri okumayı öğren"
       },
       "recite": {
         "title": "Okuyuşunu dinlet",

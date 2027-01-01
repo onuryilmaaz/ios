@@ -3237,6 +3237,32 @@
     "stopAll": "Arrêter l'écoute"
   },
   "learn": {
+    "read": {
+      "title": "Leçon du jour",
+      "recall": "Se rappeler",
+      "learn": "Apprendre",
+      "read": "Lire",
+      "words": "{{count}} mots",
+      "newWords": "{{count}} nouveaux mots",
+      "aloud": "Lire à voix haute",
+      "start": "Commencer la leçon",
+      "allDone": "Vous avez terminé toutes les leçons de lecture",
+      "qRead": "Comment se lit ce mot ?",
+      "verseTitle": "Écoutez, puis touchez les mots",
+      "verseHint": "Touchez un mot pour voir sa lecture",
+      "spellTitle": "Lisez par syllabes, puis reliez",
+      "join": "Relier",
+      "matchTitle": "Associez chaque mot à sa lecture",
+      "matchHear": "Associez chaque mot à son audio",
+      "orderTitle": "Écoutez et remettez les mots en ordre",
+      "readTitle": "À vous de lire",
+      "known": "Mots que vous savez lire",
+      "tipFatha": "La fatha donne à la lettre le son « a »",
+      "tipKasra": "La kasra donne à la lettre le son « i »",
+      "tipDamma": "La damma donne à la lettre le son « ou »",
+      "tipLong": "Ce son est allongé",
+      "tipShort": "Ce son est court, sans allongement"
+    },
     "path": {
       "start": "Commencer",
       "retry": "Refaire",
@@ -3284,10 +3310,8 @@
       "hint": "L'enregistrement reste uniquement sur ton appareil, dure 15 secondes au plus et est supprimé quand tu quittes cette étape."
     },
     "word": {
-      "qMeaning": "Que signifie ce mot ?",
       "qHear": "Écoute et choisis le bon mot",
-      "root": "Racine : {{root}}",
-      "coverage": "Part des mots de cette sourate que tu connais : {{percent}} %",
+      "coverage": "Mots que vous savez lire dans cette sourate : {{percent}} %",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Mots fréquents {{n}}",
       "sectionPrayer": "Sourates de la prière",
@@ -3346,8 +3370,8 @@
         "sub": "Apprends les règles de récitation avec des exemples tirés des versets"
       },
       "words": {
-        "title": "Apprendre les mots",
-        "sub": "Les sourates de la prière et les mots les plus fréquents du Coran"
+        "title": "Lire mot à mot",
+        "sub": "Apprenez à lire les sourates de la prière et les mots les plus fréquents du Coran"
       },
       "recite": {
         "title": "Faire écouter ta récitation",

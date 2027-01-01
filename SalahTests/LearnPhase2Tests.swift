@@ -88,34 +88,28 @@ struct LearnPhase2Tests {
     return out
   }
 
-  @Test func prayerLessonStepsAskEveryWordTwice() {
+  /// Her kelimeye ayrı okunuş ve üç yanlış.
+  func fakeReadings(_ keys: [LearnWordKey]) -> [String: LearnWordReading] {
+    Dictionary(uniqueKeysWithValues: keys.enumerated().map { i, key in
+      (LearnWordReading.key(key), LearnWordReading(r: ["tr\(i)", "la\(i)"], x: [["a\(i)", "b\(i)", "c\(i)"], ["d\(i)", "e\(i)", "f\(i)"]], t: ["esre", "son"]))
+    })
+  }
+
+  func choices(_ lesson: LearnLesson?) -> [LearnChoiceStep] {
+    (lesson?.steps ?? []).compactMap { step -> LearnChoiceStep? in if case .choice(let c) = step { c } else { nil } }
+  }
+
+  @Test func prayerLessonAsksEveryNewWordOnce() {
     let plan = LearnWordsPlan.lessons[0]
-    let infos = fakeInfos(plan)
-    let verses: [LearnWordsData.Ref: (words: [LearnWordInfo], translation: String?)] = Dictionary(
-      uniqueKeysWithValues: plan.ayahs.map { ($0, (words: [infos[plan.words[0].key]!], translation: "meal")) })
-    let lesson = LearnWordsBuilder.lesson(plan, infos: infos, verses: verses, surahName: { "Fâtiha \($0)" })
-    #expect(lesson != nil)
-    let steps = lesson?.steps ?? []
-    let infoWords = steps.filter { if case .info(let i) = $0 { i.arabicSize > 30 } else { false } }
-    #expect(infoWords.count == plan.words.count)
-    let choices = steps.compactMap { step -> LearnChoiceStep? in if case .choice(let c) = step { c } else { nil } }
-    #expect(choices.count == plan.words.count * 2 && choices.allSatisfy(\.isValid))
-    #expect(choices.filter { $0.autoplay }.count == plan.words.count)
-    // Her kelime hem anlam hem ses sorusunda var.
-    for word in plan.words {
-      let tag = "\(word.w)-\(word.s)-\(word.a)"
-      #expect(choices.contains { $0.id.hasSuffix("qm.\(tag)") } && choices.contains { $0.id.hasSuffix("qa.\(tag)") })
-    }
-    // Ardışık iki soru aynı kelimeden olmaz.
-    let tags = choices.map { String($0.id.split(separator: ".").last ?? "") }
-    #expect(zip(tags, tags.dropFirst()).allSatisfy { $0 != $1 })
-    // Son adım ayet (kelimeler ayrı kutu, yeni kelimeler işaretli, meal).
-    if case .info(let last)? = steps.last, let verse = last.verse {
-      #expect(verse.chips && verse.translation == "meal" && !verse.marked.isEmpty)
-    } else {
-      Issue.record("son adım ayet değil")
-    }
-    #expect(lesson?.reviewCardIDs == plan.words.map { $0.key.cardID })
+    let keys = plan.words.map(\.key)
+    let lesson = LearnWordsBuilder.lesson(plan, infos: fakeInfos(plan), readings: fakeReadings(keys), language: "tr", surahName: { "Fâtiha \($0)" })
+    let questions = choices(lesson)
+    #expect(questions.count == plan.words.count && questions.allSatisfy { $0.isValid && $0.scored && $0.options.count == 4 })
+    // Sırayla okunuş ve dinle-seç.
+    #expect(questions.enumerated().allSatisfy { i, q in i % 2 == 0 ? q.audio == nil && q.revealAudio != nil : q.audio != nil && q.autoplay })
+    #expect(questions.allSatisfy { Set($0.options.map(LearnChoices.key)).count == 4 })
+    #expect(questions[0].tip == t("learn.read.tipKasra") && questions[0].options[questions[0].correct].text == "tr0")
+    #expect(lesson?.reviewCardIDs == keys.map(\.cardID))
     #expect(lesson?.reviewCardIDs.allSatisfy { LearnWordKey(cardID: $0) != nil } == true)
   }
 
@@ -126,27 +120,31 @@ struct LearnPhase2Tests {
     var infos = fakeInfos(plan)
     let earlier = lessons[0].words.prefix(4)
     for (i, word) in earlier.enumerated() {
-      infos[word.key] = LearnWordInfo(position: word.w, arabic: "قديم\(i)", transliteration: nil, meaning: "eski \(i)", audio: "https://x/\(i).mp3")
+      infos[word.key] = LearnWordInfo(position: word.w, arabic: "قديم\(i)", transliteration: nil, meaning: nil, audio: "https://x/\(i).mp3")
     }
-    let lesson = LearnWordsBuilder.lesson(plan, infos: infos, previous: earlier.map(\.key), surahName: { "\($0)" })
-    let choices = (lesson?.steps ?? []).compactMap { step -> LearnChoiceStep? in if case .choice(let c) = step { c } else { nil } }
-    #expect(choices.count == 4 && choices.allSatisfy { $0.options.count == 4 })
-    #expect(choices.allSatisfy { Set($0.options.map(LearnChoices.key)).count == 4 })
+    let lesson = LearnWordsBuilder.lesson(plan, infos: infos, previous: earlier.map(\.key), readings: [:], language: "tr", surahName: { "\($0)" })
+    let questions = choices(lesson)
+    #expect(questions.count == 2 && questions.allSatisfy { $0.options.count == 4 && $0.audio != nil })
+    #expect(questions.allSatisfy { Set($0.options.map(LearnChoices.key)).count == 4 })
   }
 
   @Test func lessonWithoutAudioSkipsHearQuestions() {
     let plan = LearnWordsPlan.lessons[0]
-    let lesson = LearnWordsBuilder.lesson(plan, infos: fakeInfos(plan, audio: false), surahName: { "\($0)" })
-    let choices = (lesson?.steps ?? []).compactMap { step -> LearnChoiceStep? in if case .choice(let c) = step { c } else { nil } }
-    #expect(choices.count == plan.words.count && LearnWordsBuilder.lesson(plan, infos: [:], surahName: { "\($0)" }) == nil)
+    let readings = fakeReadings(plan.words.map(\.key))
+    let lesson = LearnWordsBuilder.lesson(plan, infos: fakeInfos(plan, audio: false), readings: readings, language: "tr", surahName: { "\($0)" })
+    let questions = choices(lesson)
+    #expect(questions.count == plan.words.count && questions.allSatisfy { $0.audio == nil })
+    #expect(LearnWordsBuilder.lesson(plan, infos: [:], readings: readings, language: "tr", surahName: { "\($0)" }) == nil)
   }
 
-  @Test func wordReviewCardAndRoot() {
-    let info = LearnWordInfo(position: 1, arabic: "بِسْمِ", transliteration: "bis'mi", meaning: "adıyla", audio: "learnwords/001_001_001.mp3")
-    let card = LearnWordsBuilder.reviewCard(id: "w:1:1:1", info: info)
-    #expect(card?.arabic == "بِسْمِ" && card?.answer == "adıyla" && card?.audio != nil)
+  @Test func wordReviewCard() {
+    let info = LearnWordInfo(position: 1, arabic: "بِسْمِ", transliteration: "bis'mi", meaning: nil, audio: "learnwords/001_001_001.mp3")
+    let reading = LearnWordReading(r: ["bismi", "bis'mi"])
+    let card = LearnWordsBuilder.reviewCard(id: "w:1:1:1", info: info, reading: reading, language: "tr")
+    #expect(card?.arabic == "بِسْمِ" && card?.answer == "bismi" && card?.audio != nil && card?.isReading == true)
+    let arabic = LearnWordsBuilder.reviewCard(id: "w:1:1:1", info: info, reading: reading, language: "ar")
+    #expect(arabic?.answer == "" && arabic?.answerArabic == "بِسْمِ" && arabic?.audio != nil)
     #expect(LearnWordKey(cardID: "w:1:1:1") == LearnWordKey(s: 1, a: 1, w: 1) && LearnWordKey(cardID: "tj:a:1:1") == nil)
-    #expect(LearnWordsBuilder.spacedRoot("س.م.ي") == "س م ي" && LearnWordsBuilder.spacedRoot(nil) == nil)
   }
 
   // MARK: Tecvid: kelime-sınıf eşlemesi

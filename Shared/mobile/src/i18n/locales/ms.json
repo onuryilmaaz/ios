@@ -3237,6 +3237,32 @@
     "stopAll": "Hentikan pendengaran"
   },
   "learn": {
+    "read": {
+      "title": "Pelajaran hari ini",
+      "recall": "Ingat",
+      "learn": "Belajar",
+      "read": "Baca",
+      "words": "{{count}} perkataan",
+      "newWords": "{{count}} perkataan baharu",
+      "aloud": "Baca dengan kuat",
+      "start": "Mulakan pelajaran",
+      "allDone": "Semua pelajaran membaca telah selesai",
+      "qRead": "Bagaimanakah perkataan ini dibaca?",
+      "verseTitle": "Dengar, kemudian ketik perkataan",
+      "verseHint": "Ketik perkataan untuk melihat bacaannya",
+      "spellTitle": "Eja, kemudian sambungkan",
+      "join": "Sambungkan",
+      "matchTitle": "Padankan perkataan dengan bacaannya",
+      "matchHear": "Padankan perkataan dengan bunyinya",
+      "orderTitle": "Dengar dan susun perkataan",
+      "readTitle": "Sekarang giliran anda membaca",
+      "known": "Perkataan yang anda boleh baca",
+      "tipFatha": "Fathah memberi huruf bunyi “a”",
+      "tipKasra": "Kasrah memberi huruf bunyi “i”",
+      "tipDamma": "Dammah memberi huruf bunyi “u”",
+      "tipLong": "Bunyi ini dibaca panjang",
+      "tipShort": "Bunyi ini pendek, tanpa mad"
+    },
     "path": {
       "start": "Mula",
       "retry": "Ulang",
@@ -3284,10 +3310,8 @@
       "hint": "Rakaman hanya kekal pada peranti anda, selama 15 saat paling lama, dan dipadam apabila anda keluar daripada langkah ini."
     },
     "word": {
-      "qMeaning": "Apakah maksud perkataan ini?",
       "qHear": "Dengar dan pilih perkataan yang betul",
-      "root": "Akar kata: {{root}}",
-      "coverage": "Peratusan perkataan surah ini yang anda kenali: {{percent}}%",
+      "coverage": "Perkataan yang anda boleh baca dalam surah ini: {{percent}}%",
       "part": "{{name}} {{part}}/{{parts}}",
       "freqTitle": "Perkataan kerap {{n}}",
       "sectionPrayer": "Surah-surah solat",
@@ -3346,8 +3370,8 @@
         "sub": "Pelajari kaedah bacaan dengan contoh daripada ayat"
       },
       "words": {
-        "title": "Belajar perkataan",
-        "sub": "Surah solat dan perkataan yang paling kerap dalam Al-Quran"
+        "title": "Baca perkataan demi perkataan",
+        "sub": "Belajar membaca surah solat dan perkataan yang paling kerap dalam al-Quran"
       },
       "recite": {
         "title": "Perdengarkan bacaan anda",
