@@ -65,6 +65,19 @@ struct WidgetData: Codable {
   }
 }
 
+/// Uygulamanın hicri takviminden hazır metinler ("yyyy-MM-dd" -> "23 Receb 1448"). Widget kendisi hesaplamaz:
+/// Ümmü'l-Kurâ takvimi Diyanet'ten bir gün sapabilir. Listede gün yoksa nil (satır çizilmez).
+enum HijriShared {
+  static func text(at date: Date) -> String? {
+    (UserDefaults(suiteName: appGroupID)?.dictionary(forKey: "salah_hijri_days") as? [String: String])?[PrayerZone.dayKey(date)]
+  }
+  /// Aynı günün gün, ay adı ve yılı (Studio yaprak/büyük gün görünümü).
+  static func parts(at date: Date) -> [String]? {
+    let all = UserDefaults(suiteName: appGroupID)?.dictionary(forKey: "salah_hijri_parts") as? [String: [String]]
+    return all?[PrayerZone.dayKey(date)].flatMap { $0.count == 3 ? $0 : nil }
+  }
+}
+
 struct TrackerData: Codable {
   var completedPrayers: [String]
   var kazaPrayers: [String]

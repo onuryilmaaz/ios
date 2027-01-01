@@ -313,7 +313,7 @@ final class PlusFlow {
   }
 
   #if DEBUG
-  /// `-SalahDebugRoute plus-paywall[:özellik] | plus-won | plus-member | plus-trial` (ağsız, örnek fiyatlar).
+  /// `-SalahDebugRoute plus-paywall[:özellik] | plus-won | plus-member | plus-trial | plus-studio[:ekran]` (ağsız, örnek fiyatlar).
   func debugShow(_ route: String) {
     let parts = route.split(separator: ":").map(String.init)
     switch parts.first {
@@ -327,11 +327,45 @@ final class PlusFlow {
       show(tag: "member", dark: true) { host in
         PlusMembership(id: "preview-user", preview: PlusAccess.sample(trial: trial)) { [weak self] then in self?.close(host, then: then) }
       }
+    case "plus-studio":
+      // İzole denemede App Group diline yazılmaz; tuval metinleri de seçilen dilde çizilsin.
+      WL.languageOverride = Localizer.shared.language.rawValue
+      show(tag: "studio", dark: false) { host in
+        StudioDebugScreen(mode: parts.count > 1 ? parts[1] : "list") { [weak self] in self?.close(host) }
+      }
     default: break
     }
   }
   #endif
 }
+
+#if DEBUG
+private struct StudioDebugScreen: View {
+  @Environment(\.tokens) private var colors
+  let mode: String
+  let close: () -> Void
+  /// Ağsız örnek yanıt; `ailoading` yanıtı bekletir.
+  private var send: StudioAI.Send {
+    { [mode] _, _ in
+      if mode == "ailoading" { try await Task.sleep(for: .seconds(25)) }
+      let water = t("studio.water")
+      func design(_ palette: String, _ pattern: String, _ ring: String) -> String {
+        """
+        {"bg":{"palette":"\(palette)","pattern":"\(pattern)"},"layouts":{"large":[
+        {"id":"w","data":"counter","view":"\(ring)","x":0.24,"y":0.06,"w":0.52,"h":0.4,"text":"\(water)","goal":8},
+        {"id":"p","data":"tracker","view":"boxes","x":0.05,"y":0.52,"w":0.9,"h":0.18},
+        {"id":"h","data":"hijri","view":"text","x":0.05,"y":0.78,"w":0.9,"h":0.08}]}}
+        """
+      }
+      return Data(#"{"success":true,"data":{"designs":[\#(design("night", "star", "ring")),\#(design("cream", "rosette", "button"))],"missing":["weather"]}}"#.utf8)
+    }
+  }
+  var body: some View {
+    StudioEditor(id: "preview-user", policy: StudioPolicy(ai: true), access: true, until: .distantFuture, exit: close, upgrade: {}, preview: mode, send: send)
+      .foregroundStyle(colors.textPrimary).background(colors.canvas.ignoresSafeArea())
+  }
+}
+#endif
 
 /// Plus ekranlarını taşıyan denetleyici.
 final class PlusHost: UIHostingController<AnyView> {

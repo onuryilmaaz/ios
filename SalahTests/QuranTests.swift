@@ -296,3 +296,70 @@ struct QuranServerEndpointTests {
     #expect(old.mushafOrnament == .hatayi)
   }
 }
+
+@MainActor
+struct MealRevisionTests {
+  private final class Server {
+    var calls = 0
+    var text: String?
+    init(_ text: String?) { self.text = text }
+    /// Gerçek yükleyiciler gibi: alınan metni yazar ve revizyonu işaretler.
+    func fetch(_ key: String) async -> String? {
+      calls += 1
+      guard let text else { return nil }
+      LocalStore.set(text, for: key)
+      MealRevision.mark(key)
+      return text
+    }
+  }
+
+  private func read(_ key: String, _ server: Server) async -> String {
+    await MealRevision.refreshed(key, LocalStore.string(key) ?? "") { await server.fetch(key) }
+  }
+
+  private func oldRecord() -> String {
+    let key = "test.meal.\(UUID().uuidString)"
+    LocalStore.set("eski", for: key)
+    return key
+  }
+
+  @Test func oldRecordWithoutNetworkKeepsText() async {
+    let key = oldRecord(), server = Server(nil)
+    defer { LocalStore.remove(key) }
+    #expect(await read(key, server) == "eski")
+    #expect(LocalStore.string(key) == "eski")
+    #expect(MealRevision.isStale(key))
+    // Aynı oturumda ikinci okuma yeniden denemez.
+    server.text = "yeni"
+    #expect(await read(key, server) == "eski")
+    #expect(server.calls == 1)
+  }
+
+  @Test func oldRecordIsReplacedOnce() async {
+    let key = oldRecord(), server = Server("yeni")
+    defer { LocalStore.remove(key) }
+    #expect(await read(key, server) == "yeni")
+    #expect(LocalStore.string(key) == "yeni")
+    #expect(!MealRevision.isStale(key))
+    #expect(await read(key, server) == "yeni")
+    #expect(server.calls == 1)
+  }
+
+  @Test func currentRecordMakesNoRequest() async {
+    let key = oldRecord(), server = Server("yeni")
+    defer { LocalStore.remove(key) }
+    MealRevision.mark(key)
+    #expect(await read(key, server) == "eski")
+    #expect(server.calls == 0)
+  }
+
+  @Test func slowRequestDoesNotBlock() async {
+    let key = oldRecord()
+    defer { LocalStore.remove(key) }
+    let value = await MealRevision.refreshed(key, "eski", wait: .milliseconds(20)) {
+      try? await Task.sleep(for: .seconds(1))
+      return "yeni"
+    }
+    #expect(value == "eski")
+  }
+}

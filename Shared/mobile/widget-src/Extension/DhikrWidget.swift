@@ -13,6 +13,7 @@ struct DhikrTapIntent: AppIntent {
   func perform() async throws -> some IntentResult {
     let state = DhikrShared.load() ?? DhikrShared.State()
     DhikrShared.save(DhikrShared.tap(state).0)
+    WidgetCenter.shared.reloadTimelines(ofKind: "SalahStudio")
     return .result()
   }
 }

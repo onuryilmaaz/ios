@@ -463,3 +463,20 @@ private struct OrgRingWatermark: View {
     }
   }
 }
+
+/// Hicri gün, ay ve yıl; veri yoksa yer kaplamaz.
+struct HijriLabel: View {
+  let date: Date
+  let theme: SalahTheme
+  var size: CGFloat = 11
+
+  var body: some View {
+    if let text = HijriShared.text(at: date) {
+      Text(text)
+        .font(.system(size: size, weight: .medium))
+        .foregroundColor(theme.textSecondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+  }
+}

@@ -140,6 +140,50 @@ enum QuranService {
   }
 }
 
+/// Saklanan meallerin sürümü. Sunucuda meal metni düzeltilince `current` artırılır; eski kayıt kullanıldığında
+/// oturumda bir kez yenilenir. Yenilenemezse eski metin kalır, kayıt silinmez.
+@MainActor
+enum MealRevision {
+  static let current = 2
+  private static let storageKey = "@salah_meal_revisions_v1"
+  private static var tried: Set<String> = []
+
+  static func isStale(_ key: String) -> Bool { LocalStore.decode([String: Int].self, storageKey)?[key] != current }
+
+  /// Ağdan alınan metin yazılınca çağrılır.
+  static func mark(_ key: String) {
+    var all = LocalStore.decode([String: Int].self, storageKey) ?? [:]
+    all[key] = current
+    LocalStore.encode(all, for: storageKey)
+  }
+
+  /// Bu oturumda ilk kez soruluyorsa ve kayıt eskiyse true.
+  static func claim(_ key: String, stale: Bool) -> Bool { stale && tried.insert(key).inserted }
+
+  /// Saklanan değeri döndürür; eskiyse yenisini dener. `fetch` yeni metni kaydın yerine kendisi yazar, alamazsa nil.
+  /// Yavaş bağlantıda ekran bekletilmez: `wait` dolunca eski değer döner, yenileme arkada sürer.
+  static func refreshed<T: Sendable>(
+    _ key: String, _ cached: T, stale: Bool? = nil, wait: Duration = .seconds(3), fetch: @escaping @MainActor () async -> T?
+  ) async -> T {
+    guard claim(key, stale: stale ?? isStale(key)) else { return cached }
+    return await withCheckedContinuation { continuation in
+      var pending: CheckedContinuation<T, Never>? = continuation
+      let finish: @MainActor (T) -> Void = { value in
+        pending?.resume(returning: value)
+        pending = nil
+      }
+      let timeout = Task {
+        try? await Task.sleep(for: wait)
+        finish(cached)
+      }
+      Task {
+        finish(await fetch() ?? cached)
+        timeout.cancel()
+      }
+    }
+  }
+}
+
 /// Sure adı seçili dilde: Türkçe okunuş (sunucudan), İngilizce okunuş ya da Arapça ad.
 /// `withSuffix`: "Fâtiha Suresi" / "Surah Al-Fatihah". RN: src/i18n/surahs.ts
 func surahName(_ surah: Surah, withSuffix: Bool = false) -> String {

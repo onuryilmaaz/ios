@@ -97,9 +97,12 @@ private struct DayRingMediumView: View {
           .aspectRatio(1, contentMode: .fit)
         VStack(alignment: .leading, spacing: 8) {
           Countdown(window: w, theme: theme, size: 30, centered: false)
-          Text(w.footnote)
-            .font(.caption.weight(.medium))
-            .foregroundColor(theme.textSecondary)
+          VStack(alignment: .leading, spacing: 2) {
+            Text(w.footnote)
+              .font(.caption.weight(.medium))
+              .foregroundColor(theme.textSecondary)
+            HijriLabel(date: entry.date, theme: theme, size: 12)
+          }
           Spacer(minLength: 0)
           HStack(spacing: 6) {
             RoundedRectangle(cornerRadius: 2)
@@ -115,7 +118,7 @@ private struct DayRingMediumView: View {
       }
       .padding(14)
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel("\(w.headline) \(w.endTime). \(w.footnote)")
+      .accessibilityLabel(["\(w.headline) \(w.endTime). \(w.footnote)", HijriShared.text(at: entry.date)].compactMap { $0 }.joined(separator: ". "))
     } else {
       Image(systemName: "circle.dashed").font(.title).foregroundColor(theme.textTertiary)
     }
@@ -164,6 +167,8 @@ private struct DayRingLargeView: View {
             }
           }
         }
+        // Çemberin boş kalan üst köşesi.
+        .overlay(alignment: .topLeading) { HijriLabel(date: entry.date, theme: theme, size: 12) }
 
         HStack(spacing: 6) {
           Text(w.footnote)
@@ -180,7 +185,7 @@ private struct DayRingLargeView: View {
       }
       .padding(16)
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel("\(w.headline) \(w.endTime). \(w.footnote)")
+      .accessibilityLabel(["\(w.headline) \(w.endTime). \(w.footnote)", HijriShared.text(at: entry.date)].compactMap { $0 }.joined(separator: ". "))
     } else {
       Image(systemName: "circle.dashed").font(.title).foregroundColor(theme.textTertiary)
     }
@@ -228,6 +233,8 @@ struct DayRingTallView: View {
           Text(w.footnote)
             .font(.caption.weight(.medium))
             .foregroundColor(theme.textSecondary)
+          HijriLabel(date: entry.date, theme: theme, size: 12)
+            .padding(.leading, 6)
           Spacer(minLength: 0)
           RoundedRectangle(cornerRadius: 2)
             .fill(Color(red: 0.863, green: 0.149, blue: 0.149))
@@ -239,7 +246,7 @@ struct DayRingTallView: View {
       }
       .padding(18)
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel("\(w.headline) \(w.endTime). \(w.footnote)")
+      .accessibilityLabel(["\(w.headline) \(w.endTime). \(w.footnote)", HijriShared.text(at: entry.date)].compactMap { $0 }.joined(separator: ". "))
     } else {
       Image(systemName: "circle.dashed").font(.title).foregroundColor(theme.textTertiary)
     }

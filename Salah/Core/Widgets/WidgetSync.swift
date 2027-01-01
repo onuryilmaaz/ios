@@ -15,6 +15,7 @@ enum WidgetSync {
     WidgetBridge.setAPIURL(APIClient.shared.baseURL.absoluteString)
     // Premium kapalı: widget'lar herkese açık (RN: setPremiumStatus(!PREMIUM_ENABLED || isPremium)).
     WidgetBridge.setPremiumAccess(true)
+    WidgetBridge.updateHijri(ReligiousCalendarService.cached())
     await processPendingPrayers()
     await processRamadanMarks()
     ramadanChanged()
@@ -22,6 +23,7 @@ enum WidgetSync {
     await syncInspirationDay()
     await syncLockVerses()
     await syncDailyReading()
+    WidgetBridge.updateHijri(await ReligiousCalendarService.load())
   }
 
   /// Oruç işareti ya da Ramazan modu değişti.
@@ -40,6 +42,7 @@ enum WidgetSync {
   static func languageChanged() async {
     WidgetBridge.setLanguage(Localizer.shared.language.rawValue)
     WatchBridge.shared.push()
+    WidgetBridge.updateHijri(ReligiousCalendarService.cached())
     await syncVerses()
     await syncInspirationDay()
     await syncLockVerses()
@@ -112,7 +115,7 @@ enum WidgetSync {
   private struct StoredVerses: Codable {
     var lang: String
     var items: [Verse]
-    struct Verse: Codable { var date, text, source, arabic: String }
+    struct Verse: Codable { var date, text, source, arabic: String; var rev: Int? }
   }
 
   private static let versesKey = "@salah_widget_verses_v1"
@@ -138,6 +141,7 @@ enum WidgetSync {
   private struct StoredDay: Codable {
     var date, lang, topics: String
     var items: [Verse]
+    var rev: Int?
     struct Verse: Codable { var text, source, arabic: String; var ref: String? }
   }
 
@@ -151,16 +155,21 @@ enum WidgetSync {
     guard !topics.isEmpty else { return WidgetBridge.updateInspirationDay([], date: today) }
     let lang = Localizer.shared.language.rawValue, signature = topics.sorted().joined(separator: ",")
     var stored = LocalStore.decode(StoredDay.self, dayKey)
-    if stored?.date != today || stored?.lang != lang || stored?.topics != signature {
+    let changed = stored?.date != today || stored?.lang != lang || stored?.topics != signature
+    if changed || MealRevision.claim("day|\(today)|\(lang)|\(signature)", stale: stored?.rev != MealRevision.current) {
       var items: [StoredDay.Verse] = []
       for ref in TopicPicker.day(topics, date: today) {
         guard let v = await TopicVerses.load(ref), !v.text.isEmpty else { continue }
         items.append(.init(text: v.text, source: v.source, arabic: v.arabic))
       }
       // Ağ yok: eldekini koru; bugüne ait olmayan içerik widget'ta zaten yok sayılır.
-      guard !items.isEmpty else { return }
-      stored = StoredDay(date: today, lang: lang, topics: signature, items: items)
-      LocalStore.encode(stored, for: dayKey)
+      // Meal yenilemesi yarım kalırsa eski gün olduğu gibi kalır.
+      if !items.isEmpty, changed || items.count >= (stored?.items.count ?? 0) {
+        stored = StoredDay(date: today, lang: lang, topics: signature, items: items, rev: MealRevision.current)
+        LocalStore.encode(stored, for: dayKey)
+      } else if changed {
+        return
+      }
     }
     guard let stored else { return }
     WidgetBridge.updateInspirationDay(stored.items.map { ["text": $0.text, "source": $0.source, "type": "ayet", "arabic": $0.arabic] }, date: today)
@@ -172,6 +181,7 @@ enum WidgetSync {
     var date: String
     var items: [Verse]
     struct Verse: Codable { var text, source, arabic: String; var ref: String? }
+    var rev: Int?
   }
   private struct StoredLock: Codable {
     var lang: String
@@ -192,26 +202,37 @@ enum WidgetSync {
     var days: [StoredLockDay] = []
     for date in [today, tomorrow] {
       // Eski önbellekte (ref alanı yok) gün yeniden üretilir.
-      if let have = stored, have.lang == lang, have.pool == pool, let day = have.days.first(where: { $0.date == date }),
-        day.items.allSatisfy({ !($0.ref ?? "").isEmpty })
+      var old: StoredLockDay?
+      if let have = stored, have.lang == lang, have.pool == pool { old = have.days.first(where: { $0.date == date }) }
+      if let day = old, day.items.allSatisfy({ !($0.ref ?? "").isEmpty }),
+        !MealRevision.claim("lock|\(lang)|\(date)", stale: day.rev != MealRevision.current)
       {
         days.append(day)
         continue
       }
       var items: [StoredLockDay.Verse] = []
       for ref in LockVerses.order(LockVerses.refs, date: date) {
-        guard let v = await TopicVerses.load(ref), !v.text.isEmpty else { continue }
+        guard let v = await TopicVerses.load(ref), !v.text.isEmpty else {
+          // Meal yenilemesinde elde tam gün var: ağ yoksa bütün havuzu deneme.
+          if old != nil { break }
+          continue
+        }
         let end = min(ref.to, ref.a + TopicVerses.maxRange - 1)
         items.append(.init(text: v.text, source: v.source, arabic: v.arabic, ref: end > ref.a ? "\(ref.s):\(ref.a)-\(end)" : "\(ref.s):\(ref.a)"))
         if items.count >= LockVerses.maxItems { break }
       }
       // Ağ yok: eldekini koru.
-      if !items.isEmpty { days.append(StoredLockDay(date: date, items: items)) }
+      if let old, items.count < old.items.count {
+        days.append(old)
+      } else if !items.isEmpty {
+        days.append(StoredLockDay(date: date, items: items, rev: MealRevision.current))
+      }
     }
     guard !days.isEmpty else { return }
     // Ref'siz eski günler yeniden üretildiyse de kaydedilir; yoksa her açılışta yeniden çekilir.
     let refsChanged = stored?.days.contains { day in days.contains { $0.date == day.date } && day.items.contains { ($0.ref ?? "").isEmpty } } ?? false
-    if stored?.lang != lang || stored?.pool != pool || stored?.days.map(\.date) != days.map(\.date) || refsChanged {
+    if stored?.lang != lang || stored?.pool != pool || stored?.days.map(\.date) != days.map(\.date)
+      || stored?.days.map(\.rev) != days.map(\.rev) || refsChanged {
       LocalStore.encode(StoredLock(lang: lang, pool: pool, days: days), for: lockKey)
     }
     WidgetBridge.updateLockVerses(days.map { day in
@@ -229,6 +250,14 @@ enum WidgetSync {
     var items = !force && stored?.lang == lang ? (stored?.items ?? []).filter { $0.date >= today } : []
     let before = items.count
 
+    // Eski meal revizyonuyla saklanan günler yeniden çekilir; alınamazsa eldeki kalır.
+    var renewed = false
+    for i in items.indices where MealRevision.claim("widget|\(lang)|\(items[i].date)", stale: items[i].rev != MealRevision.current) {
+      guard let v = await pickVerse(items[i].date) else { break }
+      items[i] = v
+      renewed = true
+    }
+
     if items.count < refillBelow {
       let have = Set(items.map(\.date))
       for i in 0..<daysAhead {
@@ -243,7 +272,7 @@ enum WidgetSync {
     guard !items.isEmpty else { return }
     // Değişmediyse de yaz: widget eklendikten sonra veri hiç gelmemiş olabilir.
     WidgetBridge.updateVerses(items.map { ["date": $0.date, "text": $0.text, "source": $0.source, "arabic": $0.arabic] })
-    if items.count != before || stored?.lang != lang || force {
+    if items.count != before || stored?.lang != lang || force || renewed {
       LocalStore.encode(StoredVerses(lang: lang, items: items), for: versesKey)
     }
   }
@@ -254,7 +283,7 @@ enum WidgetSync {
       // Konu seçiliyse yalnız o konuların ayetleri (günlük kararlı sıra).
       for ref in TopicPicker.shuffled(TopicCatalog.refs(for: topics), seed: date) {
         guard let v = await TopicVerses.load(ref), !v.text.isEmpty else { continue }
-        return .init(date: date, text: v.text, source: v.source, arabic: v.arabic)
+        return .init(date: date, text: v.text, source: v.source, arabic: v.arabic, rev: MealRevision.current)
       }
       return nil
     }
@@ -265,7 +294,7 @@ enum WidgetSync {
         date: date,
         text: r.verse.translation.text.trimmingCharacters(in: .whitespacesAndNewlines),
         source: t("notif.verseRef", ["surah": surahName(r.surah, withSuffix: true), "verse": r.verse.verse_number]),
-        arabic: r.verse.verse_simplified)
+        arabic: r.verse.verse_simplified, rev: MealRevision.current)
       if item.text.count <= maxText { return item }
       if fallback == nil || item.text.count < fallback!.text.count { fallback = item }
     }

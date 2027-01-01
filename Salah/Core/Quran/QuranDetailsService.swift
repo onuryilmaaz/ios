@@ -64,17 +64,27 @@ extension QuranService {
 
   static func downloadExtra(_ id: Int, _ slug: String) async -> Bool {
     guard mealAuthors.contains(where: { $0.id == slug }), !DebugLaunch.isIsolated else { return false }
+    if let rows = LocalStore.decode([String].self, extraKey(id, slug)) {
+      _ = await MealRevision.refreshed(extraKey(id, slug), rows) { await fetchExtra(id, slug) }
+      return true
+    }
+    return await fetchExtra(id, slug) != nil
+  }
+
+  private static func fetchExtra(_ id: Int, _ slug: String) async -> [String]? {
+    guard !DebugLaunch.isIsolated else { return nil }
     let key = extraKey(id, slug)
-    if LocalStore.decode([String].self, key) != nil { return true }
     struct Response: Decodable {
       struct Body: Decodable { var verses: [Verse] }
       var data: Body
     }
     let path = QuranEndpoints.surahPath(id, lang: "tr", meal: slug)
     guard let rows = try? await APIClient.shared.get(path, as: Response.self).data.verses,
-          validEdition(id, slug, rows) else { return false }
-    LocalStore.encode(rows.map { $0.translation.text }, for: key)
-    return true
+          validEdition(id, slug, rows) else { return nil }
+    let texts = rows.map { $0.translation.text }
+    LocalStore.encode(texts, for: key)
+    MealRevision.mark(key)
+    return texts
   }
 
   static func surah(_ id: Int) async -> [Verse] {
@@ -88,13 +98,21 @@ extension QuranService {
     QuranEndpoints.dropLegacyKeys()
     let lang = Localizer.shared.language.rawValue
     let key = QuranEndpoints.surahCacheKey(id, lang: lang)
-    if let cached = LocalStore.decode([Verse].self, key), !cached.isEmpty { return cached }
+    if let cached = LocalStore.decode([Verse].self, key), !cached.isEmpty {
+      return await MealRevision.refreshed(key, cached) { await fetchSurah(id, lang: lang) }
+    }
+    return await fetchSurah(id, lang: lang) ?? []
+  }
+
+  private static func fetchSurah(_ id: Int, lang: String) async -> [Verse]? {
     struct Response: Decodable {
       struct Body: Decodable { var verses: [Verse] }
       var data: Body
     }
-    guard let response = try? await APIClient.shared.get(QuranEndpoints.surahPath(id, lang: lang), as: Response.self), !response.data.verses.isEmpty else { return [] }
+    guard let response = try? await APIClient.shared.get(QuranEndpoints.surahPath(id, lang: lang), as: Response.self), !response.data.verses.isEmpty else { return nil }
+    let key = QuranEndpoints.surahCacheKey(id, lang: lang)
     LocalStore.encode(response.data.verses, for: key)
+    MealRevision.mark(key)
     return response.data.verses
   }
 
@@ -160,16 +178,25 @@ extension QuranService {
     let lang = Localizer.shared.language.rawValue
     if lang == "tr" { guard mealAuthors.contains(where: { $0.id == author }) else { return nil } } else if author != lang { return nil }
     if lang == "tr", author != "diyanet", let source = mealAuthors.first(where: { $0.id == author }),
-       let rows = LocalStore.decode([String].self, extraKey(surah, author)), rows.indices.contains(verse - 1) {
+       var rows = LocalStore.decode([String].self, extraKey(surah, author)), rows.indices.contains(verse - 1) {
+      rows = await MealRevision.refreshed(extraKey(surah, author), rows) { await fetchExtra(surah, author) }
       return .init(authorId: author, authorName: source.name, text: rows[verse - 1], footnotes: [])
     }
     let key = QuranEndpoints.mealCacheKey(surah, verse, lang: lang, author: author) + ".verified"
-    if let cached = LocalStore.decode(VerseTranslation.self, key) { return cached }
+    if let cached = LocalStore.decode(VerseTranslation.self, key) {
+      return await MealRevision.refreshed(key, cached) { await fetchTranslation(surah: surah, verse: verse, author: author, lang: lang) }
+    }
+    return await fetchTranslation(surah: surah, verse: verse, author: author, lang: lang)
+  }
+
+  private static func fetchTranslation(surah: Int, verse: Int, author: String, lang: String) async -> VerseTranslation? {
+    let key = QuranEndpoints.mealCacheKey(surah, verse, lang: lang, author: author) + ".verified"
     struct Response: Decodable { var data: Verse? }
     guard let response = try? await APIClient.shared.get(QuranEndpoints.versePath(surah, verse, lang: lang, meal: author), as: Response.self), let t = response.data?.translation else { return nil }
     guard lang != "tr" || t.author?.id == author else { return nil }
     let result = VerseTranslation(authorId: author, authorName: t.author?.name ?? (foreignMeaningSource[AppLanguage(rawValue: lang) ?? .en] ?? ""), text: t.text, footnotes: [])
     LocalStore.encode(result, for: key)
+    MealRevision.mark(key)
     return result
   }
 

@@ -8,6 +8,8 @@ enum VerseTextCache {
     var text: String
     var source: String
     var page: Int?
+    /// Meal revizyonu (`MealRevision`); eski kayıtta yok.
+    var rev: Int?
   }
 
   private static let key = "@salah_verse_text_cache_v1"
@@ -20,13 +22,28 @@ enum VerseTextCache {
 
   @MainActor
   static func cached(_ ref: TopicRef, limit: Int = TopicVerses.maxRange) -> TopicVerseText? {
+    entry(cacheKey(ref, limit: limit)).map { make(ref, $0) }
+  }
+
+  @MainActor
+  private static func entry(_ cacheKey: String) -> Entry? {
     if memory == nil { memory = LocalStore.decode([String: Entry].self, key) ?? [:] }
-    return memory?[cacheKey(ref, limit: limit)].map { make(ref, $0) }
+    return memory?[cacheKey]
   }
 
   @MainActor
   static func load(_ ref: TopicRef, limit: Int = TopicVerses.maxRange) async -> TopicVerseText? {
-    if let hit = cached(ref, limit: limit) { return hit }
+    let cacheKey = cacheKey(ref, limit: limit)
+    if let hit = entry(cacheKey) {
+      return await MealRevision.refreshed("verse|" + cacheKey, make(ref, hit), stale: hit.rev != MealRevision.current) {
+        await fetch(ref, limit: limit)
+      }
+    }
+    return await fetch(ref, limit: limit)
+  }
+
+  @MainActor
+  private static func fetch(_ ref: TopicRef, limit: Int) async -> TopicVerseText? {
     guard let surah = await QuranService.surahs().first(where: { $0.id == ref.s }) else { return nil }
     var verses: [Verse] = []
     for number in ref.a...min(ref.to, ref.a + limit - 1) {
@@ -38,7 +55,8 @@ enum VerseTextCache {
     let entry = Entry(
       arabic: verses.map(\.verse_simplified).joined(separator: " "),
       text: verses.map { $0.translation.text.trimmingCharacters(in: .whitespacesAndNewlines) }.joined(separator: " "),
-      source: t("topics.ref", ["surah": surahName(surah), "verse": range]), page: first.page_number)
+      source: t("topics.ref", ["surah": surahName(surah), "verse": range]), page: first.page_number,
+      rev: MealRevision.current)
     guard !entry.text.isEmpty || !entry.arabic.isEmpty else { return nil }
     store(entry, for: cacheKey(ref, limit: limit))
     return make(ref, entry)

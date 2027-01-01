@@ -136,6 +136,7 @@ private struct CountLabel: View {
         .font(.system(size: size * 0.42, weight: .semibold, design: .default))
         .foregroundColor(theme.textTertiary)
     }
+    .environment(\.layoutDirection, .leftToRight)
   }
 }
 
@@ -432,6 +433,7 @@ struct TrackerLockView: View {
             .font(.system(size: 11, weight: .semibold))
             .foregroundStyle(.secondary)
         }
+        .environment(\.layoutDirection, .leftToRight)
       }
     }
     .gaugeStyle(.accessoryCircularCapacity)

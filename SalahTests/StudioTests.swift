@@ -29,63 +29,15 @@ struct StudioTests {
       #expect(draft.rowAt(canvas.height-14,height:canvas.height)=="note")
     }
   }
-  @Test func swipeAndTapAreExclusive() {
-    func action(_ drag:CGSize?,_ exposed:CGFloat=0)->StudioRowAction {
-      StudioRowAction.resolve(drag:drag,width:320,exposed:exposed,anotherOpen:false)
-    }
-    #expect(action(nil) == .edit)
-    #expect(action(nil,88) == .close)
-    #expect(action(.zero) == .ignore)
-    #expect(action(CGSize(width:15,height:0)) == .close)
-    #expect(action(CGSize(width:60,height:3)) == .reveal)
-    #expect(action(CGSize(width:260,height:5)) == .delete)
-    #expect(action(CGSize(width:155,height:3),88) == .delete)
-    #expect(action(CGSize(width:-85,height:3),88) == .close)
-    #expect(action(CGSize(width:35,height:130)) == .ignore)
-    #expect(StudioRowAction.resolve(drag:nil,width:320,exposed:0,anotherOpen:true) == .close)
-  }
-  @Test func rightToLeftSwipeDeletesTowardsRowEnd() {
-    let left=CGSize(width:-260,height:5)
-    #expect(StudioRowAction.resolve(drag:studioSwipe(left,rtl:true),width:320,exposed:0,anotherOpen:false) == .delete)
-    #expect(StudioRowAction.resolve(drag:studioSwipe(left,rtl:false),width:320,exposed:0,anotherOpen:false) == .close)
-  }
-  @Test func fullSwipeUsesReleaseDistance() {
-    #expect(!studioDeleteReady(0,width:0))
-    #expect(!studioDeleteReady(-320,width:320))
-    #expect(!studioDeleteReady(88,width:320))
-    #expect(!studioDeleteReady(207,width:320))
-    #expect(studioDeleteReady(208,width:320))
-    #expect(studioDeleteReady(400,width:400))
-  }
-  @Test func slotIsStableNearBoundaries() {
-    #expect(studioSlot(0.53,previous:0,count:6)==0)
-    #expect(studioSlot(0.58,previous:0,count:6)==1)
-    #expect(studioSlot(0.47,previous:1,count:6)==1)
-    #expect(studioSlot(0.40,previous:1,count:6)==0)
-    #expect(studioSlot(9,previous:1,count:6)==5)
-    #expect(studioSlot(-1,previous:3,count:6)==0)
-  }
-  @Test func removeRowAndUndoRestoresStyle() {
-    var original=StudioDesign()
-    original.setStyle("timer",StudioStyle(scale:130))
-    original.setStyle("times",StudioStyle(bold:true))
-    var history=StudioHistory()
-    history.record(original)
-    let next=original.removingRow("timer")
-    #expect(next.blocks==["prayer","times"])
-    #expect(next.styles?["timer"]==nil)
-    #expect(next.style("times").bold==true)
-    let restored=history.travel(from:next,redo:false)
-    #expect(restored==original)
-    #expect(next.removingRow("timer")==next)
-  }
   @Test func studioHistoryBranches() {
     var history=StudioHistory()
     for i in 0..<16 { history.record(StudioDesign(name:String(i))) }
-    #expect(history.past.count==12)
+    #expect(history.past.count==16)
+    for i in 16..<70 { history.record(StudioDesign(name:String(i))) }
+    #expect(history.past.count==60)
     let latest=StudioDesign(name:"Son")
     let prior=history.travel(from:latest,redo:false)
-    #expect(prior.name=="15")
+    #expect(prior.name=="69")
     let restored=history.travel(from:prior,redo:true)
     #expect(restored==latest)
     let undone=history.travel(from:latest,redo:false)

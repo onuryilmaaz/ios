@@ -1,0 +1,4 @@
+"studioConfig.title" = "Studio design";
+"studioConfig.description" = "Choose the design this widget shows.";
+"studioConfig.design" = "Design";
+"studioConfig.default" = "Default";

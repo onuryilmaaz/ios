@@ -120,6 +120,42 @@ enum WidgetBridge {
     WidgetCenter.shared.reloadTimelines(ofKind: "SalahRamadanLockWidget")
   }
 
+  /// Widget'ların hicri tarihi: bugünden itibaren `days` gün, seçili dilde.
+  static func updateHijri(_ calendar: ReligiousCalendar, now: Date = Date(), days: Int = 120) {
+    let parts = hijriParts(calendar, now: now, days: days)
+    let texts = hijriDays(calendar, now: now, days: days)
+    guard let ud = defaults,
+          ud.dictionary(forKey: "salah_hijri_days") as? [String: String] != texts
+          || ud.dictionary(forKey: "salah_hijri_parts") as? [String: [String]] != parts else { return }
+    ud.set(texts, forKey: "salah_hijri_days")
+    ud.set(parts, forKey: "salah_hijri_parts")
+    for kind in ["SalahPrayerTimesWidget", "SalahDayRingWidget", "SalahDailyReadingWidget", "SalahStudio"] {
+      WidgetCenter.shared.reloadTimelines(ofKind: kind)
+    }
+  }
+
+  static func hijriDays(_ calendar: ReligiousCalendar, now: Date, days: Int) -> [String: String] {
+    hijriDates(calendar, now: now, days: days).mapValues { HijriCalendarText.hijri($0) }
+  }
+
+  /// Studio'nun yaprak ve büyük gün görünümü: [gün, ay adı, yıl].
+  static func hijriParts(_ calendar: ReligiousCalendar, now: Date, days: Int) -> [String: [String]] {
+    hijriDates(calendar, now: now, days: days).mapValues { ["\($0.day)", HijriCalendarText.monthName($0.month), "\($0.year)"] }
+  }
+
+  private static func hijriDates(_ calendar: ReligiousCalendar, now: Date, days: Int) -> [String: HijriDate] {
+    var result: [String: HijriDate] = [:]
+    let zone = PrayerZone.calendar
+    for i in 0..<days {
+      guard let day = zone.date(byAdding: .day, value: i, to: now) else { continue }
+      let key = PrayerZone.dayKey(day)
+      // Gün, vakit şehrinin takvim günü; hesap cihazın saat diliminde aynı güne bakar.
+      guard let local = NotificationPlan.parseDay(key, calendar: calendar.calendar) else { continue }
+      result[key] = calendar.hijri(local)
+    }
+    return result
+  }
+
   /// Oturumdaki hesap (çıkışta boş): widget bekleyen işaretlere yazar.
   static func setAccount(_ id: String?) {
     defaults?.set(id ?? "", forKey: "salah_account")

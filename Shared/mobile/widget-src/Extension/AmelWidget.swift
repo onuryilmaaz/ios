@@ -115,6 +115,7 @@ struct AmelMediumView: View {
             .font(.system(.caption, design: .default, weight: .semibold))
             .foregroundColor(t.textTertiary)
         }
+        .environment(\.layoutDirection, .leftToRight)
       }
       Spacer(minLength: 8)
       VStack(spacing: 8) {
@@ -150,6 +151,7 @@ struct AmelTallView: View {
           Text("\(active.count)").font(.widgetHero(tall ? 44 : 26)).foregroundColor(t.textPrimary)
           Text("/\(allAmelTypes.count)").font(.system(size: tall ? 18 : 13, weight: .semibold)).foregroundColor(t.textTertiary)
         }
+        .environment(\.layoutDirection, .leftToRight)
       }
       VStack(spacing: tall ? 6 : 4) { ForEach(allAmelTypes, id: \.self) { row($0) } }
     }

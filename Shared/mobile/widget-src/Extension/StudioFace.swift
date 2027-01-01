@@ -107,6 +107,8 @@ struct StudioDesign: Codable,Equatable,Identifiable {
   var image:String?
   var note="", scale=100, opacity=45, icons=true, ink="", source="", size=1
   var styles:[String:StudioStyle]?
+  /// Studio 2 tuvali. Doluysa yeni çizim kullanılır; yoksa tasarım eskisi gibi çizilir.
+  var canvas:StudioCanvas?
   func style(_ k:String)->StudioStyle { styles?[k] ?? StudioStyle() }
   mutating func setStyle(_ k:String,_ style:StudioStyle) {
     var map=styles ?? [:]
@@ -123,7 +125,7 @@ struct StudioDesign: Codable,Equatable,Identifiable {
     return blocks.last
   }
   var premium:Bool {
-    blocks.contains { style($0) != StudioStyle() } || plus || !studioThemes.prefix(3).contains(theme) || image != nil || serif || scale != 100 || align != "center" || !ink.isEmpty || !icons
+    canvas != nil || blocks.contains { style($0) != StudioStyle() } || plus || !studioThemes.prefix(3).contains(theme) || image != nil || serif || scale != 100 || align != "center" || !ink.isEmpty || !icons
   }
 }
 struct StudioTemplate: Codable,Equatable {
@@ -155,6 +157,8 @@ struct StudioContent {
   var text:[String:String]=[:]
   var end:Date?
   var phase="emerald"
+  /// Tuvalli tasarımın verisi.
+  var data:StudioCanvasData?
   static var sample:StudioContent {
     let lang=studioLanguage,tr=lang=="tr",rtl=lang=="ar" || lang=="ur"
     #if SALAH_WIDGET
@@ -170,19 +174,29 @@ struct StudioContent {
       "reading":studioText("readingVerse",[("surah",tr ? "Bakara" : rtl ? "البقرة" : "Al-Baqarah"),("verse","35")]),
       "goals":studioText("leftToday",[("count","3")]),"streak":studioText("streakDays",[("count","12")]),
       "esma":tr ? "Er-Rahmân" : rtl ? "الرحمن" : "Ar-Rahman","verse":studioText("sampleVerse"),"dua":studioText("sampleDua"),
-      "dhikr":studioText("dhikrToday",[("count","33")]),"ramadan":studioText("sampleIftar",[("time",WL.clock("19:31"))])])
+      "dhikr":studioText("dhikrToday",[("count","33")]),"ramadan":studioText("sampleIftar",[("time",WL.clock("19:31"))])],
+      data:.sample(at:Date()))
   }
 }
 struct StudioFace:View {
   let design:StudioDesign
   let content:StudioContent
   let date:Date
+  /// Tuvalli tasarımda widget ailesinin boyu ("small" ... "tall").
+  var size:String?
   @Environment(\.layoutDirection) private var direction
   private var key:String { design.theme=="auto" ? content.phase : design.theme }
   private var light:Bool { ["cream","mint","rose"].contains(key) && design.image==nil }
   private var ink:Color { studioColor(design.ink.isEmpty ? (light ? "15382F":"FFFAE9") : design.ink) }
   private var accent:Color { studioColor(light ? "805825":"FFDA87") }
-  var backdrop:some View {
+  @ViewBuilder var backdrop:some View {
+    if let canvas=design.canvas {
+      StudioCanvasBackdrop(canvas:canvas,phase:content.phase,image:design.image)
+    } else {
+      blocksBackdrop
+    }
+  }
+  private var blocksBackdrop:some View {
     GeometryReader { g in
       ZStack {
         studioGradient(key)
@@ -226,7 +240,14 @@ struct StudioFace:View {
       .lineLimit(["note","verse","dua"].contains(k) ? 5 : 1).minimumScaleFactor(compactTimes ? 0.36:0.56)
       .frame(width:max(1,width-26),height:max(1,height),alignment:alignment)
   }
-  var body:some View {
+  @ViewBuilder var body:some View {
+    if let canvas=design.canvas {
+      StudioCanvasFace(canvas:canvas,data:content.data ?? StudioCanvasData(),phase:content.phase,photo:design.image != nil,date:date,family:size)
+    } else {
+      blocksBody
+    }
+  }
+  private var blocksBody:some View {
     GeometryReader { g in
       let magnification:CGFloat=g.size.height>420 ? 1.42 : g.size.height>255 ? 1.18 : 1
       let unit=max(1,g.size.height-24)/max(1,design.blocks.map(design.weight).reduce(0,+))

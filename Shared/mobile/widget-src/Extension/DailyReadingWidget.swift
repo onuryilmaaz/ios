@@ -72,12 +72,15 @@ private struct DailyHeader: View {
   let label: String
   let icon: String
   let theme: SalahTheme
+  /// Verilirse satırın sonunda o günün hicri tarihi.
+  var hijri: Date?
 
   var body: some View {
     HStack(spacing: 6) {
       Image(systemName: icon).font(.system(size: 11, weight: .semibold)).foregroundColor(Color.gold(theme)).widgetAccentable()
       Eyebrow(text: label, color: theme.textSecondary)
-      Spacer(minLength: 0)
+      Spacer(minLength: 8)
+      if let hijri { HijriLabel(date: hijri, theme: theme) }
     }
   }
 }
@@ -128,7 +131,7 @@ struct DailyReadingMediumView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t)
+      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t, hijri: entry.date)
       if let verse = entry.day?.verse {
         Text(verse.text).font(.callout).foregroundColor(t.textPrimary).lineSpacing(3).lineLimit(5).minimumScaleFactor(0.8).layoutPriority(1)
         Spacer(minLength: 0)
@@ -152,7 +155,7 @@ struct DailyReadingLargeView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
-      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t)
+      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t, hijri: entry.date)
       if let verse = entry.day?.verse {
         Text(verse.text).font(.callout).foregroundColor(t.textPrimary).lineSpacing(3).lineLimit(6).minimumScaleFactor(0.8).layoutPriority(1)
         readingSource(verse.source, theme: t, size: 12)
@@ -185,7 +188,7 @@ struct DailyReadingTallView: View {
   private func block(_ verseSize: CGFloat, _ duaSize: CGFloat, last: Bool = false) -> some View {
     VStack(alignment: .leading, spacing: 10) {
       if let esma = entry.day?.esma {
-        DailyHeader(label: WL.t("dr.esma"), icon: "sparkles", theme: t)
+        DailyHeader(label: WL.t("dr.esma"), icon: "sparkles", theme: t, hijri: entry.date)
         VStack(spacing: 4) {
           Text(esma.arabic).font(.system(size: 40, weight: .semibold)).foregroundColor(t.textPrimary)
             .lineLimit(1).minimumScaleFactor(0.5)
@@ -199,7 +202,7 @@ struct DailyReadingTallView: View {
         .frame(maxWidth: .infinity)
         Rectangle().fill(t.hairline).frame(height: 1).padding(.vertical, 2)
       }
-      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t)
+      DailyHeader(label: WL.t("insp.verse"), icon: "book.fill", theme: t, hijri: entry.day?.esma == nil ? entry.date : nil)
       if let verse = entry.day?.verse {
         Text(verse.text).font(.system(size: verseSize)).foregroundColor(t.textPrimary).lineSpacing(verseSize * 0.2)
           .lineLimit(last ? 10 : nil).fixedSize(horizontal: false, vertical: true)

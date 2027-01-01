@@ -259,6 +259,9 @@ enum WL {
       "مواقيت اليوم وأوقات الكراهة في دائرة واحدة.",
     ],
     "ring.forbidden": ["Kerahat", "Makruh", "كراهة", "Makruh", "Makruh", "Makruh", "مکروہ", "Макрух", "Makruh", "Makruh", "Makruh", "মাকরুহ", "मकरूह", "มักรูห์"],
+    // Uygulamanın dil dosyalarındaki `calendar` metinleri (Studio geri sayım parçası).
+    "calendar.daysLeft": ["%@ gün kaldı", "%@ days left", "بقي %@ يومًا", "Noch %@ Tage", "Encore %@ jours", "%@ hari lagi", "%@ دن باقی", "Осталось дней: %@", "Faltan %@ días", "Mancano %@ giorni", "%@ hari lagi", "%@ দিন বাকি", "%@ दिन बाकी", "อีก %@ วัน"],
+    "calendar.daysLeftShort": ["gün kaldı", "days left", "يومًا متبقيًا", "Tage übrig", "jours restants", "hari lagi", "دن باقی", "дней осталось", "días restantes", "giorni mancanti", "hari lagi", "দিন বাকি", "दिन बाकी", "วันที่เหลือ"],
     // BEGIN studioWidget (.orkestra/plus-i18n/wl.py üretir, elle düzenleme)
     "studioWidget.prayer": ["Vakit", "Prayer time", "وقت الصلاة", "Gebetszeit", "Heure de prière", "Waktu salat", "نماز کا وقت", "Время намаза", "Hora de oración", "Orario di preghiera", "Waktu solat", "ওয়াক্ত", "नमाज़ का वक़्त", "เวลาละหมาด"],
     "studioWidget.timer": ["Geri sayım", "Countdown", "العدّ التنازلي", "Countdown", "Compte à rebours", "Hitung mundur", "کاؤنٹ ڈاؤن", "Обратный отсчёт", "Cuenta atrás", "Conto alla rovescia", "Kiraan detik", "কাউন্টডাউন", "काउंटडाउन", "นับถอยหลัง"],

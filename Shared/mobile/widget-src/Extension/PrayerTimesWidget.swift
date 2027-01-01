@@ -337,8 +337,11 @@ struct PrayerTimesLargeView: View {
       VStack(alignment: .leading, spacing: 0) {
         HStack(alignment: .top) {
           CountdownBlock(window: w, theme: t, size: 38)
-          Spacer()
-          HeaderBadge(key: w.key, now: entry.date, theme: t, size: 40)
+          Spacer(minLength: 8)
+          VStack(alignment: .trailing, spacing: 6) {
+            HeaderBadge(key: w.key, now: entry.date, theme: t, size: 40)
+            HijriLabel(date: entry.date, theme: t, size: 12)
+          }
         }
         .accessibilityElement(children: .combine)
 
@@ -420,6 +423,8 @@ struct PrayerTimesTallView: View {
         HStack {
           PrayerBadge(key: w.key, theme: t, size: 44)
             .accessibilityHidden(true)
+          HijriLabel(date: entry.date, theme: t, size: 14)
+            .padding(.leading, 6)
           Spacer()
           if #available(iOS 26.0, *) {
             AlarmButton(next: nextAlarmDate(after: entry.date), theme: t, size: 40)
