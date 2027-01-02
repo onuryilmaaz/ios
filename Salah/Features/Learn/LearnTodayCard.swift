@@ -1,47 +1,64 @@
 import SwiftUI
 
-/// Öğren ana ekranındaki "Bugünün dersi" kartı (Devam kartının yerine).
+/// Öğren ana ekranındaki "Bugünün dersi" kartı: bütün kurslarda aynı kart (Android `LearnTodayCard` ile aynı ölçüler).
 struct LearnTodayCard: View {
-  enum Content: Equatable {
-    case lesson(id: String, title: String, recall: Int, new: Int)
-    /// Bütün okuma dersleri bitti: tekrar oturumuna götürür.
-    case done
+  struct Content {
+    var section: LearnSection
+    /// Sıradaki ders; yoksa nil.
+    var title: String?
+    /// Kursun bütün dersleri bitti.
+    var done = false
+    /// Okuma kursu: hatırlanacak ve yeni kelime sayısı.
+    var words: (recall: Int, new: Int)?
+    /// Diğer kurslar: ünitede biten ders oranı.
+    var fraction: Double?
   }
 
   @Environment(\.tokens) private var tokens
   let today: Content
   let action: () -> Void
 
+  private var subtitle: String {
+    let course = t(today.section.titleKey)
+    if today.done, today.section == .words { return t("learn.read.allDone") }
+    return today.title.map { "\(course) · \($0)" } ?? course
+  }
+
+  private var button: String {
+    if today.title != nil { return t("learn.read.start") }
+    return t(today.done && today.section == .words ? "learn.reviewTitle" : "learn.continue")
+  }
+
   var body: some View {
     let look = LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark)
     VStack(alignment: .leading, spacing: 14) {
-      VStack(alignment: .leading, spacing: 3.5) {
-        Text(t("learn.read.title")).font(.system(size: 28, weight: .bold)).foregroundStyle(look.heroInk)
-        if case .lesson(_, let title, _, _) = today {
-          Text(learnDirectional(title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.goldLight)
-        } else {
-          Text(learnDirectional(t("learn.read.allDone"))).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.goldLight)
-        }
+      VStack(alignment: .leading, spacing: 4) {
+        Text(t("learn.read.title")).font(.system(size: 22, weight: .bold)).foregroundStyle(look.heroInk).accessibilityAddTraits(.isHeader)
+        Text(learnDirectional(subtitle)).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.goldLight).multilineTextAlignment(.leading)
       }
-      if case .lesson(_, _, let recall, let new) = today {
-        VStack(alignment: .leading, spacing: 10.5) {
-          if recall > 0 { row(.recall, t("learn.read.words", ["count": recall]), look) }
-          row(.learn, t("learn.read.newWords", ["count": new]), look)
+      if let words = today.words {
+        VStack(alignment: .leading, spacing: 10) {
+          if words.recall > 0 { row(.recall, t("learn.read.words", ["count": words.recall]), look) }
+          row(.learn, t("learn.read.newWords", ["count": words.new]), look)
           row(.read, t("learn.read.aloud"), look)
         }
+      } else if let fraction = today.fraction {
+        GeometryReader { geo in
+          Capsule().fill(look.heroInk.opacity(0.2)).overlay(alignment: .leading) { Capsule().fill(look.goldLight).frame(width: geo.size.width * min(1, max(0, fraction))) }
+        }.frame(height: 4).accessibilityHidden(true)
       }
       Button(action: action) {
-        Text(t(today == .done ? "learn.reviewTitle" : "learn.read.start")).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.hero)
-          .frame(maxWidth: .infinity, minHeight: 52).background(look.goldLight, in: .capsule)
+        Text(button).font(.system(size: 16, weight: .bold)).foregroundStyle(look.hero).multilineTextAlignment(.center)
+          .frame(maxWidth: .infinity, minHeight: 48).background(look.goldLight, in: .capsule)
       }.buttonStyle(PressableStyle(pressedOpacity: 0.8))
     }
-    .padding(21).frame(maxWidth: .infinity, alignment: .leading)
+    .padding(20).frame(maxWidth: .infinity, alignment: .leading)
     .background(look.hero, in: .rect(cornerRadius: 24))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(look.goldLight, lineWidth: 1.5))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(look.goldLight, lineWidth: 1))
   }
 
   private func row(_ stage: LearnStage, _ detail: String, _ look: LearnLook) -> some View {
-    HStack(spacing: 10.5) {
+    HStack(spacing: 10) {
       LearnStar().stroke(look.goldLight, lineWidth: 1.5).frame(width: 18, height: 18).accessibilityHidden(true)
       Text(t(stage.titleKey)).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.heroInk)
       Spacer(minLength: 8)

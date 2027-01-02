@@ -146,6 +146,7 @@ struct StudioEditor:View {
     guard !DebugLaunch.isIsolated,AuthStore.shared.user?.id==id else { return }
     LocalStore.encode(book,for:StudioSync.key(id))
     StudioSync.publish()
+    UserDataSync.shared.changed()
   }
   private func canSave(_ design:StudioDesign)->Bool { book.allowed(design,access:member,plusOnly:plusOnly) }
   private func filled(_ design:StudioDesign)->Bool { design.canvas?.layouts.values.contains { !$0.isEmpty }==true }
@@ -526,6 +527,10 @@ struct StudioEditor:View {
       }.frame(width:geo.size.width,height:geo.size.height)
     }.onAppear(perform:start)
     .onDisappear { dropIdeas() }
+    // Hesaptan gelen tasarımlar: yalnız liste tazelenir, açık taslağa dokunulmaz.
+    .onChange(of:UserDataSync.shared.studioRevision) { _,_ in
+      if preview == nil { book=StudioSync.book(id) }
+    }
     .onChange(of:session?.size) { _,_ in dropIdeas() }
     .onChange(of:session?.draft) { _,_ in
       dropIdeas()

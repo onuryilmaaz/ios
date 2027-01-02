@@ -155,7 +155,7 @@ struct LearnCourseView: View {
   private func start(_ node: LearnPathNode, _ unit: LearnPathUnit, _ states: [String: LearnNodeState]) {
     // Premium kilidi (katalog erişimi): kilitli düğüm ya da ünite açılmaz, "yakında" sayfası görünür.
     guard !node.isLocked, !unit.isLocked else { openLocked { start(node, unit, states) }; return }
-    LearnPathPrefs.shared.section = section
+    LearnPathPrefs.shared.select(section)
     switch node.kind {
     case .lesson(let id):
       nav.path.append(.lesson(section, id))

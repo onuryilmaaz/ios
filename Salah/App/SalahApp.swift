@@ -42,6 +42,7 @@ struct SalahApp: App {
           Task { await FastStore.shared.refresh() }
           Task { await LearnSync.shared.sync(.foreground) }
           Task { await DhikrSync.shared.sync(.open) }
+          Task { await UserDataSync.shared.sync(.open) }
           Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
           await AdhanPlayer.shared.activate()
           Task { await LocationTimeZone.resolveIfNeeded() }
@@ -77,6 +78,7 @@ struct SalahApp: App {
             Task { await LocationWatch.check() }
             Task { await LearnSync.shared.sync(.foreground) }
             Task { await DhikrSync.shared.sync(.foreground) }
+            Task { await UserDataSync.shared.sync(.foreground) }
             Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 6 * 3600) }
             Task {
               await AlarmStore.shared.sync()
@@ -92,6 +94,7 @@ struct SalahApp: App {
               #endif
               Task { await LearnSync.shared.flushForBackground() }
               Task { await DhikrSync.shared.flushForBackground() }
+              Task { await UserDataSync.shared.flushForBackground() }
             }
           }
         }
@@ -102,9 +105,14 @@ struct SalahApp: App {
           Task { await DhikrSync.shared.sync(.open) }
           // Misafirken cihazda biriken Öğren ilerlemesi girişte hesaba eklenir.
           Task { await LearnSync.shared.sync(.change) }
+          Task { await UserDataSync.shared.sync(.change) }
           Task { await SyncStatus.shared.syncNow() }
           Task { await FastStore.shared.refresh() }
           Task { await WidgetSync.activate() }
+        }
+        // Sunucu özelliği açınca (uzak ayar okununca) beklemeden eşitlenir.
+        .onChange(of: AppControlStore.shared.supports("userData")) { _, on in
+          if on && !DebugLaunch.isIsolated { Task { await UserDataSync.shared.sync(.change) } }
         }
         .onChange(of: AuthStore.shared.user?.id) {
           Task { await PushStore.shared.sync() }

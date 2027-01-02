@@ -23,6 +23,18 @@ struct LearnFocusSyncTests {
     }
   }
 
+  @Test func latestCourseFollowsAccount() {
+    let words = ["course.words": "1798833000"], elifba = ["course.elifba": "1798833001"]
+    let lessons = LearnFocusSync.merge(elifba, into: LearnFocusSync.merge(words, into: [:], today: "2027-01-01"), today: "2027-01-01")
+    let restored = LearnFocusSync.updates(lessons, local: words)
+    #expect(restored == elifba)
+    #expect(LearnFocusSync.latestCourse(words.merging(restored) { $1 }) == .elifba)
+    // Bir saniye sonrası bile yenisi sayılır.
+    let later = LearnFocusSync.merge(["course.words": "1798833002"], into: lessons, today: "2027-01-01")
+    #expect(LearnFocusSync.latestCourse(LearnFocusSync.updates(later, local: [:])) == .words)
+    #expect(LearnFocusSync.latestCourse(["memory.fatiha": "4"]) == nil)
+  }
+
   @Test func furthestWins() {
     let account = LearnFocusSync.merge(["memory.fatiha": "5"], into: [:], today: "2027-01-01")
     #expect(LearnFocusSync.updates(account, local: ["memory.fatiha": "2", "memory.last": "x", "school": "hanafi"]) == ["memory.fatiha": "5"])
@@ -58,27 +70,33 @@ struct LearnFocusSyncFlowTests {
       return .init(state: state, revision: revision)
     }
   }
-  private final class Phone { var focus: [String: String] = [:]; init(_ f: [String: String] = [:]) { focus = f } }
+  private final class Phone { var focus: [String: String] = [:]; var course: LearnSection?; init(_ f: [String: String] = [:]) { focus = f } }
 
   private func sync(_ phone: Phone, _ server: Server) -> LearnSync {
     LearnSync(
       transport: server,
       env: LearnSyncEnvironment(
         available: { true }, userID: { "u" }, reminder: { LearnReminder() }, setReminder: { _ in }, marks: { ([], nil) }, setMarks: { _, _ in }, showResetError: {},
-        focus: { phone.focus }, setFocus: { phone.focus.merge($0) { $1 } }, clearFocus: { phone.focus = [:] }),
+        focus: { phone.focus }, setFocus: { phone.focus.merge($0) { $1 } }, clearFocus: { phone.focus = [:] }, setCourse: { phone.course = $0 }),
       persists: false, progress: LearnProgressStore(persists: false), review: LearnReviewStore(persists: false), recite: ReciteProgressStore(persists: false))
   }
 
   @Test func twoPhonesShareOneAccount() async {
     let server = Server()
     let first = Phone(["memory.fatiha": "4", "memory.ihlas.done": "1"]), second = Phone()
+    first.course = .recite  // eski sürümden kalan, hesapta olmayan seçim
     await sync(first, server).sync(.open)
+    #expect(first.course == nil)
     await sync(second, server).sync(.open)
     #expect(second.focus["memory.fatiha"] == "4" && second.focus["memory.ihlas.done"] == "1")
     second.focus["memory.fatiha"] = "6"
     await sync(second, server).sync(.open)
     await sync(first, server).sync(.open)
     #expect(first.focus["memory.fatiha"] == "6")
+    first.focus["course.tajweed"] = "1798833000"
+    await sync(first, server).sync(.open)
+    await sync(second, server).sync(.open)
+    #expect(second.course == .tajweed)
   }
 
   @Test func resetClearsEveryPhone() async {
@@ -87,7 +105,8 @@ struct LearnFocusSyncFlowTests {
     #expect(await sync(first, server).resetProgress())
     #expect(first.focus.isEmpty && server.state.lessons.isEmpty)
     server.ignored = true
+    second.course = .words
     await sync(second, server).sync(.open)
-    #expect(second.focus.isEmpty)
+    #expect(second.focus.isEmpty && second.course == nil)
   }
 }

@@ -109,15 +109,23 @@ final class QuranReadingStore {
   /// "Sık okunan sureler" (`QURAN_FAVORITE_SURAHS`); anahtar hiç yoksa varsayılan üçlü.
   private(set) var favoriteSurahs: [Int] = QuranReadingStore.defaultFavorites
   @ObservationIgnored private let write: (String, String?) -> Void
+  @ObservationIgnored private let get: (String) -> String?
 
-  init(get: (String) -> String? = { LocalStore.string($0) },
+  init(get: @escaping (String) -> String? = { LocalStore.string($0) },
        write: @escaping (String, String?) -> Void = {
          if !DebugLaunch.isIsolated { LocalStore.set($1, for: $0) }
        }) {
     self.write = write
-    func decode<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
-      get(key).flatMap { $0.data(using: .utf8) }.flatMap { try? JSONDecoder().decode(type, from: $0) }
-    }
+    self.get = get
+    reload()
+  }
+
+  private func decode<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
+    get(key).flatMap { $0.data(using: .utf8) }.flatMap { try? JSONDecoder().decode(type, from: $0) }
+  }
+
+  /// Depodan yeniden okur (hesaptan veri gelince).
+  func reload() {
     lastRead = decode(LastRead.self, "QURAN_LAST_READ")
     if let lr = lastRead, !(1...114).contains(lr.surahId) || lr.verseNumber < 1 { lastRead = nil }
     mushafPage = get("QURAN_MUSHAF_PAGE").flatMap(Int.init).flatMap { (1...604).contains($0) ? $0 : nil }
@@ -130,6 +138,7 @@ final class QuranReadingStore {
     mushafAutoLog = get("QURAN_MUSHAF_AUTOLOG") != "0"
     settings = decode(QuranReadingSettings.self, "QURAN_SETTINGS_V2") ?? .init()
     reciter = get("QURAN_RECITER").flatMap { QuranReciters.isAllowed($0) ? $0 : nil } ?? QuranReciters.defaultID
+    favoriteSurahs = Self.defaultFavorites
     if let list = decode([Int].self, "QURAN_FAVORITE_SURAHS") {
       var seen = Set<Int>()
       favoriteSurahs = list.filter { (1...114).contains($0) && seen.insert($0).inserted }.prefix(Self.favoriteLimit).map { $0 }
@@ -147,16 +156,19 @@ final class QuranReadingStore {
   func setFavorites(_ list: [Int]) {
     favoriteSurahs = Array(list.prefix(Self.favoriteLimit))
     save(favoriteSurahs, key: "QURAN_FAVORITE_SURAHS")
+    UserDataSync.shared.changed()
   }
 
   func setLastRead(surahId: Int, name: String, verse: Int, now: Date = Date()) {
     guard (1...114).contains(surahId), verse > 0 else { return }
     lastRead = .init(surahId: surahId, surahName: name, verseNumber: verse, updatedAt: now.timeIntervalSince1970 * 1000)
     save(lastRead, key: "QURAN_LAST_READ")
+    UserDataSync.shared.changed()
   }
   func setPage(_ page: Int) {
     mushafPage = min(604, max(1, page))
     write("QURAN_MUSHAF_PAGE", String(mushafPage!))
+    UserDataSync.shared.changed()
   }
   func toggleMark(page: Int, line: Int) {
     guard (1...604).contains(page), (0..<15).contains(line) else { return }
@@ -164,6 +176,7 @@ final class QuranReadingStore {
     mushafMark = mushafMark == mark ? nil : mark
     if let mushafMark { save(mushafMark, key: "QURAN_MUSHAF_MARK") }
     else { write("QURAN_MUSHAF_MARK", nil) }
+    UserDataSync.shared.changed()
   }
   func setTheme(_ theme: MushafTheme) { mushafTheme = theme; write("QURAN_MUSHAF_THEME", theme.rawValue) }
   func setScript(_ script: MushafScript) { mushafScript = script; write("QURAN_MUSHAF_SCRIPT", script.rawValue) }

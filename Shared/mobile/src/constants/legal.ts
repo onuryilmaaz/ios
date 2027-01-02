@@ -18,7 +18,7 @@ export const LEGAL: {
   "privacy": {
     "tr": {
       "heading": "Gizlilik Politikası",
-      "updated": "Son güncelleme: 8 Kasım 2026",
+      "updated": "Son güncelleme: 1 Ocak 2027",
       "sections": [
         {
           "title": "1. Genel",
@@ -26,7 +26,7 @@ export const LEGAL: {
         },
         {
           "title": "2. Topladığımız Veriler",
-          "body": "• Hesap bilgileri: e-posta, ad-soyad ve kullanıcı adı; isteğe bağlı olarak telefon, cinsiyet ve profil fotoğrafı. Google veya Apple ile giriş yaparsanız bu hizmetten adınızı, e-posta adresinizi ve hesap kimliğinizi alırız.\n• İbadet kayıtları: kıldığınız ve kaza ettiğiniz namazlar; Kur'an ve kitap okuma, nafile namaz, oruç, sadaka, dua ve hafızlık kayıtları, eklediğiniz notlar, seri, rozet ve istatistikler.\n• Özel gün (isteğe bağlı): kadın kullanıcıların girdiği özel gün başlangıç ve bitiş tarihleri. Yalnızca bu dönemde namaz takibini duraklatmak için kullanılır.\n• Konum: namaz vakitleri için seçtiğiniz il ve ilçe. Cihazınızın konumu yalnızca izin verdiğinizde, ilçenizi bulmak ve kıble yönünü göstermek için cihazınızda kullanılır; koordinatlarınız sunucumuza gönderilmez.\n• Sor ve yapay zekâ özellikleri: yazdığınız sorular ve dua istekleri. Bir cevabı bildirirseniz bildirdiğiniz cevap ve seçtiğiniz neden.\n• Teknik veriler: iOS'ta Canlı Etkinlik kartını (kilit ekranı ve Dynamic Island) güncellemek için cihazın bildirim anahtarı ve yaklaşan namaz vakitleri; uygulamayla ilgili duyuruları göndermek için cihazın bildirim anahtarı, uygulama dili ve sürümü, giriş yaptıysanız hesabınız (Ayarlar → Duyurular kapatılınca bu kayıt silinir); sunucuda sorunları çözmek için hata kayıtları. Uygulamada reklam veya analiz aracı bulunmaz."
+          "body": "• Hesap bilgileri: e-posta, ad-soyad ve kullanıcı adı; isteğe bağlı olarak telefon, cinsiyet ve profil fotoğrafı. Google veya Apple ile giriş yaparsanız bu hizmetten adınızı, e-posta adresinizi ve hesap kimliğinizi alırız.\n• İbadet kayıtları: kıldığınız ve kaza ettiğiniz namazlar; Kur'an ve kitap okuma, nafile namaz, oruç, sadaka, dua ve hafızlık kayıtları, eklediğiniz notlar, seri, rozet ve istatistikler.\n• Kişisel içerik: Kur'an yer imleri, ayet notları, son okunan yer, ezber listesi, favoriler, dua defteriniz ve Salah Studio tasarımlarınız (eklediğiniz fotoğraf dahil). Giriş yaptığınızda, cihaz değiştirdiğinizde kaybolmaması için hesabınızda saklanır; diğer kullanıcılar göremez.\n• Özel gün (isteğe bağlı): kadın kullanıcıların girdiği özel gün başlangıç ve bitiş tarihleri. Yalnızca bu dönemde namaz takibini duraklatmak için kullanılır.\n• Konum: namaz vakitleri için seçtiğiniz il ve ilçe. Cihazınızın konumu yalnızca izin verdiğinizde, ilçenizi bulmak ve kıble yönünü göstermek için cihazınızda kullanılır; koordinatlarınız sunucumuza gönderilmez.\n• Sor ve yapay zekâ özellikleri: yazdığınız sorular ve dua istekleri. Bir cevabı bildirirseniz bildirdiğiniz cevap ve seçtiğiniz neden.\n• Teknik veriler: iOS'ta Canlı Etkinlik kartını (kilit ekranı ve Dynamic Island) güncellemek için cihazın bildirim anahtarı ve yaklaşan namaz vakitleri; uygulamayla ilgili duyuruları göndermek için cihazın bildirim anahtarı, uygulama dili ve sürümü, giriş yaptıysanız hesabınız (Ayarlar → Duyurular kapatılınca bu kayıt silinir); sunucuda sorunları çözmek için hata kayıtları. Uygulamada reklam veya analiz aracı bulunmaz."
         },
         {
           "title": "3. Verileri Nasıl Kullanıyoruz",
@@ -68,7 +68,7 @@ export const LEGAL: {
     },
     "en": {
       "heading": "Privacy Policy",
-      "updated": "Last updated: November 8, 2026",
+      "updated": "Last updated: January 1, 2027",
       "sections": [
         {
           "title": "1. Overview",
@@ -76,7 +76,7 @@ export const LEGAL: {
         },
         {
           "title": "2. Data We Collect",
-          "body": "• Account info: email, name, and username; optionally phone, gender, and profile photo. If you sign in with Google or Apple, we receive your name, email address, and account ID from that service.\n• Worship records: prayers you performed or made up (kaza); Qur'an and book reading, voluntary prayers, fasting, charity, dua, and memorization logs, your notes, streaks, badges, and statistics.\n• Special days (optional): start and end dates entered by female users, used only to pause prayer tracking during that period.\n• Location: the province and district you choose for prayer times. Your device location is used on your device only, and only with your permission, to find your district and show the qibla direction; your coordinates are not sent to our server.\n• Ask and AI features: the questions and dua requests you type. If you report an answer, the reported answer and the reason you choose.\n• Technical data: on iOS, the device notification token and upcoming prayer times used to update the Live Activity (Lock Screen and Dynamic Island); to send announcements about the app, the device notification token, app language and version, and your account if you are signed in (turning off Settings → Announcements deletes this record); on our server, error logs used to fix problems. The app contains no advertising or analytics tools."
+          "body": "• Account info: email, name, and username; optionally phone, gender, and profile photo. If you sign in with Google or Apple, we receive your name, email address, and account ID from that service.\n• Worship records: prayers you performed or made up (kaza); Qur'an and book reading, voluntary prayers, fasting, charity, dua, and memorization logs, your notes, streaks, badges, and statistics.\n• Personal content: Qur'an bookmarks, verse notes, last reading position, memorization list, favorites, your dua journal, and your Salah Studio designs (including any photo you add). When you are signed in, these are stored in your account so they are not lost when you change devices; other users cannot see them.\n• Special days (optional): start and end dates entered by female users, used only to pause prayer tracking during that period.\n• Location: the province and district you choose for prayer times. Your device location is used on your device only, and only with your permission, to find your district and show the qibla direction; your coordinates are not sent to our server.\n• Ask and AI features: the questions and dua requests you type. If you report an answer, the reported answer and the reason you choose.\n• Technical data: on iOS, the device notification token and upcoming prayer times used to update the Live Activity (Lock Screen and Dynamic Island); to send announcements about the app, the device notification token, app language and version, and your account if you are signed in (turning off Settings → Announcements deletes this record); on our server, error logs used to fix problems. The app contains no advertising or analytics tools."
         },
         {
           "title": "3. How We Use Data",
@@ -118,7 +118,7 @@ export const LEGAL: {
     },
     "ar": {
       "heading": "سياسة الخصوصية",
-      "updated": "آخر تحديث: 8 نوفمبر 2026",
+      "updated": "آخر تحديث: 1 يناير 2027",
       "sections": [
         {
           "title": "1. نظرة عامة",
@@ -126,7 +126,7 @@ export const LEGAL: {
         },
         {
           "title": "2. البيانات التي نجمعها",
-          "body": "• بيانات الحساب: البريد الإلكتروني والاسم الكامل واسم المستخدم، واختياريًا رقم الهاتف والجنس وصورة الملف الشخصي. إذا سجّلت الدخول عبر Google أو Apple نتلقى من الخدمة اسمك وبريدك الإلكتروني ومعرّف حسابك.\n• سجلات العبادة: الصلوات التي أدّيتها أو قضيتها، وسجلات قراءة القرآن والكتب وصلاة النافلة والصيام والصدقة والدعاء والحفظ، وملاحظاتك، والسلاسل والشارات والإحصاءات.\n• الأيام الخاصة (اختياري): تاريخا البداية والنهاية اللذان تُدخلهما المستخدمات، ويُستخدمان فقط لإيقاف تتبع الصلاة مؤقتًا خلال تلك الفترة.\n• الموقع: المحافظة والمنطقة اللتان تختارهما لمواقيت الصلاة. يُستخدم موقع جهازك على جهازك فقط وبإذنك، لتحديد منطقتك وعرض اتجاه القبلة، ولا تُرسل إحداثياتك إلى خادمنا.\n• ميزة «اسأل» وميزات الذكاء الاصطناعي: الأسئلة وطلبات الدعاء التي تكتبها. وإذا أبلغت عن إجابة، فالإجابة المُبلَّغ عنها والسبب الذي تختاره.\n• البيانات التقنية: على iOS، رمز إشعارات الجهاز ومواقيت الصلاة القادمة لتحديث النشاط المباشر (شاشة القفل وDynamic Island)؛ ولإرسال إعلانات التطبيق، رمز إشعارات الجهاز ولغة التطبيق وإصداره وحسابك إذا كنت مسجّلًا الدخول (يُحذف هذا السجل عند إيقاف الإعدادات ← الإعلانات)؛ وعلى خادمنا، سجلات الأخطاء لإصلاح المشكلات. لا يحتوي التطبيق على أي أدوات إعلانية أو تحليلية."
+          "body": "• بيانات الحساب: البريد الإلكتروني والاسم الكامل واسم المستخدم، واختياريًا رقم الهاتف والجنس وصورة الملف الشخصي. إذا سجّلت الدخول عبر Google أو Apple نتلقى من الخدمة اسمك وبريدك الإلكتروني ومعرّف حسابك.\n• سجلات العبادة: الصلوات التي أدّيتها أو قضيتها، وسجلات قراءة القرآن والكتب وصلاة النافلة والصيام والصدقة والدعاء والحفظ، وملاحظاتك، والسلاسل والشارات والإحصاءات.\n• المحتوى الشخصي: إشارات القرآن المرجعية، وملاحظات الآيات، وآخر موضع قراءة، وقائمة الحفظ، والمفضلة، ودفتر أدعيتك، وتصاميم Salah Studio (بما فيها أي صورة تضيفها). عند تسجيل الدخول تُحفظ في حسابك حتى لا تضيع عند تغيير الجهاز، ولا يمكن للمستخدمين الآخرين رؤيتها.\n• الأيام الخاصة (اختياري): تاريخا البداية والنهاية اللذان تُدخلهما المستخدمات، ويُستخدمان فقط لإيقاف تتبع الصلاة مؤقتًا خلال تلك الفترة.\n• الموقع: المحافظة والمنطقة اللتان تختارهما لمواقيت الصلاة. يُستخدم موقع جهازك على جهازك فقط وبإذنك، لتحديد منطقتك وعرض اتجاه القبلة، ولا تُرسل إحداثياتك إلى خادمنا.\n• ميزة «اسأل» وميزات الذكاء الاصطناعي: الأسئلة وطلبات الدعاء التي تكتبها. وإذا أبلغت عن إجابة، فالإجابة المُبلَّغ عنها والسبب الذي تختاره.\n• البيانات التقنية: على iOS، رمز إشعارات الجهاز ومواقيت الصلاة القادمة لتحديث النشاط المباشر (شاشة القفل وDynamic Island)؛ ولإرسال إعلانات التطبيق، رمز إشعارات الجهاز ولغة التطبيق وإصداره وحسابك إذا كنت مسجّلًا الدخول (يُحذف هذا السجل عند إيقاف الإعدادات ← الإعلانات)؛ وعلى خادمنا، سجلات الأخطاء لإصلاح المشكلات. لا يحتوي التطبيق على أي أدوات إعلانية أو تحليلية."
         },
         {
           "title": "3. كيف نستخدم البيانات",

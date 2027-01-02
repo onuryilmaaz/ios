@@ -4,7 +4,7 @@ import WidgetKit
 /// "Hedeflerim" widget'ının verisini App Group'a yazar (kaza, ezber, teheccüd). Değişmediyse widget yenilenmez.
 @MainActor
 enum GoalsWidgetSync {
-  private static let teheccudDaysKey = "@salah_teheccud_days_v1"
+  static let teheccudDaysKey = "@salah_teheccud_days_v1"
 
   /// Çıkışta: teheccüd geceleri hesabındır; widget yeniden yazılır.
   static func reset() {
@@ -24,8 +24,9 @@ enum GoalsWidgetSync {
     // Bu ay teheccüd kaydedilen geceler (cihazda tutulur; bu özellikten önceki aylar sayılmaz).
     let month = String(today.prefix(7))
     var days = Set((LocalStore.decode([String].self, teheccudDaysKey) ?? []).filter { $0.hasPrefix(month) })
-    if teheccudToday { days.insert(today) }
+    let added = teheccudToday && days.insert(today).inserted
     LocalStore.encode(days.sorted(), for: teheccudDaysKey)
+    if added { UserDataSync.shared.changed() }
 
     let snapshot = GoalsShared.Snapshot(
       kaza: kaza.available ? kaza.total : nil,

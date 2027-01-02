@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Dua defteri: kullanıcının kendi duaları ve niyetleri. Yalnız cihazda (sunucuya gitmez).
+/// Dua defteri: kullanıcının kendi duaları ve niyetleri. Cihazda; girişliyse ve kullanıcı onayladıysa hesaba eşitlenir.
 /// Hatırlatmalar bildirim planına girer (`NotificationPlan.build(journal:)`); günler JS gün numarası (0 Pazar).
 /// Android `core/dua/DuaJournalStore.kt` aynı anahtar ve biçim.
 struct DuaJournalEntry: Codable, Identifiable, Equatable, Sendable {
@@ -37,6 +37,11 @@ final class DuaJournalStore {
   func preview(_ list: [DuaJournalEntry]) { entries = list }
   #endif
 
+  func reload() {
+    entries = LocalStore.decode([DuaJournalEntry].self, Self.key) ?? []
+    Task { await NotificationStore.shared.reschedule(force: true) }
+  }
+
   func save(_ entry: DuaJournalEntry) {
     var value = entry
     value.title = String(value.title.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.titleLimit))
@@ -66,6 +71,7 @@ final class DuaJournalStore {
 
   private func persist() {
     LocalStore.encode(entries, for: Self.key)
+    UserDataSync.shared.changed()
     Task { await NotificationStore.shared.reschedule(force: true) }
   }
 }

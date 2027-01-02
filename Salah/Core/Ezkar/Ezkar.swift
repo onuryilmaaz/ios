@@ -115,7 +115,7 @@ enum EzkarCatalog {
   }
 }
 
-/// Gün ve oturum başına yerel ilerleme (`@salah_ezkar_progress_v1`); ertesi gün sıfırlanır. Sunucu yok.
+/// Gün ve oturum başına yerel ilerleme (`@salah_ezkar_progress_v1`); ertesi gün sıfırlanır. Girişliyse bugünün kaydı hesaba eşitlenir.
 @Observable
 final class EzkarProgressStore {
   static let shared = EzkarProgressStore()
@@ -137,6 +137,12 @@ final class EzkarProgressStore {
     self.today = today
     self.persists = persists
     let stored = persists ? LocalStore.decode(State.self, Self.key) : nil
+    state = stored?.date == today() ? stored! : State(date: today())
+  }
+
+  func reload() {
+    guard persists else { return }
+    let stored = LocalStore.decode(State.self, Self.key)
     state = stored?.date == today() ? stored! : State(date: today())
   }
 
@@ -173,7 +179,10 @@ final class EzkarProgressStore {
 
   private func set(_ session: EzkarSession, _ id: String, _ value: Int) {
     if session == .morning { state.morning[id] = value > 0 ? value : nil } else { state.evening[id] = value > 0 ? value : nil }
-    if persists { LocalStore.encode(state, for: Self.key) }
+    if persists {
+      LocalStore.encode(state, for: Self.key)
+      UserDataSync.shared.changed()
+    }
   }
 
   /// O gün tamamlanan oturumlar (hatırlatma planlanmaz). Öğesi olmayan oturum tamamlanmış sayılmaz.

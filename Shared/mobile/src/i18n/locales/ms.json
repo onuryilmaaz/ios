@@ -3065,6 +3065,9 @@
     "deleteConfirm": "Padam doa ini?",
     "deleteMessage": "Tindakan ini tidak boleh dibatalkan.",
     "private": "Diari doa anda kekal pada peranti ini dan tidak pernah dihantar ke pelayan.",
+    "syncNotice": "Buku doa anda kini akan disimpan ke akaun anda, jadi ia kekal bersama anda walaupun anda menukar telefon. Sehingga anda bersetuju, doa anda kekal pada peranti ini sahaja.",
+    "syncNoticeOk": "Faham, simpan",
+    "synced": "Buku doa anda disimpan dalam akaun anda. Pengguna lain tidak dapat melihatnya.",
     "notifTitle": "Waktu berdoa"
   },
   "wallpaper": {

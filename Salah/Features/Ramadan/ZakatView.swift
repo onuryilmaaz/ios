@@ -234,6 +234,7 @@ struct ZakatView: View {
       Haptics.impact(.medium)
       paid.toggle()
       LocalStore.set(paid ? "true" : nil, for: paidKey)
+      UserDataSync.shared.changed()
     }
   }
 

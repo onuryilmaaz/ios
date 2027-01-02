@@ -209,10 +209,18 @@ struct LearnSyncTests {
   @Test func ignoredResponseStillReplacesLocal() async {
     let rig = SyncRig()
     rig.fill()
+    rig.progress.finishOnboarding(level: .fluent, goalMinutes: 25)
+    rig.reminder = LearnReminder(enabled: true, hour: 21, minute: 0)
     rig.transport.ignored = true
     await rig.sync.sync(.open)
     #expect(rig.progress.lessons.isEmpty && rig.review.cards.isEmpty && rig.recite.best.isEmpty)
-    #expect(rig.sync.meta.revision == 4)
+    // Hedef ve hatırlatma da sıfırlanır, sonraki eşitleme onları hesaba geri yazmaz.
+    #expect(rig.progress.settings == LearnSettings() && rig.reminder == LearnReminder())
+    rig.transport.ignored = false
+    rig.clock = rig.clock.addingTimeInterval(400)
+    await rig.sync.sync(.foreground)
+    #expect(rig.transport.puts.count == 2 && rig.transport.puts[1]["data"]?["settings"] == nil)
+    #expect(rig.sync.meta.revision == 5)
   }
 
   @Test func reminderChangeBumpsSettingsTime() async {

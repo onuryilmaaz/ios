@@ -68,16 +68,32 @@ final class KazaStore {
   private(set) var loaded = false
   private(set) var loading = false
   private(set) var failed = false
-  /// Bitiş tahmini için günlük kaza (cihazda).
+  /// Bitiş tahmini için günlük kaza (cihazda; girişliyse hesaba eşitlenir).
   var perDay: Int {
-    didSet { LocalStore.set("\(perDay)", for: Self.perDayKey) }
+    didSet {
+      guard !reloading else { return }
+      LocalStore.set("\(perDay)", for: Self.perDayKey)
+      UserDataSync.shared.changed()
+    }
+  }
+  @ObservationIgnored private var reloading = false
+
+  private static func storedPerDay() -> Int {
+    LocalStore.string(perDayKey).flatMap(Int.init).map { Swift.min(20, Swift.max(1, $0)) } ?? 1
+  }
+
+  /// Depodan okur, geri yazmaz (silinen kayıt yeniden doğmasın).
+  func reloadPerDay() {
+    reloading = true
+    perDay = Self.storedPerDay()
+    reloading = false
   }
 
   @ObservationIgnored private var pending = 0
   @ObservationIgnored private var owner: String?
 
   private init() {
-    perDay = LocalStore.string(Self.perDayKey).flatMap(Int.init).map { Swift.min(20, Swift.max(1, $0)) } ?? 1
+    perDay = Self.storedPerDay()
     if let cache = LocalStore.decode(Cache.self, Self.cacheKey) {
       owner = cache.owner
       debt = cache.debt

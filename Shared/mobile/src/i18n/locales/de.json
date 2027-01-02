@@ -3065,6 +3065,9 @@
     "deleteConfirm": "Diese Dua löschen?",
     "deleteMessage": "Das kann nicht rückgängig gemacht werden.",
     "private": "Dein Dua-Tagebuch bleibt auf diesem Gerät und wird nie an den Server gesendet.",
+    "syncNotice": "Dein Dua-Tagebuch wird ab jetzt in deinem Konto gespeichert und bleibt auch bei einem Handywechsel bei dir. Bis du bestätigst, bleiben deine Duas nur auf diesem Gerät.",
+    "syncNoticeOk": "Verstanden, speichern",
+    "synced": "Dein Dua-Tagebuch wird in deinem Konto gespeichert. Andere Nutzer können es nicht sehen.",
     "notifTitle": "Zeit für Dua"
   },
   "wallpaper": {

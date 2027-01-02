@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Öğren ana ekranının kartları: Devam et, kurs kartları (ilerleme halkası), tekrar kartı. Yalnız görünüm ve özet hesabı.
+// Öğren ana ekranının kurs kartları (ilerleme halkası). Yalnız görünüm ve özet hesabı.
 
 /// Kursun özeti: ders sayısı, biten, kilit; Dinlet'te hazır sure sayısı.
 struct LearnCourseSummary: Equatable, Identifiable {
@@ -14,7 +14,7 @@ struct LearnCourseSummary: Equatable, Identifiable {
   var fraction: Double { total > 0 ? min(1, Double(done) / Double(total)) : 0 }
 }
 
-/// Devam et kartının hedefi: kursun sıradaki düğümü.
+/// "Bugünün dersi" kartının hedefi: kursun sıradaki düğümü.
 struct LearnNextStep: Equatable {
   var section: LearnSection
   var node: LearnPathNode
@@ -85,67 +85,10 @@ enum LearnCourses {
   }
 }
 
-/// İki ucu sivri kartuş (kartın yüksekliğinden bağımsız sabit uç).
-nonisolated struct LearnPennant: Shape {
-  var tip: CGFloat = 22
-  var inset: CGFloat = 0
-
-  func path(in rect: CGRect) -> Path {
-    let r = rect.insetBy(dx: inset, dy: inset)
-    var p = Path()
-    p.move(to: CGPoint(x: r.minX + tip, y: r.minY))
-    p.addLine(to: CGPoint(x: r.maxX - tip, y: r.minY))
-    p.addLine(to: CGPoint(x: r.maxX, y: r.midY))
-    p.addLine(to: CGPoint(x: r.maxX - tip, y: r.maxY))
-    p.addLine(to: CGPoint(x: r.minX + tip, y: r.maxY))
-    p.addLine(to: CGPoint(x: r.minX, y: r.midY))
-    p.closeSubpath()
-    return p
-  }
-}
-
 /// Basılınca 0.97'ye küçülen kart düğmesi.
 struct LearnCardPressStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label.scaleEffect(configuration.isPressed ? 0.97 : 1).animation(.easeOut(duration: 0.12), value: configuration.isPressed)
-  }
-}
-
-// MARK: - Devam et
-
-struct LearnContinueCard: View {
-  @Environment(\.tokens) private var tokens
-  let section: LearnSection
-  let next: LearnNextStep?
-  let summary: LearnCourseSummary
-  let action: () -> Void
-
-  var body: some View {
-    let look = LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark)
-    let ratio = next.map { $0.unitTotal > 0 ? Double($0.unitDone) / Double($0.unitTotal) : 0 } ?? 1
-    return Button(action: action) {
-      HStack(spacing: 12) {
-        LearnLottie(name: "learn_hero", loop: true, onDark: true).frame(width: 60, height: 60)
-        VStack(alignment: .leading, spacing: 5) {
-          Text("\(t("learn.read.title")) · \(t(section.titleKey))").font(.system(size: 13, weight: .semibold)).foregroundStyle(look.goldLight).lineLimit(1).minimumScaleFactor(0.8)
-          Text(learnDirectional(next?.title ?? t(section.titleKey))).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.heroInk)
-            .lineLimit(2).multilineTextAlignment(.leading)
-          GeometryReader { geo in
-            Capsule().fill(look.heroInk.opacity(0.18)).overlay(alignment: .leading) { Capsule().fill(look.goldLight).frame(width: max(4, geo.size.width * ratio)) }
-          }.frame(height: 4).environment(\.layoutDirection, .leftToRight)
-          Text(t("learn.continue")).font(.system(size: 14, weight: .bold)).foregroundStyle(look.hero)
-            .padding(.horizontal, 20).frame(height: 34).background(look.goldLight, in: .capsule).padding(.top, 3)
-        }.frame(maxWidth: .infinity, alignment: .leading)
-      }
-      .padding(.horizontal, 30).padding(.vertical, 14)
-      .background { LearnPennant(tip: 22).fill(look.hero) }
-      .overlay { LearnPennant(tip: 22).stroke(look.goldLight, lineWidth: 1.5) }
-      .overlay { LearnPennant(tip: 22, inset: 5).stroke(look.goldLight.opacity(0.45), lineWidth: 0.8) }
-    }
-    .buttonStyle(LearnCardPressStyle())
-    .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(t("learn.continue")): \(t(section.titleKey)), \(next?.title ?? "")")
-    .accessibilityAddTraits(.isButton)
   }
 }
 
@@ -174,8 +117,8 @@ struct LearnCourseCard: View {
         }
       }
       .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-      .background(look.card, in: .rect(cornerRadius: 22))
-      .overlay(RoundedRectangle(cornerRadius: 22).stroke(look.line, lineWidth: 1))
+      .background(look.quranCard, in: .rect(cornerRadius: 22))
+      .overlay(RoundedRectangle(cornerRadius: 22).stroke(look.quranLine, lineWidth: 1))
       .opacity(summary.locked ? 0.6 : 1)
     }
     .buttonStyle(LearnCardPressStyle())
@@ -201,32 +144,5 @@ struct LearnCourseCard: View {
 
   private func lockBadge(_ look: LearnLook) -> some View {
     Ionicon("lock-closed", size: 16, color: look.lockInk).frame(width: 36, height: 36).background(look.lock, in: .circle)
-  }
-}
-
-// MARK: - Tekrar kartı
-
-struct LearnReviewDueCard: View {
-  @Environment(\.tokens) private var tokens
-  let count: Int
-  let action: () -> Void
-
-  var body: some View {
-    let look = LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark)
-    Button(action: action) {
-      HStack(spacing: 12) {
-        Ionicon("refresh-outline", size: 20, color: look.gold).frame(width: 40, height: 40).background(look.chip, in: .circle)
-        VStack(alignment: .leading, spacing: 2) {
-          Text(t("learn.reviewTitle")).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.ink)
-          Text(t("learn.reviewSub", ["count": count])).font(.system(size: 13)).foregroundStyle(look.muted).tabularNumbers()
-        }.frame(maxWidth: .infinity, alignment: .leading)
-        Ionicon(dirIcon("chevron-forward"), size: 18, color: look.lockInk)
-      }
-      .padding(.horizontal, 16).padding(.vertical, 12)
-      .background(look.card, in: .rect(cornerRadius: 22))
-      .overlay(RoundedRectangle(cornerRadius: 22).stroke(look.line, lineWidth: 1))
-    }
-    .buttonStyle(LearnCardPressStyle())
-    .accessibilityElement(children: .combine)
   }
 }

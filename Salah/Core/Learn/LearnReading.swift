@@ -123,11 +123,4 @@ enum LearnToday {
     }
     return out
   }
-
-  /// Kart yalnız kullanıcının son çalıştığı (yoksa önerilen) kurs Kelimeler ise ya da hiçbiri yoksa görünür.
-  static func showsToday(preferred: LearnSection?, recommended: LearnSection?, available: [LearnSection]) -> Bool {
-    guard available.contains(.words) else { return false }
-    let pick = [preferred, recommended].compactMap { $0 }.first { available.contains($0) }
-    return pick == nil || pick == .words
-  }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Ayet işaretleri ve notları: yalnız cihazda (sunucu yok). Debug izole oturumda yazmaz.
+/// Ayet işaretleri ve notları: cihazda; girişliyse hesaba eşitlenir (`UserDataSync`). Debug izole oturumda yazmaz.
 @Observable
 final class QuranBookmarkStore {
   static let shared = QuranBookmarkStore()
@@ -13,10 +13,17 @@ final class QuranBookmarkStore {
   private static let key = "QURAN_BOOKMARKS_V1"
   private(set) var items: [Bookmark] = []
   @ObservationIgnored private let write: (String, String?) -> Void
+  @ObservationIgnored private let get: (String) -> String?
 
-  init(get: (String) -> String? = { LocalStore.string($0) },
+  init(get: @escaping (String) -> String? = { LocalStore.string($0) },
        write: @escaping (String, String?) -> Void = { if !DebugLaunch.isIsolated { LocalStore.set($1, for: $0) } }) {
     self.write = write
+    self.get = get
+    reload()
+  }
+
+  func reload() {
+    items = []
     if let data = get(Self.key)?.data(using: .utf8), let list = try? JSONDecoder().decode([Bookmark].self, from: data) {
       items = list.filter { (1...114).contains($0.surah) && $0.verse >= 1 }
     }
@@ -42,6 +49,7 @@ final class QuranBookmarkStore {
   }
   private func save() {
     if let data = try? JSONEncoder().encode(items) { write(Self.key, String(data: data, encoding: .utf8)) }
+    UserDataSync.shared.changed()
   }
 }
 
@@ -59,10 +67,17 @@ final class QuranNoteStore {
   private static let key = "QURAN_NOTES_V1"
   private(set) var items: [Note] = []
   @ObservationIgnored private let write: (String, String?) -> Void
+  @ObservationIgnored private let get: (String) -> String?
 
-  init(get: (String) -> String? = { LocalStore.string($0) },
+  init(get: @escaping (String) -> String? = { LocalStore.string($0) },
        write: @escaping (String, String?) -> Void = { if !DebugLaunch.isIsolated { LocalStore.set($1, for: $0) } }) {
     self.write = write
+    self.get = get
+    reload()
+  }
+
+  func reload() {
+    items = []
     if let data = get(Self.key)?.data(using: .utf8), let list = try? JSONDecoder().decode([Note].self, from: data) {
       items = list.filter { (1...114).contains($0.surah) && $0.verse >= 1 }
     }
@@ -84,5 +99,6 @@ final class QuranNoteStore {
   func remove(_ surah: Int, _ verse: Int) { set(surah, verse, text: "") }
   private func save() {
     if let data = try? JSONEncoder().encode(items) { write(Self.key, String(data: data, encoding: .utf8)) }
+    UserDataSync.shared.changed()
   }
 }

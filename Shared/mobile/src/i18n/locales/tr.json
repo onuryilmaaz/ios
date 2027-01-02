@@ -2934,6 +2934,9 @@
     "deleteConfirm": "Bu dua silinsin mi?",
     "deleteMessage": "Bu işlem geri alınamaz.",
     "private": "Dua defterin yalnız bu cihazda tutulur, sunucuya gönderilmez.",
+    "syncNotice": "Dua defterin artık hesabına kaydedilecek, telefon değiştirsen de seninle gelecek. Onaylayana kadar duaların yalnız bu cihazda kalır.",
+    "syncNoticeOk": "Anladım, kaydet",
+    "synced": "Dua defterin hesabına kaydedilir, başka kullanıcılar göremez.",
     "notifTitle": "Dua vakti"
   },
   "wallpaper": {

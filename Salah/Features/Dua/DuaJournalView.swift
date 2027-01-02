@@ -1,17 +1,30 @@
 import SwiftUI
 
 /// Dua defteri: kendi duaların ve niyetlerin; istersen seçtiğin gün ve saatte hatırlatma.
-/// Yalnız cihazda tutulur. Android `features/dua/DuaJournalScreen.kt`.
+/// Cihazda tutulur; girişliyse ve onaylandıysa hesaba eşitlenir. Android `features/dua/DuaJournalScreen.kt`.
 struct DuaJournalView: View {
   @Environment(\.tokens) private var tokens
   @State private var draft: DuaJournalEntry?
 
   var body: some View {
     let store = DuaJournalStore.shared
+    let sync = UserDataSync.shared
     VStack(spacing: 0) {
       StandardHeader(title: t("duaJournal.title"))
       ScrollView {
         VStack(alignment: .leading, spacing: 10.5) {
+          if sync.available && !sync.journalOK && !store.entries.isEmpty {
+            VStack(alignment: .leading, spacing: 10.5) {
+              Text(t("duaJournal.syncNotice")).font(.system(size: 14)).foregroundStyle(tokens.textPrimary)
+              AppButton(title: t("duaJournal.syncNoticeOk")) {
+                Haptics.impact(.medium)
+                sync.approveJournal()
+              }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .appPanel(tokens)
+          }
           if store.entries.isEmpty {
             EmptyState(icon: "create-outline", scene: "quran", title: t("duaJournal.empty"), message: t("duaJournal.emptyBody")) {
               AppButton(title: t("duaJournal.add")) { Haptics.impact(.light); draft = DuaJournalEntry() }.fixedSize()
@@ -31,7 +44,7 @@ struct DuaJournalView: View {
           }
           HStack(alignment: .top, spacing: 7) {
             Ionicon("lock-closed-outline", size: 14, color: tokens.inkSubtle).padding(.top, 1)
-            Text(t("duaJournal.private")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
+            Text(t(sync.available && sync.journalOK ? "duaJournal.synced" : "duaJournal.private")).font(.system(size: 12)).foregroundStyle(tokens.textSecondary)
           }
           .padding(.top, 7)
         }

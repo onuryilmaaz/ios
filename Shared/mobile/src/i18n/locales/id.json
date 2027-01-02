@@ -3065,6 +3065,9 @@
     "deleteConfirm": "Hapus doa ini?",
     "deleteMessage": "Ini tidak dapat dibatalkan.",
     "private": "Buku doa Anda hanya tersimpan di perangkat ini dan tidak pernah dikirim ke server.",
+    "syncNotice": "Buku doamu sekarang akan disimpan ke akunmu, jadi tetap bersamamu meski kamu ganti ponsel. Sebelum kamu menyetujui, doamu hanya tersimpan di perangkat ini.",
+    "syncNoticeOk": "Mengerti, simpan",
+    "synced": "Buku doamu disimpan di akunmu. Pengguna lain tidak dapat melihatnya.",
     "notifTitle": "Waktunya berdoa"
   },
   "wallpaper": {

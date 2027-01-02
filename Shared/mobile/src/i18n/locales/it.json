@@ -3065,6 +3065,9 @@
     "deleteConfirm": "Eliminare questa dua?",
     "deleteMessage": "Questa operazione non può essere annullata.",
     "private": "Il diario delle dua resta su questo dispositivo e non viene mai inviato al server.",
+    "syncNotice": "D'ora in poi il tuo diario delle dua sarà salvato nel tuo account e resterà con te anche se cambi telefono. Finché non confermi, le tue dua restano solo su questo dispositivo.",
+    "syncNoticeOk": "Ho capito, salva",
+    "synced": "Il tuo diario delle dua è salvato nel tuo account. Gli altri utenti non possono vederlo.",
     "notifTitle": "Momento di dua"
   },
   "wallpaper": {

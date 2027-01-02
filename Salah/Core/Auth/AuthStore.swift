@@ -25,8 +25,11 @@ final class AuthStore {
   static let shared = AuthStore()
 
   private(set) var user: AuthUser? {
-    // Widget bekleyen işaretlerine hesabı yazar.
-    didSet { WidgetBridge.setAccount(user?.id) }
+    // Widget bekleyen işaretlerine hesabı yazar; hesaba bağlı yerel veri sahibini bulur.
+    didSet {
+      WidgetBridge.setAccount(user?.id)
+      if let id = user?.id, !DebugLaunch.isIsolated { UserDataSync.shared.adopt(id) }
+    }
   }
   private(set) var isAuthenticated = false
   private(set) var hydrated = false
@@ -124,6 +127,8 @@ final class AuthStore {
 
   private func signOutLocally() {
     TokenStore.newSession()
+    // Aşağıdaki sıfırlamalardan önce: hesaba bağlı veri sahibine saklanır ve yerelden silinir.
+    if !DebugLaunch.isIsolated { UserDataSync.shared.signingOut() }
     // Widget'ın bekleyen işaretleri ayrılan hesapta kalır; sonraki girişe geçmez.
     if let id = user?.id { WidgetSync.stashPending(owner: id) }
     NoticeHistory.shared.clear()

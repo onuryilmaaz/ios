@@ -107,10 +107,13 @@ final class DuaFavorites {
     ids = Set(LocalStore.decode([String].self, Self.key) ?? [])
   }
 
+  func reload() { ids = Set(LocalStore.decode([String].self, Self.key) ?? []) }
+
   func contains(_ id: String) -> Bool { ids.contains(id) }
 
   func toggle(_ id: String) {
     if ids.contains(id) { ids.remove(id) } else { ids.insert(id) }
     LocalStore.encode(Array(ids), for: Self.key)
+    UserDataSync.shared.changed()
   }
 }

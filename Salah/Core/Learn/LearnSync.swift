@@ -348,6 +348,8 @@ struct LearnSyncEnvironment {
   var focus: () -> [String: String] = { [:] }
   var setFocus: ([String: String]) -> Void = { _ in }
   var clearFocus: () -> Void = {}
+  /// Son çalışılan kurs hesaptan gelir; nil: seçim silinir.
+  var setCourse: (LearnSection?) -> Void = { _ in }
 
   static let live = LearnSyncEnvironment(
     available: { !DebugLaunch.isIsolated && AuthStore.shared.isAuthenticated && AppControlStore.shared.supports("learnSync") },
@@ -365,7 +367,8 @@ struct LearnSyncEnvironment {
     showResetError: { AppAlert.error(t("common.error"), t("learn.resetFailed")) },
     focus: { AuthStore.shared.user.map { LearnFocusSync.read($0.id) } ?? [:] },
     setFocus: { values in if let user = AuthStore.shared.user { LearnFocusSync.write(values, user: user.id) } },
-    clearFocus: { if let user = AuthStore.shared.user { LearnFocusSync.clear(user.id) } })
+    clearFocus: { if let user = AuthStore.shared.user { LearnFocusSync.clear(user.id) } },
+    setCourse: { if LearnPathPrefs.shared.section != $0 { LearnPathPrefs.shared.section = $0 } })
 }
 
 // MARK: - Senkron
@@ -556,8 +559,11 @@ final class LearnSync {
       failed = false
       // Gönderim sürerken yerel veri değiştiyse yanıt uygulanmaz (yeni işi ezmesin); sonraki turda birleşir. Sıfırlanmış hesapta (ignored) uygulanır.
       if res.ignored || snapshot() == sent {
-        // Hesap başka cihazda sıfırlanmış: buradaki eski ezber ve namaz kaydı da gider.
-        if res.ignored { env.clearFocus() }
+        // Hesap başka cihazda sıfırlanmış: buradaki kayıtların yanında hedef ve hatırlatma da sıfırlanır (yoksa hesaba geri yazılırdı).
+        if res.ignored {
+          env.clearFocus()
+          resetLocal()
+        }
         apply(res.state)
         dirty = false
       } else {
@@ -585,6 +591,8 @@ final class LearnSync {
     env.setMarks(state.path.unitsCelebrated, state.path.weekCelebrated)
     let focus = LearnFocusSync.updates(progress.lessons, local: env.focus())
     if !focus.isEmpty { env.setFocus(focus) }
+    // Hesapta kurs kaydı yoksa yalnız bu cihazda kalmış eski seçim de silinir: bütün cihazlar aynı kursu gösterir.
+    env.setCourse(LearnFocusSync.latestCourse(env.focus()))
     if let s = state.settings {
       let r = LearnSyncMapper.reminder(s)
       if env.reminder() != r { env.setReminder(r) }
@@ -600,6 +608,7 @@ final class LearnSync {
     review.reset()
     recite.reset()
     env.setMarks([], "")
+    env.setCourse(nil)
     if env.reminder() != LearnReminder() { env.setReminder(LearnReminder()) }
   }
 

@@ -2934,6 +2934,9 @@
     "deleteConfirm": "Delete this dua?",
     "deleteMessage": "This can't be undone.",
     "private": "Your dua journal stays on this device and is never sent to the server.",
+    "syncNotice": "Your dua journal will now be saved to your account, so it stays with you even if you change phones. Until you confirm, your duas remain on this device only.",
+    "syncNoticeOk": "Got it, save",
+    "synced": "Your dua journal is saved to your account. Other users can't see it.",
     "notifTitle": "Time for dua"
   },
   "wallpaper": {

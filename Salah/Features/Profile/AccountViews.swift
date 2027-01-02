@@ -149,6 +149,7 @@ struct AccountView: View {
           try await UserAPI.deleteAccount(appleAuthorizationCode: appleCode)
           AppAlert.success(t("account.deletedTitle"), t("account.deleted"))
           await signOut()
+          UserDataSync.shared.forget(accountID)
           OfflineQueue.shared.clear(accountID)
           GuestJournal.shared.clear(accountID)
           DayCache.shared.clear(accountID)

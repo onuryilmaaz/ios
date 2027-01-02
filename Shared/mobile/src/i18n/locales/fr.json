@@ -3065,6 +3065,9 @@
     "deleteConfirm": "Supprimer cette invocation ?",
     "deleteMessage": "C'est irréversible.",
     "private": "Votre carnet d'invocations reste sur cet appareil et n'est jamais envoyé au serveur.",
+    "syncNotice": "Votre carnet d'invocations sera désormais enregistré dans votre compte et vous suivra même si vous changez de téléphone. Tant que vous n'avez pas confirmé, vos invocations restent uniquement sur cet appareil.",
+    "syncNoticeOk": "Compris, enregistrer",
+    "synced": "Votre carnet d'invocations est enregistré dans votre compte. Les autres utilisateurs ne peuvent pas le voir.",
     "notifTitle": "L'heure de l'invocation"
   },
   "wallpaper": {

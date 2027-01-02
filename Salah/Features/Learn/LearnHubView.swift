@@ -103,11 +103,9 @@ struct LearnHubView: View {
     let summaries = list.map { section in LearnCourses.summary(section, units: units(section), passed: passed) }
     let columns = width < 360 ? [GridItem(.flexible())] : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())]
     return VStack(spacing: 14) {
-      if let today = today(summaries, passed: passed) {
-        LearnTodayCard(today: today) { startToday(today) }
-      } else if let section = continueSection, let summary = summaries.first(where: { $0.section == section }) {
+      if let section = continueSection, let summary = summaries.first(where: { $0.section == section }) {
         let next = LearnCourses.next(section, units: units(section), passed: passed, surahs: surahs)
-        LearnContinueCard(section: section, next: next, summary: summary) { openContinue(section, next, summary) }
+        LearnTodayCard(today: today(section, next, summary)) { openContinue(section, next, summary) }
       }
       LazyVGrid(columns: columns, spacing: 12) {
         ForEach(summaries) { summary in
@@ -122,46 +120,35 @@ struct LearnHubView: View {
       if changeGoal == nil, let user = AuthStore.shared.user {
         PlusEntry(id: user.id).padding(.horizontal, -14).padding(.bottom, -14)
       }
-      if LearnReviewStore.shared.dueCount > 0 {
-        LearnReviewDueCard(count: LearnReviewStore.shared.dueCount) { Haptics.impact(.light); nav.path.append(.review) }
+    }
+  }
+
+  /// "Bugünün dersi": kursun sıradaki dersi; okuma kursunda Hatırla / Öğren / Oku sayılarıyla.
+  private func today(_ section: LearnSection, _ next: LearnNextStep?, _ summary: LearnCourseSummary) -> LearnTodayCard.Content {
+    var out = LearnTodayCard.Content(section: section, title: next?.title)
+    guard let next else {
+      out.done = summary.total > 0
+      return out
+    }
+    if section == .words, case .lesson(let id) = next.node.kind {
+      let lessons = LearnWordsPlan.lessons
+      if let index = lessons.firstIndex(where: { $0.id == id }) {
+        out.words = (LearnToday.recall(index: index, lessons: lessons, due: LearnReviewStore.shared.due().map(\.id)).count, lessons[index].words.count)
       }
     }
-  }
-
-  /// "Bugünün dersi": gösterilmeyecekse nil (o zaman Devam kartı).
-  private func today(_ summaries: [LearnCourseSummary], passed: Set<String>) -> LearnTodayCard.Content? {
-    guard LearnToday.showsToday(preferred: prefs.section, recommended: LearnProgressStore.shared.recommendedSection, available: sections),
-      let summary = summaries.first(where: { $0.section == .words }), !summary.locked
-    else { return nil }
-    let units = units(.words)
-    guard let next = LearnCourses.next(.words, units: units, passed: passed, surahs: surahs) else { return units.isEmpty ? nil : .done }
-    let lessons = LearnWordsPlan.lessons
-    guard !next.unit.isLocked, !next.node.isLocked, case .lesson(let id) = next.node.kind, let index = lessons.firstIndex(where: { $0.id == id })
-    else { return nil }
-    let recall = LearnToday.recall(index: index, lessons: lessons, due: LearnReviewStore.shared.due().map(\.id))
-    return .lesson(id: id, title: next.title, recall: recall.count, new: lessons[index].words.count)
-  }
-
-  private func startToday(_ today: LearnTodayCard.Content) {
-    Haptics.impact(.medium)
-    switch today {
-    case .lesson(let id, _, _, _):
-      prefs.section = .words
-      nav.path.append(contentsOf: [.course(.words), .lesson(.words, id)])
-    case .done:
-      nav.path.append(.review)
-    }
+    if out.words == nil, next.unitTotal > 0 { out.fraction = Double(next.unitDone) / Double(next.unitTotal) }
+    return out
   }
 
   /// Devam et: kursun yolu açılır ve sıradaki ders doğrudan başlar (geri dönünce yol görünür).
   private func openContinue(_ section: LearnSection, _ next: LearnNextStep?, _ summary: LearnCourseSummary) {
     Haptics.impact(.medium)
-    guard let next else { nav.path.append(.course(section)); return }
+    guard let next else { nav.path.append(section == .words && summary.total > 0 ? .review : .course(section)); return }
     guard !summary.locked, !next.unit.isLocked, !next.node.isLocked else {
       if !PlusFlow.shared.unlockLesson(then: { nav.path.append(.course(section)) }) { lockedOpen = true }
       return
     }
-    prefs.section = section
+    prefs.select(section)
     switch next.node.kind {
     case .lesson(let id):
       nav.path.append(contentsOf: [.course(section), .lesson(section, id)])

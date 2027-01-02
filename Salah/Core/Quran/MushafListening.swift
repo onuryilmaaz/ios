@@ -89,8 +89,8 @@ final class MushafListening {
 final class MushafReadLog {
   static let shared = MushafReadLog()
   static let dwell: TimeInterval = 20
-  private static let key = "@salah_mushaf_read_v1"
-  private struct Saved: Codable { var date: String; var pages: [Int] }
+  static let key = "@salah_mushaf_read_v1"
+  struct Saved: Codable { var date: String; var pages: [Int] }
 
   private var current: (pages: [Int], since: Date)?
   private var session: Set<Int> = []
@@ -131,8 +131,11 @@ final class MushafReadLog {
     guard !fresh.isEmpty, QuranReadingStore.shared.mushafAutoLog, AuthStore.shared.isAuthenticated, !DebugLaunch.isIsolated else { return 0 }
     do {
       try await TrackerStore.shared.log(.quran, value: .object(["pages": .number(Double(fresh.count)), "source": .string("mushaf")]), notes: nil)
-      saved.pages += fresh.sorted()
+      // Gönderim sürerken hesaptan sayfa gelmiş olabilir: yeniden okunur.
+      if let latest = LocalStore.decode(Saved.self, Self.key), latest.date == today { saved = latest }
+      saved.pages += fresh.subtracting(saved.pages).sorted()
       LocalStore.encode(saved, for: Self.key)
+      UserDataSync.shared.changed()
       return fresh.count
     } catch {
       return 0

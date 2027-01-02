@@ -337,6 +337,14 @@ final class LearnPathPrefs {
     didSet { LocalStore.set(soundsOn ? nil : "1", for: Self.soundsKey) }
   }
 
+  /// Kurs açıldı: bu cihazda ve hesapta son çalışılan kurs olur.
+  func select(_ next: LearnSection) {
+    section = next
+    guard let user = AuthStore.shared.user else { return }
+    LearnFocusSync.write([LearnFocusSync.coursePrefix + next.rawValue: String(Int(Date().timeIntervalSince1970))], user: user.id)
+    LearnSync.shared.changed()
+  }
+
   private init() {
     section = LocalStore.string(Self.sectionKey).flatMap(LearnSection.init(rawValue:))
     soundsOn = LocalStore.string(Self.soundsKey) == nil

@@ -135,6 +135,8 @@ final class TopicSavedStore {
 
   init() { ids = LocalStore.decode([String].self, Self.key) ?? [] }
 
+  func reload() { ids = LocalStore.decode([String].self, Self.key) ?? [] }
+
   /// En son kaydedilen en üstte.
   var refs: [TopicRef] { ids.compactMap { TopicRef(id: $0) } }
   func isSaved(_ ref: TopicRef) -> Bool { ids.contains(ref.id) }
@@ -142,5 +144,6 @@ final class TopicSavedStore {
   func toggle(_ ref: TopicRef) {
     if let index = ids.firstIndex(of: ref.id) { ids.remove(at: index) } else { ids.insert(ref.id, at: 0) }
     LocalStore.encode(ids, for: Self.key)
+    UserDataSync.shared.changed()
   }
 }

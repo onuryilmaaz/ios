@@ -203,13 +203,4 @@ struct LearnReadingTests {
     session.completeStep()
     #expect(session.canContinue)
   }
-
-  @Test func todayCardFollowsCurrentCourse() {
-    let all = LearnSection.allCases
-    #expect(LearnToday.showsToday(preferred: nil, recommended: nil, available: all))
-    #expect(LearnToday.showsToday(preferred: .words, recommended: .elifba, available: all))
-    #expect(!LearnToday.showsToday(preferred: nil, recommended: .elifba, available: all))
-    #expect(!LearnToday.showsToday(preferred: .tajweed, recommended: nil, available: all))
-    #expect(!LearnToday.showsToday(preferred: .words, recommended: nil, available: [.elifba]))
-  }
 }

@@ -3065,6 +3065,9 @@
     "deleteConfirm": "¿Eliminar esta dua?",
     "deleteMessage": "Esto no se puede deshacer.",
     "private": "Tu diario de duas permanece en este dispositivo y nunca se envía al servidor.",
+    "syncNotice": "A partir de ahora tu diario de duas se guardará en tu cuenta y seguirá contigo aunque cambies de teléfono. Hasta que lo confirmes, tus duas permanecen solo en este dispositivo.",
+    "syncNoticeOk": "Entendido, guardar",
+    "synced": "Tu diario de duas se guarda en tu cuenta. Otros usuarios no pueden verlo.",
     "notifTitle": "Hora de dua"
   },
   "wallpaper": {

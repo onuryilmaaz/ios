@@ -2,16 +2,28 @@ import Foundation
 
 /// Ezber ve namaz rehberi ilerlemesi (`@salah_learn_focus_v1_<kullanıcı>.…` anahtarları) ders kayıtları gibi hesaba eşitlenir:
 /// kayıt anahtarı `focus:<ek>`. Kalınan yer `bestRatio` = adım / 1000, bitenler `passed`. Birleşmede en ileri olan kazanır.
+/// Son çalışılan kurs da burada: `course.<bölüm>` = seçildiği an (saniye), en yeni olan geçerli (`bestRatio` = an / 10^10).
 /// Android `LearnFocusSync` ile aynı biçim. Mezhep ve görsel tercihi ilerleme değildir, gönderilmez.
 enum LearnFocusSync {
   static let prefix = "focus:"
   static let scale = 1000.0
+  static let coursePrefix = "course."
 
   static func base(_ user: String) -> String { "@salah_learn_focus_v1_\(user)" }
 
   private static func isFlag(_ name: String) -> Bool { name.hasPrefix("purity.") || name.hasSuffix(".done") }
   private static func isProgress(_ name: String) -> Bool {
     !name.isEmpty && name.count <= 110 && !["school", "illustration", "memory.last"].contains(name) && !name.hasPrefix("last.")
+  }
+
+  private static func scale(_ name: String) -> Double { name.hasPrefix(coursePrefix) ? 1e10 : scale }
+
+  /// En son çalışılan kurs; kayıt yoksa nil.
+  static func latestCourse(_ local: [String: String]) -> LearnSection? {
+    local.compactMap { name, value -> (LearnSection, Int)? in
+      guard name.hasPrefix(coursePrefix), let at = Int(value), let section = LearnSection(rawValue: String(name.dropFirst(coursePrefix.count))) else { return nil }
+      return (section, at)
+    }.max { ($0.1, $0.0.rawValue) < ($1.1, $1.0.rawValue) }?.0
   }
 
   /// Yerel değerleri (ek -> değer) ders kayıtlarına katar; ilerleyen kaydın günü `today` olur.
@@ -25,8 +37,8 @@ enum LearnFocusSync {
         r.bestScore = 1
       } else {
         guard let step = Int(value), step > 0 else { continue }
-        let ratio = min(1, Double(step) / scale)
-        guard ratio > r.bestScore + 1e-9 else { continue }
+        let ratio = min(1, Double(step) / scale(name))
+        guard ratio > r.bestScore + 1e-12 else { continue }
         if r.status == .notStarted { r.status = .inProgress }
         r.bestScore = ratio
       }
@@ -45,7 +57,7 @@ enum LearnFocusSync {
       if isFlag(name) {
         if r.status == .passed, local[name] != "1" { out[name] = "1" }
       } else {
-        let step = Int((r.bestScore * scale).rounded())
+        let step = Int((r.bestScore * scale(name)).rounded())
         if step > max(0, local[name].flatMap(Int.init) ?? 0) { out[name] = String(step) }
       }
     }
@@ -54,7 +66,7 @@ enum LearnFocusSync {
         e.name.hasPrefix("memory.") && !isFlag(e.name) && lessons[prefix + e.name + ".done"]?.status != .passed
       })
     { out["memory.last"] = String(last.name.dropFirst("memory.".count)) }
-    if local["school"] == nil, let guide = entries.first(where: { !$0.name.hasPrefix("memory.") }) {
+    if local["school"] == nil, let guide = entries.first(where: { !$0.name.hasPrefix("memory.") && !$0.name.hasPrefix(coursePrefix) }) {
       let parts = guide.name.split(separator: ".").map(String.init)
       let school = parts[0] == "purity" ? (parts.count > 2 ? parts[1] : "hanafi") : parts.count > 1 && parts[1] != "v2" ? parts[0] : "hanafi"
       out["school"] = school

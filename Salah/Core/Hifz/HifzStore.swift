@@ -58,7 +58,7 @@ enum HifzPlan {
   }
 }
 
-/// Ezber listesi: cihazda (`@salah_hifz_v1`, Android ile aynı biçim).
+/// Ezber listesi: cihazda (`@salah_hifz_v1`, Android ile aynı biçim); girişliyse hesaba eşitlenir.
 @MainActor
 @Observable
 final class HifzStore {
@@ -70,6 +70,8 @@ final class HifzStore {
   private init() {
     cards = LocalStore.decode([HifzPlan.Card].self, Self.key) ?? []
   }
+
+  func reload() { cards = LocalStore.decode([HifzPlan.Card].self, Self.key) ?? [] }
 
   func due(_ today: Date = Date()) -> [HifzPlan.Card] { HifzPlan.due(cards, today: today) }
   var strongCount: Int { cards.filter { $0.box >= HifzPlan.strongBox }.count }
@@ -89,5 +91,6 @@ final class HifzStore {
     cards = list
     LocalStore.encode(list, for: Self.key)
     GoalsWidgetSync.publish()
+    UserDataSync.shared.changed()
   }
 }
