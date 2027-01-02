@@ -71,15 +71,6 @@ nonisolated enum LearnOrnaments {
     return ((width - long.upperBound)...(width - long.lowerBound), width - star, (width - short.upperBound)...(width - short.lowerBound))
   }
 
-  /// İki düğüm arasındaki S eğrisi üzerinde (`t` 0...1) nokta; `LearnPathLine` ile aynı kontrol noktaları.
-  static func curvePoint(from a: CGPoint, to b: CGPoint, step: CGFloat, t: CGFloat) -> CGPoint {
-    let c1 = CGPoint(x: a.x, y: a.y + step * 0.5), c2 = CGPoint(x: b.x, y: b.y - step * 0.5)
-    let u = 1 - t
-    let x = u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x
-    let y = u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y
-    return CGPoint(x: x, y: y)
-  }
-
   static func polygon(_ points: [CGPoint]) -> Path {
     var p = Path()
     guard let first = points.first else { return p }
@@ -128,32 +119,6 @@ nonisolated struct LearnMihrab: Shape {
   func path(in rect: CGRect) -> Path { LearnOrnaments.mihrab(in: rect, rise: rise) }
 }
 
-/// Yol çizgisi yerine küçük rozet noktalar: `progress` kadarı çizilir (animasyonla dolar).
-nonisolated struct LearnPathDots: Shape {
-  var dx0: CGFloat
-  var dx1: CGFloat
-  var step: CGFloat
-  var progress: CGFloat = 1
-  static let count = 16
-
-  var animatableData: CGFloat {
-    get { progress }
-    set { progress = newValue }
-  }
-
-  func path(in rect: CGRect) -> Path {
-    var p = Path()
-    let a = CGPoint(x: rect.midX + dx0, y: rect.midY), b = CGPoint(x: rect.midX + dx1, y: rect.midY + step)
-    for k in 1..<Self.count {
-      let t = CGFloat(k) / CGFloat(Self.count)
-      guard t <= progress + 0.0001 else { break }
-      let c = LearnOrnaments.curvePoint(from: a, to: b, step: step, t: t)
-      p.addPath(LearnOrnaments.polygon(LearnOrnaments.rosettePoints(center: c, radius: 3.6, points: 4)))
-    }
-    return p
-  }
-}
-
 // MARK: - Görünümler
 
 /// Zemin deseni: 56 pt karo, Rub el-Hizb ve küçük yıldız, çok silik.
@@ -199,31 +164,5 @@ struct LearnRumiLine: View {
     }
     .frame(width: width, alignment: .leading)
     .accessibilityHidden(true)
-  }
-}
-
-/// Düğümün çevresindeki 12 küçük yıldız çelengi (yavaşça döner; hareketi azalt açıksa durur).
-struct LearnWreath: View {
-  let color: Color
-  var radius: CGFloat = 52
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @State private var angle = 0.0
-
-  var body: some View {
-    Canvas { ctx, size in
-      let c = CGPoint(x: size.width / 2, y: size.height / 2)
-      for i in 0..<12 {
-        let a = CGFloat.pi / 6 * CGFloat(i)
-        let at = CGPoint(x: c.x + radius * cos(a), y: c.y + radius * sin(a))
-        ctx.fill(LearnOrnaments.polygon(LearnOrnaments.starPoints(center: at, radius: 3.4)), with: .color(color.opacity(0.9)))
-      }
-    }
-    .frame(width: radius * 2 + 12, height: radius * 2 + 12)
-    .rotationEffect(.degrees(angle))
-    .allowsHitTesting(false)
-    .task {
-      guard !reduceMotion else { return }
-      withAnimation(.linear(duration: 28).repeatForever(autoreverses: false)) { angle = 360 }
-    }
   }
 }

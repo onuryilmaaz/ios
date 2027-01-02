@@ -1,18 +1,15 @@
 import SwiftUI
 
 enum LearnRoute: Hashable {
+  /// Bölüm rotası (derin bağlantı); Dinlet'te dinletme ana ekranı, diğerleri plana çevrilir.
   case section(LearnSection)
-  /// Kurs yolu (tam ekran).
-  case course(LearnSection)
+  /// Aşama ayrıntısı.
+  case stage(String)
   case lesson(LearnSection, String)
   case onboarding
   case review
   case credits
   case recite(TopicRef)
-  /// Yol ekranındaki ünite tekrarı (bölüm, ünite kimliği).
-  case unitReview(LearnSection, String)
-  /// Tekrar kartı yokken ünitenin bir dersi, ilerleme kaydı olmadan (bölüm, ders kimliği).
-  case practice(LearnSection, String)
   #if DEBUG
   case demo
   case reciteBench
@@ -37,15 +34,12 @@ struct LearnTabView: View {
         .navigationDestination(for: LearnRoute.self) { route in
           switch route {
           case .section(let section): LearnGate(section) { LearnSectionView(section: section) }
-          case .course(let section): LearnGate(section) { LearnCourseView(section: section) }
+          case .stage(let id): LearnGate { LearnStageView(stageID: id) }
           case .lesson(let section, let id): LearnGate(section) { LearnLessonLoaderView(section: section, lessonID: id) }
           case .onboarding: LearnGate { LearnOnboardingView() }
           case .review: LearnGate { LearnReviewSessionView() }
           case .credits: LearnGate { LearnCreditsView() }
           case .recite(let ref): LearnGate(.recite) { ReciteReadingView(target: ref) }
-          case .unitReview(let section, let id):
-            LearnGate(section) { LearnReviewSessionView(unit: LearnPath.units(section).first { $0.id == id }) }
-          case .practice(let section, let id): LearnGate(section) { LearnLessonLoaderView(section: section, lessonID: id, practice: true) }
           #if DEBUG
           case .demo: LearnGate { LearnDemoView() }
           case .reciteBench: LearnGate(.recite) { LearnReciteBenchView() }
@@ -74,39 +68,42 @@ struct LearnTabView: View {
     Task { await LearnCatalogStore.shared.refreshIfDue(minInterval: 60) }
   }
 
-  /// `salah://ogren/<bölüm>` ve eski bölüm rotası: o kursun yolu tam ekran açılır.
+  /// `salah://ogren/<bölüm>`: plandaki karşılığı açılır. Kapalı bölüm olduğu gibi kalır ("kapalı" ekranı).
   private func showSection() {
-    guard nav.path.count == 1, case .section(let section) = nav.path[0] else { return }
-    nav.path = [.course(section)]
+    guard nav.path.count == 1, case .section(let section) = nav.path[0], section != .recite, AppControlStore.shared.isOn(section.module) else { return }
+    let state = LearnPlanState.live()
+    nav.path = state.plan.routes(for: section, current: state.current)
   }
 
-  /// -SalahDebugRoute learn|learn-course|learn-onboarding|learn-demo|learn-credits|learn-elifba|learn-elifba-lesson|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
+  /// -SalahDebugRoute learn|learn-course|learn-onboarding|learn-plan-ready|learn-check|learn-demo|learn-credits|learn-elifba|learn-elifba-lesson|learn-tajweed|learn-tajweed-lesson|learn-words|learn-words-lesson|learn-recite|learn-recite-verse|learn-recite-bench (Debug).
   private func openDebug() {
     guard !debugOpened, let mode = DebugLaunch.learn else { return }
     debugOpened = true
+    let state = LearnPlanState.live()
+    func routes(_ section: LearnSection) -> [LearnRoute] { state.plan.routes(for: section, current: state.current) }
     switch mode {
-    case "learn-onboarding": nav.path = [.onboarding]
+    case "learn-onboarding", "learn-plan-ready", "learn-check": nav.path = [.onboarding]
     #if DEBUG
     case "learn-demo": nav.path = [.demo]
     #endif
     case "learn-credits": nav.path = [.credits]
-    case "learn": if let section = DebugLaunch.learnSection { nav.path = [.course(section)] }
-    case "learn-course": nav.path = [.course(DebugLaunch.learnSection ?? .elifba)]
-    case "learn-elifba": nav.path = [.course(.elifba)]
+    case "learn": if let section = DebugLaunch.learnSection { nav.path = routes(section) }
+    case "learn-course": nav.path = (state.current ?? state.plan.stages.last).map { [.stage($0.id)] } ?? []
+    case "learn-elifba": nav.path = routes(.elifba)
     case "learn-elifba-lesson":
       // -SalahDebugLearnLesson <ders/alt ders>: ilk alt ders yerine bu alt ders (Debug).
-      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.elifba).first { nav.path = [.course(.elifba), .lesson(.elifba, id)] }
-    case "learn-tajweed": nav.path = [.course(.tajweed)]
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.elifba).first { nav.path = [.lesson(.elifba, id)] }
+    case "learn-tajweed": nav.path = routes(.tajweed)
     case "learn-tajweed-lesson":
-      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.tajweed).first { nav.path = [.course(.tajweed), .lesson(.tajweed, id)] }
-    case "learn-recite": nav.path = [.course(.recite)]
-    case "learn-recite-verse": nav.path = [.course(.recite), .recite(TopicRef(s: 1, a: 1))]
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnDiyanetPlan.order(.tajweed).first { nav.path = [.lesson(.tajweed, id)] }
+    case "learn-recite": nav.path = [.section(.recite)]
+    case "learn-recite-verse": nav.path = [.section(.recite), .recite(TopicRef(s: 1, a: 1))]
     #if DEBUG
-    case "learn-recite-bench": nav.path = [.course(.recite), .reciteBench]
+    case "learn-recite-bench": nav.path = [.section(.recite), .reciteBench]
     #endif
-    case "learn-words": nav.path = [.course(.words)]
+    case "learn-words": nav.path = routes(.words)
     case "learn-words-lesson":
-      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnWordsPlan.order.first { nav.path = [.course(.words), .lesson(.words, id)] }
+      if let id = UserDefaults.standard.string(forKey: "SalahDebugLearnLesson") ?? LearnWordsPlan.order.first { nav.path = [.lesson(.words, id)] }
     default: nav.path = []
     }
   }

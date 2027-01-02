@@ -56,8 +56,16 @@ enum QuranService {
   ]
 
   static func surahsCached() -> [Surah] {
-    memoSurahs ?? LocalStore.decode([Surah].self, surahsCacheKey) ?? []
+    if let memoSurahs { return memoSurahs }
+    if let cached = LocalStore.decode([Surah].self, surahsCacheKey), !cached.isEmpty { return cached }
+    return bundledSurahs
   }
+
+  /// Paketteki sure listesi (sunucudaki `/quran/chapters` ile aynı); sure adları internetsiz ilk açılışta da görünür.
+  static let bundledSurahs: [Surah] = {
+    guard let url = Bundle.main.url(forResource: "surahs", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [] }
+    return (try? JSONDecoder().decode([Surah].self, from: data)) ?? []
+  }()
 
   static func surahs() async -> [Surah] {
     #if DEBUG
@@ -74,17 +82,9 @@ enum QuranService {
     }
     #endif
     if let memoSurahs { return memoSurahs }
-    if let cached = LocalStore.decode([Surah].self, surahsCacheKey), !cached.isEmpty {
-      memoSurahs = cached
-      return cached
-    }
-    struct Response: Decodable { let data: [Surah] }
-    guard let res = try? await APIClient.shared.get("/quran/chapters", as: Response.self), !res.data.isEmpty else {
-      return []
-    }
-    memoSurahs = res.data
-    LocalStore.encode(res.data, for: surahsCacheKey)
-    return res.data
+    let list = surahsCached()
+    if !list.isEmpty { memoSurahs = list }
+    return list
   }
 
   static func verse(surahId: Int, verseNumber: Int) async -> Verse? {

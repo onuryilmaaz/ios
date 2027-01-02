@@ -10,8 +10,10 @@ struct LearnLessonView: View {
   var onContinue: ((LearnLessonResult) -> Void)?
   @State private var session: LearnLessonSession
   @State private var recorded = false
-  /// Ders başlamadan önce suredeki okunabilen kelime oranı.
-  @State private var coverageBefore: Double?
+  /// Bu dersle biten aşama: sonuç ekranından sonra kutlanır.
+  @State private var doneStage: LearnPlanStage?
+  @State private var showStageDone = false
+  @State private var names: [Int: String] = [:]
 
   init(lesson: LearnLesson, onContinue: ((LearnLessonResult) -> Void)? = nil) {
     self.lesson = lesson
@@ -40,9 +42,17 @@ struct LearnLessonView: View {
     .toolbar(.hidden, for: .navigationBar)
     .toolbar(.hidden, for: .tabBar)
     .learnActiveTime()
+    .overlay {
+      if showStageDone, let doneStage {
+        LearnStageDoneView(done: doneStage, next: LearnPlanState.live().current) {
+          onContinue?(session.result)
+          if LearnNavigation.shared.path.isEmpty { dismiss() } else { LearnNavigation.shared.path = [] }
+        }
+      }
+    }
+    .task { names = await LearnSurahNames.load() }
     .onAppear {
       if lesson.recordsProgress { LearnProgressStore.shared.start(lesson.section, lesson.id) }
-      if coverageBefore == nil { coverageBefore = coverage() }
       #if DEBUG
       // -SalahDebugLearnStep N [-SalahDebugLearnWrong 1]: ilk N adımı otomatik geçer (ekran görüntüsü için).
       let skip = UserDefaults.standard.integer(forKey: "SalahDebugLearnStep")
@@ -63,11 +73,8 @@ struct LearnLessonView: View {
       guard finished, !recorded else { return }
       recorded = true
       let result = session.result
-      if lesson.recordsProgress {
-        LearnProgressStore.shared.complete(lesson.section, lesson.id, result: result)
-        if result.passed { LearnReviewStore.shared.add(lesson.reviewCardIDs) }
-      }
-      Haptics.notify(result.passed ? .success : .warning)
+      if lesson.recordsProgress { record(result) }
+      Haptics.notify(.success)
     }
   }
 
@@ -275,21 +282,28 @@ struct LearnLessonView: View {
 
   // MARK: - Sonuç
 
-  private func coverage() -> Double? {
-    guard lesson.recordsProgress, let group = lesson.coverageGroup else { return nil }
-    let progress = LearnProgressStore.shared
-    return LearnWordsPlan.coverage(group: group, passedLemmas: LearnWordsPlan.passedLemmas { progress.status(.words, $0) })
+  private func record(_ result: LearnLessonResult) {
+    let before = LearnPlanState.live().finishedIDs
+    LearnProgressStore.shared.complete(lesson.section, lesson.id, result: result)
+    LearnReviewStore.shared.add(lesson.reviewCardIDs)
+    let after = LearnPlanState.live()
+    let celebrated = LearnUnitCelebration.celebrated()
+    let fresh = after.finishedIDs.subtracting(before).filter { !celebrated.contains(LearnUnitCelebration.stagePrefix + $0) }
+    fresh.forEach { LearnUnitCelebration.mark(LearnUnitCelebration.stagePrefix + $0) }
+    doneStage = after.plan.stages.last { fresh.contains($0.id) }
   }
 
   private var resultView: some View {
     LearnLessonResultView(
       result: session.result,
-      coverage: coverageBefore.flatMap { before in session.result.passed ? coverage().map { (before, $0) } : nil },
+      title: lesson.title,
+      nextTitle: lesson.recordsProgress ? LearnPlanState.live(surahName: LearnSurahNames.lookup(names)).nextLesson?.title : nil,
       onRetry: {
         recorded = false
         session = LearnLessonSession(lesson: lesson)
       },
       onContinue: {
+        guard doneStage == nil else { showStageDone = true; return }
         onContinue?(session.result)
         dismiss()
       })

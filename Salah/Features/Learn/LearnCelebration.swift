@@ -84,68 +84,54 @@ struct LearnConfetti: View {
   }
 }
 
-// MARK: - Skor halkası
-
-/// Skor halkası: 0'dan oranına dolar (hareketi azalt açıksa anında).
-struct LearnScoreRing: View {
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  let ratio: Double
-  let icon: String
-  var size: CGFloat = 104
-  @State private var shown = 0.0
-
-  var body: some View {
-    ZStack {
-      ForEach(0..<12, id: \.self) { i in
-        LearnStar().fill(Gold.s300.opacity(i % 2 == 0 ? 0.9 : 0.55)).frame(width: i % 2 == 0 ? 8 : 5.5, height: i % 2 == 0 ? 8 : 5.5)
-          .offset(y: -(size / 2 + 13)).rotationEffect(.degrees(Double(i) * 30))
-      }
-      Circle().stroke(.white.opacity(0.15), lineWidth: 8)
-      Circle().trim(from: 0, to: shown).stroke(Gold.s300, style: StrokeStyle(lineWidth: 8, lineCap: .round)).rotationEffect(.degrees(-90))
-      Ionicon(icon, size: size * 0.42, color: Gold.s300)
-    }
-    .frame(width: size, height: size)
-    .environment(\.layoutDirection, .leftToRight)
-    .onAppear {
-      if reduceMotion { shown = ratio } else { withAnimation(.easeOut(duration: 1.0).delay(0.25)) { shown = ratio } }
-    }
-  }
-}
-
 // MARK: - Ders sonucu
 
-/// Ders sonu ekranı: skor halkası, başarı kutlaması (konfeti, ses, haptic), süre ve skor. Gerçek ders ile debug kutlama aynı görünümü kullanır.
+/// Ders sonu ekranı: ders tamam, dersin adı, sıradaki ders. İlk denemede doğru %80'in altındaysa bir kez daha önerilir.
+/// Gerçek ders ile debug kutlama aynı görünümü kullanır.
 struct LearnLessonResultView: View {
   @Environment(\.tokens) private var tokens
   let result: LearnLessonResult
-  /// Namaz dersi: suredeki okunabilen kelime oranı (ders öncesi, sonrası).
-  var coverage: (before: Double, after: Double)? = nil
+  var title = ""
+  var nextTitle: String?
   var onRetry: (() -> Void)?
   let onContinue: () -> Void
   @State private var confetti = 0
 
   var body: some View {
-    let seconds = Int(result.duration.rounded())
     let look = LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark)
     return VStack(spacing: 16) {
       ScrollView {
         VStack(spacing: 14) {
           VStack(spacing: 10.5) {
-            LearnScoreRing(ratio: result.ratio, icon: result.passed ? "checkmark" : "refresh-outline")
-              .background { if result.passed { LearnLottie(name: "learn_lesson_done", onDark: true).frame(width: 190, height: 190) } }
-            Text(t(result.passed ? "learn.resultPassed" : "learn.resultRetry")).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
-              .multilineTextAlignment(.center)
+            ZStack {
+              LearnStar().fill(look.goldLight)
+              Ionicon("checkmark", size: 40, color: look.hero)
+            }
+            .frame(width: 96, height: 96)
+            .background { LearnLottie(name: "learn_lesson_done", onDark: true).frame(width: 190, height: 190) }
+            .padding(.vertical, 16)
+            .accessibilityHidden(true)
+            Text(t("learn.plan.lessonDone")).font(.system(size: 22, weight: .bold)).foregroundStyle(look.heroInk)
+              .multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
+            if !title.isEmpty {
+              Text(learnDirectional(title)).font(.system(size: 15)).foregroundStyle(look.goldLight).multilineTextAlignment(.center)
+            }
             if !result.passed {
-              Text(t("learn.resultRetryBody")).font(.system(size: 14)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+              Text(t("learn.plan.lessonAgain")).font(.system(size: 14)).foregroundStyle(look.heroInk.opacity(0.85)).multilineTextAlignment(.center)
             }
           }
           .frame(maxWidth: .infinity).padding(24)
           .background(look.hero, in: .rect(cornerRadius: 24))
           .overlay(RoundedRectangle(cornerRadius: 24).stroke(look.gold, lineWidth: 1.5))
-          if let coverage { coverageRow(coverage, look) }
-          HStack(spacing: 10.5) {
-            stat(t("learn.resultScore"), LearnCourseCard.percentText(result.ratio))
-            stat(t("learn.resultTime"), t("learn.resultTimeValue", ["min": seconds / 60, "sec": seconds % 60]))
+          if let nextTitle {
+            VStack(spacing: 4) {
+              Text(t("learn.plan.next")).font(.system(size: 13)).foregroundStyle(look.muted)
+              Text(learnDirectional(nextTitle)).font(.system(size: 16, weight: .semibold)).foregroundStyle(look.ink).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity).padding(14)
+            .background(look.card, in: .rect(cornerRadius: 21))
+            .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.gold.opacity(0.5), lineWidth: 1))
+            .accessibilityElement(children: .combine)
           }
         }.padding(16)
       }.scrollIndicators(.hidden)
@@ -156,67 +142,23 @@ struct LearnLessonResultView: View {
         LearnButton(title: t("learn.continue")) { Haptics.impact(.medium); onContinue() }
       }.padding(.horizontal, 16).padding(.bottom, 16)
     }
-    .overlay { if result.passed { LearnConfetti(trigger: confetti).ignoresSafeArea() } }
+    .overlay { LearnConfetti(trigger: confetti).ignoresSafeArea() }
     .task {
-      guard result.passed else { return }
       LearnSounds.play(.success)
       confetti += 1
     }
   }
-
-  private func coverageRow(_ coverage: (before: Double, after: Double), _ look: LearnLook) -> some View {
-    let before = LearnCourseCard.percentText(coverage.before), after = LearnCourseCard.percentText(coverage.after)
-    return VStack(spacing: 5) {
-      Text(t("learn.read.known")).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
-      HStack(spacing: 10.5) {
-        Text(verbatim: before).foregroundStyle(tokens.textSecondary)
-        Ionicon(dirIcon("arrow-forward"), size: 18, color: look.gold)
-        Text(verbatim: after).foregroundStyle(tokens.textPrimary)
-      }
-      .font(.system(size: 20, weight: .bold)).tabularNumbers()
-    }
-    .frame(maxWidth: .infinity).padding(.vertical, 14)
-    .background(tokens.learn.card, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.gold.opacity(0.5), lineWidth: 1))
-    .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(t("learn.read.known")): \(before), \(after)")
-  }
-
-  private func stat(_ label: String, _ value: String) -> some View {
-    VStack(spacing: 3.5) {
-      Text(value).font(.system(size: 20, weight: .bold)).foregroundStyle(tokens.textPrimary).tabularNumbers()
-      Text(label).font(.system(size: 13)).foregroundStyle(tokens.textSecondary)
-    }
-    .frame(maxWidth: .infinity).padding(.vertical, 17.5)
-    .background(tokens.learn.card, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(LearnLook(style: LearnLookStore.shared.style, isDark: tokens.isDark).gold.opacity(0.5), lineWidth: 1))
-  }
 }
 
-// MARK: - Ünite tamamlama
+// MARK: - Aşama tamamlama
 
-struct LearnMedal: Equatable {
-  var title: String
-  var glyph: String
-
-  /// Ünitenin karakteristik harfi (şemse madalyonun ortası).
-  static func glyph(_ section: LearnSection) -> String {
-    switch section {
-    case .elifba: "ا ب"
-    case .tajweed: "ن"
-    case .words: "ك"
-    case .recite: "ق"
-    }
-  }
-}
-
-/// Ünite tamam: hero zeminde büyük altın şemse madalyon, ortada harf, çevrede küçük yıldızlar.
-struct LearnUnitMedalView: View {
+/// Tam ekran: aşama tamam, yeni aşamanın işareti. Plan bittiyse (`next == nil`) bitiş metni.
+struct LearnStageDoneView: View {
   @Environment(\.tokens) private var tokens
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  let title: String
-  let glyph: String
-  let onDone: () -> Void
+  let done: LearnPlanStage
+  let next: LearnPlanStage?
+  let onGo: () -> Void
   @State private var confetti = 0
   @State private var shown = false
 
@@ -226,23 +168,32 @@ struct LearnUnitMedalView: View {
       look.hero.ignoresSafeArea()
       LearnConfetti(trigger: confetti).ignoresSafeArea()
       VStack(spacing: 0) {
-        Spacer()
-        ZStack {
-          LearnRosette(points: 16).stroke(look.goldLight, lineWidth: 2).frame(width: 240, height: 240)
-          LearnRosette(points: 16).fill(look.goldLight).frame(width: 200, height: 200)
-          LearnStar().fill(look.hero).overlay(LearnStar().stroke(look.goldLight, lineWidth: 3)).frame(width: 140, height: 140)
-          LearnRub(radiusRatio: 0.69).stroke(look.goldLight, lineWidth: 2).frame(width: 140, height: 140)
-          Text(glyph).font(.system(size: 40, weight: .bold)).foregroundStyle(look.goldLight)
-            .environment(\.layoutDirection, .rightToLeft)
-        }
-        .scaleEffect(shown || reduceMotion ? 1 : 0.5).opacity(shown || reduceMotion ? 1 : 0)
-        .background { LearnLottie(name: "learn_unit_done", onDark: true).frame(width: 320, height: 320) }
-        .accessibilityHidden(true)
-        Text(t("learn.path.unitDone")).font(.system(size: 24, weight: .heavy)).foregroundStyle(look.heroInk).padding(.top, 56)
-        Text(learnDirectional(title)).font(.system(size: 15)).foregroundStyle(look.goldLight).multilineTextAlignment(.center).padding(.top, 8).padding(.horizontal, 32)
-        Spacer()
-        Button { Haptics.impact(.medium); onDone() } label: {
-          Text(t("learn.continue")).font(.system(size: 16, weight: .heavy)).foregroundStyle(look.hero)
+        ScrollView {
+          VStack(spacing: 14) {
+            ZStack {
+              LearnRosette(points: 16).fill(look.goldLight).frame(width: 150, height: 150)
+              LearnStar().fill(look.hero).frame(width: 104, height: 104)
+              Ionicon("checkmark", size: 44, color: look.goldLight)
+            }
+            .scaleEffect(shown || reduceMotion ? 1 : 0.5).opacity(shown || reduceMotion ? 1 : 0)
+            .background { LearnLottie(name: "learn_unit_done", onDark: true).frame(width: 260, height: 260) }
+            .padding(.top, 56).padding(.bottom, 24)
+            .accessibilityHidden(true)
+            Text(next == nil ? t("learn.plan.allDoneTitle") : t("learn.plan.stageDone", ["stage": t(done.titleKey)]))
+              .font(.system(size: 24, weight: .heavy)).foregroundStyle(look.heroInk).accessibilityAddTraits(.isHeader)
+            if let next {
+              Text(t("learn.plan.newStage", ["stage": t(next.titleKey)])).font(.system(size: 16)).foregroundStyle(look.goldLight)
+              LearnStageGlyph(glyph: next.glyph, size: 48, color: look.heroInk).padding(.vertical, 8)
+              Text(t(next.subKey)).font(.system(size: 15)).foregroundStyle(look.heroInk.opacity(0.85))
+            } else {
+              Text(t("learn.plan.allDoneBody")).font(.system(size: 15)).foregroundStyle(look.heroInk.opacity(0.85))
+            }
+          }
+          .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.horizontal, 32)
+        }.scrollIndicators(.hidden)
+        Button { Haptics.impact(.medium); onGo() } label: {
+          Text(next.map { t("learn.plan.goStage", ["n": $0.number]) } ?? t("common.ok"))
+            .font(.system(size: 16, weight: .heavy)).foregroundStyle(look.hero)
             .frame(maxWidth: .infinity).frame(height: 54).background(look.goldLight, in: .capsule)
         }.buttonStyle(PressableStyle()).padding(.horizontal, 40).padding(.bottom, 40)
       }
@@ -250,6 +201,8 @@ struct LearnUnitMedalView: View {
     .accessibilityAddTraits(.isModal)
     .task {
       if reduceMotion { shown = true } else { withAnimation(.spring(response: 0.6, dampingFraction: 0.6)) { shown = true } }
+      LearnSounds.play(.unit)
+      Haptics.notify(.success)
       confetti += 1
     }
   }

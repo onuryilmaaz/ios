@@ -322,7 +322,7 @@ struct LearnLesson: Identifiable, Equatable, Sendable {
 // MARK: - Ders kuralları
 
 enum LearnLessonRules {
-  /// Geçme ölçütü: ilk denemede doğru oranı.
+  /// İlk denemede doğru oranı bunun altındaysa sonuç ekranı dersi bir kez daha önerir (geçmek için şart değildir).
   static let passThreshold = 0.8
 
   static func passed(correct: Int, total: Int) -> Bool {

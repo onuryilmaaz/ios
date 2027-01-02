@@ -1,0 +1,1117 @@
+{
+ "version": 1,
+ "about": [
+  "elifba:on-soz",
+  "elifba:giris",
+  "elifba:son-soz"
+ ],
+ "stages": [
+  {
+   "id": "letters",
+   "glyph": "ب ت ث",
+   "catchAll": [],
+   "groups": [
+    {
+     "unit": "elifba:harfler",
+     "title": {
+      "tr": "Harfler",
+      "en": "Letters",
+      "ar": "الحروف",
+      "de": "Buchstaben",
+      "fr": "Les lettres",
+      "id": "Huruf",
+      "ur": "حروف",
+      "ru": "Буквы",
+      "es": "Las letras",
+      "it": "Le lettere",
+      "ms": "Huruf",
+      "bn": "বর্ণ",
+      "hi": "अक्षर",
+      "th": "ตัวอักษร"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vowels",
+   "glyph": "بَ بِ بُ",
+   "catchAll": [],
+   "groups": [
+    {
+     "unit": "elifba:fetha",
+     "title": {
+      "tr": "Fetha",
+      "en": "Fatḥah",
+      "ar": "الفتحة",
+      "de": "Fatha",
+      "fr": "Fatha",
+      "id": "Fathah",
+      "ur": "زبر (فتحہ)",
+      "ru": "Фатха",
+      "es": "Fatha",
+      "it": "Fatha",
+      "ms": "Fathah",
+      "bn": "যবর (ফাতহা)",
+      "hi": "ज़बर (फ़तहा)",
+      "th": "ฟัตหะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:kesra",
+     "lessons": [
+      "kesra/kesra"
+     ],
+     "title": {
+      "tr": "Kesra",
+      "en": "Kesra",
+      "ar": "الكسرة",
+      "de": "Kasra",
+      "fr": "Kasra",
+      "id": "Kasrah",
+      "ur": "زیر (کسرہ)",
+      "ru": "Кясра",
+      "es": "Kasra",
+      "it": "Kasra",
+      "ms": "Kasrah",
+      "bn": "যের (কাসরা)",
+      "hi": "ज़ेर (कसरा)",
+      "th": "กัสเราะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:damme",
+     "lessons": [
+      "damme/damme"
+     ],
+     "title": {
+      "tr": "Damme",
+      "en": "Damme",
+      "ar": "الضمة",
+      "de": "Damma",
+      "fr": "Damma",
+      "id": "Dammah",
+      "ur": "پیش (ضمہ)",
+      "ru": "Дамма",
+      "es": "Damma",
+      "it": "Damma",
+      "ms": "Dammah",
+      "bn": "পেশ (দাম্মা)",
+      "hi": "पेश (ज़म्मा)",
+      "th": "ฎ็อมมะฮ์"
+     }
+    }
+   ]
+  },
+  {
+   "id": "joining",
+   "glyph": "مَـٰلِكِ",
+   "catchAll": [
+    "elifba"
+   ],
+   "groups": [
+    {
+     "unit": "elifba:fethanin-uzatilmasi",
+     "title": {
+      "tr": "Fetha'nın Uzatılması",
+      "en": "Lengthened fatḥah",
+      "ar": "مدّ الفتحة",
+      "de": "Dehnung der Fatha",
+      "fr": "Allongement de la fatha",
+      "id": "Pemanjangan Fathah",
+      "ur": "زبر کو کھینچنا",
+      "ru": "Удлинение фатхи",
+      "es": "Alargamiento de la fatha",
+      "it": "Allungamento della fatha",
+      "ms": "Pemanjangan Fathah",
+      "bn": "যবর টেনে পড়া",
+      "hi": "ज़बर को खींचना",
+      "th": "การลากเสียงฟัตหะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:fetha-tenvin",
+     "title": {
+      "tr": "Fetha'nın Tenvini (İki Fetha)",
+      "en": "Fatḥah tanwīn (double fatḥah)",
+      "ar": "تنوين الفتحة (فتحتان)",
+      "de": "Tanwin der Fatha (doppelte Fatha)",
+      "fr": "Tanwin de la fatha (double fatha)",
+      "id": "Tanwin Fathah (Dua Fathah)",
+      "ur": "زبر کی تنوین (دو زبر)",
+      "ru": "Танвин фатхи (двойная фатха)",
+      "es": "Tanwin de la fatha (doble fatha)",
+      "it": "Tanwin della fatha (doppia fatha)",
+      "ms": "Tanwin Fathah (Dua Fathah)",
+      "bn": "যবরের তানউইন (দুই যবর)",
+      "hi": "ज़बर का तनवीन (दो ज़बर)",
+      "th": "ตันวีนของฟัตหะฮ์ (ฟัตหะฮ์สองตัว)"
+     }
+    },
+    {
+     "unit": "elifba:kesra",
+     "lessons": [
+      "kesra/uygulama"
+     ],
+     "title": {
+      "tr": "Kesra: Uygulama",
+      "en": "Kesra: Practice",
+      "ar": "الكسرة: تطبيق",
+      "de": "Kasra: Übung",
+      "fr": "Kasra: Application",
+      "id": "Kasrah: Penerapan",
+      "ur": "زیر (کسرہ): مشق",
+      "ru": "Кясра: Практика",
+      "es": "Kasra: Práctica",
+      "it": "Kasra: Applicazione",
+      "ms": "Kasrah: Amalan",
+      "bn": "যের (কাসরা): অনুশীলন",
+      "hi": "ज़ेर (कसरा): अभ्यास",
+      "th": "กัสเราะฮ์: แบบฝึกหัด"
+     }
+    },
+    {
+     "unit": "elifba:kesranin-uzatilmasi",
+     "title": {
+      "tr": "Kesra'nın Uzatılması",
+      "en": "Lengthened kesra",
+      "ar": "مدّ الكسرة",
+      "de": "Dehnung der Kasra",
+      "fr": "Allongement de la kasra",
+      "id": "Pemanjangan Kasrah",
+      "ur": "زیر کو کھینچنا",
+      "ru": "Удлинение кясры",
+      "es": "Alargamiento de la kasra",
+      "it": "Allungamento della kasra",
+      "ms": "Pemanjangan Kasrah",
+      "bn": "যের টেনে পড়া",
+      "hi": "ज़ेर को खींचना",
+      "th": "การลากเสียงกัสเราะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:kesranin-tenvini",
+     "title": {
+      "tr": "Kesra'nın Tenvini (İki Kesra)",
+      "en": "Kesra tanwīn (double kesra)",
+      "ar": "تنوين الكسرة (كسرتان)",
+      "de": "Tanwin der Kasra (doppelte Kasra)",
+      "fr": "Tanwin de la kasra (double kasra)",
+      "id": "Tanwin Kasrah (Dua Kasrah)",
+      "ur": "زیر کی تنوین (دو زیر)",
+      "ru": "Танвин кясры (двойная кясра)",
+      "es": "Tanwin de la kasra (doble kasra)",
+      "it": "Tanwin della kasra (doppia kasra)",
+      "ms": "Tanwin Kasrah (Dua Kasrah)",
+      "bn": "যেরের তানউইন (দুই যের)",
+      "hi": "ज़ेर का तनवीन (दो ज़ेर)",
+      "th": "ตันวีนของกัสเราะฮ์ (กัสเราะฮ์สองตัว)"
+     }
+    },
+    {
+     "unit": "elifba:damme",
+     "lessons": [
+      "damme/uygulama"
+     ],
+     "title": {
+      "tr": "Damme: Uygulama",
+      "en": "Damme: Practice",
+      "ar": "الضمة: تطبيق",
+      "de": "Damma: Übung",
+      "fr": "Damma: Application",
+      "id": "Dammah: Penerapan",
+      "ur": "پیش (ضمہ): مشق",
+      "ru": "Дамма: Практика",
+      "es": "Damma: Práctica",
+      "it": "Damma: Applicazione",
+      "ms": "Dammah: Amalan",
+      "bn": "পেশ (দাম্মা): অনুশীলন",
+      "hi": "पेश (ज़म्मा): अभ्यास",
+      "th": "ฎ็อมมะฮ์: แบบฝึกหัด"
+     }
+    },
+    {
+     "unit": "elifba:dammenin-uzatilmasi",
+     "title": {
+      "tr": "Damme'nin Uzatılması",
+      "en": "Lengthened damme",
+      "ar": "مدّ الضمة",
+      "de": "Dehnung der Damma",
+      "fr": "Allongement de la Damma",
+      "id": "Pemanjangan Dammah",
+      "ur": "پیش کو کھینچنا",
+      "ru": "Удлинение даммы",
+      "es": "Alargamiento de la Damma",
+      "it": "Allungamento della Damma",
+      "ms": "Pemanjangan Dammah",
+      "bn": "পেশ টেনে পড়া",
+      "hi": "पेश को खींचना",
+      "th": "การลากเสียงฎ็อมมะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:dammenin-tenvini",
+     "title": {
+      "tr": "Damme'nin Tenvini (İki Damme)",
+      "en": "Damme Tanwīn (double damme)",
+      "ar": "تنوين الضمة (ضمتان)",
+      "de": "Tanwin der Damma (doppelte Damma)",
+      "fr": "Tanwin de la Damma (double damma)",
+      "id": "Tanwin Dammah (Dua Dammah)",
+      "ur": "پیش کی تنوین (دو پیش)",
+      "ru": "Танвин даммы (двойная дамма)",
+      "es": "Tanwin de la Damma (doble damma)",
+      "it": "Tanwin della Damma (doppia damma)",
+      "ms": "Tanwin Dammah (Dua Dammah)",
+      "bn": "পেশের তানউইন (দুই পেশ)",
+      "hi": "पेश का तनवीन (दो पेश)",
+      "th": "ตันวีนของฎ็อมมะฮ์ (ฎ็อมมะฮ์สองตัว)"
+     }
+    },
+    {
+     "unit": "elifba:cezm",
+     "title": {
+      "tr": "Cezm (Harflerin Birleştirilmesi)",
+      "en": "Sukūn (Cezm)",
+      "ar": "السكون (وصل الحروف)",
+      "de": "Sukun (Verbindung der Buchstaben)",
+      "fr": "Sukun (liaison des lettres)",
+      "id": "Sukun (Penyambungan Huruf)",
+      "ur": "جزم (حروف کو ملانا)",
+      "ru": "Сукун (соединение букв)",
+      "es": "Sukun (unión de las letras)",
+      "it": "Sukun (unione delle lettere)",
+      "ms": "Sukun (Penyambungan Huruf)",
+      "bn": "সুকুন (বর্ণ যুক্ত করা)",
+      "hi": "सुकून (अक्षरों को जोड़ना)",
+      "th": "สุกูน (การเชื่อมตัวอักษร)"
+     }
+    },
+    {
+     "unit": "elifba:sedde",
+     "title": {
+      "tr": "Şedde",
+      "en": "Shaddah",
+      "ar": "الشدة",
+      "de": "Schadda",
+      "fr": "Shadda",
+      "id": "Tasydid",
+      "ur": "تشدید",
+      "ru": "Шадда",
+      "es": "Shadda",
+      "it": "Shadda",
+      "ms": "Syaddah",
+      "bn": "তাশদীদ",
+      "hi": "शद्दा",
+      "th": "ชัดดะฮ์"
+     }
+    },
+    {
+     "unit": "elifba:pekistirme",
+     "title": {
+      "tr": "Pekiştirme",
+      "en": "Consolidation",
+      "ar": "تثبيت",
+      "de": "Festigung",
+      "fr": "Consolidation",
+      "id": "Penguatan",
+      "ur": "مشق کی پختگی",
+      "ru": "Закрепление",
+      "es": "Consolidación",
+      "it": "Consolidamento",
+      "ms": "Pengukuhan",
+      "bn": "অনুশীলনের দৃঢ়তা",
+      "hi": "अभ्यास की मज़बूती",
+      "th": "การทบทวนให้แน่น"
+     }
+    }
+   ]
+  },
+  {
+   "id": "surahs",
+   "glyph": "قُلْ",
+   "catchAll": [
+    "words-prayer"
+   ],
+   "groups": [
+    {
+     "unit": "words:fatiha",
+     "recite": {
+      "s": 1,
+      "a": 1,
+      "to": 7
+     }
+    },
+    {
+     "unit": "words:s112",
+     "recite": {
+      "s": 112,
+      "a": 1,
+      "to": 4
+     }
+    },
+    {
+     "unit": "words:s113",
+     "recite": {
+      "s": 113,
+      "a": 1,
+      "to": 5
+     }
+    },
+    {
+     "unit": "words:s114",
+     "recite": {
+      "s": 114,
+      "a": 1,
+      "to": 6
+     }
+    },
+    {
+     "unit": "words:s103",
+     "recite": {
+      "s": 103,
+      "a": 1,
+      "to": 3
+     }
+    },
+    {
+     "unit": "words:s108",
+     "recite": {
+      "s": 108,
+      "a": 1,
+      "to": 3
+     }
+    },
+    {
+     "unit": "words:s110",
+     "recite": {
+      "s": 110,
+      "a": 1,
+      "to": 3
+     }
+    },
+    {
+     "unit": "words:s111",
+     "recite": {
+      "s": 111,
+      "a": 1,
+      "to": 5
+     }
+    },
+    {
+     "unit": "words:s106",
+     "recite": {
+      "s": 106,
+      "a": 1,
+      "to": 4
+     }
+    },
+    {
+     "unit": "words:s105",
+     "recite": {
+      "s": 105,
+      "a": 1,
+      "to": 5
+     }
+    },
+    {
+     "unit": "words:s107",
+     "recite": {
+      "s": 107,
+      "a": 1,
+      "to": 7
+     }
+    },
+    {
+     "unit": "words:s109",
+     "recite": {
+      "s": 109,
+      "a": 1,
+      "to": 6
+     }
+    },
+    {
+     "unit": "words:ayat_kursi",
+     "recite": {
+      "s": 2,
+      "a": 255,
+      "to": 255
+     }
+    }
+   ]
+  },
+  {
+   "id": "tajweed",
+   "glyph": "ٱلضَّآلِّينَ",
+   "catchAll": [
+    "tajweed"
+   ],
+   "groups": [
+    {
+     "unit": "tajweed:meddi-tabii-muttasil-munfasil",
+     "title": {
+      "tr": "Med: tabiî, muttasıl, munfasıl",
+      "en": "Madd: ṭabīʿī, muttaṣil, munfaṣil",
+      "ar": "المدّ الطبيعي والمتصل والمنفصل",
+      "de": "Madd: tabii, muttasil, munfasil",
+      "fr": "Madd: tabii, muttasil, munfasil",
+      "es": "Madd: tabii, muttasil, munfasil",
+      "it": "Madd: tabii, muttasil, munfasil",
+      "ru": "Мадд: табии, муттасыль, мунфасыль",
+      "id": "Mad: thabi'i, muttashil, munfashil",
+      "ms": "Mad: tabi'i, muttasil, munfasil",
+      "ur": "مد: طبعی، متصل، منفصل",
+      "hi": "मद्द: तबीई, मुत्तसिल, मुनफ़सिल",
+      "bn": "মাদ: তাবিয়ি, মুত্তাসিল, মুনফাসিল",
+      "th": "มัด: เฏาะบีอีย์ มุตตะศิล มุนฟะศิล"
+     }
+    },
+    {
+     "unit": "tajweed:meddi-lazim-ariz-lin",
+     "title": {
+      "tr": "Med: lâzım, ârız, lîn",
+      "en": "Madd: lāzim, ʿāriḍ, līn",
+      "ar": "المدّ اللازم والعارض واللين",
+      "de": "Madd: lazim, arid, lin",
+      "fr": "Madd: lazim, arid, lin",
+      "es": "Madd: lazim, arid, lin",
+      "it": "Madd: lazim, arid, lin",
+      "ru": "Мадд: лязим, арид, лин",
+      "id": "Mad: lazim, 'aridh, lin",
+      "ms": "Mad: lazim, 'arid, lin",
+      "ur": "مد: لازم، عارض، لین",
+      "hi": "मद्द: लाज़िम, आरिज़, लीन",
+      "bn": "মাদ: লাযিম, আরিয, লিন",
+      "th": "มัด: ลาซิม อาริฎ ลีน"
+     }
+    },
+    {
+     "unit": "tajweed:ihfa-izhar",
+     "title": {
+      "tr": "İhfâ - İzhar",
+      "en": "Ikhfāʾ and izhār",
+      "ar": "الإخفاء والإظهار",
+      "de": "Ikhfa und Izhar",
+      "fr": "Ikhfa et izhar",
+      "id": "Ikhfa dan Izhar",
+      "ur": "اخفاء - اظہار",
+      "ru": "Ихфа и изхар",
+      "es": "Ikhfa e izhar",
+      "it": "Ikhfa e izhar",
+      "ms": "Ikhfa dan Izhar",
+      "bn": "ইখফা - ইযহার",
+      "hi": "इख़्फ़ा - इज़हार",
+      "th": "อิคฟาอ์ - อิซฮาร"
+     }
+    },
+    {
+     "unit": "tajweed:idgami-bila-gunne",
+     "title": {
+      "tr": "İdğâm-ı Bilâ Ğunne",
+      "en": "Idghām bilā ghunnah",
+      "ar": "الإدغام بلا غنة",
+      "de": "Idgham ohne Ghunna (Idgham bila Ghunna)",
+      "fr": "Idgham sans ghunna (idgham bila ghunna)",
+      "id": "Idgham Bilaghunnah",
+      "ur": "ادغام بلا غنہ",
+      "ru": "Идгам без гунны (идгам би-ля гунна)",
+      "es": "Idgham sin ghunna (idgham bila ghunna)",
+      "it": "Idgham senza ghunna (idgham bila ghunna)",
+      "ms": "Idgham Bila Ghunnah",
+      "bn": "ইদগাম বিলা গুন্না",
+      "hi": "इदग़ाम बिला ग़ुन्ना",
+      "th": "อิดฆอมบิลาฆุนนะฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:idgami-meal-gunne",
+     "title": {
+      "tr": "İdğâm-ı Mea'l-Ğunne",
+      "en": "Idghām maʿal-ghunnah",
+      "ar": "الإدغام مع الغنة",
+      "de": "Idgham mit Ghunna (Idgham ma'al-Ghunna)",
+      "fr": "Idgham avec ghunna (idgham ma'al-ghunna)",
+      "id": "Idgham Bighunnah",
+      "ur": "ادغام مع الغنہ",
+      "ru": "Идгам с гунной (идгам маа-ль-гунна)",
+      "es": "Idgham con ghunna (idgham ma'al-ghunna)",
+      "it": "Idgham con ghunna (idgham ma'al-ghunna)",
+      "ms": "Idgham Bi Ghunnah",
+      "bn": "ইদগাম মাআল গুন্না",
+      "hi": "इदग़ाम मअल-ग़ुन्ना",
+      "th": "อิดฆอมมะอัลฆุนนะฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:idgami-misleyn-meal-gunne",
+     "title": {
+      "tr": "İdğâm-ı Misleyn Mea'l-Ğunne",
+      "en": "Idghām mislayn maʿal-ghunnah",
+      "ar": "إدغام المثلين مع الغنة",
+      "de": "Idgham mislayn mit Ghunna (Idgham mislayn ma'al-Ghunna)",
+      "fr": "Idgham mislayn avec ghunna (idgham mislayn ma'al-ghunna)",
+      "id": "Idgham Mitsilain Bighunnah",
+      "ur": "ادغام مثلین مع الغنہ",
+      "ru": "Идгам мислейн с гунной (идгам мислейн маа-ль-гунна)",
+      "es": "Idgham mislayn con ghunna (idgham mislayn ma'al-ghunna)",
+      "it": "Idgham mislayn con ghunna (idgham mislayn ma'al-ghunna)",
+      "ms": "Idgham Mithlain Bi Ghunnah",
+      "bn": "ইদগাম মিসলাইন মাআল গুন্না",
+      "hi": "इदग़ाम मिस्लैन मअल-ग़ुन्ना",
+      "th": "อิดฆอมมิสละยน์มะอัลฆุนนะฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:idgami-misleyn-bila-gunne",
+     "title": {
+      "tr": "İdğâm-ı Misleyn Bilâ Ğunne",
+      "en": "Idghām mislayn bilā ghunnah",
+      "ar": "إدغام المثلين بلا غنة",
+      "de": "Idgham mislayn ohne Ghunna (Idgham mislayn bila Ghunna)",
+      "fr": "Idgham mislayn sans ghunna (idgham mislayn bila ghunna)",
+      "id": "Idgham Mitsilain Bilaghunnah",
+      "ur": "ادغام مثلین بلا غنہ",
+      "ru": "Идгам мислейн без гунны (идгам мислейн би-ля гунна)",
+      "es": "Idgham mislayn sin ghunna (idgham mislayn bila ghunna)",
+      "it": "Idgham mislayn senza ghunna (idgham mislayn bila ghunna)",
+      "ms": "Idgham Mithlain Bila Ghunnah",
+      "bn": "ইদগাম মিসলাইন বিলা গুন্না",
+      "hi": "इदग़ाम मिस्लैन बिला ग़ुन्ना",
+      "th": "อิดฆอมมิสละยน์บิลาฆุนนะฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:idgami-mutekaribeyn-idgami-mütecaniseyn",
+     "title": {
+      "tr": "İdğâm-ı Mütekâribeyn - İdğâm-ı Mütecâniseyn",
+      "en": "Idghām al-mutaqāribayn and idghām al-mutajānisyayn",
+      "ar": "إدغام المتقاربين وإدغام المتجانسين",
+      "de": "Idgham mutaqaribayn und Idgham mutadschanisayn",
+      "fr": "Idgham mutaqaribayn et idgham mutajanisayn",
+      "id": "Idgham Mutaqaribain dan Idgham Mutajanisain",
+      "ur": "ادغام متقاربین - ادغام متجانسین",
+      "ru": "Идгам мутакарибейн и идгам мутаджанисейн",
+      "es": "Idgham mutaqaribayn e idgham mutajanisayn",
+      "it": "Idgham mutaqaribayn e idgham mutajanisayn",
+      "ms": "Idgham Mutaqaribain dan Idgham Mutajanisain",
+      "bn": "ইদগাম মুতাকারিবাইন - ইদগাম মুতাজানিসাইন",
+      "hi": "इदग़ाम मुतक़ारिबैन - इदग़ाम मुतजानिसैन",
+      "th": "อิดฆอมมุตะกอริบัยน์ - อิดฆอมมุตะญานิสัยน์"
+     }
+    },
+    {
+     "unit": "tajweed:iklab-ihfai-sefevviyye",
+     "title": {
+      "tr": "İklâb - İhfâ-i Şefeviyye",
+      "en": "Iqlāb and ikhfāʾ ash-shafawī",
+      "ar": "الإقلاب والإخفاء الشفوي",
+      "de": "Iqlab und Ikhfa schafawi",
+      "fr": "Iqlab et ikhfa chafawi",
+      "id": "Iqlab dan Ikhfa Syafawi",
+      "ur": "اقلاب - اخفاء شفوی",
+      "ru": "Икляб и ихфа шафавий",
+      "es": "Iqlab e ikhfa shafawi",
+      "it": "Iqlab e ikhfa shafawi",
+      "ms": "Iqlab dan Ikhfa Syafawi",
+      "bn": "ইকলাব - ইখফা শাফাওয়ী",
+      "hi": "इक़लाब - इख़्फ़ा-ए-शफ़वी",
+      "th": "อิกลาบ - อิคฟาอ์ชะฟะวี"
+     }
+    },
+    {
+     "unit": "tajweed:kalkale",
+     "title": {
+      "tr": "Kalkale",
+      "en": "Qalqalah",
+      "ar": "القلقلة",
+      "de": "Qalqala",
+      "fr": "Qalqala",
+      "id": "Qalqalah",
+      "ur": "قلقلہ",
+      "ru": "Калькаля",
+      "es": "Qalqala",
+      "it": "Qalqala",
+      "ms": "Qalqalah",
+      "bn": "কলকলা",
+      "hi": "क़लक़ला",
+      "th": "เกาะลเกาะละฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:ra-harfi",
+     "title": {
+      "tr": "Râ Harfi",
+      "en": "The letter rā",
+      "ar": "حرف الراء",
+      "de": "Der Buchstabe Ra",
+      "fr": "La lettre Ra",
+      "id": "Huruf Ra",
+      "ur": "حرف رے",
+      "ru": "Буква Ра",
+      "es": "La letra Ra",
+      "it": "La lettera Ra",
+      "ms": "Huruf Ra",
+      "bn": "রা বর্ণ",
+      "hi": "रा अक्षर",
+      "th": "ตัวอักษรรอ"
+     }
+    },
+    {
+     "unit": "tajweed:lafzatullahin-lami",
+     "title": {
+      "tr": "Lafzatullah'ın Lâm'ı",
+      "en": "The lām of Allāh",
+      "ar": "لام لفظ الجلالة",
+      "de": "Das Lam im Namen Allah (Lafzat Allah)",
+      "fr": "Le Lam du nom Allah (Lafzat Allah)",
+      "id": "Lam pada Lafzhul Jalalah",
+      "ur": "لفظ اللہ کا لام",
+      "ru": "Лям в имени Аллах (Лафзат Аллах)",
+      "es": "La Lam del nombre Allah (Lafzat Allah)",
+      "it": "La Lam del nome Allah (Lafzat Allah)",
+      "ms": "Lam pada Lafaz Allah",
+      "bn": "লফযে আল্লাহর লাম",
+      "hi": "लफ़्ज़ अल्लाह का लाम",
+      "th": "ลามในพระนามอัลลอฮ์ (ลัฟซุลญะลาละฮ์)"
+     }
+    },
+    {
+     "unit": "tajweed:zamir",
+     "title": {
+      "tr": "Zamir (Hâ Harfi)",
+      "en": "The pronoun hā",
+      "ar": "الضمير (حرف الهاء)",
+      "de": "Das Pronomen (der Buchstabe Ha)",
+      "fr": "Le pronom (la lettre Ha)",
+      "id": "Dhamir (Huruf Ha)",
+      "ur": "ضمیر (حرف ہا)",
+      "ru": "Местоимение (буква Ха)",
+      "es": "El pronombre (la letra Ha)",
+      "it": "Il pronome (la lettera Ha)",
+      "ms": "Dhamir (Huruf Ha)",
+      "bn": "যমীর (হা বর্ণ)",
+      "hi": "ज़मीर (हा अक्षर)",
+      "th": "สรรพนาม (ตัวอักษรฮา)"
+     }
+    },
+    {
+     "unit": "tajweed:vakf",
+     "title": {
+      "tr": "Vakf",
+      "en": "Waqf (pausing)",
+      "ar": "الوقف",
+      "de": "Waqf",
+      "fr": "Waqf",
+      "id": "Waqaf",
+      "ur": "وقف",
+      "ru": "Вакф",
+      "es": "Waqf",
+      "it": "Waqf",
+      "ms": "Waqaf",
+      "bn": "ওয়াক্‌ফ",
+      "hi": "वक़्फ़",
+      "th": "วักฟ์"
+     }
+    },
+    {
+     "unit": "tajweed:hurufu-mukattaa",
+     "title": {
+      "tr": "Hurûf-u Mukattaa",
+      "en": "Ḥurūf muqaṭṭaʿah",
+      "ar": "الحروف المقطعة",
+      "de": "Die Anfangsbuchstaben der Suren (Huruf muqatta'a)",
+      "fr": "Les lettres initiales des sourates (huruf muqatta'a)",
+      "id": "Huruf Muqaththa'ah",
+      "ur": "حروف مقطعات",
+      "ru": "Начальные буквы сур (хурух мукатта'а)",
+      "es": "Las letras iniciales de las suras (huruf muqatta'a)",
+      "it": "Le lettere iniziali delle sure (huruf muqatta'a)",
+      "ms": "Huruf Muqatta'ah",
+      "bn": "হুরূফে মুকাত্তাআত",
+      "hi": "हुरूफ़-ए-मुक़त्तआत",
+      "th": "ฮุรูฟมุก็อฏเฏาะอะฮ์"
+     }
+    },
+    {
+     "unit": "tajweed:tenvinli-kelimelerden-gecis",
+     "title": {
+      "tr": "Tenvinli Kelimelerden Geçiş",
+      "en": "Passing from tanwīn",
+      "ar": "الانتقال من الكلمات المنوّنة",
+      "de": "Übergang von Wörtern mit Tanwin",
+      "fr": "Passage depuis les mots avec tanwin",
+      "id": "Peralihan dari Kata Bertanwin",
+      "ur": "تنوین والے الفاظ سے منتقلی",
+      "ru": "Переход от слов с танвином",
+      "es": "Paso desde las palabras con tanwin",
+      "it": "Passaggio dalle parole con tanwin",
+      "ms": "Peralihan daripada Perkataan Bertanwin",
+      "bn": "তানউইনযুক্ত শব্দ থেকে উত্তরণ",
+      "hi": "तनवीन वाले शब्दों से संक्रमण",
+      "th": "การเปลี่ยนผ่านจากคำที่มีตันวีน"
+     }
+    },
+    {
+     "unit": "tajweed:mushaflarda-yer-alan-isaretler",
+     "title": {
+      "tr": "Mushaflarda Yer Alan İşaretler",
+      "en": "Mushaf symbols",
+      "ar": "العلامات الواردة في المصاحف",
+      "de": "Zeichen im Mushaf",
+      "fr": "Signes présents dans les mushafs",
+      "id": "Tanda-Tanda dalam Mushaf",
+      "ur": "مصاحف میں موجود علامات",
+      "ru": "Знаки в мусхафах",
+      "es": "Signos del mushaf",
+      "it": "Segni presenti nei mushaf",
+      "ms": "Tanda-Tanda dalam Mushaf",
+      "bn": "মুসহাফে থাকা চিহ্ন",
+      "hi": "मुसहफ़ों में मौजूद निशान",
+      "th": "เครื่องหมายในมุศหัฟ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fluent",
+   "glyph": "ذَٰلِكَ ٱلْكِتَـٰبُ",
+   "catchAll": [
+    "words-frequent"
+   ],
+   "groups": [
+    {
+     "unit": "tajweed:uygulama",
+     "title": {
+      "tr": "Uygulama (Sure Tatbikatı)",
+      "en": "Practice (sūrah drills)",
+      "ar": "تطبيق (تدريب على السور)",
+      "de": "Übung (Suren-Praxis)",
+      "fr": "Application (pratique sur les sourates)",
+      "id": "Latihan (Praktik Surah)",
+      "ur": "مشق (سورتوں پر عمل)",
+      "ru": "Практика (отработка на сурах)",
+      "es": "Práctica (ejercicios con suras)",
+      "it": "Esercizio (pratica sulle sure)",
+      "ms": "Latihan (Praktik Surah)",
+      "bn": "অনুশীলন (সূরার চর্চা)",
+      "hi": "अभ्यास (सूरतों पर अमल)",
+      "th": "แบบฝึกหัด (ฝึกกับซูเราะฮ์)"
+     }
+    },
+    {
+     "unit": "words:frequent1"
+    },
+    {
+     "unit": "words:frequent2"
+    },
+    {
+     "unit": "words:frequent3"
+    },
+    {
+     "unit": "words:frequent4"
+    },
+    {
+     "unit": "words:frequent5"
+    }
+   ]
+  }
+ ],
+ "placement": {
+  "passAt": 4,
+  "start": {
+   "none": "letters",
+   "some": "vowels",
+   "fluent": {
+    "none": "surahs",
+    "some": "tajweed",
+    "fluent": "fluent"
+   }
+  },
+  "check": {
+   "vowels": "letters",
+   "surahs": "words",
+   "tajweed": "words",
+   "fluent": "rules"
+  },
+  "letters": [
+   {
+    "ar": "ب",
+    "answer": 0,
+    "options": [
+     {
+      "tr": "Be",
+      "latin": "Ba",
+      "ar": "باء",
+      "ur": "بے"
+     },
+     {
+      "tr": "Nun",
+      "latin": "Nun",
+      "ar": "نون",
+      "ur": "نون"
+     },
+     {
+      "tr": "Te",
+      "latin": "Ta",
+      "ar": "تاء",
+      "ur": "تے"
+     }
+    ]
+   },
+   {
+    "ar": "س",
+    "answer": 1,
+    "options": [
+     {
+      "tr": "Şın",
+      "latin": "Shin",
+      "ar": "شين",
+      "ur": "شین"
+     },
+     {
+      "tr": "Sin",
+      "latin": "Sin",
+      "ar": "سين",
+      "ur": "سین"
+     },
+     {
+      "tr": "Sad",
+      "latin": "Sad",
+      "ar": "صاد",
+      "ur": "صاد"
+     }
+    ]
+   },
+   {
+    "ar": "ع",
+    "answer": 2,
+    "options": [
+     {
+      "tr": "Gayn",
+      "latin": "Ghayn",
+      "ar": "غين",
+      "ur": "غین"
+     },
+     {
+      "tr": "Ha",
+      "latin": "Ha",
+      "ar": "حاء",
+      "ur": "حے"
+     },
+     {
+      "tr": "Ayn",
+      "latin": "Ayn",
+      "ar": "عين",
+      "ur": "عین"
+     }
+    ]
+   },
+   {
+    "ar": "ق",
+    "answer": 0,
+    "options": [
+     {
+      "tr": "Kaf",
+      "latin": "Qaf",
+      "ar": "قاف",
+      "ur": "قاف"
+     },
+     {
+      "tr": "Fe",
+      "latin": "Fa",
+      "ar": "فاء",
+      "ur": "فے"
+     },
+     {
+      "tr": "Vav",
+      "latin": "Waw",
+      "ar": "واو",
+      "ur": "واؤ"
+     }
+    ]
+   },
+   {
+    "ar": "ن",
+    "answer": 2,
+    "options": [
+     {
+      "tr": "Be",
+      "latin": "Ba",
+      "ar": "باء",
+      "ur": "بے"
+     },
+     {
+      "tr": "Ye",
+      "latin": "Ya",
+      "ar": "ياء",
+      "ur": "یے"
+     },
+     {
+      "tr": "Nun",
+      "latin": "Nun",
+      "ar": "نون",
+      "ur": "نون"
+     }
+    ]
+   }
+  ],
+  "words": [
+   {
+    "ar": "لَمْ",
+    "answer": 0,
+    "options": [
+     {
+      "tr": "lem",
+      "latin": "lam"
+     },
+     {
+      "tr": "leme",
+      "latin": "lama"
+     },
+     {
+      "tr": "lim",
+      "latin": "lim"
+     }
+    ]
+   },
+   {
+    "ar": "قِيلَ",
+    "answer": 1,
+    "options": [
+     {
+      "tr": "kale",
+      "latin": "qala"
+     },
+     {
+      "tr": "kîle",
+      "latin": "qīla"
+     },
+     {
+      "tr": "kûle",
+      "latin": "qūla"
+     }
+    ]
+   },
+   {
+    "ar": "كُتُبٌ",
+    "answer": 2,
+    "options": [
+     {
+      "tr": "kitâbün",
+      "latin": "kitābun"
+     },
+     {
+      "tr": "ketebe",
+      "latin": "kataba"
+     },
+     {
+      "tr": "kütübün",
+      "latin": "kutubun"
+     }
+    ]
+   },
+   {
+    "ar": "هُودًا",
+    "answer": 0,
+    "options": [
+     {
+      "tr": "hûden",
+      "latin": "hūdan"
+     },
+     {
+      "tr": "hüdün",
+      "latin": "hudun"
+     },
+     {
+      "tr": "hâden",
+      "latin": "hādan"
+     }
+    ]
+   },
+   {
+    "ar": "عَدَّ",
+    "answer": 1,
+    "options": [
+     {
+      "tr": "ade",
+      "latin": "ʿada"
+     },
+     {
+      "tr": "adde",
+      "latin": "ʿadda"
+     },
+     {
+      "tr": "ıdde",
+      "latin": "ʿidda"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "ar": [
+     "خَلَ",
+     "قْ",
+     "نَا"
+    ],
+    "answer": 0,
+    "options": [
+     "qalqalah",
+     "ikhfa",
+     "iqlab"
+    ]
+   },
+   {
+    "ar": [
+     "مِ",
+     "ن ش",
+     "َرِّ"
+    ],
+    "answer": 1,
+    "options": [
+     "izhar",
+     "ikhfa",
+     "qalqalah"
+    ]
+   },
+   {
+    "ar": [
+     "مِ",
+     "نۢ ب",
+     "َعْدِ"
+    ],
+    "answer": 2,
+    "options": [
+     "ikhfa",
+     "izhar",
+     "iqlab"
+    ]
+   },
+   {
+    "ar": [
+     "أَ",
+     "نْع",
+     "َمْتَ"
+    ],
+    "answer": 0,
+    "options": [
+     "izhar",
+     "idgham_ghunnah",
+     "iqlab"
+    ]
+   },
+   {
+    "ar": [
+     "فَمَ",
+     "ن ي",
+     "َعْمَلْ"
+    ],
+    "answer": 2,
+    "options": [
+     "qalqalah",
+     "izhar",
+     "idgham_ghunnah"
+    ]
+   }
+  ]
+ }
+}

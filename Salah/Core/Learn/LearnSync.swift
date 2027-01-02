@@ -365,9 +365,24 @@ struct LearnSyncEnvironment {
       LocalStore.set(week.isEmpty ? nil : week, for: LearnWeekly.key)
     },
     showResetError: { AppAlert.error(t("common.error"), t("learn.resetFailed")) },
-    focus: { AuthStore.shared.user.map { LearnFocusSync.read($0.id) } ?? [:] },
-    setFocus: { values in if let user = AuthStore.shared.user { LearnFocusSync.write(values, user: user.id) } },
-    clearFocus: { if let user = AuthStore.shared.user { LearnFocusSync.clear(user.id) } },
+    focus: {
+      AuthStore.shared.user.map {
+        LearnPlanStore.adopt(user: $0.id)
+        return LearnFocusSync.read($0.id)
+      } ?? [:]
+    },
+    setFocus: { values in
+      if let user = AuthStore.shared.user {
+        LearnFocusSync.write(values, user: user.id)
+        LearnPlanStore.shared.changed()
+      }
+    },
+    clearFocus: {
+      if let user = AuthStore.shared.user {
+        LearnFocusSync.clear(user.id)
+        LearnPlanStore.shared.changed()
+      }
+    },
     setCourse: { if LearnPathPrefs.shared.section != $0 { LearnPathPrefs.shared.section = $0 } })
 }
 

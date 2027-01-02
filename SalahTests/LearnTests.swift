@@ -90,14 +90,14 @@ struct LearnTests {
     #expect(LearnLessonRules.passed(correct: 0, total: 0))
   }
 
-  @Test func lockOpensOnlyAfterPreviousPassed() {
+  @Test func finishingALessonPassesIt() {
     let store = LearnProgressStore(persists: false, now: { day(23) })
     let order = ["a", "b", "c"]
     #expect(store.isUnlocked(.tajweed, "a", order: order))
     #expect(!store.isUnlocked(.tajweed, "b", order: order))
     store.complete(.tajweed, "a", result: .init(correct: 3, total: 5, duration: 10))
-    #expect(store.status(.tajweed, "a") == .inProgress)
-    #expect(!store.isUnlocked(.tajweed, "b", order: order))
+    // %80 şartı yok: dersi bitirmek geçmektir, en iyi puan saklanır.
+    #expect(store.status(.tajweed, "a") == .passed && store.record(.tajweed, "a").bestScore == 0.6)
     store.complete(.tajweed, "a", result: .init(correct: 4, total: 5, duration: 10))
     #expect(store.status(.tajweed, "a") == .passed && store.record(.tajweed, "a").bestScore == 0.8)
     #expect(store.isUnlocked(.tajweed, "b", order: order) && !store.isUnlocked(.tajweed, "c", order: order))

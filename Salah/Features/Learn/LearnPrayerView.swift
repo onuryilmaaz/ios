@@ -532,7 +532,7 @@ private struct PrayerAudioDownload: View {
     switch state {
     case .downloading(let fraction):
       ProgressView(value: fraction).tint(tokens.learn.accent)
-      Button(t("academy.downloading", ["percent": LearnCourseCard.percentText(fraction)])) { store.cancel(pack: .prayer) }
+      Button(t("academy.downloading", ["percent": LearnPercent.text(fraction)])) { store.cancel(pack: .prayer) }
         .foregroundStyle(tokens.learn.ink).frame(minHeight: 44)
     case .verifying, .extracting:
       ProgressView(t("academy.unpacking"))

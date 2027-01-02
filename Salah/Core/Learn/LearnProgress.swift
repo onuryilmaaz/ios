@@ -212,12 +212,12 @@ final class LearnProgressStore {
     notifyChanged()
   }
 
-  /// Ders bitince: oran >= %80 ise geçildi, değilse "tekrar et" (inProgress). Geçilen ders geri alınmaz.
+  /// Dersi sonuna kadar yapmak geçmektir (puan şartı yok); en iyi oran saklanır.
   func complete(_ section: LearnSection, _ lessonID: String, result: LearnLessonResult) {
     var r = record(section, lessonID)
     r.bestScore = max(r.bestScore, result.ratio)
     r.lastDate = localDateString(now())
-    if result.passed { r.status = .passed } else if r.status != .passed { r.status = .inProgress }
+    r.status = .passed
     saveLessons(Self.lessonKey(section, lessonID), r)
     notifyChanged()
   }
@@ -314,6 +314,8 @@ final class LearnProgressStore {
     // Yol kayıtları da sıfırlanır (Android LearnStore.resetAll ile aynı): Dinlet ilerlemesi ve kutlama işaretleri.
     ReciteProgressStore.shared.reset()
     LocalStore.remove(LearnWeekly.key, LearnUnitCelebration.key)
+    LocalStore.remove(LearnPlanStore.guestKey)
+    LearnPlanStore.shared.changed()
   }
 
   private func saveLessons(_ key: String, _ record: LearnLessonRecord) {

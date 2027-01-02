@@ -39,11 +39,24 @@ struct LearnMihrabWord: View {
   @Environment(\.tokens) private var tokens
   let arabic: String
   var reading: String?
+  /// `arabic` içinde vurgulanacak aralık: üç parçanın ortası (tek metin kalır, harfler bitişik).
+  var parts: [String]?
+
+  private var text: AttributedString {
+    guard let parts, parts.count == 3 else { return AttributedString(QuranFont.text(arabic)) }
+    var out = AttributedString()
+    for (i, part) in parts.enumerated() {
+      var piece = AttributedString(QuranFont.text(part))
+      piece.foregroundColor = i == 1 ? tokens.learn.gold : tokens.textPrimary
+      out += piece
+    }
+    return out
+  }
 
   var body: some View {
     let look = tokens.learn
     VStack(spacing: 7) {
-      Text(QuranFont.text(arabic)).font(.custom(QuranFont.name, size: 58)).foregroundStyle(tokens.textPrimary)
+      Text(text).font(.custom(QuranFont.name, size: 58)).foregroundStyle(tokens.textPrimary)
         .lineLimit(1).minimumScaleFactor(0.5).environment(\.layoutDirection, .rightToLeft)
       if let reading { LearnReadingText(text: reading, size: 24) }
     }

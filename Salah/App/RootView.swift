@@ -301,7 +301,8 @@ struct RootView: View {
 ///   -SalahDebugForm quran       → İbadet kayıt formunu açar
 ///   -SalahDebugDay 2026-11-10   → İbadet Defteri'nde o günün sayfasını açar
 ///   -SalahDebugLearnAudioStrip ask|downloading|failed|ready → Öğren ders ekranındaki ses şeridini zorlar (indirme yapılmaz)
-///   -SalahDebugRoute learn-course [-SalahDebugLearnSection okuma|tecvid|kelimeler|dinlet] → kurs yolunu açar
+///   -SalahDebugLearnPlan letters|vowels|joining|surahs|tajweed|fluent [-SalahDebugLearnPlanDone N] → Öğren planını bellekte ayarlar
+///   -SalahDebugRoute learn-course|learn-onboarding|learn-plan-ready|learn-check → aşama ayrıntısı / başlangıç akışı
 enum DebugLaunch {
   /// Görsel kontroller ve test host'u canlı backend'e istek göndermez.
   static var isIsolated: Bool {

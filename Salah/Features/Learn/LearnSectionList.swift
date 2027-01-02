@@ -15,7 +15,7 @@ struct LearnListGroup: Identifiable, Equatable {
   var rows: [LearnListRow]
 }
 
-/// Okumayı öğren, Tecvid ve Kelimeler'in ortak ders listesi: sıralı kilit, durum, derse geçiş. `top` listenin üstünde (ör. ses paketi kartı).
+/// Okumayı öğren, Tecvid ve Kelimeler'in ortak ders listesi: durum, derse geçiş. `top` listenin üstünde (ör. ses paketi kartı).
 struct LearnSectionListView: View {
   @Environment(\.tokens) private var tokens
   @Bindable private var nav = LearnNavigation.shared
@@ -54,23 +54,19 @@ struct LearnSectionListView: View {
   }
 
   private func rowView(_ row: LearnListRow, number: Int, progress: LearnProgressStore) -> some View {
-    let unlocked = progress.isUnlocked(section, row.id, order: order)
     let record = progress.record(section, row.id)
     let passed = record.status == .passed
-    let status: String = !unlocked ? t("learn.statusLocked")
-      : passed ? t("learn.statusPassed", ["score": Int((record.bestScore * 100).rounded())])
+    let status: String = passed ? t("learn.plan.finished")
       : record.status == .inProgress ? t("learn.statusProgress") : ""
     return Button {
       Haptics.impact(.light)
-      if unlocked { nav.path.append(.lesson(section, row.id)) } else { Toast.info(t("learn.lockedToast")) }
+      nav.path.append(.lesson(section, row.id))
     } label: {
       HStack(spacing: 10.5) {
         ZStack {
           Circle().fill(passed ? tokens.learn.accent : tokens.learn.accentSoft)
           if passed {
             Ionicon("checkmark", size: 18, color: tokens.learn.onAccent)
-          } else if !unlocked {
-            Ionicon("lock-closed", size: 17, color: tokens.inkSubtle)
           } else {
             Text("\(number)").font(.system(size: 15, weight: .semibold)).foregroundStyle(tokens.learn.accent).tabularNumbers()
           }
@@ -84,7 +80,6 @@ struct LearnSectionListView: View {
       .padding(.horizontal, 17.5).padding(.vertical, 12.25)
       .background(tokens.learn.card, in: .rect(cornerRadius: 21))
       .overlay(RoundedRectangle(cornerRadius: 21).stroke(tokens.learn.line, lineWidth: 1))
-      .opacity(unlocked ? 1 : 0.6)
     }
     .buttonStyle(PressableStyle())
     .accessibilityElement(children: .combine)
@@ -151,10 +146,16 @@ struct LearnLessonLoaderView: View {
 enum LearnSurahNames {
   /// Seçili dilde sure adları (id -> ad).
   static func load() async -> [Int: String] {
-    var out: [Int: String] = [:]
-    for surah in await QuranService.surahs() { out[surah.id] = surahName(surah) }
-    return out
+    named(await QuranService.surahs())
   }
 
-  static func lookup(_ names: [Int: String]) -> (Int) -> String { { names[$0] ?? "\($0)" } }
+  private static func named(_ surahs: [Surah]) -> [Int: String] {
+    Dictionary(surahs.map { ($0.id, surahName($0)) }, uniquingKeysWith: { first, _ in first })
+  }
+
+  /// `names` henüz yüklenmediyse eldeki liste kullanılır; ekran ilk anda numara göstermez.
+  static func lookup(_ names: [Int: String]) -> (Int) -> String {
+    let names = names.isEmpty ? named(QuranService.surahsCached()) : names
+    return { names[$0] ?? "\($0)" }
+  }
 }

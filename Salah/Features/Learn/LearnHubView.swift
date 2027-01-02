@@ -11,7 +11,7 @@ extension DebugLaunch {
     #endif
   }
 
-  /// -SalahDebugLearnCelebrate <lesson|unit|week>: kutlama ekranlarını gösterir (yalnız Debug).
+  /// -SalahDebugLearnCelebrate <lesson|stage>: kutlama ekranlarını gösterir (yalnız Debug).
   static var learnCelebrate: String? {
     #if DEBUG
       return UserDefaults.standard.string(forKey: "SalahDebugLearnCelebrate")
@@ -21,101 +21,77 @@ extension DebugLaunch {
   }
 }
 
-/// Kur'an Öğren ana ekranı: başlık, seri ve günlük hedef çipleri, Devam et kartı, kurs kartları ve yardımcı kartlar.
-/// Kursa dokununca yol tam ekran açılır (`LearnCourseView`).
+/// Kur'an Öğren ana ekranı: başlık, hedef ve tekrar çipleri, geçerli aşamanın hero kartı, aşamanın üniteleri,
+/// sonraki aşamalar, dinletme girişi ve bilinen aşamalar.
 struct LearnHubView: View {
   var changeGoal: (() -> Void)? = nil
   @Environment(\.tokens) private var tokens
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Bindable private var nav = LearnNavigation.shared
-  @Bindable private var prefs = LearnPathPrefs.shared
   @State private var onboardingPushed = false
   @State private var names: [Int: String] = [:]
-  @State private var surahs: [Surah] = []
-  @State private var confetti = 0
-  @State private var weekBanner = false
-  @State private var dayBubble = false
-  @State private var flameScale: CGFloat = 1
-  @State private var shownStreak: Int?
+  @State private var open: Set<String> = []
+  @State private var knownOpen = false
   @State private var lockedOpen = false
-  @State private var width: CGFloat = 390
+  @State private var stageDone: LearnPlanStage?
   @State private var debugDone = false
-  @Bindable private var lookStore = LearnLookStore.shared
 
-  private var look: LearnLook { LearnLook(style: lookStore.style, isDark: tokens.isDark) }
-
-  // MARK: - Hesaplar
-
-  private var sections: [LearnSection] {
-    LearnSection.allCases.filter { AppControlStore.shared.isOn($0.module) && LearnProviders.shared.isAvailable($0) }
-  }
-
-  /// Devam et kartının kursu: son çalışılan, yoksa önerilen, yoksa ilk kurs ("Okumayı öğren").
-  private var continueSection: LearnSection? {
-    let list = sections
-    return [prefs.section, LearnProgressStore.shared.recommendedSection].compactMap { $0 }.first { list.contains($0) } ?? list.first
-  }
-
-  private func units(_ section: LearnSection) -> [LearnPathUnit] {
-    LearnPath.units(section, surahName: LearnSurahNames.lookup(names))
-  }
-
-  // MARK: - Gövde
+  private var look: LearnLook { tokens.learn }
+  private var reciteOn: Bool { AppControlStore.shared.reciteOn && LearnProviders.shared.isAvailable(.recite) }
 
   var body: some View {
     let progress = LearnProgressStore.shared
     _ = LearnProviders.shared.revision
+    let state = LearnPlanState.live(surahName: LearnSurahNames.lookup(names))
     return VStack(spacing: 0) {
       StandardHeader(title: t("learn.title"), showBackButton: changeGoal != nil, learn: true, onBack: changeGoal) {
         LearnMoreMenu()
       }
       LearnRumiLine().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, -2).padding(.bottom, 10)
-      strip(progress)
-      if weekBanner { weekCard.padding(.horizontal, 16).padding(.bottom, 8).transition(.move(edge: .top).combined(with: .opacity)) }
+      chips(progress)
       ScrollView {
-        content.padding(.horizontal, 16).padding(.top, 2).padding(.bottom, 100)
+        content(state).padding(.horizontal, 16).padding(.top, 2).padding(.bottom, 100)
       }.scrollIndicators(.hidden)
     }
     .learnBackground(fullPattern: true)
-    .overlay { LearnConfetti(trigger: confetti).ignoresSafeArea() }
-    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    .overlay {
+      if let stageDone {
+        LearnStageDoneView(done: stageDone, next: state.current) { self.stageDone = nil }.transition(.opacity)
+      }
+    }
     .toolbar(.hidden, for: .navigationBar)
+    .toolbar(stageDone == nil ? .automatic : .hidden, for: .tabBar)
     .sheet(isPresented: $lockedOpen) { LearnLockedSheet().environment(\.tokens, tokens) }
     .task {
       // İlk açılışta başlangıç sorusu bir kez (debug rotalarında kendiliğinden açılmaz).
-      guard !onboardingPushed, !progress.settings.onboarded, DebugLaunch.learn == nil else { return }
+      guard !onboardingPushed, !progress.settings.onboarded, DebugLaunch.learn == nil, DebugLaunch.learnPlan == nil else { return }
       onboardingPushed = true
       nav.path.append(.onboarding)
     }
-    .task {
-      names = await LearnSurahNames.load()
-      surahs = await QuranService.surahs()
-    }
+    .task { names = await LearnSurahNames.load() }
     .task { await runDebugCelebration() }
-    .onAppear { becameVisible() }
-    .onChange(of: nav.path.isEmpty) { _, empty in if empty { becameVisible() } }
-    .onChange(of: progress.justCompletedToday) { _, done in if done, nav.path.isEmpty { celebrateStreak() } }
+    .onAppear { markFinished(state) }
   }
 
-  private var content: some View {
-    let passed = LearnCourses.passedKeys()
-    let list = sections
-    let summaries = list.map { section in LearnCourses.summary(section, units: units(section), passed: passed) }
-    let columns = width < 360 ? [GridItem(.flexible())] : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())]
-    return VStack(spacing: 14) {
-      if let section = continueSection, let summary = summaries.first(where: { $0.section == section }) {
-        let next = LearnCourses.next(section, units: units(section), passed: passed, surahs: surahs)
-        LearnTodayCard(today: today(section, next, summary)) { openContinue(section, next, summary) }
+  private func content(_ state: LearnPlanState) -> some View {
+    VStack(alignment: .leading, spacing: 14) {
+      LearnStageHero(state: state, reciteOn: reciteOn) { start(state) }
+      if let stage = state.current {
+        title(t("learn.plan.inStage"))
+        LearnStageUnitList(
+          units: stage.units, passed: state.passed, nextLesson: state.nextLesson?.id, reciteOn: reciteOn, open: $open,
+          onLesson: { LearnPlanOpen.lesson($0) { lockedOpen = true } })
       }
-      LazyVGrid(columns: columns, spacing: 12) {
-        ForEach(summaries) { summary in
-          LearnCourseCard(summary: summary) {
-            Haptics.impact(.light)
-            if !summary.locked { nav.path.append(.course(summary.section)) }
-            else if !PlusFlow.shared.unlockLesson(then: { nav.path.append(.course(summary.section)) }) { lockedOpen = true }
+      if !state.later.isEmpty {
+        title(t("learn.plan.later"))
+        VStack(spacing: 10) {
+          ForEach(state.later) { stage in
+            LearnStageStep(stage: stage, mark: .later, sub: t(stage.subKey)) { nav.path.append(.stage(stage.id)) }
           }
         }
       }
+      if reciteOn, (state.current?.number ?? Int.max) >= (state.plan.number(of: "surahs") ?? 4) { reciteRow }
+      if !state.known.isEmpty { known(state) }
       // Kur'an programım satırı; Akademi girişinden gelindiyse orada zaten görünür.
       if changeGoal == nil, let user = AuthStore.shared.user {
         PlusEntry(id: user.id).padding(.horizontal, -14).padding(.bottom, -14)
@@ -123,74 +99,77 @@ struct LearnHubView: View {
     }
   }
 
-  /// "Bugünün dersi": kursun sıradaki dersi; okuma kursunda Hatırla / Öğren / Oku sayılarıyla.
-  private func today(_ section: LearnSection, _ next: LearnNextStep?, _ summary: LearnCourseSummary) -> LearnTodayCard.Content {
-    var out = LearnTodayCard.Content(section: section, title: next?.title)
-    guard let next else {
-      out.done = summary.total > 0
-      return out
-    }
-    if section == .words, case .lesson(let id) = next.node.kind {
-      let lessons = LearnWordsPlan.lessons
-      if let index = lessons.firstIndex(where: { $0.id == id }) {
-        out.words = (LearnToday.recall(index: index, lessons: lessons, due: LearnReviewStore.shared.due().map(\.id)).count, lessons[index].words.count)
-      }
-    }
-    if out.words == nil, next.unitTotal > 0 { out.fraction = Double(next.unitDone) / Double(next.unitTotal) }
-    return out
+  private func title(_ text: String) -> some View {
+    Text(text).font(.system(size: 17, weight: .semibold)).foregroundStyle(look.ink).padding(.top, 4).padding(.horizontal, 4)
+      .accessibilityAddTraits(.isHeader)
   }
 
-  /// Devam et: kursun yolu açılır ve sıradaki ders doğrudan başlar (geri dönünce yol görünür).
-  private func openContinue(_ section: LearnSection, _ next: LearnNextStep?, _ summary: LearnCourseSummary) {
+  private func start(_ state: LearnPlanState) {
     Haptics.impact(.medium)
-    guard let next else { nav.path.append(section == .words && summary.total > 0 ? .review : .course(section)); return }
-    guard !summary.locked, !next.unit.isLocked, !next.node.isLocked else {
-      if !PlusFlow.shared.unlockLesson(then: { nav.path.append(.course(section)) }) { lockedOpen = true }
-      return
-    }
-    prefs.select(section)
-    switch next.node.kind {
-    case .lesson(let id):
-      nav.path.append(contentsOf: [.course(section), .lesson(section, id)])
-    case .verses(let set):
-      let done = ReciteProgressStore.shared.doneIDs
-      nav.path.append(contentsOf: [.course(section), .recite(set.first { !done.contains($0.id) } ?? set[0])])
-    default:
-      nav.path.append(.course(section))
+    if let next = state.nextLesson {
+      LearnPlanOpen.lesson(next) { lockedOpen = true }
+    } else if state.current == nil {
+      nav.path.append(.section(.recite))
     }
   }
 
-  // MARK: - Üst şerit
-
-  private func strip(_ progress: LearnProgressStore) -> some View {
-    let streak = progress.streak
-    let due = LearnReviewStore.shared.dueCount
-    let goal = progress.settings.goalMinutes
-    let count = shownStreak ?? streak.count
-    let look = look
-    return HStack(spacing: 8) {
-      HStack(spacing: 5) {
-        ZStack {
-          LearnStar().fill(streak.count > 0 ? look.goldLight : look.chip)
-          LearnStar().stroke(streak.count > 0 ? look.gold : look.lockInk, lineWidth: 1.5)
-          Ionicon("flame", size: 12, color: streak.count > 0 ? look.hero : look.lockInk)
-        }.frame(width: 26, height: 26).scaleEffect(flameScale)
-        Text("\(count)").font(.system(size: 15, weight: .bold)).foregroundStyle(look.ink).tabularNumbers()
-          .contentTransition(.numericText()).animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.7), value: count)
-        if streak.count > 0 { Ionicon("snow-outline", size: 13, color: streak.freezeAvailable ? look.muted : look.lockInk.opacity(0.5)) }
+  private var reciteRow: some View {
+    Button {
+      Haptics.impact(.light)
+      nav.path.append(.section(.recite))
+    } label: {
+      HStack(spacing: 12) {
+        Ionicon("mic-outline", size: 20, color: look.accent).frame(width: 40, height: 40).background(look.accentSoft, in: .circle)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(t("learn.sec.recite.title")).font(.system(size: 16, weight: .semibold)).foregroundStyle(look.ink)
+          Text(t("learn.plan.reciteSub")).font(.system(size: 13)).foregroundStyle(look.muted)
+        }
+        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+        Ionicon(dirIcon("chevron-forward"), size: 16, color: look.lockInk)
       }
-      .padding(.horizontal, 11).frame(height: 36)
-      .background(look.chip, in: .capsule).overlay(Capsule().stroke(look.gold.opacity(0.5), lineWidth: 1))
-      .overlay(alignment: .bottom) {
-        if dayBubble {
-          Text(t("learn.path.todayDone")).font(.system(size: 12, weight: .bold)).foregroundStyle(look.heroInk).lineLimit(1).fixedSize()
-            .padding(.horizontal, 11).padding(.vertical, 5).background(look.hero, in: .capsule)
-            .offset(y: 38).transition(.scale(scale: 0.6, anchor: .top).combined(with: .opacity))
+      .padding(.horizontal, 14).padding(.vertical, 10).frame(minHeight: 60)
+      .background(look.quranCard, in: .rect(cornerRadius: 21))
+      .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.quranLine, lineWidth: 1))
+    }
+    .buttonStyle(PressableStyle())
+    .accessibilityElement(children: .combine)
+  }
+
+  private func known(_ state: LearnPlanState) -> some View {
+    VStack(spacing: 10) {
+      Button {
+        Haptics.impact(.light)
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { knownOpen.toggle() }
+      } label: {
+        HStack(spacing: 10) {
+          Text(t("learn.plan.known")).font(.system(size: 16, weight: .semibold)).foregroundStyle(look.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+          Text(t("learn.plan.knownCount", ["count": state.known.count])).font(.system(size: 13)).foregroundStyle(look.muted).tabularNumbers()
+          Ionicon(knownOpen ? "chevron-up" : "chevron-down", size: 16, color: look.lockInk)
+        }
+        .padding(.horizontal, 16).frame(minHeight: 52)
+        .background(look.card, in: .rect(cornerRadius: 21))
+        .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.line, lineWidth: 1))
+      }
+      .buttonStyle(PressableStyle())
+      .accessibilityElement(children: .combine)
+      if knownOpen {
+        ForEach(state.known) { stage in
+          LearnStageStep(
+            stage: stage, mark: .past, sub: t(stage.isFinished(state.passed) ? "learn.plan.finished" : "learn.plan.knownBefore")
+          ) { nav.path.append(.stage(stage.id)) }
         }
       }
-      .zIndex(1)
-      .accessibilityElement(children: .ignore)
-      .accessibilityLabel(streak.count > 0 ? t("learn.streakDays", ["count": streak.count]) : t("learn.streakNone"))
+    }
+  }
+
+  // MARK: - Üst çipler
+
+  private func chips(_ progress: LearnProgressStore) -> some View {
+    let due = LearnReviewStore.shared.dueCount
+    let goal = progress.settings.goalMinutes
+    let look = look
+    return HStack(spacing: 8) {
       HStack(spacing: 6) {
         ZStack {
           Circle().stroke(look.lock, lineWidth: 4)
@@ -214,76 +193,20 @@ struct LearnHubView: View {
           }
           .padding(.horizontal, 11).frame(height: 36)
           .background(look.chip, in: .capsule).overlay(Capsule().stroke(look.gold, lineWidth: 1))
+          .frame(minHeight: 44).contentShape(Rectangle())
         }.buttonStyle(PressableStyle()).accessibilityLabel(t("learn.reviewSub", ["count": due]))
       }
     }
-    .padding(.horizontal, 16).padding(.bottom, 12)
+    .padding(.horizontal, 16).padding(.bottom, 8)
   }
 
-  private var weekCard: some View {
-    HStack(spacing: 10.5) {
-      Ionicon("trophy", size: 22, color: look.goldLight).frame(width: 40, height: 40).background(.white.opacity(0.12), in: .circle)
-      Text(t("learn.path.weekDone")).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).multilineTextAlignment(.leading)
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-    .padding(.horizontal, 14).padding(.vertical, 10)
-    .background(look.hero, in: .rect(cornerRadius: 21))
-    .overlay(RoundedRectangle(cornerRadius: 21).stroke(look.gold, lineWidth: 1))
-  }
+  // MARK: - Kutlama
 
-  // MARK: - Kutlamalar
-
-  private func becameVisible() {
-    let progress = LearnProgressStore.shared
-    if progress.justCompletedToday {
-      Haptics.notify(.success)
-      progress.acknowledgeCompletion()
-      celebrateStreak()
-    }
-    checkWeek()
-  }
-
-  private func celebrateStreak() {
-    let count = LearnProgressStore.shared.streak.count
-    withAnimation(.easeOut(duration: 0.25)) { dayBubble = true }
-    if !reduceMotion {
-      shownStreak = max(0, count - 1)
-      Task {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.45)) { flameScale = 1.5 }
-        try? await Task.sleep(for: .milliseconds(380))
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.6)) {
-          flameScale = 1
-          shownStreak = nil
-        }
-      }
-    }
-    Task {
-      try? await Task.sleep(for: .seconds(2.8))
-      withAnimation(.easeIn(duration: 0.25)) { dayBubble = false }
-    }
-  }
-
-  private func checkWeek() {
-    let progress = LearnProgressStore.shared
-    guard nav.path.isEmpty, !weekBanner else { return }
-    let now = Date()
-    if LearnWeekly.shouldCelebrate(
-      completed: Set(progress.activity.completed), frozen: progress.streak.frozen, today: now, lastCelebrated: LocalStore.string(LearnWeekly.key))
-    {
-      LocalStore.set(LearnWeekly.weekKey(now), for: LearnWeekly.key)
-      showWeek()
-    }
-  }
-
-  private func showWeek() {
-    withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { weekBanner = true }
-    confetti += 1
-    LearnSounds.play(.unit)
-    Haptics.notify(.success)
-    Task {
-      try? await Task.sleep(for: .seconds(5))
-      withAnimation(.easeIn(duration: 0.3)) { weekBanner = false }
-    }
+  /// İlk açılışta (hiç aşama kaydı yokken) zaten bitmiş aşamalar sessizce işaretlenir.
+  private func markFinished(_ state: LearnPlanState) {
+    if DebugLaunch.learnPlan == nil, LearnProgressStore.shared.settings.onboarded, !state.plan.stages.isEmpty { LearnPlanStore.shared.pinMigrated(state.start) }
+    guard DebugLaunch.learnPlan == nil, !LearnUnitCelebration.celebrated().contains(where: { $0.hasPrefix(LearnUnitCelebration.stagePrefix) }) else { return }
+    state.finishedIDs.forEach { LearnUnitCelebration.mark(LearnUnitCelebration.stagePrefix + $0) }
   }
 
   private func runDebugCelebration() async {
@@ -293,8 +216,9 @@ struct LearnHubView: View {
     try? await Task.sleep(for: .milliseconds(900))
     switch mode {
     case "lesson": nav.path.append(.debugResult)
-    case "unit": if let section = continueSection { nav.path.append(.course(section)) }
-    case "week": showWeek()
+    case "stage":
+      let state = LearnPlanState.live()
+      stageDone = state.known.last ?? state.current
     default: break
     }
     #endif

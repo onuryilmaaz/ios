@@ -11,12 +11,10 @@ extension DebugLaunch {
   }
 }
 
-/// Öğren ana ekranı ve kurs yolunun `...` düğmesi: özel alt sayfayı (`LearnMenuSheet`) açar.
+/// Öğren ana ekranının `...` düğmesi: özel alt sayfayı (`LearnMenuSheet`) açar.
 struct LearnMoreMenu: View {
   @Environment(\.tokens) private var tokens
   @Bindable private var lookStore = LearnLookStore.shared
-  /// Kurs yolundan açıldıysa kurs; başlıkta kurs adı görünür.
-  var section: LearnSection?
   @State private var open = false
 
   private var look: LearnLook { LearnLook(style: lookStore.style, isDark: tokens.isDark) }
@@ -32,7 +30,7 @@ struct LearnMoreMenu: View {
     .buttonStyle(PressableStyle())
     .accessibilityLabel(t("learn.title"))
     .sheet(isPresented: $open) {
-      LearnMenuSheet(section: section).environment(\.tokens, tokens)
+      LearnMenuSheet().environment(\.tokens, tokens)
         .presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
     }
     .task { if DebugLaunch.learnMenu { open = true } }
@@ -48,7 +46,6 @@ struct LearnMenuSheet: View {
   @Bindable private var audio = LearnAudioPrefs.shared
   @Bindable private var lookStore = LearnLookStore.shared
   @Bindable private var packs = DiyanetPackStore.shared
-  var section: LearnSection?
   @State private var settingsOpen = false
 
   private var look: LearnLook { LearnLook(style: lookStore.style, isDark: tokens.isDark) }
@@ -105,7 +102,7 @@ struct LearnMenuSheet: View {
 
   private func header(_ look: LearnLook) -> some View {
     HStack {
-      Text(learnDirectional(section.map { t($0.titleKey) } ?? t("learn.title"))).font(.system(size: 15, weight: .bold)).foregroundStyle(look.heroInk)
+      Text(learnDirectional(t("learn.title"))).font(.system(size: 15, weight: .bold)).foregroundStyle(look.heroInk)
         .lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 34).frame(height: 38)
         .background { LearnCartouche().fill(look.hero) }
         .overlay { LearnCartouche().stroke(look.gold, lineWidth: 1.5) }

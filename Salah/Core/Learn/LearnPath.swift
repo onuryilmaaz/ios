@@ -1,12 +1,10 @@
 import Foundation
 import Observation
 
-// Kur'an Öğren yolu (Duolingo tarzı zikzak): ünite gruplama, düğüm durumu, zikzak konumu, ünite tekrarı, haftalık kutlama.
-// Saf mantık; görünüm `Features/Learn/LearnPath*.swift`. Ders, tekrar, paket ve tanıma mantığına dokunmaz.
+// Kur'an Öğren üniteleri: katalogdan ünite ve ders gruplama (plan: `LearnPlan`), Dinlet ilerlemesi, kutlama kaydı.
+// Saf mantık. Ders, tekrar, paket ve tanıma mantığına dokunmaz.
 
 // MARK: - Düğüm ve ünite
-
-enum LearnNodeState: String, Equatable, Sendable { case done, current, open, locked }
 
 /// Düğüm ikonu: harf "Aa", tahta, kelime, mikrofon, tekrar.
 enum LearnNodeIcon: Equatable, Sendable { case letter, board, word, mic, review }
@@ -27,7 +25,7 @@ struct LearnPathNode: Identifiable, Equatable, Sendable {
   var kind: Kind
   var title: String
   var icon: LearnNodeIcon
-  /// Premium kilidi (katalog erişimi): kilitliyse açılmaz. İlerleme kilidi (`LearnNodeState.locked`) ayrıdır.
+  /// Premium kilidi (katalog erişimi): kilitliyse açılmaz.
   var isLocked = false
 
   var lessonID: String? { if case .lesson(let id) = kind { id } else { nil } }
@@ -141,61 +139,6 @@ enum LearnPath {
     LearnPathNode(id: "\(unitID):review", kind: .review, title: t("learn.path.reviewNode"), icon: .review, isLocked: isLocked)
   }
 
-  /// Bölümün düğüm sayısı (ders düğümleri, tekrar düğümleri, Dinlet'te ayetler ve "Başka ayet seç").
-  static func nodeCount(_ units: [LearnPathUnit]) -> Int { units.reduce(0) { $0 + $1.nodes.count } }
-
-  // MARK: Durum
-
-  /// Sıralı kilitli bölümlerde düğüm durumu: geçildi = bitti; ilk açık ve geçilmemiş = sıradaki; sonraki açık ama
-  /// geçilmemişler = açık; geri kalan = kilitli. Anahtar ders kimliğidir.
-  static func lessonStates(order: [String], status: (String) -> LearnLessonStatus) -> [String: LearnNodeState] {
-    var out: [String: LearnNodeState] = [:]
-    var currentTaken = false
-    for id in order {
-      if status(id) == .passed {
-        out[id] = .done
-      } else if LearnLessonRules.isUnlocked(id, order: order, status: status) {
-        out[id] = currentTaken ? .open : .current
-        currentTaken = true
-      } else {
-        out[id] = .locked
-      }
-    }
-    return out
-  }
-
-  /// Dinlet: kilit yok. Bitenler bitti, ilk bitmemiş sıradaki, geri kalanlar açık.
-  static func reciteStates(targets: [String], done: Set<String>) -> [String: LearnNodeState] {
-    var out: [String: LearnNodeState] = [:]
-    var currentTaken = false
-    for id in targets {
-      if done.contains(id) { out[id] = .done } else { out[id] = currentTaken ? .open : .current; currentTaken = true }
-    }
-    return out
-  }
-
-  /// Tekrar düğümü: ünitede hiç ders geçilmediyse kilitli, aksi halde açık.
-  static func reviewState(_ unit: LearnPathUnit, states: [String: LearnNodeState]) -> LearnNodeState {
-    unit.lessonIDs.contains { states[$0] == .done } ? .open : .locked
-  }
-
-  static func unitDone(_ unit: LearnPathUnit, states: [String: LearnNodeState]) -> Bool {
-    !unit.lessonIDs.isEmpty && unit.lessonIDs.allSatisfy { states[$0] == .done }
-  }
-
-  static func doneCount(_ unit: LearnPathUnit, states: [String: LearnNodeState]) -> Int {
-    unit.lessonIDs.filter { states[$0] == .done }.count
-  }
-
-  // MARK: Zikzak konumu
-
-  /// Düğümün yatay kayması (nokta): sinüs benzeri; 0, +, ++, +, 0, -, --, - ... RTL'de ayna.
-  static func xOffset(index: Int, amplitude: Double, rtl: Bool) -> Double {
-    let value = sin(Double(index) * .pi / 4) * amplitude
-    let rounded = (value * 100).rounded() / 100
-    return rtl ? -rounded : rounded
-  }
-
   // MARK: Ünite tekrarı
 
   /// Ünitenin tekrar oturumu kartları: önce vadesi gelenler, sonra desteden diğer ünite kartları (vade sırasıyla). Boşsa kart yok.
@@ -205,14 +148,6 @@ enum LearnPath {
     let dueIDs = Set(due.map(\.id))
     let rest = own.filter { !dueIDs.contains($0.id) }.sorted { ($0.due, $0.id) < ($1.due, $1.id) }
     return Array((due + rest).prefix(limit).map(\.id))
-  }
-
-  /// Kart yoksa: ünitenin geçilmiş (yoksa açık) derslerinden biri; `pick` 0..<count aralığında indeks verir.
-  static func practiceLessonID(unit: LearnPathUnit, states: [String: LearnNodeState], pick: (Int) -> Int) -> String? {
-    let passed = unit.lessonIDs.filter { states[$0] == .done }
-    let open = passed.isEmpty ? unit.lessonIDs.filter { states[$0] == .current || states[$0] == .open } : passed
-    guard !open.isEmpty else { return nil }
-    return open[min(max(0, pick(open.count)), open.count - 1)]
   }
 }
 
@@ -265,53 +200,17 @@ final class ReciteProgressStore {
 
 // MARK: - Haftalık kutlama
 
-/// Haftanın (Pazartesi başlar) 7 günü de hedef tamam (dondurma dahil) ise haftalık kutlama, hafta başına bir kez.
+/// Haftalık kutlama kaldırıldı; kayıt hesap eşitlemesinde taşınmaya devam eder (eski sürümler).
 enum LearnWeekly {
   static let key = "@salah_learn_week_celebrated_v1"
-
-  private static func monday(_ base: Calendar) -> Calendar {
-    var cal = base
-    cal.firstWeekday = 2
-    cal.minimumDaysInFirstWeek = 4
-    return cal
-  }
-
-  static func weekStart(_ date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Date {
-    let cal = monday(calendar)
-    return cal.dateInterval(of: .weekOfYear, for: date)?.start ?? cal.startOfDay(for: date)
-  }
-
-  /// Haftanın yyyy-MM-dd kimliği (Pazartesi).
-  static func weekKey(_ date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> String {
-    let c = calendar.dateComponents([.year, .month, .day], from: weekStart(date, calendar: calendar))
-    return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-  }
-
-  static func days(of date: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> [String] {
-    let cal = monday(calendar)
-    let start = weekStart(date, calendar: calendar)
-    return (0..<7).compactMap { cal.date(byAdding: .day, value: $0, to: start) }.map { d in
-      let c = cal.dateComponents([.year, .month, .day], from: d)
-      return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
-    }
-  }
-
-  static func isComplete(completed: Set<String>, frozen: [String], today: Date, calendar: Calendar = PrayerZone.deviceCalendar) -> Bool {
-    let covered = completed.union(frozen)
-    return days(of: today, calendar: calendar).allSatisfy { covered.contains($0) }
-  }
-
-  /// Tamam ve bu hafta için daha önce kutlanmadıysa true.
-  static func shouldCelebrate(completed: Set<String>, frozen: [String], today: Date, lastCelebrated: String?, calendar: Calendar = PrayerZone.deviceCalendar) -> Bool {
-    isComplete(completed: completed, frozen: frozen, today: today, calendar: calendar) && lastCelebrated != weekKey(today, calendar: calendar)
-  }
 }
 
 // MARK: - Ünite kutlaması
 
-/// Ünite kutlaması bir kez: kutlanan ünite kimlikleri yerel kayıtta.
+/// Kutlama bir kez: kutlanan aşama kimlikleri (`stage:<aşama>`) yerel kayıtta.
 enum LearnUnitCelebration {
   static let key = "@salah_learn_units_celebrated_v1"
+  static let stagePrefix = "stage:"
   static func celebrated() -> Set<String> { Set(LocalStore.decode([String].self, key) ?? []) }
   static func shouldCelebrate(_ id: String, celebrated: Set<String>) -> Bool { !celebrated.contains(id) }
   static func mark(_ id: String) {
@@ -322,7 +221,7 @@ enum LearnUnitCelebration {
 
 // MARK: - Tercihler
 
-/// Yol ekranı tercihleri: son seçilen bölüm ve ses efektleri.
+/// Öğren tercihleri: son seçilen bölüm (hesaptan gelir) ve ses efektleri.
 @MainActor
 @Observable
 final class LearnPathPrefs {
@@ -335,14 +234,6 @@ final class LearnPathPrefs {
   }
   var soundsOn: Bool {
     didSet { LocalStore.set(soundsOn ? nil : "1", for: Self.soundsKey) }
-  }
-
-  /// Kurs açıldı: bu cihazda ve hesapta son çalışılan kurs olur.
-  func select(_ next: LearnSection) {
-    section = next
-    guard let user = AuthStore.shared.user else { return }
-    LearnFocusSync.write([LearnFocusSync.coursePrefix + next.rawValue: String(Int(Date().timeIntervalSince1970))], user: user.id)
-    LearnSync.shared.changed()
   }
 
   private init() {

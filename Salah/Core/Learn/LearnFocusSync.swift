@@ -8,6 +8,8 @@ enum LearnFocusSync {
   static let prefix = "focus:"
   static let scale = 1000.0
   static let coursePrefix = "course."
+  /// Plan başlangıcı: `plan.<aşama>` = seçildiği an (saniye), `course.` ile aynı düzen.
+  static let planPrefix = "plan."
 
   static func base(_ user: String) -> String { "@salah_learn_focus_v1_\(user)" }
 
@@ -16,7 +18,18 @@ enum LearnFocusSync {
     !name.isEmpty && name.count <= 110 && !["school", "illustration", "memory.last"].contains(name) && !name.hasPrefix("last.")
   }
 
-  private static func scale(_ name: String) -> Double { name.hasPrefix(coursePrefix) ? 1e10 : scale }
+  /// Değeri "seçildiği an" olan kayıtlar (ilerleme değil, seçim).
+  private static func isChoice(_ name: String) -> Bool { name.hasPrefix(coursePrefix) || name.hasPrefix(planPrefix) }
+
+  private static func scale(_ name: String) -> Double { isChoice(name) ? 1e10 : scale }
+
+  /// En son seçilen plan başlangıcı; kayıt yoksa nil.
+  static func latestPlan(_ local: [String: String]) -> String? {
+    local.compactMap { name, value -> (String, Int)? in
+      guard name.hasPrefix(planPrefix), let at = Int(value) else { return nil }
+      return (String(name.dropFirst(planPrefix.count)), at)
+    }.max { ($0.1, $0.0) < ($1.1, $1.0) }?.0
+  }
 
   /// En son çalışılan kurs; kayıt yoksa nil.
   static func latestCourse(_ local: [String: String]) -> LearnSection? {
@@ -66,7 +79,7 @@ enum LearnFocusSync {
         e.name.hasPrefix("memory.") && !isFlag(e.name) && lessons[prefix + e.name + ".done"]?.status != .passed
       })
     { out["memory.last"] = String(last.name.dropFirst("memory.".count)) }
-    if local["school"] == nil, let guide = entries.first(where: { !$0.name.hasPrefix("memory.") && !$0.name.hasPrefix(coursePrefix) }) {
+    if local["school"] == nil, let guide = entries.first(where: { !$0.name.hasPrefix("memory.") && !isChoice($0.name) }) {
       let parts = guide.name.split(separator: ".").map(String.init)
       let school = parts[0] == "purity" ? (parts.count > 2 ? parts[1] : "hanafi") : parts.count > 1 && parts[1] != "v2" ? parts[0] : "hanafi"
       out["school"] = school
