@@ -209,6 +209,16 @@ struct QuranSearchAndAudioTests {
     #expect(segments.map(\.text).joined() == "aب١z")
     #expect(segments.map(\.rule) == [nil, "ghunnah", "end", nil])
   }
+  /// Yazı tipinde olmayan harfler ve kaynaktaki artık etiket (32:3) temizlenir.
+  @Test func tajweedReplacesLettersMissingFromFont() throws {
+    #expect(TajweedParser.parse("فَسَوَّ\u{066E}\u{0670}هَا أَزْوَ\u{0672}جًا") == [.init(text: "فَسَوَّ\u{0649}\u{0670}هَا أَزْوَ\u{0670}جًا", rule: nil)])
+    #expect(TajweedParser.parse("<tajweed class=ham_wasl>ٱ</tajweed>فْتَرَ>\u{066E}\u{0670}</tajweed>هُ").map(\.text) == ["ٱ", "فْتَرَ\u{0649}\u{0670}هُ"])
+    let data = try #require(LearnCatalog.load(LearnTajweedVersesData.self, "learn-tajweed-verses"))
+    for (key, html) in data.verses {
+      let text = TajweedParser.parse(html).map(\.text).joined()
+      #expect(!text.unicodeScalars.contains { [0x0672, 0x066E, 0x3E].contains($0.value) }, "\(key)")
+    }
+  }
   /// RN components/share/__tests__/fitText.test.ts ile aynı girdiler.
   @Test func shareTextFitsAtSentenceOrWordBoundary() {
     #expect(QuranShareText.fit("Kısa  bir\nmetin") == "Kısa bir metin")

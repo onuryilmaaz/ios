@@ -20,18 +20,26 @@ struct MealAuthor: Identifiable {
 }
 
 enum TajweedParser {
+  /// quran.com tecvid metni U+0672 ve U+066E kullanır, yazı tipinde yoktur (siyah yuvarlak çizilir); düz Uthmani metindeki karşılıklarına çevrilir.
+  /// Kaynakta kapanmamış etiketten kalan parça da atılır (32:3).
+  static func clean(_ text: String) -> String {
+    text.replacingOccurrences(of: "\u{0672}", with: "\u{0670}", options: .literal)
+      .replacingOccurrences(of: "\u{066E}", with: "\u{0649}", options: .literal)
+      .replacingOccurrences(of: #"</?(tajweed|span)[^>]*>|>"#, with: "", options: .regularExpression)
+  }
+
   static func parse(_ html: String) -> [TajweedSegment] {
     let pattern = #"<(tajweed|span)\s+class=["']?([a-z_]+)["']?>([\s\S]*?)</\1>"#
-    guard let regex = try? NSRegularExpression(pattern: pattern) else { return [.init(text: html, rule: nil)] }
+    guard let regex = try? NSRegularExpression(pattern: pattern) else { return [.init(text: clean(html), rule: nil)] }
     let ns = html as NSString
     var result: [TajweedSegment] = [], end = 0
     for match in regex.matches(in: html, range: NSRange(location: 0, length: ns.length)) {
-      if match.range.location > end { result.append(.init(text: ns.substring(with: NSRange(location: end, length: match.range.location - end)), rule: nil)) }
+      if match.range.location > end { result.append(.init(text: clean(ns.substring(with: NSRange(location: end, length: match.range.location - end))), rule: nil)) }
       let tag = ns.substring(with: match.range(at: 1)), rule = ns.substring(with: match.range(at: 2))
-      result.append(.init(text: ns.substring(with: match.range(at: 3)), rule: tag == "tajweed" || rule == "end" ? rule : nil))
+      result.append(.init(text: clean(ns.substring(with: match.range(at: 3))), rule: tag == "tajweed" || rule == "end" ? rule : nil))
       end = match.range.location + match.range.length
     }
-    if end < ns.length { result.append(.init(text: ns.substring(from: end), rule: nil)) }
+    if end < ns.length { result.append(.init(text: clean(ns.substring(from: end)), rule: nil)) }
     return result
   }
 }
@@ -150,7 +158,10 @@ extension QuranService {
   static func tajweed(_ id: Int) async -> [Int: [TajweedSegment]] {
     let key = "@salah_tajweed_\(id)"
     if let cached = LocalStore.decode([String: [TajweedSegment]].self, key) {
-      return Dictionary(uniqueKeysWithValues: cached.compactMap { k, v in Int(k).map { ($0, v) } })
+      // Eski kayıtlar düzeltilmemiş harflerle yazılmış olabilir.
+      return Dictionary(uniqueKeysWithValues: cached.compactMap { k, v in
+        Int(k).map { ($0, v.map { TajweedSegment(text: TajweedParser.clean($0.text), rule: $0.rule) }) }
+      })
     }
     guard !DebugLaunch.isIsolated else { return [:] }
     struct Response: Decodable {
